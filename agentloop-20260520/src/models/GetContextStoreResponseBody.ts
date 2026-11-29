@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetContextStoreResponseBodyConfigAudit extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to write item events for dropped candidates during recall. Default value: false.
+   * Specifies whether to write item events for candidates dropped during recall. Default value: false.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class GetContextStoreResponseBodyConfigAudit extends $dara.Model {
   droppedCandidates?: boolean;
   /**
    * @remarks
-   * The query recording mode for recall. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
+   * The recording method for recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
    * 
    * @example
    * raw
@@ -63,7 +63,7 @@ export class GetContextStoreResponseBodyConfigAuditLogStore extends $dara.Model 
   logstore?: string;
   /**
    * @remarks
-   * The name of the SLS project where the audit logs of the experience store are stored.
+   * The name of the SLS project where the audit logs for the experience store are stored.
    * 
    * @example
    * agentloop-xxx
@@ -125,7 +125,7 @@ export class GetContextStoreResponseBodyConfigExtractionPoliciesModel extends $d
 export class GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy extends $dara.Model {
   /**
    * @remarks
-   * The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.
+   * The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.
    * 
    * @example
    * ["ADD","UPDATE","MERGE","DELETE"]
@@ -173,7 +173,7 @@ export class GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy ex
   similarityThreshold?: number;
   /**
    * @remarks
-   * The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+   * The number of days before memories expire. A value of 0 indicates that memories do not expire.
    * 
    * @example
    * 0
@@ -226,7 +226,7 @@ export class GetContextStoreResponseBodyConfigExtractionPolicies extends $dara.M
   categories?: string[];
   /**
    * @remarks
-   * The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.
+   * The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
    * 
    * @example
    * Extract only user product preferences
@@ -242,10 +242,10 @@ export class GetContextStoreResponseBodyConfigExtractionPolicies extends $dara.M
   enabled?: boolean;
   /**
    * @remarks
-   * The list of exclusion rules. Content that matches these rules is not extracted.
+   * The list of exclusion rules. Content that matches the rules is not extracted.
    * 
    * @example
-   * ["Password", "ID number"]
+   * ["密码","证件号"]
    */
   excludeRules?: string[];
   /**
@@ -271,12 +271,12 @@ export class GetContextStoreResponseBodyConfigExtractionPolicies extends $dara.M
   preset?: string;
   /**
    * @remarks
-   * The independent storage rules for this policy. If this parameter is omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.
+   * The independent storage rules for this policy. If omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.
    */
   storagePolicy?: GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy;
   /**
    * @remarks
-   * The stable ID of the extraction policy. It must start with a letter and can contain only letters, digits, underscores, and hyphens. The maximum length is 64 characters. The ID must be unique within the same context library and remains unchanged when the name or instructions are modified.
+   * The stable ID of the extraction policy. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. The ID is unique within the same context library and remains unchanged when the name or instructions are modified.
    * 
    * This parameter is required.
    * 
@@ -374,7 +374,7 @@ export class GetContextStoreResponseBodyConfigExtractionPolicy extends $dara.Mod
   categories?: string[];
   /**
    * @remarks
-   * The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.
+   * The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
    * 
    * @example
    * Extract only user product preferences
@@ -382,10 +382,10 @@ export class GetContextStoreResponseBodyConfigExtractionPolicy extends $dara.Mod
   customInstructions?: string;
   /**
    * @remarks
-   * The list of exclusion rules. Content that matches these rules is not extracted.
+   * The list of exclusion rules. Content that matches the rules is not extracted.
    * 
    * @example
-   * ["Password", "ID number"]
+   * ["密码","证件号"]
    */
   excludeRules?: string[];
   /**
@@ -592,7 +592,7 @@ export class GetContextStoreResponseBodyConfigOutputDataset extends $dara.Model 
 export class GetContextStoreResponseBodyConfigScopePolicy extends $dara.Model {
   /**
    * @remarks
-   * The scope fields that require at least one non-empty value. Valid values: userId, agentId, appId, and runId.
+   * Specifies that at least one of the scope fields must be non-empty. Valid values for the elements: userId, agentId, appId, and runId.
    * 
    * @example
    * ["userId"]
@@ -625,7 +625,7 @@ export class GetContextStoreResponseBodyConfigScopePolicy extends $dara.Model {
 export class GetContextStoreResponseBodyConfigSourceDatasetCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The description of the field. This parameter is required when usage is set to extraction-input and is appended to the extraction prompt.
+   * The description of the field. This parameter is required when usage is set to extraction-input. The description is appended to the extraction prompt.
    * 
    * @example
    * Customer tier
@@ -633,7 +633,7 @@ export class GetContextStoreResponseBodyConfigSourceDatasetCustomFields extends 
   description?: string;
   /**
    * @remarks
-   * Specifies whether the field is a sensitive field.
+   * Specifies whether the field is sensitive.
    * 
    * @example
    * false
@@ -649,7 +649,7 @@ export class GetContextStoreResponseBodyConfigSourceDatasetCustomFields extends 
   sourceField?: string;
   /**
    * @remarks
-   * The target write path, such as metadata.customerTier.
+   * The target path for writing, such as metadata.customerTier.
    * 
    * @example
    * metadata.customerTier
@@ -741,7 +741,7 @@ export class GetContextStoreResponseBodyConfigSourceDatasetVersionPolicy extends
   startSeq?: number;
   /**
    * @remarks
-   * The dataset version specified for the fixed mode.
+   * The Dataset version specified for the fixed mode.
    * 
    * @example
    * v3
@@ -780,7 +780,7 @@ export class GetContextStoreResponseBodyConfigSourceDataset extends $dara.Model 
   customFields?: GetContextStoreResponseBodyConfigSourceDatasetCustomFields[];
   /**
    * @remarks
-   * The name of the dataset in the same AgentSpace. This parameter cannot be modified after creation.
+   * The name of the Dataset in the same AgentSpace. The name cannot be changed after creation.
    * 
    * @example
    * trajectory-with-crm-profile
@@ -788,7 +788,7 @@ export class GetContextStoreResponseBodyConfigSourceDataset extends $dara.Model 
   datasetName?: string;
   /**
    * @remarks
-   * The row filter conditions.
+   * The row filter condition.
    */
   filter?: GetContextStoreResponseBodyConfigSourceDatasetFilter;
   /**
@@ -801,7 +801,7 @@ export class GetContextStoreResponseBodyConfigSourceDataset extends $dara.Model 
   pollIntervalSeconds?: number;
   /**
    * @remarks
-   * The row schema contract of the dataset. The value is fixed to MemorySourceV1 in the current phase.
+   * The row schema contract of the Dataset. The value is fixed to MemorySourceV1 in the current phase.
    * 
    * @example
    * MemorySourceV1
@@ -809,7 +809,7 @@ export class GetContextStoreResponseBodyConfigSourceDataset extends $dara.Model 
   schemaContract?: string;
   /**
    * @remarks
-   * The version consumption policy of the dataset.
+   * The version consumption policy of the Dataset.
    */
   versionPolicy?: GetContextStoreResponseBodyConfigSourceDatasetVersionPolicy;
   static names(): { [key: string]: string } {
@@ -863,7 +863,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectoryFilter extends $da
   agentNames?: string[];
   /**
    * @remarks
-   * Specifies whether to exclude degraded trajectories. Default value: false, which means degraded trajectories are included.
+   * Specifies whether to exclude degraded trajectories. Default value: false, which indicates that degraded trajectories are included.
    * 
    * @example
    * false
@@ -931,7 +931,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectoryFilter extends $da
 export class GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping extends $dara.Model {
   /**
    * @remarks
-   * The JSONPath for agentId. Default value: $.agent_name.
+   * The JSONPath of agentId. Default value: $.agent_name.
    * 
    * @example
    * $.agent_name
@@ -939,7 +939,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping exten
   agentId?: string;
   /**
    * @remarks
-   * The JSONPath for appId. Default value: $.service_names[0].
+   * The JSONPath of appId. Default value: $.service_names[0].
    * 
    * @example
    * $.service_names[0]
@@ -947,7 +947,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping exten
   appId?: string;
   /**
    * @remarks
-   * The JSONPath for runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.
+   * The JSONPath of runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.
    * 
    * @example
    * $.trajectory_id
@@ -955,7 +955,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping exten
   runId?: string;
   /**
    * @remarks
-   * The JSONPath for userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.
+   * The JSONPath of userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.
    * 
    * @example
    * $.trajectory_extensions.user_id
@@ -1012,12 +1012,12 @@ export class GetContextStoreResponseBodyConfigSourceTrajectory extends $dara.Mod
   pollIntervalSeconds?: number;
   /**
    * @remarks
-   * The scope field mapping. Dot paths, array indices, and quoted property keys are supported. An empty string indicates no mapping.
+   * The scope field mapping. Dot paths, array subscripts, and quoted property keys are supported. An empty string indicates no mapping.
    */
   scopeMapping?: GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping;
   /**
    * @remarks
-   * The default mapping version for trajectory identity. Valid values: 1: Retains legacy rules. 2: Reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
+   * The default mapping version for trajectory identity. A value of 1 retains legacy rules, and a value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
    * 
    * @example
    * 2
@@ -1025,7 +1025,7 @@ export class GetContextStoreResponseBodyConfigSourceTrajectory extends $dara.Mod
   scopeMappingVersion?: number;
   /**
    * @remarks
-   * The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the default is the creation time.
+   * The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the creation time is used by default.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -1081,7 +1081,7 @@ export class GetContextStoreResponseBodyConfigSourceVersionPolicy extends $dara.
   mode?: string;
   /**
    * @remarks
-   * The initial consumed append sequence number, which is a decimal string of a non-negative int64. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
+   * The initial consumed append sequence number, which is a decimal string of a non-negative int64 value. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
    * 
    * @example
    * 0
@@ -1113,7 +1113,7 @@ export class GetContextStoreResponseBodyConfigSourceVersionPolicy extends $dara.
 export class GetContextStoreResponseBodyConfigSource extends $dara.Model {
   /**
    * @remarks
-   * The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belongs upon creation.
+   * The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged upon creation.
    * 
    * @example
    * my-agent-space
@@ -1150,7 +1150,7 @@ export class GetContextStoreResponseBodyConfigSource extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * The maximum number of records read in a single dataset operation. Valid values: 1 to 1000.
+   * The maximum number of records read in a single dataset read operation. Valid values: 1 to 1000.
    * 
    * @example
    * 1000
@@ -1173,7 +1173,7 @@ export class GetContextStoreResponseBodyConfigSource extends $dara.Model {
   trajectory?: GetContextStoreResponseBodyConfigSourceTrajectory;
   /**
    * @remarks
-   * The source type, which can be trajectory or dataset. For the experience type, if this parameter is not passed, trajectory is used. For Dataset, the datasetName, format, and binding at this level are used. The default is manual, and versionPolicy.mode=follow continuously processes and automatically applies to the experience store. For the memory type, if this parameter is not passed, it indicates manual (only AddContexts writes). Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
+   * The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If dataset is used, the datasetName, format, and binding at this level are used. The default is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, manual is used, meaning only AddContexts writes are allowed. Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
    * 
    * @example
    * dataset
@@ -1181,7 +1181,7 @@ export class GetContextStoreResponseBodyConfigSource extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes by append sequence number. This parameter cannot be changed after creation.
+   * The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This parameter cannot be changed after creation.
    */
   versionPolicy?: GetContextStoreResponseBodyConfigSourceVersionPolicy;
   static names(): { [key: string]: string } {
@@ -1238,12 +1238,12 @@ export class GetContextStoreResponseBodyConfigSource extends $dara.Model {
 export class GetContextStoreResponseBodyConfigSourceStatus extends $dara.Model {
   /**
    * @remarks
-   * The processing progress. For memory trajectory, the value is {processTimeNs, watermarkMs}. For dataset, the value is {seq}. For manual, the value is {}. For experience dataset follow, the seq uses an exact int64 decimal string.
+   * The processing progress. For memory trajectory, the format is {processTimeNs, watermarkMs}. For dataset, the format is {seq}. For manual, the format is {}. The seq for experience dataset follow uses an exact int64 decimal string.
    */
   checkpoint?: { [key: string]: any };
   /**
    * @remarks
-   * The current reserved sequence window {after,until,runId} for experience dataset follow. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
+   * The current reserved sequence window for experience dataset follow, formatted as {after, until, runId}. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
    */
   currentWindow?: { [key: string]: string };
   /**
@@ -1256,7 +1256,7 @@ export class GetContextStoreResponseBodyConfigSourceStatus extends $dara.Model {
   lastError?: string;
   /**
    * @remarks
-   * The run ID of the last successful automatic application to the native experience library. This is for audit purposes only.
+   * The run ID of the last successful automatic application to the native experience library. This field is for audit purposes only.
    * 
    * @example
    * opr-example
@@ -1328,7 +1328,7 @@ export class GetContextStoreResponseBodyConfigSourceStatus extends $dara.Model {
 export class GetContextStoreResponseBodyConfigStoragePolicy extends $dara.Model {
   /**
    * @remarks
-   * The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.
+   * The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.
    * 
    * @example
    * ["ADD","UPDATE","MERGE","DELETE"]
@@ -1376,7 +1376,7 @@ export class GetContextStoreResponseBodyConfigStoragePolicy extends $dara.Model 
   similarityThreshold?: number;
   /**
    * @remarks
-   * The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+   * The number of days before memories expire. A value of 0 indicates that memories do not expire.
    * 
    * @example
    * 0
@@ -1431,7 +1431,7 @@ export class GetContextStoreResponseBodyConfig extends $dara.Model {
   auditLogStore?: GetContextStoreResponseBodyConfigAuditLogStore;
   /**
    * @remarks
-   * The extraction policies. A total of 1 to 10 policies can be configured. The strategyVersion field indicates the snapshot version of the global configuration.
+   * The extraction policies. You can configure 1 to 10 policies. The strategyVersion indicates the snapshot version of the global configuration.
    */
   extractionPolicies?: GetContextStoreResponseBodyConfigExtractionPolicies[];
   /**
@@ -1441,12 +1441,12 @@ export class GetContextStoreResponseBodyConfig extends $dara.Model {
   extractionPolicy?: GetContextStoreResponseBodyConfigExtractionPolicy;
   /**
    * @remarks
-   * The system-assigned coordinates of the event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.
+   * The coordinates of the system-assigned event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.
    */
   innerSource?: GetContextStoreResponseBodyConfigInnerSource;
   /**
    * @remarks
-   * The metadata field mapping. The key is the business field and the value is the storage field.
+   * The metadata field mapping. The key is the business field, and the value is the storage field.
    * 
    * @example
    * {"userId":"user_id","sessionId":"session_id"}
@@ -1462,7 +1462,7 @@ export class GetContextStoreResponseBodyConfig extends $dara.Model {
   miningInterval?: string;
   /**
    * @remarks
-   * The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This value is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
+   * The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This name is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
    * 
    * @example
    * experience-review-library
@@ -1498,7 +1498,7 @@ export class GetContextStoreResponseBodyConfig extends $dara.Model {
   scopePolicy?: GetContextStoreResponseBodyConfigScopePolicy;
   /**
    * @remarks
-   * The list of service names, which works with source.agentSpace to locate the trace data source. This parameter cannot be modified in the current phase.
+   * The list of service names, which are used together with source.agentSpace to locate the trace data source. The list cannot be changed in the current phase.
    * 
    * @example
    * ["order-service","payment-service"]
@@ -1506,12 +1506,12 @@ export class GetContextStoreResponseBodyConfig extends $dara.Model {
   serviceNames?: string[];
   /**
    * @remarks
-   * The datasource config passed by the user, which serves only as the root identity of the data source.
+   * The datasource config provided by the user, which serves only as the root identity of the data source.
    */
   source?: GetContextStoreResponseBodyConfigSource;
   /**
    * @remarks
-   * The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. The checkpoint is retained when the process is paused or restarted.
+   * The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. Pausing and restarting retain the checkpoint.
    */
   sourceStatus?: GetContextStoreResponseBodyConfigSourceStatus;
   /**
@@ -1655,7 +1655,7 @@ export class GetContextStoreResponseBody extends $dara.Model {
   contextStoreName?: string;
   /**
    * @remarks
-   * The type of the context store, such as experience (experience store) or memory (memory store).
+   * The type of the context store, such as experience for experience store and memory for memory store.
    * 
    * @example
    * experience
@@ -1697,7 +1697,7 @@ export class GetContextStoreResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the context store. Valid values: ACTIVE, INITIALIZING, and FAILED.
+   * The status of the context store, such as ACTIVE, INITIALIZING, or FAILED.
    * 
    * @example
    * ACTIVE

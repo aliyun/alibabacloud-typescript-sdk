@@ -37,7 +37,7 @@ export class ListPipelineRunsRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Filters runs by status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.
+   * Filters by run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.
    * 
    * @example
    * Succeeded

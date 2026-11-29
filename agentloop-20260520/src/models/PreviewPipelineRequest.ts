@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { PipelineOssSource } from "./PipelineOssSource";
 
 
 export class PreviewPipelineRequestPipelineNodes extends $dara.Model {
@@ -13,7 +14,7 @@ export class PreviewPipelineRequestPipelineNodes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The parameters of the node. The parameters are in key-value format and vary based on the node type.
+   * The parameters of the node. This is a key-value structure and varies based on the node type.
    * 
    * @example
    * {"ID":"ID"}
@@ -58,7 +59,7 @@ export class PreviewPipelineRequestPipelineNodes extends $dara.Model {
 export class PreviewPipelineRequestPipeline extends $dara.Model {
   /**
    * @remarks
-   * The list of nodes.
+   * The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.
    * 
    * @example
    * [{"id":"select-fields","type":"project","parameters":{}}]
@@ -99,7 +100,7 @@ export class PreviewPipelineRequestSourceDataset extends $dara.Model {
   dataset?: string;
   /**
    * @remarks
-   * The data filter condition for the dataset.
+   * The data filtering conditions for the dataset.
    * 
    * @example
    * status = \"pending\"
@@ -139,7 +140,7 @@ export class PreviewPipelineRequestSourceInputFields extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The data type of the field. Valid values: text, long, double, and json.
+   * The type of the field. Valid values: text, long, double, and json.
    * 
    * @example
    * text
@@ -187,7 +188,7 @@ export class PreviewPipelineRequestSourceLogstore extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The filtered query statement (SLS query and analysis syntax).
+   * The filtered query statement, which uses the SLS query and analysis syntax.
    * 
    * @example
    * * | SELECT *
@@ -221,7 +222,7 @@ export class PreviewPipelineRequestSourceLogstore extends $dara.Model {
 export class PreviewPipelineRequestSourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs only the fixed column agent_trajectory, and this parameter no longer affects the output.
+   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -264,7 +265,7 @@ export class PreviewPipelineRequestSourceTrajectoryEnrich extends $dara.Model {
 export class PreviewPipelineRequestSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory enrichment configuration. Trajectory data is mounted into the cleaning results based on trace_id. When data is written to the dataset, it is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+   * Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -297,7 +298,7 @@ export class PreviewPipelineRequestSourceTrajectory extends $dara.Model {
 export class PreviewPipelineRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The dataset datasource config in the current AgentSpace.
+   * The datasource config for the dataset in the current AgentSpace.
    * 
    * @example
    * {"dataset":"my-dataset","filter":"status = \"pending\""}
@@ -305,7 +306,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   dataset?: PreviewPipelineRequestSourceDataset;
   /**
    * @remarks
-   * The input fields and their data types. This applies to all data source types.
+   * The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -313,7 +314,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   inputFields?: PreviewPipelineRequestSourceInputFields[];
   /**
    * @remarks
-   * The Simple Log Service (SLS) Logstore datasource config.
+   * The datasource config for Simple Log Service (SLS) Logstore.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -321,7 +322,15 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   logstore?: PreviewPipelineRequestSourceLogstore;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+   * When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+   * 
+   * @example
+   * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
+   */
+  oss?: PipelineOssSource;
+  /**
+   * @remarks
+   * The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -329,10 +338,10 @@ export class PreviewPipelineRequestSource extends $dara.Model {
   trajectory?: PreviewPipelineRequestSourceTrajectory;
   /**
    * @remarks
-   * The type of the data source. Currently, SLS is supported.
+   * The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.
    * 
    * @example
-   * SLS
+   * oss
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -340,6 +349,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
       dataset: 'dataset',
       inputFields: 'inputFields',
       logstore: 'logstore',
+      oss: 'oss',
       trajectory: 'trajectory',
       type: 'type',
     };
@@ -350,6 +360,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
       dataset: PreviewPipelineRequestSourceDataset,
       inputFields: { 'type': 'array', 'itemType': PreviewPipelineRequestSourceInputFields },
       logstore: PreviewPipelineRequestSourceLogstore,
+      oss: PipelineOssSource,
       trajectory: PreviewPipelineRequestSourceTrajectory,
       type: 'string',
     };
@@ -365,6 +376,9 @@ export class PreviewPipelineRequestSource extends $dara.Model {
     if(this.logstore && typeof (this.logstore as any).validate === 'function') {
       (this.logstore as any).validate();
     }
+    if(this.oss && typeof (this.oss as any).validate === 'function') {
+      (this.oss as any).validate();
+    }
     if(this.trajectory && typeof (this.trajectory as any).validate === 'function') {
       (this.trajectory as any).validate();
     }
@@ -379,7 +393,7 @@ export class PreviewPipelineRequestSource extends $dara.Model {
 export class PreviewPipelineRequest extends $dara.Model {
   /**
    * @remarks
-   * The start time of the preview data window. The value is a UNIX timestamp in seconds.
+   * The start time of the preview data window, in UNIX seconds.
    * 
    * @example
    * 1735660800
@@ -403,7 +417,7 @@ export class PreviewPipelineRequest extends $dara.Model {
   source?: PreviewPipelineRequestSource;
   /**
    * @remarks
-   * The end time of the preview data window. The value is a UNIX timestamp in seconds.
+   * The end time of the preview data window, in UNIX seconds.
    * 
    * @example
    * 1735747200

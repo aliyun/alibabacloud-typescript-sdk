@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RunPipelineResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace.
+   * The name of the AgentSpace where the pipeline is located.
    * 
    * @example
    * my-agent-space

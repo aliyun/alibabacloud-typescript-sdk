@@ -6,7 +6,7 @@ import { MetaSchemaValue } from "./MetaSchemaValue";
 export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   /**
    * @remarks
-   * The SPL statement for aggregation analysis.
+   * The Search Processing Language (SPL) statement for aggregation analysis.
    * 
    * @example
    * * | SELECT status, count(*) AS cnt GROUP BY status
@@ -14,7 +14,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   aggQuery?: string;
   /**
    * @remarks
-   * The mapping from column names to data types, such as string, long, double, or json.
+   * meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
    * 
    * @example
    * ["long","string"]
@@ -54,7 +54,15 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   elapsedMillisecond?: number;
   /**
    * @remarks
-   * Indicates whether an SQL query is used.
+   * The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+   * 
+   * @example
+   * 1
+   */
+  failedRows?: number;
+  /**
+   * @remarks
+   * Specifies whether an SQL query is used.
    * 
    * @example
    * true
@@ -62,7 +70,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   hasSQL?: boolean;
   /**
    * @remarks
-   * Indicates whether nanosecond-level ordering is enabled.
+   * Specifies whether nanosecond-level ordering is enabled.
    * 
    * @example
    * true
@@ -78,7 +86,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   keys?: string[];
   /**
    * @remarks
-   * The maximum number of returned rows.
+   * The maximum number of returned result rows.
    * 
    * @example
    * 5
@@ -94,7 +102,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   mode?: number;
   /**
    * @remarks
-   * The number of processed data bytes.
+   * The number of bytes of processed data.
    * 
    * @example
    * 524288
@@ -110,7 +118,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   processedRows?: number;
   /**
    * @remarks
-   * The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.
+   * The SLS query progress. A value of Complete indicates that the query is completed.
    * 
    * @example
    * Complete
@@ -118,7 +126,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   progress?: string;
   /**
    * @remarks
-   * The number of scanned raw data bytes.
+   * The number of bytes of scanned raw data.
    * 
    * @example
    * 1048576
@@ -126,12 +134,20 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   scanBytes?: number;
   /**
    * @remarks
-   * The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.
+   * The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
    * 
    * @example
    * {"status":{"type":"long"}}
    */
   schema?: { [key: string]: MetaSchemaValue };
+  /**
+   * @remarks
+   * The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+   * 
+   * @example
+   * 2
+   */
+  skippedRows?: number;
   /**
    * @remarks
    * The column types and aggregation information.
@@ -142,7 +158,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   terms?: { [key: string]: any }[];
   /**
    * @remarks
-   * The SPL statement for the filter condition.
+   * The SPL statement for filter conditions.
    * 
    * @example
    * status: 200
@@ -156,6 +172,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
       cpuCores: 'cpuCores',
       cpuSec: 'cpuSec',
       elapsedMillisecond: 'elapsedMillisecond',
+      failedRows: 'failedRows',
       hasSQL: 'hasSQL',
       isAccurate: 'isAccurate',
       keys: 'keys',
@@ -166,6 +183,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
       progress: 'progress',
       scanBytes: 'scanBytes',
       schema: 'schema',
+      skippedRows: 'skippedRows',
       terms: 'terms',
       whereQuery: 'whereQuery',
     };
@@ -179,6 +197,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
       cpuCores: 'number',
       cpuSec: 'number',
       elapsedMillisecond: 'number',
+      failedRows: 'number',
       hasSQL: 'boolean',
       isAccurate: 'boolean',
       keys: { 'type': 'array', 'itemType': 'string' },
@@ -189,6 +208,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
       progress: 'string',
       scanBytes: 'number',
       schema: { 'type': 'map', 'keyType': 'string', 'valueType': MetaSchemaValue },
+      skippedRows: 'number',
       terms: { 'type': 'array', 'itemType': { 'type': 'map', 'keyType': 'string', 'valueType': 'any' } },
       whereQuery: 'string',
     };
@@ -218,10 +238,10 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
 export class PreviewPipelineResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.
+   * data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
    * 
    * @example
-   * [{\"type\": \"saturation\", \"value\": 0}, {\"type\": \"load\", \"value\": 0}, {\"type\": \"latency\", \"value\": 1}, {\"type\": \"error\", \"value\": 0}]
+   * [{"status":"200","method":"POST"}]
    */
   data?: { [key: string]: string }[];
   /**

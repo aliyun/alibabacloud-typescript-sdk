@@ -21,10 +21,7 @@ export class ListPipelinesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The type of the pipeline. Valid values:
-   * - PROCESSING: Data processing.
-   * - ORCHESTRATION: Orchestration task.
-   * Default value: PROCESSING.
+   * The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.
    * 
    * @example
    * ORCHESTRATION
@@ -32,7 +29,7 @@ export class ListPipelinesRequest extends $dara.Model {
   pipelineKind?: string;
   /**
    * @remarks
-   * The name of the pipeline for exact match filtering. If you do not specify this parameter, no filtering is applied.
+   * The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.
    * 
    * @example
    * my-pipeline
@@ -40,12 +37,7 @@ export class ListPipelinesRequest extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The schedule status of the pipeline. Valid values:
-   * - None: No schedule.
-   * - Active: Active.
-   * - Paused: Paused.
-   * - Terminated: Terminated.
-   * If you do not specify this parameter, no filtering is applied.
+   * The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.
    * 
    * @example
    * Active
@@ -53,11 +45,7 @@ export class ListPipelinesRequest extends $dara.Model {
   scheduleStatus?: string;
   /**
    * @remarks
-   * The schedule type of the pipeline. Valid values:
-   * - RunOnce: Single execution.
-   * - Scheduled: Periodic scheduling.
-   * - Continuous: Continuous execution driven by trace source signals.
-   * If you do not specify this parameter, no filtering is applied.
+   * The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.
    * 
    * @example
    * RunOnce
@@ -65,7 +53,7 @@ export class ListPipelinesRequest extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * The name of the output dataset for exact match filtering. This matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.
+   * The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.
    * 
    * @example
    * my-dataset

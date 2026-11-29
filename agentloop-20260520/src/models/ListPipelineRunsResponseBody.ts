@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace to which the run belongs.
+   * The name of the AgentSpace where the run is located.
    * 
    * @example
    * my-agent-space
@@ -29,7 +29,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message.
+   * The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
    * 
    * @example
    * Failed to evaluate filter expression in node \"node-1\": column \"score\" does not exist.
@@ -73,7 +73,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   nextRetryTime?: string;
   /**
    * @remarks
-   * The pipeline name.
+   * The name of the pipeline.
    * 
    * @example
    * my-pipeline
@@ -99,7 +99,9 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).
+   * The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
+   * 
+   * For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
    * 
    * @example
    * {"processedRows":1000,"elapsedMs":2500}
@@ -216,7 +218,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
 export class ListPipelineRunsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page specified in the request. This value is echoed in the response.
+   * The maximum number of entries per page specified in the request. This is an echoed value.
    * 
    * @example
    * 50
@@ -245,7 +247,7 @@ export class ListPipelineRunsResponseBody extends $dara.Model {
   runs?: ListPipelineRunsResponseBodyRuns[];
   /**
    * @remarks
-   * The total number of pipeline runs that meet the filtering conditions.
+   * The total number of pipeline runs that meet the filter conditions.
    * 
    * @example
    * 100

@@ -85,7 +85,7 @@ export class GetPipelineRunResponseBodyAsyncNodes extends $dara.Model {
   outputTokens?: number;
   /**
    * @remarks
-   * The total number of records in the stage.
+   * The total number of stage records.
    * 
    * @example
    * 10
@@ -93,7 +93,7 @@ export class GetPipelineRunResponseBodyAsyncNodes extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * Indicates whether the node has been routed to the downstream stage.
+   * Specifies whether the node is routed to the downstream stage.
    * 
    * @example
    * false
@@ -125,7 +125,7 @@ export class GetPipelineRunResponseBodyAsyncNodes extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task version.
+   * The task version number.
    * 
    * @example
    * 1
@@ -513,7 +513,7 @@ export class GetPipelineRunResponseBodyNodeExecutions extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task version.
+   * The task version number.
    * 
    * @example
    * 1
@@ -719,7 +719,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The end time in ISO 8601 UTC format.
+   * The finish time in ISO 8601 UTC format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
    * 
@@ -781,7 +781,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The inline run results. This parameter is returned only when output.inline is set to true during triggering.
+   * The inline run results. This field is returned only when output.inline is set to true during triggering.
    * 
    * @example
    * {"outputRows": 100, "summary": "processed 100 rows, 92 matched", "passed": true}
@@ -823,7 +823,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The frozen task version.
+   * The frozen task version number.
    * 
    * @example
    * 1
