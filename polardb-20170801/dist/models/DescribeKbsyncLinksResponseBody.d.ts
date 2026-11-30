@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The client ID.
+     * The client identifier.
      *
      * @example
      * cli_xxxxxxbe8
@@ -10,7 +10,9 @@ export declare class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
     clientId?: string;
     /**
      * @remarks
-     * The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+     * The creation time.
+     *
+     * The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
      *
      * @example
      * 2026-08-11T09:55:19Z
@@ -42,7 +44,7 @@ export declare class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
     linkId?: string;
     /**
      * @remarks
-     * The name of the link.
+     * The name of the synchronization link.
      *
      * @example
      * testName
@@ -50,12 +52,20 @@ export declare class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
     linkName?: string;
     /**
      * @remarks
-     * The address of the source directory for synchronization.
+     * The address of the synchronization source directory.
      *
      * @example
      * https://example.feishu.cn/wiki/space/xxxxxx
      */
     sourceDir?: string;
+    /**
+     * @remarks
+     * The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.
+     *
+     * @example
+     * DINGTALK_MINUTES
+     */
+    sourceType?: string;
     /**
      * @remarks
      * The synchronization interval. Unit: minutes.
@@ -98,7 +108,7 @@ export declare class DescribeKBSyncLinksResponseBody extends $dara.Model {
     items?: DescribeKBSyncLinksResponseBodyItems[];
     /**
      * @remarks
-     * The page number of the returned page.
+     * The current page number of the returned results.
      *
      * @example
      * 1
@@ -106,7 +116,7 @@ export declare class DescribeKBSyncLinksResponseBody extends $dara.Model {
     pageNumber?: number;
     /**
      * @remarks
-     * The number of records per page in the returned results.
+     * The number of entries per page in the current returned results.
      *
      * @example
      * 30

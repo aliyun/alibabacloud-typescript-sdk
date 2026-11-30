@@ -13,7 +13,9 @@ export class CreateKBSyncLinkResponseBody extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The creation time. The time follows the ISO 8601 standard and uses the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+   * The creation time.
+   * 
+   * The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
    * 
    * @example
    * 2026-08-14T05:58:42Z
@@ -61,7 +63,7 @@ export class CreateKBSyncLinkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.
+   * Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
    * 
    * @example
    * SELECTED
@@ -69,7 +71,7 @@ export class CreateKBSyncLinkResponseBody extends $dara.Model {
   selectionMode?: string;
   /**
    * @remarks
-   * The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.
+   * Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
    */
   selectionRules?: string;
   /**

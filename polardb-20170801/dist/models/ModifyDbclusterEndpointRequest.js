@@ -30,9 +30,11 @@ class ModifyDBClusterEndpointRequest extends $dara.Model {
     static names() {
         return {
             autoAddNewNodes: 'AutoAddNewNodes',
+            clientToken: 'ClientToken',
             DBClusterId: 'DBClusterId',
             DBEndpointDescription: 'DBEndpointDescription',
             DBEndpointId: 'DBEndpointId',
+            dryRun: 'DryRun',
             endpointConfig: 'EndpointConfig',
             nodes: 'Nodes',
             ownerAccount: 'OwnerAccount',
@@ -48,9 +50,11 @@ class ModifyDBClusterEndpointRequest extends $dara.Model {
     static types() {
         return {
             autoAddNewNodes: 'string',
+            clientToken: 'string',
             DBClusterId: 'string',
             DBEndpointDescription: 'string',
             DBEndpointId: 'string',
+            dryRun: 'boolean',
             endpointConfig: 'string',
             nodes: 'string',
             ownerAccount: 'string',

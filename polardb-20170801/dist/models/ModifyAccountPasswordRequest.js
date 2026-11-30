@@ -30,7 +30,9 @@ class ModifyAccountPasswordRequest extends $dara.Model {
     static names() {
         return {
             accountName: 'AccountName',
+            clientToken: 'ClientToken',
             DBClusterId: 'DBClusterId',
+            dryRun: 'DryRun',
             newAccountPassword: 'NewAccountPassword',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
@@ -42,7 +44,9 @@ class ModifyAccountPasswordRequest extends $dara.Model {
     static types() {
         return {
             accountName: 'string',
+            clientToken: 'string',
             DBClusterId: 'string',
+            dryRun: 'boolean',
             newAccountPassword: 'string',
             ownerAccount: 'string',
             ownerId: 'number',

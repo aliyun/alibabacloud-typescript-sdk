@@ -31,8 +31,10 @@ class GrantAccountPrivilegeRequest extends $dara.Model {
         return {
             accountName: 'AccountName',
             accountPrivilege: 'AccountPrivilege',
+            clientToken: 'ClientToken',
             DBClusterId: 'DBClusterId',
             DBName: 'DBName',
+            dryRun: 'DryRun',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
             resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -43,8 +45,10 @@ class GrantAccountPrivilegeRequest extends $dara.Model {
         return {
             accountName: 'string',
             accountPrivilege: 'string',
+            clientToken: 'string',
             DBClusterId: 'string',
             DBName: 'string',
+            dryRun: 'boolean',
             ownerAccount: 'string',
             ownerId: 'number',
             resourceOwnerAccount: 'string',

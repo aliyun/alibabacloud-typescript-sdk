@@ -36,6 +36,7 @@ class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
             linkId: 'LinkId',
             linkName: 'LinkName',
             sourceDir: 'SourceDir',
+            sourceType: 'SourceType',
             syncIntervalMinutes: 'SyncIntervalMinutes',
             syncStatus: 'SyncStatus',
         };
@@ -49,6 +50,7 @@ class DescribeKBSyncLinksResponseBodyItems extends $dara.Model {
             linkId: 'string',
             linkName: 'string',
             sourceDir: 'string',
+            sourceType: 'string',
             syncIntervalMinutes: 'number',
             syncStatus: 'string',
         };

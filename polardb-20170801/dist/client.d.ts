@@ -1220,9 +1220,9 @@ export default class Client extends OpenApi {
      * Creates a database for a PolarDB cluster.
      *
      * @remarks
-     * Before you call this operation, make sure that the following requirements are met:
-     * *   The cluster is in the Running state.
-     * *   The cluster is unlocked.
+     * The cluster must meet the following conditions. Otherwise, the creation fails:
+     * - The cluster is in the Running state.
+     * - The lock mode of the cluster is Normal.
      *
      * @param request - CreateDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1233,9 +1233,9 @@ export default class Client extends OpenApi {
      * Creates a database for a PolarDB cluster.
      *
      * @remarks
-     * Before you call this operation, make sure that the following requirements are met:
-     * *   The cluster is in the Running state.
-     * *   The cluster is unlocked.
+     * The cluster must meet the following conditions. Otherwise, the creation fails:
+     * - The cluster is in the Running state.
+     * - The lock mode of the cluster is Normal.
      *
      * @param request - CreateDatabaseRequest
      * @returns CreateDatabaseResponse
@@ -1388,7 +1388,7 @@ export default class Client extends OpenApi {
      */
     createInspectionTask(request: $_model.CreateInspectionTaskRequest): Promise<$_model.CreateInspectionTaskResponse>;
     /**
-     * Creates a knowledge base synchronization link.
+     * Creates a synchronization link for a knowledge base.
      *
      * @param request - CreateKBSyncLinkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1396,7 +1396,7 @@ export default class Client extends OpenApi {
      */
     createKBSyncLinkWithOptions(request: $_model.CreateKBSyncLinkRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateKBSyncLinkResponse>;
     /**
-     * Creates a knowledge base synchronization link.
+     * Creates a synchronization link for a knowledge base.
      *
      * @param request - CreateKBSyncLinkRequest
      * @returns CreateKBSyncLinkResponse
@@ -2302,8 +2302,8 @@ export default class Client extends OpenApi {
      * Deletes a database from a PolarDB cluster.
      *
      * @remarks
-     * >- The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.
-     * >- The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.
+     * > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
+     * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
      *
      * @param request - DeleteDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2314,8 +2314,8 @@ export default class Client extends OpenApi {
      * Deletes a database from a PolarDB cluster.
      *
      * @remarks
-     * >- The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.
-     * >- The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.
+     * > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
+     * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
      *
      * @param request - DeleteDatabaseRequest
      * @returns DeleteDatabaseResponse
@@ -5100,11 +5100,11 @@ export default class Client extends OpenApi {
      */
     describeKBSyncLinkAttribute(request: $_model.DescribeKBSyncLinkAttributeRequest): Promise<$_model.DescribeKBSyncLinkAttributeResponse>;
     /**
-     * Queries the synchronization links of a knowledge base.
+     * Queries the knowledge base synchronization list.
      *
      * @remarks
      * ## Prerequisites
-     * This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.
+     * This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.
      *
      * @param request - DescribeKBSyncLinksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5112,11 +5112,11 @@ export default class Client extends OpenApi {
      */
     describeKBSyncLinksWithOptions(request: $_model.DescribeKBSyncLinksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeKBSyncLinksResponse>;
     /**
-     * Queries the synchronization links of a knowledge base.
+     * Queries the knowledge base synchronization list.
      *
      * @remarks
      * ## Prerequisites
-     * This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.
+     * This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.
      *
      * @param request - DescribeKBSyncLinksRequest
      * @returns DescribeKBSyncLinksResponse
@@ -6209,6 +6209,35 @@ export default class Client extends OpenApi {
      */
     describeSearchParameters(request: $_model.DescribeSearchParametersRequest): Promise<$_model.DescribeSearchParametersResponse>;
     /**
+     * Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.
+     * - Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.
+     * - Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.
+     * - TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.
+     *
+     * @param request - DescribeSearchServerlessConfRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DescribeSearchServerlessConfResponse
+     */
+    describeSearchServerlessConfWithOptions(request: $_model.DescribeSearchServerlessConfRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSearchServerlessConfResponse>;
+    /**
+     * Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.
+     * - Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.
+     * - Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.
+     * - TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.
+     *
+     * @param request - DescribeSearchServerlessConfRequest
+     * @returns DescribeSearchServerlessConfResponse
+     */
+    describeSearchServerlessConf(request: $_model.DescribeSearchServerlessConfRequest): Promise<$_model.DescribeSearchServerlessConfResponse>;
+    /**
      * Queries the list of shared backup sets.
      *
      * @param request - DescribeSharedBackupsRequest
@@ -6550,6 +6579,31 @@ export default class Client extends OpenApi {
      */
     disablePolarClawPlugin(request: $_model.DisablePolarClawPluginRequest): Promise<$_model.DisablePolarClawPluginResponse>;
     /**
+     * Disables the Serverless capability of the associated Search cluster.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+     * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+     *
+     * @param request - DisableSearchServerlessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DisableSearchServerlessResponse
+     */
+    disableSearchServerlessWithOptions(request: $_model.DisableSearchServerlessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DisableSearchServerlessResponse>;
+    /**
+     * Disables the Serverless capability of the associated Search cluster.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+     * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.
+     *
+     * @param request - DisableSearchServerlessRequest
+     * @returns DisableSearchServerlessResponse
+     */
+    disableSearchServerless(request: $_model.DisableSearchServerlessRequest): Promise<$_model.DisableSearchServerlessResponse>;
+    /**
      * Enables the dataset management service for a cold storage instance.
      *
      * @remarks
@@ -6729,6 +6783,37 @@ export default class Client extends OpenApi {
      */
     enableSQLRateLimitingRules(request: $_model.EnableSQLRateLimitingRulesRequest): Promise<$_model.EnableSQLRateLimitingRulesResponse>;
     /**
+     * Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+     * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
+     * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
+     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
+     *
+     * @param request - EnableSearchServerlessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns EnableSearchServerlessResponse
+     */
+    enableSearchServerlessWithOptions(request: $_model.EnableSearchServerlessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.EnableSearchServerlessResponse>;
+    /**
+     * Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+     * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
+     * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
+     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
+     *
+     * @param request - EnableSearchServerlessRequest
+     * @returns EnableSearchServerlessResponse
+     */
+    enableSearchServerless(request: $_model.EnableSearchServerlessRequest): Promise<$_model.EnableSearchServerlessResponse>;
+    /**
      * Evaluates resource availability.
      *
      * @param request - EvaluateRegionResourceRequest
@@ -6902,18 +6987,14 @@ export default class Client extends OpenApi {
      */
     getPolarClawSkillRegion(request: $_model.GetPolarClawSkillRegionRequest): Promise<$_model.GetPolarClawSkillRegionResponse>;
     /**
-     * Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.
+     * Grants a standard account access to a specified database in a PolarDB cluster.
      *
      * @remarks
-     * > - An account can be authorized to access one or more databases.
-     * >
-     * > - If the specified account already has the access permissions on the specified databases, the operation returns a successful response.
-     * >
-     * > - Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.
-     * >
-     * > - This operation is supported only for PolarDB for MySQL clusters.
-     * >
-     * > - By default, a privileged account for a cluster has all the permissions on the databases in the cluster.
+     * >* An account can be associated with one or more databases.
+     * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
+     * >* The cluster must be in the running state. Otherwise, the operation fails.
+     * >* Only PolarDB for MySQL is supported.
+     * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
      *
      * @param request - GrantAccountPrivilegeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6921,18 +7002,14 @@ export default class Client extends OpenApi {
      */
     grantAccountPrivilegeWithOptions(request: $_model.GrantAccountPrivilegeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GrantAccountPrivilegeResponse>;
     /**
-     * Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.
+     * Grants a standard account access to a specified database in a PolarDB cluster.
      *
      * @remarks
-     * > - An account can be authorized to access one or more databases.
-     * >
-     * > - If the specified account already has the access permissions on the specified databases, the operation returns a successful response.
-     * >
-     * > - Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.
-     * >
-     * > - This operation is supported only for PolarDB for MySQL clusters.
-     * >
-     * > - By default, a privileged account for a cluster has all the permissions on the databases in the cluster.
+     * >* An account can be associated with one or more databases.
+     * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
+     * >* The cluster must be in the running state. Otherwise, the operation fails.
+     * >* Only PolarDB for MySQL is supported.
+     * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
      *
      * @param request - GrantAccountPrivilegeRequest
      * @returns GrantAccountPrivilegeResponse
@@ -7216,7 +7293,7 @@ export default class Client extends OpenApi {
      */
     modifyAccountLockState(request: $_model.ModifyAccountLockStateRequest): Promise<$_model.ModifyAccountLockStateResponse>;
     /**
-     * Changes the password of a database account for a specified PolarDB cluster.
+     * Modifies the password of a PolarDB database account.
      *
      * @param request - ModifyAccountPasswordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7224,7 +7301,7 @@ export default class Client extends OpenApi {
      */
     modifyAccountPasswordWithOptions(request: $_model.ModifyAccountPasswordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyAccountPasswordResponse>;
     /**
-     * Changes the password of a database account for a specified PolarDB cluster.
+     * Modifies the password of a PolarDB database account.
      *
      * @param request - ModifyAccountPasswordRequest
      * @returns ModifyAccountPasswordResponse
@@ -7549,7 +7626,7 @@ export default class Client extends OpenApi {
      */
     modifyDBCluster(request: $_model.ModifyDBClusterRequest): Promise<$_model.ModifyDBClusterResponse>;
     /**
-     * Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
+     * Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
      *
      * @param request - ModifyDBClusterAccessWhitelistRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7557,14 +7634,14 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterAccessWhitelistWithOptions(request: $_model.ModifyDBClusterAccessWhitelistRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDBClusterAccessWhitelistResponse>;
     /**
-     * Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
+     * Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
      *
      * @param request - ModifyDBClusterAccessWhitelistRequest
      * @returns ModifyDBClusterAccessWhitelistResponse
      */
     modifyDBClusterAccessWhitelist(request: $_model.ModifyDBClusterAccessWhitelistRequest): Promise<$_model.ModifyDBClusterAccessWhitelistResponse>;
     /**
-     * Modifies the parameters of a cluster and applies them to specified nodes.
+     * Modifies cluster parameters and applies them to specified nodes.
      *
      * @param request - ModifyDBClusterAndNodesParametersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7572,7 +7649,7 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterAndNodesParametersWithOptions(request: $_model.ModifyDBClusterAndNodesParametersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDBClusterAndNodesParametersResponse>;
     /**
-     * Modifies the parameters of a cluster and applies them to specified nodes.
+     * Modifies cluster parameters and applies them to specified nodes.
      *
      * @param request - ModifyDBClusterAndNodesParametersRequest
      * @returns ModifyDBClusterAndNodesParametersResponse
@@ -7653,7 +7730,7 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterDeletion(request: $_model.ModifyDBClusterDeletionRequest): Promise<$_model.ModifyDBClusterDeletionResponse>;
     /**
-     * Modifies the description of a PolarDB cluster.
+     * Modifies the name of a PolarDB cluster.
      *
      * @param request - ModifyDBClusterDescriptionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7661,7 +7738,7 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterDescriptionWithOptions(request: $_model.ModifyDBClusterDescriptionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDBClusterDescriptionResponse>;
     /**
-     * Modifies the description of a PolarDB cluster.
+     * Modifies the name of a PolarDB cluster.
      *
      * @param request - ModifyDBClusterDescriptionRequest
      * @returns ModifyDBClusterDescriptionResponse
@@ -7683,7 +7760,7 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterDescriptionZonal(request: $_model.ModifyDBClusterDescriptionZonalRequest): Promise<$_model.ModifyDBClusterDescriptionZonalResponse>;
     /**
-     * Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.
+     * Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.
      *
      * @param request - ModifyDBClusterEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7691,7 +7768,7 @@ export default class Client extends OpenApi {
      */
     modifyDBClusterEndpointWithOptions(request: $_model.ModifyDBClusterEndpointRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDBClusterEndpointResponse>;
     /**
-     * Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.
+     * Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.
      *
      * @param request - ModifyDBClusterEndpointRequest
      * @returns ModifyDBClusterEndpointResponse
@@ -8540,6 +8617,39 @@ export default class Client extends OpenApi {
      * @returns ModifySearchParametersResponse
      */
     modifySearchParameters(request: $_model.ModifySearchParametersRequest): Promise<$_model.ModifySearchParametersResponse>;
+    /**
+     * Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+     * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+     * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
+     * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
+     * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+     * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+     * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
+     *
+     * @param request - ModifySearchServerlessConfRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ModifySearchServerlessConfResponse
+     */
+    modifySearchServerlessConfWithOptions(request: $_model.ModifySearchServerlessConfRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifySearchServerlessConfResponse>;
+    /**
+     * Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.
+     *
+     * @remarks
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+     * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.
+     * - Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.
+     * - Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.
+     * - When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+     * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+     * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.
+     *
+     * @param request - ModifySearchServerlessConfRequest
+     * @returns ModifySearchServerlessConfResponse
+     */
+    modifySearchServerlessConf(request: $_model.ModifySearchServerlessConfRequest): Promise<$_model.ModifySearchServerlessConfResponse>;
     /**
      * Modifies the IP address whitelist of a specified PolarDB cluster.
      *

@@ -4,20 +4,20 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * @remarks
      * The advanced backup policies.
      * > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-     * > * This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.
+     * > * This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.
      */
     advancedDataPoliciesShrink?: string;
     /**
      * @remarks
      * The backup frequency. Valid values:
      *
-     * - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-     * - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-     * - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-     * - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+     * - **Normal** (default): Performs standard backup once a day at a specified time.
+     * - **2/24H**: Performs high-frequency backup once every 2 hours.
+     * - **3/24H**: Performs high-frequency backup once every 3 hours.
+     * - **4/24H**: Performs high-frequency backup once every 4 hours.
      *
-     * > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.
-     * > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is automatically set to all days of the week (Monday to Sunday).
+     * > * After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.
+     * > * After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod** parameter is set to all days of the week (Monday to Sunday) by default.
      * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
      *
@@ -28,10 +28,10 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
     /**
      * @remarks
      * The level of the backup policy. Valid values:
-     * * **Normal**: Standard backup.
-     * * **Advanced**: Advanced backup.
+     * * **Normal**: Performs standard backup.
+     * * **Advanced**: Performs advanced backup.
      * > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-     * > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the relevant documentation for advanced backup settings.
+     * > * You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.
      * > * After advanced backup is enabled, you **cannot** roll back to standard backup.
      *
      * @example
@@ -44,9 +44,9 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      *
      * - **ALL**: Long-term retention (LTR) of all backups.
      *
-     * - **LATEST**: Long-term retention (LTR) of the last backup.
+     * - **LATEST**: Long-term retention (LTR) of the latest backup.
      *
-     * - **NONE**: Does not retain any backups.
+     * - **NONE**: Does not retain backups.
      *
      * > Default value: NONE.
      *
@@ -56,9 +56,17 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
     backupRetentionPolicyOnClusterDeletion?: string;
     /**
      * @remarks
+     * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+     *
+     * @example
+     * 123e4567-e89b-12d3-a456-426655440000
+     */
+    clientToken?: string;
+    /**
+     * @remarks
      * The cluster ID.
      *
-     * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in the specified region, including the cluster IDs.
+     * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in a specified region, including the cluster IDs.
      *
      * This parameter is required.
      *
@@ -70,10 +78,10 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * @remarks
      * The backup frequency. Valid values:
      *
-     * - **Normal** (default): Standard backup. Backups are performed once a day at a specified time.
-     * - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
-     * - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
-     * - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+     * - **Normal** (default): Performs standard backup once a day at a specified time.
+     * - **2/24H**: Performs high-frequency backup once every 2 hours.
+     * - **3/24H**: Performs high-frequency backup once every 3 hours.
+     * - **4/24H**: Performs high-frequency backup once every 4 hours.
      *
      * > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
      * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
@@ -94,9 +102,9 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * * **Saturday**: Saturday
      * * **Sunday**: Sunday
      *
-     * > * You must specify at least two days. Separate multiple values with commas (,).
+     * > * You must select at least two days. Separate multiple values with commas (,).
      * > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-     * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+     * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
      *
      * @example
@@ -126,7 +134,7 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
     dataLevel1BackupTime?: string;
     /**
      * @remarks
-     * The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+     * The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
      *
      * @example
@@ -135,13 +143,13 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
     dataLevel2BackupAnotherRegionRegion?: string;
     /**
      * @remarks
-     * The retention epoch of cross-region backup for level-2 backups. Valid values:
+     * The retention epoch for cross-region backup of level-2 backups. Valid values:
      *
-     * - **0**: shutdown the level-2 backup feature.
+     * - **0**: shutdown the cross-region backup feature for level-2 backups.
      *
-     * - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+     * - **30 to 7300**: Specifies the retention epoch for cross-region backup of level-2 backups, in days.
      *
-     * - **-1**: Long-term retention (LTR) of level-2 backups.
+     * - **-1**: Long-term retention (LTR) of cross-region backups of level-2 backups.
      *
      *  > * When a cluster is created, the default value is **0**, which indicates that the cross-region backup feature for level-2 backups is shutdown.
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
@@ -161,9 +169,9 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * * **Saturday**: Saturday
      * * **Sunday**: Sunday
      *
-     * > * You must specify at least two days. Separate multiple values with commas (,).
+     * > * You must select at least two days. Separate multiple values with commas (,).
      * > * This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
-     * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+     * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
      *
      * @example
@@ -176,7 +184,7 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      *
      * - **0**: shutdown the level-2 backup feature.
      *
-     * - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+     * - **30 to 7300**: Specifies the retention epoch of level-2 backups, in days.
      *
      * - **-1**: Long-term retention (LTR) of level-2 backups.
      *
@@ -187,6 +195,13 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * 0
      */
     dataLevel2BackupRetentionPeriod?: string;
+    /**
+     * @remarks
+     * Specifies whether to perform only a dry run. Valid values:
+     * - true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+     * - false (default): Performs the actual operation.
+     */
+    dryRun?: boolean;
     ownerAccount?: string;
     ownerId?: number;
     /**
@@ -200,7 +215,7 @@ export declare class ModifyBackupPolicyShrinkRequest extends $dara.Model {
      * * **Saturday**: Saturday
      * * **Sunday**: Sunday
      *
-     * > * You must specify at least two days. Separate multiple values with commas (,).
+     * > * You must select at least two days. Separate multiple values with commas (,).
      * > * This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
      * > * After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
      *

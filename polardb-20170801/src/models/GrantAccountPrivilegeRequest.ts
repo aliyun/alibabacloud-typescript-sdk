@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GrantAccountPrivilegeRequest extends $dara.Model {
   /**
    * @remarks
-   * The username of the account.
+   * The account name.
    * 
    * This parameter is required.
    * 
@@ -15,19 +15,15 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * The permissions that are granted to the account. Valid values:
+   * The permissions of the account. Valid values: 
    * 
-   * - **ReadWrite**: read and write permissions
+   * * **ReadWrite**: read and write
+   * * **ReadOnly**: read-only
+   * * **DMLOnly**: DML only 
+   * * **DDLOnly**: DDL only
+   * * **ReadIndex**: read-only and index
    * 
-   * - **ReadOnly**: read-only permissions
-   * 
-   * - **DMLOnly**: The account is granted the permissions to execute only DML statements on the database.
-   * 
-   * - **DDLOnly**: The account is granted the permissions to execute only DDL statements on the database.
-   * 
-   * - **ReadIndex**: The account has the read and index permissions on the database.
-   * 
-   * > The number of **AccountPrivilege** values must be the consistent with the number of **DBName** values. Each account permission must correspond to a database name in sequence. For example, you can set **DBName** to `testdb_1,testdb_2` and set **AccountPrivilege** to `ReadWrite,ReadOnly`. In this case, the specified standard account is granted the **read and write** permissions on the **testdb_1** database and the **read** permission on the **testdb_2** database.
+   * > The number of values specified for **AccountPrivilege** must be the same as the number of values specified for **DBName**, and the values must be in the same order. For example, if **DBName** is set to `testdb_1,testdb_2` and **AccountPrivilege** is set to `ReadWrite,ReadOnly`, the target account is granted the **read and write** permissions on the **testdb_1** database and the **read-only** permissions on the **testdb_2** database.
    * 
    * This parameter is required.
    * 
@@ -37,7 +33,15 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
   accountPrivilege?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and you must make sure that the token is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * 
+   * @example
+   * 123e4567-e89b-12d3-a456-426655440000
+   */
+  clientToken?: string;
+  /**
+   * @remarks
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -47,7 +51,7 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The names of the databases that the account can access. You can grant the access permissions on one or more databases to the specified standard account. If you need to specify multiple database names, separate the database names with commas (,).
+   * The name of the database to which you want to grant access. You can grant access to one or more databases at a time. Separate multiple database names with commas (,).
    * 
    * This parameter is required.
    * 
@@ -55,6 +59,11 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
    * testdb_1,testdb_2
    */
   DBName?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform a dry run. true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, an error code is returned. false (default): performs the operation.
+   */
+  dryRun?: boolean;
   ownerAccount?: string;
   ownerId?: number;
   resourceOwnerAccount?: string;
@@ -63,8 +72,10 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
     return {
       accountName: 'AccountName',
       accountPrivilege: 'AccountPrivilege',
+      clientToken: 'ClientToken',
       DBClusterId: 'DBClusterId',
       DBName: 'DBName',
+      dryRun: 'DryRun',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
       resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -76,8 +87,10 @@ export class GrantAccountPrivilegeRequest extends $dara.Model {
     return {
       accountName: 'string',
       accountPrivilege: 'string',
+      clientToken: 'string',
       DBClusterId: 'string',
       DBName: 'string',
+      dryRun: 'boolean',
       ownerAccount: 'string',
       ownerId: 'number',
       resourceOwnerAccount: 'string',

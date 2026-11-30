@@ -29,8 +29,10 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class DeleteDatabaseRequest extends $dara.Model {
     static names() {
         return {
+            clientToken: 'ClientToken',
             DBClusterId: 'DBClusterId',
             DBName: 'DBName',
+            dryRun: 'DryRun',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
             resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -39,8 +41,10 @@ class DeleteDatabaseRequest extends $dara.Model {
     }
     static types() {
         return {
+            clientToken: 'string',
             DBClusterId: 'string',
             DBName: 'string',
+            dryRun: 'boolean',
             ownerAccount: 'string',
             ownerId: 'number',
             resourceOwnerAccount: 'string',

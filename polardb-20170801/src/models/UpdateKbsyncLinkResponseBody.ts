@@ -21,7 +21,7 @@ export class UpdateKBSyncLinkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.
+   * Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.
    * 
    * @example
    * SELECTED
@@ -29,12 +29,12 @@ export class UpdateKBSyncLinkResponseBody extends $dara.Model {
   selectionMode?: string;
   /**
    * @remarks
-   * Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.
+   * Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.
    */
   selectionRules?: string;
   /**
    * @remarks
-   * The scheduled time of the synchronization task.
+   * The schedule time of the synchronization task.
    */
   syncSchedule?: string;
   /**

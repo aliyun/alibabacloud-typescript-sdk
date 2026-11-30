@@ -30,8 +30,10 @@ class DeleteDBClusterRequest extends $dara.Model {
     static names() {
         return {
             backupRetentionPolicyOnClusterDeletion: 'BackupRetentionPolicyOnClusterDeletion',
+            clientToken: 'ClientToken',
             cloudProvider: 'CloudProvider',
             DBClusterId: 'DBClusterId',
+            dryRun: 'DryRun',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
             resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -41,8 +43,10 @@ class DeleteDBClusterRequest extends $dara.Model {
     static types() {
         return {
             backupRetentionPolicyOnClusterDeletion: 'string',
+            clientToken: 'string',
             cloudProvider: 'string',
             DBClusterId: 'string',
+            dryRun: 'boolean',
             ownerAccount: 'string',
             ownerId: 'number',
             resourceOwnerAccount: 'string',

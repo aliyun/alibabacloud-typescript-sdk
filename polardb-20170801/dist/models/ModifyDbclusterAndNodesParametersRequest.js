@@ -30,8 +30,10 @@ class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
     static names() {
         return {
             clearBinlog: 'ClearBinlog',
+            clientToken: 'ClientToken',
             DBClusterId: 'DBClusterId',
             DBNodeIds: 'DBNodeIds',
+            dryRun: 'DryRun',
             fromTimeService: 'FromTimeService',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
@@ -47,8 +49,10 @@ class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
     static types() {
         return {
             clearBinlog: 'boolean',
+            clientToken: 'string',
             DBClusterId: 'string',
             DBNodeIds: 'string',
+            dryRun: 'boolean',
             fromTimeService: 'boolean',
             ownerAccount: 'string',
             ownerId: 'number',

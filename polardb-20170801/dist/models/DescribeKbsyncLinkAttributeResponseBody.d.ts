@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeKBSyncLinkAttributeResponseBodyConfig extends $dara.Model {
     /**
      * @remarks
-     * The validity period of the group member success snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If it is not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If it is not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns a valid value.
+     * The validity period of the successful group member snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns the valid value.
      *
      * @example
      * -1
@@ -10,7 +10,7 @@ export declare class DescribeKBSyncLinkAttributeResponseBodyConfig extends $dara
     chatMemberStaleTtlSeconds?: number;
     /**
      * @remarks
-     * The validity period of the Lark group member success snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.
+     * The validity period of the successful Lark group member snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.
      *
      * @example
      * -1
@@ -18,7 +18,7 @@ export declare class DescribeKBSyncLinkAttributeResponseBodyConfig extends $dara
     feishuChatMemberStaleTtlSeconds?: number;
     /**
      * @remarks
-     * The ID of the DingTalk user who performs the operation. This field is returned only for DINGTALK synchronization links.
+     * The ID of the DingTalk operation user. This field is returned only for DINGTALK synchronization links.
      *
      * @example
      * manager123
@@ -46,12 +46,12 @@ export declare class DescribeKBSyncLinkAttributeResponseBody extends $dara.Model
     clientId?: string;
     /**
      * @remarks
-     * The synchronization configuration whitelist returned by source type. For DINGTALK, UserId can be returned. For FEISHU, FeishuChatMemberStaleTtlSeconds can be returned.
+     * The synchronization configuration whitelist returned by source type. DINGTALK can return UserId, and FEISHU can return FeishuChatMemberStaleTtlSeconds.
      */
     config?: DescribeKBSyncLinkAttributeResponseBodyConfig;
     /**
      * @remarks
-     * The time when the synchronization link was created. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
+     * The creation time of the synchronization link. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
      *
      * @example
      * 2026-09-22T12:00:00Z
@@ -112,6 +112,14 @@ export declare class DescribeKBSyncLinkAttributeResponseBody extends $dara.Model
     selectionRules?: string;
     /**
      * @remarks
+     * Returns a non-sensitive scope JSON only for the AI minutes source, excluding MCP addresses, keys, or other authentication information. The scope can be SPECIFIC, TAG, or ACCESSIBLE, which corresponds to taskUuids, tagIds, or historyStartTime with a time zone. The contentMode can be SUMMARY (default), TRANSCRIPT, or SUMMARY_AND_TRANSCRIPT. The SUMMARY_AND_TRANSCRIPT mode merges the summary and transcript into a single Markdown file.
+     *
+     * @example
+     * {"scope":"TAG","tagIds":["80f11c70-1d15-4f2f-86d4-b294af913262"],"contentMode":"SUMMARY"}
+     */
+    sourceConfig?: string;
+    /**
+     * @remarks
      * The switch for source deletion synchronization.
      *
      * @example
@@ -126,6 +134,14 @@ export declare class DescribeKBSyncLinkAttributeResponseBody extends $dara.Model
      * /documents
      */
     sourceDir?: string;
+    /**
+     * @remarks
+     * The type of the data source. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI minutes.
+     *
+     * @example
+     * DINGTALK_MINUTES
+     */
+    sourceType?: string;
     /**
      * @remarks
      * The automatic synchronization interval, in minutes.

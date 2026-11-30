@@ -62,8 +62,10 @@ class DescribeKBSyncLinkAttributeResponseBody extends $dara.Model {
             requestId: 'RequestId',
             selectionMode: 'SelectionMode',
             selectionRules: 'SelectionRules',
+            sourceConfig: 'SourceConfig',
             sourceDeleteSyncEnabled: 'SourceDeleteSyncEnabled',
             sourceDir: 'SourceDir',
+            sourceType: 'SourceType',
             syncIntervalMinutes: 'SyncIntervalMinutes',
             syncStatus: 'SyncStatus',
         };
@@ -80,8 +82,10 @@ class DescribeKBSyncLinkAttributeResponseBody extends $dara.Model {
             requestId: 'string',
             selectionMode: 'string',
             selectionRules: 'string',
+            sourceConfig: 'string',
             sourceDeleteSyncEnabled: 'boolean',
             sourceDir: 'string',
+            sourceType: 'string',
             syncIntervalMinutes: 'number',
             syncStatus: 'string',
         };

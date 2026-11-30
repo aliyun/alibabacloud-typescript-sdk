@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to clear binlogs. This parameter takes effect only when binlogs are disabled.
+   * Specifies whether to clear binary logs. This parameter takes effect only when binary logs are disabled.
    * 
    * @example
    * false
@@ -13,7 +13,15 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   clearBinlog?: boolean;
   /**
    * @remarks
-   * The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to check the current status. Usage notes: The DBClusterStatus of the cluster must be Running. You can call the DescribeDBClusters operation to verify the status.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. The token can be up to 64 characters in length.
+   * 
+   * @example
+   * 123e4567-e89b-12d3-a456-426655440000
+   */
+  clientToken?: string;
+  /**
+   * @remarks
+   * The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to verify the status.
    * 
    * This parameter is required.
    * 
@@ -23,7 +31,7 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The node IDs. You can set this parameter to modify the parameters of the cluster and the specified nodes. Separate multiple node IDs with commas (,).
+   * The node IDs. You can set this parameter to modify the cluster parameters and the parameters of specified nodes. Separate multiple node IDs with commas (,).
    * 
    * > If this parameter is left empty, only the cluster parameters are modified.
    * 
@@ -33,11 +41,18 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   DBNodeIds?: string;
   /**
    * @remarks
+   * Specifies whether to perform a dry run. Valid values:
+   * - **true**: performs a dry run only. The system checks the request without making actual changes. If the dry run succeeds, the DryRunOperation error code is returned. If the dry run fails, an error code is returned.
+   * - **false**: performs actual operations. This is the default value.
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * Specifies whether to execute the parameter modification and cluster restart immediately or at a scheduled time. Valid values:
    * 
-   * - **false**: The task is executed at a scheduled time. This is the default value.
+   * - **false**: executes the task at a scheduled time. This is the default value.
    * 
-   * - **true**: The task is executed immediately.
+   * - **true**: executes the task immediately.
    * 
    * @example
    * false
@@ -63,9 +78,9 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   parameters?: string;
   /**
    * @remarks
-   * The latest time to start the scheduled task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format and in UTC.
-   * > * The latest time must be at least 30 minutes later than the start time.
-   * > * If `PlannedStartTime` is specified but this parameter is not, the latest start time defaults to 30 minutes after the start time. For example, if `PlannedStartTime` is set to `2021-01-14T09:00:00Z` and this parameter is left empty, the task will start no later than `2021-01-14T09:30:00Z`.
+   * The latest time to start the scheduled task. The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+   * > * The latest time must be at least 30 minutes later than the earliest start time.
+   * > * If PlannedStartTime is specified but this parameter is left empty, the latest start time defaults to 30 minutes after the earliest start time. For example, if PlannedStartTime is set to `2021-01-14T09:00:00Z` and this parameter is left empty, the task starts no later than `2021-01-14T09:30:00Z`.
    * 
    * @example
    * 2021-01-14T09:30:00Z
@@ -73,7 +88,7 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   plannedEndTime?: string;
   /**
    * @remarks
-   * The earliest time to start the scheduled task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format and in UTC.
+   * The earliest time to start the scheduled task. The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
    * > * The start time must be within the next 24 hours. For example, if the current time is `2021-01-14T09:00:00Z`, the allowed start time ranges from `2021-01-14T09:00:00Z` to `2021-01-15T09:00:00Z`.
    * > * If this parameter is left empty, the task is executed immediately by default.
    * 
@@ -94,8 +109,10 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clearBinlog: 'ClearBinlog',
+      clientToken: 'ClientToken',
       DBClusterId: 'DBClusterId',
       DBNodeIds: 'DBNodeIds',
+      dryRun: 'DryRun',
       fromTimeService: 'FromTimeService',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
@@ -112,8 +129,10 @@ export class ModifyDBClusterAndNodesParametersRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clearBinlog: 'boolean',
+      clientToken: 'string',
       DBClusterId: 'string',
       DBNodeIds: 'string',
+      dryRun: 'boolean',
       fromTimeService: 'boolean',
       ownerAccount: 'string',
       ownerId: 'number',

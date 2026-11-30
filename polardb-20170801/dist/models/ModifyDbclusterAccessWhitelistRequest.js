@@ -29,9 +29,11 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ModifyDBClusterAccessWhitelistRequest extends $dara.Model {
     static names() {
         return {
+            clientToken: 'ClientToken',
             DBClusterIPArrayAttribute: 'DBClusterIPArrayAttribute',
             DBClusterIPArrayName: 'DBClusterIPArrayName',
             DBClusterId: 'DBClusterId',
+            dryRun: 'DryRun',
             modifyMode: 'ModifyMode',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
@@ -46,9 +48,11 @@ class ModifyDBClusterAccessWhitelistRequest extends $dara.Model {
     }
     static types() {
         return {
+            clientToken: 'string',
             DBClusterIPArrayAttribute: 'string',
             DBClusterIPArrayName: 'string',
             DBClusterId: 'string',
+            dryRun: 'boolean',
             modifyMode: 'string',
             ownerAccount: 'string',
             ownerId: 'number',

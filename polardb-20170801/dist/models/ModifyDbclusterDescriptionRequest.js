@@ -29,8 +29,10 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ModifyDBClusterDescriptionRequest extends $dara.Model {
     static names() {
         return {
+            clientToken: 'ClientToken',
             DBClusterDescription: 'DBClusterDescription',
             DBClusterId: 'DBClusterId',
+            dryRun: 'DryRun',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
             resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -39,8 +41,10 @@ class ModifyDBClusterDescriptionRequest extends $dara.Model {
     }
     static types() {
         return {
+            clientToken: 'string',
             DBClusterDescription: 'string',
             DBClusterId: 'string',
+            dryRun: 'boolean',
             ownerAccount: 'string',
             ownerId: 'number',
             resourceOwnerAccount: 'string',

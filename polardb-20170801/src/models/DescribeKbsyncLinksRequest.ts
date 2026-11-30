@@ -23,7 +23,7 @@ export class DescribeKBSyncLinksRequest extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The page number of the query results. Default value: 1.
+   * The page number of the query result. Default value: 1.
    * 
    * @example
    * 1
