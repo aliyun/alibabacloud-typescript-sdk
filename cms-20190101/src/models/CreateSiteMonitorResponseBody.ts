@@ -144,7 +144,9 @@ export class CreateSiteMonitorResponseBodyData extends $dara.Model {
 export class CreateSiteMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 indicates success.
+   * The status code.
+   * 
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -153,7 +155,7 @@ export class CreateSiteMonitorResponseBody extends $dara.Model {
   createResultList?: CreateSiteMonitorResponseBodyCreateResultList;
   /**
    * @remarks
-   * The details of the monitoring task result.
+   * The result details of the monitoring task.
    */
   data?: CreateSiteMonitorResponseBodyData;
   /**
@@ -174,11 +176,11 @@ export class CreateSiteMonitorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
+   * - true: The operation was successful.
    * 
-   * - false: The operation fails.
+   * - false: The operation failed.
    * 
    * @example
    * true

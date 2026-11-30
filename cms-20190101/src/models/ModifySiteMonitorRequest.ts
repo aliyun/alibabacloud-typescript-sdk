@@ -13,7 +13,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html) operation to query the alert rule ID.
+   * The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
    * 
    * @example
    * 49f7c317-7645-4cc9-94fd-ea42e122****
@@ -21,12 +21,20 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   alertIds?: string;
   /**
    * @remarks
-   * The custom probing schedule. You can select a specific time period from Monday to Sunday for probing.
+   * The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
    * 
    * @example
    * {"start_hour":0,"end_hour":24, "days":[0], "time_zone":"Local"}
    */
   customSchedule?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform only a dry run. Valid values:
+   * - true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.
+   * - false: Performs the actual operation.
+   * Default value: false.
+   */
+  dryRun?: boolean;
   /**
    * @remarks
    * The monitoring frequency. Valid values: 1, 5, and 15. Unit: minutes. Default value: 1.
@@ -47,9 +55,9 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   intervalUnit?: string;
   /**
    * @remarks
-   * The probe information. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`. The `city` values correspond to Beijing, Hangzhou, and Qingdao.
+   * The probe information. The value is a JSON array. Example: `[{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]`. The `city` values correspond to Beijing, Hangzhou, and Qingdao, respectively.
    * 
-   * > You can call the [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html) operation to obtain the detection point information. If this parameter is left empty, the system randomly selects three detection points.
+   * > You can call the DescribeSiteMonitorISPCityList operation to obtain the detection point information. For more information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html). If this parameter is left empty, the system randomly selects three detection points.
    * 
    * @example
    * [{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]
@@ -87,6 +95,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
       address: 'Address',
       alertIds: 'AlertIds',
       customSchedule: 'CustomSchedule',
+      dryRun: 'DryRun',
       interval: 'Interval',
       intervalUnit: 'IntervalUnit',
       ispCities: 'IspCities',
@@ -102,6 +111,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
       address: 'string',
       alertIds: 'string',
       customSchedule: 'string',
+      dryRun: 'boolean',
       interval: 'string',
       intervalUnit: 'string',
       ispCities: 'string',

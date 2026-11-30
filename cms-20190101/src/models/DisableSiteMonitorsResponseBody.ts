@@ -37,7 +37,7 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > The value 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of detection point records affected by the site monitoring task.
+   * The number of detection point records affected by the site monitoring tasks.
    */
   data?: DisableSiteMonitorsResponseBodyData;
   /**
@@ -66,11 +66,11 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: Successful.
    * 
-   * - false: The operation failed.
+   * - false: Failed.
    * 
    * @example
    * true

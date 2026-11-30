@@ -109,7 +109,7 @@ export class DescribeHybridMonitorNamespaceListResponseBodyDescribeHybridMonitor
    * - dimension: the resources of the Alibaba Cloud service that can be queried in Hybrid Cloud Monitoring. If this parameter is empty, all resources are monitored.
    * 
    * @example
-   * products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \\"\\"
+   * products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \"\"
    */
   YAMLConfig?: string;
   static names(): { [key: string]: string } {

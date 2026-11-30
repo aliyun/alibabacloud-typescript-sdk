@@ -21,7 +21,7 @@ export class PutEventRuleRequestEventPattern extends $dara.Model {
    * 
    * - Maintenance: O&M.
    * 
-   * - \\*: unlimited.
+   * - \*: unlimited.
    * 
    * @example
    * Exception
@@ -37,7 +37,7 @@ export class PutEventRuleRequestEventPattern extends $dara.Model {
    * 
    * - INFO: information.
    * 
-   * - \\*: all levels.
+   * - \*: all levels.
    * 
    * @example
    * CRITICAL

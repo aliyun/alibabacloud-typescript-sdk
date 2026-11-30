@@ -31,12 +31,20 @@ export class CreateSiteMonitorRequest extends $dara.Model {
   alertIds?: string;
   /**
    * @remarks
-   * The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+   * The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.
    * 
    * @example
    * {"start_hour":0,"end_hour":24, "days":[0], "time_zone":"Local"}
    */
   customSchedule?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform only a dry run. Valid values:
+   * - true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.
+   * - false: performs the actual operation.
+   * Default value: false.
+   */
+  dryRun?: boolean;
   /**
    * @remarks
    * The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.
@@ -74,7 +82,7 @@ export class CreateSiteMonitorRequest extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.
+   * The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.
    * 
    * This parameter is required.
    * 
@@ -96,6 +104,7 @@ export class CreateSiteMonitorRequest extends $dara.Model {
       agentGroup: 'AgentGroup',
       alertIds: 'AlertIds',
       customSchedule: 'CustomSchedule',
+      dryRun: 'DryRun',
       interval: 'Interval',
       ispCities: 'IspCities',
       optionsJson: 'OptionsJson',
@@ -112,6 +121,7 @@ export class CreateSiteMonitorRequest extends $dara.Model {
       agentGroup: 'string',
       alertIds: 'string',
       customSchedule: 'string',
+      dryRun: 'boolean',
       interval: 'string',
       ispCities: 'string',
       optionsJson: 'string',

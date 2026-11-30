@@ -176,7 +176,7 @@ export class DescribeLogMonitorAttributeResponseBodyLogMonitor extends $dara.Mod
   groupId?: number;
   /**
    * @remarks
-   * The dimension based on which log data is aggregated. This parameter is equivalent to the \\`GROUP BY\\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
+   * The dimension based on which log data is aggregated. This parameter is equivalent to the \`GROUP BY\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
    */
   groupbys?: string[];
   /**
@@ -234,14 +234,14 @@ export class DescribeLogMonitorAttributeResponseBodyLogMonitor extends $dara.Mod
   tumblingwindows?: string[];
   /**
    * @remarks
-   * The filter conditions. This parameter is used with \\`ValueFilterRelation\\`. This parameter is equivalent to the \\`WHERE\\` clause in an SQL statement.
+   * The filter conditions. This parameter is used with \`ValueFilterRelation\`. This parameter is equivalent to the \`WHERE\` clause in an SQL statement.
    * 
-   * If you do not specify this parameter, all data is processed. For example, if a log contains a \\`Level\\` field and you want to count the number of logs where the value of \\`Level\\` is \\`Error\\`, you can set the aggregation function to \\`count\\` and specify a filter condition where \\`Level\\` equals \\`Error\\`.
+   * If you do not specify this parameter, all data is processed. For example, if a log contains a \`Level\` field and you want to count the number of logs where the value of \`Level\` is \`Error\`, you can set the aggregation function to \`count\` and specify a filter condition where \`Level\` equals \`Error\`.
    */
   valueFilter?: DescribeLogMonitorAttributeResponseBodyLogMonitorValueFilter[];
   /**
    * @remarks
-   * The logical operator for the filter conditions. This parameter is used with \\`ValueFilter\\`. Valid values:
+   * The logical operator for the filter conditions. This parameter is used with \`ValueFilter\`. Valid values:
    * 
    * - and: The logical AND operator.
    * 

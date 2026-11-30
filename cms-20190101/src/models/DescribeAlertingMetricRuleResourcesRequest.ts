@@ -16,7 +16,7 @@ export class DescribeAlertingMetricRuleResourcesRequest extends $dara.Model {
    * The dimension map used to query monitoring data of a specified resource.
    * 
    * @example
-   * {\\"userId\\":\\"120886317861****\\",\\"region\\":\\"cn-huhehaote\\",\\"queue\\":\\"test-0128\\"}
+   * {\"userId\":\"120886317861****\",\"region\":\"cn-huhehaote\",\"queue\":\"test-0128\"}
    */
   dimensions?: string;
   /**

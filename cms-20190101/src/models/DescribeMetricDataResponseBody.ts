@@ -26,7 +26,7 @@ export class DescribeMetricDataResponseBody extends $dara.Model {
    * - `Minimum`, `Average`, and `Maximum`: the aggregation methods.
    * 
    * @example
-   * [{\\"timestamp\\":1618368900000,\\"Average\\":95.8291666666667,\\"Minimum\\":65.48,\\"Maximum\\":100.0},{\\"timestamp\\":1618368960000,\\"Average\\":95.8683333333333,\\"Minimum\\":67.84,\\"Maximum\\":100.0}]
+   * [{\"timestamp\":1618368900000,\"Average\":95.8291666666667,\"Minimum\":65.48,\"Maximum\":100.0},{\"timestamp\":1618368960000,\"Average\":95.8683333333333,\"Minimum\":67.84,\"Maximum\":100.0}]
    */
   datapoints?: string;
   /**
