@@ -13,7 +13,7 @@ export class VideoGenerationResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The metering and usage information.
+   * The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.
    * 
    * @example
    * {"ProcessedVideoDurationSeconds":10}
@@ -48,7 +48,7 @@ export class VideoGenerationResponseBodyData extends $dara.Model {
 export class VideoGenerationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. This parameter is not returned for successful calls. A value of success indicates a successful call, and a value of failed indicates a failed call.
+   * The response code. A value of success indicates that the call is successful, and a value of failed indicates that the call fails.
    * 
    * @example
    * success
@@ -61,7 +61,7 @@ export class VideoGenerationResponseBody extends $dara.Model {
   data?: VideoGenerationResponseBodyData;
   /**
    * @remarks
-   * The return message. This parameter is not returned for successful calls. An error message is returned when the call fails.
+   * The returned message. An error message is returned when the call fails.
    * 
    * @example
    * Success

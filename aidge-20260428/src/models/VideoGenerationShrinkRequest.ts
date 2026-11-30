@@ -12,7 +12,7 @@ export class VideoGenerationShrinkRequest extends $dara.Model {
   inputShrink?: string;
   /**
    * @remarks
-   * The intent parameters. Currently unavailable.
+   * The intent parameters. This parameter is currently unavailable.
    */
   intentShrink?: string;
   /**

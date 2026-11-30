@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GeneralImageGenerationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asynchronous task used to query the result by calling QueryAsyncTaskResult.
+   * The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.
    * 
    * @example
    * task_778fa8bd21804828a5d147050e30edac
@@ -43,7 +43,7 @@ export class GeneralImageGenerationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The asynchronous task submission result.
+   * The submission result of the asynchronous task.
    * 
    * @example
    * []
@@ -59,7 +59,7 @@ export class GeneralImageGenerationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. It is used to identify a unique request.
+   * The request ID, which is used to identify a unique request call.
    * 
    * @example
    * E1AD60F1-BAC7-546B-9533-E7AD02B16E3F
