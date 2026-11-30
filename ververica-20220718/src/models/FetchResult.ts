@@ -4,8 +4,26 @@ import { TableResult } from "./TableResult";
 
 
 export class FetchResult extends $dara.Model {
+  /**
+   * @remarks
+   * The message returned when retrieving the query result.
+   * 
+   * @example
+   * 查询结果获取成功。
+   */
   resultMessage?: string;
+  /**
+   * @remarks
+   * The type of the query result.
+   * 
+   * @example
+   * RESULT_TYPE_FINISHED
+   */
   resultType?: string;
+  /**
+   * @remarks
+   * The list of result tables in the query result.
+   */
   tableResults?: TableResult[];
   static names(): { [key: string]: string } {
     return {

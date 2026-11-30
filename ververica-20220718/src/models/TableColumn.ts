@@ -12,6 +12,13 @@ export class TableColumn extends $dara.Model {
    * “”
    */
   expression?: string;
+  /**
+   * @remarks
+   * The logical data type of the column.
+   * 
+   * @example
+   * VARCHAR(20)
+   */
   logicalType?: string;
   /**
    * @remarks
@@ -30,7 +37,7 @@ export class TableColumn extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the column can have a null value.
+   * Indicates whether the column is nullable.
    * 
    * @example
    * true
@@ -38,7 +45,7 @@ export class TableColumn extends $dara.Model {
   nullable?: boolean;
   /**
    * @remarks
-   * The data type of the column.
+   * The field type.
    * 
    * @example
    * string

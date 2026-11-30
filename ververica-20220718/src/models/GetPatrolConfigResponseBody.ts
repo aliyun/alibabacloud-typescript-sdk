@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetPatrolConfigResponseBodyDataScopeConfig extends $dara.Model {
   /**
    * @remarks
-   * The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
+   * The list of deployment IDs. This parameter is valid only when the scopeType parameter is set to DEPLOYMENTS.
    */
   deploymentIds?: string[];
   /**
    * @remarks
-   * The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+   * The tag mapping. This parameter is valid only when the scopeType parameter is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {
@@ -45,7 +48,7 @@ export class GetPatrolConfigResponseBodyDataScopeConfig extends $dara.Model {
 export class GetPatrolConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The configuration creation time, in milliseconds (UNIX timestamp).
+   * The time when the configuration was created. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1756200000000
@@ -53,7 +56,7 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   configCreatedAt?: number;
   /**
    * @remarks
-   * The configuration update time, in milliseconds (UNIX timestamp).
+   * The time when the configuration was updated. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1756250000000
@@ -61,7 +64,7 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   configUpdatedAt?: number;
   /**
    * @remarks
-   * The cron expression that defines the inspection scheduling time.
+   * The cron expression that defines the inspection schedule.
    * 
    * @example
    * 0 2 * * *
@@ -69,7 +72,7 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * Indicates whether inspection is enabled.
+   * Indicates whether the inspection is enabled.
    * 
    * @example
    * true
@@ -77,7 +80,7 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The namespace.
+   * The project name.
    * 
    * @example
    * default-namespace
@@ -85,7 +88,7 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The next inspection time, in milliseconds (UNIX timestamp).
+   * The next inspection time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1756260000000
@@ -99,9 +102,9 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The inspection scope type. Valid values:
-   * - ALL: inspects all deployments.
-   * - TAGS: filters deployments by tag.
-   * - DEPLOYMENTS: inspects specified deployments.
+   * - ALL: Inspects all deployments.
+   * - TAGS: Filters deployments by tag.
+   * - DEPLOYMENTS: Inspects specified deployments.
    * 
    * @example
    * ALL
@@ -168,12 +171,12 @@ export class GetPatrolConfigResponseBodyData extends $dara.Model {
 export class GetPatrolConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The inspection configuration response data.
+   * The inspection configuration data.
    */
   data?: GetPatrolConfigResponseBodyData;
   /**
    * @remarks
-   * The error code. This field is not empty when success is false. This field is empty when success is true.
+   * The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
    * 
    * @example
    * ""
@@ -181,7 +184,7 @@ export class GetPatrolConfigResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This field is not empty when success is false. This field is empty when success is true.
+   * The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
    * 
    * @example
    * ""
@@ -189,7 +192,7 @@ export class GetPatrolConfigResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200. Use the success field to determine whether the request was successful.
+   * The HTTP status code. The value is fixed to 200. The success parameter indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -205,7 +208,7 @@ export class GetPatrolConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

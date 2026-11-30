@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetLatestJobStartLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * If the value of success was false, the latest logs of the deployment were returned. If the value of success was true, a null value was returned.
+   * The latest job run log. This parameter is not empty when success is true, and is empty when success is false.
    * 
    * @example
-   * "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
+   * "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
    */
   data?: string;
   /**
    * @remarks
-   * If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class GetLatestJobStartLogResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -29,7 +29,7 @@ export class GetLatestJobStartLogResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200.
+   * The business status code, which is always 200.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class GetLatestJobStartLogResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

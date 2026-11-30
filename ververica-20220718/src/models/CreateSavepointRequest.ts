@@ -15,19 +15,19 @@ export class CreateSavepointRequest extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * The description of the savepoint.
+   * The description of the job snapshot.
    * 
    * @example
-   * Job snapshot description
+   * Retained for version upgrade
    */
   description?: string;
   /**
    * @remarks
    * Specifies whether to use the native format mode. Valid values:
    * 
-   * - true: The native format mode is used.
+   * - true: Use.
    * 
-   * - false: The native format mode is not used.
+   * - false: Do not use.
    * 
    * @example
    * true

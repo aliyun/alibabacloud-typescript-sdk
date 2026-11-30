@@ -4,19 +4,26 @@ import { Job } from "./Job";
 
 
 export class ListJobsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details of the access denial. This parameter is returned only when the user does not have the required permissions.
+   * 
+   * @example
+   * ""
+   */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * - An array of job instances for a successful request (when `success` is `true`).
+   * - If success is true, the information of all instances that meet the conditions is returned.
    * 
-   * - An empty array for a failed request (when `success` is `false`).
+   * - If success is false, null is returned.
    */
   data?: Job[];
   /**
    * @remarks
-   * - The error code for a failed request (when `success` is `false`).
-   * 
-   * - An empty string if the request is successful (when `success` is `true`).
+   * - If success is false, the error code is returned.
+   *  
+   * - If success is true, null is returned.
    * 
    * @example
    * ""
@@ -24,9 +31,9 @@ export class ListJobsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - The error message for a failed request (when `success` is `false`).
+   * - If success is false, the error message is returned.
    * 
-   * - An empty string if the request is successful (when `success` is `true`).
+   * - If success is true, null is returned.
    * 
    * @example
    * ""
@@ -34,7 +41,7 @@ export class ListJobsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * A fixed value of 200.
+   * The HTTP status code. Fixed value: 200.
    * 
    * @example
    * 200
@@ -42,7 +49,7 @@ export class ListJobsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The page number of the returned results.
+   * The page number.
    * 
    * @example
    * 1
@@ -50,7 +57,7 @@ export class ListJobsResponseBody extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -58,7 +65,7 @@ export class ListJobsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -66,7 +73,7 @@ export class ListJobsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -74,7 +81,7 @@ export class ListJobsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 1

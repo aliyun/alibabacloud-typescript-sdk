@@ -62,6 +62,9 @@ export class DeploymentDraft extends $dara.Model {
   /**
    * @remarks
    * Key-value pairs to apply as labels.
+   * 
+   * @example
+   * {"environment":"production"}
    */
   labels?: { [key: string]: any };
   /**

@@ -6,14 +6,14 @@ import { LineageInfo } from "./LineageInfo";
 export class GetLineageInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The lineage information.
+   * The details of the lineage information.
    */
   data?: LineageInfo;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - When success is false, returns the business error code.
+   *  
+   * - When success is true, returns an empty value.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class GetLineageInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - When success is false, returns the business error message.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - When success is true, returns an empty value.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class GetLineageInfoResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code, which is always 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetLineageInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

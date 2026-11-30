@@ -6,7 +6,7 @@ import { Deployment } from "./Deployment";
 export class UpdateDeploymentRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the deployment that you want to update.
+   * The job content to update.
    * 
    * This parameter is required.
    */

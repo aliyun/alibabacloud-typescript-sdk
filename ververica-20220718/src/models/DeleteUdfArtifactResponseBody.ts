@@ -6,14 +6,14 @@ import { DeleteUdfArtifactResult } from "./DeleteUdfArtifactResult";
 export class DeleteUdfArtifactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of deleting the user-defined function file.
+   * The result of deleting the custom function file.
    */
   data?: DeleteUdfArtifactResult;
   /**
    * @remarks
-   * - If success is false, an error code is returned.
-   * 
-   * - If success is true, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class DeleteUdfArtifactResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If success is false, an error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If success is true, this parameter is empty.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class DeleteUdfArtifactResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is returned. Use the success parameter to check if the request was successful.
+   * The business status code, which is always 200. The success field indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class DeleteUdfArtifactResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

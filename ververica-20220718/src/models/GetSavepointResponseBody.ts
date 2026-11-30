@@ -6,16 +6,16 @@ import { Savepoint } from "./Savepoint";
 export class GetSavepointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, the savepoint information was returned.
+   * - If success is true, the savepoint or system checkpoint information is returned.
    * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is false, an empty value is returned.
    */
   data?: Savepoint;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, a business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -23,9 +23,9 @@ export class GetSavepointResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, a business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -33,7 +33,7 @@ export class GetSavepointResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The fixed value 200.
    * 
    * @example
    * 200
@@ -49,7 +49,7 @@ export class GetSavepointResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request succeeded.
    * 
    * @example
    * true

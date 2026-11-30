@@ -13,7 +13,7 @@ export class ListSavepointsRequest extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * The job ID. This parameter is optional.
+   * The instance ID. This parameter is optional.
    * 
    * @example
    * 99a8fc49-e090-430a-85d8-3ee8c79c****
@@ -29,7 +29,7 @@ export class ListSavepointsRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100. Default value: 10.
+   * The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
    * 
    * @example
    * 10

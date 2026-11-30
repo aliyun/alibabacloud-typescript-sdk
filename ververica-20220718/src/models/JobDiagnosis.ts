@@ -20,10 +20,17 @@ export class JobDiagnosis extends $dara.Model {
    * 1740389560871
    */
   diagnoseTime?: number;
+  /**
+   * @remarks
+   * The health score. Valid values: 0 to 100 when not null.
+   * 
+   * @example
+   * 100
+   */
   healthScore?: number;
   /**
    * @remarks
-   * The namespace.
+   * The project namespace.
    * 
    * @example
    * default-namespace-*****

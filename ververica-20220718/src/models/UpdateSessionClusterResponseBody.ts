@@ -6,12 +6,12 @@ import { SessionCluster } from "./SessionCluster";
 export class UpdateSessionClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data structure of the updated session cluster.
+   * The data structure representing the session cluster to be updated.
    */
   data?: SessionCluster;
   /**
    * @remarks
-   * The error code returned if the request fails. This parameter is empty if the request is successful.
+   * The business error code. This parameter is not empty when success is set to false, and is empty when success is set to true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class UpdateSessionClusterResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails. This parameter is empty if the request is successful.
+   * The business error message. This parameter is not empty when success is set to false, and is empty when success is set to true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class UpdateSessionClusterResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine if the request was successful.
+   * The business status code, which is always 200. The success field indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class UpdateSessionClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

@@ -6,34 +6,40 @@ import { Deployment } from "./Deployment";
 export class CreateDeploymentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, the deployment that you created was returned.
+   * The response data.
    * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is true, the created job information is returned.
+   * 
+   * - If success is false, an empty value is returned.
    */
   data?: Deployment;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
+   * The error code.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error code is returned.
+   * 
+   * - If success is true, an empty value is returned.
    * 
    * @example
-   * ""
+   * "400"
    */
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * The error message.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error message is returned.
+   * 
+   * - If success is true, an empty value is returned.
    * 
    * @example
-   * ""
+   * "password wrong"
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The business status code, which is fixed to 200. The success field indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -49,7 +55,7 @@ export class CreateDeploymentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

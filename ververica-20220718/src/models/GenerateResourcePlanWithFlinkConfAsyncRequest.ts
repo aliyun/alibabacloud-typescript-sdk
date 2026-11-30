@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateResourcePlanWithFlinkConfAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The Flink configuration that is used to generate a resource plan.
+   * The Flink configuration required to generate the resource plan.
    */
   body?: { [key: string]: any };
   static names(): { [key: string]: string } {

@@ -6,14 +6,14 @@ import { Lock } from "./Lock";
 export class GetDeploymentDraftLockResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the edit lock.
+   * The data structure of the edit lock.
    */
   data?: Lock;
   /**
    * @remarks
-   * - An error code is returned if the request fails.
-   * 
-   * - This parameter is empty if the request succeeds.
+   * - If the value of the success parameter is false, an error code is returned.
+   *  
+   * - If the value of the success parameter is true, null is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class GetDeploymentDraftLockResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - An error message is returned if the request fails.
+   * - If the value of the success parameter is false, an error message is returned.
    * 
-   * - This parameter is empty if the request succeeds.
+   * - If the value of the success parameter is true, null is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class GetDeploymentDraftLockResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value other than 200 indicates that the request failed.
+   * The business status code. If the value is not empty and is not 200, the request fails.
    * 
    * @example
    * 200
@@ -39,7 +39,7 @@ export class GetDeploymentDraftLockResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -47,7 +47,7 @@ export class GetDeploymentDraftLockResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

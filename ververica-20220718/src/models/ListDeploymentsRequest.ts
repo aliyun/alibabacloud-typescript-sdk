@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDeploymentsRequest extends $dara.Model {
   /**
    * @remarks
-   * Creator UID.
+   * The UID of the creator.
    * 
    * @example
    * 183899668*******
@@ -13,7 +13,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * Deployment execution mode.
+   * The execution mode of the deployment.
    * 
    * @example
    * STREAMING
@@ -21,7 +21,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   executionMode?: string;
   /**
    * @remarks
-   * Label name.
+   * The label name.
    * 
    * @example
    * key
@@ -29,7 +29,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   labelKey?: string;
   /**
    * @remarks
-   * Tag values. Multiple values are separated by semicolons.
+   * The label values. Separate multiple values with semicolons.
    * 
    * @example
    * value1,value2
@@ -37,7 +37,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   labelValueArray?: string;
   /**
    * @remarks
-   * Modifier UID.
+   * The UID of the modifier.
    * 
    * @example
    * 183899668*******
@@ -45,7 +45,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   modifier?: string;
   /**
    * @remarks
-   * Deployment name.
+   * The deployment name.
    * 
    * @example
    * vvp_ds_0522
@@ -53,7 +53,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.
+   * The index of the requested page. Minimum value: 1. Default value: 1.
    * 
    * @example
    * 1
@@ -61,7 +61,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.
+   * The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.
    * 
    * @example
    * 10
@@ -69,7 +69,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Sorting method. Supports returning data in descending order by creation time or updated time.
+   * The sorting method. Data can be returned in descending order of creation time or modification time.
    * 
    * @example
    * gmt_create
@@ -77,7 +77,7 @@ export class ListDeploymentsRequest extends $dara.Model {
   sortName?: string;
   /**
    * @remarks
-   * The status of the latest job for the deployment.
+   * The latest job status of the deployment.
    * 
    * @example
    * RUNNING

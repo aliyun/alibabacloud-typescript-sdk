@@ -7,12 +7,12 @@ import { SqlExecution } from "./SqlExecution";
 export class SqlExecutionFetchResult extends $dara.Model {
   /**
    * @remarks
-   * The result of the data query language (DQL) statement.
+   * The data results of the SQL query statement.
    */
   dqlResult?: DqlResult;
   /**
    * @remarks
-   * The information about the SQL execution.
+   * The execution information of the SQL script.
    */
   sqlExecution?: SqlExecution;
   static names(): { [key: string]: string } {

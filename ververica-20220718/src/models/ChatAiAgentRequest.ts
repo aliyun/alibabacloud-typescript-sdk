@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChatAiAgentRequestHitlDecisions extends $dara.Model {
   /**
    * @remarks
-   * The approval decision. Valid values: approve and deny.
+   * The approval decision.
    * 
    * @example
    * approve
@@ -13,10 +13,10 @@ export class ChatAiAgentRequestHitlDecisions extends $dara.Model {
   decision?: string;
   /**
    * @remarks
-   * The approval item ID corresponding to the hitlPending event.
+   * The ID of the approval item in the corresponding hitlPending event.
    * 
    * @example
-   * -
+   * hitl-20261109-0001
    */
   hitlId?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class ChatAiAgentRequestHitlDecisions extends $dara.Model {
 export class ChatAiAgentRequestRefsJobs extends $dara.Model {
   /**
    * @remarks
-   * Deployment ID
+   * The deployment job ID.
    * 
    * @example
    * 2a63abb7-7ae7-4902-9970-fe5cff4bd7c1
@@ -53,7 +53,7 @@ export class ChatAiAgentRequestRefsJobs extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * Job ID
+   * The job instance ID.
    * 
    * @example
    * ccb853c3-1d5a-438d-bf98-346815ad875a
@@ -125,17 +125,17 @@ export class ChatAiAgentRequestRefs extends $dara.Model {
 export class ChatAiAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of Human-in-the-Loop (HITL) approval decisions, used to resume a session interrupted by a hitlPending event.
+   * The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.
    */
   hitlDecisions?: ChatAiAgentRequestHitlDecisions[];
   /**
    * @remarks
-   * The resource references, including jobs and skill lists.
+   * The resource references, including the list of jobs and skills.
    */
   refs?: ChatAiAgentRequestRefs;
   /**
    * @remarks
-   * The session ID. If not specified, the server generates one. For multi-turn conversations, pass the same value across requests.
+   * The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.
    * 
    * @example
    * 019F8CC7-EAD3-5E06-B0BF-3A2A0638B3DD-deliverData-20260723102220-VM8X0A5VZQ
@@ -143,7 +143,7 @@ export class ChatAiAgentRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The user natural language input. The value must be 1 to 64,000 characters in length.
+   * The natural language input from the user (1 to 64,000 characters).
    * 
    * @example
    * “”

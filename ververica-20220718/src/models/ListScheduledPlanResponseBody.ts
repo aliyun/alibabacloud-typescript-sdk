@@ -27,7 +27,7 @@ export class ListScheduledPlanResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine if the request was successful.
+   * The HTTP status code. The value is always 200. Use the \`success\` parameter to determine if the request was successful.
    * 
    * @example
    * 200

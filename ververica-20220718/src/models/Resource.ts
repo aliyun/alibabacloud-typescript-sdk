@@ -4,9 +4,15 @@ import { ResourceSpec } from "./ResourceSpec";
 
 
 export class Resource extends $dara.Model {
+  /**
+   * @remarks
+   * The specification configuration of the elastic resource.
+   */
   elasticResource?: ResourceSpec;
   /**
    * @remarks
+   * The fixed resource.
+   * 
    * This parameter is required.
    */
   fixedResource?: ResourceSpec;

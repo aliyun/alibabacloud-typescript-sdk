@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class ScheduledPlanExecutedStatus extends $dara.Model {
   /**
+   * @remarks
+   * The restart type.
+   * 
    * @example
    * HOT_UPDATE
    */
   restartType?: string;
   /**
+   * @remarks
+   * The current status.
+   * 
    * @example
    * UPGRADED
    */

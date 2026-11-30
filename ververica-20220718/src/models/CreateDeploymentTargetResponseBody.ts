@@ -11,7 +11,7 @@ export class CreateDeploymentTargetResponseBody extends $dara.Model {
   data?: DeploymentTarget;
   /**
    * @remarks
-   * The error code. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.
+   * The business error code. This value is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class CreateDeploymentTargetResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.
+   * The business error message. This value is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class CreateDeploymentTargetResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.
+   * The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class CreateDeploymentTargetResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

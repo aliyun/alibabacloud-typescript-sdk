@@ -11,9 +11,9 @@ export class GetDeployDeploymentDraftResultResponseBody extends $dara.Model {
   data?: AsyncDraftDeployResult;
   /**
    * @remarks
-   * - The error code. This parameter is returned when the request fails.
-   * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class GetDeployDeploymentDraftResultResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - The error message. This parameter is returned when the request fails.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class GetDeployDeploymentDraftResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value other than 200 indicates that the request failed.
+   * The business status code. If the value is not empty and is not 200, the business processing failed.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetDeployDeploymentDraftResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

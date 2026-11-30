@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPatrolReportDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The report date in ISO format such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId. This parameter is used to retrieve the latest report for the specified date.
+   * The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.
    * 
    * @example
    * 20260416
@@ -13,7 +13,7 @@ export class GetPatrolReportDetailRequest extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The report ID. Specify either this parameter or date. The reportId parameter takes priority over the date parameter.
+   * The report ID. Specify either this parameter or date. The reportId parameter takes precedence.
    * 
    * @example
    * d72edfd9f3ef475ca310456ecdb09fe8
@@ -21,7 +21,7 @@ export class GetPatrolReportDetailRequest extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The time zone. Used together with the date parameter. Default value: UTC.
+   * The time zone used in conjunction with the date parameter. Default value: UTC.
    * 
    * @example
    * UTC

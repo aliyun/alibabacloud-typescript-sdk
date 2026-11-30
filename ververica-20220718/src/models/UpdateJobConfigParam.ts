@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateJobConfigParam extends $dara.Model {
   /**
    * @remarks
-   * The job parameter configuration.
+   * The job parameter settings.
    * 
    * @example
    * {"table.exec.parallelism：4"}

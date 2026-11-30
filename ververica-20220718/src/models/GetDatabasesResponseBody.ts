@@ -6,12 +6,12 @@ import { Database } from "./Database";
 export class GetDatabasesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of databases that meet the specified conditions when success is true. This value is empty when success is false.
+   * If success is true, a list of databases that meet the conditions is returned. If success is false, an empty value is returned.
    */
   data?: Database[];
   /**
    * @remarks
-   * - If success is false, a business error code is returned.
+   * - If success is false, the business error code is returned.
    *  
    * - If success is true, an empty value is returned.
    * 
@@ -21,7 +21,7 @@ export class GetDatabasesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If success is false, a business error message is returned.
+   * - If success is false, the business error message is returned.
    * 
    * - If success is true, an empty value is returned.
    * 
@@ -31,7 +31,7 @@ export class GetDatabasesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+   * The business status code, which is always 200. The success parameter indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetDatabasesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

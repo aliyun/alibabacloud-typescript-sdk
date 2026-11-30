@@ -6,7 +6,7 @@ import { DraftValidateParams } from "./DraftValidateParams";
 export class ValidateDeploymentDraftAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter object for the job draft.
+   * The job draft parameter object.
    */
   body?: DraftValidateParams;
   static names(): { [key: string]: string } {

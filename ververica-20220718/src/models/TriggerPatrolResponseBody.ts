@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerPatrolResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The generated report ID.
+   * The ID of the generated report.
    * 
    * @example
    * inspection-cf8f8843-64e4-4b45-9500-06790107130f
@@ -45,12 +45,12 @@ export class TriggerPatrolResponseBodyData extends $dara.Model {
 export class TriggerPatrolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data of the triggered inspection.
+   * The response data for the triggered inspection.
    */
   data?: TriggerPatrolResponseBodyData;
   /**
    * @remarks
-   * When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.
+   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -58,7 +58,7 @@ export class TriggerPatrolResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.
+   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -66,7 +66,7 @@ export class TriggerPatrolResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code, which is uniformly 200. Use success to determine whether the business request is successful.
+   * The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200

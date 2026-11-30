@@ -15,7 +15,7 @@ export class ListJobsRequest extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * The page number to return. Minimum value: 1. Default value: 1.
+   * The page number. Minimum value: 1. Default value: 1.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListJobsRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -31,12 +31,19 @@ export class ListJobsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The field to sort the results by.
+   * The sorting rule.
    * 
    * @example
    * gmt_create
    */
   sortName?: string;
+  /**
+   * @remarks
+   * The sort order. Valid values: asc (ascending) and desc (descending).
+   * 
+   * @example
+   * desc
+   */
   sortOrder?: string;
   static names(): { [key: string]: string } {
     return {

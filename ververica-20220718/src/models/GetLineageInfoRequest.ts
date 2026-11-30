@@ -6,7 +6,7 @@ import { GetLineageInfoParams } from "./GetLineageInfoParams";
 export class GetLineageInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters about the lineage information.
+   * The parameter struct for lineage information.
    */
   body?: GetLineageInfoParams;
   static names(): { [key: string]: string } {

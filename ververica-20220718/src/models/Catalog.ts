@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class Catalog extends $dara.Model {
+  /**
+   * @remarks
+   * The catalog extension configuration.
+   * 
+   * @example
+   * {"key":"value"}
+   */
   extensionConf?: { [key: string]: string };
   /**
    * @remarks
@@ -19,6 +26,9 @@ export class Catalog extends $dara.Model {
    * The catalog configuration parameters.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * {"key":"value"}
    */
   properties?: { [key: string]: any };
   static names(): { [key: string]: string } {

@@ -6,7 +6,7 @@ import { DeploymentDraft } from "./DeploymentDraft";
 export class CreateDeploymentDraftRequest extends $dara.Model {
   /**
    * @remarks
-   * The data structure of the job draft.
+   * The data structure for the job draft.
    * 
    * This parameter is required.
    */

@@ -6,17 +6,23 @@ import { Schema } from "./Schema";
 export class TableSchema extends $dara.Model {
   /**
    * @remarks
-   * The ID of the collect sink operator.
+   * The ID of the collection operator corresponding to the result table.
+   * 
+   * @example
+   * 7b9d2965-0716-46d3-b0c2-673e245943a2
    */
   collectSinkOperatorId?: string;
   /**
    * @remarks
-   * The schema of the table.
+   * The structural information of the result table, such as columns and data types.
    */
   schema?: Schema;
   /**
    * @remarks
-   * The name of the table.
+   * The name of the result table.
+   * 
+   * @example
+   * orders
    */
   tableName?: string;
   static names(): { [key: string]: string } {

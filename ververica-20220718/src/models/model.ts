@@ -34,6 +34,7 @@ export { ListEditableNamespaceResponseBodyData } from './ListEditableNamespaceRe
 export { ListPatrolReportsResponseBodyDataItemsScopeConfig } from './ListPatrolReportsResponseBody';
 export { ListPatrolReportsResponseBodyDataItems } from './ListPatrolReportsResponseBody';
 export { ListPatrolReportsResponseBodyData } from './ListPatrolReportsResponseBody';
+export { ListUploadedArtifactsResponseBodyData } from './ListUploadedArtifactsResponseBody';
 export { StopSqlExecutionResponseBodyData } from './StopSqlExecutionResponseBody';
 export { TriggerPatrolRequestScopeConfig } from './TriggerPatrolRequest';
 export { TriggerPatrolResponseBodyData } from './TriggerPatrolResponseBody';
@@ -456,6 +457,10 @@ export { ListScheduledPlanExecutedHistoryResponse } from './ListScheduledPlanExe
 export { ListSessionClustersHeaders } from './ListSessionClustersHeaders';
 export { ListSessionClustersResponseBody } from './ListSessionClustersResponseBody';
 export { ListSessionClustersResponse } from './ListSessionClustersResponse';
+export { ListUploadedArtifactsHeaders } from './ListUploadedArtifactsHeaders';
+export { ListUploadedArtifactsRequest } from './ListUploadedArtifactsRequest';
+export { ListUploadedArtifactsResponseBody } from './ListUploadedArtifactsResponseBody';
+export { ListUploadedArtifactsResponse } from './ListUploadedArtifactsResponse';
 export { ListVariablesHeaders } from './ListVariablesHeaders';
 export { ListVariablesRequest } from './ListVariablesRequest';
 export { ListVariablesResponseBody } from './ListVariablesResponseBody';

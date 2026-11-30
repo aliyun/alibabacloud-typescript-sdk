@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDeploymentDraftResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If \\`success\\` is \\`false\\`, an error code is returned.
-   * 
-   * - If \\`success\\` is \\`true\\`, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -15,9 +15,9 @@ export class DeleteDeploymentDraftResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If \\`success\\` is \\`false\\`, an error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If \\`success\\` is \\`true\\`, this parameter is empty.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -25,7 +25,7 @@ export class DeleteDeploymentDraftResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value other than 200 indicates that the request failed.
+   * Indicates whether the business request is successful. If this value is not empty and is not 200, the business processing fails.
    * 
    * @example
    * 200
@@ -33,7 +33,7 @@ export class DeleteDeploymentDraftResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -41,7 +41,7 @@ export class DeleteDeploymentDraftResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

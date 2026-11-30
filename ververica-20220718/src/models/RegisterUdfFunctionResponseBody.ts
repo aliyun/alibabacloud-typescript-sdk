@@ -6,14 +6,14 @@ import { UdfFunction } from "./UdfFunction";
 export class RegisterUdfFunctionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the UDF.
+   * The user-defined function information.
    */
   data?: UdfFunction;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - The business error code is returned if success is false.
+   *  
+   * - This value is empty if success is true.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class RegisterUdfFunctionResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - The business error message is returned if success is false.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - This value is empty if success is true.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class RegisterUdfFunctionResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class RegisterUdfFunctionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

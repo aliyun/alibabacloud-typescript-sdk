@@ -27,7 +27,7 @@ export class UpdateDeploymentTargetResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to determine whether the request was successful.
+   * The HTTP status code. A value of 200 is always returned. Use the \`success\` parameter to determine whether the request was successful.
    * 
    * @example
    * 200

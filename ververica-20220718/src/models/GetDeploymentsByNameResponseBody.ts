@@ -11,7 +11,7 @@ export class GetDeploymentsByNameResponseBody extends $dara.Model {
   data?: Deployment[];
   /**
    * @remarks
-   * The error code. This is returned only when the request fails.
+   * The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class GetDeploymentsByNameResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This is returned only when the request fails.
+   * The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class GetDeploymentsByNameResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is returned. Use the success parameter to determine whether the request was successful.
+   * The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class GetDeploymentsByNameResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

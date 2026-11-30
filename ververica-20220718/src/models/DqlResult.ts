@@ -5,8 +5,23 @@ import { TableResult } from "./TableResult";
 
 
 export class DqlResult extends $dara.Model {
+  /**
+   * @remarks
+   * The index of the corresponding SQL statement.
+   * 
+   * @example
+   * 0
+   */
   statementIndex?: number;
+  /**
+   * @remarks
+   * The preview submission result.
+   */
   submitPreviewResult?: SubmitPreviewResult;
+  /**
+   * @remarks
+   * The list of table query results.
+   */
   tableResults?: TableResult[];
   static names(): { [key: string]: string } {
     return {

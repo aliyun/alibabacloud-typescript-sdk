@@ -4,28 +4,52 @@ import { BriefResourceSetting } from "./BriefResourceSetting";
 
 
 export class PeriodicSchedulingPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether the one-time trigger is completed.
+   */
   isFinished?: boolean;
   /**
+   * @remarks
+   * The one-time trigger time.
+   * 
    * @example
    * 1723195800000
    */
   onlyOnceTriggerTime?: number;
   /**
+   * @remarks
+   * Indicates whether the one-time trigger has expired.
+   * 
    * @example
    * true
    */
   onlyOnceTriggerTimeIsExpired?: boolean;
   /**
+   * @remarks
+   * The trigger cycle.
+   * 
    * @example
    * DAY
    */
   periodicSchedulingLevel?: string;
+  /**
+   * @remarks
+   * The periodic trigger values.
+   */
   periodicSchedulingValues?: number[];
   /**
+   * @remarks
+   * The periodic trigger time.
+   * 
    * @example
    * 1723199340000
    */
   periodicTriggerTime?: number;
+  /**
+   * @remarks
+   * The job resource settings.
+   */
   resourceSetting?: BriefResourceSetting;
   static names(): { [key: string]: string } {
     return {

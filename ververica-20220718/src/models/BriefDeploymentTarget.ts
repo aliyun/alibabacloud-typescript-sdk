@@ -13,10 +13,12 @@ export class BriefDeploymentTarget extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The name of the queue used for the deployment.
+   * The name.
+   * - perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.
+   * - session type: Use the session cluster name.
    * 
    * @example
-   * vvp-workload
+   * default-queue
    */
   name?: string;
   static names(): { [key: string]: string } {

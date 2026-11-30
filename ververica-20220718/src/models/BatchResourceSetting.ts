@@ -6,7 +6,7 @@ import { BasicResourceSetting } from "./BasicResourceSetting";
 export class BatchResourceSetting extends $dara.Model {
   /**
    * @remarks
-   * The resource parameters in basic mode.
+   * The basic mode resource settings.
    */
   basicResourceSetting?: BasicResourceSetting;
   /**

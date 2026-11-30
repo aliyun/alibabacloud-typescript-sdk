@@ -13,7 +13,7 @@ export class ExecuteSqlStatementResponseBody extends $dara.Model {
    * @remarks
    * - If success is false, a business error code is returned.
    *  
-   * - If success is true, an empty value is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -23,7 +23,7 @@ export class ExecuteSqlStatementResponseBody extends $dara.Model {
    * @remarks
    * - If success is false, a business error message is returned.
    * 
-   * - If success is true, an empty value is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class ExecuteSqlStatementResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+   * The business status code, which is always 200. The success parameter indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class ExecuteSqlStatementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

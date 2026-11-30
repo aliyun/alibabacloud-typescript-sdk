@@ -118,6 +118,9 @@ export class TuningHistory extends $dara.Model {
   /**
    * @remarks
    * The additional annotations.
+   * 
+   * @example
+   * {"k":"v"}
    */
   annotations?: { [key: string]: string };
   /**

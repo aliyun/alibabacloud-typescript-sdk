@@ -4,8 +4,26 @@ import { TableSchema } from "./TableSchema";
 
 
 export class SubmitPreviewResult extends $dara.Model {
+  /**
+   * @remarks
+   * The query ID.
+   * 
+   * @example
+   * query-1
+   */
   queryId?: string;
+  /**
+   * @remarks
+   * session id
+   * 
+   * @example
+   * session-1
+   */
   sessionId?: string;
+  /**
+   * @remarks
+   * The list of result table schemas returned by the SQL query preview.
+   */
   tableSchemas?: TableSchema[];
   static names(): { [key: string]: string } {
     return {

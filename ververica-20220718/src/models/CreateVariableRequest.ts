@@ -6,7 +6,7 @@ import { Variable } from "./Variable";
 export class CreateVariableRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter that is used to create the variable.
+   * The data content for creating a variable.
    * 
    * This parameter is required.
    */

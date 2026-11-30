@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ValidateDeploymentDraftAsyncResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+   * The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.
    * 
    * @example
    * b3dcdb25-bf36-457d-92ba-a36077e8****
@@ -40,7 +40,7 @@ export class ValidateDeploymentDraftAsyncResponseBody extends $dara.Model {
   data?: ValidateDeploymentDraftAsyncResponseBodyData;
   /**
    * @remarks
-   * The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+   * The business error code. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -48,7 +48,7 @@ export class ValidateDeploymentDraftAsyncResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+   * The business error message. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -56,7 +56,7 @@ export class ValidateDeploymentDraftAsyncResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code. This is always 200. Use the success parameter to determine if the request was successful.
+   * The business status code, which is always 200. The success field indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -72,7 +72,7 @@ export class ValidateDeploymentDraftAsyncResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPatrolReportsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query. Unit: milliseconds (UNIX timestamp).
+   * The end time for the query, in milliseconds.
    * 
    * @example
    * 1718086400000
@@ -21,11 +21,7 @@ export class ListPatrolReportsRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * Filters reports by inspection scope type. Valid values:
-   * 
-   * - ALL
-   * - TAGS
-   * - DEPLOYMENTS
+   * The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.
    * 
    * @example
    * ALL
@@ -41,7 +37,7 @@ export class ListPatrolReportsRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The start time of the query. Unit: milliseconds (UNIX timestamp).
+   * The start time for the query, in milliseconds.
    * 
    * @example
    * 1718000000000
@@ -49,12 +45,7 @@ export class ListPatrolReportsRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * Filters reports by status. Valid values:
-   * 
-   * - PENDING
-   * - IN_PROGRESS
-   * - COMPLETED
-   * - FAILED
+   * The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.
    * 
    * @example
    * PENDING
@@ -62,11 +53,7 @@ export class ListPatrolReportsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Filters reports by trigger type. Valid values:
-   * 
-   * - CRON
-   * - MANUAL
-   * - INNER_API
+   * The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.
    * 
    * @example
    * CRON

@@ -6,7 +6,7 @@ import { StopJobRequestBody } from "./StopJobRequestBody";
 export class StopJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters to stop the job instance.
+   * The parameters for stopping a job instance.
    * 
    * This parameter is required.
    */

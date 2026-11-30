@@ -6,12 +6,12 @@ import { AsyncDraftValidateResult } from "./AsyncDraftValidateResult";
 export class GetValidateDeploymentDraftResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result object of the in-depth check for the job draft.
+   * The execution result object of the deep check for the stream draft.
    */
   data?: AsyncDraftValidateResult;
   /**
    * @remarks
-   * If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
+   * The business error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class GetValidateDeploymentDraftResultResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
+   * The business error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class GetValidateDeploymentDraftResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code. This is always 200. The success parameter indicates whether the business request was successful.
+   * The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class GetValidateDeploymentDraftResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

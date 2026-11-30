@@ -11,6 +11,9 @@ export class UpdatePatrolConfigResponseBodyDataScopeConfig extends $dara.Model {
   /**
    * @remarks
    * The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {
@@ -45,7 +48,7 @@ export class UpdatePatrolConfigResponseBodyDataScopeConfig extends $dara.Model {
 export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The configuration creation time, in milliseconds (UNIX timestamp).
+   * The time when the configuration was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1756200000000
@@ -53,7 +56,7 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   configCreatedAt?: number;
   /**
    * @remarks
-   * The configuration update time, in milliseconds (UNIX timestamp).
+   * The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1756250000000
@@ -61,7 +64,7 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   configUpdatedAt?: number;
   /**
    * @remarks
-   * The cron expression that defines the inspection scheduling time.
+   * The Cron expression that defines the inspection schedule.
    * 
    * @example
    * 0 2 * * *
@@ -69,7 +72,7 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable the inspection.
+   * Specifies whether to enable inspection.
    * 
    * @example
    * true
@@ -77,7 +80,7 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The namespace.
+   * The project name.
    * 
    * @example
    * default-namespace
@@ -85,7 +88,7 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The next inspection time, in milliseconds (UNIX timestamp).
+   * The next inspection time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1756260000000
@@ -165,12 +168,12 @@ export class UpdatePatrolConfigResponseBodyData extends $dara.Model {
 export class UpdatePatrolConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The inspection configuration response data.
+   * The response data for the inspection configuration.
    */
   data?: UpdatePatrolConfigResponseBodyData;
   /**
    * @remarks
-   * The error code. This parameter is not empty when success is false. This parameter is empty when success is true.
+   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -178,7 +181,7 @@ export class UpdatePatrolConfigResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is not empty when success is false. This parameter is empty when success is true.
+   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -186,7 +189,7 @@ export class UpdatePatrolConfigResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.
+   * The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.
    * 
    * @example
    * 200
@@ -202,7 +205,7 @@ export class UpdatePatrolConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

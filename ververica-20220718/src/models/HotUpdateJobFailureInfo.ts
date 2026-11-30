@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class HotUpdateJobFailureInfo extends $dara.Model {
   /**
    * @remarks
-   * The error level.
+   * The error severity.
    * 
    * @example
    * LOW

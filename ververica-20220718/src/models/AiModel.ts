@@ -4,18 +4,43 @@ import { Schema } from "./Schema";
 
 
 export class AiModel extends $dara.Model {
+  /**
+   * @remarks
+   * The comment on the AI model.
+   * 
+   * @example
+   * Order prediction model
+   */
   comment?: string;
+  /**
+   * @remarks
+   * The input data structure of the AI model.
+   */
   inputSchema?: Schema;
   /**
    * @remarks
+   * The name of the AI model.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * order_prediction
    */
   name?: string;
   /**
    * @remarks
+   * The configuration items of the AI model.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * {"key":"value"}
    */
   options?: { [key: string]: string };
+  /**
+   * @remarks
+   * The output data structure of the AI model.
+   */
   outputSchema?: Schema;
   static names(): { [key: string]: string } {
     return {

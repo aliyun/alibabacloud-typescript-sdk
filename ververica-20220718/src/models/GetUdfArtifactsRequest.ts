@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUdfArtifactsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the JAR or Python file that corresponds to the UDF.
+   * The name of the JAR or Python file corresponding to the UDF.
    * 
    * @example
    * test-udf

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WatermarkSpec extends $dara.Model {
   /**
    * @remarks
-   * The column of the event time attribute.
+   * The column for the event time property.
    * 
    * @example
    * time
@@ -16,9 +16,16 @@ export class WatermarkSpec extends $dara.Model {
    * The watermark expression.
    * 
    * @example
-   * INTERVAL \\"5\\" SECOND
+   * INTERVAL \"5\" SECOND
    */
   watermarkExpression?: string;
+  /**
+   * @remarks
+   * The watermark type.
+   * 
+   * @example
+   * PERIODIC
+   */
   watermarkType?: string;
   static names(): { [key: string]: string } {
     return {

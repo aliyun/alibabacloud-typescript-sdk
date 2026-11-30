@@ -6,16 +6,13 @@ import { EngineVersionMetadataIndex } from "./EngineVersionMetadataIndex";
 export class ListEngineVersionMetadataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, the engine versions that are supported by Realtime Compute for Apache Flink were returned.
-   * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is true, the overall information about the DPI engine versions supported by the system is returned.
+   * - If success is false, a null value is returned.
    */
   data?: EngineVersionMetadataIndex;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * The business error code. If success is false, the business error code is returned. If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -23,9 +20,7 @@ export class ListEngineVersionMetadataResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * The business error message. If success is false, the business error message is returned. If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -33,7 +28,7 @@ export class ListEngineVersionMetadataResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The fixed value 200.
    * 
    * @example
    * 200
@@ -49,7 +44,7 @@ export class ListEngineVersionMetadataResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

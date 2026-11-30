@@ -6,12 +6,12 @@ import { Table } from "./Table";
 export class GetTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list and details of tables that meet the conditions when success is true. This value is empty when success is false.
+   * If success is true, the list and details of the tables that meet the conditions are returned. If success is false, an empty value is returned.
    */
   data?: Table[];
   /**
    * @remarks
-   * - If success is false, a business error code is returned.
+   * - If success is false, the business error code is returned.
    * 
    * - If success is true, an empty value is returned.
    * 
@@ -21,7 +21,7 @@ export class GetTablesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If success is false, a business error message is returned.
+   * - If success is false, the business error message is returned.
    * 
    * - If success is true, an empty value is returned.
    * 
@@ -31,7 +31,7 @@ export class GetTablesResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+   * The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetTablesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

@@ -4,8 +4,20 @@ import { ResourceSpec } from "./ResourceSpec";
 
 
 export class ResourceQuota extends $dara.Model {
+  /**
+   * @remarks
+   * The allocated resources.
+   */
   limit?: ResourceSpec;
+  /**
+   * @remarks
+   * The guaranteed resources.
+   */
   request?: ResourceSpec;
+  /**
+   * @remarks
+   * The used resources.
+   */
   used?: ResourceSpec;
   static names(): { [key: string]: string } {
     return {

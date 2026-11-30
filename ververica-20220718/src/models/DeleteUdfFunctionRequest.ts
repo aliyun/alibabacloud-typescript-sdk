@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUdfFunctionRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the class that corresponds to the UDF.
+   * The class name of the custom function.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteUdfFunctionRequest extends $dara.Model {
   className?: string;
   /**
    * @remarks
-   * The name of the resource that corresponds to the UDF that you want to delete.
+   * The name of the custom function resource associated with the custom function to delete.
    * 
    * This parameter is required.
    * 

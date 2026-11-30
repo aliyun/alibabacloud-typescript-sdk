@@ -16,6 +16,9 @@ export class AutopilotPolicyAdvancedRules extends $dara.Model {
   /**
    * @remarks
    * The advanced rule parameters. An empty map indicates that internal default parameters are used. You can override specific internal parameters by using key-value pairs. The entire map is replaced.
+   * 
+   * @example
+   * {"memory-utilization-based.memory-usage.target-utilization":"0.6"}
    */
   parameters?: { [key: string]: string };
   static names(): { [key: string]: string } {

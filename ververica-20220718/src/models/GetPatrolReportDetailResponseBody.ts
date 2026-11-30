@@ -55,7 +55,7 @@ export class GetPatrolReportDetailResponseBodyDataOverviewProblemSummary extends
 export class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of critical-level jobs.
+   * The number of jobs at the Critical level.
    * 
    * @example
    * 0
@@ -63,7 +63,7 @@ export class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary extends $d
   critical?: number;
   /**
    * @remarks
-   * The number of info-level jobs.
+   * The number of jobs at the Info level.
    * 
    * @example
    * 0
@@ -71,7 +71,7 @@ export class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary extends $d
   info?: number;
   /**
    * @remarks
-   * The number of warning-level jobs.
+   * The number of jobs at the Warning level.
    * 
    * @example
    * 1
@@ -160,7 +160,10 @@ export class GetPatrolReportDetailResponseBodyDataScopeConfig extends $dara.Mode
   deploymentIds?: string[];
   /**
    * @remarks
-   * The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+   * The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {
@@ -305,7 +308,7 @@ export class GetPatrolReportDetailResponseBodyData extends $dara.Model {
   completedAt?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -362,7 +365,7 @@ export class GetPatrolReportDetailResponseBodyData extends $dara.Model {
   unhealthyJobs?: GetPatrolReportDetailResponseBodyDataUnhealthyJobs[];
   /**
    * @remarks
-   * The update time.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -436,7 +439,7 @@ export class GetPatrolReportDetailResponseBody extends $dara.Model {
   data?: GetPatrolReportDetailResponseBodyData;
   /**
    * @remarks
-   * The business error code. This value is not empty when success is false. This value is empty when success is true.
+   * The business error code. This value is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -444,7 +447,7 @@ export class GetPatrolReportDetailResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message. This value is not empty when success is false. This value is empty when success is true.
+   * The business error message. This value is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -452,7 +455,7 @@ export class GetPatrolReportDetailResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code, which is always 200. Use success to determine whether the business request was successful.
+   * The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
    * 
    * @example
    * 200
@@ -468,7 +471,7 @@ export class GetPatrolReportDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

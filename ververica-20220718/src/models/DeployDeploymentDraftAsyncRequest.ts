@@ -6,7 +6,7 @@ import { DraftDeployParams } from "./DraftDeployParams";
 export class DeployDeploymentDraftAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The job draft and deployment information.
+   * The job draft and deployment stage information.
    * 
    * This parameter is required.
    */

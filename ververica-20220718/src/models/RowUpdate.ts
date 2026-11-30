@@ -4,7 +4,18 @@ import { Row } from "./Row";
 
 
 export class RowUpdate extends $dara.Model {
+  /**
+   * @remarks
+   * The changed row data.
+   */
   row?: Row;
+  /**
+   * @remarks
+   * The change type of the row data.
+   * 
+   * @example
+   * ROW_KIND_INSERT
+   */
   rowKind?: string;
   static names(): { [key: string]: string } {
     return {

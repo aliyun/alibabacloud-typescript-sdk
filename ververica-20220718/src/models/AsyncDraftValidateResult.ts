@@ -4,9 +4,31 @@ import { DraftValidationDetail } from "./DraftValidationDetail";
 
 
 export class AsyncDraftValidateResult extends $dara.Model {
+  /**
+   * @remarks
+   * The detailed results of the deep check for the job draft.
+   */
   draftValidationDetail?: DraftValidationDetail;
+  /**
+   * @remarks
+   * The result message of the deep check for the job draft.
+   * 
+   * @example
+   * Validation error: SQL validate failed
+   */
   message?: string;
+  /**
+   * @remarks
+   * Indicates whether the deep check for the job draft was successful.
+   */
   success?: boolean;
+  /**
+   * @remarks
+   * The status of the asynchronous check task.
+   * 
+   * @example
+   * FINISHED
+   */
   ticketStatus?: string;
   static names(): { [key: string]: string } {
     return {

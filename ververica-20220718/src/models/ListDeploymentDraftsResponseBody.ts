@@ -6,14 +6,14 @@ import { DeploymentDraft } from "./DeploymentDraft";
 export class ListDeploymentDraftsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of job drafts that match the query. This parameter is returned if the request is successful. If the request fails, this parameter is empty.
+   * The list of job drafts that meet the query conditions. If success is false, this value is empty.
    */
   data?: DeploymentDraft[];
   /**
    * @remarks
-   * - If the request fails, the error code is returned.
-   * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the request fails, the error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. If this parameter is not empty and its value is not 200, the request failed.
+   * The business status code. If the value is not empty and is not 200, the business processing failed.
    * 
    * @example
    * 200
@@ -39,7 +39,7 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -47,7 +47,7 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries on the returned page.
+   * The number of elements on the requested page.
    * 
    * @example
    * 10
@@ -63,7 +63,7 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true
@@ -71,7 +71,7 @@ export class ListDeploymentDraftsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of elements that meet the query conditions.
    * 
    * @example
    * 69

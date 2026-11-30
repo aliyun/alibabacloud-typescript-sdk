@@ -6,12 +6,12 @@ import { SessionCluster } from "./SessionCluster";
 export class ListSessionClustersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of session clusters. This parameter is empty if the request fails.
+   * The data. If success is true, this parameter returns a list of jobs that meet the specified conditions. If success is false, this parameter is empty.
    */
   data?: SessionCluster[];
   /**
    * @remarks
-   * The error code returned if the request fails. This parameter is empty if the request is successful.
+   * The error code. If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class ListSessionClustersResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails. This parameter is empty if the request is successful.
+   * The error message. If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class ListSessionClustersResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to determine if the request was successful.
+   * The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
    * 
    * @example
    * 200
@@ -35,7 +35,7 @@ export class ListSessionClustersResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CBC799F0-ABCD-1D30-8A4F-882ED4DD****
@@ -43,7 +43,7 @@ export class ListSessionClustersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

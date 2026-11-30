@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RegisterCustomConnectorRequest extends $dara.Model {
   /**
    * @remarks
-   * The URL in which the JAR package of the custom connector is stored. The platform must be able to access this address.
+   * The URL where the JAR package of the custom connector is stored. The platform must be able to access this URL.
    * 
    * This parameter is required.
    * 

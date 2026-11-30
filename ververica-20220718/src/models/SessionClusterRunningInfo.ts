@@ -3,8 +3,26 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class SessionClusterRunningInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The update time.
+   * 
+   * @example
+   * 1794225660
+   */
   lastUpdateTime?: number;
+  /**
+   * @remarks
+   * The IDs of the deployment jobs running on the session cluster.
+   */
   referenceDeploymentIds?: string[];
+  /**
+   * @remarks
+   * The start time.
+   * 
+   * @example
+   * 1794225600
+   */
   startedAt?: number;
   static names(): { [key: string]: string } {
     return {

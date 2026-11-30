@@ -4,6 +4,10 @@ import { Cell } from "./Cell";
 
 
 export class Row extends $dara.Model {
+  /**
+   * @remarks
+   * The list of cells corresponding to each column in the row.
+   */
   cells?: Cell[];
   static names(): { [key: string]: string } {
     return {

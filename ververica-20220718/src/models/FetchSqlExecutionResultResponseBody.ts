@@ -6,7 +6,7 @@ import { SqlExecutionFetchResult } from "./SqlExecutionFetchResult";
 export class FetchSqlExecutionResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The execution result details returned when the request is successful.
+   * The details of the execution result returned when the request is successful.
    * 
    * @example
    * { "jobs": [ { "jid": "4df35f8e54554b23bf7dcd38a151****", "name": "69d001d5-419a-4bfc-9c2e-849cacd3****", "state": "RUNNING", "start-time": 1659154942068, "end-time": -1, "duration": 188161756, "last-modification": 1659154968305, "tasks": { "total": 2, "created": 0, "scheduled": 0, "deploying": 0, "running": 2, "finished": 0, "canceling": 0, "canceled": 0, "failed": 0, "reconciling": 0, "initializing": 0 } } ] }
@@ -14,7 +14,7 @@ export class FetchSqlExecutionResultResponseBody extends $dara.Model {
   data?: SqlExecutionFetchResult;
   /**
    * @remarks
-   * The business error code. This value is not empty when success is false. This value is empty when success is true.
+   * The business error code. This parameter is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -22,7 +22,7 @@ export class FetchSqlExecutionResultResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message. This value is not empty when success is false. This value is empty when success is true.
+   * The business error message. This parameter is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -30,7 +30,7 @@ export class FetchSqlExecutionResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code. The value is always 200. Use success to determine whether the request was successful.
+   * The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
    * 
    * @example
    * 200
@@ -46,7 +46,7 @@ export class FetchSqlExecutionResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

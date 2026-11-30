@@ -6,7 +6,7 @@ import { Variable } from "./Variable";
 export class UpdateVariableRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the variable after the update.
+   * The complete data content of the updated variable.
    * 
    * This parameter is required.
    */

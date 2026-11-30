@@ -6,15 +6,15 @@ import { SqlFile } from "./SqlFile";
 export class CreateSqlFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The variable configuration settings.
+   * The information about the variable configuration settings represented by this data structure.
    * 
    * @example
-   * "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
+   * "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
    */
   data?: SqlFile;
   /**
    * @remarks
-   * The business error code returned when success is false. This value is empty when success is true.
+   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -22,7 +22,7 @@ export class CreateSqlFileResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message returned when success is false. This value is empty when success is true.
+   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -30,7 +30,7 @@ export class CreateSqlFileResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code, which is always 200. Use success to determine whether the request was successful.
+   * The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -46,7 +46,7 @@ export class CreateSqlFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

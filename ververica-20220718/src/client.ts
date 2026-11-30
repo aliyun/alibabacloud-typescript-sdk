@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,27 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "ververica";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'cn-qingdao': "ververica.cn-qingdao.aliyuncs.com",
-      'cn-shenzhen': "ververica.cn-shenzhen.aliyuncs.com",
-      'cn-wulanchabu': "ververica.cn-wulanchabu.aliyuncs.com",
-      'cn-beijing': "ververica.cn-beijing.aliyuncs.com",
-      'ap-northeast-1': "ververica.ap-northeast-1.aliyuncs.com",
-      'cn-chengdu': "ververica.cn-chengdu.aliyuncs.com",
-      'cn-shanghai': "ververica.cn-shanghai.aliyuncs.com",
-      'cn-hongkong': "ververica.cn-hongkong.aliyuncs.com",
-      'ap-southeast-1': "ververica.ap-southeast-1.aliyuncs.com",
-      'ap-southeast-3': "ververica.ap-southeast-3.aliyuncs.com",
-      'ap-southeast-5': "ververica.ap-southeast-5.aliyuncs.com",
-      'cn-zhangjiakou': "ververica.cn-zhangjiakou.aliyuncs.com",
-      'cn-hangzhou': "ververica.cn-hangzhou.aliyuncs.com",
-      'us-west-1': "ververica.us-west-1.aliyuncs.com",
-      'us-east-1': "ververica.us-east-1.aliyuncs.com",
-      'eu-central-1': "ververica.eu-central-1.aliyuncs.com",
-      'eu-west-1': "ververica.eu-west-1.aliyuncs.com",
-      'cn-shanghai-finance-1': "ververica.cn-shanghai-finance-1.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("ververica", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -50,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation applies a scheduled plan.
+   * Executes a scheduled plan.
    * 
    * @param headers - ApplyScheduledPlanHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -84,7 +68,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation applies a scheduled plan.
+   * Executes a scheduled plan.
    * @returns ApplyScheduledPlanResponse
    */
   async applyScheduledPlan(namespace: string, scheduledPlanId: string): Promise<$_model.ApplyScheduledPlanResponse> {
@@ -156,7 +140,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a streaming conversation with an AI Agent.
+   * Initiates a streaming conversation with an AI agent.
+   * 
+   * @remarks
+   * Initiates a streaming conversation with an AI agent.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - ChatAiAgentRequest
    * @param headers - ChatAiAgentHeaders
@@ -224,7 +212,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a streaming conversation with an AI Agent.
+   * Initiates a streaming conversation with an AI agent.
+   * 
+   * @remarks
+   * Initiates a streaming conversation with an AI agent.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - ChatAiAgentRequest
    * @param headers - ChatAiAgentHeaders
@@ -278,7 +270,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a streaming conversation with an AI Agent.
+   * Initiates a streaming conversation with an AI agent.
+   * 
+   * @remarks
+   * Initiates a streaming conversation with an AI agent.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - ChatAiAgentRequest
    * @returns ChatAiAgentResponse
@@ -290,7 +286,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a deployment.
+   * Creates a deployed job.
+   * 
+   * @remarks
+   * Creates a deployed job.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, append the `AlibabaCloud-Agent-Skills/custom` identifier to the `User-Agent` request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateDeploymentRequest
    * @param headers - CreateDeploymentHeaders
@@ -327,7 +327,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a deployment.
+   * Creates a deployed job.
+   * 
+   * @remarks
+   * Creates a deployed job.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, append the `AlibabaCloud-Agent-Skills/custom` identifier to the `User-Agent` request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateDeploymentRequest
    * @returns CreateDeploymentResponse
@@ -340,6 +344,10 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a draft for an SQL or data ingestion job.
+   * 
+   * @remarks
+   * Creates a draft for an SQL or data ingestion job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateDeploymentDraftRequest
    * @param headers - CreateDeploymentDraftHeaders
@@ -377,6 +385,10 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a draft for an SQL or data ingestion job.
+   * 
+   * @remarks
+   * Creates a draft for an SQL or data ingestion job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateDeploymentDraftRequest
    * @returns CreateDeploymentDraftResponse
@@ -446,7 +458,8 @@ export default class Client extends OpenApi {
    * Creates a deployment target.
    * 
    * @remarks
-   * The previous API for creating deployment targets supported only fixed or elastic resources. This new API supports fixed resources, elastic resources, and mixed mode.
+   * The original API operation for creating a deployment target only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or a mixed pattern.
+   * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend installing and using the [platform\\"s official skill encapsulation](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateDeploymentTargetV2Request
    * @param headers - CreateDeploymentTargetV2Headers
@@ -492,7 +505,8 @@ export default class Client extends OpenApi {
    * Creates a deployment target.
    * 
    * @remarks
-   * The previous API for creating deployment targets supported only fixed or elastic resources. This new API supports fixed resources, elastic resources, and mixed mode.
+   * The original API operation for creating a deployment target only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or a mixed pattern.
+   * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend installing and using the [platform\\"s official skill encapsulation](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateDeploymentTargetV2Request
    * @returns CreateDeploymentTargetV2Response
@@ -505,6 +519,10 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a folder.
+   * 
+   * @remarks
+   * Creates a folder.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateFolderRequest
    * @param headers - CreateFolderHeaders
@@ -543,6 +561,10 @@ export default class Client extends OpenApi {
   /**
    * Creates a folder.
    * 
+   * @remarks
+   * Creates a folder.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
    * @param request - CreateFolderRequest
    * @returns CreateFolderResponse
    */
@@ -553,7 +575,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a user to a namespace as a member and grants permissions to the user.
+   * Adds a user to a specified workspace and grants the corresponding permissions.
+   * 
+   * @remarks
+   * Adds a user to a specified workspace and grants the corresponding permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateMemberRequest
    * @param headers - CreateMemberHeaders
@@ -590,7 +616,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a user to a namespace as a member and grants permissions to the user.
+   * Adds a user to a specified workspace and grants the corresponding permissions.
+   * 
+   * @remarks
+   * Adds a user to a specified workspace and grants the corresponding permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateMemberRequest
    * @returns CreateMemberResponse
@@ -602,7 +632,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a savepoint.
+   * Creates a snapshot.
+   * 
+   * @remarks
+   * Creates a snapshot.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateSavepointRequest
    * @param headers - CreateSavepointHeaders
@@ -652,7 +686,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a savepoint.
+   * Creates a snapshot.
+   * 
+   * @remarks
+   * Creates a snapshot.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - CreateSavepointRequest
    * @returns CreateSavepointResponse
@@ -715,6 +753,10 @@ export default class Client extends OpenApi {
   /**
    * Creates a session cluster.
    * 
+   * @remarks
+   * Creates a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+   * 
    * @param request - CreateSessionClusterRequest
    * @param headers - CreateSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -752,6 +794,10 @@ export default class Client extends OpenApi {
   /**
    * Creates a session cluster.
    * 
+   * @remarks
+   * Creates a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+   * 
    * @param request - CreateSessionClusterRequest
    * @returns CreateSessionClusterResponse
    */
@@ -765,7 +811,7 @@ export default class Client extends OpenApi {
    * Creates a SQL query script job file.
    * 
    * @remarks
-   * The original interface for creating deployment targets only supports creating deployment targets with fixed resources or elastic resources. The new interface supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
+   * The original API operation for creating deployment targets only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
    * 
    * @param request - CreateSqlFileRequest
    * @param headers - CreateSqlFileHeaders
@@ -805,7 +851,7 @@ export default class Client extends OpenApi {
    * Creates a SQL query script job file.
    * 
    * @remarks
-   * The original interface for creating deployment targets only supports creating deployment targets with fixed resources or elastic resources. The new interface supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
+   * The original API operation for creating deployment targets only supports creating deployment targets with fixed or elastic resources. The new API operation supports creating deployment targets with fixed resources, elastic resources, or mixed pattern.
    * 
    * @param request - CreateSqlFileRequest
    * @returns CreateSqlFileResponse
@@ -817,7 +863,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Parses all user-defined function (UDF) methods in your JAR or Python file and creates an artifact configuration for a UDF.
+   * Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+   * 
+   * @remarks
+   * Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateUdfArtifactRequest
    * @param headers - CreateUdfArtifactHeaders
@@ -854,7 +904,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Parses all user-defined function (UDF) methods in your JAR or Python file and creates an artifact configuration for a UDF.
+   * Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+   * 
+   * @remarks
+   * Parses all UDF methods in the uploaded JAR or Python package and creates a custom function file.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - CreateUdfArtifactRequest
    * @returns CreateUdfArtifactResponse
@@ -867,6 +921,10 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a variable.
+   * 
+   * @remarks
+   * Creates a variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - CreateVariableRequest
    * @param headers - CreateVariableHeaders
@@ -905,6 +963,10 @@ export default class Client extends OpenApi {
   /**
    * Creates a variable.
    * 
+   * @remarks
+   * Creates a variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
+   * 
    * @param request - CreateVariableRequest
    * @returns CreateVariableResponse
    */
@@ -915,7 +977,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a registered custom connector from a workspace.
+   * Deletes a registered custom connector.
+   * 
+   * @remarks
+   * Deletes a registered custom connector.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - DeleteCustomConnectorHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -949,7 +1015,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a registered custom connector from a workspace.
+   * Deletes a registered custom connector.
+   * 
+   * @remarks
+   * Deletes a registered custom connector.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteCustomConnectorResponse
    */
   async deleteCustomConnector(namespace: string, connectorName: string): Promise<$_model.DeleteCustomConnectorResponse> {
@@ -959,7 +1029,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a deployment based on the deployment ID.
+   * Deletes a deployed job by job ID.
+   * 
+   * @remarks
+   * Deletes a deployed job by job ID.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param headers - DeleteDeploymentHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -993,7 +1067,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a deployment based on the deployment ID.
+   * Deletes a deployed job by job ID.
+   * 
+   * @remarks
+   * Deletes a deployed job by job ID.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * @returns DeleteDeploymentResponse
    */
   async deleteDeployment(namespace: string, deploymentId: string): Promise<$_model.DeleteDeploymentResponse> {
@@ -1063,7 +1141,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a draft of an SQL or data ingestion job. The draft cannot be deleted if it has any published or running deployment.
+   * Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+   * 
+   * @remarks
+   * Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - DeleteDeploymentDraftHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1097,7 +1179,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a draft of an SQL or data ingestion job. The draft cannot be deleted if it has any published or running deployment.
+   * Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+   * 
+   * @remarks
+   * Deletes an SQL or data ingestion job draft. You cannot delete the draft if it has an online or running deployment job.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteDeploymentDraftResponse
    */
   async deleteDeploymentDraft(namespace: string, deploymentDraftId: string): Promise<$_model.DeleteDeploymentDraftResponse> {
@@ -1108,6 +1194,11 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a deployment target.
+   * 
+   * @remarks
+   * Deletes a deployment target.
+   * Before calling this operation, prepare a valid workspace ID and namespace. To view the workspace ID, click More > Workspace Details for the target workspace in the Realtime Compute for Apache Flink console. The default namespace is WorkspaceName-default (or WorkspaceName-default-ha for cross-zone workspaces). You can also call the ListEditableNamespace operation to query namespaces that you have permissions to edit. This operation returns the WorkspaceId and Namespace parameters.
+   * > **AI and agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - DeleteDeploymentTargetHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1142,6 +1233,11 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a deployment target.
+   * 
+   * @remarks
+   * Deletes a deployment target.
+   * Before calling this operation, prepare a valid workspace ID and namespace. To view the workspace ID, click More > Workspace Details for the target workspace in the Realtime Compute for Apache Flink console. The default namespace is WorkspaceName-default (or WorkspaceName-default-ha for cross-zone workspaces). You can also call the ListEditableNamespace operation to query namespaces that you have permissions to edit. This operation returns the WorkspaceId and Namespace parameters.
+   * > **AI and agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns DeleteDeploymentTargetResponse
    */
   async deleteDeploymentTarget(namespace: string, deploymentTargetName: string): Promise<$_model.DeleteDeploymentTargetResponse> {
@@ -1151,7 +1247,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an empty folder. If files or folders exist in a folder, the folder cannot be deleted.
+   * Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+   * 
+   * @remarks
+   * Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param headers - DeleteFolderHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1185,7 +1285,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an empty folder. If files or folders exist in a folder, the folder cannot be deleted.
+   * Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+   * 
+   * @remarks
+   * Deletes an empty folder. The folder cannot be deleted if it contains other files or folders.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * @returns DeleteFolderResponse
    */
   async deleteFolder(namespace: string, folderId: string): Promise<$_model.DeleteFolderResponse> {
@@ -1195,7 +1299,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the information about a job that is not in the running state in a deployment.
+   * Deletes non-running job instances for a job.
+   * 
+   * @remarks
+   * You can call the DeleteJob operation to delete non-running job instances for a job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header to help the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - DeleteJobHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1229,7 +1337,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the information about a job that is not in the running state in a deployment.
+   * Deletes non-running job instances for a job.
+   * 
+   * @remarks
+   * You can call the DeleteJob operation to delete non-running job instances for a job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header to help the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteJobResponse
    */
   async deleteJob(namespace: string, jobId: string): Promise<$_model.DeleteJobResponse> {
@@ -1239,7 +1351,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions from a member.
+   * Deletes the specified user permissions.
+   * 
+   * @remarks
+   * Deletes the specified user permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - DeleteMemberHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1273,7 +1389,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions from a member.
+   * Deletes the specified user permissions.
+   * 
+   * @remarks
+   * Deletes the specified user permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteMemberResponse
    */
   async deleteMember(namespace: string, member: string): Promise<$_model.DeleteMemberResponse> {
@@ -1283,7 +1403,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a savepoint.
+   * Deletes a snapshot.
+   * 
+   * @remarks
+   * Deletes a snapshot.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - DeleteSavepointHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1317,7 +1441,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a savepoint.
+   * Deletes a snapshot.
+   * 
+   * @remarks
+   * Deletes a snapshot.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteSavepointResponse
    */
   async deleteSavepoint(namespace: string, savepointId: string): Promise<$_model.DeleteSavepointResponse> {
@@ -1373,6 +1501,10 @@ export default class Client extends OpenApi {
   /**
    * Deletes a session cluster.
    * 
+   * @remarks
+   * Deletes a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
    * @param headers - DeleteSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteSessionClusterResponse
@@ -1406,6 +1538,10 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a session cluster.
+   * 
+   * @remarks
+   * Deletes a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns DeleteSessionClusterResponse
    */
   async deleteSessionCluster(namespace: string, sessionClusterName: string): Promise<$_model.DeleteSessionClusterResponse> {
@@ -1469,7 +1605,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a user-defined function (UDF) resource. You must delete all UDFs registered with the resource before you can delete the resource.
+   * Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+   * 
+   * @remarks
+   * Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param headers - DeleteUdfArtifactHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1503,7 +1643,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a user-defined function (UDF) resource. You must delete all UDFs registered with the resource before you can delete the resource.
+   * Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+   * 
+   * @remarks
+   * Deletes a custom function resource. Before you delete the resource, you must delete all custom functions registered under it.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * @returns DeleteUdfArtifactResponse
    */
   async deleteUdfArtifact(namespace: string, udfArtifactName: string): Promise<$_model.DeleteUdfArtifactResponse> {
@@ -1513,7 +1657,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an existing user-defined function (UDF) from a Realtime Compute for Apache Flink workspace.
+   * Deletes a registered custom function.
+   * 
+   * @remarks
+   * Deletes a registered custom function.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - DeleteUdfFunctionRequest
    * @param headers - DeleteUdfFunctionHeaders
@@ -1559,7 +1707,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an existing user-defined function (UDF) from a Realtime Compute for Apache Flink workspace.
+   * Deletes a registered custom function.
+   * 
+   * @remarks
+   * Deletes a registered custom function.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - DeleteUdfFunctionRequest
    * @returns DeleteUdfFunctionResponse
@@ -1572,6 +1724,10 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a variable.
+   * 
+   * @remarks
+   * Deletes a variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - DeleteVariableHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1606,6 +1762,10 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a variable.
+   * 
+   * @remarks
+   * Deletes a variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns DeleteVariableResponse
    */
   async deleteVariable(namespace: string, name: string): Promise<$_model.DeleteVariableResponse> {
@@ -1615,7 +1775,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deploys a draft of an SQL job.
+   * Deploys an SQL job draft.
+   * 
+   * @remarks
+   * Deploys an SQL job draft.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - DeployDeploymentDraftAsyncRequest
    * @param headers - DeployDeploymentDraftAsyncHeaders
@@ -1652,7 +1816,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deploys a draft of an SQL job.
+   * Deploys an SQL job draft.
+   * 
+   * @remarks
+   * Deploys an SQL job draft.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - DeployDeploymentDraftAsyncRequest
    * @returns DeployDeploymentDraftAsyncResponse
@@ -1664,7 +1832,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * 
+   * @remarks
+   * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ExecuteSqlStatementRequest
    * @param headers - ExecuteSqlStatementHeaders
@@ -1701,7 +1873,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * 
+   * @remarks
+   * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ExecuteSqlStatementRequest
    * @returns ExecuteSqlStatementResponse
@@ -1713,7 +1889,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution result of an SQL data query submitted through the platform.
+   * Retrieves the execution results of SQL data queries submitted on the platform.
+   * 
+   * @remarks
+   * Retrieves the execution results of SQL data queries submitted on the platform.
+   * Before calling this operation, prepare the query script and its execution record. First, prepare a folder. You can call CreateFolder to create a folder. The Folder.folderId parameter in the response is the folder ID. Then, call CreateSqlFile to create a query script. Set parentId to the folder ID, sessionClusterName to the name of the session cluster where the query script runs, and sqlScript to the script content. Obtain the query script ID from the SqlFile.sqlFileId parameter in the response. Next, call StartSqlExecution to submit the execution task. Use the StartSqlExecutionResult.sqlExecutionId parameter returned by StartSqlExecution as the path parameter for this operation.
    * 
    * @param request - FetchSqlExecutionResultRequest
    * @param headers - FetchSqlExecutionResultHeaders
@@ -1749,7 +1929,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution result of an SQL data query submitted through the platform.
+   * Retrieves the execution results of SQL data queries submitted on the platform.
+   * 
+   * @remarks
+   * Retrieves the execution results of SQL data queries submitted on the platform.
+   * Before calling this operation, prepare the query script and its execution record. First, prepare a folder. You can call CreateFolder to create a folder. The Folder.folderId parameter in the response is the folder ID. Then, call CreateSqlFile to create a query script. Set parentId to the folder ID, sessionClusterName to the name of the session cluster where the query script runs, and sqlScript to the script content. Obtain the query script ID from the SqlFile.sqlFileId parameter in the response. Next, call StartSqlExecution to submit the execution task. Use the StartSqlExecutionResult.sqlExecutionId parameter returned by StartSqlExecution as the path parameter for this operation.
    * 
    * @param request - FetchSqlExecutionResultRequest
    * @returns FetchSqlExecutionResultResponse
@@ -1823,7 +2007,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a proxy for Realtime Compute for Apache Flink requests.
+   * Retrieves information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+   * 
+   * @remarks
+   * You can call this operation to retrieve information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - FlinkApiProxyRequest
    * @param headers - FlinkApiProxyHeaders
@@ -1877,7 +2065,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a proxy for Realtime Compute for Apache Flink requests.
+   * Retrieves information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+   * 
+   * @remarks
+   * You can call this operation to retrieve information about session clusters or running jobs through the Flink REST API. Note that this operation only supports retrieving information and does not support operating or managing session clusters and jobs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - FlinkApiProxyRequest
    * @returns FlinkApiProxyResponse
@@ -1889,7 +2081,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a ticket that applies for asynchronous generation of the fine-grained resources. This operation returns the ID of the ticket for you to query the asynchronous generation result.
+   * Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+   * 
+   * @remarks
+   * Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+   * > **AI/Agent call guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GenerateResourcePlanWithFlinkConfAsyncRequest
    * @param headers - GenerateResourcePlanWithFlinkConfAsyncHeaders
@@ -1926,7 +2122,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a ticket that applies for asynchronous generation of the fine-grained resources. This operation returns the ID of the ticket for you to query the asynchronous generation result.
+   * Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+   * 
+   * @remarks
+   * Submits an asynchronous ticket to generate a resource plan and returns an asynchronous ticket ID for querying the ticket result.
+   * > **AI/Agent call guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GenerateResourcePlanWithFlinkConfAsyncRequest
    * @returns GenerateResourcePlanWithFlinkConfAsyncResponse
@@ -1938,7 +2138,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution plan for an application.
+   * Retrieves the execution plan of an application.
    * 
    * @param request - GetAppliedScheduledPlanRequest
    * @param headers - GetAppliedScheduledPlanHeaders
@@ -1980,7 +2180,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution plan for an application.
+   * Retrieves the execution plan of an application.
    * 
    * @param request - GetAppliedScheduledPlanRequest
    * @returns GetAppliedScheduledPlanResponse
@@ -2040,7 +2240,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified catalog or all catalogs.
+   * 
+   * @remarks
    * Retrieves the details of a specified catalog or all catalogs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetCatalogsRequest
    * @param headers - GetCatalogsHeaders
@@ -2082,7 +2286,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified catalog or all catalogs.
+   * 
+   * @remarks
    * Retrieves the details of a specified catalog or all catalogs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetCatalogsRequest
    * @returns GetCatalogsResponse
@@ -2094,7 +2302,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specified database or lists all databases under a specified catalog.
+   * Queries the information of databases in a specified catalog or lists all databases.
+   * 
+   * @remarks
+   * Queries the information of databases in a specified catalog or lists all databases.
+   * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - GetDatabasesRequest
    * @param headers - GetDatabasesHeaders
@@ -2136,7 +2348,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specified database or lists all databases under a specified catalog.
+   * Queries the information of databases in a specified catalog or lists all databases.
+   * 
+   * @remarks
+   * Queries the information of databases in a specified catalog or lists all databases.
+   * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - GetDatabasesRequest
    * @returns GetDatabasesResponse
@@ -2148,7 +2364,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks the deployment result of a job draft.
+   * Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+   * 
+   * @remarks
+   * Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetDeployDeploymentDraftResultHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2182,7 +2402,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks the deployment result of a job draft.
+   * Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+   * 
+   * @remarks
+   * Retrieves the deployment result of a job draft based on the ID of the asynchronous ticket.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetDeployDeploymentDraftResultResponse
    */
   async getDeployDeploymentDraftResult(namespace: string, ticketId: string): Promise<$_model.GetDeployDeploymentDraftResultResponse> {
@@ -2192,7 +2416,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of a deployment.
+   * Retrieves the details of a deployed job.
+   * 
+   * @remarks
+   * Retrieves the details of a deployed job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetDeploymentHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2226,7 +2454,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of a deployment.
+   * Retrieves the details of a deployed job.
+   * 
+   * @remarks
+   * Retrieves the details of a deployed job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetDeploymentResponse
    */
   async getDeployment(namespace: string, deploymentId: string): Promise<$_model.GetDeploymentResponse> {
@@ -2236,7 +2468,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an SQL or data ingestion job draft.
+   * Retrieves the details of an SQL job draft.
+   * 
+   * @remarks
+   * Retrieves the details of an SQL job draft.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - GetDeploymentDraftHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2270,7 +2506,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an SQL or data ingestion job draft.
+   * Retrieves the details of an SQL job draft.
+   * 
+   * @remarks
+   * Retrieves the details of an SQL job draft.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns GetDeploymentDraftResponse
    */
   async getDeploymentDraft(namespace: string, deploymentDraftId: string): Promise<$_model.GetDeploymentDraftResponse> {
@@ -2280,7 +2520,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Before using an API to edit, validate, or deploy a job draft, you must acquire an edit lock to prevent conflicts between user interface (UI) and API operations. Acquiring this lock requires either the "Develop SQL/YAML Job (Create, Edit)" or "Unlock SQL/YAML Job Draft" permission.
+   * Acquires the edit lock for a job draft to prevent conflicts between console and API operations.
+   * 
+   * @remarks
+   * When you call the API to edit a job draft, you must first acquire the edit lock to prevent conflicts between console operations and API operations.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetDeploymentDraftLockRequest
    * @param headers - GetDeploymentDraftLockHeaders
@@ -2322,7 +2566,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Before using an API to edit, validate, or deploy a job draft, you must acquire an edit lock to prevent conflicts between user interface (UI) and API operations. Acquiring this lock requires either the "Develop SQL/YAML Job (Create, Edit)" or "Unlock SQL/YAML Job Draft" permission.
+   * Acquires the edit lock for a job draft to prevent conflicts between console and API operations.
+   * 
+   * @remarks
+   * When you call the API to edit a job draft, you must first acquire the edit lock to prevent conflicts between console operations and API operations.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetDeploymentDraftLockRequest
    * @returns GetDeploymentDraftLockResponse
@@ -2334,10 +2582,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets a list of deployed jobs and their information on a node by a specified IP address.
+   * Queries the list and details of deployed jobs on a node by specifying an IP address.
    * 
    * @remarks
-   * Use this operation to query for associated Flink deployments based on the source or destination IP address and port of a network connection.
+   * This operation queries associated deployed Flink jobs by using the source IP address and port or the destination IP address and port in a network connection.
+   * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetDeploymentsByIpRequest
    * @param headers - GetDeploymentsByIpHeaders
@@ -2399,10 +2648,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets a list of deployed jobs and their information on a node by a specified IP address.
+   * Queries the list and details of deployed jobs on a node by specifying an IP address.
    * 
    * @remarks
-   * Use this operation to query for associated Flink deployments based on the source or destination IP address and port of a network connection.
+   * This operation queries associated deployed Flink jobs by using the source IP address and port or the destination IP address and port in a network connection.
+   * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetDeploymentsByIpRequest
    * @returns GetDeploymentsByIpResponse
@@ -2414,10 +2664,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of deployed jobs and their information by a specified label.
+   * Queries the list of deployed jobs and job information associated with specified labels.
    * 
    * @remarks
-   * Queries a list of deployed jobs and their details by a specified job label. The query performs an exact match on the `labelKey` and `labelValue`.
+   * This operation queries the list of deployed jobs and their details associated with specified job labels. It supports exact matching by labelKey and labelValue.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetDeploymentsByLabelRequest
    * @param headers - GetDeploymentsByLabelHeaders
@@ -2471,10 +2722,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of deployed jobs and their information by a specified label.
+   * Queries the list of deployed jobs and job information associated with specified labels.
    * 
    * @remarks
-   * Queries a list of deployed jobs and their details by a specified job label. The query performs an exact match on the `labelKey` and `labelValue`.
+   * This operation queries the list of deployed jobs and their details associated with specified job labels. It supports exact matching by labelKey and labelValue.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetDeploymentsByLabelRequest
    * @returns GetDeploymentsByLabelResponse
@@ -2486,7 +2738,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves deployed job instances by name from a specified workspace and namespace.
+   * Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+   * 
+   * @remarks
+   * Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetDeploymentsByNameRequest
    * @param headers - GetDeploymentsByNameHeaders
@@ -2532,7 +2788,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves deployed job instances by name from a specified workspace and namespace.
+   * Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+   * 
+   * @remarks
+   * Retrieves deployed job instances that match a specified deployment name in a given workspace and project.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetDeploymentsByNameRequest
    * @returns GetDeploymentsByNameResponse
@@ -2544,7 +2804,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves runtime events.
+   * Retrieves run events.
+   * 
+   * @remarks
+   * Retrieves run events.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetEventsRequest
    * @param headers - GetEventsHeaders
@@ -2598,7 +2862,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves runtime events.
+   * Retrieves run events.
+   * 
+   * @remarks
+   * Retrieves run events.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetEventsRequest
    * @returns GetEventsResponse
@@ -2610,7 +2878,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specific folder.
+   * Retrieves the details of a folder.
+   * 
+   * @remarks
+   * Retrieves the details of a folder.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetFolderRequest
    * @param headers - GetFolderHeaders
@@ -2656,7 +2928,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specific folder.
+   * Retrieves the details of a folder.
+   * 
+   * @remarks
+   * Retrieves the details of a folder.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetFolderRequest
    * @returns GetFolderResponse
@@ -2668,7 +2944,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the asynchronous generation result of fine-grained resources based on the ID of the ticket that applies for an asynchronous generation.
+   * Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+   * 
+   * @remarks
+   * Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetGenerateResourcePlanResultHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2702,7 +2982,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the asynchronous generation result of fine-grained resources based on the ID of the ticket that applies for an asynchronous generation.
+   * Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+   * 
+   * @remarks
+   * Retrieves the results of asynchronously generating fine-grained resources based on the asynchronous ticket ID.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
    * @returns GetGenerateResourcePlanResultResponse
    */
   async getGenerateResourcePlanResult(namespace: string, ticketId: string): Promise<$_model.GetGenerateResourcePlanResultResponse> {
@@ -2712,7 +2996,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the result of a hot update for a job.
+   * Retrieves the result of a dynamic update for a job.
+   * 
+   * @remarks
+   * Retrieves the result of a dynamic update for a job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetHotUpdateJobResultHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2746,7 +3034,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the result of a hot update for a job.
+   * Retrieves the result of a dynamic update for a job.
+   * 
+   * @remarks
+   * Retrieves the result of a dynamic update for a job.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetHotUpdateJobResultResponse
    */
   async getHotUpdateJobResult(namespace: string, jobHotUpdateId: string): Promise<$_model.GetHotUpdateJobResultResponse> {
@@ -2756,7 +3048,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed information about a job instance.
+   * Retrieves the details of a job instance.
+   * 
+   * @remarks
+   * Retrieves the details of a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetJobHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2790,7 +3086,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed information about a job instance.
+   * Retrieves the details of a job instance.
+   * 
+   * @remarks
+   * Retrieves the details of a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetJobResponse
    */
   async getJob(namespace: string, jobId: string): Promise<$_model.GetJobResponse> {
@@ -2800,7 +3100,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs intelligent diagnostics on a job and retrieves information about abnormal diagnostic items.
+   * Diagnoses a job and retrieves information about abnormal diagnostic items.
+   * 
+   * @remarks
+   * Diagnoses a job and retrieves information about abnormal diagnostic items.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform-packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - GetJobDiagnosisHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2834,7 +3138,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs intelligent diagnostics on a job and retrieves information about abnormal diagnostic items.
+   * Diagnoses a job and retrieves information about abnormal diagnostic items.
+   * 
+   * @remarks
+   * Diagnoses a job and retrieves information about abnormal diagnostic items.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform-packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns GetJobDiagnosisResponse
    */
   async getJobDiagnosis(namespace: string, deploymentId: string, jobId: string): Promise<$_model.GetJobDiagnosisResponse> {
@@ -2844,7 +3152,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the latest startup logs of a job.
+   * Retrieves the latest startup log of a job instance.
+   * 
+   * @remarks
+   * Retrieves the latest startup log of a job instance.
+   * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate and call the OpenAPI client directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param headers - GetLatestJobStartLogHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2878,7 +3190,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the latest startup logs of a job.
+   * Retrieves the latest startup log of a job instance.
+   * 
+   * @remarks
+   * Retrieves the latest startup log of a job instance.
+   * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate and call the OpenAPI client directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * @returns GetLatestJobStartLogResponse
    */
   async getLatestJobStartLog(namespace: string, deploymentId: string): Promise<$_model.GetLatestJobStartLogResponse> {
@@ -2888,7 +3204,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the lineage information of a deployment.
+   * Retrieves the lineage information of jobs and data.
+   * 
+   * @remarks
+   * Retrieves the lineage information of jobs and data.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetLineageInfoRequest
    * @param headers - GetLineageInfoHeaders
@@ -2925,7 +3245,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the lineage information of a deployment.
+   * Retrieves the lineage information of jobs and data.
+   * 
+   * @remarks
+   * Retrieves the lineage information of jobs and data.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetLineageInfoRequest
    * @returns GetLineageInfoResponse
@@ -2937,7 +3261,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the permissions of a member.
+   * Queries the details of user authorization.
+   * 
+   * @remarks
+   * Retrieves the member information of a project workspace.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetMemberHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2971,7 +3299,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the permissions of a member.
+   * Queries the details of user authorization.
+   * 
+   * @remarks
+   * Retrieves the member information of a project workspace.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetMemberResponse
    */
   async getMember(namespace: string, member: string): Promise<$_model.GetMemberResponse> {
@@ -2982,6 +3314,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the inspection configuration.
+   * 
+   * @remarks
+   * Retrieves the inspection configuration.
+   * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetPatrolConfigRequest
    * @param headers - GetPatrolConfigHeaders
@@ -3019,6 +3355,10 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the inspection configuration.
    * 
+   * @remarks
+   * Retrieves the inspection configuration.
+   * > **AI/Agent call guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+   * 
    * @param request - GetPatrolConfigRequest
    * @returns GetPatrolConfigResponse
    */
@@ -3030,6 +3370,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the details of an inspection report.
+   * 
+   * @remarks
+   * Retrieves the details of an inspection report.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - GetPatrolReportDetailRequest
    * @param headers - GetPatrolReportDetailHeaders
@@ -3081,6 +3425,10 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the details of an inspection report.
    * 
+   * @remarks
+   * Retrieves the details of an inspection report.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
    * @param request - GetPatrolReportDetailRequest
    * @returns GetPatrolReportDetailResponse
    */
@@ -3091,7 +3439,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取上传文件URL
+   * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
    * 
    * @param request - GetPreSignedUrlForPutObjectRequest
    * @param headers - GetPreSignedUrlForPutObjectHeaders
@@ -3133,7 +3481,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取上传文件URL
+   * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
    * 
    * @param request - GetPreSignedUrlForPutObjectRequest
    * @returns GetPreSignedUrlForPutObjectResponse
@@ -3145,7 +3493,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details of a savepoint and checkpoint.
+   * Retrieves the details of savepoints and system checkpoints.
+   * 
+   * @remarks
+   * Retrieves the details of savepoints and system checkpoints.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - GetSavepointHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3179,7 +3531,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details of a savepoint and checkpoint.
+   * Retrieves the details of savepoints and system checkpoints.
+   * 
+   * @remarks
+   * Retrieves the details of savepoints and system checkpoints.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns GetSavepointResponse
    */
   async getSavepoint(namespace: string, savepointId: string): Promise<$_model.GetSavepointResponse> {
@@ -3190,6 +3546,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves a session cluster.
+   * 
+   * @remarks
+   * Retrieves a session cluster.
+   * > **AI/Agent call guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - GetSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3224,6 +3584,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves a session cluster.
+   * 
+   * @remarks
+   * Retrieves a session cluster.
+   * > **AI/Agent call guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns GetSessionClusterResponse
    */
   async getSessionCluster(namespace: string, sessionClusterName: string): Promise<$_model.GetSessionClusterResponse> {
@@ -3281,7 +3645,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specific table or information about all tables under a specified database in a catalog.
+   * Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+   * 
+   * @remarks
+   * Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetTablesRequest
    * @param headers - GetTablesHeaders
@@ -3323,7 +3691,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specific table or information about all tables under a specified database in a catalog.
+   * Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+   * 
+   * @remarks
+   * Retrieves the details of a specific table or the information of all tables in a database under a specified catalog.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetTablesRequest
    * @returns GetTablesResponse
@@ -3335,7 +3707,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of the JAR or Python file that corresponds to the user-defined function (UDF) that you upload and create.
+   * Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+   * 
+   * @remarks
+   * Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetUdfArtifactsRequest
    * @param headers - GetUdfArtifactsHeaders
@@ -3377,7 +3753,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of the JAR or Python file that corresponds to the user-defined function (UDF) that you upload and create.
+   * Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+   * 
+   * @remarks
+   * Retrieves the details of the JAR or Python file containing UDFs that you uploaded and created.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - GetUdfArtifactsRequest
    * @returns GetUdfArtifactsResponse
@@ -3389,7 +3769,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the depth validation result of a job draft by ticket ID.
+   * Queries the deep check results of a stream draft by ticket ID.
+   * 
+   * @remarks
+   * Queries the deep check results of a stream draft by ticket ID.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - GetValidateDeploymentDraftResultHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3423,7 +3807,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the depth validation result of a job draft by ticket ID.
+   * Queries the deep check results of a stream draft by ticket ID.
+   * 
+   * @remarks
+   * Queries the deep check results of a stream draft by ticket ID.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns GetValidateDeploymentDraftResultResponse
    */
   async getValidateDeploymentDraftResult(namespace: string, ticketId: string): Promise<$_model.GetValidateDeploymentDraftResultResponse> {
@@ -3433,7 +3821,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Dynamically updates parameters or resources of a deployment that is running.
+   * Dynamically updates the parameters or resources of a running job.
+   * 
+   * @remarks
+   * Dynamically updates the parameters or resources of a running job.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - HotUpdateJobHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3467,7 +3859,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Dynamically updates parameters or resources of a deployment that is running.
+   * Dynamically updates the parameters or resources of a running job.
+   * 
+   * @remarks
+   * Dynamically updates the parameters or resources of a running job.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns HotUpdateJobResponse
    */
   async hotUpdateJob(namespace: string, jobId: string): Promise<$_model.HotUpdateJobResponse> {
@@ -3547,7 +3943,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of existing custom connectors.
+   * Queries the list of registered custom connectors.
+   * 
+   * @remarks
+   * Queries the list of registered custom connectors.
+   * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - ListCustomConnectorsHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3581,7 +3981,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of existing custom connectors.
+   * Queries the list of registered custom connectors.
+   * 
+   * @remarks
+   * Queries the list of registered custom connectors.
+   * > **AI/Agent invocation guide**: When calling this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * @returns ListCustomConnectorsResponse
    */
   async listCustomConnectors(namespace: string): Promise<$_model.ListCustomConnectorsResponse> {
@@ -3591,7 +3995,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of SQL or data ingestion job drafts.
+   * Queries a list of SQL and data ingestion job drafts.
+   * 
+   * @remarks
+   * Retrieves a list of SQL and data ingestion job drafts.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListDeploymentDraftsRequest
    * @param headers - ListDeploymentDraftsHeaders
@@ -3637,7 +4045,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of SQL or data ingestion job drafts.
+   * Queries a list of SQL and data ingestion job drafts.
+   * 
+   * @remarks
+   * Retrieves a list of SQL and data ingestion job drafts.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListDeploymentDraftsRequest
    * @returns ListDeploymentDraftsResponse
@@ -3649,7 +4061,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of clusters in which deployments can be deployed. The cluster can be a session cluster or a per-job cluster.
+   * Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+   * 
+   * @remarks
+   * Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+   * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListDeploymentTargetsRequest
    * @param headers - ListDeploymentTargetsHeaders
@@ -3695,7 +4111,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of clusters in which deployments can be deployed. The cluster can be a session cluster or a per-job cluster.
+   * Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+   * 
+   * @remarks
+   * Retrieves a list of deployment targets for a job. A deployment target is a session cluster or a per-job cluster.
+   * > **AI/Agent invocation guidelines**: If you call this API in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListDeploymentTargetsRequest
    * @returns ListDeploymentTargetsResponse
@@ -3707,7 +4127,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve information about all deployed jobs.
+   * Retrieves information about all deployed jobs.
+   * 
+   * @remarks
+   * Retrieves information about all deployed jobs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ListDeploymentsRequest
    * @param headers - ListDeploymentsHeaders
@@ -3785,7 +4209,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve information about all deployed jobs.
+   * Retrieves information about all deployed jobs.
+   * 
+   * @remarks
+   * Retrieves information about all deployed jobs.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ListDeploymentsRequest
    * @returns ListDeploymentsResponse
@@ -3858,7 +4286,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of engine versions that are supported by Realtime Compute for Apache Flink.
+   * Retrieves a list of DPI engine versions supported by the system.
+   * 
+   * @remarks
+   * Retrieves a list of DPI engine versions supported by the system.
+   * > **AI/Agent invocation guidelines**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param headers - ListEngineVersionMetadataHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3892,7 +4324,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of engine versions that are supported by Realtime Compute for Apache Flink.
+   * Retrieves a list of DPI engine versions supported by the system.
+   * 
+   * @remarks
+   * Retrieves a list of DPI engine versions supported by the system.
+   * > **AI/Agent invocation guidelines**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * @returns ListEngineVersionMetadataResponse
    */
   async listEngineVersionMetadata(): Promise<$_model.ListEngineVersionMetadataResponse> {
@@ -3902,7 +4338,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about all job instances for a specified deployment.
+   * Retrieves information about all job instances of a deployed job.
+   * 
+   * @remarks
+   * Retrieves information about all job instances of a deployed job.
+   * > **AI/Agent invocation guide**: When calling this API in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListJobsRequest
    * @param headers - ListJobsHeaders
@@ -3960,7 +4400,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about all job instances for a specified deployment.
+   * Retrieves information about all job instances of a deployed job.
+   * 
+   * @remarks
+   * Retrieves information about all job instances of a deployed job.
+   * > **AI/Agent invocation guide**: When calling this API in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListJobsRequest
    * @returns ListJobsResponse
@@ -3972,7 +4416,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the mappings between the ID and permissions of a member in a specific namespace.
+   * Queries the mapping between user UIDs and authorizations in a specific project.
+   * 
+   * @remarks
+   * Queries the mapping between user UIDs and authorizations in a specific project.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListMembersRequest
    * @param headers - ListMembersHeaders
@@ -4018,7 +4466,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the mappings between the ID and permissions of a member in a specific namespace.
+   * Queries the mapping between user UIDs and authorizations in a specific project.
+   * 
+   * @remarks
+   * Queries the mapping between user UIDs and authorizations in a specific project.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListMembersRequest
    * @returns ListMembersResponse
@@ -4030,7 +4482,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of inspection reports.
+   * Queries inspection reports.
+   * 
+   * @remarks
+   * Queries inspection reports.
+   * > **AI/Agent invocation guide**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ListPatrolReportsRequest
    * @param headers - ListPatrolReportsHeaders
@@ -4096,7 +4552,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of inspection reports.
+   * Queries inspection reports.
+   * 
+   * @remarks
+   * Queries inspection reports.
+   * > **AI/Agent invocation guide**: If you invoke this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ListPatrolReportsRequest
    * @returns ListPatrolReportsResponse
@@ -4108,7 +4568,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of savepoints or checkpoints.
+   * Retrieves a list of job snapshots.
+   * 
+   * @remarks
+   * Retrieves a list of job snapshots.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListSavepointsRequest
    * @param headers - ListSavepointsHeaders
@@ -4162,7 +4626,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of savepoints or checkpoints.
+   * Retrieves a list of job snapshots.
+   * 
+   * @remarks
+   * Retrieves a list of job snapshots.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially encapsulated skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListSavepointsRequest
    * @returns ListSavepointsResponse
@@ -4236,7 +4704,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution history of a scheduled plan.
+   * Retrieves the execution history of scheduled plans.
    * 
    * @param request - ListScheduledPlanExecutedHistoryRequest
    * @param headers - ListScheduledPlanExecutedHistoryHeaders
@@ -4282,7 +4750,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the execution history of a scheduled plan.
+   * Retrieves the execution history of scheduled plans.
    * 
    * @param request - ListScheduledPlanExecutedHistoryRequest
    * @returns ListScheduledPlanExecutedHistoryResponse
@@ -4294,7 +4762,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation lists session clusters.
+   * Retrieves a list of session clusters.
+   * 
+   * @remarks
+   * Retrieves a list of session clusters.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - ListSessionClustersHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4328,7 +4800,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This operation lists session clusters.
+   * Retrieves a list of session clusters.
+   * 
+   * @remarks
+   * Retrieves a list of session clusters.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the API client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * @returns ListSessionClustersResponse
    */
   async listSessionClusters(namespace: string): Promise<$_model.ListSessionClustersResponse> {
@@ -4338,7 +4814,59 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of variables.
+   * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+   * 
+   * @param request - ListUploadedArtifactsRequest
+   * @param headers - ListUploadedArtifactsHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUploadedArtifactsResponse
+   */
+  async listUploadedArtifactsWithOptions(namespace: string, request: $_model.ListUploadedArtifactsRequest, headers: $_model.ListUploadedArtifactsHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ListUploadedArtifactsResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUploadedArtifacts",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/artifacts/v2/namespaces/${$dara.URL.percentEncode(namespace)}/artifacts`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUploadedArtifactsResponse>(await this.callApi(params, req, runtime), new $_model.ListUploadedArtifactsResponse({}));
+  }
+
+  /**
+   * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+   * 
+   * @param request - ListUploadedArtifactsRequest
+   * @returns ListUploadedArtifactsResponse
+   */
+  async listUploadedArtifacts(namespace: string, request: $_model.ListUploadedArtifactsRequest): Promise<$_model.ListUploadedArtifactsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ListUploadedArtifactsHeaders({ });
+    return await this.listUploadedArtifactsWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves a list of variables.
+   * 
+   * @remarks
+   * Retrieves a list of variables.
+   * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListVariablesRequest
    * @param headers - ListVariablesHeaders
@@ -4384,7 +4912,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of variables.
+   * Retrieves a list of variables.
+   * 
+   * @remarks
+   * Retrieves a list of variables.
+   * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - ListVariablesRequest
    * @returns ListVariablesResponse
@@ -4396,7 +4928,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a custom connector in a namespace. The registered custom connector can be used in SQL statements.
+   * Registers a custom connector in a project. The registered custom connector can be used in SQL.
+   * 
+   * @remarks
+   * Registers a custom connector in a project. The registered custom connector can be used in SQL.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - RegisterCustomConnectorRequest
    * @param headers - RegisterCustomConnectorHeaders
@@ -4438,7 +4974,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a custom connector in a namespace. The registered custom connector can be used in SQL statements.
+   * Registers a custom connector in a project. The registered custom connector can be used in SQL.
+   * 
+   * @remarks
+   * Registers a custom connector in a project. The registered custom connector can be used in SQL.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - RegisterCustomConnectorRequest
    * @returns RegisterCustomConnectorResponse
@@ -4450,7 +4990,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers specific or all of the user-defined functions (UDFs) that are parsed from the JAR files. The registered functions can be used in SQL statements.
+   * Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+   * 
+   * @remarks
+   * Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - RegisterUdfFunctionRequest
    * @param headers - RegisterUdfFunctionHeaders
@@ -4500,7 +5044,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers specific or all of the user-defined functions (UDFs) that are parsed from the JAR files. The registered functions can be used in SQL statements.
+   * Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+   * 
+   * @remarks
+   * Registers one or more user-defined functions parsed from an existing user-defined function file for use in SQL statements.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - RegisterUdfFunctionRequest
    * @returns RegisterUdfFunctionResponse
@@ -4512,7 +5060,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create and start a job instance.
+   * Creates and starts a job instance.
    * 
    * @deprecated OpenAPI StartJob is deprecated
    * 
@@ -4551,7 +5099,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create and start a job instance.
+   * Creates and starts a job instance.
    * 
    * @deprecated OpenAPI StartJob is deprecated
    * 
@@ -4567,6 +5115,10 @@ export default class Client extends OpenApi {
 
   /**
    * Starts a job instance.
+   * 
+   * @remarks
+   * Starts a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - StartJobWithParamsRequest
    * @param headers - StartJobWithParamsHeaders
@@ -4605,6 +5157,10 @@ export default class Client extends OpenApi {
   /**
    * Starts a job instance.
    * 
+   * @remarks
+   * Starts a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
    * @param request - StartJobWithParamsRequest
    * @returns StartJobWithParamsResponse
    */
@@ -4616,6 +5172,10 @@ export default class Client extends OpenApi {
 
   /**
    * Starts a session cluster.
+   * 
+   * @remarks
+   * Starts a session cluster.
+   * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - StartSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4650,6 +5210,10 @@ export default class Client extends OpenApi {
 
   /**
    * Starts a session cluster.
+   * 
+   * @remarks
+   * Starts a session cluster.
+   * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
    * @returns StartSessionClusterResponse
    */
   async startSessionCluster(namespace: string, sessionClusterName: string): Promise<$_model.StartSessionClusterResponse> {
@@ -4708,7 +5272,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the application of a scheduled plan.
+   * Stops the scheduled plan of an application.
    * 
    * @param headers - StopApplyScheduledPlanHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4742,7 +5306,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops the application of a scheduled plan.
+   * Stops the scheduled plan of an application.
    * @returns StopApplyScheduledPlanResponse
    */
   async stopApplyScheduledPlan(namespace: string, scheduledPlanId: string): Promise<$_model.StopApplyScheduledPlanResponse> {
@@ -4753,6 +5317,10 @@ export default class Client extends OpenApi {
 
   /**
    * Stops a job instance.
+   * 
+   * @remarks
+   * Stops a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - StopJobRequest
    * @param headers - StopJobHeaders
@@ -4791,6 +5359,10 @@ export default class Client extends OpenApi {
   /**
    * Stops a job instance.
    * 
+   * @remarks
+   * Stops a job instance.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
    * @param request - StopJobRequest
    * @returns StopJobResponse
    */
@@ -4802,6 +5374,10 @@ export default class Client extends OpenApi {
 
   /**
    * Stops a session cluster.
+   * 
+   * @remarks
+   * Stops a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param headers - StopSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4836,6 +5412,10 @@ export default class Client extends OpenApi {
 
   /**
    * Stops a session cluster.
+   * 
+   * @remarks
+   * Stops a session cluster.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * @returns StopSessionClusterResponse
    */
   async stopSessionCluster(namespace: string, sessionClusterName: string): Promise<$_model.StopSessionClusterResponse> {
@@ -4845,7 +5425,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes an SQL query script task.
+   * Stops an SQL data query script task.
    * 
    * @param request - StopSqlExecutionRequest
    * @param headers - StopSqlExecutionHeaders
@@ -4881,7 +5461,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes an SQL query script task.
+   * Stops an SQL data query script task.
    * 
    * @param request - StopSqlExecutionRequest
    * @returns StopSqlExecutionResponse
@@ -4950,6 +5530,10 @@ export default class Client extends OpenApi {
   /**
    * Triggers an inspection.
    * 
+   * @remarks
+   * Triggers an inspection.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
    * @param request - TriggerPatrolRequest
    * @param headers - TriggerPatrolHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4995,6 +5579,10 @@ export default class Client extends OpenApi {
 
   /**
    * Triggers an inspection.
+   * 
+   * @remarks
+   * Triggers an inspection.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - TriggerPatrolRequest
    * @returns TriggerPatrolResponse
@@ -5064,7 +5652,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates information about a deployment.
+   * Updates the information of a deployed job.
+   * 
+   * @remarks
+   * Updates the information of a deployed job.
+   * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - UpdateDeploymentRequest
    * @param headers - UpdateDeploymentHeaders
@@ -5101,7 +5693,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates information about a deployment.
+   * Updates the information of a deployed job.
+   * 
+   * @remarks
+   * Updates the information of a deployed job.
+   * > **AI/Agent call guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - UpdateDeploymentRequest
    * @returns UpdateDeploymentResponse
@@ -5168,7 +5764,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the draft of an SQL or data ingestion job.
+   * Updates an SQL or data ingestion job draft.
+   * 
+   * @remarks
+   * Updates an SQL or data ingestion job draft.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateDeploymentDraftRequest
    * @param headers - UpdateDeploymentDraftHeaders
@@ -5205,7 +5805,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the draft of an SQL or data ingestion job.
+   * Updates an SQL or data ingestion job draft.
+   * 
+   * @remarks
+   * Updates an SQL or data ingestion job draft.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateDeploymentDraftRequest
    * @returns UpdateDeploymentDraftResponse
@@ -5269,7 +5873,8 @@ export default class Client extends OpenApi {
    * Updates a deployment target.
    * 
    * @remarks
-   * This new API operation updates deployment targets that use fixed resources, elastic resources, or mixed mode. The previous operation supported only fixed and elastic resources.
+   * The original API operation for updating deployment targets only supported creating deployment targets for fixed or elastic resources. The new API operation supports updating deployment targets for fixed resources, elastic resources, or mixed pattern deployment targets.
+   * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - UpdateDeploymentTargetV2Request
    * @param headers - UpdateDeploymentTargetV2Headers
@@ -5309,7 +5914,8 @@ export default class Client extends OpenApi {
    * Updates a deployment target.
    * 
    * @remarks
-   * This new API operation updates deployment targets that use fixed resources, elastic resources, or mixed mode. The previous operation supported only fixed and elastic resources.
+   * The original API operation for updating deployment targets only supported creating deployment targets for fixed or elastic resources. The new API operation supports updating deployment targets for fixed resources, elastic resources, or mixed pattern deployment targets.
+   * > **AI/Agent invocation guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - UpdateDeploymentTargetV2Request
    * @returns UpdateDeploymentTargetV2Response
@@ -5321,7 +5927,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a folder.
+   * Updates the information of a folder.
+   * 
+   * @remarks
+   * Updates the information of a folder.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - UpdateFolderRequest
    * @param headers - UpdateFolderHeaders
@@ -5358,7 +5968,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a folder.
+   * Updates the information of a folder.
+   * 
+   * @remarks
+   * Updates the information of a folder.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - UpdateFolderRequest
    * @returns UpdateFolderResponse
@@ -5370,7 +5984,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the permissions of one or more members in a specific namespace.
+   * Updates the permissions of one or more users in a specific project workspace.
+   * 
+   * @remarks
+   * Updates the permissions of one or more users in a specific project workspace.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateMemberRequest
    * @param headers - UpdateMemberHeaders
@@ -5407,7 +6025,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the permissions of one or more members in a specific namespace.
+   * Updates the permissions of one or more users in a specific project workspace.
+   * 
+   * @remarks
+   * Updates the permissions of one or more users in a specific project workspace.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateMemberRequest
    * @returns UpdateMemberResponse
@@ -5420,6 +6042,10 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the inspection configuration.
+   * 
+   * @remarks
+   * Updates the inspection configuration.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated Skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdatePatrolConfigRequest
    * @param headers - UpdatePatrolConfigHeaders
@@ -5478,6 +6104,10 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the inspection configuration.
+   * 
+   * @remarks
+   * Updates the inspection configuration.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated Skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdatePatrolConfigRequest
    * @returns UpdatePatrolConfigResponse
@@ -5540,6 +6170,10 @@ export default class Client extends OpenApi {
   /**
    * Updates a session cluster.
    * 
+   * @remarks
+   * Updates a session cluster.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
    * @param request - UpdateSessionClusterRequest
    * @param headers - UpdateSessionClusterHeaders
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5576,6 +6210,10 @@ export default class Client extends OpenApi {
 
   /**
    * Updates a session cluster.
+   * 
+   * @remarks
+   * Updates a session cluster.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate an OpenAPI client to call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI and agent scenarios.
    * 
    * @param request - UpdateSessionClusterRequest
    * @returns UpdateSessionClusterResponse
@@ -5636,7 +6274,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the JAR file of the user-defined function (UDF) that you create.
+   * Updates an existing custom function file.
+   * 
+   * @remarks
+   * Updates an existing custom function file.
+   * > **AI/Agent invocation guide**: When calling this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateUdfArtifactRequest
    * @param headers - UpdateUdfArtifactHeaders
@@ -5673,7 +6315,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the JAR file of the user-defined function (UDF) that you create.
+   * Updates an existing custom function file.
+   * 
+   * @remarks
+   * Updates an existing custom function file.
+   * > **AI/Agent invocation guide**: When calling this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateUdfArtifactRequest
    * @returns UpdateUdfArtifactResponse
@@ -5685,7 +6331,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the information about a variable in a namespace.
+   * Updates a project-level variable.
+   * 
+   * @remarks
+   * Updates a project-level variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateVariableRequest
    * @param headers - UpdateVariableHeaders
@@ -5722,7 +6372,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the information about a variable in a namespace.
+   * Updates a project-level variable.
+   * 
+   * @remarks
+   * Updates a project-level variable.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - UpdateVariableRequest
    * @returns UpdateVariableResponse
@@ -5734,10 +6388,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously performs an in-depth check of a Flink job draft to validate its syntax and resource configuration.
+   * Asynchronously performs a deep check on a Flink job draft, including syntax checks and resource configuration validation.
    * 
    * @remarks
-   * This API asynchronously validates a job draft. It conducts end-to-end compliance and compatibility checks on the draft\\"s configuration before it is submitted for deployment.
+   * This operation asynchronously performs a deep validation on a job draft. It is used to check the end-to-end compliance and compatibility of job draft configurations that have not been submitted for deployment.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ValidateDeploymentDraftAsyncRequest
    * @param headers - ValidateDeploymentDraftAsyncHeaders
@@ -5774,10 +6429,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously performs an in-depth check of a Flink job draft to validate its syntax and resource configuration.
+   * Asynchronously performs a deep check on a Flink job draft, including syntax checks and resource configuration validation.
    * 
    * @remarks
-   * This API asynchronously validates a job draft. It conducts end-to-end compliance and compatibility checks on the draft\\"s configuration before it is submitted for deployment.
+   * This operation asynchronously performs a deep validation on a job draft. It is used to check the end-to-end compliance and compatibility of job draft configurations that have not been submitted for deployment.
+   * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ValidateDeploymentDraftAsyncRequest
    * @returns ValidateDeploymentDraftAsyncResponse
@@ -5789,7 +6445,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies the code of an SQL deployment.
+   * Validates the SQL job code.
+   * 
+   * @remarks
+   * Validates the SQL job code.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ValidateSqlStatementRequest
    * @param headers - ValidateSqlStatementHeaders
@@ -5826,7 +6486,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies the code of an SQL deployment.
+   * Validates the SQL job code.
+   * 
+   * @remarks
+   * Validates the SQL job code.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - ValidateSqlStatementRequest
    * @returns ValidateSqlStatementResponse

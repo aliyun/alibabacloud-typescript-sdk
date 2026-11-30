@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMemberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - The business error code returned when success is false.
+   *  
+   * - An empty value returned when success is true.
    * 
    * @example
    * ""
@@ -15,9 +15,9 @@ export class DeleteMemberResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - The business error message returned when success is false.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - An empty value returned when success is true.
    * 
    * @example
    * ""
@@ -25,7 +25,7 @@ export class DeleteMemberResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code, which is uniformly 200. The success field indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -41,7 +41,7 @@ export class DeleteMemberResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

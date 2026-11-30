@@ -14,15 +14,15 @@ export class GetJobDiagnosisResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The diagnostics result.
+   * The diagnosis result.
    * 
    * @example
-   * As shown in the response example.
+   * As shown in the response example
    */
   data?: JobDiagnosis;
   /**
    * @remarks
-   * The error code. This parameter is not empty when success is false, indicating a business error code. This parameter is empty when success is true.
+   * The business error code. This parameter is returned when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -30,7 +30,7 @@ export class GetJobDiagnosisResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is not empty when success is false, indicating a business error message. This parameter is empty when success is true.
+   * The business error message. This parameter is returned when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -38,7 +38,7 @@ export class GetJobDiagnosisResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.
+   * The business status code. The value is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200
@@ -54,7 +54,7 @@ export class GetJobDiagnosisResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

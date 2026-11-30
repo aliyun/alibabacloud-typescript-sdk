@@ -10,7 +10,10 @@ export class ListPatrolReportsResponseBodyDataItemsScopeConfig extends $dara.Mod
   deploymentIds?: string[];
   /**
    * @remarks
-   * The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {
@@ -55,7 +58,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   completedAt?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -81,7 +84,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   inspectedJobs?: number;
   /**
    * @remarks
-   * The namespace.
+   * The project name.
    * 
    * @example
    * default-namespace
@@ -89,7 +92,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The number of jobs with delay and backpressure.
+   * The number of jobs with latency and backpressure.
    * 
    * @example
    * 1
@@ -121,7 +124,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The number of jobs with a Critical risk level.
+   * The number of jobs with a critical risk level.
    * 
    * @example
    * 0
@@ -129,7 +132,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   riskCriticalCount?: number;
   /**
    * @remarks
-   * The number of jobs with an Info risk level.
+   * The number of jobs with an info risk level.
    * 
    * @example
    * 1
@@ -137,7 +140,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   riskInfoCount?: number;
   /**
    * @remarks
-   * The number of jobs with a Warning risk level.
+   * The number of jobs with a warning risk level.
    * 
    * @example
    * 1
@@ -192,7 +195,7 @@ export class ListPatrolReportsResponseBodyDataItems extends $dara.Model {
   triggerType?: string;
   /**
    * @remarks
-   * The update time.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -286,7 +289,7 @@ export class ListPatrolReportsResponseBodyData extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -294,7 +297,7 @@ export class ListPatrolReportsResponseBodyData extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 5
@@ -333,12 +336,12 @@ export class ListPatrolReportsResponseBodyData extends $dara.Model {
 export class ListPatrolReportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paginated data of inspection reports.
+   * The paged data of inspection reports.
    */
   data?: ListPatrolReportsResponseBodyData;
   /**
    * @remarks
-   * The business error code. This value is not empty when success is false. This value is empty when success is true.
+   * The business error code. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -346,7 +349,7 @@ export class ListPatrolReportsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message. This value is not empty when success is false. This value is empty when success is true.
+   * The business error message. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -354,7 +357,7 @@ export class ListPatrolReportsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code, which is always 200. Use the success field to determine whether the business request was successful.
+   * The business status code, which is always 200. Use the success field to determine whether the business request is successful.
    * 
    * @example
    * 200
@@ -370,7 +373,7 @@ export class ListPatrolReportsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

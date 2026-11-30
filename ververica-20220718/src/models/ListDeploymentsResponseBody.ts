@@ -6,16 +6,14 @@ import { Deployment } from "./Deployment";
 export class ListDeploymentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - When success is true, returns a list of jobs that meet the query conditions;
-   * 
-   * - When success is false, returns an empty value.
+   * - If success is true, the list of jobs that meet the query conditions is returned.
+   * - If success is false, a null value is returned.
    */
   data?: Deployment[];
   /**
    * @remarks
-   * - When success is false, returns a business error code;
-   * 
-   * - When success is true, returns an empty value.
+   * - If success is false, the business error code is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -23,9 +21,8 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - When success is false, returns a business error message;
-   * 
-   * - When success is true, returns an empty value.
+   * - If success is false, the business error message is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -33,7 +30,7 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * Static field with a fixed value of 200.
+   * Fixed value: 200.
    * 
    * @example
    * 200
@@ -41,7 +38,7 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * Pagination parameter: page index, indicating the requested page number.
+   * The index of the requested page.
    * 
    * @example
    * 1
@@ -49,7 +46,7 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * Pagination parameter: the number of elements on the requested page.
+   * The number of elements on the requested page.
    * 
    * @example
    * 10
@@ -57,7 +54,7 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -65,7 +62,7 @@ export class ListDeploymentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request succeeded.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

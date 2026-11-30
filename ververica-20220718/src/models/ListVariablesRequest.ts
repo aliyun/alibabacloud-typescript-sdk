@@ -13,7 +13,7 @@ export class ListVariablesRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100. Default value: 10.
+   * The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
    * 
    * @example
    * 10

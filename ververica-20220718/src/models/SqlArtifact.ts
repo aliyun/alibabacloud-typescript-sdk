@@ -13,7 +13,7 @@ export class SqlArtifact extends $dara.Model {
    * The script of the SQL deployment.
    * 
    * @example
-   * CREATE TEMPORARY TABLE datagen_source(   name VARCHAR ) WITH (   \\"connector\\" = \\"datagen\\" ); CREATE TEMPORARY TABLE blackhole_sink(   name  VARCHAR ) with (   \\"connector\\" = \\"blackhole\\" ); INSERT INTO blackhole_sink SELECT name from datagen_source;
+   * CREATE TEMPORARY TABLE datagen_source(   name VARCHAR ) WITH (   \"connector\" = \"datagen\" ); CREATE TEMPORARY TABLE blackhole_sink(   name  VARCHAR ) with (   \"connector\" = \"blackhole\" ); INSERT INTO blackhole_sink SELECT name from datagen_source;
    */
   sqlScript?: string;
   static names(): { [key: string]: string } {

@@ -5,8 +5,23 @@ import { SessionClusterRunningInfo } from "./SessionClusterRunningInfo";
 
 
 export class SessionClusterStatus extends $dara.Model {
+  /**
+   * @remarks
+   * The current status of the session cluster.
+   * 
+   * @example
+   * RUNNING
+   */
   currentSessionClusterStatus?: string;
+  /**
+   * @remarks
+   * The session cluster failure information.
+   */
   failure?: SessionClusterFailureInfo;
+  /**
+   * @remarks
+   * The session cluster running information.
+   */
   running?: SessionClusterRunningInfo;
   static names(): { [key: string]: string } {
     return {

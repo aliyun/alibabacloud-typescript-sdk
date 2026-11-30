@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class Cell extends $dara.Model {
+  /**
+   * @remarks
+   * The string value of the cell.
+   * 
+   * @example
+   * Alice
+   */
   value?: string;
   static names(): { [key: string]: string } {
     return {

@@ -11,6 +11,9 @@ export class UpdatePatrolConfigRequestScopeConfig extends $dara.Model {
   /**
    * @remarks
    * The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {
@@ -45,7 +48,7 @@ export class UpdatePatrolConfigRequestScopeConfig extends $dara.Model {
 export class UpdatePatrolConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The cron expression that defines the inspection scheduling time.
+   * The Cron expression that defines the inspection schedule.
    * 
    * @example
    * 0 2 * * *
@@ -53,7 +56,7 @@ export class UpdatePatrolConfigRequest extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable the inspection.
+   * Specifies whether to enable inspection.
    * 
    * @example
    * true

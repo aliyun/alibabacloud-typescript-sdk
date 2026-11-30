@@ -6,16 +6,16 @@ import { AsyncResourcePlanOperationResult } from "./AsyncResourcePlanOperationRe
 export class GetGenerateResourcePlanResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, the asynchronous generation result was returned.
+   * - If success is true, the asynchronous operation result is returned.
    * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is false, a null value is returned.
    */
   data?: AsyncResourcePlanOperationResult;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -23,9 +23,9 @@ export class GetGenerateResourcePlanResultResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -33,7 +33,7 @@ export class GetGenerateResourcePlanResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The fixed value 200.
    * 
    * @example
    * 200
@@ -49,7 +49,7 @@ export class GetGenerateResourcePlanResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

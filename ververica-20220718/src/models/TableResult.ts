@@ -6,13 +6,23 @@ import { RowUpdate } from "./RowUpdate";
 export class TableResult extends $dara.Model {
   /**
    * @remarks
-   * The ID of the collect sink operator.
+   * The ID of the collect sink operator corresponding to the result table.
+   * 
+   * @example
+   * 7b9d2965-0716-46d3-b0c2-673e245943a2
    */
   collectSinkOperatorId?: string;
+  /**
+   * @remarks
+   * The change information for each row in the result table.
+   */
   rowUpdates?: RowUpdate[];
   /**
    * @remarks
-   * The name of the table.
+   * The name of the result table.
+   * 
+   * @example
+   * orders
    */
   tableName?: string;
   static names(): { [key: string]: string } {

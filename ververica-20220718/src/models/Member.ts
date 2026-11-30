@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Member extends $dara.Model {
   /**
    * @remarks
-   * The member ID.
+   * The member UID.
    * 
    * This parameter is required.
    * 
@@ -15,16 +15,10 @@ export class Member extends $dara.Model {
   member?: string;
   /**
    * @remarks
-   * The role of the member.
-   * 
-   * Valid values:
-   * 
-   * *   EDITOR
-   * *   VIEWER
-   * *   ADMIN
+   * The member role.
    * 
    * @example
-   * VIEWER
+   * viewer
    */
   role?: string;
   static names(): { [key: string]: string } {

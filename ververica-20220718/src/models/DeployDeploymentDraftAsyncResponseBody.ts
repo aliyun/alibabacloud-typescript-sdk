@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeployDeploymentDraftAsyncResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+   * The asynchronous ticket ID. You can use this ID to query the asynchronous operation result.
    * 
    * @example
    * b3dcdb25-bf36-457d-92ba-a36077e8****
@@ -35,13 +35,13 @@ export class DeployDeploymentDraftAsyncResponseBodyData extends $dara.Model {
 export class DeployDeploymentDraftAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the asynchronous operation. This parameter is returned when the request is successful.
+   * The asynchronous operation result information. This parameter is returned when success is true.
    */
   data?: DeployDeploymentDraftAsyncResponseBodyData;
   /**
    * @remarks
-   * - If success is false, an error code is returned.
-   * 
+   * - If success is false, the business error code is returned.
+   *  
    * - If success is true, an empty value is returned.
    * 
    * @example
@@ -50,7 +50,7 @@ export class DeployDeploymentDraftAsyncResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If success is false, an error message is returned.
+   * - If success is false, the business error message is returned.
    * 
    * - If success is true, an empty value is returned.
    * 
@@ -60,7 +60,7 @@ export class DeployDeploymentDraftAsyncResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code of the business operation. A value other than 200 indicates that the operation failed.
+   * Indicates whether the business request is successful. If the value is not empty and is not 200, the business processing fails.
    * 
    * @example
    * 200
@@ -76,7 +76,7 @@ export class DeployDeploymentDraftAsyncResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

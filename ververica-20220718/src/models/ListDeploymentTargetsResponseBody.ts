@@ -6,16 +6,16 @@ import { DeploymentTarget } from "./DeploymentTarget";
 export class ListDeploymentTargetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, a list of clusters in which the deployment is deployed was returned.
+   * - If success is true, the list of deployment targets that meet the query conditions is returned.
    * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is false, null is returned.
    */
   data?: DeploymentTarget[];
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, null is returned.
    * 
    * @example
    * ""
@@ -23,9 +23,9 @@ export class ListDeploymentTargetsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, null is returned.
    * 
    * @example
    * ""
@@ -33,7 +33,7 @@ export class ListDeploymentTargetsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The HTTP status code. Fixed value: 200.
    * 
    * @example
    * 200
@@ -65,7 +65,7 @@ export class ListDeploymentTargetsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -73,7 +73,7 @@ export class ListDeploymentTargetsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 1

@@ -11,6 +11,9 @@ export class TriggerPatrolRequestScopeConfig extends $dara.Model {
   /**
    * @remarks
    * The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+   * 
+   * @example
+   * {"environment":["production"]}
    */
   tags?: { [key: string]: string[] };
   static names(): { [key: string]: string } {

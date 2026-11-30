@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDeploymentsByIpRequest extends $dara.Model {
   /**
    * @remarks
-   * The destination IP address. This parameter is used to match the destination sink address of a job.
+   * The destination IP address, which is used to match the destination write address of the job.
    * 
    * @example
    * 10.100.2.200
@@ -13,7 +13,7 @@ export class GetDeploymentsByIpRequest extends $dara.Model {
   dstIp?: string;
   /**
    * @remarks
-   * The destination port. Use this parameter with dstIp.
+   * The destination port, which is used together with dstIp.
    * 
    * @example
    * 9092
@@ -21,7 +21,7 @@ export class GetDeploymentsByIpRequest extends $dara.Model {
   dstPort?: string;
   /**
    * @remarks
-   * Specifies whether to exclude the job summary from the response. If you exclude the summary, only deployment information is returned. This improves performance.
+   * Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class GetDeploymentsByIpRequest extends $dara.Model {
   ignoreJobSummary?: boolean;
   /**
    * @remarks
-   * Specifies whether to exclude resource configuration information. This reduces the size of the returned data.
+   * Specifies whether to ignore the resource configuration information to reduce the response size.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class GetDeploymentsByIpRequest extends $dara.Model {
   ignoreResourceSetting?: boolean;
   /**
    * @remarks
-   * The source IP address. This parameter is used to match the input source address of a job.
+   * The source IP address, which is used to match the input source address of the job.
    * 
    * @example
    * 192.168.1.100
@@ -45,7 +45,7 @@ export class GetDeploymentsByIpRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The source port. Use this parameter with srcIp for an exact match of the connection.
+   * The source port, which is used together with srcIp for an exact match of the connection.
    * 
    * @example
    * 54321

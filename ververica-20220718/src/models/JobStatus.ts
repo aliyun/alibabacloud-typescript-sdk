@@ -7,14 +7,13 @@ import { JobStatusRunning } from "./JobStatusRunning";
 export class JobStatus extends $dara.Model {
   /**
    * @remarks
-   * The status of the current job. Valid values:
-   * 
-   * *   STARTING
-   * *   RUNNING
-   * *   CANCELLING
-   * *   FAILED
-   * *   CANCELLED
-   * *   FINISHED
+   * The current status of the instance. Valid values:
+   * - STARTING: Starting.
+   * - RUNNING: Running.
+   * - CANCELLING: Stopping.
+   * - FAILED: Failed.
+   * - CANCELLED: Stopped.
+   * - FINISHED: Completed.
    * 
    * @example
    * RUNNING
@@ -22,14 +21,28 @@ export class JobStatus extends $dara.Model {
   currentJobStatus?: string;
   /**
    * @remarks
-   * The information about the job failure. This parameter is valid when the value of the currentJobStatus parameter is FAILED.
+   * The instance failure information. This data structure has a value when the job status is FAILED.
    */
   failure?: JobFailure;
+  /**
+   * @remarks
+   * The health score. The value ranges from 0 to 100 when it is not empty.
+   * 
+   * @example
+   * 100
+   */
   healthScore?: number;
+  /**
+   * @remarks
+   * The risk level.
+   * 
+   * @example
+   * RISK_LEVEL_LOW
+   */
   riskLevel?: string;
   /**
    * @remarks
-   * The details of the job. This parameter is valid when the value of the currentJobStatus parameter is RUNNING.
+   * The instance running information. This data structure has a value when the job status is RUNNING.
    */
   running?: JobStatusRunning;
   static names(): { [key: string]: string } {

@@ -6,12 +6,12 @@ import { ScheduledPlanExecutedInfo } from "./ScheduledPlanExecutedInfo";
 export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of jobs that meet the filter criteria. This parameter is returned only when the request is successful.
+   * The list of jobs that meet the conditions. This field is returned when success is true, and is empty when success is false.
    */
   data?: ScheduledPlanExecutedInfo[];
   /**
    * @remarks
-   * The error code that is returned if the request fails.
+   * The business error code. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message that is returned if the request fails.
+   * The business error message. This field is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200. Use the \\`success\\` parameter to determine whether the request was successful.
+   * The business status code, which is always 200. Use the success field to determine whether the business request is successful.
    * 
    * @example
    * 200
@@ -35,7 +35,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number for pagination.
    * 
    * @example
    * 1
@@ -43,7 +43,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries on the returned page.
+   * The number of entries per page for pagination.
    * 
    * @example
    * 10
@@ -59,7 +59,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true
@@ -67,7 +67,7 @@ export class ListScheduledPlanExecutedHistoryResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that meet the filter criteria.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 4

@@ -13,7 +13,7 @@ export class BasicResourceSettingSpec extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The capacity of the memory. Unit: GiB.
+   * The memory size, in GiB.
    * 
    * @example
    * 4 GiB

@@ -6,7 +6,7 @@ import { Deployment } from "./Deployment";
 export class CreateDeploymentRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the deployment.
+   * The deployment content.
    * 
    * This parameter is required.
    */

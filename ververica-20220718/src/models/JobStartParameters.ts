@@ -7,7 +7,7 @@ import { DeploymentRestoreStrategy } from "./DeploymentRestoreStrategy";
 export class JobStartParameters extends $dara.Model {
   /**
    * @remarks
-   * Job ID
+   * The job ID.
    * 
    * @example
    * 737d0921-c5ac-47fc-9ba9-07a1e0b4****
@@ -15,17 +15,20 @@ export class JobStartParameters extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * Job instance ID
+   * The job instance ID.
+   * 
+   * @example
+   * 00000000-0000-0000-0000-000000005043
    */
   jobId?: string;
   /**
    * @remarks
-   * Job variables
+   * The job variables.
    */
   localVariables?: LocalVariable[];
   /**
    * @remarks
-   * Resource queue for job execution
+   * The resource queue for job execution.
    * 
    * @example
    * default-queue
@@ -33,7 +36,7 @@ export class JobStartParameters extends $dara.Model {
   resourceQueueName?: string;
   /**
    * @remarks
-   * Job start offset settings
+   * The job startup position settings.
    */
   restoreStrategy?: DeploymentRestoreStrategy;
   static names(): { [key: string]: string } {

@@ -6,14 +6,14 @@ import { Member } from "./Member";
 export class UpdateMemberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * If the value of success was true, the member that was created was returned. If the value of success was false, a null value was returned.
+   * If success is true, the created member is returned. If success is false, a null value is returned.
    */
   data?: Member;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, a business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class UpdateMemberResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, a business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class UpdateMemberResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code, which is always 200. The success parameter indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class UpdateMemberResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

@@ -6,12 +6,12 @@ import { SessionCluster } from "./SessionCluster";
 export class GetSessionClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This data structure represents the retrieved session cluster.
+   * The data structure that represents the retrieved session cluster.
    */
   data?: SessionCluster;
   /**
    * @remarks
-   * The error code. This parameter is returned when \\`success\\` is \\`false\\`. If \\`success\\` is \\`true\\`, this parameter is empty.
+   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class GetSessionClusterResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned when \\`success\\` is \\`false\\`. If \\`success\\` is \\`true\\`, this parameter is empty.
+   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class GetSessionClusterResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. This parameter is always 200. Use the success parameter to determine whether the request was successful.
+   * The business status code, which is uniformly 200. The success field indicates whether the business request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class GetSessionClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

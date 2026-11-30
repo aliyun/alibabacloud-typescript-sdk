@@ -11,9 +11,9 @@ export class HotUpdateJobResponseBody extends $dara.Model {
   data?: HotUpdateJobResult;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - The error code. This value is returned when success is false.
+   *  
+   * - If success is true, this value is empty.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class HotUpdateJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - The error message. This value is returned when success is false.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, this value is empty.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class HotUpdateJobResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class HotUpdateJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

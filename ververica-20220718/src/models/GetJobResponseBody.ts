@@ -4,19 +4,26 @@ import { Job } from "./Job";
 
 
 export class GetJobResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The access denial details. This parameter is returned only when the user does not have the permissions to perform the operation.
+   * 
+   * @example
+   * ""
+   */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * - The job instance information if `success` is `true`.
+   * - If success is true, the queried instance information is returned.
    * 
-   * - An empty object if `success` is `false`.
+   * - If success is false, an empty value is returned.
    */
   data?: Job;
   /**
    * @remarks
-   * - An error code if `success` is `false`.
-   * 
-   * - An empty string if `success` is `true`.
+   * - If success is false, a business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -24,9 +31,9 @@ export class GetJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - An error message if `success` is `false`.
+   * - If success is false, a business error message is returned.
    * 
-   * - An empty string if `success` is `true`.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -34,7 +41,7 @@ export class GetJobResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * A fixed value of 200.
+   * Fixed value: 200.
    * 
    * @example
    * 200
@@ -50,7 +57,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

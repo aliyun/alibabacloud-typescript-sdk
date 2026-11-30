@@ -6,14 +6,14 @@ import { DeploymentDraft } from "./DeploymentDraft";
 export class UpdateDeploymentDraftResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The resulting job draft.
+   * The job draft result.
    */
   data?: DeploymentDraft;
   /**
    * @remarks
-   * - If the request fails, an error code is returned.
-   * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class UpdateDeploymentDraftResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the request fails, an error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the request is successful, this parameter is empty.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class UpdateDeploymentDraftResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value other than 200 indicates that the request failed.
+   * The business status code. If this value is not empty and is not 200, the business processing failed.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class UpdateDeploymentDraftResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * True

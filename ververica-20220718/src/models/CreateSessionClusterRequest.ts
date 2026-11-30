@@ -6,7 +6,7 @@ import { SessionCluster } from "./SessionCluster";
 export class CreateSessionClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The data structure of the session cluster to create.
+   * The data structure that represents the session cluster to be created.
    */
   body?: SessionCluster;
   static names(): { [key: string]: string } {

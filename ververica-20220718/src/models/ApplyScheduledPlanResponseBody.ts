@@ -6,12 +6,12 @@ import { ScheduledPlanAppliedInfo } from "./ScheduledPlanAppliedInfo";
 export class ApplyScheduledPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data structure of the applied scheduled plan.
+   * The data structure that represents the applied scheduled plan.
    */
   data?: ScheduledPlanAppliedInfo;
   /**
    * @remarks
-   * The error code returned if the request fails. This parameter is empty if the request is successful.
+   * The business error code. This field is returned only when success is false.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class ApplyScheduledPlanResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails. This parameter is empty if the request is successful.
+   * The error message. This field is returned only when success is false.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class ApplyScheduledPlanResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is returned. Use the \\`success\\` parameter to determine if the request was successful.
+   * The business status code, which is always 200. Use the success field to check whether the request is successful.
    * 
    * @example
    * 200
@@ -35,7 +35,7 @@ export class ApplyScheduledPlanResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -43,7 +43,7 @@ export class ApplyScheduledPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

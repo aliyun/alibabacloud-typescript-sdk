@@ -6,7 +6,7 @@ import { Variable } from "./Variable";
 export class UpdateVariableResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This parameter is returned in scenarios where the account is not authorized to perform operations.
+   * The detailed information about access denial. This field is returned when the user does not have the required permissions to perform the operation.
    * 
    * @example
    * “”
@@ -14,12 +14,12 @@ export class UpdateVariableResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The variable structure after the update.
+   * The structure of the updated variable.
    */
   data?: Variable;
   /**
    * @remarks
-   * If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+   * The business error code. This field is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class UpdateVariableResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+   * The business error message. This field is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -35,7 +35,7 @@ export class UpdateVariableResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code. The value is always 200. The success field indicates whether the request was successful.
    * 
    * @example
    * 200

@@ -6,7 +6,7 @@ export class ChatAiAgentHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The workspace.
+   * The workspace ID.
    * 
    * This parameter is required.
    * 

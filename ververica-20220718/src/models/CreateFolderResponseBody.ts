@@ -6,14 +6,14 @@ import { Folder } from "./Folder";
 export class CreateFolderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The structure of data in the folder.
+   * The data structure of the folder.
    */
   data?: Folder;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class CreateFolderResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class CreateFolderResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+   * The business status code. If the value is not empty and is not 200, the business processing failed.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class CreateFolderResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

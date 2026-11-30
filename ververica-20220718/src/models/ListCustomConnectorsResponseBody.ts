@@ -6,14 +6,14 @@ import { Connector } from "./Connector";
 export class ListCustomConnectorsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * If the value of success was true, the list of custom connectors in the namespace was returned. If the value of success was false, a null value was returned.
+   * The list of custom connectors in the project. If success is true, the list of custom connectors in the project is returned. If success is false, this parameter is empty.
    */
   data?: Connector[];
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, a business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class ListCustomConnectorsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, a business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class ListCustomConnectorsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+   * The business status code. The value is uniformly 200. The success parameter indicates whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class ListCustomConnectorsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

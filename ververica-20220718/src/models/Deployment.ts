@@ -12,17 +12,17 @@ import { StreamingResourceSetting } from "./StreamingResourceSetting";
 export class Deployment extends $dara.Model {
   /**
    * @remarks
-   * The data structure required to start the deployed job.
+   * The data structure that is required for a user to start a deployed job.
    */
   artifact?: Artifact;
   /**
    * @remarks
-   * Resource settings for a batch job.
+   * The batch job resource settings.
    */
   batchResourceSetting?: BatchResourceSetting;
   /**
    * @remarks
-   * Creation time.
+   * The creation time.
    * 
    * @example
    * 1714058507
@@ -30,7 +30,7 @@ export class Deployment extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Creator.
+   * The creator.
    * 
    * @example
    * 27846363877456****
@@ -38,7 +38,7 @@ export class Deployment extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * Name of the creator.
+   * The name of the creator.
    * 
    * @example
    * ****@streamcompute.onaliyun.com
@@ -46,7 +46,7 @@ export class Deployment extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * Indicates whether the deployed job has been modified after it was started.
+   * The flag that indicates whether the deployed job has been modified after it was started.
    * 
    * @example
    * true
@@ -54,7 +54,7 @@ export class Deployment extends $dara.Model {
   deploymentHasChanged?: boolean;
   /**
    * @remarks
-   * Deployed job ID.
+   * The ID of the deployed job.
    * 
    * @example
    * 00000000-0000-0000-0000-0000012312****
@@ -62,12 +62,12 @@ export class Deployment extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * Deployment target.
+   * The deployment target.
    */
   deploymentTarget?: BriefDeploymentTarget;
   /**
    * @remarks
-   * Description.
+   * The description.
    * 
    * @example
    * this is a deployment description
@@ -75,7 +75,7 @@ export class Deployment extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Engine version.
+   * The DPI engine version.
    * 
    * @example
    * vvr-6.0.0-flink-1.15
@@ -83,11 +83,9 @@ export class Deployment extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * Execution mode.
-   * 
-   * - STREAMING: stream mode.
-   * 
-   * - BATCH: batch mode.
+   * The execution mode. Valid values:
+   * - STREAMING: streaming mode
+   * - BATCH: batch mode
    * 
    * @example
    * STREAMING
@@ -95,7 +93,7 @@ export class Deployment extends $dara.Model {
   executionMode?: string;
   /**
    * @remarks
-   * Flink configuration.
+   * The Flink configuration.
    * 
    * @example
    * {"taskmanager.numberOfTaskSlots":"1"}
@@ -103,27 +101,30 @@ export class Deployment extends $dara.Model {
   flinkConf?: { [key: string]: any };
   /**
    * @remarks
-   * A summary of information about the job instances under the deployed job.
+   * The summary of job instance information for the deployed job.
    */
   jobSummary?: JobSummary;
   /**
    * @remarks
-   * Job labels.
+   * The job labels.
+   * 
+   * @example
+   * {"environment":"production"}
    */
   labels?: { [key: string]: any };
   /**
    * @remarks
-   * Job variables.
+   * The job variables.
    */
   localVariables?: LocalVariable[];
   /**
    * @remarks
-   * Log configuration.
+   * The log configuration.
    */
   logging?: Logging;
   /**
    * @remarks
-   * Modification time.
+   * The modification time.
    * 
    * @example
    * 1714058843
@@ -131,7 +132,7 @@ export class Deployment extends $dara.Model {
   modifiedAt?: string;
   /**
    * @remarks
-   * Modifier.
+   * The modifier.
    * 
    * @example
    * 27846363877456****
@@ -139,7 +140,7 @@ export class Deployment extends $dara.Model {
   modifier?: string;
   /**
    * @remarks
-   * Name of the modifier.
+   * The name of the modifier.
    * 
    * @example
    * ****@streamcompute.onaliyun.com
@@ -147,7 +148,7 @@ export class Deployment extends $dara.Model {
   modifierName?: string;
   /**
    * @remarks
-   * Deployed job name.
+   * The name of the deployed job.
    * 
    * @example
    * deploymentName
@@ -155,7 +156,7 @@ export class Deployment extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The name of the project space.
    * 
    * @example
    * default-namespace
@@ -163,7 +164,7 @@ export class Deployment extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Associated job draft ID.
+   * The ID of the associated job draft.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000003
@@ -171,12 +172,12 @@ export class Deployment extends $dara.Model {
   referencedDeploymentDraftId?: string;
   /**
    * @remarks
-   * Resource settings for a stream job.
+   * The streaming job resource settings.
    */
   streamingResourceSetting?: StreamingResourceSetting;
   /**
    * @remarks
-   * Workspace.
+   * The workspace.
    * 
    * @example
    * edcef******b4f

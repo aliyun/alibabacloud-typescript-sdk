@@ -6,12 +6,12 @@ import { ResourceSpec } from "./ResourceSpec";
 export class CreateDeploymentTargetRequest extends $dara.Model {
   /**
    * @remarks
-   * The data structure that represents the resources for the deployment target.
+   * The data structure that represents the resources of the deployment target.
    */
   body?: ResourceSpec;
   /**
    * @remarks
-   * The name of the deployment target.
+   * The deployment target name.
    * 
    * This parameter is required.
    * 

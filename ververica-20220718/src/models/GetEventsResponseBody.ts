@@ -6,12 +6,12 @@ import { Event } from "./Event";
 export class GetEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of runtime events matching the filter criteria. Returned only when the request is successful (`success` is `true`).
+   * The list of jobs that meet the conditions. This parameter is returned only when the success parameter is set to true.
    */
   data?: Event[];
   /**
    * @remarks
-   * The business error code. Returned only when the request fails (that is, `success` is `false`).
+   * The error code. This parameter is returned only when the success parameter is set to false.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class GetEventsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message. Returned only when the request fails (that is, `success` is `false`).
+   * The error message. This parameter is returned only when the success parameter is set to false.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class GetEventsResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code. This field always returns `200`. To confirm the request\\"s success, check the `success` parameter.
+   * The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
    * 
    * @example
    * 200
@@ -35,7 +35,7 @@ export class GetEventsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -43,7 +43,7 @@ export class GetEventsResponseBody extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries on this page.
+   * The number of elements on the requested page.
    * 
    * @example
    * 10
@@ -59,7 +59,7 @@ export class GetEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -67,7 +67,7 @@ export class GetEventsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of elements that meet the query conditions.
    * 
    * @example
    * 4

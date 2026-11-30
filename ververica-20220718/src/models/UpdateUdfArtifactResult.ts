@@ -5,10 +5,33 @@ import { UdfArtifact } from "./UdfArtifact";
 
 
 export class UpdateUdfArtifactResult extends $dara.Model {
+  /**
+   * @remarks
+   * The colliding classes.
+   */
   collidingClasses?: UdfClass[];
+  /**
+   * @remarks
+   * The update message.
+   * 
+   * @example
+   * The UDF resource is updated successfully.
+   */
   message?: string;
+  /**
+   * @remarks
+   * The missing classes.
+   */
   missingClasses?: UdfClass[];
+  /**
+   * @remarks
+   * The updated UDF artifact.
+   */
   udfArtifact?: UdfArtifact;
+  /**
+   * @remarks
+   * Indicates whether the update was successful.
+   */
   updateSuccess?: boolean;
   static names(): { [key: string]: string } {
     return {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChatAiAgentResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The original tool parameter key-value pairs.
+   * The original key-value pairs of the tool parameters.
    * 
    * @example
    * []
@@ -21,7 +21,7 @@ export class ChatAiAgentResponseBodyItems extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The approval item ID, used when returning hitlDecisions.
+   * The ID of the approval item, which is used when passing back hitlDecisions.
    * 
    * @example
    * ""
@@ -115,7 +115,7 @@ export class ChatAiAgentResponseBodyUsage extends $dara.Model {
 export class ChatAiAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether this text segment is complete (the last segment of the message it belongs to).
+   * Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.
    * 
    * @example
    * true
@@ -131,7 +131,7 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The error message when the tool call fails (only when success is false).
+   * The error message when the call fails. This parameter is returned only when success is false.
    * 
    * @example
    * TIMEOUT
@@ -139,7 +139,7 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The error type when the tool call fails (only when success is false).
+   * The error type when the call fails. This parameter is returned only when success is false.
    * 
    * @example
    * TIMEOUT
@@ -150,12 +150,12 @@ export class ChatAiAgentResponseBody extends $dara.Model {
    * The event type.
    * 
    * @example
-   * -
+   * hitlPending
    */
   event?: string;
   /**
    * @remarks
-   * The tool input key-value pairs. The structure varies depending on the toolName.
+   * The key-value pairs of the tool input parameters. The structure varies based on the toolName.
    * 
    * @example
    * { "namespace": "vvp-dev-team", "jobId": "aa91ec66-...", "deploymentId": "b78aae4c-..." }
@@ -163,12 +163,12 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   input?: any;
   /**
    * @remarks
-   * The list of items pending approval.
+   * The list of pending approval items.
    */
   items?: ChatAiAgentResponseBodyItems[];
   /**
    * @remarks
-   * The error message (for error events).
+   * The error message for an error event.
    * 
    * @example
    * “”
@@ -176,7 +176,7 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The session ID for this conversation.
+   * The ID of the current session.
    * 
    * @example
    * 462E2707-590E-51B6-9940-0AB33044828B-deliverData-202603020950-WCSN4MEC8T
@@ -184,7 +184,7 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * Indicates whether the tool calling invoke is successful.
+   * Specifies whether the tool invoke is successful.
    * 
    * @example
    * true
@@ -195,12 +195,12 @@ export class ChatAiAgentResponseBody extends $dara.Model {
    * The text output from the assistant.
    * 
    * @example
-   * -
+   * Confirm whether to perform this operation
    */
   text?: string;
   /**
    * @remarks
-   * The tool calling ID, used to pair the invoke call and result.
+   * The tool invoke ID, which is used to pair the invoke and result.
    * 
    * @example
    * "c1"
@@ -208,7 +208,7 @@ export class ChatAiAgentResponseBody extends $dara.Model {
   toolCallId?: string;
   /**
    * @remarks
-   * The tool function name.
+   * The name of the tool function.
    * 
    * @example
    * "get_job_events"

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateResourcePlanWithFlinkConfAsyncResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ticket for you to query the asynchronous generation result.
+   * The ticket ID used to query the asynchronous operation result.
    * 
    * @example
    * b3dcdb25-bf36-457d-92ba-a36077e8****
@@ -35,16 +35,16 @@ export class GenerateResourcePlanWithFlinkConfAsyncResponseBodyData extends $dar
 export class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If the value of success was true, the asynchronous generation result was returned.
+   * - If success is true, the asynchronous operation result information is returned.
    * 
-   * - If the value of success was false, a null value was returned.
+   * - If success is false, a null value is returned.
    */
   data?: GenerateResourcePlanWithFlinkConfAsyncResponseBodyData;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -52,9 +52,9 @@ export class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends $dara.Mo
   errorCode?: string;
   /**
    * @remarks
-   * - If the value of success was false, an error message was returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the value of success was true, a null value was returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -62,7 +62,7 @@ export class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends $dara.Mo
   errorMessage?: string;
   /**
    * @remarks
-   * The value was fixed to 200.
+   * The fixed value 200.
    * 
    * @example
    * 200
@@ -78,7 +78,7 @@ export class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

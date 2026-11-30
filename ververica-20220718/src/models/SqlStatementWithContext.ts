@@ -10,7 +10,7 @@ export class SqlStatementWithContext extends $dara.Model {
   additionalDependencies?: string[];
   /**
    * @remarks
-   * Specifies whether the deployment is a batch deployment.
+   * Specifies whether the job is a batch job.
    * 
    * This parameter is required.
    * 
@@ -20,12 +20,15 @@ export class SqlStatementWithContext extends $dara.Model {
   batchMode?: boolean;
   /**
    * @remarks
-   * The Realtime Compute for Apache Flink configuration.
+   * The Flink configuration.
+   * 
+   * @example
+   * {"execution.checkpointing.interval":"180s"}
    */
   flinkConfiguration?: { [key: string]: any };
   /**
    * @remarks
-   * The code of the deployment.
+   * The code content.
    * 
    * This parameter is required.
    * 
@@ -34,23 +37,13 @@ export class SqlStatementWithContext extends $dara.Model {
    *     name VARCHAR,
    *     score BIGINT
    * ) WITH (
-   *    \\"connector\\" = \\"datagen\\"
+   *    \"connector\" = \"datagen\"
    * );
-   * CREATE TEMPORARY TABLE print_table (
-   *    name VARCHAR,
-   *    score BIGINT
-   * ) WITH (
-   *   \\"connector\\"=\\"print\\",
-   *   \\"logger\\"=\\"true\\"
-   * );
-   * 
-   * INSERT INTO print_table
-   * select * from datagen_source;
    */
   statement?: string;
   /**
    * @remarks
-   * The engine version.
+   * The DPI engine version.
    * 
    * @example
    * vvr-8.0.6-flink-1.17

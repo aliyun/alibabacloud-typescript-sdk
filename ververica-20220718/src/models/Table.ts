@@ -9,13 +9,20 @@ export class Table extends $dara.Model {
    * The comment.
    * 
    * @example
-   * 测试订单表
+   * Test order table
    */
   comment?: string;
+  /**
+   * @remarks
+   * The table metadata.
+   * 
+   * @example
+   * {"key":"value"}
+   */
   metadata?: { [key: string]: string };
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * This parameter is required.
    * 
@@ -25,22 +32,32 @@ export class Table extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The partition key column.
+   * The partition keys.
    */
   partitionKeys?: string[];
   /**
    * @remarks
-   * The parameter configurations of the table.
+   * The table parameter settings.
+   * 
+   * @example
+   * {"key":"value"}
    */
   properties?: { [key: string]: any };
   /**
    * @remarks
-   * The schema information about the table.
+   * The table schema information.
    */
   schema?: Schema;
   /**
    * @remarks
+   * TABLE;
+   *   MATERIALIZED_TABLE;
+   *   VIEW;
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * TABLE
    */
   tableType?: string;
   static names(): { [key: string]: string } {

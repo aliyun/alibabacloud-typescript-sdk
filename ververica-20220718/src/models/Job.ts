@@ -13,17 +13,17 @@ import { StreamingResourceSetting } from "./StreamingResourceSetting";
 export class Job extends $dara.Model {
   /**
    * @remarks
-   * Job instance content template.
+   * The content template of the job instance.
    */
   artifact?: Artifact;
   /**
    * @remarks
-   * Batch mode resource settings.
+   * The resource settings for batch mode.
    */
   batchResourceSetting?: BatchResourceSetting;
   /**
    * @remarks
-   * Creation time.
+   * The creation time.
    * 
    * @example
    * 1714058507
@@ -31,7 +31,7 @@ export class Job extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Creator.
+   * The creator.
    * 
    * @example
    * 27846363877456****
@@ -39,7 +39,7 @@ export class Job extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * Creator name.
+   * The name of the creator.
    * 
    * @example
    * ****@streamcompute.onaliyun.com
@@ -47,7 +47,7 @@ export class Job extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * Deployment ID.
+   * The ID of the deployed job.
    * 
    * @example
    * 354dde66-a3ae-463e-967a-0b4107fd****
@@ -55,7 +55,7 @@ export class Job extends $dara.Model {
   deploymentId?: string;
   /**
    * @remarks
-   * Deployment name.
+   * The name of the deployed job.
    * 
    * @example
    * flinktest
@@ -63,7 +63,7 @@ export class Job extends $dara.Model {
   deploymentName?: string;
   /**
    * @remarks
-   * Job instance end time.
+   * The end time of the job instance.
    * 
    * @example
    * 1660277235
@@ -71,7 +71,7 @@ export class Job extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Job engine version.
+   * The DPI engine version of the job.
    * 
    * @example
    * vvr-4.0.14-flink-1.13
@@ -79,11 +79,9 @@ export class Job extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * Job instance execution mode.
-   * 
-   * - STREAM: Stream mode.
-   * 
-   * - BATCH: Batch mode.
+   * The execution mode of the job instance. Valid values:
+   * - STREAMING: streaming mode
+   * - BATCH: batch mode
    * 
    * @example
    * BATCH
@@ -91,7 +89,7 @@ export class Job extends $dara.Model {
   executionMode?: string;
   /**
    * @remarks
-   * Full parameter settings for the job instance.
+   * The full parameter settings of the job instance.
    * 
    * @example
    * {execution.checkpointing.unaligned: false}
@@ -99,7 +97,7 @@ export class Job extends $dara.Model {
   flinkConf?: { [key: string]: any };
   /**
    * @remarks
-   * Job instance ID.
+   * The ID of the job instance.
    * 
    * @example
    * 354dde66-a3ae-463e-967a-0b4107fd****
@@ -107,22 +105,22 @@ export class Job extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * Job variables.
+   * The job variables.
    */
   localVariables?: LocalVariable[];
   /**
    * @remarks
-   * Job instance log configuration.
+   * The log configuration of the job instance.
    */
   logging?: Logging;
   /**
    * @remarks
-   * Job instance resource information.
+   * The resource information of the job instance.
    */
   metric?: JobMetric;
   /**
    * @remarks
-   * Modification time.
+   * The modification time.
    * 
    * @example
    * 1714058800
@@ -130,7 +128,7 @@ export class Job extends $dara.Model {
   modifiedAt?: string;
   /**
    * @remarks
-   * Modifier.
+   * The modifier.
    * 
    * @example
    * 27846363877456****
@@ -138,7 +136,7 @@ export class Job extends $dara.Model {
   modifier?: string;
   /**
    * @remarks
-   * Modifier name.
+   * The name of the modifier.
    * 
    * @example
    * ****@streamcompute.onaliyun.com
@@ -154,20 +152,20 @@ export class Job extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Job instance startup policy.
+   * The startup strategy of the job instance.
    */
   restoreStrategy?: DeploymentRestoreStrategy;
   /**
    * @remarks
-   * If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.
+   * The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.
    * 
    * @example
-   * preview
+   * null
    */
   sessionClusterName?: string;
   /**
    * @remarks
-   * Job instance start time.
+   * The start time of the job instance.
    * 
    * @example
    * 1660190835
@@ -175,22 +173,22 @@ export class Job extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Job instance status.
+   * The status of the job instance.
    */
   status?: JobStatus;
   /**
    * @remarks
-   * Stream mode resource settings.
+   * The resource settings for streaming mode.
    */
   streamingResourceSetting?: StreamingResourceSetting;
   /**
    * @remarks
-   * User job parameter settings.
+   * The parameter settings of the user job.
    */
   userFlinkConf?: { [key: string]: any };
   /**
    * @remarks
-   * Workspace.
+   * The workspace.
    * 
    * @example
    * edcef******b4f

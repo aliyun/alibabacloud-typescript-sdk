@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetPreSignedUrlForPutObjectRequest extends $dara.Model {
   /**
    * @remarks
+   * The file name.
+   * 
    * This parameter is required.
    * 
    * @example

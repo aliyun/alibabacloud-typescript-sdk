@@ -6,7 +6,7 @@ import { SqlFile } from "./SqlFile";
 export class CreateSqlFileRequest extends $dara.Model {
   /**
    * @remarks
-   * The request body, which contains the SQL file content and related metadata to be created.
+   * The request body, which contains the content and related metadata of the SQL file to be created.
    */
   body?: SqlFile;
   static names(): { [key: string]: string } {

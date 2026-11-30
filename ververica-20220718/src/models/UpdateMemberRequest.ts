@@ -6,7 +6,7 @@ import { Member } from "./Member";
 export class UpdateMemberRequest extends $dara.Model {
   /**
    * @remarks
-   * The permission information about the member.
+   * The details of the member authorization information.
    */
   body?: Member;
   static names(): { [key: string]: string } {

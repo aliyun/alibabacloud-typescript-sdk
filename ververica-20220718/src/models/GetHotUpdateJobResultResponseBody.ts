@@ -6,14 +6,14 @@ import { HotUpdateJobResult } from "./HotUpdateJobResult";
 export class GetHotUpdateJobResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the dynamic update.
+   * The dynamic update result.
    */
   data?: HotUpdateJobResult;
   /**
    * @remarks
-   * - If the success parameter is false, an error code is returned.
-   * 
-   * - If the success parameter is true, this parameter is empty.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -21,9 +21,9 @@ export class GetHotUpdateJobResultResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If the success parameter is false, an error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - If the success parameter is true, this parameter is empty.
+   * - If success is true, an empty value is returned.
    * 
    * @example
    * ""
@@ -31,7 +31,7 @@ export class GetHotUpdateJobResultResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 is always returned. The success parameter indicates whether the request was successful.
+   * The business status code, which is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetHotUpdateJobResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

@@ -20,6 +20,9 @@ export class LineageTable extends $dara.Model {
   /**
    * @remarks
    * The information about the table. The information includes the user who creates the table, the user who modifies the table, and the creation time and modification time of the table.
+   * 
+   * @example
+   * {"createdAt":"1794225600000","modifiedAt":"1794225660000","creator":"data-team","modifier":"data-team"}
    */
   properties?: { [key: string]: any };
   /**
@@ -33,6 +36,9 @@ export class LineageTable extends $dara.Model {
   /**
    * @remarks
    * The parameters of the table.
+   * 
+   * @example
+   * {"connector":"kafka"}
    */
   with?: { [key: string]: any };
   static names(): { [key: string]: string } {

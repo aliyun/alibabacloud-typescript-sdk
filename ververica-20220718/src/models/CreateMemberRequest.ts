@@ -6,7 +6,7 @@ import { Member } from "./Member";
 export class CreateMemberRequest extends $dara.Model {
   /**
    * @remarks
-   * The mappings between the ID and permissions of the member.
+   * The mapping between member accounts and permissions.
    */
   body?: Member;
   static names(): { [key: string]: string } {

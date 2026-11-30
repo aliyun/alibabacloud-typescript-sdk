@@ -6,12 +6,12 @@ import { DeploymentTarget } from "./DeploymentTarget";
 export class DeleteDeploymentTargetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This data structure represents the deleted deployment target.
+   * The data structure that represents the deleted deployment target.
    */
   data?: DeploymentTarget;
   /**
    * @remarks
-   * The error code. This parameter is returned when success is false. If success is true, this parameter is empty.
+   * The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class DeleteDeploymentTargetResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned when success is false. If success is true, this parameter is empty.
+   * The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class DeleteDeploymentTargetResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code. The value is always 200. Use the success parameter to determine if the request was successful.
+   * The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class DeleteDeploymentTargetResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

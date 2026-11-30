@@ -6,21 +6,24 @@ import { Job } from "./Job";
 export class StartJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about the access denial.
+   * The details of the access denial. This is returned only when the user does not have the required permissions.
+   * 
+   * @example
+   * ""
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * - When \\`success\\` is \\`true\\`, the created instance information is returned.
+   * - If success is true, the created instance information is returned.
    * 
-   * - Returns an empty value if \\`success\\` is false.
+   * - If success is false, a null value is returned.
    */
   data?: Job;
   /**
    * @remarks
-   * - If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.
-   * 
-   * - When success is true, an empty value is returned.
+   * - If success is false, the business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -28,9 +31,9 @@ export class StartJobResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - If success is false, a business error message is returned.
+   * - If success is false, the business error message is returned.
    * 
-   * - When \\`success\\` is true, an empty value is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * ""
@@ -38,7 +41,7 @@ export class StartJobResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * Fixed value: 200.
+   * The fixed value 200.
    * 
    * @example
    * 200
@@ -46,7 +49,7 @@ export class StartJobResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
@@ -54,7 +57,7 @@ export class StartJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the service request was successful.
+   * Indicates whether the business request is successful.
    * 
    * @example
    * true

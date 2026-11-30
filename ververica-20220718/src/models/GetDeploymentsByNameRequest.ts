@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDeploymentsByNameRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to exclude job summary information, such as jobName and status, from the response. Set this to true to return only the JobId and improve performance.
+   * Specifies whether to ignore the job summary information, such as jobName and status, in the response and return only the JobId to improve performance.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class GetDeploymentsByNameRequest extends $dara.Model {
   ignoreJobSummary?: boolean;
   /**
    * @remarks
-   * Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, to reduce the response size.
+   * Specifies whether to ignore the resource configuration information, such as parallelism and the number of CUs, to reduce the response data size.
    * 
    * @example
    * true

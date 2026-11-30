@@ -6,12 +6,12 @@ import { SqlStatementValidationResult } from "./SqlStatementValidationResult";
 export class ValidateSqlStatementResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data, which represents the details of SQL validation results.
+   * The details of the SQL validation result.
    */
   data?: SqlStatementValidationResult;
   /**
    * @remarks
-   * If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+   * The business error code. This parameter is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class ValidateSqlStatementResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+   * The business error message. This parameter is not empty when success is false and is empty when success is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class ValidateSqlStatementResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The status code returned. The value was fixed to 200.
+   * The business status code, which is always 200.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class ValidateSqlStatementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

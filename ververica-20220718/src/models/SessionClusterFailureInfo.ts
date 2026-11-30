@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class SessionClusterFailureInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The failure time.
+   * 
+   * @example
+   * 1660120062
+   */
   failedAt?: number;
+  /**
+   * @remarks
+   * The failure message.
+   * 
+   * @example
+   * Session集群启动失败。
+   */
   message?: string;
+  /**
+   * @remarks
+   * The failure cause.
+   * 
+   * @example
+   * KubernetesDeploymentNotProgressing
+   */
   reason?: string;
   static names(): { [key: string]: string } {
     return {

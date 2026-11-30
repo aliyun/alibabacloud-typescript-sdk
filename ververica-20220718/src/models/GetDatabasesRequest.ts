@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDatabasesRequest extends $dara.Model {
   /**
    * @remarks
-   * The database name. If this parameter is left empty, information about all databases is returned.
+   * The database name. If this parameter is left empty, the information of all databases is returned.
    * 
    * @example
    * paimon-ods

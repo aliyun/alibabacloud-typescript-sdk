@@ -6,7 +6,7 @@ import { UdfArtifact } from "./UdfArtifact";
 export class CreateUdfArtifactRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource file of the UDF.
+   * The custom function resource file.
    * 
    * This parameter is required.
    */

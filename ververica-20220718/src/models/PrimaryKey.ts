@@ -22,11 +22,20 @@ export class PrimaryKey extends $dara.Model {
   constraintName?: string;
   /**
    * @remarks
+   * CONSTRAINT_TYPE_INVALID;
+   * CONSTRAINT_TYPE_PRIMARY_KEY;
+   * CONSTRAINT_TYPE_UNIQUE;
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * CONSTRAINT_TYPE_PRIMARY_KEY
    */
   constraintType?: string;
   /**
    * @remarks
+   * Specifies whether the primary key constraint is enforced by the system.
+   * 
    * This parameter is required.
    */
   enforced?: boolean;

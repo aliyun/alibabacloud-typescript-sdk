@@ -6,7 +6,7 @@ import { JobStartParameters } from "./JobStartParameters";
 export class StartJobWithParamsRequest extends $dara.Model {
   /**
    * @remarks
-   * Parameters to start the job instance.
+   * The startup parameters for the job instance.
    */
   body?: JobStartParameters;
   static names(): { [key: string]: string } {

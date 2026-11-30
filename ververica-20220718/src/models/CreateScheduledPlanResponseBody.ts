@@ -6,12 +6,12 @@ import { ScheduledPlan } from "./ScheduledPlan";
 export class CreateScheduledPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This data structure represents the created scheduled plan.
+   * The data structure that represents the scheduled plan to be created.
    */
   data?: ScheduledPlan;
   /**
    * @remarks
-   * If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
+   * The business error code. This field is not empty when the success field is false, and is empty when the success field is true.
    * 
    * @example
    * ""
@@ -19,7 +19,7 @@ export class CreateScheduledPlanResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
+   * The business error message. This field is not empty when the success field is false, and is empty when the success field is true.
    * 
    * @example
    * ""
@@ -27,7 +27,7 @@ export class CreateScheduledPlanResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code. This is always 200. Use the success parameter to determine if the business request was successful.
+   * The business status code, which is always 200. Use the success field to determine whether the request is successful.
    * 
    * @example
    * 200
@@ -43,7 +43,7 @@ export class CreateScheduledPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the business request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True
