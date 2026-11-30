@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * dispatched
@@ -29,7 +29,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetSc
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -65,7 +65,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetSc
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * strategyId=1001
@@ -89,7 +89,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthC
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -125,7 +125,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthC
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * mcp check task created, detector not implemented yet
@@ -149,7 +149,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpChec
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -185,7 +185,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpChec
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * memory check task created, detector not implemented yet
@@ -209,7 +209,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryC
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -245,7 +245,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryC
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * session check task created, detector not implemented yet
@@ -269,7 +269,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSession
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -305,7 +305,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSession
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * dispatched
@@ -329,7 +329,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCh
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -365,7 +365,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCh
 export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan extends $dara.Model {
   /**
    * @remarks
-   * The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.
+   * The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
    * 
    * @example
    * submitted
@@ -389,7 +389,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan
   status?: string;
   /**
    * @remarks
-   * The ID of the policy corresponding to the check item. This field is used only by health check items.
+   * The policy ID corresponding to the check item. This field is used only by the health check item.
    * 
    * @example
    * 1001
@@ -435,7 +435,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult extend
   healthCheck?: ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck;
   /**
    * @remarks
-   * The result of the MCP check item. If the detector is not connected, the result defaults to success.
+   * The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.
    */
   mcpCheck?: ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck;
   /**
@@ -630,6 +630,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskIn
   /**
    * @remarks
    * The risk level. Valid values:
+   * 
    * - **high**: High risk.
    * - **medium**: Medium risk.
    * - **low**: Low risk.
@@ -670,6 +671,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskIn
   /**
    * @remarks
    * The risk level. Valid values:
+   * 
    * - **high**: High risk.
    * - **medium**: Medium risk.
    * - **low**: Low risk.
@@ -966,7 +968,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskIn
   path?: string;
   /**
    * @remarks
-   * The type of the check result. Valid values:
+   * The result type of the check. Valid values:
    * - **0**: No risk.
    * - **1**: Risk detected.
    * 
@@ -1005,18 +1007,58 @@ export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskIn
 export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult extends $dara.Model {
   /**
    * @remarks
+   * The temporary download URL for the English report of the Skill package.
+   * 
+   * @example
+   * https://skill-****
+   */
+  enReportUrl?: string;
+  /**
+   * @remarks
+   * The English risk name of the Skill package.
+   * 
+   * @example
+   * Medium-Risk Skill
+   */
+  enRiskName?: string;
+  /**
+   * @remarks
    * The file check risk information.
    */
   riskInfo?: ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo[];
+  /**
+   * @remarks
+   * The check score of the Skill package.
+   * 
+   * @example
+   * 95
+   */
+  score?: number;
+  /**
+   * @remarks
+   * The temporary download URL for the Chinese report of the Skill package.
+   * 
+   * @example
+   * https://skill-****
+   */
+  zhReportUrl?: string;
   static names(): { [key: string]: string } {
     return {
+      enReportUrl: 'EnReportUrl',
+      enRiskName: 'EnRiskName',
       riskInfo: 'RiskInfo',
+      score: 'Score',
+      zhReportUrl: 'ZhReportUrl',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      enReportUrl: 'string',
+      enRiskName: 'string',
       riskInfo: { 'type': 'array', 'itemType': ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo },
+      score: 'number',
+      zhReportUrl: 'string',
     };
   }
 
@@ -1035,7 +1077,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult exten
 export class ListSubTasksResponseBodyDataTaskResultMessage extends $dara.Model {
   /**
    * @remarks
-   * The check results of the comprehensive health check task, which provides the status and description for each check item.
+   * The check result of the full check task, which provides the status and description for each check item.
    */
   fullCheckResult?: ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult;
   /**
@@ -1075,7 +1117,7 @@ export class ListSubTasksResponseBodyDataTaskResultMessage extends $dara.Model {
 export class ListSubTasksResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The display name of the agent. It is parsed from the application information based on the target of the subtask. This field is empty if the application record is missing.
+   * The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.
    * 
    * @example
    * agent-01
@@ -1091,7 +1133,7 @@ export class ListSubTasksResponseBodyData extends $dara.Model {
   fileHash?: string;
   /**
    * @remarks
-   * The millisecond-level timestamp when the subtask finishes execution. This field is empty if the subtask has not finished.
+   * The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.
    * 
    * @example
    * 1764036120000
@@ -1099,7 +1141,7 @@ export class ListSubTasksResponseBodyData extends $dara.Model {
   gmtTaskFinished?: number;
   /**
    * @remarks
-   * The millisecond-level timestamp when the subtask starts execution. This field is empty if the subtask has not started.
+   * The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.
    * 
    * @example
    * 1764036000000
@@ -1175,7 +1217,7 @@ export class ListSubTasksResponseBodyData extends $dara.Model {
 export class ListSubTasksResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries displayed on the current page.
    * 
    * @example
    * 1

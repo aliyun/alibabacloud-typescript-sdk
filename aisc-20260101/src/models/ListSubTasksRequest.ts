@@ -13,7 +13,7 @@ export class ListSubTasksRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether to query only running subtasks. If you set this parameter to true, the system queries all running subtasks of the current tenant across root tasks. In this case, you do not need to specify RootTaskId.
+   * Specifies whether to query only running subtasks. If set to true, all running subtasks of the current tenant are queried across root tasks. In this case, RootTaskId is not required.
    */
   onlyRunning?: boolean;
   /**
