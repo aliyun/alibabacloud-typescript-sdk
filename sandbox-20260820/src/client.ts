@@ -114,6 +114,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a snapshot from a running sandbox.
+   * 
+   * @remarks
+   * Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+   * 
+   * @param request - CreateSnapshotRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSnapshotResponse
+   */
+  async createSnapshotWithOptions(request: $_model.CreateSnapshotRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSnapshotResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSnapshot",
+      version: "2026-08-20",
+      protocol: "HTTPS",
+      pathname: `/pop/2026-08-20/snapshots`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSnapshotResponse>(await this.callApi(params, req, runtime), new $_model.CreateSnapshotResponse({}));
+  }
+
+  /**
+   * Creates a snapshot from a running sandbox.
+   * 
+   * @remarks
+   * Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+   * 
+   * @param request - CreateSnapshotRequest
+   * @returns CreateSnapshotResponse
+   */
+  async createSnapshot(request: $_model.CreateSnapshotRequest): Promise<$_model.CreateSnapshotResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSnapshotWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a team.
    * 
    * @param request - CreateTeamRequest
@@ -440,6 +486,57 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.deleteQuotaWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Deletes a snapshot in a specified team.
+   * 
+   * @remarks
+   * Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+   * 
+   * @param request - DeleteSnapshotRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSnapshotResponse
+   */
+  async deleteSnapshotWithOptions(snapshotID: string, request: $_model.DeleteSnapshotRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSnapshotResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.teamID)) {
+      query["teamID"] = request.teamID;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSnapshot",
+      version: "2026-08-20",
+      protocol: "HTTPS",
+      pathname: `/pop/2026-08-20/snapshots/${$dara.URL.percentEncode(snapshotID)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSnapshotResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSnapshotResponse({}));
+  }
+
+  /**
+   * Deletes a snapshot in a specified team.
+   * 
+   * @remarks
+   * Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+   * 
+   * @param request - DeleteSnapshotRequest
+   * @returns DeleteSnapshotResponse
+   */
+  async deleteSnapshot(snapshotID: string, request: $_model.DeleteSnapshotRequest): Promise<$_model.DeleteSnapshotResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSnapshotWithOptions(snapshotID, request, headers, runtime);
   }
 
   /**
@@ -1053,6 +1150,57 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified snapshot.
+   * 
+   * @remarks
+   * Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+   * 
+   * @param request - GetSnapshotRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSnapshotResponse
+   */
+  async getSnapshotWithOptions(snapshotID: string, request: $_model.GetSnapshotRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSnapshotResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.teamID)) {
+      query["teamID"] = request.teamID;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSnapshot",
+      version: "2026-08-20",
+      protocol: "HTTPS",
+      pathname: `/pop/2026-08-20/snapshots/${$dara.URL.percentEncode(snapshotID)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSnapshotResponse>(await this.callApi(params, req, runtime), new $_model.GetSnapshotResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified snapshot.
+   * 
+   * @remarks
+   * Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+   * 
+   * @param request - GetSnapshotRequest
+   * @returns GetSnapshotResponse
+   */
+  async getSnapshot(snapshotID: string, request: $_model.GetSnapshotRequest): Promise<$_model.GetSnapshotResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSnapshotWithOptions(snapshotID, request, headers, runtime);
+  }
+
+  /**
    * Queries the details of a specified team.
    * 
    * @param request - GetTeamRequest
@@ -1346,6 +1494,87 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listQuotaWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query for snapshots under an account or a specified team by using paging.
+   * 
+   * @remarks
+   * Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+   * 
+   * @param tmpReq - ListSnapshotsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSnapshotsResponse
+   */
+  async listSnapshotsWithOptions(tmpReq: $_model.ListSnapshotsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSnapshotsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListSnapshotsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resourceTags)) {
+      request.resourceTagsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resourceTags, "resourceTags", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.resourceGroupID)) {
+      query["resourceGroupID"] = request.resourceGroupID;
+    }
+
+    if (!$dara.isNull(request.resourceTagsShrink)) {
+      query["resourceTags"] = request.resourceTagsShrink;
+    }
+
+    if (!$dara.isNull(request.sandboxID)) {
+      query["sandboxID"] = request.sandboxID;
+    }
+
+    if (!$dara.isNull(request.teamID)) {
+      query["teamID"] = request.teamID;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSnapshots",
+      version: "2026-08-20",
+      protocol: "HTTPS",
+      pathname: `/pop/2026-08-20/snapshots`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSnapshotsResponse>(await this.callApi(params, req, runtime), new $_model.ListSnapshotsResponse({}));
+  }
+
+  /**
+   * Performs a paged query for snapshots under an account or a specified team by using paging.
+   * 
+   * @remarks
+   * Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+   * 
+   * @param request - ListSnapshotsRequest
+   * @returns ListSnapshotsResponse
+   */
+  async listSnapshots(request: $_model.ListSnapshotsRequest): Promise<$_model.ListSnapshotsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSnapshotsWithOptions(request, headers, runtime);
   }
 
   /**
