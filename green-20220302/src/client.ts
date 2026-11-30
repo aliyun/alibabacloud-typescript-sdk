@@ -909,6 +909,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs asynchronous multimodal detection.
+   * 
+   * @param request - MultiModalAsyncCancelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns MultiModalAsyncCancelResponse
+   */
+  async multiModalAsyncCancelWithOptions(request: $_model.MultiModalAsyncCancelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.MultiModalAsyncCancelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.service)) {
+      query["Service"] = request.service;
+    }
+
+    if (!$dara.isNull(request.serviceParameters)) {
+      query["ServiceParameters"] = request.serviceParameters;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "MultiModalAsyncCancel",
+      version: "2022-03-02",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.MultiModalAsyncCancelResponse>(await this.callApi(params, req, runtime), new $_model.MultiModalAsyncCancelResponse({}));
+  }
+
+  /**
+   * Performs asynchronous multimodal detection.
+   * 
+   * @param request - MultiModalAsyncCancelRequest
+   * @returns MultiModalAsyncCancelResponse
+   */
+  async multiModalAsyncCancel(request: $_model.MultiModalAsyncCancelRequest): Promise<$_model.MultiModalAsyncCancelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.multiModalAsyncCancelWithOptions(request, runtime);
+  }
+
+  /**
    * Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @param request - MultiModalGuardRequest
