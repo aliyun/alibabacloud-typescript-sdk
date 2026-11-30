@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,7 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
-    this._endpointRule = "";
+    this._productId = "appstream-center";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
+    this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("appstream-center", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 终端用户登出
+   * Logs out the client and destroys the logon credential.
    * 
    * @param request - ClientUserLogoutRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -77,7 +81,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 终端用户登出
+   * Logs out the client and destroys the logon credential.
    * 
    * @param request - ClientUserLogoutRequest
    * @returns ClientUserLogoutResponse
@@ -88,7 +92,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about identity providers by logon identifier.
+   * Queries the logon configuration information of an office network or enterprise identifier for a client.
    * 
    * @param tmpReq - FindIdpListByLoginIdentifierRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -159,7 +163,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about identity providers by logon identifier.
+   * Queries the logon configuration information of an office network or enterprise identifier for a client.
    * 
    * @param request - FindIdpListByLoginIdentifierRequest
    * @returns FindIdpListByLoginIdentifierResponse
@@ -170,7 +174,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a logon token using an enterprise identifier.
+   * Retrieves logon credentials by using an enterprise identifier.
    * 
    * @param tmpReq - GetLoginTokenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -231,6 +235,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.currentStage)) {
       query["CurrentStage"] = request.currentStage;
+    }
+
+    if (!$dara.isNull(request.deviceInvitationCode)) {
+      query["DeviceInvitationCode"] = request.deviceInvitationCode;
     }
 
     if (!$dara.isNull(request.directoryId)) {
@@ -363,7 +371,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a logon token using an enterprise identifier.
+   * Retrieves logon credentials by using an enterprise identifier.
    * 
    * @param request - GetLoginTokenRequest
    * @returns GetLoginTokenResponse
@@ -374,7 +382,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains an STS token.
+   * Retrieves the Wuying STS token (temporary identity credential).
    * 
    * @param request - GetStsTokenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -425,7 +433,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains an STS token.
+   * Retrieves the Wuying STS token (temporary identity credential).
    * 
    * @param request - GetStsTokenRequest
    * @returns GetStsTokenResponse
@@ -436,7 +444,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Refreshes a logon token.
+   * Refreshes a logon credential.
+   * 
+   * @remarks
+   * A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
    * 
    * @param request - RefreshLoginTokenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -499,7 +510,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Refreshes a logon token.
+   * Refreshes a logon credential.
+   * 
+   * @remarks
+   * A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
    * 
    * @param request - RefreshLoginTokenRequest
    * @returns RefreshLoginTokenResponse
