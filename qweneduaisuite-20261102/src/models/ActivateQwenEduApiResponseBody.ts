@@ -15,10 +15,7 @@ export class ActivateQwenEduApiResponseBodyData extends $dara.Model {
   failMessage?: string;
   /**
    * @remarks
-   * The activation status. Valid values:
-   * - ACTIVE: Activated.
-   * - ACTIVATING: Activating.
-   * - FAILED: Activation failed.
+   * The activation status. Valid values: ACTIVE: Activated, ACTIVATING: Activating, FAILED: Activation failed.
    * 
    * @example
    * ACTIVE
@@ -58,7 +55,7 @@ export class ActivateQwenEduApiResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The activation result. This parameter is null when an error occurs.
+   * The activation result. This parameter is null if an error occurs.
    */
   data?: ActivateQwenEduApiResponseBodyData;
   /**
@@ -71,7 +68,7 @@ export class ActivateQwenEduApiResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The POP request ID. This parameter is not returned when signature or identity verification fails.
+   * The POP request ID. This parameter is not returned if signature verification or identity authentication fails.
    * 
    * @example
    * 5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11

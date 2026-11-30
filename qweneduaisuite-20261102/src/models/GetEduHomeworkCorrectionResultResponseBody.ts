@@ -85,20 +85,30 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswer
 export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults extends $dara.Model {
   /**
    * @remarks
-   * The coordinate group of the user\\"s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+   * The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+   * 
+   * @example
+   * [{"x":411,"y":257},{"x":572,"y":257},{"x":572,"y":293},{"x":411,"y":293}]
    */
   answerPoints?: GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsAnswerPoints[];
   /**
    * @remarks
-   * The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+   * The coordinates of the grading mark point.
+   * 
+   * @example
+   * { "x": 316, "y": 267 }
    */
   checkPoint?: GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsCheckPoint;
   /**
    * @remarks
-   * The grading conclusion, such as `correct`, `wrong`, or `partial`.
+   * The grading result. Valid values:
+   * 
+   * - **true**: Correct.
+   * - **false**: Incorrect.
+   * - **unknown**: Unable to determine.
    * 
    * @example
-   * correct
+   * true
    */
   checkResult?: string;
   /**
@@ -111,7 +121,7 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswer
   standardAnswer?: string;
   /**
    * @remarks
-   * The student\\"s answer.
+   * The student answer.
    * 
    * @example
    * 980
@@ -195,15 +205,15 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuesti
 export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults extends $dara.Model {
   /**
    * @remarks
-   * The array of answering and grading results for the question. For more information, see the following table.
+   * The answer points and grading results.
    */
   answerResults?: GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults[];
   /**
    * @remarks
-   * Indicates whether the task is finished:
+   * Specifies whether the task is completed. Valid values:
    * 
-   * - **true**: The task is finished.
-   * - **false**: The task is not finished.
+   * - **true**: The task is completed.
+   * - **false**: The task is not completed.
    * 
    * @example
    * true
@@ -211,10 +221,10 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults exten
   finish?: boolean;
   /**
    * @remarks
-   * The text content of the question.
+   * The question content text, which can include LaTeX, line breaks, and whitespace.
    * 
    * @example
-   * 1 + 1 = ?
+   * Calculate and fill in the blanks: 350+1=( ), 2800+30=( )
    */
   questionContent?: string;
   /**
@@ -222,15 +232,15 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults exten
    * The question ID.
    * 
    * @example
-   * q-001
+   * 9f1cad5bc12b34a69eec437060235b35
    */
   questionId?: string;
   /**
    * @remarks
-   * The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+   * The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
    * 
    * @example
-   * `[[{"x": 120, "y": 980}, ...]]`
+   * [[{"x":65,"y":303},{"x":464,"y":304},{"x":464,"y":440},{"x":64,"y":440}]]
    */
   questionPoints?: GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPoints[][];
   /**
@@ -238,15 +248,15 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults exten
    * The question type.
    * 
    * @example
-   * Multiple-choice question, applied subjective question, problem-solving question, calculation question, etc
+   * Multiple-choice question
    */
   questionType?: string;
   /**
    * @remarks
-   * The question analysis or solution.
+   * The question analysis and solution.
    * 
    * @example
-   * Question analysis or solution
+   * Question analysis and solution
    */
   solution?: string;
   static names(): { [key: string]: string } {
@@ -288,10 +298,50 @@ export class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults exten
   }
 }
 
+export class GetEduHomeworkCorrectionResultResponseBodyDataUsage extends $dara.Model {
+  /**
+   * @remarks
+   * The number of output tokens.
+   * 
+   * @example
+   * 1024
+   */
+  completionTokens?: number;
+  /**
+   * @remarks
+   * The number of input tokens.
+   * 
+   * @example
+   * 1024
+   */
+  promptTokens?: number;
+  static names(): { [key: string]: string } {
+    return {
+      completionTokens: 'completionTokens',
+      promptTokens: 'promptTokens',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      completionTokens: 'number',
+      promptTokens: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rotation angle of the image in the clockwise direction, in degrees.
+   * The image rotation angle in the clockwise direction, in degrees.
    * 
    * @example
    * 0
@@ -299,7 +349,7 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
   angle?: number;
   /**
    * @remarks
-   * The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.
+   * The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.
    * 
    * @example
    * https://example.com/dewarp.jpg
@@ -307,15 +357,19 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
   dewarpUrl?: string;
   /**
    * @remarks
-   * The array of question recognition and grading results. For more information, see the following table.
+   * The question recognition and grading results.
    */
   questionResults?: GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults[];
   /**
    * @remarks
-   * The task status.
+   * The task status. Valid values:
+   * 
+   * - **running**: The task is running.
+   * - **success**: The task is successful.
+   * - **failed**: The task failed.
    * 
    * @example
-   * submitted, processing, finished, or failed
+   * running / success / failed
    */
   status?: string;
   /**
@@ -326,6 +380,11 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
    * task-20261116-abc123
    */
   taskId?: string;
+  /**
+   * @remarks
+   * The token usage, returned after the task is completed.
+   */
+  usage?: GetEduHomeworkCorrectionResultResponseBodyDataUsage;
   static names(): { [key: string]: string } {
     return {
       angle: 'angle',
@@ -333,6 +392,7 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
       questionResults: 'questionResults',
       status: 'status',
       taskId: 'taskId',
+      usage: 'usage',
     };
   }
 
@@ -343,12 +403,16 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
       questionResults: { 'type': 'array', 'itemType': GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults },
       status: 'string',
       taskId: 'string',
+      usage: GetEduHomeworkCorrectionResultResponseBodyDataUsage,
     };
   }
 
   validate() {
     if(Array.isArray(this.questionResults)) {
       $dara.Model.validateArray(this.questionResults);
+    }
+    if(this.usage && typeof (this.usage as any).validate === 'function') {
+      (this.usage as any).validate();
     }
     super.validate();
   }
@@ -361,7 +425,7 @@ export class GetEduHomeworkCorrectionResultResponseBodyData extends $dara.Model 
 export class GetEduHomeworkCorrectionResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API status.
+   * The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.
    * 
    * @example
    * SUCCESS
@@ -369,63 +433,80 @@ export class GetEduHomeworkCorrectionResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data. This field is usually empty when the task fails.
+   * The business data. This field is usually empty when the request fails.
    * 
    * @example
    * {
-   *   "request_id": "req-20261116-0001",
+   *   "requestId": "3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11",
    *   "code": "SUCCESS",
    *   "message": "success",
    *   "data": {
-   *     "task_id": "task-20261116-abc123",
-   *     "status": "finished",
-   *     "course": "math",
-   *     "dewarp_url": "https://example.com/dewarp.jpg",
+   *     "taskId": "5a77ddee890c4f3abfe95319628d45f6",
+   *     "status": "running",
+   *     "dewarpUrl": "https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&Signature=...",
    *     "angle": 0,
-   *     "render_url": "https://example.com/render.jpg",
-   *     "question_results": [
+   *     "questionResults": [
    *       {
-   *         "question_id": "q-001",
-   *         "question_type": "choice",
-   *         "question_content": "1 + 1 = ?",
-   *         "question_points": [
+   *         "questionId": "bf880a1500573dc39d7ad16900e6008b",
+   *         "questionType": "Fill-in-the-blank question",
+   *         "questionContent": "Calculate and fill in the blanks: 350+1=( ), 2800+30=( ).",
+   *         "finish": true,
+   *         "questionPoints": [
    *           [
-   *             {"x": 100, "y": 100},
-   *             {"x": 200, "y": 100},
-   *             {"x": 200, "y": 150},
-   *             {"x": 100, "y": 150}
+   *             { "x": 65, "y": 303 },
+   *             { "x": 464, "y": 304 },
+   *             { "x": 464, "y": 440 },
+   *             { "x": 64, "y": 440 }
    *           ]
    *         ],
-   *         "finish": true,
-   *         "answer_results": [
+   *         "answerResults": [
    *           {
-   *             "check_result": "correct",
-   *             "check_point": {"x": 150, "y": 125},
-   *             "answer_points": [
-   *               {"x": 120, "y": 120},
-   *               {"x": 180, "y": 120},
-   *               {"x": 180, "y": 130},
-   *               {"x": 120, "y": 130}
+   *             "answerPoints": [
+   *               { "x": 300, "y": 330 },
+   *               { "x": 450, "y": 330 },
+   *               { "x": 450, "y": 400 },
+   *               { "x": 300, "y": 400 }
    *             ],
-   *             "user_answer": "2",
-   *             "standard_answer": "2"
+   *             "userAnswer": "351",
+   *             "standardAnswer": "351",
+   *             "checkResult": "true",
+   *             "checkPoint": { "x": 425, "y": 350 }
+   *           },
+   *           {
+   *             "answerPoints": [
+   *               { "x": 300, "y": 330 },
+   *               { "x": 450, "y": 330 },
+   *               { "x": 450, "y": 400 },
+   *               { "x": 300, "y": 400 }
+   *             ],
+   *             "userAnswer": "283",
+   *             "standardAnswer": "2830",
+   *             "checkResult": "false",
+   *             "checkPoint": { "x": 425, "y": 390 }
    *           }
    *         ],
-   *         "solution": "1 + 1 = 2"
+   *         "solution": "350+1=351; 2800+30=2830."
+   *       },
+   *       {
+   *         "questionId": "9f1cad5bc12b34a69eec437060235b35",
+   *         "finish": false,
+   *         "questionPoints": [
+   *           [
+   *             { "x": 66, "y": 740 },
+   *             { "x": 465, "y": 741 },
+   *             { "x": 465, "y": 870 },
+   *             { "x": 65, "y": 870 }
+   *           ]
+   *         ]
    *       }
-   *     ],
-   *     "usage": {
-   *       "prompt_tokens": 1000,
-   *       "completion_tokens": 200,
-   *       "total_tokens": 1200
-   *     }
+   *     ]
    *   }
    * }
    */
   data?: GetEduHomeworkCorrectionResultResponseBodyData;
   /**
    * @remarks
-   * The request error message.
+   * The error message. A value of success indicates a successful request. An error description indicates a failed request.
    * 
    * @example
    * success
@@ -436,7 +517,7 @@ export class GetEduHomeworkCorrectionResultResponseBody extends $dara.Model {
    * The request ID, which can be used for troubleshooting.
    * 
    * @example
-   * req-20261116-0001
+   * 3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11
    */
   requestId?: string;
   static names(): { [key: string]: string } {

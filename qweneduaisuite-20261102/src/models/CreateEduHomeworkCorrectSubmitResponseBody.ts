@@ -85,20 +85,29 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswer
 export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults extends $dara.Model {
   /**
    * @remarks
-   * The coordinate group of the user\\"s answering area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
+   * The coordinate group of the user\"s answer area. It generally contains four vertex coordinates, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
+   * 
+   * @example
+   * [{"x":411,"y":257},{"x":572,"y":257},{"x":572,"y":293},{"x":411,"y":293}]
    */
   answerPoints?: CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsAnswerPoints[];
   /**
    * @remarks
-   * The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
+   * The coordinates of the grading mark point.
+   * 
+   * @example
+   * { "x": 316, "y": 267 }
    */
   checkPoint?: CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsCheckPoint;
   /**
    * @remarks
-   * The grading conclusion, such as `correct`, `wrong`, or `partial`.
+   * The grading result. Valid values:
+   * - **true**: Correct.
+   * - **false**: Incorrect.
+   * - **unknown**: Unable to determine.
    * 
    * @example
-   * correct
+   * true
    */
   checkResult?: string;
   /**
@@ -111,7 +120,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswer
   standardAnswer?: string;
   /**
    * @remarks
-   * The student\\"s answer.
+   * The student\"s answer.
    * 
    * @example
    * 2
@@ -195,7 +204,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsQuesti
 export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults extends $dara.Model {
   /**
    * @remarks
-   * The array of answering and grading results for the question.
+   * The answer points and grading results.
    */
   answerResults?: CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults[];
   /**
@@ -211,10 +220,10 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults exten
   finish?: boolean;
   /**
    * @remarks
-   * The text content of the question.
+   * The text content of the question, which can include LaTeX, line breaks, and whitespace.
    * 
    * @example
-   * 1 + 1 = ?
+   * Calculate and fill in the blanks: 350+1=( ), 2800+30=( )
    */
   questionContent?: string;
   /**
@@ -222,15 +231,15 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults exten
    * The question ID.
    * 
    * @example
-   * q-001
+   * 9f1cad5bc12b34a69eec437060235b35
    */
   questionId?: string;
   /**
    * @remarks
-   * The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+   * The coordinates of the question area, represented as a two-dimensional array. Each block contains four {x,y} points, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
    * 
    * @example
-   * Example: `[[{"x": 0, "y": 0}, ...]]`
+   * [[{"x":65,"y":303},{"x":464,"y":304},{"x":464,"y":440},{"x":64,"y":440}]]
    */
   questionPoints?: CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsQuestionPoints[][];
   /**
@@ -238,7 +247,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults exten
    * The question type.
    * 
    * @example
-   * choice
+   * Mental arithmetic
    */
   questionType?: string;
   /**
@@ -291,7 +300,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults exten
 export class CreateEduHomeworkCorrectSubmitResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rotation angle of the image in the clockwise direction, in degrees.
+   * The clockwise rotation angle of the image, in degrees.
    * 
    * @example
    * 0
@@ -299,7 +308,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyData extends $dara.Model 
   angle?: number;
   /**
    * @remarks
-   * The URL of the corrected image. If `dewarp` is set to `false`, the original image is returned.
+   * The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the URL of the rotated original image.
    * 
    * @example
    * https://example.com/dewarp.jpg
@@ -307,15 +316,18 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyData extends $dara.Model 
   dewarpUrl?: string;
   /**
    * @remarks
-   * The array of question recognition and grading results.
+   * The question recognition and grading results.
    */
   questionResults?: CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults[];
   /**
    * @remarks
-   * The task status.
+   * The task status. The submission operation always returns running. Valid values:
+   * - **running**: The task is running.
+   * - **success**: The task is successful.
+   * - **failed**: The task failed.
    * 
    * @example
-   * Examples: submitted, processing, finished, and failed
+   * running/ success / failed
    */
   status?: string;
   /**
@@ -361,7 +373,7 @@ export class CreateEduHomeworkCorrectSubmitResponseBodyData extends $dara.Model 
 export class CreateEduHomeworkCorrectSubmitResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API status.
+   * The result code. If the request is processed normally, the value is SUCCESS. If the request fails, the value is a specific error code.
    * 
    * @example
    * SUCCESS
@@ -369,12 +381,12 @@ export class CreateEduHomeworkCorrectSubmitResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The import command.
+   * The result data.
    */
   data?: CreateEduHomeworkCorrectSubmitResponseBodyData;
   /**
    * @remarks
-   * The request error message.
+   * The error message. If the request is successful, the value is success. If the request fails, the value is the error description.
    * 
    * @example
    * success
@@ -382,10 +394,10 @@ export class CreateEduHomeworkCorrectSubmitResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID of the caller.
+   * The request ID provided by the caller.
    * 
    * @example
-   * req-20261116-0001
+   * 3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11
    */
   requestId?: string;
   static names(): { [key: string]: string } {

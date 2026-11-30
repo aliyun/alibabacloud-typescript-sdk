@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetQwenEduApiActivationStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The **failure code**. For more information, see 3.4.
+   * **Failure code**. See 3.4.
    * 
    * @example
    * ACTIVATION_FAILED
@@ -13,7 +13,7 @@ export class GetQwenEduApiActivationStatusResponseBodyData extends $dara.Model {
   failCode?: string;
   /**
    * @remarks
-   * The **failure description**.
+   * **Failure description**.
    * 
    * @example
    * Service activation failed. Try again later
@@ -71,7 +71,7 @@ export class GetQwenEduApiActivationStatusResponseBody extends $dara.Model {
   data?: GetQwenEduApiActivationStatusResponseBodyData;
   /**
    * @remarks
-   * The request error message.
+   * The error message of the request.
    * 
    * @example
    * success
@@ -79,7 +79,7 @@ export class GetQwenEduApiActivationStatusResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The **POP request ID**. This field is not returned if signature verification or identity authentication fails.
+   * **POP request ID**. This parameter is not returned if signature verification or identity authentication fails.
    * 
    * @example
    * 5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11

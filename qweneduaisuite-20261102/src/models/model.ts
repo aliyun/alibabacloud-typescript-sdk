@@ -15,6 +15,7 @@ export { GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResu
 export { GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults } from './GetEduHomeworkCorrectionResultResponseBody';
 export { GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPoints } from './GetEduHomeworkCorrectionResultResponseBody';
 export { GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults } from './GetEduHomeworkCorrectionResultResponseBody';
+export { GetEduHomeworkCorrectionResultResponseBodyDataUsage } from './GetEduHomeworkCorrectionResultResponseBody';
 export { GetEduHomeworkCorrectionResultResponseBodyData } from './GetEduHomeworkCorrectionResultResponseBody';
 export { GetQwenEduApiActivationStatusResponseBodyData } from './GetQwenEduApiActivationStatusResponseBody';
 export { ActivateQwenEduApiRequest } from './ActivateQwenEduApiRequest';

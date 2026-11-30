@@ -14,11 +14,11 @@ export class CreateEduProblemSolveResponseBodyItemsThinking extends $dara.Model 
   /**
    * @remarks
    * The thinking status. Valid values:
-   * - processing: The thinking process is in progress.
-   * - complete: The thinking process is complete.
+   * - processing: Processing.
+   * - complete: Complete.
    * 
    * @example
-   * 200
+   * processing
    */
   status?: string;
   static names(): { [key: string]: string } {
@@ -47,15 +47,15 @@ export class CreateEduProblemSolveResponseBodyItemsThinking extends $dara.Model 
 export class CreateEduProblemSolveResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The complete question resolution content in Markdown format, including the deduction process and the final result.
+   * The complete problem-solving content in Markdown format, including the deduction process and the final result.
    * 
    * @example
-   * {}
+   * Complete problem-solving process in Markdown format, including deduction steps and the final result
    */
   content?: string;
   /**
    * @remarks
-   * The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.
+   * The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.
    * 
    * @example
    * https://xxx.jpg
@@ -63,7 +63,7 @@ export class CreateEduProblemSolveResponseBodyItems extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.
+   * The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.
    * 
    * @example
    * 50a10e43a33e36179e355556d319ebd5
@@ -72,11 +72,11 @@ export class CreateEduProblemSolveResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The current question status. Valid values:
-   * - processing: The question is being processed.
-   * - complete: The question processing is complete.
+   * - processing: Processing.
+   * - complete: Complete.
    * 
    * @example
-   * 200
+   * complete
    */
   status?: string;
   /**
@@ -159,28 +159,28 @@ export class CreateEduProblemSolveResponseBodyUsage extends $dara.Model {
 export class CreateEduProblemSolveResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API data identifier.
+   * The error code.
    * 
    * @example
-   * change_batch
+   * QUESTION_UNAVAILABLE
    */
   code?: string;
   /**
    * @remarks
-   * Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.
+   * Specifies whether the response is the final full snapshot. This value is always true in the complete event.
    */
   finished?: boolean;
   /**
    * @remarks
-   * The current list of complete question results.
+   * The current list of complete problem results.
    */
   items?: CreateEduProblemSolveResponseBodyItems[];
   /**
    * @remarks
-   * The actual message returned by the request.
+   * The error description. This field is used only for display and troubleshooting purposes.
    * 
    * @example
-   * ok
+   * The image content is not a question or cannot be recognized
    */
   message?: string;
   /**
@@ -193,9 +193,9 @@ export class CreateEduProblemSolveResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The type of the question resolution result. Valid values:
-   * - single: A single question.
-   * - multiple: Multiple questions.
+   * The type of the problem-solving result. Valid values:
+   * - single: Single problem.
+   * - multiple: Multiple problems.
    * 
    * @example
    * single

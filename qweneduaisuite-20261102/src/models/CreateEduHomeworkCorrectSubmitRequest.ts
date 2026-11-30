@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEduHomeworkCorrectSubmitRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to correct the image distortion.
+   * Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class CreateEduHomeworkCorrectSubmitRequest extends $dara.Model {
   dewarp?: boolean;
   /**
    * @remarks
-   * The Base64-encoded image.
+   * The Base64-encoded image data, without the data: prefix and MIME declaration.
    * 
    * @example
    * /9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AK...
@@ -21,7 +21,7 @@ export class CreateEduHomeworkCorrectSubmitRequest extends $dara.Model {
   imageBase64?: string;
   /**
    * @remarks
-   * The URL of the image.
+   * The image URL.
    * 
    * @example
    * https://xxx/xxx.jpg
@@ -29,7 +29,7 @@ export class CreateEduHomeworkCorrectSubmitRequest extends $dara.Model {
   imageUrl?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID provided by the caller. A UUID is recommended.
    * 
    * @example
    * 019F593F-D6EE-5F44-819A-6CDA127D1637
