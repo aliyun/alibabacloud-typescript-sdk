@@ -15,7 +15,7 @@ export class ModifyDesktopTimerRequestDesktopTimers extends $dara.Model {
    * @remarks
    * The cron expression of the schedule.
    * 
-   * > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \\* 1,2,3,4,5,6,7
+   * > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \* 1,2,3,4,5,6,7
    * 
    * @example
    * 0 0 16 ? * 1,2,3,4,5,6,7
@@ -255,7 +255,7 @@ export class ModifyDesktopTimerRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether to use the `DesktopTimers`\\*\\* parameter. Set the value to `true`\\*\\*.
+   * Specifies whether to use the `DesktopTimers`\*\* parameter. Set the value to `true`\*\*.
    * 
    * @example
    * true

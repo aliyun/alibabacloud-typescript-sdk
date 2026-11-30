@@ -64,9 +64,9 @@ export class DescribeDesktopsResponseBodyDesktopsDesktopDurationList extends $da
 export class DescribeDesktopsResponseBodyDesktopsDisks extends $dara.Model {
   /**
    * @remarks
-   * The disk category. Valid values:
-   * - cloud_efficiency (ultra cloud disk)
-   * - cloud_auto (auto cloud disk)
+   * The disk category.
+   * - cloud_efficiency (high-performance cloud disk)
+   * - cloud_auto (extreme-performance cloud disk)
    * - cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)
    * 
    * @example
@@ -99,9 +99,9 @@ export class DescribeDesktopsResponseBodyDesktopsDisks extends $dara.Model {
   diskType?: string;
   /**
    * @remarks
-   * The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.
+   * The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.
    * 
-   * For more information about the differences between performance levels, see [Enhanced standard SSD cloud disks](https://help.aliyun.com/document_detail/122389.html).
+   * For more information about the differences between disks at different performance levels, see [Standard SSDs](https://help.aliyun.com/document_detail/122389.html).
    * 
    * @example
    * PL0
@@ -147,7 +147,7 @@ export class DescribeDesktopsResponseBodyDesktopsFotaUpdate extends $dara.Model 
   currentAppVersion?: string;
   /**
    * @remarks
-   * The version number of the image to which the cloud desktop can be upgraded.
+   * The image version number to which the cloud desktop can be upgraded.
    * 
    * @example
    * 0.0.0-R-20220307.190736
@@ -166,7 +166,7 @@ export class DescribeDesktopsResponseBodyDesktopsFotaUpdate extends $dara.Model 
    * The English description of the upgradable version.
    * 
    * @example
-   * What\\"s new
+   * What\"s new
    */
   releaseNoteEn?: string;
   /**
@@ -277,7 +277,7 @@ export class DescribeDesktopsResponseBodyDesktopsOsUpdate extends $dara.Model {
   checkId?: string;
   /**
    * @remarks
-   * The number of patch packages to be updated.
+   * The number of patches to be updated.
    * 
    * @example
    * 3
@@ -285,7 +285,7 @@ export class DescribeDesktopsResponseBodyDesktopsOsUpdate extends $dara.Model {
   packageCount?: number;
   /**
    * @remarks
-   * The list of system patch packages.
+   * The list of system patches.
    */
   packages?: DescribeDesktopsResponseBodyDesktopsOsUpdatePackages[];
   static names(): { [key: string]: string } {
@@ -367,7 +367,7 @@ export class DescribeDesktopsResponseBodyDesktopsSessions extends $dara.Model {
   endUserId?: string;
   /**
    * @remarks
-   * The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.
+   * The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.
    * 
    * @example
    * 2021-03-07T08:23Z
@@ -457,12 +457,12 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   accountType?: string;
   /**
    * @remarks
-   * The list of agents supported by the cloud desktop.
+   * The list of agents supported by the current cloud desktop.
    */
   agentProviderList?: string[];
   /**
    * @remarks
-   * The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
+   * The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
    * 
    * @example
    * 2
@@ -510,7 +510,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).
+   * The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.
    * 
    * @example
    * 2020-11-06T08:28Z
@@ -543,7 +543,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   desktopGroupId?: string;
   /**
    * @remarks
-   * The cloud desktop ID.
+   * The ID of the cloud desktop.
    * 
    * @example
    * ecd-gx2x1dhsmucyy****
@@ -551,7 +551,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The cloud desktop name.
+   * The name of the cloud desktop.
    * 
    * @example
    * DemoComputer01
@@ -559,7 +559,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   desktopName?: string;
   /**
    * @remarks
-   * The cloud desktop status.
+   * The status of the cloud desktop.
    * 
    * @example
    * Running
@@ -575,7 +575,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   desktopType?: string;
   /**
    * @remarks
-   * The directory ID. This is the same as the office network ID (OfficeSiteId).
+   * The directory ID. This ID is the same as the office network ID (OfficeSiteId).
    * 
    * @example
    * cn-hangzhou+dir-363353****
@@ -604,7 +604,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   domainType?: string;
   /**
    * @remarks
-   * The number of times the specifications can be downgraded.
+   * The number of allowed specification downgrades.
    * 
    * @example
    * 3
@@ -612,7 +612,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   downgradeQuota?: number;
   /**
    * @remarks
-   * The number of times the specifications have been downgraded.
+   * The number of specification downgrades that have been performed.
    * 
    * @example
    * 0
@@ -649,7 +649,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).
+   * The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.
    * 
    * @example
    * 2021-12-31T15:59Z
@@ -760,7 +760,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   memory?: number;
   /**
    * @remarks
-   * The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
+   * The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
    * 
    * @example
    * 123456
@@ -776,7 +776,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   networkInterfaceIp?: string;
   /**
    * @remarks
-   * The office network ID.
+   * The ID of the office network.
    * 
    * @example
    * cn-hangzhou+dir-363353****
@@ -784,7 +784,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   officeSiteId?: string;
   /**
    * @remarks
-   * The office network name.
+   * The name of the office network.
    * 
    * @example
    * default
@@ -829,7 +829,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The cloud desktop policy ID.
+   * The ID of the cloud desktop policy.
    * 
    * @example
    * system-all-enabled-policy
@@ -837,7 +837,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   policyGroupId?: string;
   /**
    * @remarks
-   * The collection of cloud desktop policy IDs.
+   * The list of cloud desktop policy IDs.
    */
   policyGroupIdList?: string[];
   /**
@@ -871,7 +871,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.
+   * The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.
    * 
    * @example
    * rp-xxx
@@ -913,7 +913,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   sessions?: DescribeDesktopsResponseBodyDesktopsSessions[];
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * @example
    * sp-gi007jgyc3kce****
@@ -929,7 +929,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   snapshotPolicyName?: string;
   /**
    * @remarks
-   * The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the `yyyy-mm-ddthh:mm:ssz` format.
+   * The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: `yyyy-mm-ddthh:mm:ssz`.
    * 
    * @example
    * 2025-01-27T02:20:10Z
@@ -937,7 +937,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   standardStartTime?: string;
   /**
    * @remarks
-   * The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.
+   * The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.
    * 
    * @example
    * 2020-11-06T08:31Z
@@ -990,7 +990,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   tags?: DescribeDesktopsResponseBodyDesktopsTags[];
   /**
    * @remarks
-   * Indicates whether volume encryption is enabled.
+   * Specifies whether disk encryption is enabled.
    * 
    * @example
    * false
@@ -998,7 +998,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   volumeEncryptionEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+   * The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
    * 
    * @example
    * 08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****
@@ -1014,7 +1014,7 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
   zoneId?: string;
   /**
    * @remarks
-   * The type of the zone. Default value: `AvailabilityZone`, which indicates a regular availability zone.
+   * The type of the zone to query. Default value: `AvailabilityZone`, which indicates a regular availability zone.
    * 
    * @example
    * AvailabilityZone
@@ -1232,12 +1232,12 @@ export class DescribeDesktopsResponseBodyDesktops extends $dara.Model {
 export class DescribeDesktopsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the cloud desktops.
+   * The details of the cloud desktop.
    */
   desktops?: DescribeDesktopsResponseBodyDesktops[];
   /**
    * @remarks
-   * The token that is used to start the next query. If NextToken is empty, no more results exist.
+   * The token used to start the next query. An empty value indicates that no next token is available.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -1245,7 +1245,7 @@ export class DescribeDesktopsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number for a paging query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -1253,7 +1253,7 @@ export class DescribeDesktopsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paging query.
+   * The maximum number of entries per page in a paging query.
    * 
    * @example
    * 10
@@ -1269,7 +1269,7 @@ export class DescribeDesktopsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of cloud computers.
+   * The total number of cloud desktops.
    * 
    * @example
    * 1

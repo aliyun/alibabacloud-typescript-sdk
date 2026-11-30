@@ -228,6 +228,7 @@ export { DescribeVirtualMFADevicesResponseBodyVirtualMFADevices } from './Descri
 export { DescribeVulDesktopsResponseBodyVulDesktopsCves } from './DescribeVulDesktopsResponseBody';
 export { DescribeVulDesktopsResponseBodyVulDesktopsFixRecords } from './DescribeVulDesktopsResponseBody';
 export { DescribeVulDesktopsResponseBodyVulDesktops } from './DescribeVulDesktopsResponseBody';
+export { DescribeVulDetailsResponseBodyCves } from './DescribeVulDetailsResponseBody';
 export { DescribeVulnerabilityResponseBodyVulnerabilityPatchesCves } from './DescribeVulnerabilityResponseBody';
 export { DescribeVulnerabilityResponseBodyVulnerabilityPatches } from './DescribeVulnerabilityResponseBody';
 export { DescribeVulnerabilityResponseBodyVulnerability } from './DescribeVulnerabilityResponseBody';
@@ -861,6 +862,9 @@ export { DescribeVirtualMFADevicesResponse } from './DescribeVirtualMfadevicesRe
 export { DescribeVulDesktopsRequest } from './DescribeVulDesktopsRequest';
 export { DescribeVulDesktopsResponseBody } from './DescribeVulDesktopsResponseBody';
 export { DescribeVulDesktopsResponse } from './DescribeVulDesktopsResponse';
+export { DescribeVulDetailsRequest } from './DescribeVulDetailsRequest';
+export { DescribeVulDetailsResponseBody } from './DescribeVulDetailsResponseBody';
+export { DescribeVulDetailsResponse } from './DescribeVulDetailsResponse';
 export { DescribeVulnerabilityRequest } from './DescribeVulnerabilityRequest';
 export { DescribeVulnerabilityResponseBody } from './DescribeVulnerabilityResponseBody';
 export { DescribeVulnerabilityResponse } from './DescribeVulnerabilityResponse';
@@ -1000,6 +1004,9 @@ export { ModifyCloudDriveGroupsResponse } from './ModifyCloudDriveGroupsResponse
 export { ModifyCloudDrivePermissionRequest } from './ModifyCloudDrivePermissionRequest';
 export { ModifyCloudDrivePermissionResponseBody } from './ModifyCloudDrivePermissionResponseBody';
 export { ModifyCloudDrivePermissionResponse } from './ModifyCloudDrivePermissionResponse';
+export { ModifyCloudDriveServiceRequest } from './ModifyCloudDriveServiceRequest';
+export { ModifyCloudDriveServiceResponseBody } from './ModifyCloudDriveServiceResponseBody';
+export { ModifyCloudDriveServiceResponse } from './ModifyCloudDriveServiceResponse';
 export { ModifyCloudDriveUsersRequest } from './ModifyCloudDriveUsersRequest';
 export { ModifyCloudDriveUsersResponseBody } from './ModifyCloudDriveUsersResponseBody';
 export { ModifyCloudDriveUsersResponse } from './ModifyCloudDriveUsersResponse';
@@ -1054,6 +1061,9 @@ export { ModifyImagePermissionResponse } from './ModifyImagePermissionResponse';
 export { ModifyNASDefaultMountTargetRequest } from './ModifyNasdefaultMountTargetRequest';
 export { ModifyNASDefaultMountTargetResponseBody } from './ModifyNasdefaultMountTargetResponseBody';
 export { ModifyNASDefaultMountTargetResponse } from './ModifyNasdefaultMountTargetResponse';
+export { ModifyNetworkPackageRequest } from './ModifyNetworkPackageRequest';
+export { ModifyNetworkPackageResponseBody } from './ModifyNetworkPackageResponseBody';
+export { ModifyNetworkPackageResponse } from './ModifyNetworkPackageResponse';
 export { ModifyNetworkPackageBandwidthRequest } from './ModifyNetworkPackageBandwidthRequest';
 export { ModifyNetworkPackageBandwidthResponseBody } from './ModifyNetworkPackageBandwidthResponseBody';
 export { ModifyNetworkPackageBandwidthResponse } from './ModifyNetworkPackageBandwidthResponse';
@@ -1078,6 +1088,9 @@ export { ModifyOfficeSiteDnsInfoResponse } from './ModifyOfficeSiteDnsInfoRespon
 export { ModifyOfficeSiteMfaEnabledRequest } from './ModifyOfficeSiteMfaEnabledRequest';
 export { ModifyOfficeSiteMfaEnabledResponseBody } from './ModifyOfficeSiteMfaEnabledResponseBody';
 export { ModifyOfficeSiteMfaEnabledResponse } from './ModifyOfficeSiteMfaEnabledResponse';
+export { ModifyOfficeSiteSecurityProtectionRequest } from './ModifyOfficeSiteSecurityProtectionRequest';
+export { ModifyOfficeSiteSecurityProtectionResponseBody } from './ModifyOfficeSiteSecurityProtectionResponseBody';
+export { ModifyOfficeSiteSecurityProtectionResponse } from './ModifyOfficeSiteSecurityProtectionResponse';
 export { ModifyPolicyGroupRequest } from './ModifyPolicyGroupRequest';
 export { ModifyPolicyGroupResponseBody } from './ModifyPolicyGroupResponseBody';
 export { ModifyPolicyGroupResponse } from './ModifyPolicyGroupResponse';

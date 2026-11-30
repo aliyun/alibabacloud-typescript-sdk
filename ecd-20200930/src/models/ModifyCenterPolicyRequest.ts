@@ -13,7 +13,7 @@ export class ModifyCenterPolicyRequestAppScreenshotBuckets extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The region where the user\\"s OSS bucket is located. The value must match the actual region of the bucket.
+   * The region where the user\"s OSS bucket is located. The value must match the actual region of the bucket.
    * 
    * @example
    * cn-hangzhou

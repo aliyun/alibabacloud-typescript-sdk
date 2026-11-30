@@ -124,7 +124,7 @@ export class DescribeDesktopSessionsResponseBodySessions extends $dara.Model {
    * The client operating system.
    * 
    * @example
-   * windows_\\"Windows10Enterprise\\"10.0(Build22000)
+   * windows_\"Windows10Enterprise\"10.0(Build22000)
    */
   clientOS?: string;
   /**

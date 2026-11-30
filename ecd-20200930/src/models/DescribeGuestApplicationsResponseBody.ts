@@ -64,7 +64,7 @@ export class DescribeGuestApplicationsResponseBodyApplicationsProcessData extend
    * The path to the process.
    * 
    * @example
-   * C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\ch****.exe
+   * C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe
    */
   processPath?: string;
   static names(): { [key: string]: string } {
@@ -177,7 +177,7 @@ export class DescribeGuestApplicationsResponseBodyApplications extends $dara.Mod
    * The path to the process.
    * 
    * @example
-   * C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\ch****.exe
+   * C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe
    */
   processPath?: string;
   /**

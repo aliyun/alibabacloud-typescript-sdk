@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDesktopsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. If you specify `Tag`, `Key` is required. The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`, and cannot contain only spaces.
+   * The tag key. If you specify `Tag`, `Key` is required. The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, contain `http://` or `https://`, or contain only spaces.
    * 
    * @example
    * TestKey
@@ -13,7 +13,7 @@ export class DescribeDesktopsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag value. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
    * 
    * @example
    * TestValue
@@ -46,8 +46,8 @@ export class DescribeDesktopsRequest extends $dara.Model {
   /**
    * @remarks
    * The business channel. Valid values:
-   * Enterprise: Enterprise Edition
-   * Business: Business Edition
+   * Enterprise: Enterprise Edition.
+   * Business: Business Edition.
    * 
    * @example
    * Enterprise
@@ -63,7 +63,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The desktop group ID. If you specify `DesktopId`, the `DesktopGroupId` parameter is ignored. If `DesktopId` is empty, the system queries the `DesktopId` of all cloud desktops in the desktop group based on `DesktopGroupId`.
+   * The ID of the cloud desktop pool. If `DesktopId` is specified, `DesktopGroupId` is ignored. If `DesktopId` is empty, the `DesktopId` of all cloud desktops in the cloud desktop pool is obtained based on `DesktopGroupId`.
    * 
    * @example
    * dg-2i8qxpv6t1a03****
@@ -71,15 +71,12 @@ export class DescribeDesktopsRequest extends $dara.Model {
   desktopGroupId?: string;
   /**
    * @remarks
-   * The cloud desktop IDs. You can specify 1 to 100 IDs.
-   * 
-   * @example
-   * ecd-gx2x1dhsmucyy****
+   * The IDs of the cloud desktops. You can specify 1 to 100 IDs.
    */
   desktopId?: string[];
   /**
    * @remarks
-   * The cloud desktop name.
+   * The name of the cloud desktop.
    * 
    * @example
    * DemoComputer01
@@ -87,7 +84,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   desktopName?: string;
   /**
    * @remarks
-   * The cloud desktop status.
+   * The status of the cloud desktop.
    * 
    * @example
    * Running
@@ -100,7 +97,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   desktopStatusList?: string[];
   /**
    * @remarks
-   * The cloud desktop type. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the supported cloud desktop types.
+   * The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the IDs of the specifications supported by the cloud desktop.
    * 
    * @example
    * eds.general.2c8g
@@ -108,7 +105,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   desktopType?: string;
   /**
    * @remarks
-   * The directory ID. This parameter is equivalent to the office network ID.
+   * The directory ID. The value is the same as the office network ID.
    * 
    * @example
    * cn-hangzhou+dir-363353****
@@ -116,26 +113,19 @@ export class DescribeDesktopsRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The authorized users of the cloud desktop. You can specify 1 to 100 users.
+   * The list of authorized users of the cloud desktop. You can specify 1 to 100 users.
    * 
    * > Only one user can connect to and use the cloud desktop at a time.
-   * 
-   * @example
-   * alice
    */
   endUserId?: string[];
   /**
    * @remarks
-   * The authorized users of the cloud desktop to exclude. You can specify 1 to 100 users.
-   * 
-   * @example
-   * andy
+   * The list of authorized users to exclude from the cloud desktop. You can specify 1 to 100 users.
    */
   excludedEndUserId?: string[];
   /**
    * @remarks
-   * The expiration time of the subscription cloud desktop.
-   * The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2022-12-31T15:59:59Z
@@ -151,7 +141,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   fillResourceGroup?: boolean;
   /**
    * @remarks
-   * Specifies whether to exclude pooled cloud desktops (cloud desktops in a desktop group).
+   * Specifies whether to exclude pooled cloud desktops (cloud desktops in a cloud desktop pool).
    * 
    * @example
    * false
@@ -159,7 +149,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   filterDesktopGroup?: boolean;
   /**
    * @remarks
-   * The elastic GPU pool ID.
+   * The ID of the elastic GPU pool.
    * 
    * @example
    * gp-0bm2iz1v6m6nx****
@@ -167,7 +157,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   gpuInstanceGroupId?: string;
   /**
    * @remarks
-   * The desktop group ID.
+   * The ID of the cloud desktop pool.
    * 
    * @example
    * dg-boyczi8enfyc5****
@@ -180,7 +170,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   imageId?: string[];
   /**
    * @remarks
-   * Specifies whether to include the automatic snapshot policy information in the response.
+   * Specifies whether to include automatic snapshot policy information in the response.
    * 
    * @example
    * false
@@ -196,10 +186,10 @@ export class DescribeDesktopsRequest extends $dara.Model {
   managementFlag?: string;
   /**
    * @remarks
-   * The number of entries to return per page in a paging query.
+   * The number of entries to return on each page in a paging query.
    * 
-   * - Maximum value: 100.
-   * - Default value: 10.
+   * - Maximum value: 100
+   * - Default value: 10
    * 
    * @example
    * 10
@@ -207,7 +197,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Specifies whether there are multiple resources.
+   * Specifies whether multiple resources exist.
    * 
    * @example
    * false
@@ -223,7 +213,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   networkInterfaceIp?: string;
   /**
    * @remarks
-   * The token that is used to start the next query. If NextToken is empty, no more results exist.
+   * The token used to start the next query. An empty value indicates that no next token is available.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -231,7 +221,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The office network ID.
+   * The ID of the office network.
    * 
    * @example
    * cn-hangzhou+dir-363353****
@@ -239,7 +229,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   officeSiteId?: string;
   /**
    * @remarks
-   * The office network name.
+   * The name of the office network.
    * 
    * @example
    * default
@@ -247,7 +237,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   officeSiteName?: string;
   /**
    * @remarks
-   * Specifies whether to query only pooled cloud desktops (cloud desktops in a desktop group).
+   * Specifies whether to query only pooled cloud desktops (cloud desktops in a cloud desktop pool).
    * 
    * @example
    * true
@@ -276,7 +266,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The cloud desktop policy ID.
+   * The ID of the cloud desktop policy.
    * 
    * @example
    * system-all-enabled-policy
@@ -300,7 +290,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   publicIp?: string;
   /**
    * @remarks
-   * The public network bandwidth throttling rule ID.
+   * The ID of the Internet bandwidth throttling rule.
    * 
    * @example
    * qos-5605u0gelk200****
@@ -316,7 +306,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   queryFotaUpdate?: boolean;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the regions supported by WUYING Workspace.
+   * The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by WUYING Workspace.
    * 
    * This parameter is required.
    * 
@@ -326,7 +316,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource reservation pool ID (rp-xxx). This parameter is used to filter cloud desktops precisely by reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.
+   * The ID of the resource reservation pool (rp-xxx). Cloud desktops are filtered by the specified reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.
    * 
    * @example
    * rp-xxx
@@ -342,7 +332,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The snapshot policy ID.
+   * The ID of the snapshot policy.
    * 
    * @example
    * sp-hb12mclyne09xw***
@@ -350,7 +340,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   snapshotPolicyId?: string;
   /**
    * @remarks
-   * The billing method for the cloud desktop.
+   * The purchase method for the cloud desktop.
    * 
    * @example
    * monthPackage
@@ -358,7 +348,7 @@ export class DescribeDesktopsRequest extends $dara.Model {
   subPayType?: string;
   /**
    * @remarks
-   * The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to manage cloud desktops in groups for easy search and batch operations. For more information, see [Use tags to manage cloud desktops](https://help.aliyun.com/document_detail/203781.html).
+   * The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to group and manage cloud desktops for easy search and batch operations. For more information, see [Use tags to manage cloud desktops](https://help.aliyun.com/document_detail/203781.html).
    */
   tag?: DescribeDesktopsRequestTag[];
   /**

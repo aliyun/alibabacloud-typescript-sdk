@@ -28,7 +28,7 @@ export class CreateADConnectorDirectoryRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ``127.0.**.**``
+   * `127.0.**.**`
    */
   dnsAddress?: string[];
   /**
@@ -102,7 +102,7 @@ export class CreateADConnectorDirectoryRequest extends $dara.Model {
    * The DNS address of the existing enterprise AD subdomain. If `SubDomainName` is specified but this parameter is not, the subdomain DNS is considered the same as the parent domain DNS.
    * 
    * @example
-   * ``127.0.**.**``
+   * `127.0.**.**`
    */
   subDomainDnsAddress?: string[];
   /**

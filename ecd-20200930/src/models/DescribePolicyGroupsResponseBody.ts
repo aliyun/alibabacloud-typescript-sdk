@@ -13,7 +13,7 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBu
   bucketName?: string;
   /**
    * @remarks
-   * The region where the user\\"s OSS bucket is located. It must match the actual region of the bucket.
+   * The region where the user\"s OSS bucket is located. It must match the actual region of the bucket.
    * 
    * @example
    * cn-hangzhou
@@ -864,7 +864,7 @@ export class DescribePolicyGroupsResponseBodyDescribePolicyGroups extends $dara.
   displayMode?: string;
   /**
    * @remarks
-   * The access control for domain names. Domain names support wildcards (\\*). Separate multiple domain names with commas (,).
+   * The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).
    * 
    * @example
    * off

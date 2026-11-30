@@ -32,7 +32,7 @@ export class CreateCloudDriveUsersRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The maximum storage capacity of the user\\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
+   * The maximum storage capacity of the user\"s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.
    * 
    * This parameter is required.
    * 

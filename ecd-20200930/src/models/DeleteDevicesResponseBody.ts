@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDevicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 2AF861B4-0ECC-130C-B100-21A01E02****

@@ -39,7 +39,7 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   driveStatus?: string;
   /**
    * @remarks
-   * Specifies whether a workspace is added. By default, this parameter is left empty, which indicates that all workspaces are queried.
+   * Specifies whether a space is added. By default, this parameter is empty, which indicates that all spaces are queried.
    * 
    * @example
    * binding
@@ -50,7 +50,7 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   driveType?: string;
   /**
    * @remarks
-   * The IDs of the team workspaces.
+   * The list of team workspace IDs.
    */
   groupId?: string[];
   /**
@@ -58,12 +58,12 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
    * The name of the team workspace. Fuzzy match is supported.
    * 
    * @example
-   * TestTeam1
+   * Test Team 1
    */
   groupName?: string;
   /**
    * @remarks
-   * The team type. By default, this parameter is left empty, which indicates that all types are queried.
+   * The type of the team. By default, this parameter is empty, which indicates that all types are queried.
    * 
    * @example
    * org
@@ -71,7 +71,7 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The number of entries to return on each page during paging in a paged query.
+   * The number of entries to return per page when paging in a paged query.
    * 
    * - Maximum value: 100
    * - Default value: 20
@@ -82,7 +82,7 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set the value to the `NextToken` value returned from the last call. You do not need to specify this parameter for the first call.
+   * The pagination token. Set the value to the `NextToken` value returned from the previous call. You do not need to specify this parameter for the first call.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6lY3I2VNHLwy+nIoSXh****
@@ -90,7 +90,9 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the parent node of the object to be queried. To query the root node, set this parameter to `root`. By default, this parameter is left empty, which indicates that all objects are queried.
+   * The ID of the parent node of the object to query. To query the root node, set this parameter to `root`.
+   * 
+   * By default, this parameter is empty, which indicates that all objects are queried.
    * 
    * @example
    * cg-e70ga4ixp30ur****
@@ -98,7 +100,7 @@ export class DescribeCloudDriveGroupsRequest extends $dara.Model {
   parentGroupId?: string;
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) to query the list of regions supported by Elastic Desktop Service.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
    * 
    * This parameter is required.
    * 

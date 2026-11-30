@@ -21,10 +21,10 @@ export class CreateDesktopsRequestBundleModels extends $dara.Model {
   bundleId?: string;
   /**
    * @remarks
-   * The name of the cloud desktop. The name must meet the following rules:
+   * The name of the cloud desktop. The name must meet the following requirements:
    * 
-   * - The name can be up to 64 characters in length.
-   * - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+   * - The name cannot exceed 64 characters in length.
+   * - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
    * - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
@@ -38,18 +38,18 @@ export class CreateDesktopsRequestBundleModels extends $dara.Model {
   endUserIds?: string[];
   /**
    * @remarks
-   * The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+   * Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
    * 
-   * The hostname must meet the following rules:
+   * The hostname must meet the following requirements:
    * 
    * - The hostname must be 2 to 15 characters in length.
    * - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
    * 
-   * When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+   * When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
    * 
-   * - name_prefix: the prefix of the hostname.
-   * - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-   * - name_suffix: the suffix of the hostname.
+   * - ` name_prefix`: the prefix of the hostname.
+   * - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+   * -  `name_suffix`: the suffix of the hostname.
    * 
    * @example
    * testhost
@@ -57,7 +57,7 @@ export class CreateDesktopsRequestBundleModels extends $dara.Model {
   hostname?: string;
   /**
    * @remarks
-   * Specifies whether to enable cloud disk encryption. Valid values:
+   * Specifies whether to enable cloud disk encryption.
    * 
    * @example
    * false
@@ -65,7 +65,7 @@ export class CreateDesktopsRequestBundleModels extends $dara.Model {
   volumeEncryptionEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
    * 
    * @example
    * 08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****
@@ -110,9 +110,9 @@ export class CreateDesktopsRequestBundleModels extends $dara.Model {
 export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   /**
    * @remarks
-   * The category of the data cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
-   * - cloud_auto: standard SSD
-   * - cloud_essd: ESSD cloud disk
+   * The category of the data cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
+   * - cloud_auto: standard SSD.
+   * - cloud_essd: ESSD cloud disk.
    * 
    * @example
    * cloud_auto
@@ -120,7 +120,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   dataDiskCategory?: string;
   /**
    * @remarks
-   * The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+   * The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
    * - PL0
    * - PL1
    * 
@@ -130,7 +130,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   dataDiskPerLevel?: string;
   /**
    * @remarks
-   * The capacity of the user disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+   * The size of the user disk. Valid values: 40 to 2040, in increments of 10 GiB.
    * 
    * @example
    * 40
@@ -138,7 +138,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   dataDiskSize?: number;
   /**
    * @remarks
-   * The language. Valid values:
+   * The default language. Valid values:
    * - zh-CN
    * - zh-HK
    * - en-US
@@ -150,7 +150,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   defaultLanguage?: string;
   /**
    * @remarks
-   * The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the IDs of supported cloud desktop specifications.
+   * The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the supported specification IDs.
    * 
    * @example
    * eds.enterprise_office.8c16g
@@ -158,7 +158,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   desktopType?: string;
   /**
    * @remarks
-   * The image ID.
+   * The ID of the image.
    * 
    * @example
    * m-39ddhdb0ggzjx*****
@@ -166,9 +166,9 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The category of the system cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
-   * - cloud_auto: standard SSD
-   * - cloud_essd: ESSD cloud disk
+   * The category of the system cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
+   * - cloud_auto: standard SSD.
+   * - cloud_essd: ESSD cloud disk.
    * 
    * @example
    * cloud_auto
@@ -176,7 +176,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   systemDiskCategory?: string;
   /**
    * @remarks
-   * The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+   * The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
    * - PL0
    * - PL1
    * 
@@ -186,7 +186,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
   systemDiskPerLevel?: string;
   /**
    * @remarks
-   * The capacity of the system cloud disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+   * The size of the system cloud disk. Valid values: 40 to 2040, in increments of 10 GiB.
    * 
    * @example
    * 40
@@ -232,7 +232,7 @@ export class CreateDesktopsRequestDesktopAttachment extends $dara.Model {
 export class CreateDesktopsRequestDesktopNameModel extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Default value: true.
+   * Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops. Default value: true.
    * 
    * @example
    * true
@@ -270,9 +270,8 @@ export class CreateDesktopsRequestDesktopTimers extends $dara.Model {
   allowClientSetting?: boolean;
   /**
    * @remarks
-   * The cron expression of the scheduled task.
-   * 
-   * >Notice: You must specify the time in UTC. For example, to specify 00:00:00 every day in UTC+8 (Beijing time), pass 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
+   * The cron expression of the scheduled node.
+   * >Notice: You must specify the time in UTC. For example, to schedule a node at 00:00:00 UTC+8 every day, specify 0 0 16 ? * 1,2,3,4,5,6,7.</notice>
    * 
    * @example
    * 0 40 7 ? * 1,2,3,4,5,6,7
@@ -370,7 +369,7 @@ export class CreateDesktopsRequestMonthDesktopSetting extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The plan selected when purchasing a monthly hourly package. Valid values: 120, 250, and 360.
+   * The package option selected when purchasing the monthly package. Valid values: 120, 250, and 360.
    * 
    * @example
    * 120
@@ -404,7 +403,7 @@ export class CreateDesktopsRequestMonthDesktopSetting extends $dara.Model {
 export class CreateDesktopsRequestPurchaseOptions extends $dara.Model {
   /**
    * @remarks
-   * The quota of the Wuying credit package.
+   * The quota of the WUYING Workspace credit package.
    * 
    * @example
    * 10000
@@ -412,7 +411,7 @@ export class CreateDesktopsRequestPurchaseOptions extends $dara.Model {
   creditPackageAmountSpec?: number;
   /**
    * @remarks
-   * The duration of the Wuying credit package.
+   * The duration of the WUYING Workspace credit package.
    * 
    * @example
    * 1
@@ -504,7 +503,7 @@ export class CreateDesktopsRequestTag extends $dara.Model {
 export class CreateDesktopsRequestUserCommands extends $dara.Model {
   /**
    * @remarks
-   * The content of the command.
+   * The command content.
    * 
    * @example
    * bmV3LWl0ZW0gZDpcdGVzdF91c2VyX2NvbW1hbmRzLnR4dCAtdHlwZSBm****
@@ -512,7 +511,7 @@ export class CreateDesktopsRequestUserCommands extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The encoding method of the command content. Valid values:
+   * The encoding method of the command content.
    * 
    * @example
    * Base64
@@ -520,7 +519,7 @@ export class CreateDesktopsRequestUserCommands extends $dara.Model {
   contentEncoding?: string;
   /**
    * @remarks
-   * The language type of the command. Valid values:
+   * The language type of the command.
    * 
    * @example
    * RunPowerShellScript
@@ -570,7 +569,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   appRuleId?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic payment. Valid values:
+   * Specifies whether to enable automatic payment.
    * 
    * @example
    * false
@@ -578,7 +577,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal. This parameter takes effect only when ChargeType is set to PrePaid. Valid values:
+   * Specifies whether to enable auto-renewal. This parameter takes effect only when `ChargeType` is set to `PrePaid`.
    * 
    * @example
    * false
@@ -586,7 +585,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The ID of the cloud desktop template. If you do not specify a template ID, you can complete the creation by specifying the required fields.
+   * The ID of the cloud desktop template. If no template ID is selected, you can complete the creation by populating the required fields.
    * 
    * @example
    * b-je9hani001wfn****
@@ -610,7 +609,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   channelCookie?: string;
   /**
    * @remarks
-   * The billing method of the cloud desktop. Valid values:
+   * The billing method of the cloud desktop.
    * 
    * @example
    * PrePaid
@@ -631,10 +630,10 @@ export class CreateDesktopsRequest extends $dara.Model {
   desktopMemberIp?: string;
   /**
    * @remarks
-   * The name of the cloud desktop. The name must meet the following rules:
+   * The name of the cloud desktop. The name must meet the following requirements:
    * 
-   * - The name can be up to 64 characters in length.
-   * - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+   * - The name cannot exceed 64 characters in length.
+   * - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
    * - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
@@ -648,7 +647,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   desktopNameModel?: CreateDesktopsRequestDesktopNameModel;
   /**
    * @remarks
-   * Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Valid values:
+   * Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops.
    * 
    * @example
    * false
@@ -656,7 +655,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   desktopNameSuffix?: boolean;
   /**
    * @remarks
-   * The details of the scheduled tasks for the cloud desktop. This parameter is being deprecated. Use the TImerGroupId parameter instead.
+   * The details of the scheduled tasks for the cloud desktop. **[Deprecated]** This parameter is being deprecated. Use the TimerGroupId parameter instead.
    * 
    * **if can be null:**
    * true
@@ -672,10 +671,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The list of IDs of authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
-   * 
-   * @example
-   * 123456789
+   * The IDs of the authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
    */
   endUserId?: string[];
   /**
@@ -704,18 +700,18 @@ export class CreateDesktopsRequest extends $dara.Model {
   hostGpuDriverVersion?: string;
   /**
    * @remarks
-   * The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+   * Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
    * 
-   * The hostname must meet the following rules:
+   * The hostname must meet the following requirements:
    * 
    * - The hostname must be 2 to 15 characters in length.
    * - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
    * 
-   * When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+   * When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
    * 
-   * - name_prefix: the prefix of the hostname.
-   * - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
-   * - name_suffix: the suffix of the hostname.
+   * - ` name_prefix`: the prefix of the hostname.
+   * - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
+   * -  `name_suffix`: the suffix of the hostname.
    * 
    * @example
    * testhost
@@ -723,7 +719,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   hostname?: string;
   /**
    * @remarks
-   * The purchase parameters for the monthly hourly package.
+   * The purchase parameters for the monthly package.
    */
   monthDesktopSetting?: CreateDesktopsRequestMonthDesktopSetting;
   /**
@@ -744,16 +740,16 @@ export class CreateDesktopsRequest extends $dara.Model {
   ouPath?: string;
   /**
    * @remarks
-   * The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+   * The subscription period of the resource. The unit is specified by `PeriodUnit`. This parameter takes effect and is required only when `ChargeType` is set to `PrePaid`.
    * 
-   * - If PeriodUnit is set to Month, valid values of this parameter are:
+   * - If `PeriodUnit` is set to `Month`, valid values of this parameter are:
    * 
    *      - 1
    *     -  2
    *     - 3
    *     - 6
    * 
-   * - If PeriodUnit is set to Year, valid values of this parameter are:
+   * - If `PeriodUnit` is set to `Year`, valid values of this parameter are:
    * 
    *     - 1
    *     - 2
@@ -767,7 +763,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The time unit for the subscription billing method. Valid values:
+   * The time unit of the subscription billing method.
    * 
    * @example
    * Month
@@ -796,7 +792,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   purchaseOptions?: CreateDesktopsRequestPurchaseOptions;
   /**
    * @remarks
-   * The ID of the Internet bandwidth throttling rule.
+   * The ID of the public network throttling rule.
    * 
    * @example
    * qos-52fqmg6kvyro7zu4l
@@ -804,7 +800,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   qosRuleId?: string;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by WUYING Workspace.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
    * 
    * This parameter is required.
    * 
@@ -814,7 +810,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
+   * The ID of the user for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
    * 
    * @example
    * 1828644634819902
@@ -822,7 +818,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   resellerOwnerUid?: number;
   /**
    * @remarks
-   * The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, computing resources are provided by compute resource pool, and no computing fee order is generated. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
+   * The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, and computing resources are provided by compute resource pool without generating computing fee orders. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
    * 
    * @example
    * rp-xxx
@@ -830,7 +826,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   reservePoolId?: string;
   /**
    * @remarks
-   * The ID of the Wuying resource group.
+   * The ID of the WUYING Workspace resource group.
    * 
    * @example
    * rg-3mtuc28rx95lx****
@@ -846,7 +842,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   savingPlanId?: string;
   /**
    * @remarks
-   * The ID of the Wuying automatic snapshot policy.
+   * The ID of the automatic snapshot policy for WUYING Workspace.
    * 
    * @example
    * sp-28mp6my0l6zow****
@@ -855,11 +851,10 @@ export class CreateDesktopsRequest extends $dara.Model {
   /**
    * @remarks
    * The billing method of the cloud desktop. Valid values:
-   * 
-   * - prePaid: monthly subscription without a duration limit.
+   * - prePaid: subscription.
    * - postPaid: pay-as-you-go.
-   * - monthPackage: monthly duration package.
-   * - jvsAgentPackage: JVS agent duration package.
+   * - monthPackage: monthly package.
+   * - jvsAgentPackage: JVS agent package.
    * 
    * @example
    * monthPackage
@@ -888,9 +883,9 @@ export class CreateDesktopsRequest extends $dara.Model {
   timerGroupId?: string;
   /**
    * @remarks
-   * The assignment mode of the cloud desktop. Valid values:
+   * The assignment mode of the cloud desktop.
    * 
-   * > If EndUserId is not specified, the created cloud desktop is not assigned to any user.
+   * > If `EndUserId` is not specified, the created cloud desktop is not assigned to any user.
    * 
    * @example
    * ALL
@@ -911,7 +906,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * Specifies whether to enable cloud disk encryption. Valid values:
+   * Specifies whether to enable cloud disk encryption.
    * 
    * @example
    * false
@@ -919,7 +914,7 @@ export class CreateDesktopsRequest extends $dara.Model {
   volumeEncryptionEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
    * 
    * @example
    * 08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****

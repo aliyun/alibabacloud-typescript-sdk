@@ -32,7 +32,7 @@ export class DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos 
    * The nickname of the administrator.
    * 
    * @example
-   * John Doe
+   * Zhang San
    */
   nickName?: string;
   /**
@@ -48,7 +48,7 @@ export class DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos 
    * The nickname of the administrator.
    * 
    * @example
-   * John Doe
+   * Zhang San
    */
   realNickName?: string;
   /**
@@ -56,7 +56,7 @@ export class DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos 
    * The remarks.
    * 
    * @example
-   * John Doe
+   * Zhang San
    */
   remark?: string;
   static names(): { [key: string]: string } {
@@ -103,7 +103,7 @@ export class DescribeCloudDriveGroupsResponseBodyCloudDriveGroups extends $dara.
   adminUserIds?: string;
   /**
    * @remarks
-   * The information about the administrators of the team storage management.
+   * The information about the administrators of the team workspace storage management.
    */
   adminUserInfos?: DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos[];
   /**
@@ -143,7 +143,7 @@ export class DescribeCloudDriveGroupsResponseBodyCloudDriveGroups extends $dara.
    * The name of the team workspace.
    * 
    * @example
-   * TestTeam1
+   * Test Team 1
    */
   groupName?: string;
   /**
@@ -248,7 +248,7 @@ export class DescribeCloudDriveGroupsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The token for the next query. If `NextToken` is empty, no more results are available.
+   * The pagination token for the next query. If `NextToken` is empty, no more results are available.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
@@ -256,7 +256,7 @@ export class DescribeCloudDriveGroupsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EF015AE5-B30A-5189-B519-735CEE40****

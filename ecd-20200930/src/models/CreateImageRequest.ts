@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateImageRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\\Users` except the `Administrator` and `Public` directories.
+   * Specifies whether to clear personal user data. If this parameter is set to `true`, the created image clears data in all directories under `C:\Users` except the `Administrator` and `Public` directories.
    * 
    * @example
    * false

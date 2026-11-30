@@ -24,7 +24,7 @@ export class QueryHistoryMetricDistributionRequestRanges extends $dara.Model {
    * The range label, which is used in the response.
    * 
    * @example
-   * label-02\\"
+   * label-02\"
    */
   label?: string;
   /**

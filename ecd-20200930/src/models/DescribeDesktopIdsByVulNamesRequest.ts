@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDesktopIdsByVulNamesRequest extends $dara.Model {
   /**
    * @remarks
-   * The necessity level for vulnerability fixing, which indicates the urgency of the vulnerability. Valid values:
+   * The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:
    * - asap: high
    * - later: medium
    * - nntf: low

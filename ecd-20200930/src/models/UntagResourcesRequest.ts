@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to unbind all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
+   * Specifies whether to remove all tags from the resource. This parameter takes effect only when TagKey.N is not specified. Default value: false.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class UntagResourcesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by cloud computers.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by Wuying Cloud Computer.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UntagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of resource IDs, which are the cloud computer IDs. You can specify 1 to 50 IDs.
+   * The list of resource IDs, which are cloud computer IDs. You can specify 1 to 50 IDs.
    * 
    * This parameter is required.
    */

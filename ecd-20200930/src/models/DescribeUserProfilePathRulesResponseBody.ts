@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath extends $dara.Model {
+  /**
+   * @remarks
+   * The path.
+   * 
+   * @example
+   * AppLocal/Data
+   */
   path?: string;
+  /**
+   * @remarks
+   * The path type.
+   * 
+   * @example
+   * file
+   */
   type?: string;
   static names(): { [key: string]: string } {
     return {
@@ -29,7 +43,21 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBla
 }
 
 export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesWhitePaths extends $dara.Model {
+  /**
+   * @remarks
+   * The path.
+   * 
+   * @example
+   * games
+   */
   path?: string;
+  /**
+   * @remarks
+   * The path type.
+   * 
+   * @example
+   * folder
+   */
   type?: string;
   static names(): { [key: string]: string } {
     return {
@@ -55,7 +83,15 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesWhi
 }
 
 export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules extends $dara.Model {
+  /**
+   * @remarks
+   * The blacklist configuration.
+   */
   blackPath?: DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath;
+  /**
+   * @remarks
+   * The whitelist.
+   */
   whitePaths?: DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesWhitePaths[];
   static names(): { [key: string]: string } {
     return {
@@ -87,8 +123,26 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules ex
 }
 
 export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRule extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the desktop group.
+   * 
+   * @example
+   * dg-4i8fvpv6tfs03****
+   */
   desktopGroupId?: string;
+  /**
+   * @remarks
+   * The list of directory rules.
+   */
   rules?: DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules[];
+  /**
+   * @remarks
+   * The directory configuration type.
+   * 
+   * @example
+   * Default
+   */
   userProfileRuleType?: string;
   static names(): { [key: string]: string } {
     return {
@@ -119,7 +173,18 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRule extends
 }
 
 export class DescribeUserProfilePathRulesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * A87DBB05-653A-5E4B-B72B-5F4A1E07****
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The list of directory blacklists and whitelists.
+   */
   userProfilePathRule?: DescribeUserProfilePathRulesResponseBodyUserProfilePathRule;
   static names(): { [key: string]: string } {
     return {

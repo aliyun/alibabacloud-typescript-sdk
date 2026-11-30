@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDesktopIdsByVulNamesResponseBodyDesktopItems extends $dara.Model {
   /**
    * @remarks
-   * The cloud desktop ID.
+   * The ID of the cloud desktop.
    * 
    * @example
    * ecd-138dsptkrt00u****
@@ -13,7 +13,7 @@ export class DescribeDesktopIdsByVulNamesResponseBodyDesktopItems extends $dara.
   desktopId?: string;
   /**
    * @remarks
-   * The cloud desktop name.
+   * The name of the cloud desktop.
    * 
    * @example
    * Graphics-21

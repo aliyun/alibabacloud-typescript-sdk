@@ -21,7 +21,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   connectedEndUserCount?: number;
   /**
    * @remarks
-   * The number of cloud desktops in the current region.
+   * The number of cloud computers in the current region.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   desktopCount?: number;
   /**
    * @remarks
-   * The number of shared cloud desktops in the current region.
+   * The number of shared desktops in the current region.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   networkPackageCount?: number;
   /**
    * @remarks
-   * The number of policy groups in the current region.
+   * The number of policies in the current region.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   policyGroupCount?: number;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the regions supported by WUYING Workspace.
+   * The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
    * 
    * @example
    * cn-shenzhen
@@ -95,7 +95,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
 export class DescribeResourceStatisticByRegionResponseBodyStatistic extends $dara.Model {
   /**
    * @remarks
-   * The statistics by region.
+   * The region-specific results.
    */
   regionStatistics?: DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics[];
   static names(): { [key: string]: string } {
@@ -125,7 +125,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatistic extends $dar
 export class DescribeResourceStatisticByRegionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

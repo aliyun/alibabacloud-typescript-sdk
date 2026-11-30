@@ -15,7 +15,7 @@ export class ListInstalledAppsRequest extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The page number.\\
+   * The page number.\
    * Default value: 1.
    * 
    * @example
@@ -24,7 +24,7 @@ export class ListInstalledAppsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.\\
+   * The number of entries per page.\
    * Default value: 20.
    * 
    * @example

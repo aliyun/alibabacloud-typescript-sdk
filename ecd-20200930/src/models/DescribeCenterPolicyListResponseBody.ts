@@ -13,7 +13,7 @@ export class DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreensh
   bucketName?: string;
   /**
    * @remarks
-   * The region where the user\\"s OSS bucket is located. It must be the same as the actual region of the bucket.
+   * The region where the user\"s OSS bucket is located. It must be the same as the actual region of the bucket.
    * 
    * @example
    * cn-beijing

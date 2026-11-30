@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImportDriveRequest extends $dara.Model {
   /**
    * @remarks
-   * The target UPM domain ID. For workspace scenarios, use the UpmDomainId instead of the NAS file system ID.
+   * The domain ID of the target UPM. In workspace scenarios, use the UpmDomainId instead of the NAS file system ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ImportDriveRequest extends $dara.Model {
   domainId?: string;
   /**
    * @remarks
-   * The target ECD end user ID. The caller account is obtained from the authentication context.
+   * The ID of the target ECD end user. The caller account is obtained from the authentication context.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ImportDriveRequest extends $dara.Model {
   endUserId?: string;
   /**
    * @remarks
-   * Specifies whether to force an update. Default value: false. If the file already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.
+   * Specifies whether to force an update. Default value: false. If the resource already exists and this parameter is set to false, the request fails. If this parameter is set to true, the original DriveId is reused for the update.
    * 
    * @example
    * false
@@ -33,7 +33,7 @@ export class ImportDriveRequest extends $dara.Model {
   forceUpdate?: boolean;
   /**
    * @remarks
-   * The relative path of the cloud application UPM. It must be the same as the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.
+   * The relative path of the cloud application UPM. It must be consistent with the path specified during upload authorization. For cloud desktops, do not pass this parameter or pass an empty value.
    * 
    * @example
    * appv1/ab****

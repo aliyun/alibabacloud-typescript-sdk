@@ -6,7 +6,7 @@ export class DescribeDesktopMetadataRequest extends $dara.Model {
   /**
    * @remarks
    * The time when the cloud desktop was created. Specify the time in the UTC format:
-   * `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+   * `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
    * 
    * @example
    * 2025-01-01T12:00:00Z
@@ -100,7 +100,7 @@ export class DescribeDesktopMetadataRequest extends $dara.Model {
   /**
    * @remarks
    * The start time of the operation on the cloud desktop. Time format:
-   * `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+   * `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
    * 
    * @example
    * 2025-01-01T12:00:00Z

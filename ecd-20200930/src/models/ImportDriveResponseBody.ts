@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ImportDriveResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The modification result. A value of `success` indicates success. Otherwise, an error message is returned.
+   * The result code. A value of `success` indicates that the operation is successful. Otherwise, an error message is returned.
    * 
    * @example
-   * Response code. 200 indicates success
+   * The response code. 200 indicates success
    */
   code?: string;
   /**
    * @remarks
-   * The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.
+   * The newly created or reused target drive ID. A success response only indicates that the import task is accepted.
    * 
    * @example
    * dri-aaaa****
@@ -24,7 +24,7 @@ export class ImportDriveResponseBody extends $dara.Model {
    * The response message.
    * 
    * @example
-   * Response message
+   * The response message
    */
   message?: string;
   /**

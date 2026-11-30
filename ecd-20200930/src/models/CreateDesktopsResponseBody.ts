@@ -10,8 +10,8 @@ export class CreateDesktopsResponseBody extends $dara.Model {
   desktopId?: string[];
   /**
    * @remarks
-   * The order ID.
-   * > This parameter is returned when the ChargeType request parameter is set to PrePaid.
+   * The ID of the order.
+   * > This parameter is returned only when the ChargeType request parameter is set to PrePaid.
    * 
    * @example
    * 123456789
@@ -19,7 +19,7 @@ export class CreateDesktopsResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

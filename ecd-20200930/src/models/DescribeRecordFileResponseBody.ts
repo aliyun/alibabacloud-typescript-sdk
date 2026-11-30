@@ -8,7 +8,7 @@ export class DescribeRecordFileResponseBodyRecordFilesEventDetails extends $dara
    * The event details.
    * 
    * @example
-   * {\\n\\t\\"messageInfo\\" : \\"mouse_move\\",\\n\\t\\"messageType\\" : \\"UserInput\\"\\n}\\n"
+   * {\n\t\"messageInfo\" : \"mouse_move\",\n\t\"messageType\" : \"UserInput\"\n}\n"
    */
   eventName?: string;
   /**

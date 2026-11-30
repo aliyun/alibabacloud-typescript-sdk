@@ -3743,14 +3743,14 @@ export default class Client extends OpenApi {
    * Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
    * 
    * @remarks
-   * Before you create a cloud desktop, complete the following preparations:
-   * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
-   *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
-   *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
-   * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+   * Before creating a cloud desktop, complete the following preparations:
+   * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+   *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+   *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+   * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
    * **Call examples:**
    * <details>
-   * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+   * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -3764,7 +3764,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of creating a cloud desktop without a template</summary>
+   * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -3784,7 +3784,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of request parameters for creating a monthly hourly package</summary>
+   * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -3809,7 +3809,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of request parameters for creating an agent resource</summary>
+   * <summary>Sample request parameters for creating agent resources</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -3829,7 +3829,7 @@ export default class Client extends OpenApi {
    * }
    * ```
    * </details>
-   * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+   * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
    * 
    * @param tmpReq - CreateDesktopsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4053,14 +4053,14 @@ export default class Client extends OpenApi {
    * Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.
    * 
    * @remarks
-   * Before you create a cloud desktop, complete the following preparations:
-   * - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
-   *     - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
-   *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
-   * - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+   * Before creating a cloud desktop, complete the following preparations:
+   * - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
+   *     - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+   *     - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
+   * - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
    * **Call examples:**
    * <details>
-   * <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+   * <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -4074,7 +4074,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of creating a cloud desktop without a template</summary>
+   * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -4094,7 +4094,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of request parameters for creating a monthly hourly package</summary>
+   * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -4119,7 +4119,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example of request parameters for creating an agent resource</summary>
+   * <summary>Sample request parameters for creating agent resources</summary>
    * ```
    * {
    *   "RegionId": "cn-hangzhou",
@@ -4139,7 +4139,7 @@ export default class Client extends OpenApi {
    * }
    * ```
    * </details>
-   * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+   * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
    * 
    * @param request - CreateDesktopsRequest
    * @returns CreateDesktopsResponse
@@ -6355,10 +6355,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes trusted devices.
-   * 
-   * @remarks
-   * You can call the operation to manage client devices.
+   * Deletes a trusted device.
    * 
    * @param request - DeleteDevicesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6401,10 +6398,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes trusted devices.
-   * 
-   * @remarks
-   * You can call the operation to manage client devices.
+   * Deletes a trusted device.
    * 
    * @param request - DeleteDevicesRequest
    * @returns DeleteDevicesResponse
@@ -12463,10 +12457,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics on the number of different resources by region.
+   * Queries the statistics on the number of different resources by region.
    * 
    * @remarks
-   * - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+   * - This API operation is centralized and can only be called from the Shanghai or Singapore region.
    * 
    * @param request - DescribeResourceStatisticByRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12505,10 +12499,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics on the number of different resources by region.
+   * Queries the statistics on the number of different resources by region.
    * 
    * @remarks
-   * - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+   * - This API operation is centralized and can only be called from the Shanghai or Singapore region.
    * 
    * @param request - DescribeResourceStatisticByRegionRequest
    * @returns DescribeResourceStatisticByRegionResponse
@@ -13257,6 +13251,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blacklists and whitelists settings for UPM folders.
+   * 
    * @param request - DescribeUserProfilePathRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUserProfilePathRulesResponse
@@ -13294,6 +13290,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blacklists and whitelists settings for UPM folders.
+   * 
    * @param request - DescribeUserProfilePathRulesRequest
    * @returns DescribeUserProfilePathRulesResponse
    */
@@ -13604,6 +13602,64 @@ export default class Client extends OpenApi {
   async describeVulDesktops(request: $_model.DescribeVulDesktopsRequest): Promise<$_model.DescribeVulDesktopsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeVulDesktopsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a vulnerability.
+   * 
+   * @param request - DescribeVulDetailsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeVulDetailsResponse
+   */
+  async describeVulDetailsWithOptions(request: $_model.DescribeVulDetailsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulDetailsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.aliasName)) {
+      query["AliasName"] = request.aliasName;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeVulDetails",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeVulDetailsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeVulDetailsResponse({}));
+  }
+
+  /**
+   * Queries the details of a vulnerability.
+   * 
+   * @param request - DescribeVulDetailsRequest
+   * @returns DescribeVulDetailsResponse
+   */
+  async describeVulDetails(request: $_model.DescribeVulDetailsRequest): Promise<$_model.DescribeVulDetailsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeVulDetailsWithOptions(request, runtime);
   }
 
   /**
@@ -17099,6 +17155,72 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the editable properties of a Wuying cloud disk.
+   * 
+   * @param request - ModifyCloudDriveServiceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyCloudDriveServiceResponse
+   */
+  async modifyCloudDriveServiceWithOptions(request: $_model.ModifyCloudDriveServiceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyCloudDriveServiceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.allowClientDisplay)) {
+      query["AllowClientDisplay"] = request.allowClientDisplay;
+    }
+
+    if (!$dara.isNull(request.autoCreateUserEnable)) {
+      query["AutoCreateUserEnable"] = request.autoCreateUserEnable;
+    }
+
+    if (!$dara.isNull(request.autoCreateUserMaxSize)) {
+      query["AutoCreateUserMaxSize"] = request.autoCreateUserMaxSize;
+    }
+
+    if (!$dara.isNull(request.cdsId)) {
+      query["CdsId"] = request.cdsId;
+    }
+
+    if (!$dara.isNull(request.cdsName)) {
+      query["CdsName"] = request.cdsName;
+    }
+
+    if (!$dara.isNull(request.maxSize)) {
+      query["MaxSize"] = request.maxSize;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyCloudDriveService",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyCloudDriveServiceResponse>(await this.callApi(params, req, runtime), new $_model.ModifyCloudDriveServiceResponse({}));
+  }
+
+  /**
+   * Modifies the editable properties of a Wuying cloud disk.
+   * 
+   * @param request - ModifyCloudDriveServiceRequest
+   * @returns ModifyCloudDriveServiceResponse
+   */
+  async modifyCloudDriveService(request: $_model.ModifyCloudDriveServiceRequest): Promise<$_model.ModifyCloudDriveServiceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyCloudDriveServiceWithOptions(request, runtime);
+  }
+
+  /**
    * Modify basic properties of a user\\"s personal disk, such as the status and storage capacity limit.
    * 
    * @param request - ModifyCloudDriveUsersRequest
@@ -18361,6 +18483,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the bandwidth of an Internet access package (to be deprecated).
+   * 
+   * @param request - ModifyNetworkPackageRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyNetworkPackageResponse
+   */
+  async modifyNetworkPackageWithOptions(request: $_model.ModifyNetworkPackageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyNetworkPackageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bandwidth)) {
+      query["Bandwidth"] = request.bandwidth;
+    }
+
+    if (!$dara.isNull(request.networkPackageId)) {
+      query["NetworkPackageId"] = request.networkPackageId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyNetworkPackage",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyNetworkPackageResponse>(await this.callApi(params, req, runtime), new $_model.ModifyNetworkPackageResponse({}));
+  }
+
+  /**
+   * Modifies the bandwidth of an Internet access package (to be deprecated).
+   * 
+   * @param request - ModifyNetworkPackageRequest
+   * @returns ModifyNetworkPackageResponse
+   */
+  async modifyNetworkPackage(request: $_model.ModifyNetworkPackageRequest): Promise<$_model.ModifyNetworkPackageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyNetworkPackageWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies the bandwidth of a premium Internet bandwidth plan.
    * 
    * @param request - ModifyNetworkPackageBandwidthRequest
@@ -18842,6 +19014,52 @@ export default class Client extends OpenApi {
   async modifyOfficeSiteMfaEnabled(request: $_model.ModifyOfficeSiteMfaEnabledRequest): Promise<$_model.ModifyOfficeSiteMfaEnabledResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyOfficeSiteMfaEnabledWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the Network Security Protection Settings for an office network.
+   * 
+   * @param request - ModifyOfficeSiteSecurityProtectionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyOfficeSiteSecurityProtectionResponse
+   */
+  async modifyOfficeSiteSecurityProtectionWithOptions(request: $_model.ModifyOfficeSiteSecurityProtectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyOfficeSiteSecurityProtectionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.officeSiteIds)) {
+      query["OfficeSiteIds"] = request.officeSiteIds;
+    }
+
+    if (!$dara.isNull(request.securityProtection)) {
+      query["SecurityProtection"] = request.securityProtection;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyOfficeSiteSecurityProtection",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyOfficeSiteSecurityProtectionResponse>(await this.callApi(params, req, runtime), new $_model.ModifyOfficeSiteSecurityProtectionResponse({}));
+  }
+
+  /**
+   * Modifies the Network Security Protection Settings for an office network.
+   * 
+   * @param request - ModifyOfficeSiteSecurityProtectionRequest
+   * @returns ModifyOfficeSiteSecurityProtectionResponse
+   */
+  async modifyOfficeSiteSecurityProtection(request: $_model.ModifyOfficeSiteSecurityProtectionRequest): Promise<$_model.ModifyOfficeSiteSecurityProtectionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyOfficeSiteSecurityProtectionWithOptions(request, runtime);
   }
 
   /**
@@ -22024,7 +22242,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置UPM用户目录黑白名单规则
+   * Configures the directory blacklists and whitelists for the UPM feature.
    * 
    * @param tmpReq - SetUserProfilePathRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22073,7 +22291,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置UPM用户目录黑白名单规则
+   * Configures the directory blacklists and whitelists for the UPM feature.
    * 
    * @param request - SetUserProfilePathRulesRequest
    * @returns SetUserProfilePathRulesResponse
@@ -22532,7 +22750,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+   * Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
    * 
    * @param request - UntagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22579,7 +22797,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+   * Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse
