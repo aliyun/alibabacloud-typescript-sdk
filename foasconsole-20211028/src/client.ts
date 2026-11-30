@@ -350,6 +350,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a Fluss instance.
+   * 
+   * @param tmpReq - CreateFlussInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateFlussInstanceResponse
+   */
+  async createFlussInstanceWithOptions(tmpReq: $_model.CreateFlussInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateFlussInstanceResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateFlussInstanceShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.flussResourceSpec)) {
+      request.flussResourceSpecShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.flussResourceSpec, "FlussResourceSpec", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.vSwitchIds)) {
+      request.vSwitchIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.vSwitchIds, "VSwitchIds", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.autoRenew)) {
+      body["AutoRenew"] = request.autoRenew;
+    }
+
+    if (!$dara.isNull(request.duration)) {
+      body["Duration"] = request.duration;
+    }
+
+    if (!$dara.isNull(request.flussResourceSpecShrink)) {
+      body["FlussResourceSpec"] = request.flussResourceSpecShrink;
+    }
+
+    if (!$dara.isNull(request.ha)) {
+      body["Ha"] = request.ha;
+    }
+
+    if (!$dara.isNull(request.instanceName)) {
+      body["InstanceName"] = request.instanceName;
+    }
+
+    if (!$dara.isNull(request.pricingCycle)) {
+      body["PricingCycle"] = request.pricingCycle;
+    }
+
+    if (!$dara.isNull(request.promotionCode)) {
+      body["PromotionCode"] = request.promotionCode;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      body["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.usePromotionCode)) {
+      body["UsePromotionCode"] = request.usePromotionCode;
+    }
+
+    if (!$dara.isNull(request.vSwitchIdsShrink)) {
+      body["VSwitchIds"] = request.vSwitchIdsShrink;
+    }
+
+    if (!$dara.isNull(request.vpcId)) {
+      body["VpcId"] = request.vpcId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateFlussInstance",
+      version: "2021-10-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateFlussInstanceResponse>(await this.callApi(params, req, runtime), new $_model.CreateFlussInstanceResponse({}));
+  }
+
+  /**
+   * Creates a Fluss instance.
+   * 
+   * @param request - CreateFlussInstanceRequest
+   * @returns CreateFlussInstanceResponse
+   */
+  async createFlussInstance(request: $_model.CreateFlussInstanceRequest): Promise<$_model.CreateFlussInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createFlussInstanceWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a subscription or pay-as-you-go fully managed Flink workspace.
    * 
    * @remarks
@@ -689,6 +781,68 @@ export default class Client extends OpenApi {
   async deleteNamespace(request: $_model.DeleteNamespaceRequest): Promise<$_model.DeleteNamespaceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteNamespaceWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+   * 
+   * @param request - DescribeFlussInstancesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeFlussInstancesResponse
+   */
+  async describeFlussInstancesWithOptions(request: $_model.DescribeFlussInstancesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeFlussInstancesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageIndex)) {
+      query["PageIndex"] = request.pageIndex;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["Region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeFlussInstances",
+      version: "2021-10-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeFlussInstancesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeFlussInstancesResponse({}));
+  }
+
+  /**
+   * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+   * 
+   * @param request - DescribeFlussInstancesRequest
+   * @returns DescribeFlussInstancesResponse
+   */
+  async describeFlussInstances(request: $_model.DescribeFlussInstancesRequest): Promise<$_model.DescribeFlussInstancesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeFlussInstancesWithOptions(request, runtime);
   }
 
   /**
@@ -1160,6 +1314,70 @@ export default class Client extends OpenApi {
   async modifyElasticResourceSpec(request: $_model.ModifyElasticResourceSpecRequest): Promise<$_model.ModifyElasticResourceSpecResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyElasticResourceSpecWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+   * 
+   * @param tmpReq - ModifyFlussInstanceSpecRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyFlussInstanceSpecResponse
+   */
+  async modifyFlussInstanceSpecWithOptions(tmpReq: $_model.ModifyFlussInstanceSpecRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyFlussInstanceSpecResponse> {
+    tmpReq.validate();
+    let request = new $_model.ModifyFlussInstanceSpecShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.flussResourceSpec)) {
+      request.flussResourceSpecShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.flussResourceSpec, "FlussResourceSpec", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.flussResourceSpecShrink)) {
+      body["FlussResourceSpec"] = request.flussResourceSpecShrink;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      body["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.promotionCode)) {
+      body["PromotionCode"] = request.promotionCode;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      body["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.usePromotionCode)) {
+      body["UsePromotionCode"] = request.usePromotionCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyFlussInstanceSpec",
+      version: "2021-10-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyFlussInstanceSpecResponse>(await this.callApi(params, req, runtime), new $_model.ModifyFlussInstanceSpecResponse({}));
+  }
+
+  /**
+   * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+   * 
+   * @param request - ModifyFlussInstanceSpecRequest
+   * @returns ModifyFlussInstanceSpecResponse
+   */
+  async modifyFlussInstanceSpec(request: $_model.ModifyFlussInstanceSpecRequest): Promise<$_model.ModifyFlussInstanceSpecResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyFlussInstanceSpecWithOptions(request, runtime);
   }
 
   /**
@@ -2117,6 +2335,52 @@ export default class Client extends OpenApi {
   async tagResources(request: $_model.TagResourcesRequest): Promise<$_model.TagResourcesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.tagResourcesWithOptions(request, runtime);
+  }
+
+  /**
+   * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+   * 
+   * @param request - TerminateHybridInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TerminateHybridInstanceResponse
+   */
+  async terminateHybridInstanceWithOptions(request: $_model.TerminateHybridInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TerminateHybridInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["Region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TerminateHybridInstance",
+      version: "2021-10-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TerminateHybridInstanceResponse>(await this.callApi(params, req, runtime), new $_model.TerminateHybridInstanceResponse({}));
+  }
+
+  /**
+   * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+   * 
+   * @param request - TerminateHybridInstanceRequest
+   * @returns TerminateHybridInstanceResponse
+   */
+  async terminateHybridInstance(request: $_model.TerminateHybridInstanceRequest): Promise<$_model.TerminateHybridInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.terminateHybridInstanceWithOptions(request, runtime);
   }
 
   /**
