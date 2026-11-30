@@ -6,9 +6,9 @@ export class Mobile3MetaDetailVerifyResponseBodyResultObject extends $dara.Model
   /**
    * @remarks
    * The verification result code. Valid values:
-   * - **1**: The verification is consistent.
-   * - **2**: The verification is inconsistent.
-   * - **3**: No record is found.
+   * - **1**: consistent
+   * - **2**: inconsistent
+   * - **3**: no record found
    * 
    * @example
    * 1
@@ -16,7 +16,7 @@ export class Mobile3MetaDetailVerifyResponseBodyResultObject extends $dara.Model
   bizCode?: string;
   /**
    * @remarks
-   * The ISP name. Valid values:
+   * The name of the Internet service provider (ISP). Valid values:
    * 
    * - **CMCC**: China Mobile.
    * - **CUCC**: China Unicom.
@@ -30,12 +30,12 @@ export class Mobile3MetaDetailVerifyResponseBodyResultObject extends $dara.Model
    * @remarks
    * The detailed verification result. Valid values:
    * 
-   * - **101**: The verification is passed.
+   * - **101**: Verification passed.
    * - **201**: The mobile phone number and name are inconsistent, and the mobile phone number and ID card number are inconsistent.
    * - **202**: The mobile phone number and name are consistent, but the mobile phone number and ID card number are inconsistent.
    * - **203**: The mobile phone number and ID card number are consistent, but the mobile phone number and name are inconsistent.
    * - **204**: Other inconsistencies.
-   * - **301**: No record is found.
+   * - **301**: No record found.
    * 
    * @example
    * 101
@@ -69,7 +69,7 @@ export class Mobile3MetaDetailVerifyResponseBodyResultObject extends $dara.Model
 export class Mobile3MetaDetailVerifyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of **200** indicates that the API request is successful.
+   * The return code. **200** indicates that the request is successful.
    * 
    * @example
    * 200

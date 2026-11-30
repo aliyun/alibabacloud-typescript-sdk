@@ -10,7 +10,7 @@ export class CreateVerifySettingRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 用户注册
+   * User registration
    */
   bizName?: string;
   /**

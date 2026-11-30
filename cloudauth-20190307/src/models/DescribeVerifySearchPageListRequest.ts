@@ -31,7 +31,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   currentPage?: string;
   /**
    * @remarks
-   * The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.
+   * The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.
    * 
    * @example
    * 2025-10-16 23:59:59
@@ -39,7 +39,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.
+   * Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.
    * 
    * @example
    * true
@@ -73,9 +73,9 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * Indicates whether the authentication is passed. Valid values:
+   * Specifies whether the authentication is passed. Valid values:
    * - **T**: Passed.
-   * - **F**: Not passed.
+   * - **F**: Failed.
    * 
    * @example
    * F
@@ -93,7 +93,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
    * @remarks
    * The business scenario risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -103,7 +103,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
    * @remarks
    * The device risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -113,7 +113,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
    * @remarks
    * The DeviceToken risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 0
@@ -121,9 +121,9 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   riskDeviceToken?: number;
   /**
    * @remarks
-   * The generic risk. Valid values:
+   * The general risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -131,9 +131,9 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   riskGeneric?: number;
   /**
    * @remarks
-   * The large model mining risk. Valid values:
+   * The risk mined by large models. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -141,7 +141,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   riskModelMining?: number;
   /**
    * @remarks
-   * Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+   * Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
    * 
    * @example
    * 1
@@ -157,7 +157,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   sceneId?: string;
   /**
    * @remarks
-   * Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+   * Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
    * 
    * @example
    * 1
@@ -165,7 +165,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   simulator?: number;
   /**
    * @remarks
-   * The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.
+   * The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.
    * 
    * @example
    * 2025-10-10 00:00:00
@@ -173,7 +173,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The result code. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+   * The result code. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
    * 
    * @example
    * 201
@@ -181,7 +181,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   subCode?: string;
   /**
    * @remarks
-   * Comma-separated result codes. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+   * The comma-separated result codes. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
    * 
    * @example
    * 201,202
@@ -189,7 +189,7 @@ export class DescribeVerifySearchPageListRequest extends $dara.Model {
   subCodes?: string;
   /**
    * @remarks
-   * Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+   * Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
    * 
    * @example
    * 1

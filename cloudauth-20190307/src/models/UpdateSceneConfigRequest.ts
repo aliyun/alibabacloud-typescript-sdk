@@ -10,7 +10,7 @@ export class UpdateSceneConfigRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"faceCompareMode\\":\\"AUTHORITY\\",\\"certConfigs\\":[{\\"index\\":0,\\"model\\":\\"ENROLL\\"}],\\"screenEvidence\\":false}
+   * {\"faceCompareMode\":\"AUTHORITY\",\"certConfigs\":[{\"index\":0,\"model\":\"ENROLL\"}],\"screenEvidence\":false}
    */
   config?: string;
   /**

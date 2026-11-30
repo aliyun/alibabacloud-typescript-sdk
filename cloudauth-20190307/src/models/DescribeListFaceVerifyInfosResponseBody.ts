@@ -16,12 +16,12 @@ export class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos extends $dar
    * The name.
    * 
    * @example
-   * 赵四
+   * Zhao Si
    */
   certName?: string;
   /**
    * @remarks
-   * The certificate number.
+   * The ID number.
    * 
    * @example
    * 500382199805086199
@@ -29,7 +29,7 @@ export class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos extends $dar
   certNo?: string;
   /**
    * @remarks
-   * The certificate ID.
+   * The verification ID.
    * 
    * @example
    * sha8ff58e964152c4c4d21005fb98ecb
@@ -37,7 +37,7 @@ export class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos extends $dar
   certifyId?: string;
   /**
    * @remarks
-   * The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.
+   * The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.
    * 
    * @example
    * 1740389697000
@@ -53,10 +53,9 @@ export class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos extends $dar
   sceneId?: number;
   /**
    * @remarks
-   * The authentication status. Valid values:
-   * 
-   * - **1**: Authentication passed.
-   * - **2**: Authentication failed.
+   * The verification status. Valid values:
+   * - **1**: Passed.
+   * - **2**: Failed.
    * 
    * @example
    * 2
@@ -98,12 +97,12 @@ export class DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos extends $dar
 export class DescribeListFaceVerifyInfosResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of facial recognition authentication records.
+   * The list of face verification records.
    */
   faceVerifyInfos?: DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos[];
   /**
    * @remarks
-   * The specified page number returned.
+   * The number of entries returned per page.
    * 
    * @example
    * 20
@@ -111,7 +110,7 @@ export class DescribeListFaceVerifyInfosResponseBody extends $dara.Model {
   itemsPerPage?: number;
   /**
    * @remarks
-   * The current page number for pagination.
+   * The current page number.
    * 
    * @example
    * 1
@@ -119,7 +118,7 @@ export class DescribeListFaceVerifyInfosResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1CC27D8E-24BF-5056-B14E-9F26719C9A8D
@@ -127,7 +126,7 @@ export class DescribeListFaceVerifyInfosResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of authentication records.
+   * The total number of verification records.
    * 
    * @example
    * 0

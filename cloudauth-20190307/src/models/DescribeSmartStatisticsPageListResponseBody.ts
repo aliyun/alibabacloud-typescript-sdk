@@ -40,7 +40,7 @@ export class DescribeSmartStatisticsPageListResponseBodyItems extends $dara.Mode
    * The scene name.
    * 
    * @example
-   * ****实名认证
+   * ****Real-name verification
    */
   sceneName?: string;
   /**

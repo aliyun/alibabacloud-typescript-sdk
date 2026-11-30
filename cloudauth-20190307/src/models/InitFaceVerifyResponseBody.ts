@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InitFaceVerifyResponseBodyResultObject extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of ID Verification.
+   * The unique identifier for ID Verification.
    * 
    * @example
    * 91707dc296d469ad38e4c5efa6a0f24b
@@ -18,9 +18,9 @@ export class InitFaceVerifyResponseBodyResultObject extends $dara.Model {
    * >Notice: 
    * 
    * - The CertifyUrl returned by the initialization API operation is **valid for 30 minutes and can be used to submit authentication only once**. Use it within the validity period to avoid repeated use.
-   * - This parameter requires the correct input of the **MetaInfo** parameter to return a CertifyUrl that matches the client. If you cannot obtain it, check whether **MetaInfo** and other input parameters are correct.
+   * - This parameter requires the **MetaInfo** parameter to be correctly passed in the request to return a CertifyUrl that matches the client. If it cannot be obtained, check whether **MetaInfo** and other parameters are correct.
    * 
-   * - The domain name of this URL may change with service updates. To ensure normal service availability, we recommend that you do not configure access control for this domain name.
+   * - The domain name of this URL may change with service updates. To ensure service availability, we recommend that you do not configure access control for this domain name.
    * 
    * - When the browser redirects, try not to use incognito mode or change the URL. Otherwise, a **signature exception** error may occur.
    * 

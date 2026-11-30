@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFaceVerifyRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the ID Verification request.
+   * The unique identifier for ID Verification.
    * 
    * @example
    * 91707dc296d469ad38e4c5efa6a0f24b
@@ -21,7 +21,7 @@ export class DescribeFaceVerifyRequest extends $dara.Model {
   pictureReturnType?: string;
   /**
    * @remarks
-   * The verification scenario ID.
+   * The ID of the authentication scenario.
    * 
    * @example
    * 1000000006

@@ -16,7 +16,7 @@ export class DescribeProductCodeResponseBodyItems extends $dara.Model {
    * The name corresponding to the product code.
    * 
    * @example
-   * APP认证
+   * APP authentication
    */
   productName?: string;
   static names(): { [key: string]: string } {

@@ -37,7 +37,7 @@ export class DownloadVerifyRecordsRequest extends $dara.Model {
    * - **ProductCode** (Information verification): Same as Code.
    * 
    * @example
-   * {"ProductType":"INVOKE_STATISTICS","BizParam":{"DownloadMode":"sync","InvokeType":"FINANCE_VERIFY","SceneIdList":"[]","ProductProgramList":"[\\"FINANCE_FACE_VERIFY\\",\\"MFVC\\",\\"PV_FV\\",\\"CLOUD_FACE_CAPTURE\\",\\"FACE_GUARD\\",\\"PV_FC\\"]","StatisticsType":"day","StartDate":"2025-09-17 00:00:00 +0800","EndDate":"2025-10-16 23:59:59 +0800"}}
+   * {"ProductType":"INVOKE_STATISTICS","BizParam":{"DownloadMode":"sync","InvokeType":"FINANCE_VERIFY","SceneIdList":"[]","ProductProgramList":"[\"FINANCE_FACE_VERIFY\",\"MFVC\",\"PV_FV\",\"CLOUD_FACE_CAPTURE\",\"FACE_GUARD\",\"PV_FC\"]","StatisticsType":"day","StartDate":"2025-09-17 00:00:00 +0800","EndDate":"2025-10-16 23:59:59 +0800"}}
    */
   bizParam?: string;
   /**

@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi, * as $OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Cloudauth";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "central";
     this._endpointMap = {
       'cn-beijing': "cloudauth.cn-beijing.aliyuncs.com",
@@ -185,15 +189,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The bank card element verification API, including two-element, three-element, and four-element verification.
+   * Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.
    * 
    * @remarks
-   * Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).
+   * Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.
    * - Service endpoints:
-   *   - China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
-   *   - China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
+   *   - Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
+   *   - Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
    * - Request methods: POST and GET.
-   * - Transport protocol: HTTPS.
+   * - Transmission protocol: HTTPS.
    * 
    * @param request - BankMetaVerifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -252,15 +256,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The bank card element verification API, including two-element, three-element, and four-element verification.
+   * Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.
    * 
    * @remarks
-   * Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).
+   * Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.
    * - Service endpoints:
-   *   - China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
-   *   - China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
+   *   - Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).
+   *   - Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).
    * - Request methods: POST and GET.
-   * - Transport protocol: HTTPS.
+   * - Transmission protocol: HTTPS.
    * 
    * @param request - BankMetaVerifyRequest
    * @returns BankMetaVerifyResponse
@@ -2482,11 +2486,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the verification status and verification materials after the China-based mobile client receives a callback.
+   * Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.
    * 
    * @remarks
-   * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeFaceVerifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2525,11 +2529,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the verification status and verification materials after the China-based mobile client receives a callback.
+   * Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.
    * 
    * @remarks
-   * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeFaceVerifyRequest
    * @returns DescribeFaceVerifyResponse
@@ -2540,10 +2544,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries export tasks for information verification in a paged manner.
+   * Queries information verification export tasks by page.
    * 
    * @remarks
-   * Request method: Supports sending requests by using HTTPS POST and GET methods.
+   * Request method: Supports HTTPS POST and GET methods.
    * 
    * @param request - DescribeInfoCheckExportRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2590,10 +2594,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries export tasks for information verification in a paged manner.
+   * Queries information verification export tasks by page.
    * 
    * @remarks
-   * Request method: Supports sending requests by using HTTPS POST and GET methods.
+   * Request method: Supports HTTPS POST and GET methods.
    * 
    * @param request - DescribeInfoCheckExportRecordRequest
    * @returns DescribeInfoCheckExportRecordResponse
@@ -2716,11 +2720,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves facial recognition authentication records (legacy).
+   * Retrieves face verification records (legacy).
    * 
    * @remarks
-   * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeListFaceVerifyInfosRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2775,11 +2779,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves facial recognition authentication records (legacy).
+   * Retrieves face verification records (legacy).
    * 
    * @remarks
-   * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeListFaceVerifyInfosRequest
    * @returns DescribeListFaceVerifyInfosResponse
@@ -2790,11 +2794,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information verification details by paging.
+   * Queries information verification details by using paging.
    * 
    * @remarks
-   * - Service address: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Service endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeMetaSearchPageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2877,11 +2881,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information verification details by paging.
+   * Queries information verification details by using paging.
    * 
    * @remarks
-   * - Service address: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Service endpoint: cloudauth.aliyuncs.com.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeMetaSearchPageListRequest
    * @returns DescribeMetaSearchPageListResponse
@@ -2950,11 +2954,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information verification data by paging.
+   * Queries information verification and authentication data by paging.
    * 
    * @remarks
-   * - Request method: HTTPS POST and GET methods are supported.
-   * - Service address: cloudauth.aliyuncs.com.
+   * - Request method: Supports HTTPS POST and GET methods.
+   * - Service endpoint: cloudauth.aliyuncs.com.
    * 
    * @param request - DescribeMetaStatisticsPageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3001,11 +3005,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information verification data by paging.
+   * Queries information verification and authentication data by paging.
    * 
    * @remarks
-   * - Request method: HTTPS POST and GET methods are supported.
-   * - Service address: cloudauth.aliyuncs.com.
+   * - Request method: Supports HTTPS POST and GET methods.
+   * - Service endpoint: cloudauth.aliyuncs.com.
    * 
    * @param request - DescribeMetaStatisticsPageListRequest
    * @returns DescribeMetaStatisticsPageListResponse
@@ -3847,11 +3851,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of authentication records with paging and conditional query.
+   * Queries the details of authentications by using paging and conditional query.
    * 
    * @remarks
    * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeVerifySearchPageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3966,11 +3970,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of authentication records with paging and conditional query.
+   * Queries the details of authentications by using paging and conditional query.
    * 
    * @remarks
    * - Service endpoint: cloudauth.aliyuncs.com.
-   * - Request method: HTTPS POST and GET.
+   * - Request methods: HTTPS POST and GET.
    * 
    * @param request - DescribeVerifySearchPageListRequest
    * @returns DescribeVerifySearchPageListResponse
@@ -5383,19 +5387,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a CertifyId before each authentication to link the API operations in an authentication request.
+   * Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.
    * 
    * @remarks
    * - Endpoint: cloudauth.aliyuncs.com
    * - Request method: HTTPS POST and GET.
-   * - This API operation uses different parameters for different product solutions. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
+   * - This API operation uses different parameters for different product solutions. For more information, see the [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
    * #### Image format requirements
    * When you perform ID Verification, make sure that the uploaded image meets all the following conditions:
-   * - The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.
-   * - The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.
-   * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.
+   * - The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.
+   * - The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.
+   * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.
    * - Image size: less than 1 MB.
-   * - Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.
+   * - Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.
    * 
    * @param request - InitFaceVerifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5524,12 +5528,24 @@ export default class Client extends OpenApi {
       query["ReadImg"] = request.readImg;
     }
 
+    if (!$dara.isNull(request.retryCount)) {
+      query["RetryCount"] = request.retryCount;
+    }
+
+    if (!$dara.isNull(request.retryMode)) {
+      query["RetryMode"] = request.retryMode;
+    }
+
     if (!$dara.isNull(request.returnUrl)) {
       query["ReturnUrl"] = request.returnUrl;
     }
 
     if (!$dara.isNull(request.sceneId)) {
       query["SceneId"] = request.sceneId;
+    }
+
+    if (!$dara.isNull(request.strictAnswerMatch)) {
+      query["StrictAnswerMatch"] = request.strictAnswerMatch;
     }
 
     if (!$dara.isNull(request.suitableType)) {
@@ -5550,6 +5566,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.videoEvidence)) {
       query["VideoEvidence"] = request.videoEvidence;
+    }
+
+    if (!$dara.isNull(request.voluntaryCustomizedAnswers)) {
+      query["VoluntaryCustomizedAnswers"] = request.voluntaryCustomizedAnswers;
     }
 
     if (!$dara.isNull(request.voluntaryCustomizedContent)) {
@@ -5592,19 +5612,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a CertifyId before each authentication to link the API operations in an authentication request.
+   * Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.
    * 
    * @remarks
    * - Endpoint: cloudauth.aliyuncs.com
    * - Request method: HTTPS POST and GET.
-   * - This API operation uses different parameters for different product solutions. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
+   * - This API operation uses different parameters for different product solutions. For more information, see the [official documentation](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/).
    * #### Image format requirements
    * When you perform ID Verification, make sure that the uploaded image meets all the following conditions:
-   * - The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.
-   * - The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.
-   * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.
+   * - The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.
+   * - The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.
+   * - The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.
    * - Image size: less than 1 MB.
-   * - Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.
+   * - Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.
    * 
    * @param request - InitFaceVerifyRequest
    * @returns InitFaceVerifyResponse
@@ -5895,11 +5915,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.
+   * Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.
    * 
    * @remarks
-   * - Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
-   * - HTTP method: POST and GET.
+   * - Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
+   * - Request methods: POST and GET.
    * - Transport protocol: HTTPS.
    * 
    * @param request - Mobile3MetaDetailVerifyRequest
@@ -5943,11 +5963,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.
+   * Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.
    * 
    * @remarks
-   * - Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
-   * - HTTP method: POST and GET.
+   * - Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).
+   * - Request methods: POST and GET.
    * - Transport protocol: HTTPS.
    * 
    * @param request - Mobile3MetaDetailVerifyRequest
@@ -6224,7 +6244,7 @@ export default class Client extends OpenApi {
    * Verifies whether a mobile phone number has been reassigned.
    * 
    * @remarks
-   * Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.
+   * Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.
    * 
    * @param request - MobileRecycledMetaVerifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6266,7 +6286,7 @@ export default class Client extends OpenApi {
    * Verifies whether a mobile phone number has been reassigned.
    * 
    * @remarks
-   * Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.
+   * Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.
    * 
    * @param request - MobileRecycledMetaVerifyRequest
    * @returns MobileRecycledMetaVerifyResponse
@@ -7223,10 +7243,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the five key vehicle information items.
+   * Identifies the five key items of vehicle information.
    * 
    * @remarks
-   * Queries the basic vehicle information based on the license plate number and vehicle type.
+   * Queries the basic information of a vehicle based on the license plate number and vehicle type.
    * 
    * @param request - Vehicle5ItemQueryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7265,10 +7285,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the five key vehicle information items.
+   * Identifies the five key items of vehicle information.
    * 
    * @remarks
-   * Queries the basic vehicle information based on the license plate number and vehicle type.
+   * Queries the basic information of a vehicle based on the license plate number and vehicle type.
    * 
    * @param request - Vehicle5ItemQueryRequest
    * @returns Vehicle5ItemQueryResponse
@@ -7339,7 +7359,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies vehicle identity elements.
+   * Verifies vehicle elements.
    * 
    * @remarks
    * Verifies the consistency of the name, ID card number, license plate number, and vehicle type.
@@ -7393,7 +7413,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies vehicle identity elements.
+   * Verifies vehicle elements.
    * 
    * @remarks
    * Verifies the consistency of the name, ID card number, license plate number, and vehicle type.
@@ -7475,10 +7495,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves vehicle information.
+   * Queries vehicle information.
    * 
    * @remarks
-   * Queries the detailed information of a vehicle by license plate number and vehicle type.
+   * Queries the detailed information of a vehicle based on the license plate number and vehicle type.
    * 
    * @param request - VehicleQueryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7517,10 +7537,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves vehicle information.
+   * Queries vehicle information.
    * 
    * @remarks
-   * Queries the detailed information of a vehicle by license plate number and vehicle type.
+   * Queries the detailed information of a vehicle based on the license plate number and vehicle type.
    * 
    * @param request - VehicleQueryRequest
    * @returns VehicleQueryResponse

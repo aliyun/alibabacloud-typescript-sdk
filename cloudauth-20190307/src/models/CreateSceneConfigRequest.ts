@@ -10,7 +10,7 @@ export class CreateSceneConfigRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"faceCompareMode\\":\\"AUTHORITY\\",\\"certConfigs\\":[{\\"index\\":0,\\"openVoiceCompare\\":true,\\"openCustomizedContent\\":true,\\"model\\":\\"FOLLOW\\"}],\\"screenEvidence\\":false}
+   * {\"faceCompareMode\":\"AUTHORITY\",\"certConfigs\":[{\"index\":0,\"openVoiceCompare\":true,\"openCustomizedContent\":true,\"model\":\"FOLLOW\"}],\"screenEvidence\":false}
    */
   config?: string;
   /**

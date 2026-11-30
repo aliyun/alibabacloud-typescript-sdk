@@ -16,7 +16,7 @@ export class ModifyBlackListStrategyResponseBody extends $dara.Model {
    * The response data.
    * 
    * @example
-   * {\\"StatusCode\\": -1}
+   * {\"StatusCode\": -1}
    */
   data?: number;
   /**

@@ -13,7 +13,7 @@ export class DescribeInfoCheckExportRecordRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The query end time. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-11 21:24:48.
+   * The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-11 21:24:48.
    * 
    * @example
    * 2025-10-11 21:24:48
@@ -30,20 +30,20 @@ export class DescribeInfoCheckExportRecordRequest extends $dara.Model {
   /**
    * @remarks
    * The product type. Valid values:
-   * - **ID_CARD_2_META**: ID card two-element verification.
-   * - **ID_PERIOD**: ID card validity period verification.
-   * - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-   * - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-   * - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-   * - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
-   * - **MOBILE_2_META**: Mobile number two-element verification.
-   * - **BANK_CARD_N_META**: Bank card verification (detailed edition).
-   * - **MOBILE_DETECT**: Number detection.
-   * - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
-   * - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
-   * - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
-   * - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
-   * - **VEHICLE_CHECK**: Vehicle element verification.
+   * - **ID_CARD_2_META**: ID card two-element verification
+   * - **ID_PERIOD**: ID card validity period verification
+   * - **MOBILE_ONLINE_LENGTH**: Mobile number active duration
+   * - **MOBILE_ONLINE_STATUS**: Mobile number active status
+   * - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition)
+   * - **MOBILE_3_META**: Mobile number three-element verification (detailed edition)
+   * - **MOBILE_2_META**: Mobile number two-element verification
+   * - **BANK_CARD_N_META**: Bank card verification (detailed edition)
+   * - **MOBILE_DETECT**: Mobile number detection
+   * - **VEHICLE_N_META**: Vehicle element verification (enhanced edition)
+   * - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition
+   * - **VEHICLE_LICENSE_INFO**: Vehicle information recognition
+   * - **VEHICLE_INSURE_DATE**: Vehicle insurance date query
+   * - **VEHICLE_CHECK**: Vehicle element verification
    * 
    * @example
    * ID_CARD_2_META
@@ -51,7 +51,7 @@ export class DescribeInfoCheckExportRecordRequest extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The query start time. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-11 21:24:48.
+   * The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-11 21:24:48.
    * 
    * @example
    * 2025-10-11 21:24:48

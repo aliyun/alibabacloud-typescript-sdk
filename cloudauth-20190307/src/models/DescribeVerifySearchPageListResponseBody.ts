@@ -8,12 +8,12 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
    * The masked name.
    * 
    * @example
-   * 何*
+   * He*
    */
   certName?: string;
   /**
    * @remarks
-   * The face guard label.
+   * The FaceGuard tag.
    * 
    * @example
    * HOOK,ROOT
@@ -21,7 +21,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   deviceRisk?: string;
   /**
    * @remarks
-   * Indicates whether a face attack is detected. Valid values:
+   * Specifies whether a face attack is detected. Valid values:
    * - **T**: Yes.
    * - **F**: No.
    * 
@@ -31,7 +31,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   faceAttack?: string;
   /**
    * @remarks
-   * The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher likelihood of an attack.
+   * The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher probability of a face attack.
    * 
    * @example
    * 0.0000445161
@@ -39,7 +39,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   faceAttackScore?: number;
   /**
    * @remarks
-   * Indicates whether the face is occluded. T indicates occluded. F indicates not occluded.
+   * Specifies whether the face is occluded. A value of T indicates yes, and a value of F indicates no.
    * 
    * @example
    * T
@@ -47,7 +47,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   faceOcclusion?: string;
   /**
    * @remarks
-   * The face-to-ID-card comparison score.
+   * The face-to-ID card comparison score.
    * 
    * @example
    * 0.9
@@ -55,7 +55,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   idCardVerifyScore?: number;
   /**
    * @remarks
-   * The OSS bucket for photos.
+   * The OSS bucket name for the photo.
    * 
    * @example
    * cn-shanghai-aliyun-cloudauth-XXX
@@ -63,7 +63,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   ossBucketName?: string;
   /**
    * @remarks
-   * The OSS file name of the OCR ID card face image.
+   * The OSS file name for the face side of the ID card.
    * 
    * @example
    * -
@@ -71,7 +71,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   ossIdFaceObjectName?: string;
   /**
    * @remarks
-   * The OSS file name of the OCR ID card national emblem image.
+   * The OSS file name for the national emblem side of the ID card.
    * 
    * @example
    * -
@@ -79,7 +79,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   ossIdNationalEmblemObjectName?: string;
   /**
    * @remarks
-   * The storage object name.
+   * The name of the storage object.
    * 
    * @example
    * verify/XXXXX1251634779/sha6a0a0cab01288c7aa8ac3f45220eb_0_normal.jpeg
@@ -87,7 +87,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   ossObjectName?: string;
   /**
    * @remarks
-   * The face quality score from liveness detection.
+   * The face quality score for liveness detection.
    * 
    * @example
    * 1.0
@@ -103,12 +103,12 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   verifyScore?: number;
   /**
    * @remarks
-   * The list of ASR texts.
+   * The list of automatic speech recognition (ASR) texts.
    */
   asrTexts?: string[];
   /**
    * @remarks
-   * The list of screen recording file OSS object names.
+   * The list of OSS file names for screen recording files.
    * 
    * @example
    * -
@@ -116,7 +116,7 @@ export class DescribeVerifySearchPageListResponseBodyItemsExtInfo extends $dara.
   screenVideoObjectNames?: string[];
   /**
    * @remarks
-   * The list of audio file OSS object names.
+   * The list of OSS file names for audio files.
    * 
    * @example
    * -
@@ -204,7 +204,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   extInfo?: DescribeVerifySearchPageListResponseBodyItemsExtInfo;
   /**
    * @remarks
-   * The verification time of the authentication record.
+   * The verification time of the authentication.
    * 
    * @example
    * 2025-10-14 15:40:13
@@ -212,7 +212,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   gmtVerify?: string;
   /**
    * @remarks
-   * The liveness detection scheme.
+   * The liveness detection model.
    * 
    * @example
    * MULTI_ACTION
@@ -228,9 +228,9 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   outerOrderNo?: string;
   /**
    * @remarks
-   * Indicates whether the authentication is passed. Valid values:
+   * Specifies whether the authentication is passed. Valid values:
    * - **T**: Passed.
-   * - **F**: Not passed.
+   * - **F**: Failed.
    * 
    * @example
    * T
@@ -248,7 +248,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
    * @remarks
    * The business scenario risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -258,7 +258,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
    * @remarks
    * The device risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -268,7 +268,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
    * @remarks
    * The DeviceToken risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 0
@@ -276,9 +276,9 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   riskDeviceToken?: number;
   /**
    * @remarks
-   * The generic risk. Valid values:
+   * The general risk. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -286,9 +286,9 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   riskGeneric?: number;
   /**
    * @remarks
-   * The large model mining risk. Valid values:
+   * The risk mined by large models. Valid values:
    * - **0**: No risk.
-   * - **1**: Risk exists.
+   * - **1**: Risk detected.
    * 
    * @example
    * 1
@@ -296,7 +296,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   riskModelMining?: number;
   /**
    * @remarks
-   * Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+   * Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
    * 
    * @example
    * 1
@@ -312,7 +312,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   sceneId?: number;
   /**
    * @remarks
-   * Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+   * Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
    * 
    * @example
    * 1
@@ -336,7 +336,7 @@ export class DescribeVerifySearchPageListResponseBodyItems extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+   * Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
    * 
    * @example
    * 1
@@ -426,7 +426,7 @@ export class DescribeVerifySearchPageListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 47D87BC1-D956-573A-8A15-A9007A76F56C

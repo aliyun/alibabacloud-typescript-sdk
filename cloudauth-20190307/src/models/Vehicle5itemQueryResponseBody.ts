@@ -6,9 +6,8 @@ export class Vehicle5ItemQueryResponseBodyResultObject extends $dara.Model {
   /**
    * @remarks
    * The verification result code. Valid values:
-   * 
-   * - **1**: found (billed)
-   * - **3**: no record found (not billed)
+   * - **1**: Found (billable).
+   * - **3**: No record found (not billable).
    * 
    * @example
    * 1

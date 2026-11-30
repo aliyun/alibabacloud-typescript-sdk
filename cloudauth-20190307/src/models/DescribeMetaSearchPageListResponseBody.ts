@@ -14,30 +14,30 @@ export class DescribeMetaSearchPageListResponseBodyItemsRequest extends $dara.Mo
   /**
    * @remarks
    * The vehicle type. Valid values:
-   * - **01**: large vehicle.  
-   * - **02**: small vehicle.  
-   * - **03**: embassy vehicle.  
-   * - **04**: consulate vehicle.  
-   * - **05**: overseas vehicle.  
-   * - **06**: foreign vehicle.  
-   * - **07**: standard motorcycle.  
-   * - **08**: light motorcycle.  
-   * - **09**: embassy motorcycle.  
-   * - **10**: consulate motorcycle.  
-   * - **11**: overseas motorcycle.  
-   * - **12**: foreign motorcycle.  
-   * - **13**: low-speed vehicle.  
-   * - **14**: tractor.  
-   * - **15**: trailer.  
-   * - **16**: training vehicle.  
-   * - **17**: training motorcycle.  
-   * - **20**: temporary entry vehicle.  
-   * - **21**: temporary entry motorcycle.  
-   * - **22**: temporary driving vehicle.  
-   * - **23**: police vehicle.  
-   * - **24**: police motorcycle.  
-   * - **51**: new energy large vehicle.  
-   * - **52**: new energy small vehicle.
+   * - **01**: large vehicle  
+   * - **02**: small vehicle  
+   * - **03**: embassy vehicle  
+   * - **04**: consulate vehicle  
+   * - **05**: overseas vehicle  
+   * - **06**: foreign vehicle  
+   * - **07**: standard motorcycle  
+   * - **08**: light motorcycle  
+   * - **09**: embassy motorcycle  
+   * - **10**: consulate motorcycle  
+   * - **11**: overseas motorcycle  
+   * - **12**: foreign motorcycle  
+   * - **13**: low-speed vehicle  
+   * - **14**: tractor  
+   * - **15**: trailer  
+   * - **16**: training vehicle  
+   * - **17**: training motorcycle  
+   * - **20**: temporary entry vehicle  
+   * - **21**: temporary entry motorcycle  
+   * - **22**: temporary driving vehicle  
+   * - **23**: police vehicle  
+   * - **24**: police motorcycle  
+   * - **51**: new energy large vehicle  
+   * - **52**: new energy small vehicle
    * 
    * @example
    * 52
@@ -103,7 +103,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   axleCount?: string;
   /**
    * @remarks
-   * The rear wheel track.
+   * The rear track.
    * 
    * @example
    * 1630
@@ -119,9 +119,9 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   bankCard?: string;
   /**
    * @remarks
-   * The authentication status. Valid values:
-   * - **1**: Authentication passed.
-   * - **2**: Authentication failed.
+   * The verification status. Valid values:
+   * - **1**: Verification passed.
+   * - **2**: Verification failed.
    * - **3**: No record found.
    * 
    * @example
@@ -138,7 +138,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   brand?: string;
   /**
    * @remarks
-   * The vehicle body color.
+   * The body color.
    * 
    * @example
    * White
@@ -170,7 +170,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   engineType?: string;
   /**
    * @remarks
-   * The front wheel track.
+   * The front track.
    * 
    * @example
    * 1630
@@ -181,12 +181,12 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
    * The fuel type.
    * 
    * @example
-   * Electric
+   * Electricity
    */
   fuelType?: string;
   /**
    * @remarks
-   * The inspection validity expiration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2026-07-31 00:00:00.
+   * The inspection expiration date. Format: YYYY-MM-DD HH:mm:ss, such as 2026-07-31 00:00:00.
    * 
    * @example
    * 2026-07-31 00:00:00
@@ -194,7 +194,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   inspectionDate?: string;
   /**
    * @remarks
-   * The vehicle model number.
+   * The vehicle model.
    * 
    * @example
    * HQ7002BEV67
@@ -210,7 +210,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   power?: string;
   /**
    * @remarks
-   * The initial registration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2015-08-24 00:00:00.
+   * The initial registration date. Format: YYYY-MM-DD HH:mm:ss, such as 2015-08-24 00:00:00.
    * 
    * @example
    * 2015-08-24 00:00:00
@@ -218,7 +218,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   registrationDate?: string;
   /**
    * @remarks
-   * The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, for example, 2022-08-13 00:00:00.
+   * The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, such as 2022-08-13 00:00:00.
    * 
    * @example
    * 2022-08-13 00:00:00
@@ -226,7 +226,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   releaseDate?: string;
   /**
    * @remarks
-   * The mandatory retirement date. Format: YYYY-MM-DD HH:mm:ss, for example, 2099-12-31 00:00:00.
+   * The mandatory scrapping date. Format: YYYY-MM-DD HH:mm:ss, such as 2099-12-31 00:00:00.
    * 
    * @example
    * 2099-12-31 00:00:00
@@ -250,7 +250,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   type?: string;
   /**
    * @remarks
-   * The curb weight.
+   * The unladen mass.
    * 
    * @example
    * 1900
@@ -274,7 +274,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
   vehicleState?: string;
   /**
    * @remarks
-   * The vehicle identification number (VIN).
+   * The vehicle identification number.
    * 
    * @example
    * LDC643T44G3667219
@@ -362,7 +362,7 @@ export class DescribeMetaSearchPageListResponseBodyItemsResponseData extends $da
 export class DescribeMetaSearchPageListResponseBodyItemsResponse extends $dara.Model {
   /**
    * @remarks
-   * The HTTP return code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -415,18 +415,18 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
    * The product API. Valid values:
    * - **ID_CARD_2_META**: ID card two-element verification.
    * - **ID_PERIOD**: ID card validity period verification.
-   * - **MOBILE_ONLINE_LENGTH**: mobile number online duration.
-   * - **MOBILE_ONLINE_STATUS**: mobile number online status.
-   * - **MOBILE_3_META_SIMPLE**: mobile number three-element verification (simple edition).
-   * - **MOBILE_3_META**: mobile number three-element verification (detailed edition).
-   * - **MOBILE_2_META**: mobile number two-element verification.
-   * - **BANK_CARD_N_META**: bank card verification (detailed edition).
-   * - **MOBILE_DETECT**: phone number detection. 
-   * - **VEHICLE_N_META**: vehicle element verification (enhanced edition).
-   * - **VEHICLE_PENTA_INFO**: vehicle five-element information recognition.
-   * - **VEHICLE_LICENSE_INFO**: vehicle information recognition.
-   * - **VEHICLE_INSURE_DATE**: vehicle insurance date query.
-   * - **VEHICLE_CHECK**: vehicle element verification.
+   * - **MOBILE_ONLINE_LENGTH**: Mobile number in-network duration.
+   * - **MOBILE_ONLINE_STATUS**: Mobile number in-network status.
+   * - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple version).
+   * - **MOBILE_3_META**: Mobile number three-element verification (detailed version).
+   * - **MOBILE_2_META**: Mobile number two-element verification.
+   * - **BANK_CARD_N_META**: Bank card verification (detailed version).
+   * - **MOBILE_DETECT**: Mobile number detection. 
+   * - **VEHICLE_N_META**: Vehicle element verification (enhanced version).
+   * - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
+   * - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
+   * - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
+   * - **VEHICLE_CHECK**: Vehicle element verification.
    * 
    * @example
    * ID_CARD_2_META
@@ -434,21 +434,21 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
   api?: string;
   /**
    * @remarks
-   * The name corresponding to the API. Valid values:
-   * - **ID_CARD_2_META**: ID card two-element verification.
-   * - **ID_PERIOD**: ID card validity period verification.
-   * - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-   * - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-   * - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-   * - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
-   * - **MOBILE_2_META**: Mobile number two-element verification.
-   * - **BANK_CARD_N_META**: Bank card verification (detailed edition).
-   * - **MOBILE_DETECT**: Number detection. 
-   * - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
-   * - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
-   * - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
-   * - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
-   * - **VEHICLE_CHECK**: Vehicle element verification.
+   * The name of the API. Valid values:
+   * - **ID_CARD_2_META**: ID card two-element verification
+   * - **ID_PERIOD**: ID card validity period verification
+   * - **MOBILE_ONLINE_LENGTH**: mobile phone online duration
+   * - **MOBILE_ONLINE_STATUS**: mobile phone online status
+   * - **MOBILE_3_META_SIMPLE**: mobile phone three-element verification (simple version)
+   * - **MOBILE_3_META**: mobile phone three-element verification (detailed version)
+   * - **MOBILE_2_META**: mobile phone two-element verification
+   * - **BANK_CARD_N_META**: bank card verification (detailed version)
+   * - **MOBILE_DETECT**: phone number detection 
+   * - **VEHICLE_N_META**: vehicle element verification (enhanced version)
+   * - **VEHICLE_PENTA_INFO**: vehicle five-item information recognition
+   * - **VEHICLE_LICENSE_INFO**: vehicle information recognition
+   * - **VEHICLE_INSURE_DATE**: vehicle insurance date query
+   * - **VEHICLE_CHECK**: vehicle element verification
    * 
    * @example
    * ID card two-element verification
@@ -464,9 +464,9 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
   bankCard?: string;
   /**
    * @remarks
-   * The authentication status. Valid values:
-   * - **1**: Authentication passed.
-   * - **2**: Authentication failed.
+   * The verification status. Valid values:
+   * - **1**: Verification passed.
+   * - **2**: Verification failed.
    * - **3**: No record found.
    * 
    * @example
@@ -475,7 +475,7 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
   bizCode?: string;
   /**
    * @remarks
-   * The authentication date. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-17 10:00:11.
+   * The authentication date. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-17 10:00:11.
    * 
    * @example
    * 2025-10-17 10:00:11
@@ -491,7 +491,7 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
   identifyNum?: string;
   /**
    * @remarks
-   * The telecommunications service provider name. Valid values:
+   * The name of the Internet service provider (ISP). Valid values:
    * - **CMCC**: China Mobile.
    * - **CUCC**: China Unicom.
    * - **CTCC**: China Telecom.
@@ -526,7 +526,7 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
    * The HTTP request parameters.
    * 
    * @example
-   * {\\"productCode\\":\\"cloudauth_infoverify_public_cn\\",\\"identifyNum\\":\\"4****************X\\",\\"userName\\":\\"**豪\\",\\"userId\\":\\"12600512516xxxxx\\"}
+   * {"productCode":"cloudauth_infoverify_public_cn","identifyNum":"4****************X","userName":"**Hao","userId":"12600512516xxxxx"}
    */
   requestJson?: string;
   /**
@@ -539,12 +539,12 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
    * The response content.
    * 
    * @example
-   * {\\"code\\":\\"200\\",\\"data\\":{\\"bizCode\\":\\"1\\",\\"ispName\\":\\"CMCC\\",\\"subCode\\":\\"101\\"},\\"message\\":\\"Call successful\\"}
+   * {"code":"200","data":{"bizCode":"1","ispName":"CMCC","subCode":"101"},"message":"Call successful"}
    */
   responseJson?: string;
   /**
    * @remarks
-   * The result code. For more information, refer to the [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
+   * The result code. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
    * 
    * @example
    * 207
@@ -555,7 +555,7 @@ export class DescribeMetaSearchPageListResponseBodyItems extends $dara.Model {
    * The name.
    * 
    * @example
-   * **豪
+   * **Hao
    */
   userName?: string;
   /**
@@ -639,7 +639,7 @@ export class DescribeMetaSearchPageListResponseBody extends $dara.Model {
   items?: DescribeMetaSearchPageListResponseBodyItems[];
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10
@@ -647,7 +647,7 @@ export class DescribeMetaSearchPageListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of this request.
+   * The ID of the request.
    * 
    * @example
    * 5176EB42-6EE7-510B-9388-35018DF3175B

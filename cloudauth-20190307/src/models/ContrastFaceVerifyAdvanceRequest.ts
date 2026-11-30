@@ -160,7 +160,7 @@ export class ContrastFaceVerifyAdvanceRequest extends $dara.Model {
   sceneId?: number;
   /**
    * @remarks
-   * The custom user ID in the customer\\"s business system.
+   * The custom user ID in the customer\"s business system.
    * 
    * @example
    * 123456789

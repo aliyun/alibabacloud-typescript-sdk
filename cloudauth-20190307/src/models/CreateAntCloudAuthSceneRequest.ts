@@ -110,7 +110,7 @@ export class CreateAntCloudAuthSceneRequest extends $dara.Model {
   sceneName?: string;
   /**
    * @remarks
-   * Specifies whether to deliver files generated during verification to the customer\\"s OSS. Valid values:
+   * Specifies whether to deliver files generated during verification to the customer\"s OSS. Valid values:
    * - **Y**: Yes.
    * - **N**: No.
    * 

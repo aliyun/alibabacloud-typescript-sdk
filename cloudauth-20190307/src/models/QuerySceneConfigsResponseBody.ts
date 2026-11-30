@@ -8,7 +8,7 @@ export class QuerySceneConfigsResponseBodySceneConfigs extends $dara.Model {
    * The specific configuration content, which is a JSON string.
    * 
    * @example
-   * {\\"faceCompareMode\\":\\"CUSTOM\\",\\"certConfigs\\":[{\\"index\\":0,\\"openVoiceCompare\\":false,\\"openCustomizedContent\\":true,\\"model\\":\\"QA\\"}],\\"screenEvidence\\":true}
+   * {\"faceCompareMode\":\"CUSTOM\",\"certConfigs\":[{\"index\":0,\"openVoiceCompare\":false,\"openCustomizedContent\":true,\"model\":\"QA\"}],\"screenEvidence\":true}
    */
   config?: string;
   /**

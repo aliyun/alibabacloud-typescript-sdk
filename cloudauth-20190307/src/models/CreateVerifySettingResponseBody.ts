@@ -8,7 +8,7 @@ export class CreateVerifySettingResponseBody extends $dara.Model {
    * The name of the verification scenario.
    * 
    * @example
-   * 用户注册
+   * User registration
    */
   bizName?: string;
   /**

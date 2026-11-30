@@ -9,18 +9,18 @@ export class DescribePageSettingResponseBody extends $dara.Model {
    * 
    * @example
    * {
-   *             "11": "认证不通过，可能原因：1、公安网照片缺失；2、公安网照片格式错误；3、公安网照片找不到人脸等可能",
-   *             "1": "认证通过",
-   *             "12": "认证不通过，可能原因：公安网系统异常，无法比对等可能",
-   *             "2": "认证不通过，原因：实名校验不通过",
-   *             "3": "认证不通过，可能原因：1、身份证照片模糊、光线问题造成字体无法识别；2、身份证照片信息与需认证的身份证姓名不一致；3、提交的照片为非身份证照片等可能",
-   *             "4": "认证不通过，可能原因：1、身份证照片模糊、光线问题造成字体无法识别；2、身份证照片信息与需认证的身份证号码不一致；3、提交的照片为非身份证照片等可能",
-   *             "5": "认证不通过，可能原因：身份证照片有效期已过期（或即将过期）等可能",
-   *             "6": "认证不通过，可能原因：人脸与身份证头像不一致等可能",
-   *             "7": "认证不通过，可能原因：人脸与公安网照片不一致等可能",
-   *             "8": "认证不通过，可能原因：1、提交的身份证照片非身份证原照片；2、未提交有效身份证照片等可能",
-   *             "9": "认证不通过，可能原因：非账号本人操作等可能",
-   *             "10": "认证不通过，可能原因：非同人操作等可能"
+   *             "1": "Verification passed",
+   *             "2": "Verification failed. Reason: Real-name verification failed.",
+   *             "3": "Verification failed. Possible reasons: 1. The ID card photo is blurry or the lighting makes the text unrecognizable; 2. The information in the ID card photo does not match the name of the ID card being verified; 3. The submitted photo is not an ID card photo.",
+   *             "4": "Verification failed. Possible reasons: 1. The ID card photo is blurry or the lighting makes the text unrecognizable; 2. The information in the ID card photo does not match the ID number being verified; 3. The submitted photo is not an ID card photo.",
+   *             "5": "Verification failed. Possible reason: The ID card has expired or is about to expire.",
+   *             "6": "Verification failed. Possible reason: The face does not match the photo on the ID card.",
+   *             "7": "Verification failed. Possible reason: The face does not match the photo from the public security database.",
+   *             "8": "Verification failed. Possible reasons: 1. The submitted photo is not the original photo of the ID card; 2. No valid ID card photo is submitted.",
+   *             "9": "Verification failed. Possible reason: The operation is not performed by the account owner.",
+   *             "10": "Verification failed. Possible reason: The operation is not performed by the same person.",
+   *             "11": "Verification failed. Possible reasons: 1. The photo from the public security database is missing; 2. The photo format from the public security database is incorrect; 3. No face is detected in the photo from the public security database.",
+   *             "12": "Verification failed. Possible reason: The public security database is abnormal and comparison cannot be performed."
    *         }
    */
   failReasons?: { [key: string]: any };

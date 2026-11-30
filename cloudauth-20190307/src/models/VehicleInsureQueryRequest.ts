@@ -6,8 +6,9 @@ export class VehicleInsureQueryRequest extends $dara.Model {
   /**
    * @remarks
    * The parameter type. Valid values:
-   * - **normal**: No encryption.
-   * - **md5**: MD5 encryption.
+   * 
+   * - **normal**: Not encrypted.
+   * - **md5**: MD5 encrypted.
    * 
    * @example
    * normal
@@ -18,7 +19,7 @@ export class VehicleInsureQueryRequest extends $dara.Model {
    * The license plate number.
    * > 
    * > - If paramType is set to normal, enter the plaintext.
-   * > - If paramType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the MD5 hash (32-character lowercase) of the last two characters.
+   * > - If paramType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.
    * 
    * @example
    * 陕A9****
@@ -26,7 +27,7 @@ export class VehicleInsureQueryRequest extends $dara.Model {
   vehicleNum?: string;
   /**
    * @remarks
-   * The permitted vehicle type of the driver\\"s license.
+   * The permitted vehicle type on the driver\"s license.
    * 
    * @example
    * 02
@@ -37,7 +38,7 @@ export class VehicleInsureQueryRequest extends $dara.Model {
    * The vehicle identification number (VIN).
    * > 
    * > - If paramType is set to normal, enter the plaintext.
-   * > - If paramType is set to md5, enter the plaintext of the VIN excluding the last four characters, followed by the MD5 hash (32-character lowercase) of the last four characters.
+   * > - If paramType is set to md5, enter the plaintext of the VIN excluding the last four characters, followed by the 32-bit lowercase MD5 hash of the last four characters.
    * 
    * @example
    * LB**************

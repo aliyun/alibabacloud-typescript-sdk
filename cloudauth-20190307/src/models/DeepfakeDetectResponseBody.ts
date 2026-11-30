@@ -8,7 +8,7 @@ export class DeepfakeDetectResponseBodyResultObject extends $dara.Model {
    * The facial attribute output fields.
    * 
    * @example
-   * {\\"age\\":49,\\"env\\":\\"other\\",\\"expression\\":0,\\"gender\\":1,\\"glasses\\":1,\\"hat\\":0,\\"mask\\":0,\\"others\\":0,\\"smoking\\":0,\\"tattoo\\":0}
+   * {\"age\":49,\"env\":\"other\",\"expression\":0,\"gender\":1,\"glasses\":1,\"hat\":0,\"mask\":0,\"others\":0,\"smoking\":0,\"tattoo\":0}
    */
   faceAttributeInfo?: string;
   /**

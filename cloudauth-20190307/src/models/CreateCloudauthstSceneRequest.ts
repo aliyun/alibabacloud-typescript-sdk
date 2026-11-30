@@ -20,12 +20,12 @@ export class CreateCloudauthstSceneRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 测试场景
+   * Test scene
    */
   sceneName?: string;
   /**
    * @remarks
-   * Specifies whether to deliver files generated during authentication to the customer\\"s OSS. Valid values:
+   * Specifies whether to deliver files generated during authentication to the customer\"s OSS. Valid values:
    * - **Y**: Enabled.
    * - **N**: Disabled.
    * 

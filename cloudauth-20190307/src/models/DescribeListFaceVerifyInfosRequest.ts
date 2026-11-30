@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   /**
    * @remarks
-   * The authentication ID.
+   * The verification ID.
    * 
    * @example
    * shs414a8b392a3a338abe0504c75c056
@@ -13,7 +13,7 @@ export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   certifyId?: string;
   /**
    * @remarks
-   * The end time of the authentication query.
+   * The end time for the verification query.
    * 
    * @example
    * 1760716800000
@@ -21,7 +21,7 @@ export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   gmtEnd?: number;
   /**
    * @remarks
-   * The start time of the authentication query.
+   * The start time for the verification query.
    * 
    * @example
    * 1760112000000
@@ -29,7 +29,7 @@ export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   gmtStart?: number;
   /**
    * @remarks
-   * The current page number for pagination.
+   * The current page number.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100. Default value: 10.
+   * The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 20
@@ -53,10 +53,9 @@ export class DescribeListFaceVerifyInfosRequest extends $dara.Model {
   sceneId?: number;
   /**
    * @remarks
-   * The authentication status. Valid values:
-   * 
-   * - **1**: Authentication passed.
-   * - **2**: Authentication failed.
+   * The verification status. Valid values:
+   * - **1**: Passed.
+   * - **2**: Failed.
    * 
    * @example
    * 1
