@@ -6,6 +6,14 @@ export class QueryAllActivityInfoResponseBodyData extends $dara.Model {
   activityId?: number;
   channelName?: string;
   companyName?: string;
+  /**
+   * @remarks
+   * 返回当前报名实际关联的有效标签。无标签时为空数组。
+   * 
+   * @example
+   * ["VIP", "思辨场"]
+   */
+  customerLabels?: string[];
   customerName?: string;
   email?: string;
   id?: number;
@@ -18,6 +26,7 @@ export class QueryAllActivityInfoResponseBodyData extends $dara.Model {
       activityId: 'ActivityId',
       channelName: 'ChannelName',
       companyName: 'CompanyName',
+      customerLabels: 'CustomerLabels',
       customerName: 'CustomerName',
       email: 'Email',
       id: 'Id',
@@ -33,6 +42,7 @@ export class QueryAllActivityInfoResponseBodyData extends $dara.Model {
       activityId: 'number',
       channelName: 'string',
       companyName: 'string',
+      customerLabels: { 'type': 'array', 'itemType': 'string' },
       customerName: 'string',
       email: 'string',
       id: 'number',
@@ -44,6 +54,9 @@ export class QueryAllActivityInfoResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.customerLabels)) {
+      $dara.Model.validateArray(this.customerLabels);
+    }
     super.validate();
   }
 
