@@ -35,7 +35,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.
    * 
    * @param request - ChatRequest
    * @param headers - ChatHeaders
@@ -44,6 +44,19 @@ export default class Client extends OpenApi {
    */
   async *chatWithSSE(request: $_model.ChatRequest, headers: $_model.ChatHeaders, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.ChatResponse, any, unknown> {
     request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
+    }
+
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
+    }
+
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
+    }
+
     let realHeaders : {[key: string ]: string} = { };
     if (!$dara.isNull(headers.commonHeaders)) {
       realHeaders = headers.commonHeaders;
@@ -83,6 +96,7 @@ export default class Client extends OpenApi {
 
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
       action: "Chat",
@@ -113,7 +127,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.
    * 
    * @param request - ChatRequest
    * @param headers - ChatHeaders
@@ -122,6 +136,19 @@ export default class Client extends OpenApi {
    */
   async chatWithOptions(request: $_model.ChatRequest, headers: $_model.ChatHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ChatResponse> {
     request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.communication)) {
+      body["communication"] = request.communication;
+    }
+
+    if (!$dara.isNull(request.data)) {
+      body["data"] = request.data;
+    }
+
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
+    }
+
     let realHeaders : {[key: string ]: string} = { };
     if (!$dara.isNull(headers.commonHeaders)) {
       realHeaders = headers.commonHeaders;
@@ -161,6 +188,7 @@ export default class Client extends OpenApi {
 
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
       action: "Chat",
@@ -177,7 +205,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+   * Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.
    * 
    * @param request - ChatRequest
    * @returns ChatResponse
@@ -189,7 +217,151 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证联网 Agent 开通接口，或为当前阿里云主账号申请首次开通。
+   * Queries, upgrades, or downgrades the edition entitlements of the Internet agent.
+   * 
+   * @remarks
+   * # Query and manage Internet agent entitlements
+   * Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.
+   * | Item | Details |
+   * | --- | --- |
+   * | API | `QwenB2BChat.ManageAgentEntitlements` |
+   * | Request | `POST /v1/api/agent/entitlements`, HTTPS, JSON body, no query parameters |
+   * | Zhenyuan permission | `qwenb2bchat:ManageAgentEntitlements` |
+   * ## Request parameters
+   * | Field | Type | Required | Default value | Description |
+   * | --- | --- | --- | --- | --- |
+   * | `action` | string | Yes | None | `QUERY` to query, `UPGRADE` to upgrade, or `DOWNGRADE` to downgrade. |
+   * | `edition` | string | Required for upgrades and downgrades | None | The target edition. The order is `BASIC` for Basic Edition, `FLAGSHIP` for Ultimate Edition, and `PROFESSIONAL` for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction. |
+   * | `operationId` | string | Required for upgrades and downgrades | None | An idempotency key consisting of 1 to 64 letters, digits, or `._-`. Use the same value for retries of the same operation. |
+   * Set the request header `Content-Type: application/json`. Set `X-GW-Access` to the tenant AccessKey ID, `X-GW-Timestamp` to the current UNIX timestamp in milliseconds, `X-GW-Nonce` to a random string for the current request, and `X-GW-Signature` to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.
+   * ```text
+   * POST
+   * /v1/api/agent/entitlements
+   * <SHA-256 lowercase hexadecimal digest of the raw bytes of the request body>
+   * <X-GW-Timestamp>
+   * <X-GW-Nonce>
+   * ```
+   * ## Examples
+   * Query: `{"action":"QUERY"}`. If the Basic Edition is active, the response is `{"status":"ACTIVE","edition":"BASIC","effective":true}`.
+   * Upgrade: `{"action":"UPGRADE","edition":"PROFESSIONAL","operationId":"upgrade-001"}`. Downgrade: `{"action":"DOWNGRADE","edition":"BASIC","operationId":"downgrade-001"}`. Upgrades and downgrades require an active SP instance. If the direction conflicts with the current edition, an HTTP 409 `CONFLICT` error is returned.
+   * ## Response fields
+   * | Field | Type | Description |
+   * | --- | --- | --- |
+   * | `status` | string | The current entitlement status, such as `OPENING`, `ACTIVE`, `INACTIVE`, or `CLOSED`. |
+   * | `edition` | string | The current entitlement edition. The value is `NONE` if no edition is granted or the service is suspended. |
+   * | `effective` | boolean | Indicates whether the current entitlement is available. |
+   * | `error` | object | The error object returned when an error occurs, including `code`, `message`, and `requestId`. |
+   * 
+   * @param request - ManageAgentEntitlementsRequest
+   * @param headers - ManageAgentEntitlementsHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ManageAgentEntitlementsResponse
+   */
+  async manageAgentEntitlementsWithOptions(request: $_model.ManageAgentEntitlementsRequest, headers: $_model.ManageAgentEntitlementsHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ManageAgentEntitlementsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.action)) {
+      body["action"] = request.action;
+    }
+
+    if (!$dara.isNull(request.edition)) {
+      body["edition"] = request.edition;
+    }
+
+    if (!$dara.isNull(request.operationId)) {
+      body["operationId"] = request.operationId;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.xGWAccess)) {
+      realHeaders["X-GW-Access"] = String(headers.xGWAccess);
+    }
+
+    if (!$dara.isNull(headers.xGWNonce)) {
+      realHeaders["X-GW-Nonce"] = String(headers.xGWNonce);
+    }
+
+    if (!$dara.isNull(headers.xGWSignature)) {
+      realHeaders["X-GW-Signature"] = String(headers.xGWSignature);
+    }
+
+    if (!$dara.isNull(headers.xGWTimestamp)) {
+      realHeaders["X-GW-Timestamp"] = String(headers.xGWTimestamp);
+    }
+
+    if (!$dara.isNull(headers.xRequestId)) {
+      realHeaders["X-Request-Id"] = String(headers.xRequestId);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ManageAgentEntitlements",
+      version: "2026-11-27",
+      protocol: "HTTPS",
+      pathname: `/v1/api/agent/entitlements`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ManageAgentEntitlementsResponse>(await this.callApi(params, req, runtime), new $_model.ManageAgentEntitlementsResponse({}));
+  }
+
+  /**
+   * Queries, upgrades, or downgrades the edition entitlements of the Internet agent.
+   * 
+   * @remarks
+   * # Query and manage Internet agent entitlements
+   * Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.
+   * | Item | Details |
+   * | --- | --- |
+   * | API | `QwenB2BChat.ManageAgentEntitlements` |
+   * | Request | `POST /v1/api/agent/entitlements`, HTTPS, JSON body, no query parameters |
+   * | Zhenyuan permission | `qwenb2bchat:ManageAgentEntitlements` |
+   * ## Request parameters
+   * | Field | Type | Required | Default value | Description |
+   * | --- | --- | --- | --- | --- |
+   * | `action` | string | Yes | None | `QUERY` to query, `UPGRADE` to upgrade, or `DOWNGRADE` to downgrade. |
+   * | `edition` | string | Required for upgrades and downgrades | None | The target edition. The order is `BASIC` for Basic Edition, `FLAGSHIP` for Ultimate Edition, and `PROFESSIONAL` for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction. |
+   * | `operationId` | string | Required for upgrades and downgrades | None | An idempotency key consisting of 1 to 64 letters, digits, or `._-`. Use the same value for retries of the same operation. |
+   * Set the request header `Content-Type: application/json`. Set `X-GW-Access` to the tenant AccessKey ID, `X-GW-Timestamp` to the current UNIX timestamp in milliseconds, `X-GW-Nonce` to a random string for the current request, and `X-GW-Signature` to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.
+   * ```text
+   * POST
+   * /v1/api/agent/entitlements
+   * <SHA-256 lowercase hexadecimal digest of the raw bytes of the request body>
+   * <X-GW-Timestamp>
+   * <X-GW-Nonce>
+   * ```
+   * ## Examples
+   * Query: `{"action":"QUERY"}`. If the Basic Edition is active, the response is `{"status":"ACTIVE","edition":"BASIC","effective":true}`.
+   * Upgrade: `{"action":"UPGRADE","edition":"PROFESSIONAL","operationId":"upgrade-001"}`. Downgrade: `{"action":"DOWNGRADE","edition":"BASIC","operationId":"downgrade-001"}`. Upgrades and downgrades require an active SP instance. If the direction conflicts with the current edition, an HTTP 409 `CONFLICT` error is returned.
+   * ## Response fields
+   * | Field | Type | Description |
+   * | --- | --- | --- |
+   * | `status` | string | The current entitlement status, such as `OPENING`, `ACTIVE`, `INACTIVE`, or `CLOSED`. |
+   * | `edition` | string | The current entitlement edition. The value is `NONE` if no edition is granted or the service is suspended. |
+   * | `effective` | boolean | Indicates whether the current entitlement is available. |
+   * | `error` | object | The error object returned when an error occurs, including `code`, `message`, and `requestId`. |
+   * 
+   * @param request - ManageAgentEntitlementsRequest
+   * @returns ManageAgentEntitlementsResponse
+   */
+  async manageAgentEntitlements(request: $_model.ManageAgentEntitlementsRequest): Promise<$_model.ManageAgentEntitlementsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ManageAgentEntitlementsHeaders({ });
+    return await this.manageAgentEntitlementsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.
    * 
    * @param request - OpenServiceRequest
    * @param headers - OpenServiceHeaders
@@ -247,7 +419,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证联网 Agent 开通接口，或为当前阿里云主账号申请首次开通。
+   * Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.
    * 
    * @param request - OpenServiceRequest
    * @returns OpenServiceResponse
@@ -259,7 +431,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+   * Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.
    * 
    * @param request - StreamVoiceRequest
    * @param headers - StreamVoiceHeaders
@@ -322,7 +494,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+   * Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.
    * 
    * @param request - StreamVoiceRequest
    * @returns StreamVoiceResponse
