@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VoiceModerationCancelRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of moderation service. Valid values include \\`nickname_detection\\` for user nicknames. Other values are to be determined.
+   * The type of moderation service. Valid values include \`nickname_detection\` for user nicknames. Other values are to be determined.
    * 
    * @example
    * nickname_detection

@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFileModerationResultResponseBodyDataPageResultImageResultLabelResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score.
+   * The risk score.
    * 
    * @example
    * 25.0
@@ -143,7 +143,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResultImageResult e
   riskLevel?: string;
   /**
    * @remarks
-   * The called service.
+   * The invoked service.
    * 
    * @example
    * baselineCheck
@@ -190,7 +190,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResultRes
    * The matched keywords.
    * 
    * @example
-   * Popular items
+   * Liked by everyone
    */
   keyWords?: string;
   /**
@@ -235,7 +235,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResultRes
   endPos?: number;
   /**
    * @remarks
-   * The prohibited word.
+   * The violation word.
    * 
    * @example
    * Visit porn websites
@@ -314,15 +314,15 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResultRes
   riskLevel?: string;
   /**
    * @remarks
-   * The positions of the prohibited words.
+   * The positions corresponding to the violation words.
    */
   riskPositions?: DescribeFileModerationResultResponseBodyDataPageResultTextResultResultRiskPositions[];
   /**
    * @remarks
-   * The matched prohibited words.
+   * The matched violation words.
    * 
    * @example
-   * Popular items
+   * Liked by everyone
    */
   riskWords?: string;
   static names(): { [key: string]: string } {
@@ -391,7 +391,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResult ex
   labels?: string;
   /**
    * @remarks
-   * The generation results of the text plus version.
+   * The text Plus version generation results.
    */
   result?: DescribeFileModerationResultResponseBodyDataPageResultTextResultResult[];
   /**
@@ -404,10 +404,10 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResult ex
   riskLevel?: string;
   /**
    * @remarks
-   * The details of the matched risks.
+   * The matched risk details.
    * 
    * @example
-   * xxx
+   * Matched content security risk words
    */
   riskTips?: string;
   /**
@@ -415,7 +415,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResultTextResult ex
    * The matched risk keywords.
    * 
    * @example
-   * xxx
+   * Political content, abuse
    */
   riskWords?: string;
   /**
@@ -513,7 +513,7 @@ export class DescribeFileModerationResultResponseBodyDataPageResult extends $dar
   textResult?: DescribeFileModerationResultResponseBodyDataPageResultTextResult[];
   /**
    * @remarks
-   * The storage URL for the text content.
+   * The URL where the text content is saved.
    * 
    * @example
    * https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.txt
@@ -647,7 +647,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryImageSummary
 export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcDataAIGC extends $dara.Model {
   /**
    * @remarks
-   * The code of the content producer.
+   * The content producer code.
    * 
    * @example
    * 00119144030008867405X210001
@@ -655,7 +655,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
   contentProducer?: string;
   /**
    * @remarks
-   * The code of the content distributor.
+   * The content propagator code.
    * 
    * @example
    * 00119144030008867405X220001
@@ -666,12 +666,12 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
    * The content attribute declared by the implicit label.
    * 
    * @example
-   * Classified as AI-generated and synthetic content
+   * Classified as AI-generated content
    */
   label?: string;
   /**
    * @remarks
-   * The production ID of the content.
+   * The content production ID.
    * 
    * @example
    * tos-cn-i-tb4s082cfz/ad88d9b125694f57b2c72235e5c42af1
@@ -679,7 +679,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
   produceID?: string;
   /**
    * @remarks
-   * The distribution ID of the content.
+   * The content propagation ID.
    * 
    * @example
    * tos-cn-i-tb4s082cfz/ad88d9b125694f57b2c72235e5c42af1
@@ -687,7 +687,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
   propagateID?: string;
   /**
    * @remarks
-   * The first reserved field.
+   * The reserved field 1.
    * 
    * @example
    * None
@@ -695,7 +695,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
   reservedCode1?: string;
   /**
    * @remarks
-   * The second reserved field.
+   * The reserved field 2.
    * 
    * @example
    * None
@@ -737,18 +737,18 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
 export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcData extends $dara.Model {
   /**
    * @remarks
-   * The implicit identification information of AI-generated and synthetic content.
+   * The implicit label information of AI-generated content.
    */
   AIGC?: DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcDataAIGC;
   /**
    * @remarks
-   * The comprehensive forgery detection analysis report generated by the large model.
+   * The comprehensive forgery detection analysis report generated by the large language model.
    * 
    * @example
-   * ### Comprehensive user-facing report
+   * ### Comprehensive report for users
    * 
-   * #### Quick overall image inspection
-   * - **Image subject**: A scanned document titled "Letter of Authorization", containing the company names of both authorizing parties and a red official seal.
+   * #### Quick overall image check
+   * - **Image subject**: A scanned document titled "Authorization Letter", containing the names of both authorizing parties and a red official seal
    */
   explain?: string;
   static names(): { [key: string]: string } {
@@ -780,7 +780,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryE
 export class DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExt extends $dara.Model {
   /**
    * @remarks
-   * The AI-generated and synthetic content detection details.
+   * The AI-generated content detection details.
    */
   aigcData?: DescribeFileModerationResultResponseBodyDataPageSummaryRiskSummaryExtAigcData;
   static names(): { [key: string]: string } {
@@ -913,7 +913,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummaryTextSummaryT
    * The label descriptions.
    * 
    * @example
-   * No risks detected
+   * No risk detected
    */
   description?: string;
   /**
@@ -1060,7 +1060,7 @@ export class DescribeFileModerationResultResponseBodyDataPageSummary extends $da
 export class DescribeFileModerationResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AccountId provided in the request.
+   * The AccountId parameter passed in the request.
    * 
    * @example
    * accountIdtest123
@@ -1076,7 +1076,7 @@ export class DescribeFileModerationResultResponseBodyData extends $dara.Model {
   dataId?: string;
   /**
    * @remarks
-   * Optional. The document type.
+   * The document type.
    * 
    * @example
    * doc
@@ -1118,7 +1118,7 @@ export class DescribeFileModerationResultResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The file download URL.
+   * The URL for downloading the file.
    * 
    * @example
    * https://detect-obj.oss-cn-hangzhou.aliyuncs.com/sample/xxxx.pdf
@@ -1170,7 +1170,7 @@ export class DescribeFileModerationResultResponseBodyData extends $dara.Model {
 export class DescribeFileModerationResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates success.
+   * The status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -1178,7 +1178,7 @@ export class DescribeFileModerationResultResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: DescribeFileModerationResultResponseBodyData;
   /**
@@ -1191,7 +1191,7 @@ export class DescribeFileModerationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 6CF2815C-C8C7-4A01-B52E-FF6E24F53492

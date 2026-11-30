@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultimodalAsyncModerationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The value of dataId passed in the API request. This field is absent if dataId was not included in the request.
+   * The value of the dataId parameter passed in the API request. If this parameter is not specified in the request, this field is not returned.
    * 
    * @example
    * 26769ada6e264e7ba9aa048241e12be9
@@ -13,7 +13,7 @@ export class MultimodalAsyncModerationResponseBodyData extends $dara.Model {
   dataId?: string;
   /**
    * @remarks
-   * The ReqId field returned by the URL asynchronous enhanced moderation API. Use this field to query moderation results.
+   * The ReqId field returned by the enhanced asynchronous URL moderation API. This field is active and supports Field-specific search to query the moderation result.
    * 
    * @example
    * A07B3DB9-D762-5C56-95B1-8EC55CF176D2
@@ -45,7 +45,7 @@ export class MultimodalAsyncModerationResponseBodyData extends $dara.Model {
 export class MultimodalAsyncModerationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Return code. A value of 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -53,12 +53,12 @@ export class MultimodalAsyncModerationResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * Returned data.
+   * The returned data.
    */
   data?: MultimodalAsyncModerationResponseBodyData;
   /**
    * @remarks
-   * The response message for this request.
+   * The response message for the request.
    * 
    * @example
    * OK

@@ -21,7 +21,7 @@ export class MultiModalGuardForBase64ResponseBodyDataDetailResult extends $dara.
   description?: string;
   /**
    * @remarks
-   * The extension information.
+   * The extended information.
    * 
    * @example
    * JSON-formatted data
@@ -88,7 +88,7 @@ export class MultiModalGuardForBase64ResponseBodyDataDetail extends $dara.Model 
   result?: MultiModalGuardForBase64ResponseBodyDataDetailResult[];
   /**
    * @remarks
-   * The suggested action.
+   * The recommended action.
    * 
    * @example
    * pass
@@ -138,7 +138,7 @@ export class MultiModalGuardForBase64ResponseBodyData extends $dara.Model {
    * The data ID.
    * 
    * @example
-   * xxx
+   * data-demo-001
    */
   dataId?: string;
   /**
@@ -148,7 +148,7 @@ export class MultiModalGuardForBase64ResponseBodyData extends $dara.Model {
   detail?: MultiModalGuardForBase64ResponseBodyDataDetail[];
   /**
    * @remarks
-   * The suggested action.
+   * The recommended action.
    * 
    * @example
    * pass
@@ -193,7 +193,7 @@ export class MultiModalGuardForBase64ResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The response data.
+   * The data.
    */
   data?: MultiModalGuardForBase64ResponseBodyData;
   /**
@@ -209,7 +209,7 @@ export class MultiModalGuardForBase64ResponseBody extends $dara.Model {
    * The unique identifier of the request.
    * 
    * @example
-   * XXXX
+   * 9d2573c1-9e19-4d45-a42c-8a63d2170e10
    */
   requestId?: string;
   static names(): { [key: string]: string } {

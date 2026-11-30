@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalGuardForBase64Request extends $dara.Model {
   /**
    * @remarks
-   * The base64-encoded string of the document.
+   * The Base64-encoded document string.
    * 
    * @example
    * {base64}
@@ -13,7 +13,7 @@ export class MultiModalGuardForBase64Request extends $dara.Model {
   fileBase64Str?: string;
   /**
    * @remarks
-   * The base64-encoded string of the image.
+   * The Base64-encoded image string.
    * 
    * @example
    * {base64}

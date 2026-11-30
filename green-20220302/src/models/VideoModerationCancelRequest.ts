@@ -16,7 +16,7 @@ export class VideoModerationCancelRequest extends $dara.Model {
    * The TaskId of the task to cancel.
    * 
    * @example
-   * {\\"taskId\\":\\"vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\\"}
+   * {\"taskId\":\"vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\"}
    */
   serviceParameters?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFileModerationResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The services supported by the enhanced file moderation edition.
+   * The services supported by the enhanced file moderation.
    * 
    * @example
    * document_detection
@@ -13,11 +13,11 @@ export class DescribeFileModerationResultRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The parameter set required by the moderation service, in JSON character string format.
-   * - taskId: Required. The URL of the object to be moderated. Make sure that the URL is accessible via public network access.
+   * The set of parameters required by the moderation service, in JSON character string format.
+   * - taskId: Required. The URL of the object to be moderated. Ensure that the URL is accessible via public network access.
    * 
    * @example
-   * {\\"taskId\\":\\"vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v\\"}
+   * {\"taskId\":\"vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v\"}
    */
   serviceParameters?: string;
   static names(): { [key: string]: string } {

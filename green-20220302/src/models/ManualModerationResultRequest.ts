@@ -9,7 +9,7 @@ export class ManualModerationResultRequest extends $dara.Model {
    * - taskId: The task ID returned when the task was submitted.
    * 
    * @example
-   * \\"taskId\\":\\"m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\\"
+   * \"taskId\":\"m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\"
    */
   serviceParameters?: string;
   static names(): { [key: string]: string } {

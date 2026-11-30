@@ -32,7 +32,7 @@ export class ManualCallbackRequest extends $dara.Model {
    * The returned data.
    * 
    * @example
-   * {\\"Result\\": [{\\"Confidence\\": 100.0, \\"CustomizedHit\\": [{\\"KeyWords\\": u\\"\\u4fdd\\u969c,\\u6700\\u5927,\\u9ad8\\u7ea7\\", \\"LibName\\": u\\"\\u4f18\\u8def\\u654f\\u611f\\u8bcd\\"}], \\"Label\\": \\"customized\\"}]}
+   * {\"Result\": [{\"Confidence\": 100.0, \"CustomizedHit\": [{\"KeyWords\": u\"\u4fdd\u969c,\u6700\u5927,\u9ad8\u7ea7\", \"LibName\": u\"\u4f18\u8def\u654f\u611f\u8bcd\"}], \"Label\": \"customized\"}]}
    */
   data?: string;
   /**
@@ -45,7 +45,7 @@ export class ManualCallbackRequest extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The ID of the platform request. This ID is used to troubleshoot issues.
+   * The platform request ID used for troubleshooting.
    * 
    * @example
    * B0963D30-BAB4-562F-9ED0-7A23AEC51C7C

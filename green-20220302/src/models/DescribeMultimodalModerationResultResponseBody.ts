@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults extends $dara.Model {
   /**
    * @remarks
-   * Description of the Label field.
+   * The description of the Label field.
    * 
    * @example
-   * 疑似含有烟火类内容元素
+   * Suspected to contain fireworks-related content
    */
   description?: string;
   /**
    * @remarks
-   * Risk label.
+   * The risk label.
    * 
    * @example
    * violent_explosion
@@ -45,7 +45,7 @@ export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasComme
 export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas extends $dara.Model {
   /**
    * @remarks
-   * Comment moderation results.
+   * The comment moderation results.
    */
   results?: DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults[];
   static names(): { [key: string]: string } {
@@ -75,15 +75,15 @@ export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasComme
 export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults extends $dara.Model {
   /**
    * @remarks
-   * Description of the Label field.
+   * The description of the Label field.
    * 
    * @example
-   * 疑似含有烟火类内容元素
+   * Suspected to contain fireworks-related content
    */
   description?: string;
   /**
    * @remarks
-   * Risk label.
+   * The risk label.
    * 
    * @example
    * violent_explosion
@@ -115,12 +115,12 @@ export class DescribeMultimodalModerationResultResponseBodyDataCommentDatasResul
 export class DescribeMultimodalModerationResultResponseBodyDataCommentDatas extends $dara.Model {
   /**
    * @remarks
-   * Moderation results.
+   * The moderation results.
    */
   commentDatas?: DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas[];
   /**
    * @remarks
-   * Comment moderation results.
+   * The comment moderation results.
    */
   results?: DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults[];
   static names(): { [key: string]: string } {
@@ -155,15 +155,15 @@ export class DescribeMultimodalModerationResultResponseBodyDataCommentDatas exte
 export class DescribeMultimodalModerationResultResponseBodyDataMainDataResults extends $dara.Model {
   /**
    * @remarks
-   * Description of the Label field.
+   * The description of the Label field.
    * 
    * @example
-   * 疑似含有烟火类内容元素
+   * Suspected to contain fireworks-related content
    */
   description?: string;
   /**
    * @remarks
-   * Risk label.
+   * The risk label.
    * 
    * @example
    * violent_explosion
@@ -195,7 +195,7 @@ export class DescribeMultimodalModerationResultResponseBodyDataMainDataResults e
 export class DescribeMultimodalModerationResultResponseBodyDataMainData extends $dara.Model {
   /**
    * @remarks
-   * Main post moderation results.
+   * The main post moderation results.
    */
   results?: DescribeMultimodalModerationResultResponseBodyDataMainDataResults[];
   static names(): { [key: string]: string } {
@@ -225,12 +225,12 @@ export class DescribeMultimodalModerationResultResponseBodyDataMainData extends 
 export class DescribeMultimodalModerationResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Comment moderation results.
+   * The comment moderation results.
    */
   commentDatas?: DescribeMultimodalModerationResultResponseBodyDataCommentDatas[];
   /**
    * @remarks
-   * The dataId value passed in the API request. This field is absent if no dataId was provided in the request.
+   * The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
    * 
    * @example
    * data1234
@@ -238,12 +238,12 @@ export class DescribeMultimodalModerationResultResponseBodyData extends $dara.Mo
   dataId?: string;
   /**
    * @remarks
-   * Main post moderation results.
+   * The main post moderation results.
    */
   mainData?: DescribeMultimodalModerationResultResponseBodyDataMainData;
   /**
    * @remarks
-   * The ReqId field returned by the asynchronous moderation API.
+   * The ReqId field returned by the asynchronous moderation operation.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
@@ -251,7 +251,7 @@ export class DescribeMultimodalModerationResultResponseBodyData extends $dara.Mo
   reqId?: string;
   /**
    * @remarks
-   * Risk level.
+   * The risk level.
    * 
    * @example
    * high
@@ -295,7 +295,7 @@ export class DescribeMultimodalModerationResultResponseBodyData extends $dara.Mo
 export class DescribeMultimodalModerationResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code, which matches the HTTP status code.
+   * The error code, which is consistent with the HTTP status code.
    * 
    * @example
    * 200
@@ -308,7 +308,7 @@ export class DescribeMultimodalModerationResultResponseBody extends $dara.Model 
   data?: DescribeMultimodalModerationResultResponseBodyData;
   /**
    * @remarks
-   * The response message for this request.
+   * The response message for the request.
    * 
    * @example
    * OK

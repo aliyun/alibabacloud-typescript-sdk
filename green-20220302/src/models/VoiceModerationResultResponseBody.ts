@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VoiceModerationResultResponseBodyDataSliceDetailsResultCustomizedHit extends $dara.Model {
   /**
    * @remarks
-   * The custom keyword.
+   * The custom word.
    * 
    * @example
    * fxxk
@@ -95,7 +95,7 @@ export class VoiceModerationResultResponseBodyDataSliceDetailsResultRiskPosition
 export class VoiceModerationResultResponseBodyDataSliceDetailsResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score.
+   * The confidence level.
    * 
    * @example
    * 100.00
@@ -103,7 +103,7 @@ export class VoiceModerationResultResponseBodyDataSliceDetailsResult extends $da
   confidence?: number;
   /**
    * @remarks
-   * The matched custom libraries.
+   * The list of matched custom libraries.
    */
   customizedHit?: VoiceModerationResultResponseBodyDataSliceDetailsResultCustomizedHit[];
   /**
@@ -132,15 +132,15 @@ export class VoiceModerationResultResponseBodyDataSliceDetailsResult extends $da
   riskLevel?: string;
   /**
    * @remarks
-   * A list of risk positions.
+   * The list of risk positions.
    */
   riskPositions?: VoiceModerationResultResponseBodyDataSliceDetailsResultRiskPositions[];
   /**
    * @remarks
-   * The matched risky content.
+   * The matched risk content.
    * 
    * @example
-   * XX
+   * Sample risk content
    */
   riskWords?: string;
   static names(): { [key: string]: string } {
@@ -185,15 +185,15 @@ export class VoiceModerationResultResponseBodyDataSliceDetailsResult extends $da
 export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Model {
   /**
    * @remarks
-   * The description of the label.
+   * The label description.
    * 
    * @example
-   * 疑似违禁内容
+   * Suspected prohibited content
    */
   descriptions?: string;
   /**
    * @remarks
-   * The end time of the slice, in seconds.
+   * The end time of the segment, in seconds.
    * 
    * @example
    * 10
@@ -209,10 +209,10 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   endTimestamp?: number;
   /**
    * @remarks
-   * Extended information.
+   * The extended field.
    * 
    * @example
-   * {\\"riskWords\\":\\"色情服务\\","adNums":"\\","riskTips":"涉政_人物，涉政_红歌"}
+   * {\"riskWords\":\"Pornographic services\","adNums":"\","riskTips":"Political_figure, Political_red song"}
    */
   extend?: string;
   /**
@@ -225,7 +225,7 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   labels?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    */
   originAlgoResult?: { [key: string]: any };
   /**
@@ -235,15 +235,15 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   result?: VoiceModerationResultResponseBodyDataSliceDetailsResult[];
   /**
    * @remarks
-   * The risk level, which is determined based on the configured thresholds for high and low risk scores. Valid values:
+   * The risk level. It is returned based on the configured high and low risk scores. Valid values:
    * 
-   * - `high`: high risk
+   * - high: High risk.
    * 
-   * - `medium`: medium risk
+   * - medium: Medium risk.
+   *  
+   * - low: Low risk.
    * 
-   * - `low`: low risk
-   * 
-   * - `none`: no risk detected
+   * - none: No risk detected.
    * 
    * @example
    * high
@@ -251,10 +251,10 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   riskLevel?: string;
   /**
    * @remarks
-   * Details about the matched risk.
+   * The matched risk details.
    * 
    * @example
-   * 涉政_人物
+   * Political_figure
    */
   riskTips?: string;
   /**
@@ -262,12 +262,12 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
    * The matched risk keywords.
    * 
    * @example
-   * 色情服务
+   * Pornographic services
    */
   riskWords?: string;
   /**
    * @remarks
-   * The risk score. The value ranges from 0 to 99.
+   * The risk score. The default range is 0 to 99.
    * 
    * @example
    * 87.01
@@ -275,7 +275,7 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   score?: number;
   /**
    * @remarks
-   * The start time of the slice, in seconds.
+   * The start time of the segment, in seconds.
    * 
    * @example
    * 0
@@ -291,18 +291,18 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
   startTimestamp?: number;
   /**
    * @remarks
-   * The transcribed text of the audio slice.
+   * The transcribed text of the segmented audio.
    * 
    * @example
-   * 今天天气真不错
+   * The weather is really nice today
    */
   text?: string;
   /**
    * @remarks
-   * The temporary URL of the audio slice.
+   * The temporary URL of the segmented audio file.
    * 
    * @example
-   * 暂无
+   * https://aliyundoc.com
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -363,7 +363,7 @@ export class VoiceModerationResultResponseBodyDataSliceDetails extends $dara.Mod
 export class VoiceModerationResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The value of the `dataId` parameter you specified in the request. This parameter is returned only if you specified it in the request.
+   * The value of dataId passed in the API request. If it is not passed in the request, this field is not returned.
    * 
    * @example
    * data1234
@@ -387,15 +387,15 @@ export class VoiceModerationResultResponseBodyData extends $dara.Model {
   manualTaskId?: string;
   /**
    * @remarks
-   * The risk level, which is determined based on the configured thresholds for high and low risk scores. Valid values:
+   * The risk level. It is returned based on the configured high and low risk scores. Valid values:
    * 
-   * - `high`: high risk
+   * - high: High risk.
    * 
-   * - `medium`: medium risk
+   * - medium: Medium risk.
+   *  
+   * - low: Low risk.
    * 
-   * - `low`: low risk
-   * 
-   * - `none`: no risk detected
+   * - none: No risk detected.
    * 
    * @example
    * high
@@ -403,12 +403,12 @@ export class VoiceModerationResultResponseBodyData extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The slice results.
+   * The segment results.
    */
   sliceDetails?: VoiceModerationResultResponseBodyDataSliceDetails[];
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * kw24ihd0WGkdi5nniVZM@qOj-1x5Ibb
@@ -416,10 +416,10 @@ export class VoiceModerationResultResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task URL.
+   * The URL of the task.
    * 
    * @example
-   * 暂无
+   * https://aliyundoc.com
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -469,12 +469,12 @@ export class VoiceModerationResultResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: VoiceModerationResultResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The response message of the request.
    * 
    * @example
    * SUCCESS
@@ -482,7 +482,7 @@ export class VoiceModerationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 2881AD4F-638B-52A3-BA20-F74C5B1CEAE3

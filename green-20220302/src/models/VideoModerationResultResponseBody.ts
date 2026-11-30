@@ -13,7 +13,7 @@ export class VideoModerationResultResponseBodyDataAudioResultAudioSummarys exten
   description?: string;
   /**
    * @remarks
-   * The video audio label.
+   * The audio label in the video.
    * 
    * @example
    * profanity
@@ -55,7 +55,7 @@ export class VideoModerationResultResponseBodyDataAudioResultAudioSummarys exten
 export class VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultCustomizedHit extends $dara.Model {
   /**
    * @remarks
-   * The custom keywords.
+   * The custom word.
    * 
    * @example
    * fxxk
@@ -66,7 +66,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultC
    * The name of the custom library.
    * 
    * @example
-   * Backup_Lexicon_02
+   * Backup dictionary 02
    */
   libName?: string;
   static names(): { [key: string]: string } {
@@ -153,7 +153,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetailsResult 
   confidence?: number;
   /**
    * @remarks
-   * The list of hit custom libraries.
+   * The list of matched custom libraries.
    */
   customizedHit?: VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultCustomizedHit[];
   /**
@@ -187,7 +187,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetailsResult 
   riskPositions?: VideoModerationResultResponseBodyDataAudioResultSliceDetailsResultRiskPositions[];
   /**
    * @remarks
-   * The hit risk content.
+   * The matched risk content.
    * 
    * @example
    * fxxk
@@ -262,12 +262,12 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
    * The extended field.
    * 
    * @example
-   * {\\"consoleProduct\\":\\"slbnext\\"}
+   * {\"consoleProduct\":\"slbnext\"}
    */
   extend?: string;
   /**
    * @remarks
-   * The violated labels that were hit.
+   * The matched violation labels.
    * 
    * @example
    * porn
@@ -275,20 +275,20 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
   labels?: string;
   /**
    * @remarks
-   * The text detection result.
+   * The text moderation result.
    */
   result?: VideoModerationResultResponseBodyDataAudioResultSliceDetailsResult[];
   /**
    * @remarks
-   * The risk level, which is returned based on the configured risk score thresholds. Valid values:
+   * The risk level. This value is returned based on the configured high and low risk scores. Valid values:
    * 
-   * - high: high risk.
+   * - high: High risk.
    * 
-   * - medium: medium risk.
+   * - medium: Medium risk.
+   *  
+   * - low: Low risk.
    * 
-   * - low: low risk.
-   * 
-   * - none: no risk detected.
+   *  - none: No risk detected.
    * 
    * @example
    * high
@@ -296,7 +296,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
   riskLevel?: string;
   /**
    * @remarks
-   * The details of the hit risk.
+   * The details of the matched risk.
    * 
    * @example
    * ""
@@ -304,7 +304,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
   riskTips?: string;
   /**
    * @remarks
-   * The risk keywords that were hit.
+   * The matched risk keywords.
    * 
    * @example
    * ""
@@ -312,7 +312,7 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
   riskWords?: string;
   /**
    * @remarks
-   * The risk score. The default range is 0-99.
+   * The risk score. The default range is 0 to 99.
    * 
    * @example
    * 5
@@ -403,12 +403,20 @@ export class VideoModerationResultResponseBodyDataAudioResultSliceDetails extend
 export class VideoModerationResultResponseBodyDataAudioResult extends $dara.Model {
   /**
    * @remarks
-   * The audio label summary.
+   * The summary of audio labels.
    */
   audioSummarys?: VideoModerationResultResponseBodyDataAudioResultAudioSummarys[];
   /**
    * @remarks
-   * The risk level, returned based on the configured high and low risk score thresholds. Valid values:
+   * The risk level. This value is returned based on the configured high and low risk scores. Valid values:
+   * 
+   * - high: High risk.
+   * 
+   * - medium: Medium risk.
+   *  
+   * - low: Low risk.
+   * 
+   *  - none: No risk detected.
    * 
    * @example
    * high
@@ -453,7 +461,7 @@ export class VideoModerationResultResponseBodyDataAudioResult extends $dara.Mode
 export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.Model {
   /**
    * @remarks
-   * The code or name of the service provider, used to identify the content producer.
+   * The code or name of the service provider, which is used to identify the content producer.
    * 
    * @example
    * 001191******M000100Y43
@@ -461,7 +469,7 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   contentProducer?: string;
   /**
    * @remarks
-   * The name, ID, or code of the propagation platform. For services that provide artificial intelligence generated or synthesized content, this value can be the same as ContentProducer.
+   * The name, ID, or code of the distribution platform. For services that provide artificial intelligence generated and synthesized content, this value can be the same as ContentProducer.
    * 
    * @example
    * 001191******M000100Y43
@@ -469,13 +477,13 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   contentPropagator?: string;
   /**
    * @remarks
-   * Indicates whether the content is AI-generated. Valid values:
+   * Indicates whether the content is generated by artificial intelligence. Valid values:
    * 
-   * - 1: The content is AI-generated.
+   * - 1: The content is produced by artificial intelligence content generation and synthesis.
    * 
-   * - 2: (Dissemination platforms only) The content is likely AI-generated.
+   * - 2: (For distribution platforms only) The content may be produced by artificial intelligence content generation and synthesis.
    * 
-   * - 3: (Dissemination platforms only) The content is suspected to be AI-generated.
+   * - 3: (For distribution platforms only) The content is suspected to be produced by artificial intelligence content generation and synthesis.
    * 
    * @example
    * 1
@@ -483,7 +491,7 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   label?: string;
   /**
    * @remarks
-   * The content production ID, which is a unique identifier used by the production platform to trace synthesized content.
+   * The content production ID, which is a unique identifier used by the production platform to trace the synthesized content.
    * 
    * @example
    * 123******456
@@ -491,7 +499,7 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   produceID?: string;
   /**
    * @remarks
-   * The content propagation ID, which is a unique identifier assigned by the propagation platform to the generated or synthesized content being distributed.
+   * The content distribution ID, which is a unique identifier assigned by the distribution platform to the distributed synthesized content.
    * 
    * @example
    * 123******456
@@ -499,9 +507,9 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   propagateID?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
-   * This field can store information used by the content synthesis service provider to independently conduct security protection and protect the integrity of content and identifiers. Secure storage and verification of critical information can be achieved through a hash mechanism based on ContentProducer and ProduceID.
+   * This field can store information used by the synthetic content service provider to independently implement security protection and ensure the integrity of the content and identifiers. Secure storage and verification of key information can be implemented through a hash mechanism based on ContentProducer and ProduceID.
    * 
    * @example
    * d41d**********427e
@@ -509,9 +517,9 @@ export class VideoModerationResultResponseBodyDataExtAigcDataAIGC extends $dara.
   reservedCode1?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
-   * This field can be used by content distribution service providers to independently implement security protection and preserve the integrity of content and identifiers. A hashing mechanism based on ContentProducer and ProduceID can be used to achieve secure storage and verification of critical information.
+   * This field can store information used by the content distribution service provider to independently implement security protection and ensure the integrity of the content and identifiers. Secure storage and verification of key information can be implemented through a hash mechanism based on ContentProducer and ProduceID.
    * 
    * @example
    * d41d**********427e
@@ -558,7 +566,7 @@ export class VideoModerationResultResponseBodyDataExtAigcData extends $dara.Mode
   AIGC?: VideoModerationResultResponseBodyDataExtAigcDataAIGC;
   /**
    * @remarks
-   * The detection result.
+   * The detection results.
    * 
    * @example
    * None
@@ -593,7 +601,7 @@ export class VideoModerationResultResponseBodyDataExtAigcData extends $dara.Mode
 export class VideoModerationResultResponseBodyDataExt extends $dara.Model {
   /**
    * @remarks
-   * The AIGC metadata detection result.
+   * The AIGC metadata detection results.
    */
   aigcData?: VideoModerationResultResponseBodyDataExtAigcData;
   static names(): { [key: string]: string } {
@@ -631,7 +639,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFrameSummarys exten
   description?: string;
   /**
    * @remarks
-   * The video frame label.
+   * The label of the video frame.
    * 
    * @example
    * violent_armedForces
@@ -673,13 +681,13 @@ export class VideoModerationResultResponseBodyDataFrameResultFrameSummarys exten
 export class VideoModerationResultResponseBodyDataFrameResultFramesResultsAigcData extends $dara.Model {
   /**
    * @remarks
-   * The detailed explanation.
+   * The corresponding detailed explanation.
    * 
    * @example
-   * #### AIGC General Detection Analysis
-   * - **Tool Rating**: Low (0.152)
-   * - **AI Visible Watermark**: None
-   * - **Visual Key Points**: The document layout is standard, font rendering is normal, and no structural distortion or logical errors commonly seen in AIGC are detected.
+   * #### General AIGC detection analysis
+   * - **Tool rating**: Low (0.152)
+   * - **AI visible watermark**: None
+   * - **Visual key points**: The certificate layout is standard, the font rendering is normal, and no structural distortions or logical errors common in AIGC are observed
    */
   explain?: string;
   static names(): { [key: string]: string } {
@@ -806,10 +814,10 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDa
 export class VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDataLogo extends $dara.Model {
   /**
    * @remarks
-   * The confidence score, ranging from 0 to 100, rounded to two decimal places.
+   * The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
    * 
    * @example
-   * 99.1
+   * 99
    */
   confidence?: number;
   /**
@@ -825,7 +833,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDa
    * The logo name.
    * 
    * @example
-   * **卫视
+   * ** Satellite TV
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -861,7 +869,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDa
   location?: VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDataLocation;
   /**
    * @remarks
-   * The logo identification information.
+   * The logo information.
    */
   logo?: VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoDataLogo[];
   static names(): { [key: string]: string } {
@@ -956,7 +964,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsPublic
 export class VideoModerationResultResponseBodyDataFrameResultFramesResultsPublicFigure extends $dara.Model {
   /**
    * @remarks
-   * The code of the identified public figure.
+   * The code of the recognized public figure.
    * 
    * @example
    * xxx001
@@ -964,15 +972,15 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsPublic
   figureId?: string;
   /**
    * @remarks
-   * The name of the identified public figure.
+   * The name of the recognized public figure.
    * 
    * @example
-   * John Smith
+   * Zhang San
    */
   figureName?: string;
   /**
    * @remarks
-   * The location of the identified public figure.
+   * The location of the recognized public figure.
    */
   location?: VideoModerationResultResponseBodyDataFrameResultFramesResultsPublicFigureLocation[];
   static names(): { [key: string]: string } {
@@ -1006,7 +1014,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsPublic
 export class VideoModerationResultResponseBodyDataFrameResultFramesResultsResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score, ranging from 0 to 100, rounded to two decimal places.
+   * The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
    * 
    * @example
    * 50
@@ -1022,7 +1030,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsResult
   description?: string;
   /**
    * @remarks
-   * The classification of the detection result.
+   * The category of the moderation result.
    * 
    * @example
    * bloody
@@ -1056,7 +1064,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsResult
 export class VideoModerationResultResponseBodyDataFrameResultFramesResultsVlContent extends $dara.Model {
   /**
    * @remarks
-   * The output text generated by the large model.
+   * The output text of the large model.
    * 
    * @example
    * in the picture XXX
@@ -1086,32 +1094,32 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResultsVlCont
 export class VideoModerationResultResponseBodyDataFrameResultFramesResults extends $dara.Model {
   /**
    * @remarks
-   * The AIGC-related detection result.
+   * The AIGC-related detection results.
    */
   aigcData?: VideoModerationResultResponseBodyDataFrameResultFramesResultsAigcData;
   /**
    * @remarks
-   * The custom image library information returned when a custom image library is matched.
+   * The information about the matched custom image library.
    */
   customImage?: VideoModerationResultResponseBodyDataFrameResultFramesResultsCustomImage[];
   /**
    * @remarks
-   * The logo information returned when the video contains logos.
+   * The logo information returned when a logo is detected in the video.
    */
   logoData?: VideoModerationResultResponseBodyDataFrameResultFramesResultsLogoData[];
   /**
    * @remarks
-   * The identified public figure codes returned when the video contains specific public figures.
+   * The recognized public figure when a specific person is detected in the video.
    */
   publicFigure?: VideoModerationResultResponseBodyDataFrameResultFramesResultsPublicFigure[];
   /**
    * @remarks
-   * The hit result details.
+   * The details of the matched result.
    */
   result?: VideoModerationResultResponseBodyDataFrameResultFramesResultsResult[];
   /**
    * @remarks
-   * The image moderation service type.
+   * The type of the image moderation service.
    * 
    * @example
    * tonalityImprove
@@ -1119,12 +1127,15 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResults exten
   service?: string;
   /**
    * @remarks
-   * The text information in the image that was hit.
+   * The text information in the matched image.
+   * 
+   * @example
+   * {"OcrDatas":["Great Wall Ora"]}
    */
   textInImage?: { [key: string]: any };
   /**
    * @remarks
-   * The large model result.
+   * The large model results.
    */
   vlContent?: VideoModerationResultResponseBodyDataFrameResultFramesResultsVlContent;
   static names(): { [key: string]: string } {
@@ -1186,7 +1197,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFramesResults exten
 export class VideoModerationResultResponseBodyDataFrameResultFrames extends $dara.Model {
   /**
    * @remarks
-   * The offset value of the captured frame.
+   * The offset of the captured frame.
    * 
    * @example
    * 338
@@ -1194,20 +1205,20 @@ export class VideoModerationResultResponseBodyDataFrameResultFrames extends $dar
   offset?: number;
   /**
    * @remarks
-   * The frame detection result details.
+   * The details of the frame moderation result.
    */
   results?: VideoModerationResultResponseBodyDataFrameResultFramesResults[];
   /**
    * @remarks
-   * The risk level, returned based on the configured high and low risk scores. Valid values:
+   * The risk level. This value is returned based on the configured high and low risk scores. Valid values:
    * 
    * - high: High risk.
    * 
    * - medium: Medium risk.
-   * 
+   *  
    * - low: Low risk.
    * 
-   * - none: No risk detected.
+   *  - none: No risk detected.
    * 
    * @example
    * high
@@ -1215,7 +1226,7 @@ export class VideoModerationResultResponseBodyDataFrameResultFrames extends $dar
   riskLevel?: string;
   /**
    * @remarks
-   * The temporary access URL of the captured frame image.
+   * The temporary URL of the captured frame image.
    * 
    * @example
    * http://xxxx.abc.jpg
@@ -1272,25 +1283,25 @@ export class VideoModerationResultResponseBodyDataFrameResult extends $dara.Mode
   frameNum?: number;
   /**
    * @remarks
-   * The summary of video frame labels.
+   * The summary of labels for video frames.
    */
   frameSummarys?: VideoModerationResultResponseBodyDataFrameResultFrameSummarys[];
   /**
    * @remarks
-   * The information about video frames that contain hit labels.
+   * The information about the captured video frames that contain matched labels.
    */
   frames?: VideoModerationResultResponseBodyDataFrameResultFrames[];
   /**
    * @remarks
-   * The risk level, which is returned based on the configured high and low risk scores. Valid values:
+   * The risk level. This value is returned based on the configured high and low risk scores. Valid values:
    * 
-   * - high: high risk.
+   * - high: High risk.
    * 
-   * - medium: medium risk.
+   * - medium: Medium risk.
+   *  
+   * - low: Low risk.
    * 
-   * - low: low risk.
-   * 
-   * - none: no risk detected.
+   *  - none: No risk detected.
    * 
    * @example
    * high
@@ -1332,12 +1343,12 @@ export class VideoModerationResultResponseBodyDataFrameResult extends $dara.Mode
 export class VideoModerationResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The segmented audio moderation results for the video.
+   * The segmented moderation results for the audio in the video.
    */
   audioResult?: VideoModerationResultResponseBodyDataAudioResult;
   /**
    * @remarks
-   * The value of dataId passed in the API request. This field is not returned if dataId was not specified in the request.
+   * The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not specified in the request.
    * 
    * @example
    * product_content-2055763
@@ -1371,15 +1382,15 @@ export class VideoModerationResultResponseBodyData extends $dara.Model {
   manualTaskId?: string;
   /**
    * @remarks
-   * The risk level, returned based on the configured high and low risk scores. Valid values:
+   * The risk level. This value is returned based on the configured high and low risk scores. Valid values:
    * 
    * - high: High risk.
    * 
    * - medium: Medium risk.
-   * 
+   *  
    * - low: Low risk.
    * 
-   * - none: No risk detected.
+   *  - none: No risk detected.
    * 
    * @example
    * high
@@ -1440,7 +1451,7 @@ export class VideoModerationResultResponseBodyData extends $dara.Model {
 export class VideoModerationResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. A value of 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -1453,7 +1464,7 @@ export class VideoModerationResultResponseBody extends $dara.Model {
   data?: VideoModerationResultResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The return message.
    * 
    * @example
    * success finished
@@ -1461,7 +1472,7 @@ export class VideoModerationResultResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 6CF2815C-C8C7-4A01-B52E-FF6E24F53492

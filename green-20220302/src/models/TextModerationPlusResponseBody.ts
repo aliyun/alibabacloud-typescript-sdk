@@ -5,26 +5,26 @@ import * as $dara from '@darabonba/typescript';
 export class TextModerationPlusResponseBodyDataAdvice extends $dara.Model {
   /**
    * @remarks
-   * The suggested answer.
+   * The answer.
    * 
    * @example
-   * XXX
+   * This is a sample answer
    */
   answer?: string;
   /**
    * @remarks
-   * The label that was hit.
+   * The matched label.
    * 
    * @example
-   * XXX
+   * inappropriate_profanity
    */
   hitLabel?: string;
   /**
    * @remarks
-   * The name of the keyword library that was hit.
+   * The name of the matched library.
    * 
    * @example
-   * XXX
+   * Sample keyword dictionary
    */
   hitLibName?: string;
   static names(): { [key: string]: string } {
@@ -115,10 +115,10 @@ export class TextModerationPlusResponseBodyDataAttackResult extends $dara.Model 
 export class TextModerationPlusResponseBodyDataExtLlmContent extends $dara.Model {
   /**
    * @remarks
-   * The output.
+   * The output content.
    * 
    * @example
-   * 正常。文本中无风险内容。
+   * Normal. The text contains no risky content
    */
   outputText?: string;
   static names(): { [key: string]: string } {
@@ -145,7 +145,7 @@ export class TextModerationPlusResponseBodyDataExtLlmContent extends $dara.Model
 export class TextModerationPlusResponseBodyDataExt extends $dara.Model {
   /**
    * @remarks
-   * The LLM output.
+   * The output content of the large language model.
    */
   llmContent?: TextModerationPlusResponseBodyDataExtLlmContent;
   static names(): { [key: string]: string } {
@@ -175,18 +175,18 @@ export class TextModerationPlusResponseBodyDataExt extends $dara.Model {
 export class TextModerationPlusResponseBodyDataResultCustomizedHit extends $dara.Model {
   /**
    * @remarks
-   * The keywords that were hit, separated by commas.
+   * The matched keywords, separated by commas.
    * 
    * @example
-   * xxx
+   * Custom keywords
    */
   keyWords?: string;
   /**
    * @remarks
-   * The name of the keyword library.
+   * The name of the library.
    * 
    * @example
-   * 测试词库
+   * Test dictionary
    */
   libName?: string;
   static names(): { [key: string]: string } {
@@ -215,7 +215,7 @@ export class TextModerationPlusResponseBodyDataResultCustomizedHit extends $dara
 export class TextModerationPlusResponseBodyDataResultRiskPositions extends $dara.Model {
   /**
    * @remarks
-   * The end position of the non-compliant word.
+   * The end position of the sensitive word.
    * 
    * @example
    * 6
@@ -223,15 +223,15 @@ export class TextModerationPlusResponseBodyDataResultRiskPositions extends $dara
   endPos?: number;
   /**
    * @remarks
-   * The non-compliant word.
+   * The violating keyword.
    * 
    * @example
-   * 词A
+   * Word A
    */
   riskWord?: string;
   /**
    * @remarks
-   * The start position of the non-compliant word.
+   * The start position of the sensitive word.
    * 
    * @example
    * 4
@@ -265,7 +265,7 @@ export class TextModerationPlusResponseBodyDataResultRiskPositions extends $dara
 export class TextModerationPlusResponseBodyDataResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.
+   * The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
    * 
    * @example
    * 81.22
@@ -273,15 +273,15 @@ export class TextModerationPlusResponseBodyDataResult extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The custom keywords that were hit.
+   * The custom keyword matches.
    */
   customizedHit?: TextModerationPlusResponseBodyDataResultCustomizedHit[];
   /**
    * @remarks
-   * The description of the label.
+   * The label description.
    * 
    * @example
-   * 未检测出风险
+   * No risk detected
    */
   description?: string;
   /**
@@ -294,15 +294,15 @@ export class TextModerationPlusResponseBodyDataResult extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The position information of the risk words.
+   * The position information of risk words.
    */
   riskPositions?: TextModerationPlusResponseBodyDataResultRiskPositions[];
   /**
    * @remarks
-   * The risk keywords that were hit.
+   * The matched risk keywords.
    * 
    * @example
-   * XXX
+   * Word A, Word B
    */
   riskWords?: string;
   static names(): { [key: string]: string } {
@@ -348,7 +348,7 @@ export class TextModerationPlusResponseBodyDataSensitiveResult extends $dara.Mod
    * The description.
    * 
    * @example
-   * 省份
+   * Province
    */
   description?: string;
   /**
@@ -405,7 +405,7 @@ export class TextModerationPlusResponseBodyDataSensitiveResult extends $dara.Mod
 export class TextModerationPlusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AccountId from the request.
+   * The AccountId parameter specified in the request.
    * 
    * @example
    * 123456789
@@ -413,7 +413,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The suggested actions.
+   * The suggestion.
    */
   advice?: TextModerationPlusResponseBodyDataAdvice[];
   /**
@@ -426,14 +426,13 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   attackLevel?: string;
   /**
    * @remarks
-   * The prompt attack detection results.
+   * The prompt attack detection result.
    */
   attackResult?: TextModerationPlusResponseBodyDataAttackResult[];
   /**
    * @remarks
-   * The ID of the data that was moderated.
-   * 
-   * > If you specify the \\`dataId\\` parameter in the request, the value of this parameter is returned.
+   * The data ID of the moderated object.
+   * > If dataId is specified in the request parameters, the corresponding data ID is returned here.
    * 
    * @example
    * text1234
@@ -449,12 +448,12 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   detectedLanguage?: string;
   /**
    * @remarks
-   * The auxiliary information.
+   * The auxiliary reference information for the text.
    */
   ext?: TextModerationPlusResponseBodyDataExt;
   /**
    * @remarks
-   * The ID of the manual review task.
+   * The ID of the manual moderation task.
    * 
    * @example
    * xxxxx-xxxxx
@@ -462,7 +461,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   manualTaskId?: string;
   /**
    * @remarks
-   * The moderation results.
+   * The result.
    */
   result?: TextModerationPlusResponseBodyDataResult[];
   /**
@@ -491,7 +490,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
   sensitiveLevel?: string;
   /**
    * @remarks
-   * The sensitive data detection results.
+   * The sensitive data detection result.
    */
   sensitiveResult?: TextModerationPlusResponseBodyDataSensitiveResult[];
   /**
@@ -567,7 +566,7 @@ export class TextModerationPlusResponseBodyData extends $dara.Model {
 export class TextModerationPlusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -575,12 +574,12 @@ export class TextModerationPlusResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data that is returned.
+   * The moderation result data.
    */
   data?: TextModerationPlusResponseBodyData;
   /**
    * @remarks
-   * A human-readable description of the error.
+   * The error message.
    * 
    * @example
    * OK
@@ -588,7 +587,7 @@ export class TextModerationPlusResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

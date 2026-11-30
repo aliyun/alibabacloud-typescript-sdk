@@ -5,23 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ImageAsyncModerationRequest extends $dara.Model {
   /**
    * @remarks
-   * The detection service supported by the enhanced image moderation feature. Valid values:
-   * 
-   * - baselineCheck: common baseline moderation
-   * 
-   * - baselineCheck_pro: common baseline moderation Professional Edition
-   * 
-   * - baselineCheck_cb: common baseline moderation for services outside China
-   * 
-   * - tonalityImprove: content administration moderation
-   * 
-   * - aigcCheck: AIGC image moderation
-   * 
-   * - profilePhotoCheck: profile picture moderation
-   * 
-   * - advertisingCheck: ad material moderation
-   * 
-   * - liveStreamCheck: video or live stream screenshot moderation
+   * The moderation services supported by Image Moderation Enhancement Edition. Valid values:
+   * - baselineCheck: General baseline check.
+   * - baselineCheck_pro: General baseline check - Professional Edition.
+   * - baselineCheck_cb: General baseline check - Overseas Edition.
+   * - tonalityImprove: Content governance moderation.
+   * - aigcCheck: AIGC image moderation.
+   * - profilePhotoCheck: Profile photo moderation.
+   * - advertisingCheck: Marketing material moderation.
+   * - liveStreamCheck: Video or live stream snapshot moderation.
    * 
    * @example
    * baselineCheck
@@ -29,7 +21,7 @@ export class ImageAsyncModerationRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * A set of parameters related to the content to be moderated. The value must be a JSON string.
+   * The parameter set for the content moderation object in JSON character string format. When you specify imageUrl, the URL must be accessible from the Content Moderation backend via Direct Internet Access. Internal network URLs that require authentication, private links with access restrictions, or temporarily invalid URLs are not supported. Otherwise, a download error(imageUrl) fault is returned.
    * 
    * @example
    * {"imageUrl":"https://img.alicdn.com/tfs/TB1U4r9AeH2gK0jSZJnXXaT1FXa-2880-480.png","dataId":"img123****"}

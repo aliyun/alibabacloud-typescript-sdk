@@ -5,11 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalGuardRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the moderation service. Valid values:
+   * The moderation service category. Valid values:
    * 
-   * - query_security_check: AI input content moderation.
-   * 
-   * - response_security_check: AI-generated content moderation.
+   * - query_security_check_pro: Pro edition of AI input content security detection.
+   * - response_security_check_pro: Pro edition of AI-generated content security detection.
+   * - img_query_security_check: AIGC input image security detection.
+   * - img_response_security_check: AIGC output image security detection.
+   * - text_img_mix_guard: Multimodal (text and image) security detection.
+   * - file_security_sync_check: AIGC input or output file security detection.
+   * - text_file_sec_sync_check: Multimodal (text and file) real-time security detection.
    * 
    * @example
    * query_security_check_pro
@@ -17,20 +21,20 @@ export class MultiModalGuardRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The set of parameters required for the moderation service. The value must be a JSON string.
+   * The parameter set required for the moderation service, in JSON string format. The input parameter for text content is content (String), the input parameter for image content is imageUrls (JSONArray), and the input parameter for file content is fileUrls (JSONArray).
    * 
    * @example
-   * - 文本：
+   * - Text:
    * {
    *   "content": "test"
    * }
    * 
-   * - 图片：
+   * - Image:
    * {
    *   "imageUrls": ["https://example.com/image.png"]
    * }
    * 
-   * - 文件：
+   * - File:
    * {
    *   "fileUrls": ["https://example.com/file.pdf"]
    * }

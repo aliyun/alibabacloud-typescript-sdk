@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+   * The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
    * 
    * @example
    * 90
@@ -21,7 +21,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   description?: string;
   /**
    * @remarks
-   * The extended information of the moderation result.
+   * The extended information of the detection result.
    * 
    * @example
    * {}
@@ -38,7 +38,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   /**
    * @remarks
    * The risk level. Valid values:
-   * - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
    * - medium: Medium risk.
    * - low: Low risk.
    * - none: No risk detected.
@@ -80,7 +80,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   /**
    * @remarks
    * The risk level. Valid values:
-   * - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
    * - medium: Medium risk.
    * - low: Low risk.
    * - none: No risk detected.
@@ -91,17 +91,16 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   level?: string;
   /**
    * @remarks
-   * The list of moderation results.
+   * The list of detection results.
    */
   result?: MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult[];
   /**
    * @remarks
    * The moderation suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * block
@@ -109,8 +108,8 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   suggestion?: string;
   /**
    * @remarks
-   * The moderation type. Valid values:
-   * - contentModeration: Content compliance moderation.
+   * The detection type. Valid values:
+   * - contentModeration: Content compliance detection.
    * - promptAttack: Prompt attack detection.
    * - sensitiveData: Sensitive content detection.
    * - modelHallucination: Model hallucination detection.
@@ -153,7 +152,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
 export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails extends $dara.Model {
   /**
    * @remarks
-   * The moderation details.
+   * The detection details.
    */
   detail?: MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail[];
   /**
@@ -175,11 +174,10 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails e
   /**
    * @remarks
    * The moderation suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * block
@@ -288,7 +286,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResult extends $dara
 export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+   * The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
    * 
    * @example
    * 80
@@ -304,7 +302,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailRe
   description?: string;
   /**
    * @remarks
-   * The extended information of the moderation result.
+   * The extended information of the detection result.
    * 
    * @example
    * {}
@@ -321,7 +319,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailRe
   /**
    * @remarks
    * The risk level. Valid values:
-   * - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
    * - medium: Medium risk.
    * - low: Low risk.
    * - none: No risk detected.
@@ -363,7 +361,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
   /**
    * @remarks
    * The risk level. Valid values:
-   * - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
    * - medium: Medium risk.
    * - low: Low risk.
    * - none: No risk detected.
@@ -374,17 +372,16 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
   level?: string;
   /**
    * @remarks
-   * The moderation result.
+   * The detection result.
    */
   result?: MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult[];
   /**
    * @remarks
    * The moderation suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * watch
@@ -392,8 +389,8 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
   suggestion?: string;
   /**
    * @remarks
-   * The moderation type. Valid values:
-   * - contentModeration: Content compliance moderation.
+   * The detection type. Valid values:
+   * - contentModeration: Content compliance detection.
    * - promptAttack: Prompt attack detection.
    * - sensitiveData: Sensitive content detection.
    * - modelHallucination: Model hallucination detection.
@@ -436,7 +433,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
 export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends $dara.Model {
   /**
    * @remarks
-   * The list of moderation results.
+   * The list of detection results.
    */
   detail?: MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail[];
   /**
@@ -457,7 +454,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends
   errorMsg?: string;
   /**
    * @remarks
-   * The position of the captured frame.
+   * The frame offset.
    * 
    * @example
    * 1.5
@@ -466,11 +463,10 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends
   /**
    * @remarks
    * The moderation suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * block
@@ -531,7 +527,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends
 export class MultiModalGuardAsyncResultResponseBodyDataFrameResult extends $dara.Model {
   /**
    * @remarks
-   * The frame moderation results.
+   * The frame detection results.
    */
   frames?: MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames[];
   /**
@@ -545,11 +541,10 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResult extends $dara
   /**
    * @remarks
    * The moderation suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * pass
@@ -594,7 +589,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   processType?: string;
   /**
    * @remarks
-   * The name of the OSS bucket that stores the masked object.
+   * The name of the OSS bucket that stores the redacted object.
    * 
    * @example
    * test_bucket
@@ -602,7 +597,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   resultOssBucketName?: string;
   /**
    * @remarks
-   * The name of the OSS object for the masked data.
+   * The name of the redacted OSS object.
    * 
    * @example
    * video.mp4
@@ -610,7 +605,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   resultOssObjectName?: string;
   /**
    * @remarks
-   * The region of the masked OSS object.
+   * The region of the redacted OSS object.
    * 
    * @example
    * cn-shanghai
@@ -618,7 +613,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   resultOssRegionId?: string;
   /**
    * @remarks
-   * The temporary URL of the masked object.
+   * The temporary URL of the redacted object.
    * 
    * @example
    * https://XX
@@ -626,7 +621,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   resultUrl?: string;
   /**
    * @remarks
-   * The URL of the object before masking.
+   * The source URL before redaction.
    * 
    * @example
    * https://XX
@@ -676,12 +671,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
 export class MultiModalGuardAsyncResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The segmented audio moderation results.
+   * The segmented results of audio moderation.
    */
   audioResult?: MultiModalGuardAsyncResultResponseBodyDataAudioResult;
   /**
    * @remarks
-   * The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
+   * The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
    * 
    * @example
    * data1234
@@ -702,17 +697,16 @@ export class MultiModalGuardAsyncResultResponseBodyData extends $dara.Model {
   liveId?: string;
   /**
    * @remarks
-   * The data masking result.
+   * The data redaction result.
    */
   redactResult?: MultiModalGuardAsyncResultResponseBodyDataRedactResult;
   /**
    * @remarks
    * The suggestion. Valid values:
-   * 
-   * - block: Block the content.
-   * - pass: Allow the content.
-   * - watch: Review the content.
-   * - mask: Mask the content.
+   * - block: Block.
+   * - pass: Pass.
+   * - watch: Monitor.
+   * - mask: Redact.
    * 
    * @example
    * pass

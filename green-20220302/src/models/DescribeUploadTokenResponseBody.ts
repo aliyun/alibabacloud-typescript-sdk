@@ -13,15 +13,15 @@ export class DescribeUploadTokenResponseBodyData extends $dara.Model {
   accessKeyId?: string;
   /**
    * @remarks
-   * The temporary authorization secret.
+   * The AccessKey secret of the temporary credential.
    * 
    * @example
-   * xxxx
+   * wJalrXUtnFEMIK7MDENGbPxRfiCYEXAMPLEKEY
    */
   accessKeySecret?: string;
   /**
    * @remarks
-   * The bucket name.
+   * The name of the bucket.
    * 
    * @example
    * oss-cip-shanghai
@@ -37,7 +37,7 @@ export class DescribeUploadTokenResponseBodyData extends $dara.Model {
   expiration?: number;
   /**
    * @remarks
-   * The file prefix.
+   * The file name prefix.
    * 
    * @example
    * upload/1xxb89/
@@ -53,7 +53,7 @@ export class DescribeUploadTokenResponseBodyData extends $dara.Model {
   ossInternalEndPoint?: string;
   /**
    * @remarks
-   * The Internet endpoint of OSS.
+   * The public endpoint of OSS.
    * 
    * @example
    * https://oss-cn-shanghai.aliyuncs.com
@@ -64,7 +64,7 @@ export class DescribeUploadTokenResponseBodyData extends $dara.Model {
    * The security token of the temporary credential for file upload.
    * 
    * @example
-   * xxxx
+   * CAISrgJ1q6Ft5B2yfSjIr5EXAMPLETOKEN
    */
   securityToken?: string;
   static names(): { [key: string]: string } {
@@ -105,7 +105,7 @@ export class DescribeUploadTokenResponseBodyData extends $dara.Model {
 export class DescribeUploadTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200

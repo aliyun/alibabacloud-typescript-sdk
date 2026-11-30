@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMultimodalModerationResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The ReqId field returned by the asynchronous moderation API.
+   * The Data.ReqId field returned by the MultimodalAsyncModeration operation. This parameter is required. If you do not specify this parameter, the operation returns an HTTP 400 error with the message "parameter is null(reqId)".
    * 
    * @example
    * AAAAA-BBBBB-AIXI-1314-CCCCC

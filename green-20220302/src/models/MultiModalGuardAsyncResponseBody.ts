@@ -13,7 +13,7 @@ export class MultiModalGuardAsyncResponseBodyData extends $dara.Model {
   dataId?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task.
+   * The task ID, which identifies the asynchronous task.
    * 
    * @example
    * au_f_xxxxx
@@ -45,7 +45,7 @@ export class MultiModalGuardAsyncResponseBodyData extends $dara.Model {
 export class MultiModalGuardAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. A value of 200 indicates that the request was successful.
+   * The response code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -66,7 +66,7 @@ export class MultiModalGuardAsyncResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

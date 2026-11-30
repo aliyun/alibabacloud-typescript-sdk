@@ -60,7 +60,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the document moderation results.
+   * Queries document moderation results.
    * 
    * @param request - DescribeFileModerationResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -95,7 +95,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the document moderation results.
+   * Queries document moderation results.
    * 
    * @param request - DescribeFileModerationResultRequest
    * @returns DescribeFileModerationResultResponse
@@ -106,11 +106,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of an Image Moderation Pro task.
+   * Retrieves the task result of the enhanced image moderation node.
    * 
    * @remarks
-   * - Billing information: This operation is not billed.
-   * - QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.
+   * - Billing information: This API operation is free of charge.
+   * - QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - DescribeImageModerationResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -141,11 +141,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of an Image Moderation Pro task.
+   * Retrieves the task result of the enhanced image moderation node.
    * 
    * @remarks
-   * - Billing information: This operation is not billed.
-   * - QPS limit: This operation is limited to 100 queries per second (QPS) for each user. If you exceed this limit, your API calls are throttled, which may affect your business. We recommend that you call this operation at a reasonable rate.
+   * - Billing information: This API operation is free of charge.
+   * - QPS limit: The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - DescribeImageModerationResultRequest
    * @returns DescribeImageModerationResultResponse
@@ -208,12 +208,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the results of an asynchronous multimodal moderation task.
+   * Queries the results of asynchronous multimodal moderation.
    * 
    * @remarks
-   * - Billing information: This API call is free.
-   * - Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.
-   * - This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.
+   * - Billing information: This API operation is free of charge.
+   * - Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.
+   * - The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
    * 
    * @param request - DescribeMultimodalModerationResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -244,12 +244,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the results of an asynchronous multimodal moderation task.
+   * Queries the results of asynchronous multimodal moderation.
    * 
    * @remarks
-   * - Billing information: This API call is free.
-   * - Query timeout: Wait 30 seconds after you submit an asynchronous moderation task before querying the result. Do not wait longer than 24 hours, or the result will be automatically deleted.
-   * - This API has a per-user rate limiting limit of 10 requests per second. Exceeding this limit triggers rate limiting, which may affect your service. Call the API responsibly.
+   * - Billing information: This API operation is free of charge.
+   * - Query timeout: Set the query interval to 30 seconds (that is, query the results 30 seconds after you submit the asynchronous moderation task). The maximum interval is 24 hours. Otherwise, the results are automatically deleted.
+   * - The queries per second (QPS) limit per user is 10. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
    * 
    * @param request - DescribeMultimodalModerationResultRequest
    * @returns DescribeMultimodalModerationResultResponse
@@ -260,7 +260,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an upload token.
+   * Retrieves the upload token.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUploadTokenResponse
@@ -282,7 +282,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an upload token.
+   * Retrieves the upload token.
    * @returns DescribeUploadTokenResponse
    */
   async describeUploadToken(): Promise<$_model.DescribeUploadTokenResponse> {
@@ -389,12 +389,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.
+   * Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.
    * 
    * @remarks
-   * - The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.
-   * - The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.
-   * - The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.
+   * - The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.
+   *  - The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.
+   * - The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.
    * 
    * @param request - ImageAsyncModerationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -429,12 +429,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This API is used for asynchronous image moderation. Asynchronous moderation tasks do not return detection results in real time. You can obtain the detection results using a callback or by polling. The detection results are retained for up to three days.
+   * Submits an asynchronous image moderation task. Asynchronous moderation tasks do not return moderation results in real time. You must obtain the results by using a callback or polling. The moderation results are retained for up to 3 days.
    * 
    * @remarks
-   * - The following image formats are supported: PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.
-   * - The image size cannot exceed 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may compromise the accuracy of the Content Moderation algorithm.
-   * - The timeout period for image downloads is 3 seconds. If an image download exceeds this duration, a download timeout error is returned.
+   * - The supported image formats are PNG, JPG, JPEG, BMP, WEBP, TIFF, ICO, HEIC, and SVG.
+   *  - The image size is limited to 10 MB. The recommended image resolution is greater than 200 × 200 pixels. A low resolution may affect the performance of the content moderation algorithm.
+   * - The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.
    * 
    * @param request - ImageAsyncModerationRequest
    * @returns ImageAsyncModerationResponse
@@ -595,7 +595,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The channel callback API for manual review results in Content Moderation.
+   * Receives channel callbacks for Content Moderation human review results.
    * 
    * @param request - ManualCallbackRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -646,7 +646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The channel callback API for manual review results in Content Moderation.
+   * Receives channel callbacks for Content Moderation human review results.
    * 
    * @param request - ManualCallbackRequest
    * @returns ManualCallbackResponse
@@ -745,7 +745,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously detects content by calling the multimodal Agent API.
+   * Synchronously detects content by using the multimodal agent API.
    * 
    * @remarks
    * The content moderation agent.
@@ -783,7 +783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously detects content by calling the multimodal Agent API.
+   * Synchronously detects content by using the multimodal agent API.
    * 
    * @remarks
    * The content moderation agent.
@@ -797,10 +797,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously moderates multimodal content through the Agent API.
+   * Detects content synchronously by using the multimodal agent API.
    * 
    * @remarks
-   * The content moderation Agent.
+   * The content security moderation agent.
    * 
    * @param request - MultiModalAgentSSERequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -853,10 +853,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously moderates multimodal content through the Agent API.
+   * Detects content synchronously by using the multimodal agent API.
    * 
    * @remarks
-   * The content moderation Agent.
+   * The content security moderation agent.
    * 
    * @param request - MultiModalAgentSSERequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -895,10 +895,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously moderates multimodal content through the Agent API.
+   * Detects content synchronously by using the multimodal agent API.
    * 
    * @remarks
-   * The content moderation Agent.
+   * The content security moderation agent.
    * 
    * @param request - MultiModalAgentSSERequest
    * @returns MultiModalAgentSSEResponse
@@ -909,7 +909,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * API for synchronous detection
+   * Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @param request - MultiModalGuardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -944,7 +944,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * API for synchronous detection
+   * Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @param request - MultiModalGuardRequest
    * @returns MultiModalGuardResponse
@@ -955,10 +955,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.
+   * Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @remarks
-   * If an API is subject to billing, add the following sentence in bold: "Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product." The word "pricing" must be a hyperlink to https\\://www\\.aliyun.com/price/product#/ecs/detail.
+   * If the API operation involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this operation.**" as the first sentence.
    * 
    * @param request - MultiModalGuardAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -993,10 +993,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * An asynchronous multimodal AI safety guardrail API for audio and video. It provides comprehensive detection of non-compliant content, sensitive content, prompt injection attacks, malicious files, and malicious URLs.
+   * Performs multimodal asynchronous detection for AI security guardrails. It supports audio and video modalities and provides comprehensive detection capabilities, including content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @remarks
-   * If an API is subject to billing, add the following sentence in bold: "Before using this API, ensure that you fully understand the billing methods and pricing of the XXX product." The word "pricing" must be a hyperlink to https\\://www\\.aliyun.com/price/product#/ecs/detail.
+   * If the API operation involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this operation.**" as the first sentence.
    * 
    * @param request - MultiModalGuardAsyncRequest
    * @returns MultiModalGuardAsyncResponse
@@ -1007,10 +1007,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.
+   * Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.
    * 
    * @remarks
-   * If the API operation involves fees, add the bold text "**Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.**" as the first sentence. Make "pricing" a hyperlink to https://www.aliyun.com/price/product#/ecs/detail.
+   * If the API involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this API operation.**" as the first sentence.
    * 
    * @param request - MultiModalGuardAsyncResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1045,10 +1045,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asynchronous moderation results of the AI security guardrail for multimodal content, including audio and video modalities.
+   * Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.
    * 
    * @remarks
-   * If the API operation involves fees, add the bold text "**Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API operation.**" as the first sentence. Make "pricing" a hyperlink to https://www.aliyun.com/price/product#/ecs/detail.
+   * If the API involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this API operation.**" as the first sentence.
    * 
    * @param request - MultiModalGuardAsyncResultRequest
    * @returns MultiModalGuardAsyncResultResponse
@@ -1059,7 +1059,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs synchronous multimodal content moderation. Supports image base64 strings.
+   * Detects multimodal content synchronously and supports Base64-encoded image strings.
    * 
    * @param request - MultiModalGuardForBase64Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1104,7 +1104,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs synchronous multimodal content moderation. Supports image base64 strings.
+   * Detects multimodal content synchronously and supports Base64-encoded image strings.
    * 
    * @param request - MultiModalGuardForBase64Request
    * @returns MultiModalGuardForBase64Response
@@ -1115,7 +1115,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.
+   * Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @param request - MultiModalGuardWsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1149,7 +1149,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a WebSocket-based multimodal detection API for AI safety guardrails. This API supports content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, malicious URL detection, and other comprehensive detection capabilities.
+   * Provides a multimodal detection API for AI security guardrails over the WebSocket protocol, offering comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
    * 
    * @param request - MultiModalGuardWsRequest
    * @returns MultiModalGuardWsResponse
@@ -1160,12 +1160,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Multimodal-Asynchronous Detection
+   * Performs asynchronous multimodal detection.
    * 
    * @remarks
-   * The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.
-   * - After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.
-   * - If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.
+   * The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.
+   * - After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.
+   * - If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.
    * 
    * @param request - MultimodalAsyncModerationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1200,12 +1200,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Multimodal-Asynchronous Detection
+   * Performs asynchronous multimodal detection.
    * 
    * @remarks
-   * The asynchronous URL moderation service supports two billing methods: pay-as-you-go and resource plan usage.
-   * - After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. No charges apply if you do not invoke the service.
-   * - If your moderation volume is large or your moderation needs are relatively stable, purchase a resource plan in advance. Larger resource plans offer greater discounts. You can stack multiple resource plans.
+   * The asynchronous URL detection service supports two billing methods: pay-as-you-go and resource plans.
+   * - After you activate the enhanced text moderation service, the default billing method is pay-as-you-go. You are billed daily based on actual usage. You are not charged if you do not call the service.
+   * - If you have a large moderation volume or relatively fixed moderation requirements, purchase resource plans in advance. Larger resource plan specifications provide greater discounts. You can purchase and use multiple resource plans.
    * 
    * @param request - MultimodalAsyncModerationRequest
    * @returns MultimodalAsyncModerationResponse
@@ -1216,10 +1216,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.
+   * Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.
    * 
    * @remarks
-   * Before you use this operation, review the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) for Text Moderation Plus.
+   * Before calling this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) of Text Moderation Enhanced Edition.
    * 
    * @param request - TextModerationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1254,10 +1254,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This service uses dynamic policies and models to defend against adversarial content. It provides moderation services for various business scenarios and detects different types of violations.
+   * Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.
    * 
    * @remarks
-   * Before you use this operation, review the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) for Text Moderation Plus.
+   * Before calling this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) of Text Moderation Enhanced Edition.
    * 
    * @param request - TextModerationRequest
    * @returns TextModerationResponse
@@ -1268,10 +1268,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.
+   * Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.
    * 
    * @remarks
-   * Before you use this API, [activate AI Guardrails Pro](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and make sure that you understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) for Text Moderation Plus.
+   * Before you call this operation, make sure that you have [activated the enhanced Content Moderation service](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) of the PLUS edition of the enhanced text moderation service.
    * 
    * @param request - TextModerationPlusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1306,10 +1306,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Text Moderation Plus is an upgraded service that moderates the input instructions and generated text of large language models (LLMs). This service can retrieve standard answers for specific input instructions and lets you enable or disable moderation labels.
+   * Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.
    * 
    * @remarks
-   * Before you use this API, [activate AI Guardrails Pro](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and make sure that you understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) for Text Moderation Plus.
+   * Before you call this operation, make sure that you have [activated the enhanced Content Moderation service](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) of the PLUS edition of the enhanced text moderation service.
    * 
    * @param request - TextModerationPlusRequest
    * @returns TextModerationPlusResponse
@@ -1480,10 +1480,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the task result of a video moderation node from the enhanced video moderation service.
+   * Queries the task result of the video moderation node in Video Moderation Enhanced Edition.
    * 
    * @remarks
-   * This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.
+   * This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.
    * 
    * @param request - VideoModerationResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1518,10 +1518,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the task result of a video moderation node from the enhanced video moderation service.
+   * Queries the task result of the video moderation node in Video Moderation Enhanced Edition.
    * 
    * @remarks
-   * This operation is not billed. Set the polling interval to 30 seconds (query results 30 seconds after submitting the asynchronous detection task). The maximum query window is 24 hours. After 24 hours, results are automatically deleted.
+   * This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.
    * 
    * @param request - VideoModerationResultRequest
    * @returns VideoModerationResultResponse
@@ -1624,7 +1624,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the detection results for enhanced voice moderation.
+   * Retrieves the detection results of the enhanced audio moderation.
    * 
    * @param request - VoiceModerationResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1659,7 +1659,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the detection results for enhanced voice moderation.
+   * Retrieves the detection results of the enhanced audio moderation.
    * 
    * @param request - VoiceModerationResultRequest
    * @returns VoiceModerationResultResponse

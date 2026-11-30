@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class MultimodalAsyncModerationRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of moderation service. Valid values:
-   * 
-   * - post_text_image_detection: multimodal moderation for post text and images
-   * 
-   * - profile_text_image_detection: multimodal moderation for profile picture and nickname
+   * The type of the moderation service. Valid values:
+   * - post_text_image_detection: multimodal detection for text and images in posts
+   * - profile_text_image_detection: multimodal detection for text and images in profile pictures and nicknames
    * 
    * @example
    * post_text_image_detection
@@ -17,7 +15,7 @@ export class MultimodalAsyncModerationRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The parameter set required by the moderation service. This value must be a JSON string.
+   * The parameter set required for the moderation service, in JSON string format.
    * 
    * @example
    * {"mainData":{"mainContent":"testMainContent","mainTitle":"testMainTitle","mainImages":[{"imageUrl":"https://xxxx.com/001.jpg"}]}}

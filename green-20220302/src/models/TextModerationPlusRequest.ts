@@ -13,10 +13,12 @@ export class TextModerationPlusRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The set of parameters required for the moderation service. The value must be a JSON string.
+   * The parameter set required for the moderation service. The value is a JSON string.
    * 
    * @example
-   * {"content":"Test content"}
+   * {
+   *         "content": "Test content"
+   *     }
    */
   serviceParameters?: string;
   static names(): { [key: string]: string } {

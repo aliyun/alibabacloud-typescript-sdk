@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the whiteboard application. To obtain the whiteboard application ID, see [CreateApp](https://help.aliyun.com/document_detail/204234.html).
+   * The unique identifier of the whiteboard application. To obtain the whiteboard application ID, refer to [CreateApp](https://help.aliyun.com/document_detail/204234.html). This parameter is actually required. If it is not provided, the API returns a 408 error: no permission(service is invalid:null).
    * 
    * @example
    * txt_check_agent_01
@@ -13,7 +13,7 @@ export class MultiModalAgentRequest extends $dara.Model {
   appID?: string;
   /**
    * @remarks
-   * The parameter set required by the moderation service. taskId specifies the taskId of the detection task to query. Only one taskId can be specified per request.
+   * The parameter set required by the moderation service. The taskId parameter specifies the ID of the detection task to query. You can specify only one taskId at a time.
    * 
    * @example
    * {"content":"Test text","dataId":"img1234567"}

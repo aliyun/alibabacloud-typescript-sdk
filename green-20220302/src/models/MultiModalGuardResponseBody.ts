@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalGuardResponseBodyDataDetailResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+   * The confidence score, ranging from 0 to 100, rounded to two decimal places.
    * 
    * @example
    * 100
@@ -13,15 +13,15 @@ export class MultiModalGuardResponseBodyDataDetailResult extends $dara.Model {
   confidence?: number;
   /**
    * @remarks
-   * The description of the label.
+   * The label description.
    * 
    * @example
-   * 疑似违禁行为
+   * Suspected prohibited behavior
    */
   description?: string;
   /**
    * @remarks
-   * The extended information about the detection results.
+   * The extended information of the detection results.
    * 
    * @example
    * {}
@@ -37,7 +37,11 @@ export class MultiModalGuardResponseBodyDataDetailResult extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The risk level.
+   * The risk level. Valid values:
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+   * - medium: Medium risk.
+   * - low: Low risk.
+   * - none: No risk detected.
    * 
    * @example
    * none
@@ -75,7 +79,11 @@ export class MultiModalGuardResponseBodyDataDetailResult extends $dara.Model {
 export class MultiModalGuardResponseBodyDataDetail extends $dara.Model {
   /**
    * @remarks
-   * The risk level.
+   * The risk level. Valid values:
+   * - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+   * - medium: Medium risk.
+   * - low: Low risk.
+   * - none: No risk detected.
    * 
    * @example
    * none
@@ -88,7 +96,12 @@ export class MultiModalGuardResponseBodyDataDetail extends $dara.Model {
   result?: MultiModalGuardResponseBodyDataDetailResult[];
   /**
    * @remarks
-   * The moderation suggestion. Valid values: -**block**: The content is non-compliant. -**pass**: The content is compliant.
+   * The moderation suggestion. Valid values:
+   * 
+   * - block: Block the content.
+   * - pass: Allow the content.
+   * - watch: Monitor the content.
+   * - mask: Mask the content.
    * 
    * @example
    * pass
@@ -96,7 +109,15 @@ export class MultiModalGuardResponseBodyDataDetail extends $dara.Model {
   suggestion?: string;
   /**
    * @remarks
-   * The type.
+   * The detection type. Valid values:
+   * - contentModeration: content compliance detection.
+   * - promptAttack: prompt attack detection.
+   * - sensitiveData: sensitive content detection.
+   * - modelHallucination: model hallucination.
+   * - maliciousFile: malicious file detection.
+   * - maliciousUrl: malicious URL detection.
+   * - waterMark: digital watermark identifier.
+   * - customLabel: custom detection agent.
    * 
    * @example
    * contentModeration
@@ -135,7 +156,7 @@ export class MultiModalGuardResponseBodyDataDetail extends $dara.Model {
 export class MultiModalGuardResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The data ID of the detection object.
+   * The data ID of the detected object.
    * 
    * @example
    * data1234
@@ -148,7 +169,12 @@ export class MultiModalGuardResponseBodyData extends $dara.Model {
   detail?: MultiModalGuardResponseBodyDataDetail[];
   /**
    * @remarks
-   * The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.
+   * The moderation suggestion. Valid values:
+   * 
+   * - block: Block the content.
+   * - pass: Allow the content.
+   * - watch: Monitor the content.
+   * - mask: Mask the content.
    * 
    * @example
    * pass
