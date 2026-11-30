@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSchedulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the channel.
+   * The channel name.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListSchedulesRequest extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListSchedulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The time window of the program schedule.
+   * The duration of the schedule window.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAllPublicMediaTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The business type of the media asset.
+   * The media asset business type.
    * 
    * @example
    * "sticker"

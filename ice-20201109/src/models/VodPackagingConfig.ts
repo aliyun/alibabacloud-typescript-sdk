@@ -8,6 +8,9 @@ export class VodPackagingConfigDrmProvider extends $dara.Model {
    * The encryption algorithm. Valid values:
    * - AES_128
    * - SAMPLE_AES
+   * 
+   * @example
+   * AES_128
    */
   encryptionMethod?: string;
   /**
@@ -72,11 +75,17 @@ export class VodPackagingConfigStreamSelection extends $dara.Model {
   /**
    * @remarks
    * The maximum video stream bitrate in bps.
+   * 
+   * @example
+   * 1000000000
    */
   maxVideoBitsPerSecond?: number;
   /**
    * @remarks
    * The minimum video stream bitrate in bps.
+   * 
+   * @example
+   * 100000
    */
   minVideoBitsPerSecond?: number;
   /**
@@ -85,6 +94,9 @@ export class VodPackagingConfigStreamSelection extends $dara.Model {
    * - ORIGINAL: Keeps the input sequence number.
    * - VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.
    * - VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.
+   * 
+   * @example
+   * ORIGINAL
    */
   streamOrder?: string;
   static names(): { [key: string]: string } {
@@ -121,6 +133,9 @@ export class VodPackagingConfig extends $dara.Model {
   /**
    * @remarks
    * The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.
+   * 
+   * @example
+   * index
    */
   manifestName?: string;
   /**

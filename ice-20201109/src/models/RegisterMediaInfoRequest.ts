@@ -71,7 +71,7 @@ export class RegisterMediaInfoRequest extends $dara.Model {
    * 
    * - VOD media asset:
    * 
-   * vod://\\*\\*\\*20b48fb04483915d4f2cd8ac****
+   * vod://\*\*\*20b48fb04483915d4f2cd8ac****
    * 
    * This parameter is required.
    * 

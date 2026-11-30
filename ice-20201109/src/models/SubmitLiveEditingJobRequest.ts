@@ -12,7 +12,7 @@ export class SubmitLiveEditingJobRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"StartTime\\": \\" 2021-06-21T08:01:00Z\\",  \\"EndTime\\": \\" 2021-06-21T08:03:00Z\\" ,  "AppName": "app", "DomainName": "domain.com", "StreamName": "stream"},  {\\"StartTime\\": \\" 2021-06-21T08:05:00Z\\",  \\"EndTime\\": \\" 2021-06-21T08:09:00Z\\" }]
+   * [{\"StartTime\": \" 2021-06-21T08:01:00Z\",  \"EndTime\": \" 2021-06-21T08:03:00Z\" ,  "AppName": "app", "DomainName": "domain.com", "StreamName": "stream"},  {\"StartTime\": \" 2021-06-21T08:05:00Z\",  \"EndTime\": \" 2021-06-21T08:09:00Z\" }]
    */
   clips?: string;
   /**

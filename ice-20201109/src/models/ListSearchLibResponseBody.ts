@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListSearchLibResponseBodySearchLibInfoListIndexInfo extends $dara.Model {
   /**
    * @remarks
-   * The readiness status of the index. Valid values:
-   * 
-   * - Initializing: The index is being initialized.
-   * 
-   * - Normal: The index is ready.
-   * 
-   * - Fail: The index failed to be created.
+   * The index readiness status. Valid values:
+   * - Initializing: Active.
+   * - Normal: Inactive.
+   * - Fail: Failed.
    * 
    * @example
    * Normal
@@ -19,13 +16,9 @@ export class ListSearchLibResponseBodySearchLibInfoListIndexInfo extends $dara.M
   indexReadiness?: string;
   /**
    * @remarks
-   * The index status.
-   * 
-   * Default value: Active. Valid values:
-   * 
-   * - Active: The index is active.
-   * 
-   * - Deactive: The index is inactive.
+   * The index status. Default value: Active. Valid values:
+   * - Active: Active.
+   * - Deactive: Inactive.
    * 
    * @example
    * Active
@@ -34,12 +27,9 @@ export class ListSearchLibResponseBodySearchLibInfoListIndexInfo extends $dara.M
   /**
    * @remarks
    * The index type. Valid values:
-   * 
-   * - mm: Large language model (LLM).
-   * 
-   * - face: Face recognition.
-   * 
-   * - aiLabel: Smart tagging.
+   * - mm: Large model.
+   * - face: Face.
+   * - aiLabel: Intelligent tag.
    * 
    * @example
    * face
@@ -86,7 +76,7 @@ export class ListSearchLibResponseBodySearchLibInfoList extends $dara.Model {
   searchLibConfig?: string;
   /**
    * @remarks
-   * The search library.
+   * The search library name.
    * 
    * @example
    * faceSearchLib
@@ -94,7 +84,10 @@ export class ListSearchLibResponseBodySearchLibInfoList extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * The status of the search library.
+   * The status. Valid values:
+   * - normal: Normal.
+   * - deleting: Deleting.
+   * - deleteFail: Deletion failed.
    * 
    * @example
    * normal
@@ -133,7 +126,7 @@ export class ListSearchLibResponseBodySearchLibInfoList extends $dara.Model {
 export class ListSearchLibResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The return code.
    * 
    * @example
    * 200
@@ -149,12 +142,12 @@ export class ListSearchLibResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Search library information.
+   * The list of search library information.
    */
   searchLibInfoList?: ListSearchLibResponseBodySearchLibInfoList[];
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -162,7 +155,7 @@ export class ListSearchLibResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 8

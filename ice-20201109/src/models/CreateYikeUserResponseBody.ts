@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateYikeUserResponseBodyUserInfo extends $dara.Model {
   /**
    * @remarks
-   * The user\\"s nickname.
+   * The user\"s nickname.
    * 
    * @example
    * nick

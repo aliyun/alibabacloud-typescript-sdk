@@ -13,7 +13,7 @@ export class DeleteMediaConnectFlowOutputResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The call description.
+   * The description of the API call.
    * 
    * @example
    * OK
@@ -21,7 +21,7 @@ export class DeleteMediaConnectFlowOutputResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DF73E08E-F807-50F5-A2BD-B76391EAE8FF
@@ -29,7 +29,7 @@ export class DeleteMediaConnectFlowOutputResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned error code. A value of 0 indicates the call is successful.
+   * The returned error code. A value of 0 indicates success.
    * 
    * @example
    * 0

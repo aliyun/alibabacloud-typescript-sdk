@@ -13,7 +13,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   cidrs?: string;
   /**
    * @remarks
-   * The flow ID.
+   * The instance ID of the flow.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The output name.
+   * The name of the output.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   outputName?: string;
   /**
    * @remarks
-   * The output URL. You can modify this parameter only when the output type is RTMP-PUSH or SRT-Caller.
+   * The output URL. You can modify this parameter when the output type is RTMP-PUSH or SRT-Caller.
    * 
    * @example
    * rtmp://push.test.alivecdn.com/live/alitest
@@ -41,7 +41,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   outputToUrl?: string;
   /**
    * @remarks
-   * The maximum number of viewers.
+   * The maximum number of concurrent viewers.
    * 
    * @example
    * 5
@@ -49,7 +49,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   playerLimit?: string;
   /**
    * @remarks
-   * The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 1000
@@ -57,7 +57,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   srtLatency?: string;
   /**
    * @remarks
-   * The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * FICUBPX4Q77DYHRF
@@ -65,7 +65,7 @@ export class UpdateMediaConnectFlowOutputRequest extends $dara.Model {
   srtPassphrase?: string;
   /**
    * @remarks
-   * The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 32

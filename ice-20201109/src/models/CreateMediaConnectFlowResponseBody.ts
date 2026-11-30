@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMediaConnectFlowResponseBodyContent extends $dara.Model {
   /**
    * @remarks
-   * The flow ID.
+   * The flow instance ID.
    * 
    * @example
    * 34900dc6-90ec-4968-af3c-fcd87f231a5f
@@ -40,7 +40,7 @@ export class CreateMediaConnectFlowResponseBody extends $dara.Model {
   content?: CreateMediaConnectFlowResponseBodyContent;
   /**
    * @remarks
-   * The returned message.
+   * The description returned in the response.
    * 
    * @example
    * OK
@@ -48,7 +48,7 @@ export class CreateMediaConnectFlowResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 86D92F9D-65E8-58A2-85D1-9DEEECC172E8
@@ -56,7 +56,7 @@ export class CreateMediaConnectFlowResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned error code. A value of 0 indicates the call is successful.
+   * The error code returned. A value of 0 indicates success.
    * 
    * @example
    * 0

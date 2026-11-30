@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStreamTagListRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The end time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2017-12-22T08:00:00Z
@@ -13,7 +13,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the media asset.
+   * The media asset ID.
    * 
    * @example
    * ******b48fb04483915d4f2cd8******
@@ -29,7 +29,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results.
+   * The token for the next query.
    * 
    * @example
    * ****73f33c91-d59383e8280b****
@@ -37,7 +37,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number for paging in the paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 50. Default value: 10.
    * 
    * @example
    * 10
@@ -53,7 +53,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the search library.
+   * The search library.
    * 
    * @example
    * Stream_xxx
@@ -61,11 +61,10 @@ export class GetStreamTagListRequest extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * The sorting order for the results. Valid values:
-   * 
-   * - StartTime:Desc (default): Sort by creation time in descending order.
-   * 
-   * - StartTime:Asc: Sort by creation time in ascending order.
+   * The sorting method for query results. Valid values:
+   * - StartTime:Desc: Sorts the results by creation time in descending order.
+   * - StartTime:Asc: Sorts the results by creation time in ascending order.
+   * Default value: StartTime:Desc.
    * 
    * @example
    * StartTime:Asc
@@ -73,7 +72,7 @@ export class GetStreamTagListRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The start of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The start time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2025-04-23T02:26:00Z

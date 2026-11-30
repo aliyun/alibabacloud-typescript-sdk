@@ -6,7 +6,7 @@ import { ChannelAssemblyScheduleData } from "./ChannelAssemblyScheduleData";
 export class ListSchedulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class ListSchedulesResponseBody extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. Valid values: 1 to 100.
+   * The number of entries per page. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 10
@@ -22,12 +22,12 @@ export class ListSchedulesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The program schedule.
+   * The program schedules.
    */
   programs?: ChannelAssemblyScheduleData[];
   /**
    * @remarks
-   * **Request ID**
+   * **The request ID.**
    * 
    * @example
    * xxx-xxxx-xxxxx-xxxx
@@ -35,7 +35,7 @@ export class ListSchedulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries that meet the request conditions.
    * 
    * @example
    * 5

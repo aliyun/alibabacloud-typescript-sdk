@@ -29,7 +29,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
   codec?: string;
   /**
    * @remarks
-   * The encoding profile.
+   * The codec profile.
    * 
    * @example
    * aac_low
@@ -83,7 +83,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
   bitrate?: string;
   /**
    * @remarks
-   * The encoding format.
+   * The video codec.
    * 
    * @example
    * 264
@@ -107,7 +107,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
   gop?: string;
   /**
    * @remarks
-   * The video resolution height.
+   * The video height.
    * 
    * @example
    * 1280
@@ -115,7 +115,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
   height?: string;
   /**
    * @remarks
-   * The encoding profile.
+   * The codec profile.
    * 
    * @example
    * 3
@@ -123,7 +123,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
   profile?: string;
   /**
    * @remarks
-   * The video resolution width.
+   * The video width.
    * 
    * @example
    * 720
@@ -205,7 +205,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateCo
 export class ListLiveTranscodeTemplatesResponseBodyTemplateContentList extends $dara.Model {
   /**
    * @remarks
-   * The template category.
+   * The category of the template.
    * 
    * @example
    * system
@@ -213,7 +213,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentList extends $
   category?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
    * 
    * @example
    * 2022-07-20T03:26:36Z
@@ -221,7 +221,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentList extends $
   createTime?: string;
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * my_template
@@ -234,7 +234,7 @@ export class ListLiveTranscodeTemplatesResponseBodyTemplateContentList extends $
   templateConfig?: ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfig;
   /**
    * @remarks
-   * The template ID.
+   * The ID of the template.
    * 
    * @example
    * 9b1571b513cb44f7a1ba6ae561ff46f7

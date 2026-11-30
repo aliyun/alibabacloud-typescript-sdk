@@ -7,7 +7,7 @@ import { AIAgentTemplateConfig } from "./AiagentTemplateConfig";
 export class GenerateAIAgentCallRequestChatSyncConfig extends $dara.Model {
   /**
    * @remarks
-   * The agent ID for IM.
+   * The ID of the IM agent.
    * 
    * @example
    * ******005e4f309379701645f4****
@@ -59,7 +59,7 @@ export class GenerateAIAgentCallRequest extends $dara.Model {
    * @remarks
    * The agent template configurations. The specified configurations are merged and updated with the agent template configurations in the console. If you do not specify this parameter, the default configurations of the agent in the console are used.
    * 
-   * > Compatibility rules for TemplateConfig: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.
+   * > Compatibility rules for TemplateConfig: The fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.
    */
   agentConfig?: AIAgentConfig;
   /**
@@ -69,7 +69,7 @@ export class GenerateAIAgentCallRequest extends $dara.Model {
   chatSyncConfig?: GenerateAIAgentCallRequestChatSyncConfig;
   /**
    * @remarks
-   * Optional. The expiration time of the token, in seconds. Default value: 3600. Valid values: 0 to 604800.
+   * Optional. The expiration time of the token. Unit: seconds. Default value: 3600. Valid values: 0 to 604800.
    * 
    * @example
    * 3600
@@ -89,7 +89,7 @@ export class GenerateAIAgentCallRequest extends $dara.Model {
    * 
    * - If you do not specify this parameter, the default configurations of the agent in the console are used.
    * 
-   * > Agent template configurations. **[Deprecated]** For more information, see the AgentConfig parameter.
+   * > The agent template configurations. **[Deprecated]** This parameter is deprecated. For more information, see the AgentConfig parameter.
    * 
    * @deprecated
    */

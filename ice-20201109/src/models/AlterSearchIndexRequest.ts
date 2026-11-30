@@ -15,8 +15,8 @@ export class AlterSearchIndexRequest extends $dara.Model {
   /**
    * @remarks
    * The index status. Default value: Active. Valid values:
-   * - Active: Activated.
-   * - Deactive: Deactivated.
+   * - Active: Active.
+   * - Deactive: Inactive.
    * 
    * >Notice:  You must specify either the IndexStatus or IndexConfig parameter.
    * 
@@ -27,7 +27,7 @@ export class AlterSearchIndexRequest extends $dara.Model {
   /**
    * @remarks
    * The index type. Valid values:
-   * - mm: Large model.
+   * - mm: Foundation model.
    * - face: Face.
    * - aiLabel: Intelligent tag.
    * 
@@ -41,8 +41,8 @@ export class AlterSearchIndexRequest extends $dara.Model {
    * @remarks
    * The name of the search library.
    * 
-   * - If you do not specify the search library name, the search index is created in the default search library of IMS. Default value: ims-default-search-lib.
-   * - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query existing search library information.
+   * - If you do not specify the search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.
+   * - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query information about existing search libraries.
    * 
    * @example
    * test1

@@ -75,7 +75,7 @@ export class SearchEditingProjectResponseBodyProjectList extends $dara.Model {
    * The error message returned when the production of the cloud editing project fails.
    * 
    * @example
-   * "EventTime":"2021-08-12T10:04:15Z","ErrorCode":"InvalidParameter","ErrorMessage":"The specified parameter \\"LiveStreamConfig\\" is not valid. specified parameter example is not valid.
+   * "EventTime":"2021-08-12T10:04:15Z","ErrorCode":"InvalidParameter","ErrorMessage":"The specified parameter \"LiveStreamConfig\" is not valid. specified parameter example is not valid.
    */
   errorMessage?: string;
   /**

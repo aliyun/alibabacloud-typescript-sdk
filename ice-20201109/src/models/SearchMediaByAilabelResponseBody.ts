@@ -55,7 +55,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrenc
 export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences extends $dara.Model {
   /**
    * @remarks
-   * The segment ID.
+   * The clip ID.
    * 
    * @example
    * 158730355E4B82257D8AA1583A58****
@@ -87,7 +87,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrenc
   finegrainName?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -119,7 +119,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrenc
   tableBatchSeqId?: string;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -215,7 +215,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo extends 
   labelType?: string;
   /**
    * @remarks
-   * The segment information.
+   * The clip information.
    */
   occurrences?: SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences[];
   /**
@@ -265,7 +265,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo extends 
 export class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends $dara.Model {
   /**
    * @remarks
-   * The segment ID.
+   * The clip ID.
    * 
    * @example
    * 5FE19530C7A422197535FE74F5DB****
@@ -281,7 +281,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends $dar
   content?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -289,7 +289,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends $dar
   from?: number;
   /**
    * @remarks
-   * The segment timestamp.
+   * The timestamp of the clip.
    * 
    * @example
    * 1.4
@@ -297,7 +297,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends $dar
   timestamp?: number;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -335,7 +335,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends $dar
 export class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends $dara.Model {
   /**
    * @remarks
-   * The segment ID.
+   * The clip ID.
    * 
    * @example
    * 5FE19530C7A422197535FE74F5DB****
@@ -351,7 +351,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends $dar
   content?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -359,7 +359,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends $dar
   from?: number;
   /**
    * @remarks
-   * The segment timestamp.
+   * The timestamp of the clip.
    * 
    * @example
    * 1.4
@@ -367,7 +367,7 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends $dar
   timestamp?: number;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -405,17 +405,17 @@ export class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends $dar
 export class SearchMediaByAILabelResponseBodyMediaListAiData extends $dara.Model {
   /**
    * @remarks
-   * The AI label information list.
+   * The list of AI label information.
    */
   aiLabelInfo?: SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo[];
   /**
    * @remarks
-   * The speech information list.
+   * The list of speech information.
    */
   asrInfo?: SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo[];
   /**
    * @remarks
-   * The subtitle information list.
+   * The list of subtitle information.
    */
   ocrInfo?: SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo[];
   static names(): { [key: string]: string } {
@@ -545,7 +545,7 @@ export class SearchMediaByAILabelResponseBodyMediaList extends $dara.Model {
   storageLocation?: string;
   /**
    * @remarks
-   * The tag list.
+   * The list of tags.
    * 
    * @example
    * Tag1, Tag2
@@ -623,7 +623,7 @@ export class SearchMediaByAILabelResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collection of matched media assets.
+   * The matched media assets.
    */
   mediaList?: SearchMediaByAILabelResponseBodyMediaList[];
   /**

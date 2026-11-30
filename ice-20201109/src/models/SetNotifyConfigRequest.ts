@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetNotifyConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AI Agent.
+   * The agent ID.
    * 
    * This parameter is required.
    * 
@@ -13,19 +13,36 @@ export class SetNotifyConfigRequest extends $dara.Model {
    * 39f8e0bc005e4f309379701645f4****
    */
   AIAgentId?: string;
+  /**
+   * @remarks
+   * Required when custom OSS recording is enabled. The Object Storage Service (OSS) output directory prefix for sentence-level audio recording, in the format of `oss://<bucket>/<prefix>/`. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.
+   * 
+   * @example
+   * oss://example-bucket/ai-agent-recordings/
+   */
   audioOssPath?: string;
   /**
    * @remarks
-   * The callback URL for receiving event notifications. This is not set by default.
+   * The URL for receiving callback notifications. By default, this parameter is not specified.
    * 
    * @example
    * http://customer.com/callback
    */
   callbackUrl?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable user OSS output for sentence-level audio recording. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
+   * When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.
+   * 
+   * @example
+   * true
+   */
   enableAudioRecording?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable event notifications.
+   * Specifies whether to enable or disable event callbacks.
    * 
    * This parameter is required.
    * 
@@ -35,13 +52,11 @@ export class SetNotifyConfigRequest extends $dara.Model {
   enableNotify?: boolean;
   /**
    * @remarks
-   * The event types. If you do not specify this parameter, all event types are subscribed to by default. Valid values:
-   * 
-   * - agent_start
-   * 
-   * - agent_stop
-   * 
-   * - error
+   * The event types. If you do not specify this parameter, all event types are selected. Valid values:
+   * - agent_start: The agent is ready.
+   * - agent_stop: The agent is stopped.
+   * - error: A task error occurs.
+   * - session_start: The session is ready.
    * 
    * @example
    * agent_start,agent_stop,error
@@ -49,7 +64,7 @@ export class SetNotifyConfigRequest extends $dara.Model {
   eventTypes?: string;
   /**
    * @remarks
-   * An authentication token for event callbacks. The service includes this token in the `Authorization` header of each callback request.
+   * The authentication token for callbacks. This token is included in the Authorization header of the callback request. By default, this parameter is not specified.
    * 
    * @example
    * eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx

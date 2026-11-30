@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchIndexJobRerunRequest extends $dara.Model {
   /**
    * @remarks
-   * The media asset IDs. Separate multiple IDs with commas (,).
+   * The media asset IDs. Separate multiple IDs with commas.
    * 
    * This parameter is required.
    * 
@@ -31,10 +31,10 @@ export class SearchIndexJobRerunRequest extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * The task type. Separate multiple types with commas (,). Valid values:
-   * - aiLabel: intelligent tagging.
-   * - face: face recognition.
-   * - mm: foundation model.
+   * The task types. Separate multiple types with commas. Valid values:
+   * - aiLabel: Intelligent tagging.
+   * - face: Face.
+   * - mm: Large model.
    * 
    * @example
    * aiLabel,face,mm

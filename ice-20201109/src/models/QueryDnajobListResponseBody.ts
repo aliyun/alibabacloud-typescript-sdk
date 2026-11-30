@@ -118,7 +118,7 @@ export class QueryDNAJobListResponseBodyJobList extends $dara.Model {
    * The error message returned for the job execution.
    * 
    * @example
-   * "The resource operated \\"a887d0b***d805ef6f7f6786302\\" cannot be found"
+   * "The resource operated \"a887d0b***d805ef6f7f6786302\" cannot be found"
    */
   message?: string;
   /**

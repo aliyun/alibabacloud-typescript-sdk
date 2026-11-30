@@ -15,17 +15,17 @@ export class AIAgentTemplateConfigAvatarChat3DLlmHistory extends $dara.Model {
    * @remarks
    * The role of the conversation participant. Valid values:
    * 
-   * - user: User
+   * - user: User.
    * 
-   * - assistant: Assistant
+   * - assistant: Assistant.
    * 
-   * - system: System
+   * - system: System.
    * 
-   * - function: Function
+   * - function: Function.
    * 
-   * - plugin: Plug-in
+   * - plugin: Plug-in.
    * 
-   * - tool: Tool
+   * - tool: Tool.
    * 
    * @example
    * user
@@ -57,17 +57,18 @@ export class AIAgentTemplateConfigAvatarChat3DLlmHistory extends $dara.Model {
 export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   /**
    * @remarks
-   * The list of hotwords for ASR. The hotword list supports a maximum of 128 words.
+   * The ASR hot word list. The hot word list supports a maximum of 128 words.
    */
   asrHotWords?: string[];
   /**
    * @remarks
-   * The language ID for automatic speech recognition (ASR). Valid values:
-   * - zh_mandarin: Chinese
-   * - en: English
-   * - zh_en: Chinese and English mixed
-   * - es: Spanish
-   * - jp: Japanese
+   * The ASR language ID.
+   * Valid values:
+   * - zh_mandarin: Chinese.
+   * - en: English.
+   * - zh_en: Mixed Chinese and English.
+   * - es: Spanish.
+   * - jp: Japanese.
    * 
    * @example
    * zh_mandarin
@@ -75,7 +76,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   asrLanguageId?: string;
   /**
    * @remarks
-   * The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
+   * The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
    * 
    * @example
    * 400
@@ -97,6 +98,13 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
    * {}
    */
   bailianAppParams?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+   * 
+   * @example
+   * true
+   */
   charBreak?: boolean;
   /**
    * @remarks
@@ -126,7 +134,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
    * @remarks
    * Specifies whether to enable graceful shutdown. Default value: false.
    * 
-   * - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.
+   * - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
    * 
    * @example
    * false
@@ -134,7 +142,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   gracefulShutdown?: boolean;
   /**
    * @remarks
-   * The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.
+   * The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
    * 
    * @example
    * Good morning, my friend!
@@ -147,12 +155,12 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   interruptWords?: string[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
    */
   llmHistory?: AIAgentTemplateConfigAvatarChat3DLlmHistory[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
    * 
    * @example
    * 10
@@ -168,7 +176,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   llmSystemPrompt?: string;
   /**
    * @remarks
-   * The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.
+   * The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
    * 
    * @example
    * 600
@@ -202,9 +210,9 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
    * @remarks
    * The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
    * 
-   * - 0: Disables the voice activity detection (VAD) feature.
+   * - 0: Disables the VAD feature.
    * - 1 to 10: A higher value indicates that it is more difficult to interrupt.
-   * - 11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.
+   * - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
    * 
    * @example
    * 0
@@ -212,7 +220,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   vadLevel?: number;
   /**
    * @remarks
-   * The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
+   * The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
    * 
    * @example
    * zhixiaoxia
@@ -233,17 +241,17 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   voiceprintId?: string;
   /**
    * @remarks
-   * The volume of the agent\\"s speech.
+   * The volume of the agent\"s speech.
    * 
-   * - If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.
+   * - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
    * 
    * - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
    * 
    * 1. If volume is set to 0, the output volume is 0.
    *  
-   * 2. If volume is set to 100, the volume is the original volume.
+   * 2. If volume is set to 100, the output volume is the original volume.
    * 
-   * 3. If volume is set to 200, the volume is twice the original volume.
+   * 3. If volume is set to 200, the output volume is twice the original volume.
    * 
    * @example
    * 100
@@ -251,7 +259,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   volume?: number;
   /**
    * @remarks
-   * The user\\"s instruction before the call starts, which is used for the agent to respond immediately after the call starts.
+   * The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
    * 
    * @example
    * How’s the weather today?
@@ -259,7 +267,7 @@ export class AIAgentTemplateConfigAvatarChat3D extends $dara.Model {
   wakeUpQuery?: string;
   /**
    * @remarks
-   * The override parameters for the workflow. Default value: none.
+   * The workflow override parameters. Default value: none.
    * 
    * @example
    * {}
@@ -361,17 +369,17 @@ export class AIAgentTemplateConfigVisionChatLlmHistory extends $dara.Model {
    * @remarks
    * The role of the conversation participant. Valid values:
    * 
-   * - user: User
+   * - user: User.
    * 
-   * - assistant: Assistant
+   * - assistant: Assistant.
    * 
-   * - system: System
+   * - system: System.
    * 
-   * - function: Function
+   * - function: Function.
    * 
-   * - plugin: Plug-in
+   * - plugin: Plug-in.
    * 
-   * - tool: Tool
+   * - tool: Tool.
    * 
    * @example
    * user
@@ -403,17 +411,18 @@ export class AIAgentTemplateConfigVisionChatLlmHistory extends $dara.Model {
 export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   /**
    * @remarks
-   * The list of hotwords for ASR. The hotword list supports a maximum of 128 words.
+   * The ASR hot word list. The hot word list supports a maximum of 128 words.
    */
   asrHotWords?: string[];
   /**
    * @remarks
-   * The language ID for automatic speech recognition (ASR). Valid values:
-   * - zh_mandarin: Chinese
-   * - en: English
-   * - zh_en: Chinese and English mixed
-   * - es: Spanish
-   * - jp: Japanese
+   * The ASR language ID.
+   * Valid values:
+   * - zh_mandarin: Chinese.
+   * - en: English.
+   * - zh_en: Mixed Chinese and English.
+   * - es: Spanish.
+   * - jp: Japanese.
    * 
    * @example
    * zh_mandarin
@@ -421,7 +430,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   asrLanguageId?: string;
   /**
    * @remarks
-   * The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
+   * The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
    * 
    * @example
    * 400
@@ -435,6 +444,13 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
    * {}
    */
   bailianAppParams?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+   * 
+   * @example
+   * true
+   */
   charBreak?: boolean;
   /**
    * @remarks
@@ -464,7 +480,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
    * @remarks
    * Specifies whether to enable graceful shutdown. Default value: false.
    * 
-   * Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.
+   * Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
    * 
    * @example
    * false
@@ -472,7 +488,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   gracefulShutdown?: boolean;
   /**
    * @remarks
-   * The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.
+   * The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
    * 
    * @example
    * Good morning, my friend!
@@ -485,12 +501,12 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   interruptWords?: string[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
    */
   llmHistory?: AIAgentTemplateConfigVisionChatLlmHistory[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
    * 
    * @example
    * 10
@@ -506,7 +522,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   llmSystemPrompt?: string;
   /**
    * @remarks
-   * The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.
+   * The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
    * 
    * @example
    * 600
@@ -540,9 +556,9 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
    * @remarks
    * The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
    * 
-   * - 0: Disables the voice activity detection (VAD) feature.
+   * - 0: Disables the VAD feature.
    * - 1 to 10: A higher value indicates that it is more difficult to interrupt.
-   * - 11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.
+   * - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
    * 
    * @example
    * 0
@@ -550,7 +566,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   vadLevel?: number;
   /**
    * @remarks
-   * The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
+   * The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
    * 
    * @example
    * zhixiaoxia
@@ -571,17 +587,17 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   voiceprintId?: string;
   /**
    * @remarks
-   * The volume of the agent\\"s speech.
+   * The volume of the agent\"s speech.
    * 
-   * If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.
+   * If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
    * 
    * If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
    * 
    * If volume is set to 0, the output volume is 0.
    * 
-   * If volume is set to 100, the volume is the original volume.
+   * If volume is set to 100, the output volume is the original volume.
    * 
-   * If volume is set to 200, the volume is twice the original volume.
+   * If volume is set to 200, the output volume is twice the original volume.
    * 
    * @example
    * 100
@@ -589,7 +605,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   volume?: number;
   /**
    * @remarks
-   * The user\\"s instruction before the call starts, which is used for the agent to respond immediately after the call starts.
+   * The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
    * 
    * @example
    * How’s the weather today?
@@ -597,7 +613,7 @@ export class AIAgentTemplateConfigVisionChat extends $dara.Model {
   wakeUpQuery?: string;
   /**
    * @remarks
-   * The override parameters for the workflow. Default value: none.
+   * The workflow override parameters. Default value: none.
    * 
    * @example
    * {}
@@ -697,16 +713,17 @@ export class AIAgentTemplateConfigVoiceChatLlmHistory extends $dara.Model {
    * @remarks
    * The role of the conversation participant. Valid values:
    * 
-   * - user: user
+   * - user: The user.
    * 
-   * - assistant: assistant
+   * - assistant: The assistant.
    * 
-   * - system: system
-   * - function: function
+   * - system: The system.
    * 
-   * - plugin: plug-in
+   * - function: The function.
    * 
-   * - tool: tool
+   * - plugin: The plug-in.
+   * 
+   * - tool: The tool.
    * 
    * @example
    * user
@@ -738,17 +755,18 @@ export class AIAgentTemplateConfigVoiceChatLlmHistory extends $dara.Model {
 export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   /**
    * @remarks
-   * The list of hotwords for ASR. The hotword list supports a maximum of 128 words.
+   * The ASR hot word list. The hot word list supports a maximum of 128 words.
    */
   asrHotWords?: string[];
   /**
    * @remarks
-   * The language ID for automatic speech recognition (ASR). Valid values:
-   * - zh_mandarin: Chinese
-   * - en: English
-   * - zh_en: Chinese and English mixed
-   * - es: Spanish
-   * - jp: Japanese
+   * The ASR language ID.
+   * Valid values:
+   * - zh_mandarin: Chinese.
+   * - en: English.
+   * - zh_en: Mixed Chinese and English.
+   * - es: Spanish.
+   * - jp: Japanese.
    * 
    * @example
    * zh_mandarin
@@ -756,7 +774,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   asrLanguageId?: string;
   /**
    * @remarks
-   * The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
+   * The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
    * 
    * @example
    * 400
@@ -764,7 +782,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   asrMaxSilence?: number;
   /**
    * @remarks
-   * The URL of the agent avatar for voice calls. Default value: none.
+   * The avatar URL of the agent for voice calls. Default value: none.
    * 
    * @example
    * http://example.com/a.jpg
@@ -772,7 +790,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   avatarUrl?: string;
   /**
    * @remarks
-   * The type of the agent avatar URL. Default value: none.
+   * The type of the avatar URL for the agent. Default value: none.
    * 
    * @example
    * USER
@@ -786,6 +804,13 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
    * {}
    */
   bailianAppParams?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+   * 
+   * @example
+   * true
+   */
   charBreak?: boolean;
   /**
    * @remarks
@@ -815,7 +840,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
    * @remarks
    * Specifies whether to enable graceful shutdown. Default value: false.
    * 
-   * - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.
+   * - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
    * 
    * @example
    * false
@@ -823,7 +848,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   gracefulShutdown?: boolean;
   /**
    * @remarks
-   * The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.
+   * The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
    * 
    * @example
    * Good morning, my friend
@@ -841,7 +866,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   llmHistory?: AIAgentTemplateConfigVoiceChatLlmHistory[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
    * 
    * @example
    * 10
@@ -857,7 +882,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   llmSystemPrompt?: string;
   /**
    * @remarks
-   * The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.
+   * The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
    * 
    * @example
    * 600
@@ -891,9 +916,9 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
    * @remarks
    * The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
    * 
-   * - 0: Disables the voice activity detection (VAD) feature.
+   * - 0: Disables the VAD feature.
    * - 1 to 10: A higher value indicates that it is more difficult to interrupt.
-   * - 11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.
+   * - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
    * 
    * @example
    * 11
@@ -901,7 +926,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   vadLevel?: number;
   /**
    * @remarks
-   * The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
+   * The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
    * 
    * @example
    * zhixiaoxia
@@ -922,17 +947,17 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   voiceprintId?: string;
   /**
    * @remarks
-   * The volume of the agent\\"s speech.
+   * The volume of the agent\"s speech.
    * 
-   * - If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.
+   * - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
    * 
    * - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
    * 
    * 1. If volume is set to 0, the output volume is 0.
    *  
-   * 2. If volume is set to 100, the volume is the original volume.
+   * 2. If volume is set to 100, the output volume is the original volume.
    * 
-   * 3. If volume is set to 200, the volume is twice the original volume.
+   * 3. If volume is set to 200, the output volume is twice the original volume.
    * 
    * @example
    * 100
@@ -940,7 +965,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   volume?: number;
   /**
    * @remarks
-   * The user\\"s instruction before the call starts, which is used for the agent to respond immediately after the call starts.
+   * The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
    * 
    * @example
    * How’s the weather today?
@@ -948,7 +973,7 @@ export class AIAgentTemplateConfigVoiceChat extends $dara.Model {
   wakeUpQuery?: string;
   /**
    * @remarks
-   * The override parameters for the workflow. Default value: none.
+   * The workflow override parameters. Default value: none.
    * 
    * @example
    * {}

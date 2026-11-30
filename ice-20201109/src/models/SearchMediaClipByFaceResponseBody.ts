@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition extends $dara.Model {
   /**
    * @remarks
-   * The height of the bounding box. Unit: pixels.
+   * The height of the bounding box, in pixels.
    * 
    * @example
    * 168
@@ -13,7 +13,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrack
   h?: number;
   /**
    * @remarks
-   * The width of the bounding box. Unit: pixels.
+   * The width of the bounding box, in pixels.
    * 
    * @example
    * 128
@@ -21,7 +21,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrack
   w?: number;
   /**
    * @remarks
-   * The x-axis coordinate of the upper-left vertex. Unit: pixels.
+   * The x-axis coordinate of the upper-left vertex, in pixels.
    * 
    * @example
    * 517
@@ -29,7 +29,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrack
   x?: number;
   /**
    * @remarks
-   * The y-axis coordinate of the upper-left vertex. Unit: pixels.
+   * The y-axis coordinate of the upper-left vertex, in pixels.
    * 
    * @example
    * 409
@@ -70,7 +70,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrack
   boxPosition?: SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition;
   /**
    * @remarks
-   * The timestamp when the face appears in the media asset. The value is a floating-point number in seconds.
+   * The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.
    * 
    * @example
    * 62.03302
@@ -105,7 +105,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrack
 export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos extends $dara.Model {
   /**
    * @remarks
-   * The end time of the matched clip. The value is a floating-point number in seconds.
+   * The end time of the matched clip, in seconds. The value is a floating-point number.
    * 
    * @example
    * 69.06635
@@ -121,7 +121,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos exte
   expression?: string;
   /**
    * @remarks
-   * The start time of the matched clip. The value is a floating-point number in seconds.
+   * The start time of the matched clip, in seconds. The value is a floating-point number.
    * 
    * @example
    * 61.066353
@@ -129,7 +129,7 @@ export class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos exte
   startTime?: number;
   /**
    * @remarks
-   * The detailed information of the face in the clip.
+   * The specific information of the face in the clip.
    */
   trackData?: SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData[];
   static names(): { [key: string]: string } {
@@ -262,8 +262,8 @@ export class SearchMediaClipByFaceResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the operation is successful. Valid values:
-   * - true: The operation is successful.
-   * - false: The operation fails.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateStreamToSearchLibRequest extends $dara.Model {
   /**
    * @remarks
-   * The URL of the live stream to be ingested and analyzed.
+   * The URL of the live stream.
    * 
    * @example
    * rtmp://xxx

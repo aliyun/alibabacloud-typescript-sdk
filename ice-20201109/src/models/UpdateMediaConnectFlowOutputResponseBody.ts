@@ -13,7 +13,7 @@ export class UpdateMediaConnectFlowOutputResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The call description.
+   * The description of the API call.
    * 
    * @example
    * OK
@@ -21,7 +21,7 @@ export class UpdateMediaConnectFlowOutputResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D737D0BC-4CB5-55AA-8119-B540C95DFE6A
@@ -29,7 +29,7 @@ export class UpdateMediaConnectFlowOutputResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned error code. A value of 0 indicates the call is successful.
+   * The returned error code. A value of 0 indicates success.
    * 
    * @example
    * 0

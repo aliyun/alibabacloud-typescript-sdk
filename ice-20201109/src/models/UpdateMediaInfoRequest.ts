@@ -83,9 +83,9 @@ export class UpdateMediaInfoRequest extends $dara.Model {
    * 
    * For a media asset from Object Storage Service (OSS), the URL may have one of the following formats:
    * 
-   * 1\\. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
+   * 1\. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
    * 
-   * 2\\. oss\\://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.
+   * 2\. oss\://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.
    * 
    * @example
    * http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4

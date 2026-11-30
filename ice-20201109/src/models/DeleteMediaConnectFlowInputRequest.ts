@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMediaConnectFlowInputRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow ID.
+   * The flow instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteMediaConnectFlowInputRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * Input name. Required when primary/standby input is enabled for the instance.
+   * The name of the input. This parameter is required when active/standby inputs are enabled for the instance.
    * 
    * @example
    * input

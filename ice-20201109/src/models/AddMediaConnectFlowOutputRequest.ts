@@ -75,7 +75,7 @@ export class AddMediaConnectFlowOutputRequest extends $dara.Model {
   playerLimit?: number;
   /**
    * @remarks
-   * The SRT latency. This parameter is required only when the output type is SRT-Listener or SRT-Caller.
+   * The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 1000
@@ -83,7 +83,7 @@ export class AddMediaConnectFlowOutputRequest extends $dara.Model {
   srtLatency?: number;
   /**
    * @remarks
-   * The SRT encryption passphrase. This parameter is required only when the output type is SRT-Listener or SRT-Caller.
+   * The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * BETTERG08S01
@@ -91,7 +91,7 @@ export class AddMediaConnectFlowOutputRequest extends $dara.Model {
   srtPassphrase?: string;
   /**
    * @remarks
-   * The SRT encryption key length. This parameter is required only when the output type is SRT-Listener or SRT-Caller.
+   * The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 32

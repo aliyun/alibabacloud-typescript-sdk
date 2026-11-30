@@ -81,9 +81,9 @@ export class GetYikeStoryboardJobResponseBodyJobParams extends $dara.Model {
    * @remarks
    * The job title.
    * 
-   * \\- Maximum length: 128 bytes.
+   * \- Maximum length: 128 bytes.
    * 
-   * \\- UTF-8 encoded.
+   * \- UTF-8 encoded.
    * 
    * @example
    * test-title
@@ -144,7 +144,7 @@ export class GetYikeStoryboardJobResponseBodyJobResult extends $dara.Model {
    * The list of exception storyboard IDs.
    * 
    * @example
-   * [\\"st_2053348871\\"]
+   * [\"st_2053348871\"]
    */
   exceptionStoryboardIds?: string;
   /**
@@ -152,7 +152,7 @@ export class GetYikeStoryboardJobResponseBodyJobResult extends $dara.Model {
    * The list of failed shots.
    * 
    * @example
-   * [{\\"errorCode\\":\\"NoMediaData\\",\\"storyboardId\\":\\"st_2118280473\\",\\"shotId\\":\\"54\\"}]
+   * [{\"errorCode\":\"NoMediaData\",\"storyboardId\":\"st_2118280473\",\"shotId\":\"54\"}]
    */
   failureShotList?: string;
   /**
@@ -168,7 +168,7 @@ export class GetYikeStoryboardJobResponseBodyJobResult extends $dara.Model {
    * The detailed storyboard information for the storyboard generation task.
    * 
    * @example
-   * [{\\"storyboardId\\":\\"st_1541525214\\",\\"title\\":\\"test_1\\",\\"status\\":\\"Produced\\",\\"subStatus\\":\\"ProduceSucc\\"},{\\"storyboardId\\":\\"st_1633435355\\",\\"title\\":\\"test_2\\",\\"status\\":\\"Produced\\",\\"subStatus\\":\\"ProduceSucc\\"}]
+   * [{\"storyboardId\":\"st_1541525214\",\"title\":\"test_1\",\"status\":\"Produced\",\"subStatus\":\"ProduceSucc\"},{\"storyboardId\":\"st_1633435355\",\"title\":\"test_2\",\"status\":\"Produced\",\"subStatus\":\"ProduceSucc\"}]
    */
   storyboardInfoList?: string;
   /**
@@ -184,7 +184,7 @@ export class GetYikeStoryboardJobResponseBodyJobResult extends $dara.Model {
    * The list of successful storyboards.
    * 
    * @example
-   * [\\"st_2118280473\\"]
+   * [\"st_2118280473\"]
    */
   successStoryboardList?: string;
   static names(): { [key: string]: string } {

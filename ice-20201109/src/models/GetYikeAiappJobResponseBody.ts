@@ -186,7 +186,7 @@ export class GetYikeAIAppJobResponseBody extends $dara.Model {
    * The input parameters for running the AI application, serialized as a JSON string.
    * 
    * @example
-   * {\\"LoadImage.1.TargetImage\\":\\"MediaId1\\"}
+   * {\"LoadImage.1.TargetImage\":\"MediaId1\"}
    */
   appParams?: string;
   /**

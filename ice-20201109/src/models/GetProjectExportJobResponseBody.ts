@@ -6,11 +6,17 @@ export class GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList 
   /**
    * @remarks
    * The URL of the subtitle file.
+   * 
+   * @example
+   * http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.srt?Expires=1750331685&....
    */
   srtUrl?: string;
   /**
    * @remarks
    * The language tag of the subtitle.
+   * 
+   * @example
+   * Title
    */
   tag?: string;
   static names(): { [key: string]: string } {
@@ -40,6 +46,9 @@ export class GetProjectExportJobResponseBodyProjectExportJobExportResult extends
   /**
    * @remarks
    * The URL of the exported audio file.
+   * 
+   * @example
+   * http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp3?Expires=1750331685&....
    */
   audioUrl?: string;
   /**
@@ -97,7 +106,7 @@ export class GetProjectExportJobResponseBodyProjectExportJob extends $dara.Model
   /**
    * @remarks
    * The error code of the project export task.
-   * >Notice: Pay attention to this field when the task fails.
+   * >Notice: Check this field if the task fails.</notice>
    * 
    * @example
    * InvalidParameter
@@ -111,7 +120,7 @@ export class GetProjectExportJobResponseBodyProjectExportJob extends $dara.Model
   /**
    * @remarks
    * The export type of the project. Valid values:
-   * - **BaseTimeline**: Timeline.
+   * - **BaseTimeline**: timeline.
    * - **AdobePremierePro**: Adobe Premiere Pro project.
    * 
    * @example
@@ -130,7 +139,7 @@ export class GetProjectExportJobResponseBodyProjectExportJob extends $dara.Model
    * @remarks
    * The error message of the project export task.
    * 
-   * >Notice: Pay attention to this field when the task fails.
+   * >Notice: Check this field if the task fails.</notice>
    * 
    * @example
    * The specified parameter is not valid.
@@ -147,10 +156,10 @@ export class GetProjectExportJobResponseBodyProjectExportJob extends $dara.Model
   /**
    * @remarks
    * The status of the project export task. Valid values:
-   * - **Init**: Initial state.
-   * - **Processing**: Processing.
-   * - **Success**: Succeeded.
-   * - **Failed**: Failed.
+   * - **Init**: initial state.
+   * - **Processing**: processing.
+   * - **Success**: successful.
+   * - **Failed**: failed.
    * 
    * @example
    * Success
@@ -158,7 +167,7 @@ export class GetProjectExportJobResponseBodyProjectExportJob extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The custom user settings in JSON format.
+   * The custom user data in JSON format.
    * 
    * @example
    * {"NotifyAddress":"http://xx.xx.xxx","Key":"Valuexxx"}

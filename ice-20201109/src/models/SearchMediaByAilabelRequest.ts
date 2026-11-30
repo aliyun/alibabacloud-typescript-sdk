@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchMediaByAILabelRequest extends $dara.Model {
   /**
    * @remarks
-   * The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields use the AND logical operator.
+   * The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one matching method for the same field. Filters for different fields use the AND logical operator.
    * - Exact match, such as {"intField1":12,"strField1":"abc"}.
    * - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}.
    * - Range match, such as {"intField1":{"gte":12,"lte":13}}.
@@ -17,8 +17,8 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   /**
    * @remarks
    * The matching mode. Default value: fuzzy. Valid values:
-   * - fuzzy: fuzzy match.
-   * - precise: exact match. This mode takes effect only for newly added media assets.
+   * - fuzzy: Fuzzy match.
+   * - precise: Exact match. This mode takes effect only for newly added media assets.
    * 
    * @example
    * fuzzy
@@ -26,7 +26,7 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   matchingMode?: string;
   /**
    * @remarks
-   * The media asset ID. This parameter is required for precise search.
+   * The media asset ID. This parameter is required for fine search.
    * 
    * @example
    * ****c469e944b5a856828dc2****
@@ -35,9 +35,9 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   /**
    * @remarks
    * The media asset type. Valid values:
-   * - image: images
-   * - video: videos
-   * - audio: audio
+   * - image: Image.
+   * - video: Video.
+   * - audio: Audio.
    * 
    * @example
    * video
@@ -46,10 +46,10 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   /**
    * @remarks
    * The multimodal search type. Default value: FullSearch. Valid values:
-   * - PersonName: person name search
-   * - Ocr: subtitle search
-   * - AiCategory: AI categorization search
-   * - FullSearch: full text search
+   * - PersonName: Search by person name.
+   * - Ocr: Search by subtitle.
+   * - AiCategory: Search by AI categorization.
+   * - FullSearch: full text search.
    * 
    * @example
    * Ocr
@@ -89,9 +89,9 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * The sorting of query results. Valid values:
-   * - CreationTime:Desc (default): sorts by creation time in descending order.
-   * - CreationTime:Asc: sorts by creation time in ascending order.
+   * The sorting method for query results. Valid values:
+   * - CreationTime:Desc: Sorts by creation time in descending order. This is the default value.
+   * - CreationTime:Asc: Sorts by creation time in ascending order.
    * 
    * @example
    * CreationTime:Desc
@@ -99,9 +99,9 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * Specifies whether to perform a precise search. Valid values:
-   * - true: performs a precise search.
-   * - false: performs a coarse search.
+   * Specifies whether to perform a fine search. Valid values:
+   * - true: Performs a fine search.
+   * - false: Performs a coarse search.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class SearchMediaByAILabelRequest extends $dara.Model {
   text?: string;
   /**
    * @remarks
-   * The creation time, in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+   * The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
    * - Range match, such as {"gte":1761205662998,"lte":1771205662998}.
    * 
    * @example

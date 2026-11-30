@@ -13,7 +13,7 @@ export class ForbidMediaConnectFlowOutputResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The call description.
+   * The description of the API call.
    * 
    * @example
    * OK
@@ -29,7 +29,7 @@ export class ForbidMediaConnectFlowOutputResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned error code. A value of 0 indicates the call is successful.
+   * The returned error code. A value of 0 indicates success.
    * 
    * @example
    * 0

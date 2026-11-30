@@ -13,7 +13,7 @@ export class GetAIWorkflowTaskResponseBodyWorkflowTaskWorkflow extends $dara.Mod
   createTime?: string;
   /**
    * @remarks
-   * The workflow\\"s topological structure.
+   * The workflow\"s topological structure.
    * 
    * @example
    * {
@@ -133,12 +133,12 @@ export class GetAIWorkflowTaskResponseBodyWorkflowTask extends $dara.Model {
    * The input parameters of the workflow task.
    * 
    * @example
-   * {\\"source_language_id\\":\\"en\\",\\"live_id\\":123,\\"live_url\\":{\\"url\\":\\"rtmp://test.com.cn/video/638d9088fe4f15ce\\"}}
+   * {\"source_language_id\":\"en\",\"live_id\":123,\"live_url\":{\"url\":\"rtmp://test.com.cn/video/638d9088fe4f15ce\"}}
    */
   inputs?: string;
   /**
    * @remarks
-   * The results of the workflow nodes. The structure of this JSON varies based on the workflow\\"s configuration.
+   * The results of the workflow nodes. The structure of this JSON varies based on the workflow\"s configuration.
    * 
    * @example
    * {...}

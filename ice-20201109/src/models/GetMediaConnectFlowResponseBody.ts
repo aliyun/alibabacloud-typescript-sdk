@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConnectFlowResponseBodyContent extends $dara.Model {
   /**
    * @remarks
-   * The time when the flow was created. The time follows the ISO 8601 standard in UTC and ends with Z.
+   * The creation time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
    * 
    * @example
    * 2024-07-18T01:29:24Z
@@ -29,7 +29,7 @@ export class GetMediaConnectFlowResponseBodyContent extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The flow instance name.
+   * The name of the flow instance.
    * 
    * @example
    * AliTestFlow
@@ -45,7 +45,7 @@ export class GetMediaConnectFlowResponseBodyContent extends $dara.Model {
   flowRegion?: string;
   /**
    * @remarks
-   * The flow status.
+   * The status of the flow.
    * 
    * @example
    * online
@@ -53,7 +53,7 @@ export class GetMediaConnectFlowResponseBodyContent extends $dara.Model {
   flowStatus?: string;
   /**
    * @remarks
-   * The time when the flow was started. The time follows the ISO 8601 standard in UTC and ends with Z.
+   * The start time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
    * 
    * @example
    * 2024-07-18T01:39:24Z

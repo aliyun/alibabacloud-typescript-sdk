@@ -7,7 +7,7 @@ export class DescribeAIAgentInstanceRequest extends $dara.Model {
    * @remarks
    * The agent instance ID.
    * 
-   * > InstanceId is the unique ID returned after the agent instance is successfully started. For more information about the operations used to start an agent, see [StartAIAgentInstance ](https://help.aliyun.com/document_detail/2846201.html) and [GenerateAIAgentCall](https://help.aliyun.com/document_detail/2846209.html).
+   * > The InstanceId is the unique ID returned after the agent instance is successfully started. For more information about the operations to start an agent, see [StartAIAgentInstance](https://help.aliyun.com/document_detail/2846201.html) and [GenerateAIAgentCall](https://help.aliyun.com/document_detail/2846209.html).
    * 
    * This parameter is required.
    * 

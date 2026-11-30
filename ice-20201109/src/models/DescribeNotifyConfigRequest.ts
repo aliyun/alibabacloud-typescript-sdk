@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNotifyConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AIAgent.
+   * The ID of the agent.
    * 
    * This parameter is required.
    * 

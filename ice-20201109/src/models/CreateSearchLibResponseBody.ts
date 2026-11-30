@@ -13,7 +13,7 @@ export class CreateSearchLibResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * ******3B-0E1A-586A-AC29-742247******

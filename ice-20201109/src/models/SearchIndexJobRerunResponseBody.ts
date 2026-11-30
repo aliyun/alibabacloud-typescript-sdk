@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchIndexJobRerunResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of media asset IDs that do not exist.
+   * The list of non-existent media asset IDs.
    */
   mediaIdsNoExist?: string[];
   static names(): { [key: string]: string } {
@@ -56,7 +56,7 @@ export class SearchIndexJobRerunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * - true: Successful.
    * - false: Failed.
    * 

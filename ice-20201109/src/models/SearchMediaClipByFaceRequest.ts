@@ -13,7 +13,7 @@ export class SearchMediaClipByFaceRequest extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The face search token. Keep this value consistent with the FaceSearchToken value in the [rough search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine whether the paginated results are returned under the same search conditions.
+   * The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine whether the paginated results are returned under the same search conditions.
    * 
    * This parameter is required.
    * 

@@ -15,26 +15,26 @@ export class StartAIAgentInstanceShrinkRequest extends $dara.Model {
   AIAgentId?: string;
   /**
    * @remarks
-   * The agent template configuration. The specified configuration is merged and updated with the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
+   * The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
    * 
    * > Compatible with TemplateConfig rules: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. Use AgentConfig instead of TemplateConfig.
    */
   agentConfigShrink?: string;
   /**
    * @remarks
-   * The configuration for synchronizing chat history.
+   * The configuration for synchronizing chat records.
    */
   chatSyncConfigShrink?: string;
   /**
    * @remarks
-   * The configuration required for the agent runtime.
+   * The runtime configuration required for the agent.
    * 
    * This parameter is required.
    */
   runtimeConfigShrink?: string;
   /**
    * @remarks
-   * The unique identifier of the conversation. Default value: none.
+   * The unique identifier of the conversation. No default value.
    * 
    * @example
    * f213fbc005e4f309379701645f4****
@@ -42,9 +42,9 @@ export class StartAIAgentInstanceShrinkRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The agent template configuration. The specified configuration is merged and updated with the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
+   * The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
    * 
-   * > Agent template configuration. **[Deprecated]** For more information, see the AgentConfig field.
+   * > **[Deprecated]** The agent template configuration. For more information, see the AgentConfig parameter.
    * 
    * @deprecated
    */

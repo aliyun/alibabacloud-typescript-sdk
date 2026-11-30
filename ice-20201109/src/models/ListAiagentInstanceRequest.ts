@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAIAgentInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the agent.
+   * The agent ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListAIAgentInstanceRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The current page number. Default value: 1. Valid values: 1 to 100.
+   * The page number. Default value: 1. Valid values: 1 to 100.
    * 
    * @example
    * 1

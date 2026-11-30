@@ -7,7 +7,7 @@ import { AIAgentTemplateConfig } from "./AiagentTemplateConfig";
 export class UpdateAIAgentInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent configuration to be updated. This configuration is merged with the configuration used when the instance was started. For more information, see the AIAgentConfig definition. The following parameters in AIAgentTemplateConfig can be updated:
+   * The agent configuration to be updated. This configuration is merged with the configuration used to start the instance. For more information, see the AIAgentConfig definition. The following parameters in AIAgentTemplateConfig can be updated:
    * 
    * - VoiceId
    * 
@@ -36,24 +36,24 @@ export class UpdateAIAgentInstanceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * > The agent template configuration. **[Deprecated]** Use the AgentConfig parameter instead.
+   * > **[Deprecated]** Agent template configuration. Use the AgentConfig field instead.
    * 
-   * The agent configuration to be updated. This configuration is merged with the configuration used when the instance was started. For more information, see the [AIAgentTemplateConfig](https://help.aliyun.com/document_detail/2846193.html) definition.
+   * The agent configuration to be updated. This configuration is merged with the configuration used to start the instance. For more information, see the [AIAgentTemplateConfig](https://help.aliyun.com/document_detail/2846193.html) definition.
    * The following parameters in AIAgentTemplateConfig can be updated:
    * 
-   * - VoiceId (voice ID)
+   * - VoiceId (Voice ID)
    * 
-   * - EnableVoiceInterrupt (enable voice interruption)
+   * - EnableVoiceInterrupt (Voice interruption)
    * 
-   * - Greeting (greeting)
+   * - Greeting (Greeting)
    * 
-   * - Volume (volume)
+   * - Volume (Volume)
    * 
-   * - EnablePushToTalk (enable push-to-talk)
+   * - EnablePushToTalk (Push-to-talk)
    * 
-   * - UseVoiceprint (use voiceprint)
+   * - UseVoiceprint (Voiceprint)
    * 
-   * - AsrMaxSilence (maximum ASR silence duration)
+   * - AsrMaxSilence (Maximum ASR silence duration)
    * 
    * @deprecated
    */

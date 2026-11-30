@@ -217,7 +217,7 @@ export class MediaConvertVideo extends $dara.Model {
    * @remarks
    * The scan mode. Valid values:
    * 
-   * *   If you leave this parameter empty, the output follows the source\\"s original scan mode.
+   * *   If you leave this parameter empty, the output follows the source\"s original scan mode.
    * *   auto: automatic deinterlacing
    * *   progressive
    * *   interlaced

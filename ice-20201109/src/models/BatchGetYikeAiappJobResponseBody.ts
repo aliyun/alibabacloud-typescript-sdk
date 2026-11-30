@@ -186,7 +186,7 @@ export class BatchGetYikeAIAppJobResponseBodyJobList extends $dara.Model {
    * The input parameters for running the AI application, formatted as a string after you serialize the parameters in JSON.
    * 
    * @example
-   * {\\"LoadImage.1.TargetImage\\":\\"MediaId1\\"}
+   * {\"LoadImage.1.TargetImage\":\"MediaId1\"}
    */
   appInputConfig?: string;
   /**

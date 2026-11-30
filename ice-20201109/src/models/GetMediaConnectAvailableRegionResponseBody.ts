@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConnectAvailableRegionResponseBodyContent extends $dara.Model {
   /**
    * @remarks
-   * The default region information. You can ignore this field.
+   * The default region information, which can be ignored.
    * 
    * @example
    * cn-shanghai

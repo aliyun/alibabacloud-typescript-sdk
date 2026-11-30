@@ -55,7 +55,7 @@ export class ListAllPublicMediaTagsResponseBodyMediaTagListOptions extends $dara
 export class ListAllPublicMediaTagsResponseBodyMediaTagList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the media asset tag.
+   * The ID of the media tag.
    * 
    * @example
    * sticker-gif
@@ -63,7 +63,7 @@ export class ListAllPublicMediaTagsResponseBodyMediaTagList extends $dara.Model 
   mediaTagId?: string;
   /**
    * @remarks
-   * The Chinese name of the media asset tag.
+   * The Chinese name of the media tag.
    * 
    * @example
    * 动图
@@ -71,7 +71,7 @@ export class ListAllPublicMediaTagsResponseBodyMediaTagList extends $dara.Model 
   mediaTagNameChinese?: string;
   /**
    * @remarks
-   * The English name of the media asset tag.
+   * The English name of the media tag.
    * 
    * @example
    * Gif
@@ -115,12 +115,12 @@ export class ListAllPublicMediaTagsResponseBodyMediaTagList extends $dara.Model 
 export class ListAllPublicMediaTagsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of tags in the public media asset library.
+   * The list of tags in the public material library.
    */
   mediaTagList?: ListAllPublicMediaTagsResponseBodyMediaTagList[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B45F83B7-7F87-4792-BFE9-63CD2137CAF0

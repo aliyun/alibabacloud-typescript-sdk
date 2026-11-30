@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   /**
    * @remarks
-   * The internal stream pushing IP address. This parameter is valid only when you connect to the cloud through an Express Connect circuit.
+   * The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
    * 
    * @example
    * ""
@@ -50,7 +50,7 @@ export class AddMediaConnectFlowInputResponseBody extends $dara.Model {
   content?: AddMediaConnectFlowInputResponseBodyContent;
   /**
    * @remarks
-   * The description of the API call.
+   * The API call description.
    * 
    * @example
    * OK

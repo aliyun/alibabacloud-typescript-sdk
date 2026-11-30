@@ -25,7 +25,7 @@ export class SubmitAvatarVideoJobRequest extends $dara.Model {
    * >Notice: The length of the input text cannot be less than 5 characters.
    * 
    * @example
-   * {"Text": "Do you not see the Yellow River\\"s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day."}
+   * {"Text": "Do you not see the Yellow River\"s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day."}
    */
   inputConfig?: string;
   /**

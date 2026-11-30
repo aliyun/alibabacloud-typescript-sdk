@@ -15,7 +15,7 @@ export class UpdateMediaToSearchLibRequest extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The message body.
+   * The message body of the media asset information.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class UpdateMediaToSearchLibRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The name of the search library. Default value: ims-default-search-lib.
+   * The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
    * 
    * @example
    * test1

@@ -26,7 +26,7 @@ export class GetMediaConnectFlowAllOutputNameResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The error code returned. A value of 0 indicates success.
+   * The returned error code. A value of 0 indicates success.
    * 
    * @example
    * 0

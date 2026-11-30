@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMediaFromSearchLibRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the media asset.
+   * The media asset ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteMediaFromSearchLibRequest extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The message body.
+   * The message body of the media asset information.
    * 
    * @example
    * {}
@@ -23,7 +23,7 @@ export class DeleteMediaFromSearchLibRequest extends $dara.Model {
   msgBody?: string;
   /**
    * @remarks
-   * Namespace.
+   * The namespace.
    * 
    * @example
    * name-1
@@ -31,7 +31,7 @@ export class DeleteMediaFromSearchLibRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The name of the search library. Default value: ims-default-search-lib.
+   * The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
    * 
    * @example
    * test1

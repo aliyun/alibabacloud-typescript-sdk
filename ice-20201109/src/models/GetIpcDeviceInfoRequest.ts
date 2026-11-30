@@ -24,7 +24,7 @@ export class GetIpcDeviceInfoRequest extends $dara.Model {
   deviceId?: string;
   /**
    * @remarks
-   * The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The interval between the end time and the start time cannot exceed 180 days.
+   * The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The difference between the end time and the start time cannot exceed 180 days.
    * 
    * @example
    * 2017-02-11T12:00:00Z

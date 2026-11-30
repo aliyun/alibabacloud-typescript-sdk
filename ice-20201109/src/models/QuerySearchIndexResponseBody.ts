@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySearchIndexResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned.
+   * The return code.
    * 
    * @example
    * 200
@@ -13,11 +13,9 @@ export class QuerySearchIndexResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The state of the index. Valid values:
-   * 
-   * - active: the index is enabled.
-   * 
-   * - Deactive: the index is not enabled.
+   * The index status. Valid values:
+   * - Active: Active.
+   * - Deactive: Inactive.
    * 
    * @example
    * Active
@@ -25,13 +23,10 @@ export class QuerySearchIndexResponseBody extends $dara.Model {
   indexStatus?: string;
   /**
    * @remarks
-   * The category of the index. Valid values:
-   * 
-   * - mm: large visual model.
-   * 
-   * - face: face recognition.
-   * 
-   * - aiLabel: smart tagging.
+   * The index type. Valid values:
+   * - mm: Large model.
+   * - face: Face.
+   * - aiLabel: Smart tag.
    * 
    * @example
    * mm
@@ -47,7 +42,7 @@ export class QuerySearchIndexResponseBody extends $dara.Model {
   mediaTotal?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4E84BE44-58A7-****-****-FBEBEA16EF94
@@ -63,11 +58,9 @@ export class QuerySearchIndexResponseBody extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Indicates whether the call was successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

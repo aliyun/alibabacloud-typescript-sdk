@@ -91,7 +91,7 @@ export class ListAIAgentDialoguesResponseBodyDialogues extends $dara.Model {
    * The extended information. A JSON-formatted extension field used to store additional custom data, such as sentiment tags and intent recognition results.
    * 
    * @example
-   * {\\"addTransferLock\\":true}
+   * {\"addTransferLock\":true}
    */
   extend?: string;
   /**

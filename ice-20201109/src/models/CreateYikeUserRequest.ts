@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateYikeUserRequest extends $dara.Model {
   /**
    * @remarks
-   * The user\\"s nickname.
+   * The user\"s nickname.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateYikeUserRequest extends $dara.Model {
   nickname?: string;
   /**
    * @remarks
-   * The user\\"s password.
+   * The user\"s password.
    * 
    * This parameter is required.
    * 

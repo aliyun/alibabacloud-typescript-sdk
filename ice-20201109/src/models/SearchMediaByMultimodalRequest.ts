@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class SearchMediaByMultimodalRequest extends $dara.Model {
   /**
    * @remarks
-   * The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND operator. Examples:
-   * - Exact match, such as {"intField1":12,"strField1":"abc"}.
-   * - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}.
-   * - Range match, such as {"intField1":{"gte":12,"lte":13}}.
+   * The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator. Examples:
+   * - Exact match, such as {"intField1":12,"strField1":"abc"}
+   * - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}
+   * - Range match, such as {"intField1":{"gte":12,"lte":13}}
    * 
    * @example
    * {"intField1":{"gte":12,"lte":13},"strField2":["cd","de"],"strField1":"abc"}
@@ -17,8 +17,8 @@ export class SearchMediaByMultimodalRequest extends $dara.Model {
   /**
    * @remarks
    * The media asset type. Default value: video. Valid values:
-   * - image: Image.
-   * - video: Video.
+   * - image: Images.
+   * - video: Videos.
    * 
    * @example
    * video
@@ -66,8 +66,8 @@ export class SearchMediaByMultimodalRequest extends $dara.Model {
   text?: string;
   /**
    * @remarks
-   * The creation time. The value is a timestamp in milliseconds. gte specifies greater than or equal to, and lte specifies less than or equal to. Example:
-   * - Range match, such as {"gte":1761205662998,"lte":1771205662998}.
+   * The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
+   * - Range match, such as {"gte":1761205662998,"lte":1771205662998}
    * 
    * @example
    * {"gte":1761205662998,"lte":1771205662998}

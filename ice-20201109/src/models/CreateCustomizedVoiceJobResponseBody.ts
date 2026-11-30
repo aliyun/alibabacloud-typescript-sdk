@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomizedVoiceJobResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The voice cloning task ID.
+   * The ID of the voice cloning task.
    * 
    * @example
    * ****29faef8144638ba42eb8e037****
@@ -58,10 +58,10 @@ export class CreateCustomizedVoiceJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful. Valid values:
    * 
-   * - true: The call was successful.
-   * - false: The call failed.
+   * - true: The call is successful.
+   * - false: The call fails.
    * 
    * @example
    * true

@@ -31,7 +31,7 @@ export class AddMediaConnectFlowInputRequest extends $dara.Model {
   inputFromUrl?: string;
   /**
    * @remarks
-   * The name of the input.
+   * The input name.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class AddMediaConnectFlowInputRequest extends $dara.Model {
   maxBitrate?: number;
   /**
    * @remarks
-   * The ID of the peer flow. This parameter is required only when the input type is Flow.
+   * The peer flow ID. This parameter is required only when the input type is Flow.
    * 
    * @example
    * 805fbdd0-575e-4146-b35d-ec7f63937b20
@@ -83,7 +83,7 @@ export class AddMediaConnectFlowInputRequest extends $dara.Model {
   srtLatency?: number;
   /**
    * @remarks
-   * The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+   * The SRT passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * BETTERG08S01
@@ -99,7 +99,7 @@ export class AddMediaConnectFlowInputRequest extends $dara.Model {
   srtPbkeyLen?: string;
   /**
    * @remarks
-   * Specifies whether to return the internal stream pushing IP address. This parameter is valid only when you connect to the cloud through an Express Connect circuit.
+   * Specifies whether to return the internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
    * 
    * @example
    * off

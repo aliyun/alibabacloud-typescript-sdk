@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConnectFlowOutputRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow instance ID.
+   * The Flow instance ID.
    * 
    * This parameter is required.
    * 

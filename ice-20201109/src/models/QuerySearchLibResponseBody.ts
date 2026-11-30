@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySearchLibResponseBodyIndexInfo extends $dara.Model {
   /**
    * @remarks
-   * The readiness status of the index. Valid values:
-   * 
-   * - Initializing: The index is being initialized.
-   * 
-   * - Normal: The index is ready.
-   * 
-   * - Fail: The index failed to be created.
+   * The index readiness status. Valid values:
+   * - Initializing: Initializing.
+   * - Normal: Normal.
+   * - Fail: Failed.
    * 
    * @example
    * Normal
@@ -19,11 +16,9 @@ export class QuerySearchLibResponseBodyIndexInfo extends $dara.Model {
   indexReadiness?: string;
   /**
    * @remarks
-   * The status of the index. Valid values:
-   * 
-   * - Active: The index is active.
-   * 
-   * - Deactive: The index is inactive.
+   * The index status. Valid values:
+   * - Active: Active.
+   * - Deactive: Inactive.
    * 
    * @example
    * Active
@@ -32,12 +27,9 @@ export class QuerySearchLibResponseBodyIndexInfo extends $dara.Model {
   /**
    * @remarks
    * The index type. Valid values:
-   * 
-   * - mm: Large language model (LLM).
-   * 
-   * - face: Face recognition.
-   * 
-   * - aiLabel: Smart tagging.
+   * - mm: Large model.
+   * - face: Face.
+   * - aiLabel: Intelligent tag.
    * 
    * @example
    * face
@@ -71,7 +63,7 @@ export class QuerySearchLibResponseBodyIndexInfo extends $dara.Model {
 export class QuerySearchLibResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The return code.
    * 
    * @example
    * 200
@@ -108,7 +100,10 @@ export class QuerySearchLibResponseBody extends $dara.Model {
   searchLibName?: string;
   /**
    * @remarks
-   * The status of the search library.
+   * The status. Valid values:
+   * - Normal
+   * - Deleting
+   * - Deletion failed
    * 
    * @example
    * normal
@@ -116,11 +111,9 @@ export class QuerySearchLibResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
-   * 
-   * - **true**: The call was successful.
-   * 
-   * - **false**: The call failed.
+   * Indicates whether the call is successful. Valid values:
+   * - true: The call is successful.
+   * - false: The call fails.
    * 
    * @example
    * true

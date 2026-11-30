@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMediaConnectFlowRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow name.
+   * The name of the flow instance.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateMediaConnectFlowRequest extends $dara.Model {
   flowName?: string;
   /**
    * @remarks
-   * The region in which the flow resides.
+   * The region where the flow instance resides.
    * 
    * This parameter is required.
    * 

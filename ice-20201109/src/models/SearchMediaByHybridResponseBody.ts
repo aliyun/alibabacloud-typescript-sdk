@@ -103,7 +103,7 @@ export class SearchMediaByHybridResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collection of matched media assets.
+   * The collection of media assets that meet the requirements.
    */
   mediaList?: SearchMediaByHybridResponseBodyMediaList[];
   /**
@@ -117,8 +117,8 @@ export class SearchMediaByHybridResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the operation is successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The operation is successful.
+   * - false: The operation fails.
    * 
    * @example
    * true

@@ -37,7 +37,7 @@ export class GetVideoListResponseBodyMediaList extends $dara.Model {
   coverUrl?: string;
   /**
    * @remarks
-   * The creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+   * The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
    * 
    * @example
    * 2017-11-14T09:15:50Z
@@ -69,7 +69,7 @@ export class GetVideoListResponseBodyMediaList extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The update time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.
+   * The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
    * 
    * @example
    * 2017-11-14T09:16:50Z
@@ -183,7 +183,7 @@ export class GetVideoListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of media assets.
+   * The list of media asset information.
    */
   mediaList?: GetVideoListResponseBodyMediaList[];
   /**

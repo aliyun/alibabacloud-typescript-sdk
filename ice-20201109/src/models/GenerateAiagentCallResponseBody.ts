@@ -13,7 +13,7 @@ export class GenerateAIAgentCallResponseBody extends $dara.Model {
   AIAgentUserId?: string;
   /**
    * @remarks
-   * The user ID of the digital human joining the session.
+   * The user ID of the digital human joining the channel.
    * 
    * @example
    * avatar_39f8e0bc005e4f309379701645f4****
@@ -45,7 +45,7 @@ export class GenerateAIAgentCallResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ARTC token for the client.
+   * The ARTC token on the client side.
    * 
    * @example
    * eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx

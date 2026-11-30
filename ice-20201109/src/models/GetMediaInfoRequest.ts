@@ -3,12 +3,19 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetMediaInfoRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The expiration time of the returned file signature, in seconds.
+   * 
+   * @example
+   * 3600
+   */
   authTimeout?: number;
   /**
    * @remarks
    * The URL of the media asset to be queried in the corresponding system. The media asset must be registered in the IMS content library and attached to an IMS media ID before use.
    * 
-   * - OSS addresses. Two formats are supported:
+   * - OSS URLs: Two formats are supported:
    * 
    * http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or
    * 
@@ -28,11 +35,11 @@ export class GetMediaInfoRequest extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The type of the media asset file URL in the response. Valid values:
+   * The type of the media asset file URL returned in the response. Valid values:
    * 
-   * - oss: Returns the OSS URL. This is the default value.
+   * - oss: Returns an OSS URL. This is the default value.
    * 
-   * - cdn: Returns the CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.
+   * - cdn: Returns a CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.
    * 
    * @example
    * cdn
@@ -42,9 +49,9 @@ export class GetMediaInfoRequest extends $dara.Model {
    * @remarks
    * Specifies whether to return detailed information for the corresponding media asset fields. Supported fields:
    * 
-   * AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis. Valid values:
+   * AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis.
    * 
-   * - false: The task result is returned as a URL. This is the default value.
+   * - Default value: false. The task result is returned as a URL.
    * 
    * - true: The task result is returned as text.
    * 

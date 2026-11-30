@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMediaConnectFlowRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow ID.
+   * The instance ID of the flow.
    * 
    * This parameter is required.
    * 

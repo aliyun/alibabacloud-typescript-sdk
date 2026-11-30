@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryMediaIndexJobResponseBodyIndexJobInfoList extends $dara.Model {
   /**
    * @remarks
-   * The end time of the indexing job.
+   * The completion time.
    * 
    * @example
    * 2023-11-21 11:33:51
@@ -13,7 +13,7 @@ export class QueryMediaIndexJobResponseBodyIndexJobInfoList extends $dara.Model 
   gmtFinish?: string;
   /**
    * @remarks
-   * The time when the index job was submitted.
+   * The submission time.
    * 
    * @example
    * 2023-11-21 11:33:50
@@ -21,13 +21,10 @@ export class QueryMediaIndexJobResponseBodyIndexJobInfoList extends $dara.Model 
   gmtSubmit?: string;
   /**
    * @remarks
-   * The index type. Valid values:
-   * 
-   * - mm: large visual model.
-   * 
-   * - face: face recognition.
-   * 
-   * - aiLabel: smart tagging.
+   * The index category. Valid values:
+   * - mm: Large model.
+   * - face: Face.
+   * - aiLabel: Intelligent tag.
    * 
    * @example
    * mm
@@ -35,13 +32,10 @@ export class QueryMediaIndexJobResponseBodyIndexJobInfoList extends $dara.Model 
   indexType?: string;
   /**
    * @remarks
-   * The job status. Valid values:
-   * 
-   * - Running
-   * 
-   * - Success
-   * 
-   * - Fail
+   * The task status. Valid values: 
+   * - Running: Running.
+   * - Success: Successful.
+   * - Fail: Failed.
    * 
    * @example
    * Success
@@ -77,7 +71,7 @@ export class QueryMediaIndexJobResponseBodyIndexJobInfoList extends $dara.Model 
 export class QueryMediaIndexJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The return code.
    * 
    * @example
    * 200
@@ -85,7 +79,7 @@ export class QueryMediaIndexJobResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The indexing jobs enabled for the media asset.
+   * The list of index task information.
    */
   indexJobInfoList?: QueryMediaIndexJobResponseBodyIndexJobInfoList[];
   /**
@@ -98,11 +92,9 @@ export class QueryMediaIndexJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Indicates whether the call was successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

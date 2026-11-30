@@ -37,9 +37,9 @@ export class GetCategoriesRequest extends $dara.Model {
    * @remarks
    * The sorting rule of results. Valid values:
    * 
-   * \\- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
+   * \- CreationTime:Desc (default): The results are sorted in reverse chronological order based on the creation time.
    * 
-   * \\- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
+   * \- CreationTime:Asc: The results are sorted in chronological order based on the creation time.
    * 
    * @example
    * CreationTime:Desc

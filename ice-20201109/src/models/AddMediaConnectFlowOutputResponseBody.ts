@@ -48,7 +48,7 @@ export class AddMediaConnectFlowOutputResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 11AA9E73-FBA0-58DC-97BA-D606D847BCB6

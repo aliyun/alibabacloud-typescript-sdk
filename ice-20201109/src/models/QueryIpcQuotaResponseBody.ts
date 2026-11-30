@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QueryIpcQuotaResponseBodyIpcQuotaInfos extends $dara.Model {
   /**
    * @remarks
-   * Capability. Valid values:
-   * 
-   * - understand: understanding
-   * 
-   * - understand-reid: understanding with reid
-   * 
-   * - search: search
+   * The capability. Valid values:
+   * - understand: Understanding.
+   * - understand-reid: Understanding with ReID.
+   * - search: Search.
    * 
    * @example
    * understand
@@ -19,7 +16,7 @@ export class QueryIpcQuotaResponseBodyIpcQuotaInfos extends $dara.Model {
   capability?: string;
   /**
    * @remarks
-   * Consumed quota.
+   * The consumed quota.
    * 
    * @example
    * 32
@@ -27,7 +24,7 @@ export class QueryIpcQuotaResponseBodyIpcQuotaInfos extends $dara.Model {
   consumedQuota?: number;
   /**
    * @remarks
-   * Corresponding time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.
+   * The corresponding time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2025-12-21T16:00:00Z
@@ -35,7 +32,7 @@ export class QueryIpcQuotaResponseBodyIpcQuotaInfos extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * Maximum available quota.
+   * The maximum available quota.
    * 
    * @example
    * 10000
@@ -71,12 +68,12 @@ export class QueryIpcQuotaResponseBodyIpcQuotaInfos extends $dara.Model {
 export class QueryIpcQuotaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of IPC usage information.
+   * The list of IPC usage information.
    */
   ipcQuotaInfos?: QueryIpcQuotaResponseBodyIpcQuotaInfos[];
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * ******11-DB8D-4A9A-875B-275798******
@@ -84,7 +81,7 @@ export class QueryIpcQuotaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 39

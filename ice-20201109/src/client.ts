@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "ICE";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'ap-northeast-1': "ice.aliyuncs.com",
@@ -375,12 +379,12 @@ export default class Client extends OpenApi {
    * @remarks
    * - If the specified flow instance ID does not exist, the API returns an error.
    * - By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.
-   * ### Input type descriptions
-   * - RTMP-PUSH: Creates an RTMP listener input. You can push streams to the URL returned by the API by using the RTMP protocol.
-   * - RTMP-PULL: Creates an RTMP back-to-origin pull input. The flow pulls RTMP live streams from the origin server that you specify.
-   * - SRT-Listener: Creates an SRT listener input. You can push streams to the URL returned by the API by using the SRT protocol.
-   * - SRT-Caller: Creates an SRT back-to-origin pull input. The flow pulls SRT live streams from the origin server that you specify.
-   * - Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances are cascaded, Express Connect circuits are used by default. This can be used for cross-region distribution among multiple flows.
+   * ### Input types
+   * - RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.
+   * - RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.
+   * - SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.
+   * - SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.
+   * - Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.
    * 
    * @param request - AddMediaConnectFlowInputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -460,12 +464,12 @@ export default class Client extends OpenApi {
    * @remarks
    * - If the specified flow instance ID does not exist, the API returns an error.
    * - By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.
-   * ### Input type descriptions
-   * - RTMP-PUSH: Creates an RTMP listener input. You can push streams to the URL returned by the API by using the RTMP protocol.
-   * - RTMP-PULL: Creates an RTMP back-to-origin pull input. The flow pulls RTMP live streams from the origin server that you specify.
-   * - SRT-Listener: Creates an SRT listener input. You can push streams to the URL returned by the API by using the SRT protocol.
-   * - SRT-Caller: Creates an SRT back-to-origin pull input. The flow pulls SRT live streams from the origin server that you specify.
-   * - Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances are cascaded, Express Connect circuits are used by default. This can be used for cross-region distribution among multiple flows.
+   * ### Input types
+   * - RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.
+   * - RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.
+   * - SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.
+   * - SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.
+   * - Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.
    * 
    * @param request - AddMediaConnectFlowInputRequest
    * @returns AddMediaConnectFlowInputResponse
@@ -484,11 +488,11 @@ export default class Client extends OpenApi {
    * - Output names within the same flow instance must be unique.
    * - You can set a limit on the number of concurrent players for each output. New playback requests fail if the limit is exceeded. Each output supports up to five concurrent playback streams.
    * ### Output type descriptions
-   * - RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server in Settings.
+   * - RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.
    * - RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.
-   * - SRT-Caller: Creates an SRT push output. The flow uses the SRT protocol to push the live stream to the origin server in Settings.
-   * - SRT-Listener: Creates an SRT pull output. You can use the SRT protocol to pull the stream from the URL returned in the API response.
-   * - Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. This instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, which is active for cross-area distribution among multiple flows.
+   * - SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.
+   * - SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.
+   * - Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.
    * 
    * @param request - AddMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -567,11 +571,11 @@ export default class Client extends OpenApi {
    * - Output names within the same flow instance must be unique.
    * - You can set a limit on the number of concurrent players for each output. New playback requests fail if the limit is exceeded. Each output supports up to five concurrent playback streams.
    * ### Output type descriptions
-   * - RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server in Settings.
+   * - RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.
    * - RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.
-   * - SRT-Caller: Creates an SRT push output. The flow uses the SRT protocol to push the live stream to the origin server in Settings.
-   * - SRT-Listener: Creates an SRT pull output. You can use the SRT protocol to pull the stream from the URL returned in the API response.
-   * - Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. This instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, which is active for cross-area distribution among multiple flows.
+   * - SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.
+   * - SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.
+   * - Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.
    * 
    * @param request - AddMediaConnectFlowOutputRequest
    * @returns AddMediaConnectFlowOutputResponse
@@ -628,10 +632,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tags streaming media assets.
+   * Adds a tagging record for a specified streaming media asset, recording the tagged interval and associated business data.
    * 
    * @remarks
-   * Tags media assets created from live streams.
+   * Tags media assets created for live streams.
    * 
    * @param request - AddStreamTagToSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -674,10 +678,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tags streaming media assets.
+   * Adds a tagging record for a specified streaming media asset, recording the tagged interval and associated business data.
    * 
    * @remarks
-   * Tags media assets created from live streams.
+   * Tags media assets created for live streams.
    * 
    * @param request - AddStreamTagToSearchLibRequest
    * @returns AddStreamTagToSearchLibResponse
@@ -688,14 +692,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a template for intelligent media production, which supports the video clip feature based on standard and advanced templates. You can invoke AddTemplate to create a template.
+   * Creates a template. Intelligent media production supports the video clip feature based on common and advanced templates, and you can invoke AddTemplate to create a template.
    * 
    * @remarks
    * ### Usage notes
-   * - To use standard templates, refer to [Quick start for standard templates](https://help.aliyun.com/document_detail/445399.html).
+   * - To use common templates, refer to [Quick start for common templates](https://help.aliyun.com/document_detail/445399.html).
    * - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
    * ### Limits
-   * After an advanced template is created, it requires parsing time and its status is Processing. During this period, the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
+   * After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
    * 
    * @param request - AddTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -756,14 +760,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a template for intelligent media production, which supports the video clip feature based on standard and advanced templates. You can invoke AddTemplate to create a template.
+   * Creates a template. Intelligent media production supports the video clip feature based on common and advanced templates, and you can invoke AddTemplate to create a template.
    * 
    * @remarks
    * ### Usage notes
-   * - To use standard templates, refer to [Quick start for standard templates](https://help.aliyun.com/document_detail/445399.html).
+   * - To use common templates, refer to [Quick start for common templates](https://help.aliyun.com/document_detail/445399.html).
    * - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
    * ### Limits
-   * After an advanced template is created, it requires parsing time and its status is Processing. During this period, the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
+   * After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
    * 
    * @param request - AddTemplateRequest
    * @returns AddTemplateResponse
@@ -820,7 +824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the search index information, such as the index status or index configuration.
+   * Modifies the configuration status or index configuration of a specific type of index in a specified search library.
    * 
    * @param request - AlterSearchIndexRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -863,7 +867,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the search index information, such as the index status or index configuration.
+   * Modifies the configuration status or index configuration of a specific type of index in a specified search library.
    * 
    * @param request - AlterSearchIndexRequest
    * @returns AlterSearchIndexResponse
@@ -874,7 +878,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a search library.
+   * Modifies the configuration of a specified search library and updates the associated self-registered face libraries.
    * 
    * @param request - AlterSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -909,7 +913,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a search library.
+   * Modifies the configuration of a specified search library and updates the associated self-registered face libraries.
    * 
    * @param request - AlterSearchLibRequest
    * @returns AlterSearchLibResponse
@@ -1306,10 +1310,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the dual-stream disaster recovery feature for a MediaConnect instance.
+   * Disables the dual-stream disaster recovery feature for a specified MediaConnect instance.
    * 
    * @remarks
-   * - If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before the call can succeed.
+   * - If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.
    * 
    * @param request - CloseMediaConnectFlowFailoverRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1340,10 +1344,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the dual-stream disaster recovery feature for a MediaConnect instance.
+   * Disables the dual-stream disaster recovery feature for a specified MediaConnect instance.
    * 
    * @remarks
-   * - If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before the call can succeed.
+   * - If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.
    * 
    * @param request - CloseMediaConnectFlowFailoverRequest
    * @returns CloseMediaConnectFlowFailoverResponse
@@ -1354,7 +1358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables streaming media assets and stops tagging and analysis.
+   * Closes the specified streaming media asset and stops subsequent tagging and analysis.
    * 
    * @param request - CloseStreamToSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1393,7 +1397,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables streaming media assets and stops tagging and analysis.
+   * Closes the specified streaming media asset and stops subsequent tagging and analysis.
    * 
    * @param request - CloseStreamToSearchLibRequest
    * @returns CloseStreamToSearchLibResponse
@@ -1642,11 +1646,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a voice cloning task to initialize the basic configuration information for the task.
+   * Creates a voice cloning task to initialize and configure the basic information of the voice cloning task.
    * 
    * @remarks
-   * <props="china">- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
-   * - To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.
+   * <props="china">- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
+   * - To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.
    * 
    * @param request - CreateCustomizedVoiceJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1693,11 +1697,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a voice cloning task to initialize the basic configuration information for the task.
+   * Creates a voice cloning task to initialize and configure the basic information of the voice cloning task.
    * 
    * @remarks
-   * <props="china">- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
-   * - To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.
+   * <props="china">- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
+   * - To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.
    * 
    * @param request - CreateCustomizedVoiceJobRequest
    * @returns CreateCustomizedVoiceJobResponse
@@ -2412,11 +2416,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a MediaConnect flow.
+   * Creates a MediaConnect flow instance.
    * 
    * @remarks
-   * - The flow names cannot be duplicated in the same region.
-   * - Take note of the returned flow ID. You may reference it in other API operations.
+   * - The name of a flow must be unique within a region.
+   * - The flow instance ID is returned in a successful response. Keep the ID secure.
    * 
    * @param request - CreateMediaConnectFlowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2451,11 +2455,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a MediaConnect flow.
+   * Creates a MediaConnect flow instance.
    * 
    * @remarks
-   * - The flow names cannot be duplicated in the same region.
-   * - Take note of the returned flow ID. You may reference it in other API operations.
+   * - The name of a flow must be unique within a region.
+   * - The flow instance ID is returned in a successful response. Keep the ID secure.
    * 
    * @param request - CreateMediaConnectFlowRequest
    * @returns CreateMediaConnectFlowResponse
@@ -3040,10 +3044,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a search index in a search library. A search library can contain multiple search indexes of different types.
+   * Creates a search index in a specified search library, supporting face, intelligent tag, and large model search indexes.
    * 
    * @remarks
-   * <props="china">Before using this operation, make sure that you fully understand the [billing](https://help.aliyun.com/document_detail/2840897.html) methods and pricing of intelligent retrieval.
+   * <props="china">Before calling this operation, make sure that you fully understand the [billing methods and pricing of Intelligent Search](https://help.aliyun.com/document_detail/2840897.html).
    * 
    * @param request - CreateSearchIndexRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3086,10 +3090,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a search index in a search library. A search library can contain multiple search indexes of different types.
+   * Creates a search index in a specified search library, supporting face, intelligent tag, and large model search indexes.
    * 
    * @remarks
-   * <props="china">Before using this operation, make sure that you fully understand the [billing](https://help.aliyun.com/document_detail/2840897.html) methods and pricing of intelligent retrieval.
+   * <props="china">Before calling this operation, make sure that you fully understand the [billing methods and pricing of Intelligent Search](https://help.aliyun.com/document_detail/2840897.html).
    * 
    * @param request - CreateSearchIndexRequest
    * @returns CreateSearchIndexResponse
@@ -3100,7 +3104,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a search media library. You can use the library to store media assets.
+   * Creates a search library to manage media assets involved in searches. You can associate self-registered face libraries through search library configurations.
    * 
    * @param request - CreateSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3135,7 +3139,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a search media library. You can use the library to store media assets.
+   * Creates a search library to manage media assets involved in searches. You can associate self-registered face libraries through search library configurations.
    * 
    * @param request - CreateSearchLibRequest
    * @returns CreateSearchLibResponse
@@ -3254,7 +3258,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a live stream as a media asset.
+   * Registers a live stream as a streaming media asset in a specified search library and returns the media asset ID for subsequent operations such as adding tags, querying tags, or disabling the streaming media asset.
    * 
    * @param request - CreateStreamToSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3293,7 +3297,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a live stream as a media asset.
+   * Registers a live stream as a streaming media asset in a specified search library and returns the media asset ID for subsequent operations such as adding tags, querying tags, or disabling the streaming media asset.
    * 
    * @param request - CreateStreamToSearchLibRequest
    * @returns CreateStreamToSearchLibResponse
@@ -4876,12 +4880,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a MediaConnect flow.
+   * Deletes a MediaConnect instance by instance ID.
    * 
    * @remarks
-   * - When the specified flow ID is not available, an error code is returned.
-   * - When a flow is deleted, its source and outputs are also deleted.
-   * - When a flow is in the online state, it cannot be deleted.
+   * - If the specified flow instance ID does not exist, the API operation returns an error.
+   * - When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.
+   * - You cannot delete a flow instance that is in the online state.
    * 
    * @param request - DeleteMediaConnectFlowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4912,12 +4916,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a MediaConnect flow.
+   * Deletes a MediaConnect instance by instance ID.
    * 
    * @remarks
-   * - When the specified flow ID is not available, an error code is returned.
-   * - When a flow is deleted, its source and outputs are also deleted.
-   * - When a flow is in the online state, it cannot be deleted.
+   * - If the specified flow instance ID does not exist, the API operation returns an error.
+   * - When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.
+   * - You cannot delete a flow instance that is in the online state.
    * 
    * @param request - DeleteMediaConnectFlowRequest
    * @returns DeleteMediaConnectFlowResponse
@@ -4928,12 +4932,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the input of a specific MediaConnect instance
+   * Deletes an input of a MediaConnect instance.
    * 
    * @remarks
-   * - If the provided Flow instance ID does not exist, the interface will return an error.
-   * - When the Flow instance status is online, the input cannot be deleted.
-   * - Only after all outputs under the Flow instance have been deleted can the input be deleted.
+   * - If the specified flow instance ID does not exist, the API returns a fault.
+   * - You cannot delete an input when the flow instance status is online.
+   * - You can delete an input only after all outputs of the flow instance are deleted.
    * 
    * @param request - DeleteMediaConnectFlowInputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4968,12 +4972,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the input of a specific MediaConnect instance
+   * Deletes an input of a MediaConnect instance.
    * 
    * @remarks
-   * - If the provided Flow instance ID does not exist, the interface will return an error.
-   * - When the Flow instance status is online, the input cannot be deleted.
-   * - Only after all outputs under the Flow instance have been deleted can the input be deleted.
+   * - If the specified flow instance ID does not exist, the API returns a fault.
+   * - You cannot delete an input when the flow instance status is online.
+   * - You can delete an input only after all outputs of the flow instance are deleted.
    * 
    * @param request - DeleteMediaConnectFlowInputRequest
    * @returns DeleteMediaConnectFlowInputResponse
@@ -4984,11 +4988,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an output of a MediaConnect flow.
+   * Deletes an output of a MediaConnect flow instance.
    * 
    * @remarks
-   * - When the specified flow ID is not available, an error code is returned.
-   * - When a flow is in the online state, its outputs cannot be deleted.
+   * - If the specified flow instance ID does not exist, the API operation returns a fault.
+   * - You cannot delete an output when the instance status of the flow is online.
    * 
    * @param request - DeleteMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5023,11 +5027,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an output of a MediaConnect flow.
+   * Deletes an output of a MediaConnect flow instance.
    * 
    * @remarks
-   * - When the specified flow ID is not available, an error code is returned.
-   * - When a flow is in the online state, its outputs cannot be deleted.
+   * - If the specified flow instance ID does not exist, the API operation returns a fault.
+   * - You cannot delete an output when the instance status of the flow is online.
    * 
    * @param request - DeleteMediaConnectFlowOutputRequest
    * @returns DeleteMediaConnectFlowOutputResponse
@@ -5038,7 +5042,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the specified media asset from the search library.
+   * Deletes a media asset record from a specified search library by using the search library name and the media asset ID.
    * 
    * @param request - DeleteMediaFromSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5081,7 +5085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the specified media asset from the search library.
+   * Deletes a media asset record from a specified search library by using the search library name and the media asset ID.
    * 
    * @param request - DeleteMediaFromSearchLibRequest
    * @returns DeleteMediaFromSearchLibResponse
@@ -6082,7 +6086,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - **Feature description**: This operation queries the details of a specified agent instance.
-   * - **Scenarios**: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
+   * - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
    * 
    * @param request - DescribeAIAgentInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6117,7 +6121,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - **Feature description**: This operation queries the details of a specified agent instance.
-   * - **Scenarios**: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
+   * - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
    * 
    * @param request - DescribeAIAgentInstanceRequest
    * @returns DescribeAIAgentInstanceResponse
@@ -6394,10 +6398,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the event callback configuration for a specified AIAgent.
+   * Retrieves the event callback settings of a specified agent.
    * 
    * @remarks
-   * Retrieves the event callback configuration for a specified AIAgent.
+   * *Feature description**: This operation queries the event callback configuration details of a specified agent.
    * 
    * @param request - DescribeNotifyConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6428,10 +6432,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the event callback configuration for a specified AIAgent.
+   * Retrieves the event callback settings of a specified agent.
    * 
    * @remarks
-   * Retrieves the event callback configuration for a specified AIAgent.
+   * *Feature description**: This operation queries the event callback configuration details of a specified agent.
    * 
    * @param request - DescribeNotifyConfigRequest
    * @returns DescribeNotifyConfigResponse
@@ -6608,7 +6612,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a search index. After you delete a search index, the existing index data is cleared and index-based analysis, storage, and query are not supported for subsequent media assets.
+   * Deletes a specific type of index and its existing index data in a specified search library. After the deletion, newly added media assets are no longer analyzed, stored, or searched by using this type of index.
    * 
    * @param request - DropSearchIndexRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6643,7 +6647,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a search index. After you delete a search index, the existing index data is cleared and index-based analysis, storage, and query are not supported for subsequent media assets.
+   * Deletes a specific type of index and its existing index data in a specified search library. After the deletion, newly added media assets are no longer analyzed, stored, or searched by using this type of index.
    * 
    * @param request - DropSearchIndexRequest
    * @returns DropSearchIndexResponse
@@ -6654,7 +6658,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a search library and all media assets in the library.
+   * Deletes a specified search library and its media assets.
    * 
    * @param request - DropSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6685,7 +6689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a search library and all media assets in the library.
+   * Deletes a specified search library and its media assets.
    * 
    * @param request - DropSearchLibRequest
    * @returns DropSearchLibResponse
@@ -6696,7 +6700,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables an output of a MediaConnect flow. When disabled, the output retains its configuration, but no live stream is delivered to the destination.
+   * Disables an output of a MediaConnect instance. After the output is disabled, its configuration is retained, but the live stream signal is no longer transmitted.
    * 
    * @param request - ForbidMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6731,7 +6735,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables an output of a MediaConnect flow. When disabled, the output retains its configuration, but no live stream is delivered to the destination.
+   * Disables an output of a MediaConnect instance. After the output is disabled, its configuration is retained, but the live stream signal is no longer transmitted.
    * 
    * @param request - ForbidMediaConnectFlowOutputRequest
    * @returns ForbidMediaConnectFlowOutputResponse
@@ -6800,11 +6804,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an agent instance and returns the channel where the agent is located, the name within the channel, and the token required to join the channel.
+   * Creates an agent instance and returns the channel where the agent is located, the username in the channel, and the token required to join the channel.
    * 
    * @remarks
-   * This API allows you to create an agent instance based on the provided AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.
-   * >Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</notice>
+   * Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.
+   * >Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.
    * 
    * @param tmpReq - GenerateAIAgentCallRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6877,11 +6881,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an agent instance and returns the channel where the agent is located, the name within the channel, and the token required to join the channel.
+   * Creates an agent instance and returns the channel where the agent is located, the username in the channel, and the token required to join the channel.
    * 
    * @remarks
-   * This API allows you to create an agent instance based on the provided AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.
-   * >Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</notice>
+   * Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.
+   * >Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.
    * 
    * @param request - GenerateAIAgentCallRequest
    * @returns GenerateAIAgentCallResponse
@@ -8593,7 +8597,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a MediaConnect flow by instance ID.
+   * Retrieves the details of a MediaConnect flow based on the instance ID.
    * 
    * @remarks
    * - If the specified flow instance ID does not exist, the API returns an error.
@@ -8628,7 +8632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a MediaConnect flow by instance ID.
+   * Retrieves the details of a MediaConnect flow based on the instance ID.
    * 
    * @remarks
    * - If the specified flow instance ID does not exist, the API returns an error.
@@ -8643,7 +8647,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the names of all outputs for a specific MediaConnect instance.
+   * Retrieves the names of all outputs for a MediaConnect instance.
    * 
    * @param request - GetMediaConnectFlowAllOutputNameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8674,7 +8678,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the names of all outputs for a specific MediaConnect instance.
+   * Retrieves the names of all outputs for a MediaConnect instance.
    * 
    * @param request - GetMediaConnectFlowAllOutputNameRequest
    * @returns GetMediaConnectFlowAllOutputNameResponse
@@ -8740,7 +8744,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specific output based on the output name.
    * 
    * @remarks
-   * - If the specified flow instance ID does not exist, the API operation returns an error.
+   * - If the specified flow instance ID does not exist, the API returns an error.
    * 
    * @param request - GetMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8778,7 +8782,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specific output based on the output name.
    * 
    * @remarks
-   * - If the specified flow instance ID does not exist, the API operation returns an error.
+   * - If the specified flow instance ID does not exist, the API returns an error.
    * 
    * @param request - GetMediaConnectFlowOutputRequest
    * @returns GetMediaConnectFlowOutputResponse
@@ -9135,11 +9139,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a video editing and producing job, including the task status, timeline, template, and data.
+   * Queries the details of a video editing and producing job, including the task status, timeline, template, and data of the job.
    * 
    * @remarks
    * ### Limits
-   * This operation supports querying data of video editing tasks from the last three months.
+   * This operation supports querying editing task data only for the last three months.
    * 
    * @param request - GetMediaProducingJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9170,11 +9174,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a video editing and producing job, including the task status, timeline, template, and data.
+   * Queries the details of a video editing and producing job, including the task status, timeline, template, and data of the job.
    * 
    * @remarks
    * ### Limits
-   * This operation supports querying data of video editing tasks from the last three months.
+   * This operation supports querying editing task data only for the last three months.
    * 
    * @param request - GetMediaProducingJobRequest
    * @returns GetMediaProducingJobResponse
@@ -9269,7 +9273,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the playback URL of a media file (video or audio) by audio or video ID. After integrating the Alibaba Cloud Player SDK (for URL-based playback) or a third-party player, you can use the URL for audio and video playback.
+   * Retrieves the playback URL of a media file, such as a video or an audio file, by using the media ID. After you integrate the ApsaraVideo Player SDK for URL-based playback or a third-party player, you can use the URL to play the media file.
    * 
    * @param request - GetPlayInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9308,7 +9312,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the playback URL of a media file (video or audio) by audio or video ID. After integrating the Alibaba Cloud Player SDK (for URL-based playback) or a third-party player, you can use the URL for audio and video playback.
+   * Retrieves the playback URL of a media file, such as a video or an audio file, by using the media ID. After you integrate the ApsaraVideo Player SDK for URL-based playback or a third-party player, you can use the URL to play the media file.
    * 
    * @param request - GetPlayInfoRequest
    * @returns GetPlayInfoResponse
@@ -9733,7 +9737,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves tags of a live stream media asset.
+   * Queries the tagging records of a specified streaming media asset. You can filter the records by tagging start time, sort the records by time, and paginate the results.
    * 
    * @param request - GetStreamTagListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9796,7 +9800,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves tags of a live stream media asset.
+   * Queries the tagging records of a specified streaming media asset. You can filter the records by tagging start time, sort the records by time, and paginate the results.
    * 
    * @param request - GetStreamTagListRequest
    * @returns GetStreamTagListResponse
@@ -10091,7 +10095,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of video information.
+   * Queries a list of audio and video media assets based on conditions such as creation time, category, and video status, and supports sorting and paging.
    * 
    * @remarks
    * This operation retrieves up to 5,000 audio and video files that meet specified filter conditions, such as video status and category ID. Specify StartTime and EndTime to retrieve data in batches.
@@ -10149,7 +10153,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of video information.
+   * Queries a list of audio and video media assets based on conditions such as creation time, category, and video status, and supports sorting and paging.
    * 
    * @remarks
    * This operation retrieves up to 5,000 audio and video files that meet specified filter conditions, such as video status and category ID. Specify StartTime and EndTime to retrieve data in batches.
@@ -10541,11 +10545,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Insert a media asset into the search library.
+   * Adds a video, audio, or image to a specified search library, and supports configuring the media asset ID, basic information, and business group. The returned media asset ID can be used to query indexing tasks or perform subsequent operations on the media asset.
    * 
    * @remarks
-   * ### Prerequisites
-   * Before inserting a media asset into the search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) API to create the search library.
+   * ### Before you begin
+   * Before you insert a media asset into a search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) operation to create the search library.
    * 
    * @param request - InsertMediaToSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10600,11 +10604,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Insert a media asset into the search library.
+   * Adds a video, audio, or image to a specified search library, and supports configuring the media asset ID, basic information, and business group. The returned media asset ID can be used to query indexing tasks or perform subsequent operations on the media asset.
    * 
    * @remarks
-   * ### Prerequisites
-   * Before inserting a media asset into the search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) API to create the search library.
+   * ### Before you begin
+   * Before you insert a media asset into a search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) operation to create the search library.
    * 
    * @param request - InsertMediaToSearchLibRequest
    * @returns InsertMediaToSearchLibResponse
@@ -10681,11 +10685,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.
+   * Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
    * 
    * @remarks
-   * This operation allows you to query a list of AI agent instances based on a specified agent ID (`AIAgentId`), and optional parameters such as the time range (`StartTime` and `EndTime`), number of entries per page (`PageSize`), and current page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call logs of each instance.
-   * >Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.
+   * Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
+   * >Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
    * 
    * @param request - ListAIAgentInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10732,11 +10736,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.
+   * Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
    * 
    * @remarks
-   * This operation allows you to query a list of AI agent instances based on a specified agent ID (`AIAgentId`), and optional parameters such as the time range (`StartTime` and `EndTime`), number of entries per page (`PageSize`), and current page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call logs of each instance.
-   * >Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.
+   * Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
+   * >Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
    * 
    * @param request - ListAIAgentInstanceRequest
    * @returns ListAIAgentInstanceResponse
@@ -10999,7 +11003,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all tags for media assets in the public media asset library.
+   * Lists all tags for media assets in the public material library.
    * 
    * @param request - ListAllPublicMediaTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11034,7 +11038,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all tags for media assets in the public media asset library.
+   * Lists all tags for media assets in the public material library.
    * 
    * @param request - ListAllPublicMediaTagsRequest
    * @returns ListAllPublicMediaTagsResponse
@@ -12393,7 +12397,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of real-time media transcoding templates by calling ListLiveTranscodeTemplates.
+   * Queries real-time media transcoding templates.
    * 
    * @param request - ListLiveTranscodeTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12448,7 +12452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of real-time media transcoding templates by calling ListLiveTranscodeTemplates.
+   * Queries real-time media transcoding templates.
    * 
    * @param request - ListLiveTranscodeTemplatesRequest
    * @returns ListLiveTranscodeTemplatesResponse
@@ -13497,7 +13501,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the program schedule of a MediaWeaver channel.
+   * Retrieves the program schedule.
+   * 
+   * @remarks
+   * Calls the ListSchedules operation to retrieve the program schedule.
    * 
    * @param request - ListSchedulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13540,7 +13547,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the program schedule of a MediaWeaver channel.
+   * Retrieves the program schedule.
+   * 
+   * @remarks
+   * Calls the ListSchedules operation to retrieve the program schedule.
    * 
    * @param request - ListSchedulesRequest
    * @returns ListSchedulesResponse
@@ -13551,7 +13561,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of search libraries.
+   * Queries the search library list by paging and returns the name, status, configuration, and index information of each search library.
    * 
    * @param request - ListSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13586,7 +13596,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of search libraries.
+   * Queries the search library list by paging and returns the name, status, configuration, and index information of each search library.
    * 
    * @param request - ListSearchLibRequest
    * @returns ListSearchLibResponse
@@ -14537,11 +14547,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables Source Failover for a MediaConnect flow.
+   * Enables input dual-stream disaster recovery for a MediaConnect instance.
    * 
    * @remarks
-   * - Before this operation, you must add a source to the flow.
-   * - After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.
+   * - Add an input before calling this operation to enable dual-stream disaster recovery.
+   * - After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.
    * 
    * @param request - OpenMediaConnectFlowFailoverRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14572,11 +14582,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables Source Failover for a MediaConnect flow.
+   * Enables input dual-stream disaster recovery for a MediaConnect instance.
    * 
    * @remarks
-   * - Before this operation, you must add a source to the flow.
-   * - After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.
+   * - Add an input before calling this operation to enable dual-stream disaster recovery.
+   * - After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.
    * 
    * @param request - OpenMediaConnectFlowFailoverRequest
    * @returns OpenMediaConnectFlowFailoverResponse
@@ -14847,7 +14857,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query IPC usage.
+   * Queries the IPC usage.
    * 
    * @param request - QueryIpcQuotaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14894,7 +14904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query IPC usage.
+   * Queries the IPC usage.
    * 
    * @param request - QueryIpcQuotaRequest
    * @returns QueryIpcQuotaResponse
@@ -14977,6 +14987,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries a list of content moderation jobs.
+   * 
+   * @remarks
+   * Query only the content moderation jobs within the most recent three months.
+   * 
    * @param request - QueryMediaCensorJobListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns QueryMediaCensorJobListResponse
@@ -15046,6 +15061,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries a list of content moderation jobs.
+   * 
+   * @remarks
+   * Query only the content moderation jobs within the most recent three months.
+   * 
    * @param request - QueryMediaCensorJobListRequest
    * @returns QueryMediaCensorJobListResponse
    */
@@ -15055,7 +15075,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the indexing jobs enabled for a media asset.
+   * Queries the index task information of a specified media asset and returns the processing status, submission time, and completion time of various index tasks.
    * 
    * @param request - QueryMediaIndexJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15090,7 +15110,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the indexing jobs enabled for a media asset.
+   * Queries the index task information of a specified media asset and returns the processing status, submission time, and completion time of various index tasks.
    * 
    * @param request - QueryMediaIndexJobRequest
    * @returns QueryMediaIndexJobResponse
@@ -15101,7 +15121,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets details about a search index.
+   * Queries the details of a specific type of index in a specified search library, including the index status and the number of associated media assets.
    * 
    * @param request - QuerySearchIndexRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15136,7 +15156,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets details about a search index.
+   * Queries the details of a specific type of index in a specified search library, including the index status and the number of associated media assets.
    * 
    * @param request - QuerySearchIndexRequest
    * @returns QuerySearchIndexResponse
@@ -15147,7 +15167,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets information about a search library.
+   * Queries the configuration and status of a specified search library, and returns the search library information, index configuration status, and index resource readiness status.
    * 
    * @param request - QuerySearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15178,7 +15198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets information about a search library.
+   * Queries the configuration and status of a specified search library, and returns the search library information, index configuration status, and index resource readiness status.
    * 
    * @param request - QuerySearchLibRequest
    * @returns QuerySearchLibResponse
@@ -15727,7 +15747,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resumes an output of a MediaConnect flow. When resumed, the output can deliver the live stream to the destination.
+   * Resumes an output of a MediaConnect instance and restores the normal output of live streaming signals.
    * 
    * @param request - ResumeMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15762,7 +15782,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resumes an output of a MediaConnect flow. When resumed, the output can deliver the live stream to the destination.
+   * Resumes an output of a MediaConnect instance and restores the normal output of live streaming signals.
    * 
    * @param request - ResumeMediaConnectFlowOutputRequest
    * @returns ResumeMediaConnectFlowOutputResponse
@@ -15889,7 +15909,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reanalyzes search index tasks for specified media assets in batches. You can rerun index tasks for up to 20 media assets per request.
+   * Resubmits the index processing tasks for specified media assets, supporting the specification of index types and batch submission of media asset IDs.
    * 
    * @param request - SearchIndexJobRerunRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15932,7 +15952,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reanalyzes search index tasks for specified media assets in batches. You can rerun index tasks for up to 20 media assets per request.
+   * Resubmits the index processing tasks for specified media assets, supporting the specification of index types and batch submission of media asset IDs.
    * 
    * @param request - SearchIndexJobRerunRequest
    * @returns SearchIndexJobRerunResponse
@@ -15943,10 +15963,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves media asset information that matches the specified parameters.
+   * Retrieves media assets based on conditional criteria such as the title, creation time, and custom property, and returns the information of the matched media assets. Sorting and paging are supported in the paged query.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the IMS Multimodal Search Customer Support group and contact us.
+   * For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&A group and retrieve support from us.
    * 
    * @param request - SearchMediaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16005,10 +16025,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves media asset information that matches the specified parameters.
+   * Retrieves media assets based on conditional criteria such as the title, creation time, and custom property, and returns the information of the matched media assets. Sorting and paging are supported in the paged query.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the IMS Multimodal Search Customer Support group and contact us.
+   * For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&A group and retrieve support from us.
    * 
    * @param request - SearchMediaRequest
    * @returns SearchMediaResponse
@@ -16019,10 +16039,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a multimodal search based on person names, subtitles, and AI categories.
+   * Retrieves media assets based on recognized content such as person names, on-screen text, or AI categories. Supports returning matched media assets and hit segments within specified media assets.
    * 
    * @remarks
-   * Performs a multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset granularity, while precise search returns matched segment information within the media asset.
+   * Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.
    * 
    * @param request - SearchMediaByAILabelRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16101,10 +16121,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a multimodal search based on person names, subtitles, and AI categories.
+   * Retrieves media assets based on recognized content such as person names, on-screen text, or AI categories. Supports returning matched media assets and hit segments within specified media assets.
    * 
    * @remarks
-   * Performs a multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset granularity, while precise search returns matched segment information within the media asset.
+   * Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.
    * 
    * @param request - SearchMediaByAILabelRequest
    * @returns SearchMediaByAILabelResponse
@@ -16115,10 +16135,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for media assets by face image (coarse search). Accepts a face image as input and returns information about media assets that contain the person.
+   * Retrieves candidate media assets based on an input face image and returns the IDs of the candidate media assets. To obtain the video clips in which the person appears, call SearchMediaClipByFace.
    * 
    * @remarks
-   * To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.
    * 
    * @param request - SearchMediaByFaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16185,10 +16205,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for media assets by face image (coarse search). Accepts a face image as input and returns information about media assets that contain the person.
+   * Retrieves candidate media assets based on an input face image and returns the IDs of the candidate media assets. To obtain the video clips in which the person appears, call SearchMediaClipByFace.
    * 
    * @remarks
-   * To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.
    * 
    * @param request - SearchMediaByFaceRequest
    * @returns SearchMediaByFaceResponse
@@ -16199,10 +16219,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs hybrid search for media assets. Combines intelligent tag text search and large model search capabilities for multi-channel recall, allowing users to search using natural language descriptions.
+   * Queries relevant media assets by combining intelligent tag-based text retrieval and large model retrieval, and supports querying the hit details of a specified media asset.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
    * 
    * @param request - SearchMediaByHybridRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16265,10 +16285,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs hybrid search for media assets. Combines intelligent tag text search and large model search capabilities for multi-channel recall, allowing users to search using natural language descriptions.
+   * Queries relevant media assets by combining intelligent tag-based text retrieval and large model retrieval, and supports querying the hit details of a specified media asset.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
    * 
    * @param request - SearchMediaByHybridRequest
    * @returns SearchMediaByHybridResponse
@@ -16279,10 +16299,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for media assets by using large models. Users can perform searches by using natural language descriptions.
+   * Retrieves semantically related visual content based on natural language descriptions and returns matching media assets and clip information.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
    * 
    * @param request - SearchMediaByMultimodalRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16341,10 +16361,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for media assets by using large models. Users can perform searches by using natural language descriptions.
+   * Retrieves semantically related visual content based on natural language descriptions and returns matching media assets and clip information.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
    * 
    * @param request - SearchMediaByMultimodalRequest
    * @returns SearchMediaByMultimodalResponse
@@ -16355,10 +16375,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries media asset clips by face image in exact search mode and returns the clip information of the matched person in the media assets based on rough search results.
+   * Queries the matching clips of a target person in specified candidate media assets based on face coarse search results, and returns the appearance time intervals and related face information.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
    * 
    * @param request - SearchMediaClipByFaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16409,10 +16429,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries media asset clips by face image in exact search mode and returns the clip information of the matched person in the media assets based on rough search results.
+   * Queries the matching clips of a target person in specified candidate media assets based on face coarse search results, and returns the appearance time intervals and related face information.
    * 
    * @remarks
-   * For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.
+   * For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
    * 
    * @param request - SearchMediaClipByFaceRequest
    * @returns SearchMediaClipByFaceResponse
@@ -17081,11 +17101,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables event notifications for an AI Agent and sets the Callback URL and the Event Types to subscribe to.
+   * Enables or disables agent event notifications, and configures the callback URL and event types of interest.
    * 
    * @remarks
-   * ## Description
-   * This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.
+   * ## Request description
+   * This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (`EnableNotify`), set the callback URL for receiving notifications (`CallbackUrl`), and specify the types of event notifications to receive (`EventTypes`). Additionally, you can pass a verification token (`Token`) to enhance security. Upon a successful request, a unique request ID (`RequestId`) is returned for subsequent tracking.
    * 
    * @param request - SetNotifyConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17140,11 +17160,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables event notifications for an AI Agent and sets the Callback URL and the Event Types to subscribe to.
+   * Enables or disables agent event notifications, and configures the callback URL and event types of interest.
    * 
    * @remarks
-   * ## Description
-   * This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.
+   * ## Request description
+   * This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (`EnableNotify`), set the callback URL for receiving notifications (`CallbackUrl`), and specify the types of event notifications to receive (`EventTypes`). Additionally, you can pass a verification token (`Token`) to enhance security. Upon a successful request, a unique request ID (`RequestId`) is returned for subsequent tracking.
    * 
    * @param request - SetNotifyConfigRequest
    * @returns SetNotifyConfigResponse
@@ -17204,7 +17224,7 @@ export default class Client extends OpenApi {
    * Starts an AI agent instance configured in IMS.
    * 
    * @remarks
-   * Use this API to start a configured AI agent instance and engage it in a conversation. You must provide the agent ID (`AIAgentId`) and runtime configuration (`RuntimeConfig`). Optional parameters include the template configuration (`TemplateConfig`) and user-defined information (`UserData`). After the agent instance is successfully started, a unique `InstanceId` is returned for subsequent tracking or operations.
+   * You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (`AIAgentId`) and runtime configuration (`RuntimeConfig`). Optional parameters include the template configuration (`TemplateConfig`) and user data (`UserData`). After the agent instance is successfully started, a unique `InstanceId` is returned for subsequent tracking or operations.
    * 
    * @param tmpReq - StartAIAgentInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17280,7 +17300,7 @@ export default class Client extends OpenApi {
    * Starts an AI agent instance configured in IMS.
    * 
    * @remarks
-   * Use this API to start a configured AI agent instance and engage it in a conversation. You must provide the agent ID (`AIAgentId`) and runtime configuration (`RuntimeConfig`). Optional parameters include the template configuration (`TemplateConfig`) and user-defined information (`UserData`). After the agent instance is successfully started, a unique `InstanceId` is returned for subsequent tracking or operations.
+   * You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (`AIAgentId`) and runtime configuration (`RuntimeConfig`). Optional parameters include the template configuration (`TemplateConfig`) and user data (`UserData`). After the agent instance is successfully started, a unique `InstanceId` is returned for subsequent tracking or operations.
    * 
    * @param request - StartAIAgentInstanceRequest
    * @returns StartAIAgentInstanceResponse
@@ -19032,7 +19052,7 @@ export default class Client extends OpenApi {
    * Submits an intelligent production job.
    * 
    * @remarks
-   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After the job is submitted, a job ID is returned. The job is not yet complete and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the [Query intelligent production job](https://help.aliyun.com/document_detail/441215.html) operation to query the job status.
+   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling [Query an intelligent production job](https://help.aliyun.com/document_detail/441215.html).
    * 
    * @param tmpReq - SubmitIProductionJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19112,7 +19132,7 @@ export default class Client extends OpenApi {
    * Submits an intelligent production job.
    * 
    * @remarks
-   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After the job is submitted, a job ID is returned. The job is not yet complete and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the [Query intelligent production job](https://help.aliyun.com/document_detail/441215.html) operation to query the job status.
+   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling [Query an intelligent production job](https://help.aliyun.com/document_detail/441215.html).
    * 
    * @param request - SubmitIProductionJobRequest
    * @returns SubmitIProductionJobResponse
@@ -21056,7 +21076,7 @@ export default class Client extends OpenApi {
    * Submits a video understanding task.
    * 
    * @remarks
-   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed immediately and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the [Query intelligent content understanding tasks](https://help.aliyun.com/document_detail/2975154.html) operation.
+   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the [Query intelligent content understanding tasks](https://help.aliyun.com/document_detail/2975154.html) operation.
    * 
    * @param tmpReq - SubmitVideoCognitionJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21116,7 +21136,7 @@ export default class Client extends OpenApi {
    * Submits a video understanding task.
    * 
    * @remarks
-   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed immediately and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the [Query intelligent content understanding tasks](https://help.aliyun.com/document_detail/2975154.html) operation.
+   * This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the [Query intelligent content understanding tasks](https://help.aliyun.com/document_detail/2975154.html) operation.
    * 
    * @param request - SubmitVideoCognitionJobRequest
    * @returns SubmitVideoCognitionJobResponse
@@ -21430,7 +21450,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified AI agent instance.
    * 
    * @remarks
-   * Allows you to specify an agent instance ID and configuration to update the agent configuration, such as the voice.
+   * Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.
    * 
    * @param tmpReq - UpdateAIAgentInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21486,7 +21506,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified AI agent instance.
    * 
    * @remarks
-   * Allows you to specify an agent instance ID and configuration to update the agent configuration, such as the voice.
+   * Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.
    * 
    * @param request - UpdateAIAgentInstanceRequest
    * @returns UpdateAIAgentInstanceResponse
@@ -22529,11 +22549,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modify the input information of a specific MediaConnect flow
+   * Modifies the input of a MediaConnect flow instance.
    * 
    * @remarks
-   * - The input can only be modified when the Flow instance status is offline.
-   * - The input type cannot be modified.
+   * - You can modify the input only when the flow instance status is offline.
+   * - You cannot modify the input type.
    * 
    * @param request - UpdateMediaConnectFlowInputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22592,11 +22612,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modify the input information of a specific MediaConnect flow
+   * Modifies the input of a MediaConnect flow instance.
    * 
    * @remarks
-   * - The input can only be modified when the Flow instance status is offline.
-   * - The input type cannot be modified.
+   * - You can modify the input only when the flow instance status is offline.
+   * - You cannot modify the input type.
    * 
    * @param request - UpdateMediaConnectFlowInputRequest
    * @returns UpdateMediaConnectFlowInputResponse
@@ -22607,11 +22627,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies an output of a MediaConnect flow.
+   * Modifies an output of a MediaConnect flow instance.
    * 
    * @remarks
-   * - You can modify an output only when the flow is in the offline state.
-   * - The output type cannot be modified.
+   * - You can modify an output only when the instance status of the flow is offline.
+   * - You cannot modify the output type.
    * 
    * @param request - UpdateMediaConnectFlowOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22670,11 +22690,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies an output of a MediaConnect flow.
+   * Modifies an output of a MediaConnect flow instance.
    * 
    * @remarks
-   * - You can modify an output only when the flow is in the offline state.
-   * - The output type cannot be modified.
+   * - You can modify an output only when the instance status of the flow is offline.
+   * - You cannot modify the output type.
    * 
    * @param request - UpdateMediaConnectFlowOutputRequest
    * @returns UpdateMediaConnectFlowOutputResponse
@@ -22685,7 +22705,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the state of a MediaConnect flow.
+   * Modifies the status of a MediaConnect flow instance.
    * 
    * @param request - UpdateMediaConnectFlowStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22720,7 +22740,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the state of a MediaConnect flow.
+   * Modifies the status of a MediaConnect flow instance.
    * 
    * @param request - UpdateMediaConnectFlowStatusRequest
    * @returns UpdateMediaConnectFlowStatusResponse
@@ -23105,7 +23125,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Update media asset information in the search library.
+   * Updates the information of an existing media asset in a specified search library. Specifies the target media asset by its ID and submits the updates in the message body.
    * 
    * @param request - UpdateMediaToSearchLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23148,7 +23168,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Update media asset information in the search library.
+   * Updates the information of an existing media asset in a specified search library. Specifies the target media asset by its ID and submits the updates in the message body.
    * 
    * @param request - UpdateMediaToSearchLibRequest
    * @returns UpdateMediaToSearchLibResponse

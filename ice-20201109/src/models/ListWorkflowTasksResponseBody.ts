@@ -137,7 +137,7 @@ export class ListWorkflowTasksResponseBodyTaskList extends $dara.Model {
    * The input of the workflow task.
    * 
    * @example
-   * {\\"Type\\":\\"Media\\",\\"Media\\":\\"****8b40884171efb0d9e7f7f458****\\"}
+   * {\"Type\":\"Media\",\"Media\":\"****8b40884171efb0d9e7f7f458****\"}
    */
   taskInput?: string;
   /**

@@ -6,8 +6,8 @@ export class ListLiveTranscodeTemplatesRequest extends $dara.Model {
   /**
    * @remarks
    * The template category. Valid values:
-   * - system: system template.
-   * - customized: custom template.
+   * - system: System.
+   * - customized: Custom.
    * 
    * @example
    * customized
@@ -15,7 +15,7 @@ export class ListLiveTranscodeTemplatesRequest extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The search keyword. You can search by template ID or name. Name supports fuzzy match.
+   * The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
    * 
    * @example
    * my_template
@@ -39,10 +39,9 @@ export class ListLiveTranscodeTemplatesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The sorting order. Sorts by CreateTime. Default value: desc. Valid values:
-   * 
-   * - asc: ascending order.
-   * - desc: descending order.
+   * The sort order. The results are sorted by creation time. Default value: desc. Valid values:
+   * - asc: Ascending.
+   * - desc: Descending.
    * 
    * @example
    * asc
@@ -51,11 +50,10 @@ export class ListLiveTranscodeTemplatesRequest extends $dara.Model {
   /**
    * @remarks
    * The template type. Valid values:
-   * 
-   * - normal: standard.
-   * - narrow-band: narrowband HD.
-   * - audio-only: audio only.
-   * - origin: original quality.
+   * - normal: Standard.
+   * - narrow-band: Narrowband HD.
+   * - audio-only: Audio-only.
+   * - origin: Original quality.
    * 
    * @example
    * normal
@@ -64,7 +62,6 @@ export class ListLiveTranscodeTemplatesRequest extends $dara.Model {
   /**
    * @remarks
    * The video codec. Valid values:
-   * 
    * - H.264
    * - H.265
    * 

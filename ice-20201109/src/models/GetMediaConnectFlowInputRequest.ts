@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConnectFlowInputRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow instance ID.
+   * The instance ID of the flow.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetMediaConnectFlowInputRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * Specifies whether to return the internal IP address for stream ingestion. This parameter is valid only when cloud access is established over an Express Connect circuit.
+   * Specifies whether to return the internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
    * 
    * @example
    * on

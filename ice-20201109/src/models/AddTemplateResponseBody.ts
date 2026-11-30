@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddTemplateResponseBodyTemplate extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the template.
+   * The Timeline template Config documentation.
    * 
    * @example
    * See Config documentation
@@ -13,7 +13,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The URL of the template cover.
+   * The template cover.
    * 
    * @example
    * http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg
@@ -21,7 +21,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   coverUrl?: string;
   /**
    * @remarks
-   * The source from which the template was created.
+   * The template creation source.
    * 
    * @example
    * OpenAPI
@@ -29,7 +29,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   createSource?: string;
   /**
    * @remarks
-   * The source from which the template was modified.
+   * The template modification source.
    * 
    * @example
    * OpenAPI
@@ -37,7 +37,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   modifiedSource?: string;
   /**
    * @remarks
-   * The name of the template.
+   * The template name.
    * 
    * @example
    * TemplateName
@@ -45,7 +45,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The media asset ID of the preview video.
+   * The media ID of the preview video.
    * 
    * @example
    * ****01bf24bf41c78b2754cb3187****
@@ -53,7 +53,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   previewMedia?: string;
   /**
    * @remarks
-   * The status of the template.
+   * The template status.
    * 
    * @example
    * Available
@@ -61,7 +61,7 @@ export class AddTemplateResponseBodyTemplate extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the template.
+   * The template ID.
    * 
    * @example
    * ****01bf24bf41c78b2754cb3187****

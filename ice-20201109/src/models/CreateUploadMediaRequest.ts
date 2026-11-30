@@ -28,7 +28,7 @@ export class CreateUploadMediaRequest extends $dara.Model {
    * - Ext (required): the file name extension.
    * 
    * @example
-   * {\\"Type\\":\\"video\\",\\"Name\\":\\"test\\",\\"Size\\":108078336,\\"Ext\\":\\"mp4\\"}
+   * {\"Type\":\"video\",\"Name\":\"test\",\"Size\":108078336,\"Ext\":\"mp4\"}
    */
   fileInfo?: string;
   /**
@@ -65,7 +65,7 @@ export class CreateUploadMediaRequest extends $dara.Model {
    * DynamicMetaData: the dynamic metadata. The value is a string.
    * 
    * @example
-   * {\\"Title\\": \\"UploadTest\\", \\"Description\\": \\"UploadImageTest\\", \\"Tags\\": \\"tag1,tag2\\",\\"BusinessType\\":\\"cover\\"}
+   * {\"Title\": \"UploadTest\", \"Description\": \"UploadImageTest\", \"Tags\": \"tag1,tag2\",\"BusinessType\":\"cover\"}
    */
   mediaMetaData?: string;
   /**
@@ -78,7 +78,7 @@ export class CreateUploadMediaRequest extends $dara.Model {
    * > - This parameter triggers an [asynchronous task](https://help.aliyun.com/document_detail/3027141.html). After submission, the task is not immediately completed and enters a background queue for asynchronous execution.
    * 
    * @example
-   * {\\"ProcessType\\":\\"Workflow\\",\\"ProcessID\\":\\"74ba870f1a4873a3ba238e0bf6fa9***\\"}
+   * {\"ProcessType\":\"Workflow\",\"ProcessID\":\"74ba870f1a4873a3ba238e0bf6fa9***\"}
    */
   postProcessConfig?: string;
   /**
@@ -89,7 +89,7 @@ export class CreateUploadMediaRequest extends $dara.Model {
    * - StorageLocation: only VOD storage is supported. User-owned OSS storage is not supported.
    * 
    * @example
-   * {\\"StorageType\\":\\"oss\\",\\"StorageLocation\\":\\"outin-***.oss-cn-shanghai.aliyuncs.com\\"}
+   * {\"StorageType\":\"oss\",\"StorageLocation\":\"outin-***.oss-cn-shanghai.aliyuncs.com\"}
    */
   uploadTargetConfig?: string;
   /**

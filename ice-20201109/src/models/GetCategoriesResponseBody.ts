@@ -16,7 +16,7 @@ export class GetCategoriesResponseBodyCategory extends $dara.Model {
    * The category name.
    * 
    * @example
-   * First-level category
+   * 一级分类
    */
   cateName?: string;
   /**

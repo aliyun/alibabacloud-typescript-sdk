@@ -9,12 +9,12 @@ import { AIAgentTemplateConfig } from "./AiagentTemplateConfig";
 export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   /**
    * @remarks
-   * The agent template configuration.
+   * The template configuration of the agent.
    */
   agentConfig?: AIAgentConfig;
   /**
    * @remarks
-   * The PSTN call details. This field may be empty if the call has not ended.
+   * The PSTN call details. This parameter may be empty if the call has not ended.
    */
   callInfo?: AIAgentCallInfo;
   /**
@@ -35,7 +35,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The update time (UTC).
+   * The modification time (UTC).
    * 
    * @example
    * 2025-07-18T06:40:12.000+00:00
@@ -59,7 +59,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The status of the agent instance, such as Finished or Executing.
+   * The status of the agent instance, such as Finished and Executing.
    * 
    * @example
    * Finished
@@ -67,7 +67,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The agent template configuration.
+   * The template configuration of the agent.
    * 
    * @example
    * {"VoiceChat": {"AppId": "your_voice_chat_app_id"}}
@@ -77,7 +77,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   templateConfig?: AIAgentTemplateConfig;
   /**
    * @remarks
-   * The user-defined data.
+   * The custom user data.
    * 
    * @example
    * {"Email":"johndoe@example.com","Preferences":{"Language":"en"}}

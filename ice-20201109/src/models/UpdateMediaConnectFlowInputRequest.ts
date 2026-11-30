@@ -13,7 +13,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   cidrs?: string;
   /**
    * @remarks
-   * The flow ID.
+   * The instance ID of the flow.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The source URL. You can modify this parameter only when the source type is RTMP-PULL or SRT-Listener.
+   * The input URL. You can modify this parameter when the input type is RTMP-PULL or SRT-Listener.
    * 
    * @example
    * rtmp://pull.test.alivecdn.com/live/alitest
@@ -31,7 +31,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   inputFromUrl?: string;
   /**
    * @remarks
-   * Input name. This parameter is required only when primary/standby input is enabled for the instance.
+   * The input name. This parameter is required only when primary and secondary inputs are enabled for the instance.
    * 
    * @example
    * input1
@@ -39,7 +39,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   inputName?: string;
   /**
    * @remarks
-   * The maximum bitrate. Unit: bit/s.
+   * The input bitrate.
    * 
    * @example
    * 2000000
@@ -47,7 +47,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   maxBitrate?: number;
   /**
    * @remarks
-   * The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 1000
@@ -55,7 +55,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   srtLatency?: number;
   /**
    * @remarks
-   * The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * FICUBPX4Q77DYHRF
@@ -63,7 +63,7 @@ export class UpdateMediaConnectFlowInputRequest extends $dara.Model {
   srtPassphrase?: string;
   /**
    * @remarks
-   * The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+   * The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 32

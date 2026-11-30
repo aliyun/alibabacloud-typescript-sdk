@@ -117,7 +117,7 @@ export class GetLiveEditingJobResponseBodyLiveEditingJobOutputMediaConfig extend
   mediaURL?: string;
   /**
    * @remarks
-   * If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.
+   * If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.
    * 
    * @example
    * outin-xxxxxx.oss-cn-shanghai.aliyuncs.com
@@ -178,7 +178,7 @@ export class GetLiveEditingJobResponseBodyLiveEditingJob extends $dara.Model {
    * The clips.
    * 
    * @example
-   * [{\\"StartTime\\": \\" 2021-06-21T08:01:00Z\\",  \\"EndTime\\": \\" 2021-06-21T08:03:00Z\\" }]
+   * [{\"StartTime\": \" 2021-06-21T08:01:00Z\",  \"EndTime\": \" 2021-06-21T08:03:00Z\" }]
    */
   clips?: string;
   /**
@@ -281,7 +281,7 @@ export class GetLiveEditingJobResponseBodyLiveEditingJob extends $dara.Model {
    * The user-defined data.
    * 
    * @example
-   * {"key": "value\\"}
+   * {"key": "value\"}
    */
   userData?: string;
   static names(): { [key: string]: string } {

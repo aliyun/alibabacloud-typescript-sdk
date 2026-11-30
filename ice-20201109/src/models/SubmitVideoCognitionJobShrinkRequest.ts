@@ -10,7 +10,7 @@ export class SubmitVideoCognitionJobShrinkRequest extends $dara.Model {
   inputShrink?: string;
   /**
    * @remarks
-   * The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot detection, custom tagging, and action recognition.
+   * The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot segmentation, custom tagging, and action recognition.
    * 
    * @example
    * {
@@ -28,10 +28,17 @@ export class SubmitVideoCognitionJobShrinkRequest extends $dara.Model {
    * }
    */
   params?: string;
+  /**
+   * @remarks
+   * The template configuration.
+   * 
+   * @example
+   * {"AnalyseTypes":"ocr,face"}
+   */
   templateConfig?: string;
   /**
    * @remarks
-   * The template ID used to specify the analysis algorithm. For template-related operations, refer to [Create a custom template](https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate) and [Smart tagging template](https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template).
+   * The ID of the template used to specify the analysis algorithm. For related operations, see [Create a custom template](https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate) and [Smart label templates](https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template).
    * 
    * @example
    * 39f8e0bc00***************
@@ -47,7 +54,7 @@ export class SubmitVideoCognitionJobShrinkRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The user-defined data. The data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.
+   * The user-defined data. This data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.
    * 
    * @example
    * {"test":1}

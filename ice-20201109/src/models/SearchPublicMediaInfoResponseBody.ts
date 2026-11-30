@@ -8,7 +8,7 @@ export class SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoDynamicMe
    * The metadata JSON string.
    * 
    * @example
-   * "{\\"AuditionUrl\\": \\"http://xxx\\", \\"AuditionCount\\": 3...}"
+   * "{\"AuditionUrl\": \"http://xxx\", \"AuditionCount\": 3...}"
    */
   data?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMediaConnectFlowOutputRequest extends $dara.Model {
   /**
    * @remarks
-   * The flow ID.
+   * The instance ID of the flow.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteMediaConnectFlowOutputRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The name of the output that you want to delete.
+   * The name of the output.
    * 
    * This parameter is required.
    * 

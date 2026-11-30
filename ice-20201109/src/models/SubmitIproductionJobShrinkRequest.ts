@@ -14,11 +14,11 @@ export class SubmitIProductionJobShrinkRequest extends $dara.Model {
    * - **CaptionExtraction**: subtitle fetch
    * - **VideoGreenScreenMatting**: image matting
    * - **FaceBeauty**: video face beautification
-   * - **VideoH2V**: video landscape-to-portrait conversion
+   * - **VideoH2V**: video horizontal-to-vertical conversion
    * - **MusicSegmentDetect**: chorus detection
-   * - **AudioBeatDetection**: beat detection
+   * - **AudioBeatDetection**: audio beat detection
    * - **AudioQualityAssessment**: audio quality assessment
-   * - **SpeechDenoise**: speech noise reduction
+   * - **SpeechDenoise**: speech denoising
    * - **AudioMixing**: audio mixing
    * - **MusicDemix**: vocal and accompaniment separation
    * 
@@ -32,7 +32,7 @@ export class SubmitIProductionJobShrinkRequest extends $dara.Model {
    * @remarks
    * The input media. OSS paths and media asset IDs are supported.
    * 
-   * The file requirements for the input media vary based on the algorithm feature. For more information, see the supplementary instructions below.
+   * The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
    * 
    * This parameter is required.
    */
@@ -47,11 +47,11 @@ export class SubmitIProductionJobShrinkRequest extends $dara.Model {
   jobParams?: string;
   /**
    * @remarks
-   * The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is used. You can leave this parameter empty and use the default model.
+   * The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.
    * 
-   * The following algorithm features support non-default models:
+   * Currently, the following algorithm features support non-default models:
    * * VideoDetext
-   *   * ModelId = algo-video-detext-new: a subtitle removal algorithm that delivers better results but runs slower and costs more than the default algorithm.
+   *   * ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.
    * 
    * @example
    * algo-video-detext-new

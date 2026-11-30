@@ -67,7 +67,7 @@ export class ListEditingProjectsResponseBodyProjectList extends $dara.Model {
    * The error message returned when the production of the cloud editing project fails.
    * 
    * @example
-   * The specified parameter \\"LiveStreamConfig\\" is not valid. specified parameter example is not valid.
+   * The specified parameter \"LiveStreamConfig\" is not valid. specified parameter example is not valid.
    */
   errorMessage?: string;
   /**

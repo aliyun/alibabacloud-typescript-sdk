@@ -13,10 +13,10 @@ export class PrecheckYikeAIAppJobRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The application\\"s runtime parameters, serialized as a JSON string.
+   * The application\"s runtime parameters, serialized as a JSON string.
    * 
    * @example
-   * {\\"LoadImage.1.TargetImage\\":\\"794da8a01b8c71f1b973e6e7c7586301\\"}
+   * {\"LoadImage.1.TargetImage\":\"794da8a01b8c71f1b973e6e7c7586301\"}
    */
   appParams?: string;
   static names(): { [key: string]: string } {

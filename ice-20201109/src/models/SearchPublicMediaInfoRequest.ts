@@ -16,7 +16,7 @@ export class SearchPublicMediaInfoRequest extends $dara.Model {
    * The matching conditions for dynamic metadata search.
    * 
    * @example
-   * "ApprovalStatus=\\"Available\\"&amp;MaterialBags=\\"boutiquemusic\\"&amp;Mood=\\"Nervous\\""
+   * "ApprovalStatus=\"Available\"&amp;MaterialBags=\"boutiquemusic\"&amp;Mood=\"Nervous\""
    */
   dynamicMetaDataMatchFields?: string;
   /**

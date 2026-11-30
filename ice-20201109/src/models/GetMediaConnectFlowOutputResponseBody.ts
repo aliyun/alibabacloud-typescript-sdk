@@ -53,7 +53,7 @@ export class GetMediaConnectFlowOutputResponseBodyContent extends $dara.Model {
   outputUrl?: string;
   /**
    * @remarks
-   * The instance ID of the peer flow. This parameter is required when the output type is Flow.
+   * The peer Flow instance ID. This parameter is required when the output type is Flow.
    * 
    * @example
    * 805fbdd0-575e-4146-b35d-ec7f63937b20

@@ -6,11 +6,17 @@ export class VodPackagingAssetInput extends $dara.Model {
   /**
    * @remarks
    * The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
+   * 
+   * @example
+   * OSS://test-bucket/video/202208/test.m3u8
    */
   media?: string;
   /**
    * @remarks
    * The input type. Currently, only OSS is supported.
+   * 
+   * @example
+   * OSS
    */
   type?: string;
   static names(): { [key: string]: string } {

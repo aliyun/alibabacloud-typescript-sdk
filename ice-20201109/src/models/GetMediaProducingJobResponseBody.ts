@@ -14,7 +14,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
   /**
    * @remarks
    * The error code of the video editing and producing job.
-   * >Notice: Pay attention to this field when the job fails.
+   * >Notice: Check this field when the job fails.
    * 
    * @example
    * ExceededMaximumValue
@@ -24,7 +24,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
    * @remarks
    * The time when the video editing and producing job was completed. The time is displayed in UTC.
    * 
-   * Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+   * Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
    * 
    * @example
    * 2020-12-23T13:33:52Z
@@ -34,7 +34,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
    * @remarks
    * The time when the video editing and producing job was created. The time is displayed in UTC.
    * 
-   * Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+   * Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
    * 
    * @example
    * 2020-12-23T13:33:40Z
@@ -42,8 +42,8 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
   createTime?: string;
   /**
    * @remarks
-   * The duration of the produced media.
-   * >Notice: This field has a value only when the producing task is successful and the output type is audio or video.
+   * The duration of the produced media asset.
+   * >Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.
    * 
    * @example
    * 30.500000
@@ -59,7 +59,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
   jobId?: string;
   /**
    * @remarks
-   * The resource ID of the produced media.
+   * The resource ID of the produced media asset.
    * 
    * @example
    * ****0cc6ba49eab379332c5b****
@@ -67,7 +67,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
   mediaId?: string;
   /**
    * @remarks
-   * The URL of the resource file for the produced media.
+   * The URL of the resource file for the produced media asset.
    * 
    * @example
    * http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4
@@ -77,7 +77,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
    * @remarks
    * The error message of the video editing and producing job.
    * 
-   * >Notice: Pay attention to this field when the job fails.
+   * >Notice: Check this field when the job fails.
    * 
    * @example
    * The specified "Width_Height" has exceeded maximum value.
@@ -87,12 +87,19 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
    * @remarks
    * The time when the video editing and producing job was modified. The time is displayed in UTC.
    * 
-   * Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+   * Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
    * 
    * @example
    * 2020-12-23T13:33:49Z
    */
   modifiedTime?: string;
+  /**
+   * @remarks
+   * The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.
+   * 
+   * @example
+   * 100
+   */
   progress?: number;
   /**
    * @remarks
@@ -106,11 +113,11 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
    * @remarks
    * The status of the video editing and producing job. Valid values:
    * 
-   * - Init: initial state
-   * - Queuing: queuing
-   * - Processing: processing
-   * - Success: successful
-   * - Failed: failed
+   * - Init: Initial state.
+   * - Queuing: Queuing.
+   * - Processing: Processing.
+   * - Success: Succeeded.
+   * - Failed: Failed.
    * 
    * @example
    * Failed
@@ -150,7 +157,7 @@ export class GetMediaProducingJobResponseBodyMediaProducingJob extends $dara.Mod
   userData?: string;
   /**
    * @remarks
-   * The ID of the media asset in ApsaraVideo VOD. If the produced media of the editing task is output to ApsaraVideo VOD, the produced media is registered as a media asset in ApsaraVideo VOD, and this field indicates the ID of the media asset.
+   * The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.
    * 
    * @example
    * ****332c5b0cc6ba49eab379****

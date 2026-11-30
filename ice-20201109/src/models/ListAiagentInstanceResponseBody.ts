@@ -13,7 +13,7 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
   agentConfig?: AIAgentConfig;
   /**
    * @remarks
-   * The URL of the conversation call log file for the agent instance. The file contains the CallLog structure in JSON format.
+   * The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
    * 
    * @example
    * https://example.com/call_logs/12345.json
@@ -31,11 +31,11 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
    * @remarks
    * The instance status. Valid values:
    * 
-   * - Created: The call is initiated, but the connection between both ends is not established.
+   * - Created: The call is initiated, but the connection between the two parties is not established.
    * 
-   * - Executing: The call executes, and the connection between both ends is established.
+   * - Executing: The call is being executed, and the connection between the two parties is established.
    * 
-   * - Finished: The call has ended.
+   * - Finished: The call is finished.
    * 
    * @example
    * Finished

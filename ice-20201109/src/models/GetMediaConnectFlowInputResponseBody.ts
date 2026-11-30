@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   /**
    * @remarks
-   * The IP address whitelist for the backup input.
+   * The IP address whitelist of the backup input.
    * 
    * @example
    * 10.211.0.0/17
@@ -21,7 +21,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupCreateTime?: string;
   /**
    * @remarks
-   * The internal IP address for backup stream ingestion. This field is valid only when cloud access is established over an Express Connect circuit.
+   * The internal IP address for pushing the backup stream. This parameter is valid only when cloud access is established through an Express Connect circuit.
    * 
    * @example
    * ""
@@ -29,7 +29,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupInnerInputUrl?: string;
   /**
    * @remarks
-   * The backup input name.
+   * The name of the backup input.
    * 
    * @example
    * AliTestInput-sub
@@ -37,7 +37,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupInputName?: string;
   /**
    * @remarks
-   * The backup input status, which indicates whether the backup stream is being ingested.
+   * The status of the backup input, which indicates whether the backup stream is being pushed.
    * 
    * @example
    * online
@@ -45,7 +45,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupInputStatus?: string;
   /**
    * @remarks
-   * The backup input URL.
+   * The URL of the backup input.
    * 
    * @example
    * rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be_backup
@@ -53,7 +53,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupInputUrl?: string;
   /**
    * @remarks
-   * The maximum bitrate for the backup input.
+   * The maximum bitrate of the backup input.
    * 
    * @example
    * 2000000
@@ -61,7 +61,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupMaxBitrate?: number;
   /**
    * @remarks
-   * The SRT latency for the backup input.
+   * The SRT latency of the backup input.
    * 
    * @example
    * 120
@@ -69,7 +69,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupSrtLatency?: number;
   /**
    * @remarks
-   * The SRT encryption passphrase for the backup input.
+   * The SRT encryption passphrase of the backup input.
    * 
    * @example
    * FICUBPX4Q77DYHRF
@@ -77,7 +77,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   backupSrtPassphrase?: string;
   /**
    * @remarks
-   * The SRT encryption key length for the backup input.
+   * The SRT encryption key length of the backup input.
    * 
    * @example
    * 32
@@ -93,7 +93,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   cidrs?: string;
   /**
    * @remarks
-   * The time when the input was created. The time is displayed in ISO 8601 format in UTC (ending with Z).
+   * The time when the input was created. The time is displayed in UTC and formatted in accordance with ISO 8601, ending with Z.
    * 
    * @example
    * 2024-07-18T01:29:24Z
@@ -101,7 +101,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The internal IP address for stream ingestion. This field is valid only when cloud access is established over an Express Connect circuit.
+   * The internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
    * 
    * @example
    * ""
@@ -109,7 +109,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   innerInputUrl?: string;
   /**
    * @remarks
-   * The input name.
+   * The name of the input.
    * 
    * @example
    * AliTestInput
@@ -117,7 +117,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   inputName?: string;
   /**
    * @remarks
-   * The input protocol.
+   * The input type.
    * 
    * @example
    * RTMP-PUSH
@@ -125,7 +125,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   inputProtocol?: string;
   /**
    * @remarks
-   * The input status, which indicates whether the primary stream is being ingested.
+   * The input status, which indicates whether the primary stream is being pushed.
    * 
    * @example
    * online
@@ -133,7 +133,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   inputStatus?: string;
   /**
    * @remarks
-   * The input URL.
+   * The URL of the input.
    * 
    * @example
    * rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be
@@ -141,7 +141,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   inputUrl?: string;
   /**
    * @remarks
-   * The maximum input bitrate, in bps.
+   * The maximum bitrate of the input, in bps.
    * 
    * @example
    * 2000000
@@ -149,7 +149,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   maxBitrate?: number;
   /**
    * @remarks
-   * The peer flow instance ID. This field is required when the output type is Flow.
+   * The instance ID of the peer flow. This parameter is required when the output type is Flow.
    * 
    * @example
    * 05c3adf4-aa0e-421d-a991-48ceae3e642e
@@ -157,7 +157,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   pairFlowId?: string;
   /**
    * @remarks
-   * The output name of the peer flow. This field is required only when the input type is Flow.
+   * The output name of the peer flow. This parameter is required only when the input type is Flow.
    * 
    * @example
    * AliTestOutput
@@ -165,7 +165,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   pairOutputName?: string;
   /**
    * @remarks
-   * The SRT latency, in milliseconds. This field is required only when the input type is SRT-Listener or SRT-Caller.
+   * The SRT latency, in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 1000
@@ -173,7 +173,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   srtLatency?: number;
   /**
    * @remarks
-   * The SRT encryption passphrase. This field is required only when the input type is SRT-Listener or SRT-Caller.
+   * The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * FICUBPX4Q77DYHRF
@@ -181,7 +181,7 @@ export class GetMediaConnectFlowInputResponseBodyContent extends $dara.Model {
   srtPassphrase?: string;
   /**
    * @remarks
-   * The SRT encryption key length. This field is required only when the input type is SRT-Listener or SRT-Caller.
+   * The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
    * 
    * @example
    * 32
@@ -260,7 +260,7 @@ export class GetMediaConnectFlowInputResponseBody extends $dara.Model {
   content?: GetMediaConnectFlowInputResponseBodyContent;
   /**
    * @remarks
-   * The API call description.
+   * The description of the API call.
    * 
    * @example
    * OK
@@ -268,7 +268,7 @@ export class GetMediaConnectFlowInputResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D4C231DF-103A-55FF-8D09-E699552457DE

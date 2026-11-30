@@ -43,7 +43,7 @@ export class SearchMediaByFaceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of media assets that match the search criteria.
+   * The collection of media assets that meet the search conditions.
    */
   mediaInfoList?: SearchMediaByFaceResponseBodyMediaInfoList[];
   /**
@@ -56,7 +56,7 @@ export class SearchMediaByFaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.
+   * Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
    * 
    * @example
    * true
@@ -64,7 +64,7 @@ export class SearchMediaByFaceResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The total number of media assets that match the search criteria.
+   * The total number of media assets that meet the search conditions.
    * 
    * @example
    * 163

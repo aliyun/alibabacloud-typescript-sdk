@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateStreamToSearchLibResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned.
+   * The return code.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class CreateStreamToSearchLibResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the media asset.
+   * The media asset ID.
    * 
    * @example
    * ****20b48fb04483915d4f2cd8ac****
@@ -21,7 +21,7 @@ export class CreateStreamToSearchLibResponseBody extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * ******3B-0E1A-586A-AC29-742247******
@@ -29,11 +29,9 @@ export class CreateStreamToSearchLibResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: succeeded.
-   * 
-   * - false: failed.
+   * Indicates whether the call is successful. Valid values:
+   * - true: The call is successful.
+   * - false: The call fails.
    * 
    * @example
    * true

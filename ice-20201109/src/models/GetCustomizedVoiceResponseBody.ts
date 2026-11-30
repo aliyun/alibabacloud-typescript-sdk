@@ -40,7 +40,7 @@ export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Mod
    * The voice description.
    * 
    * @example
-   * It\\"s a personalized vocal
+   * It\"s a personalized vocal
    */
   voiceDesc?: string;
   /**

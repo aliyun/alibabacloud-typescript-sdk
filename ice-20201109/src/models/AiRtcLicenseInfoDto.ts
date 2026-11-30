@@ -80,7 +80,7 @@ export class AiRtcLicenseInfoDTO extends $dara.Model {
    * The status of the batch. Valid values:
    * 
    * *   1: Active
-   * *   2\\. Expired
+   * *   2\. Expired
    * 
    * @example
    * 1

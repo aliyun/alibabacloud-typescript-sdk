@@ -115,7 +115,7 @@ export class GetBatchMediaProducingJobResponseBodyEditingBatchJob extends $dara.
    * @remarks
    * The time when the task was completed. The time is displayed in UTC.
    * 
-   * Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+   * Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
    * 
    * @example
    * 2024-06-13T08:57:07Z
@@ -158,7 +158,7 @@ export class GetBatchMediaProducingJobResponseBodyEditingBatchJob extends $dara.
    * @example
    * {
    * 	"ErrorCode": "InvalidMaterial.NotFound",
-   * 	"ErrorMessage": "The specified clips id not found:[\\"****30d0b5e871eebb2ff7f6c75a****\\"]"
+   * 	"ErrorMessage": "The specified clips id not found:[\"****30d0b5e871eebb2ff7f6c75a****\"]"
    * }
    */
   extend?: string;
@@ -264,7 +264,7 @@ export class GetBatchMediaProducingJobResponseBodyEditingBatchJob extends $dara.
    * @remarks
    * The time when the task was modified. The time is displayed in UTC.
    * 
-   * Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+   * Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
    * 
    * @example
    * 2024-06-13T08:57:07Z

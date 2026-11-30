@@ -13,7 +13,7 @@ export class AIAgentOutboundCallConfigAmbientSoundConfig extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is disabled.
+   * The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.
    * 
    * @example
    * 50
@@ -50,13 +50,13 @@ export class AIAgentOutboundCallConfigAsrConfig extends $dara.Model {
   asrHotWords?: string[];
   /**
    * @remarks
-   * The language ID for automatic speech recognition (ASR). Valid values:
+   * The language ID for ASR. Valid values:
    * 
    * - zh_mandarin: Chinese
    * 
    * - en: English
    * 
-   * - zh_en: Chinese and English mixed
+   * - zh_en: Mixed Chinese and English
    * 
    * - es: Spanish
    * 
@@ -68,7 +68,7 @@ export class AIAgentOutboundCallConfigAsrConfig extends $dara.Model {
   asrLanguageId?: string;
   /**
    * @remarks
-   * The silence duration threshold for speech segmentation. If the silence duration exceeds this threshold, the speech is considered segmented. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
+   * The silence duration threshold for speech segmentation. Silence longer than this threshold is treated as a pause. Valid values: 200 to 1200, in milliseconds. Default value: 400.
    * 
    * @example
    * 400
@@ -76,7 +76,7 @@ export class AIAgentOutboundCallConfigAsrConfig extends $dara.Model {
   asrMaxSilence?: number;
   /**
    * @remarks
-   * The pass-through parameters for the proprietary ASR integration.
+   * The pass-through parameters for custom ASR integration.
    * 
    * @example
    * mode=fast&sample=16000&format=wav
@@ -84,7 +84,7 @@ export class AIAgentOutboundCallConfigAsrConfig extends $dara.Model {
   customParams?: string;
   /**
    * @remarks
-   * The minimum duration threshold for voice activity detection, which is used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 characters. Default value: empty. This parameter does not take effect when left empty.
+   * The minimum duration threshold for voice activity detection, which is used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000, in milliseconds. Common values are 200 to 500, which correspond to 1 to 4 words. Default value: empty, which indicates that this feature does not take effect.
    * 
    * @example
    * 300
@@ -96,7 +96,7 @@ export class AIAgentOutboundCallConfigAsrConfig extends $dara.Model {
    * 
    * - 0: Disables the voice activity detection (VAD) feature.
    * - 1 to 10: A higher value indicates that it is more difficult to interrupt the speech.
-   * - 11: Significantly different from previous values. It causes less damage to the conversation voice during pre-processing and provides stronger anti-interference capability.
+   * - 11: Significantly different from previous values, with lower voice damage during pre-processing and stronger anti-interference capability.
    * 
    * @example
    * 11
@@ -182,6 +182,13 @@ export class AIAgentOutboundCallConfigAutoSpeechConfigLlmPending extends $dara.M
    * The collection of inquiry prompts. A maximum of 10 prompts are supported. The length of each prompt cannot exceed 100 characters. The sum of probabilities must be 100%.
    */
   messages?: AIAgentOutboundCallConfigAutoSpeechConfigLlmPendingMessages[];
+  /**
+   * @remarks
+   * The selection mode for the LLM waiting prompt. Valid values: probability and ai_select. probability indicates that a prompt is randomly selected based on the probability of each prompt in Messages. ai_select indicates that the AI selects an appropriate waiting prompt based on the conversation context. If this parameter is not specified, the default value in the management DTO is ai_select. The effect of AI selection depends on the support of the deployed engine.
+   * 
+   * @example
+   * ai_select
+   */
   mode?: string;
   /**
    * @remarks
@@ -270,7 +277,7 @@ export class AIAgentOutboundCallConfigAutoSpeechConfigUserIdle extends $dara.Mod
   hangupEndWord?: string;
   /**
    * @remarks
-   * The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this number is exceeded, no more inquiries are triggered, and the call is directly closed.
+   * The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this number is exceeded, no more inquiries are triggered and the call is directly closed.
    * 
    * @example
    * 5
@@ -423,7 +430,7 @@ export class AIAgentOutboundCallConfigBackChannelingConfig extends $dara.Model {
 export class AIAgentOutboundCallConfigBackChannelingConfigsWords extends $dara.Model {
   /**
    * @remarks
-   * The trigger probability of the phrase. Valid values: 0.0 to 1.0. Required.
+   * The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.
    * 
    * @example
    * 0.3
@@ -431,7 +438,7 @@ export class AIAgentOutboundCallConfigBackChannelingConfigsWords extends $dara.M
   probability?: number;
   /**
    * @remarks
-   * The text of the phrase. The maximum length is 20 characters. Multiple languages are supported. Required.
+   * The text of the phrase. The text can be up to 20 characters in length and supports multiple languages. This parameter is required.
    * 
    * @example
    * ok
@@ -479,7 +486,7 @@ export class AIAgentOutboundCallConfigBackChannelingConfigs extends $dara.Model 
   probability?: number;
   /**
    * @remarks
-   * The trigger timing for backchanneling. Valid values:
+   * The trigger time for backchanneling. Valid values:
    * 
    * - pause_detected: A short pause in speech is detected.
    * 
@@ -489,7 +496,7 @@ export class AIAgentOutboundCallConfigBackChannelingConfigs extends $dara.Model 
   triggerStage?: string;
   /**
    * @remarks
-   * The collection of backchanneling phrases. A maximum of 10 phrases are supported. The length of each phrase cannot exceed 20 characters. The sum of probabilities must be 1.0.
+   * The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length, and the sum of probabilities must be 1.0.
    */
   words?: AIAgentOutboundCallConfigBackChannelingConfigsWords[];
   static names(): { [key: string]: string } {
@@ -542,9 +549,9 @@ export class AIAgentOutboundCallConfigInterruptConfig extends $dara.Model {
   interruptWords?: string[];
   /**
    * @remarks
-   * Specifies whether to retain the interrupt words and send them to the LLM. Default value: discard.
+   * Specifies whether to retain the interrupt words and send them to the LLM. Default value: false.
    * 
-   * > Example: If the interrupt word is "wait", the phrase "wait how is the weather today" becomes "how is the weather today" after the interrupt word is discarded and sent to the LLM.
+   * > Example: If the interrupt word is "wait", the phrase "wait how is the weather today" is changed to "how is the weather today" after the interrupt word is discarded and sent to the LLM.
    * 
    * @example
    * true
@@ -552,7 +559,7 @@ export class AIAgentOutboundCallConfigInterruptConfig extends $dara.Model {
   keepInterruptWordsForLLM?: boolean;
   /**
    * @remarks
-   * The ASR processing policy in the No Interrupting mode. Valid values:
+   * The ASR processing policy in No Interrupting mode. Valid values:
    * 
    * - cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.
    * 
@@ -607,7 +614,7 @@ export class AIAgentOutboundCallConfigLlmConfigFunctionMap extends $dara.Model {
   function?: string;
   /**
    * @remarks
-   * The name of the LLM function that corresponds to the feature. This name is customized by the user and used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [Standard LLM API](https://help.aliyun.com/document_detail/2839094.html).
+   * The name of the LLM function that corresponds to this feature. This name is customized by the user and is used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [Standard LLM API](https://help.aliyun.com/document_detail/2839094.html).
    * 
    * @example
    * hangup
@@ -639,7 +646,7 @@ export class AIAgentOutboundCallConfigLlmConfigFunctionMap extends $dara.Model {
 export class AIAgentOutboundCallConfigLlmConfigLlmHistory extends $dara.Model {
   /**
    * @remarks
-   * The actual text content of the conversation, which records the specific expression or response of the role in the conversation.
+   * The actual text content of the conversation, which records the specific expressions or responses of the role in the conversation.
    * 
    * @example
    * hello
@@ -694,7 +701,7 @@ export class AIAgentOutboundCallConfigLlmConfig extends $dara.Model {
    * The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
    * 
    * @example
-   * "{\\"biz_params\\":{\\"user_defined_params\\":{\\"your_plugin_id\\":{\\"article_index\\":2}}},\\"memory_id\\":\\"your_memory_id\\",\\"image_list\\":[\\"https://your_image_url\\"],\\"rag_options\\":{\\"pipeline_ids\\":[\\"your_id\\"],\\"file_ids\\":[\\"DocumentID1\\",\\"DocumentID2\\"],\\"metadata_filter\\":{\\"name\\":\\"ZhangSan\\"},\\"structured_filter\\":{\\"key1\\":\\"value1\\",\\"key2\\":\\"value2\\"},\\"tags\\":[\\"Tag1\\",\\"Tag2\\"]}}"
+   * "{\"biz_params\":{\"user_defined_params\":{\"your_plugin_id\":{\"article_index\":2}}},\"memory_id\":\"your_memory_id\",\"image_list\":[\"https://your_image_url\"],\"rag_options\":{\"pipeline_ids\":[\"your_id\"],\"file_ids\":[\"DocumentID1\",\"DocumentID2\"],\"metadata_filter\":{\"name\":\"ZhangSan\"},\"structured_filter\":{\"key1\":\"value1\",\"key2\":\"value2\"},\"tags\":[\"Tag1\",\"Tag2\"]}}"
    */
   bailianAppParams?: string;
   /**
@@ -712,7 +719,7 @@ export class AIAgentOutboundCallConfigLlmConfig extends $dara.Model {
   historySyncWithTTS?: boolean;
   /**
    * @remarks
-   * After this feature is enabled, the complete LLM result is sent to the client after the LLM generates the result.
+   * Specifies whether to send the complete LLM result to the client after the LLM generates the result.
    * 
    * @example
    * true
@@ -720,12 +727,12 @@ export class AIAgentOutboundCallConfigLlmConfig extends $dara.Model {
   llmCompleteReply?: boolean;
   /**
    * @remarks
-   * The LLM or MLLM conversation history context.
+   * The conversation history context of the LLM or MLLM.
    */
   llmHistory?: AIAgentOutboundCallConfigLlmConfigLlmHistory[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or multimodal LLM (MLLM) conversation history context. Default value: 10.
+   * The maximum number of retained turns for the LLM or MLLM conversation history context. Default value: 10.
    * 
    * @example
    * 10
@@ -749,7 +756,7 @@ export class AIAgentOutboundCallConfigLlmConfig extends $dara.Model {
   openAIExtraQuery?: string;
   /**
    * @remarks
-   * The maximum delay time for text output in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.
+   * The maximum delay time for text output, in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.
    * 
    * @example
    * 2000
@@ -757,7 +764,7 @@ export class AIAgentOutboundCallConfigLlmConfig extends $dara.Model {
   outputMaxDelay?: string;
   /**
    * @remarks
-   * The minimum length of text output in characters. Text shorter than this length is cached and waiting to be concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
+   * The minimum length of text output, in characters. Text shorter than this length is cached and concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
    * 
    * @example
    * 5
@@ -879,7 +886,7 @@ export class AIAgentOutboundCallConfigTtsConfig extends $dara.Model {
   emotion?: string;
   /**
    * @remarks
-   * The language ID. Currently, only MiniMax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects. After this parameter is set, the speech performance in the specified minority language or dialect scenarios is improved. If the minority language type is not clear, you can set this parameter to auto, and the model automatically determines the minority language type. Valid values:
+   * The language ID. Currently, only MiniMax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, and improves the speech performance in these scenarios. If the minority language type is not specified, you can set this parameter to auto, and the model automatically determines the language type. Valid values:
    * <details>
    * <summary>Supported languages</summary>
    * 
@@ -992,8 +999,8 @@ export class AIAgentOutboundCallConfigTurnDetectionConfig extends $dara.Model {
    * @remarks
    * The eagerness level. This parameter takes effect only in Semantic mode. It controls the speed at which the AI initiates a response after detecting a pause. Valid values:
    * - Low: Waits patiently with a maximum waiting time of 6 seconds to reduce the risk of being interrupted.
-   * - Medium: Balances waiting with a maximum waiting time of 4 seconds. This value is suitable for most scenarios.
-   * - High: Responds quickly with a maximum waiting time of 2 seconds. This value improves speed but may increase the risk of false cuts.
+   * - Medium: Balances the waiting time with a maximum waiting time of 4 seconds, which is suitable for most scenarios.
+   * - High: Responds quickly with a maximum waiting time of 2 seconds, which improves speed but may increase the risk of false cuts.
    * 
    * Default value: empty.
    * 
@@ -1023,7 +1030,7 @@ export class AIAgentOutboundCallConfigTurnDetectionConfig extends $dara.Model {
    * 
    * - 0 to 10000: Custom waiting time. We recommend that you set this value to 0 to 1500.
    * 
-   * Note: This parameter is invalid in normal mode.
+   * Note: This parameter is invalid in Normal mode.
    * 
    * @example
    * -1
@@ -1077,19 +1084,19 @@ export class AIAgentOutboundCallConfig extends $dara.Model {
   asrConfig?: AIAgentOutboundCallConfigAsrConfig;
   /**
    * @remarks
-   * The automatic speech configuration module for the agent, including LLM waiting prompts and user long-time silence inquiries.
+   * The automatic speech configuration module for the agent, which includes LLM waiting prompts and user long-time silence inquiries.
    */
   autoSpeechConfig?: AIAgentOutboundCallConfigAutoSpeechConfig;
   /**
    * @remarks
-   * **[Deprecated]** Use BackChannelingConfigs instead.
+   * >Notice: **[Deprecated]** Use BackChannelingConfigs instead.</notice>
    * 
    * @deprecated
    */
   backChannelingConfig?: AIAgentOutboundCallConfigBackChannelingConfig;
   /**
    * @remarks
-   * The backchanneling feature configuration module. After this feature is enabled, the system randomly broadcasts short backchanneling words at specific trigger timings.
+   * The backchanneling feature configuration module. After this feature is enabled, the system randomly broadcasts short backchanneling words at specific trigger times.
    */
   backChannelingConfigs?: AIAgentOutboundCallConfigBackChannelingConfigs[];
   /**

@@ -13,12 +13,12 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJobResu
   data?: string;
   /**
    * @remarks
-   * The tagging recognition type. Valid values:
+   * The tag recognition type. Valid values:
    * - NLP: NLP processing result.
-   * - TextLabel: Text tag.
-   * - VideoLabel: Video tag.
-   * - ASR: Raw speech recognition result.
-   * - OCR: Raw text recognition result.
+   * - TextLabel: text tag.
+   * - VideoLabel: video tag.
+   * - ASR: raw speech recognition result.
+   * - OCR: raw text recognition result.
    * 
    * @example
    * NLP
@@ -66,15 +66,15 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJob ext
   resultUrl?: string;
   /**
    * @remarks
-   * The list of tagging recognition results.
+   * The list of tag recognition results.
    */
   results?: GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJobResults[];
   /**
    * @remarks
    * The AI analysis status. Valid values:
-   * - Analyzing: Analyzing.
-   * - AnalyzeSuccess: Analysis succeeded.
-   * - AnalyzeFailed: Analysis failed.
+   * - Analyzing: The analysis is in progress.
+   * - AnalyzeSuccess: The analysis succeeded.
+   * - AnalyzeFailed: The analysis failed.
    * 
    * @example
    * Analyzing
@@ -114,11 +114,11 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughData extends $dara.Model {
   /**
    * @remarks
    * The AI category. Valid values:
-   * - Life
+   * - Daily life
    * - Appearance
    * - Cute pets
    * - News
-   * - Advertisements
+   * - Advertisement
    * - Environment and resources
    * - Automobiles
    * 
@@ -136,7 +136,7 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughData extends $dara.Model {
   aiJobId?: string;
   /**
    * @remarks
-   * The raw AI analysis result.
+   * The raw result of AI analysis.
    * 
    * @example
    * https://sample-bucket.cn-shanghai.aliyuncs.com/result.json
@@ -144,8 +144,8 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughData extends $dara.Model {
   result?: string;
   /**
    * @remarks
-   * The storage type. Specifies whether to save the data to the search library after intelligent analysis is completed. Valid values:
-   * - TEXT: Text library.
+   * The storage type. Specifies whether to store the data in the search library after intelligent analysis is complete. Valid values:
+   * - TEXT: text library.
    * 
    * @example
    * TEXT
@@ -159,15 +159,15 @@ export class GetMediaInfoResponseBodyMediaInfoAiRoughData extends $dara.Model {
   /**
    * @remarks
    * The AI analysis status. Valid values:
-   * - Analyzing: Analyzing.
-   * - AnalyzeSuccess: Analysis succeeded.
-   * - AnalyzeFailed: Analysis failed.
-   * - Saving: Saving. 
-   * - SaveSuccess: Save succeeded.
-   * - SaveFailed: Save failed. 
-   * - Deleting: Deleting.
-   * - DeleteSuccess: Deletion succeeded.
-   * - DeleteFailed: Deletion failed.
+   * - Analyzing: The analysis is in progress.
+   * - AnalyzeSuccess: The analysis succeeded.
+   * - AnalyzeFailed: The analysis failed.
+   * - Saving: The data is being stored. 
+   * - SaveSuccess: The data is stored.
+   * - SaveFailed: The data failed to be stored. 
+   * - Deleting: The data is being deleted.
+   * - DeleteSuccess: The data is deleted.
+   * - DeleteFailed: The data failed to be deleted.
    * 
    * @example
    * Analyzing
@@ -338,7 +338,7 @@ export class GetMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList ex
   sampleRate?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time in seconds.
    * 
    * @example
    * 0.000000
@@ -418,7 +418,7 @@ export class GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo extends 
   bitrate?: string;
   /**
    * @remarks
-   * The time when the file was created. The time is in UTC and follows the ISO 8601 standard, ending with Z.
+   * The creation time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
    * 
    * @example
    * 2020-12-26T04:11:08Z
@@ -490,7 +490,7 @@ export class GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo extends 
   height?: string;
   /**
    * @remarks
-   * The time when the file was modified. The time is in UTC and follows the ISO 8601 standard, ending with Z.
+   * The modification time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
    * 
    * @example
    * 2020-12-26T04:11:10Z
@@ -624,7 +624,7 @@ export class GetMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList
   lang?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time in seconds.
    * 
    * @example
    * 0
@@ -848,7 +848,7 @@ export class GetMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList ex
   sar?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time in seconds.
    * 
    * @example
    * 0.081706
@@ -1048,7 +1048,7 @@ export class GetMediaInfoResponseBodyMediaInfoMediaBasicInfo extends $dara.Model
   coverURL?: string;
   /**
    * @remarks
-   * The time when the media asset was created. The time is in UTC and follows the ISO 8601 standard, ending with Z.
+   * The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
    * 
    * @example
    * 2020-12-26T04:11:08Z
@@ -1056,7 +1056,7 @@ export class GetMediaInfoResponseBodyMediaInfoMediaBasicInfo extends $dara.Model
   createTime?: string;
   /**
    * @remarks
-   * The time when the media asset was deleted. The time is in UTC and follows the ISO 8601 standard, ending with Z.
+   * The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
    * 
    * @example
    * 2020-12-26T04:11:15Z
@@ -1104,7 +1104,7 @@ export class GetMediaInfoResponseBodyMediaInfoMediaBasicInfo extends $dara.Model
   mediaType?: string;
   /**
    * @remarks
-   * The time when the media asset was modified. The time is in UTC and follows the ISO 8601 standard, ending with Z.
+   * The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
    * 
    * @example
    * 2020-12-26T04:11:10Z
@@ -1244,12 +1244,12 @@ export class GetMediaInfoResponseBodyMediaInfoMediaBasicInfo extends $dara.Model
 export class GetMediaInfoResponseBodyMediaInfo extends $dara.Model {
   /**
    * @remarks
-   * The raw data of the AI analysis.
+   * The raw data of AI analysis.
    */
   aiRoughData?: GetMediaInfoResponseBodyMediaInfoAiRoughData;
   /**
    * @remarks
-   * The list of file information.
+   * The file information list.
    */
   fileInfoList?: GetMediaInfoResponseBodyMediaInfoFileInfoList[];
   /**

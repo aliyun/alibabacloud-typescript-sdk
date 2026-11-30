@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStreamTagListResponseBodyStreamTagList extends $dara.Model {
   /**
    * @remarks
-   * The end time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The end time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2025-02-25T02:24:00Z
@@ -13,7 +13,7 @@ export class GetStreamTagListResponseBodyStreamTagList extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The start time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2025-04-26T16:00:00Z
@@ -63,7 +63,7 @@ export class GetStreamTagListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results.
+   * The pagination token.
    * 
    * @example
    * ****73f33c91-d59383e8280b****
@@ -71,7 +71,7 @@ export class GetStreamTagListResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * ******11-DB8D-4A9A-875B-275798******
@@ -79,16 +79,14 @@ export class GetStreamTagListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The tag information.
+   * The list of tagging records.
    */
   streamTagList?: GetStreamTagListResponseBodyStreamTagList[];
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Indicates whether the call is successful. Valid values:
+   * - true: The call is successful.
+   * - false: The call failed.
    * 
    * @example
    * true
@@ -96,7 +94,7 @@ export class GetStreamTagListResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The total number of entries that are returned.
+   * The total number of records.
    * 
    * @example
    * 163

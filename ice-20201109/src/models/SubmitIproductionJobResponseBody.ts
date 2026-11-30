@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitIProductionJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the intelligent production job.
+   * The intelligent job ID.
    * 
    * @example
    * ****20b48fb04483915d4f2cd8ac****

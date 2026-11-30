@@ -58,7 +58,7 @@ export class GetIpcDeviceInfoResponseBodyDeviceInfos extends $dara.Model {
 export class GetIpcDeviceInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of device identity information.
+   * The list of device identification information.
    */
   deviceInfos?: GetIpcDeviceInfoResponseBodyDeviceInfos[];
   /**
@@ -71,7 +71,7 @@ export class GetIpcDeviceInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 78

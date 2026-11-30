@@ -79,7 +79,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences ex
   finegrainName?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -111,7 +111,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences ex
   tableBatchSeqId?: string;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -119,7 +119,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences ex
   to?: number;
   /**
    * @remarks
-   * The track sequence.
+   * The list of tracks.
    */
   tracks?: SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrencesTracks[];
   /**
@@ -215,7 +215,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo extends $dara
   labelType?: string;
   /**
    * @remarks
-   * The list of segments.
+   * The list of occurrences.
    */
   occurrences?: SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences[];
   /**
@@ -281,7 +281,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAsrInfo extends $dara.Mod
   content?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -289,7 +289,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAsrInfo extends $dara.Mod
   from?: number;
   /**
    * @remarks
-   * The timestamp of the segment.
+   * The timestamp of the clip.
    * 
    * @example
    * 1.4
@@ -297,7 +297,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataAsrInfo extends $dara.Mod
   timestamp?: number;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -351,7 +351,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataOcrInfo extends $dara.Mod
   content?: string;
   /**
    * @remarks
-   * The start time of the segment.
+   * The start time of the clip.
    * 
    * @example
    * 1.4
@@ -359,7 +359,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataOcrInfo extends $dara.Mod
   from?: number;
   /**
    * @remarks
-   * The timestamp of the segment.
+   * The timestamp of the clip.
    * 
    * @example
    * 1.4
@@ -367,7 +367,7 @@ export class SearchMediaResponseBodyMediaInfoListAiDataOcrInfo extends $dara.Mod
   timestamp?: number;
   /**
    * @remarks
-   * The end time of the segment.
+   * The end time of the clip.
    * 
    * @example
    * 2.5
@@ -410,7 +410,7 @@ export class SearchMediaResponseBodyMediaInfoListAiData extends $dara.Model {
   aiLabelInfo?: SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo[];
   /**
    * @remarks
-   * The list of speech information.
+   * The list of ASR information.
    */
   asrInfo?: SearchMediaResponseBodyMediaInfoListAiDataAsrInfo[];
   /**
@@ -479,7 +479,7 @@ export class SearchMediaResponseBodyMediaInfoListAiRoughData extends $dara.Model
   result?: string;
   /**
    * @remarks
-   * The save type.
+   * The storage type.
    * 
    * @example
    * TEXT
@@ -533,7 +533,7 @@ export class SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo exten
   bitrate?: string;
   /**
    * @remarks
-   * The creation time. The time follows the ISO 8601 standard and uses UTC (ending with Z).
+   * The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2022-05-30T02:02:17Z
@@ -613,7 +613,7 @@ export class SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo exten
   imagesInput?: string;
   /**
    * @remarks
-   * The last modification time. The time follows the ISO 8601 standard and uses UTC (ending with Z).
+   * The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2021-12-10T12:19Z
@@ -685,7 +685,7 @@ export class SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo exten
 export class SearchMediaResponseBodyMediaInfoListFileInfoList extends $dara.Model {
   /**
    * @remarks
-   * The basic file information, including the duration and size.
+   * The basic information of the file, including the duration and size.
    */
   fileBasicInfo?: SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo;
   static names(): { [key: string]: string } {
@@ -716,9 +716,9 @@ export class SearchMediaResponseBodyMediaInfoListIndexStatusList extends $dara.M
   /**
    * @remarks
    * The index status. Valid values:
-   * - Running: running
-   * - Fail: failed
-   * - Success: successful
+   * - Running: Running.
+   * - Fail: Failed.
+   * - Success: Successful.
    * 
    * @example
    * Success
@@ -727,9 +727,9 @@ export class SearchMediaResponseBodyMediaInfoListIndexStatusList extends $dara.M
   /**
    * @remarks
    * The index type. Valid values:
-   * - mm: large model
-   * - face: face
-   * - aiLabel: intelligent label
+   * - mm: Large model.
+   * - face: Face.
+   * - aiLabel: Smart label.
    * 
    * @example
    * mm
@@ -809,7 +809,7 @@ export class SearchMediaResponseBodyMediaInfoListMediaBasicInfo extends $dara.Mo
   coverURL?: string;
   /**
    * @remarks
-   * The creation time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).
+   * The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2020-12-01T19:48Z
@@ -817,7 +817,7 @@ export class SearchMediaResponseBodyMediaInfoListMediaBasicInfo extends $dara.Mo
   createTime?: string;
   /**
    * @remarks
-   * The deletion time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).
+   * The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2020-12-01T19:48Z
@@ -865,7 +865,7 @@ export class SearchMediaResponseBodyMediaInfoListMediaBasicInfo extends $dara.Mo
   mediaType?: string;
   /**
    * @remarks
-   * The modification time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).
+   * The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2020-12-01T19:48Z
@@ -881,7 +881,7 @@ export class SearchMediaResponseBodyMediaInfoListMediaBasicInfo extends $dara.Mo
   namespace?: string;
   /**
    * @remarks
-   * The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. It must be unique per user.
+   * The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.
    * 
    * @example
    * 123-123
@@ -1054,12 +1054,12 @@ export class SearchMediaResponseBodyMediaInfoList extends $dara.Model {
    * The custom filter parameters.
    * 
    * @example
-   * {\\"intField1\\":12,\\"strField1\\":\\"abc\\"}
+   * {\"intField1\":12,\"strField1\":\"abc\"}
    */
   customFields?: string;
   /**
    * @remarks
-   * The file information list.
+   * The file information.
    */
   fileInfoList?: SearchMediaResponseBodyMediaInfoListFileInfoList[];
   /**
@@ -1131,7 +1131,7 @@ export class SearchMediaResponseBodyMediaInfoList extends $dara.Model {
 export class SearchMediaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code.
+   * The response code.
    * 
    * @example
    * 200
@@ -1139,7 +1139,7 @@ export class SearchMediaResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collection of media assets that meet the requirements.
+   * The matching media assets.
    */
   mediaInfoList?: SearchMediaResponseBodyMediaInfoList[];
   /**
