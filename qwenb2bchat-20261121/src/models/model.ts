@@ -1,3 +1,8 @@
+export { ChatRequestCommunicationUserInfo } from './ChatRequest';
+export { ChatRequestCommunication } from './ChatRequest';
+export { ChatRequestDataMessages } from './ChatRequest';
+export { ChatRequestData } from './ChatRequest';
+export { ChatRequestParams } from './ChatRequest';
 export { ChatResponseBodyAudioFrames } from './ChatResponseBody';
 export { ChatResponseBodyCommunication } from './ChatResponseBody';
 export { ChatResponseBodyDataExtraInfoInputResources } from './ChatResponseBody';
