@@ -35,7 +35,7 @@ export class CreateBackendReportResponseBodyItemsTarget extends $dara.Model {
 export class CreateBackendReportResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the approval instance generated after the combination is successfully created. This parameter is not returned if the creation fails.
+   * The approval instance ID generated after successful creation. Not returned if the creation fails.
    * 
    * @example
    * approval-6b5188a28634****
@@ -43,7 +43,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   approvalId?: string;
   /**
    * @remarks
-   * The error code returned when the current combination fails to be created. This parameter is not returned if the creation is successful.
+   * The error code returned when the creation of the current combination fails. Not returned if the creation is successful.
    * 
    * @example
    * TargetNotFound
@@ -51,7 +51,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The effective status of the report. If the creation is successful, Enabled is returned, which indicates that the report is valid.
+   * The effective status of the report. Returns Enabled when the creation is successful, indicating that the report is valid.
    * 
    * @example
    * Enabled
@@ -59,7 +59,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   effectStatus?: string;
   /**
    * @remarks
-   * The error message returned when the current combination fails to be created. This parameter is not returned if the creation is successful.
+   * The error message returned when the creation of the current combination fails. Not returned if the creation is successful.
    * 
    * @example
    * target user is not found
@@ -67,7 +67,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The report object corresponding to the current combination. The fields vary based on the policy type.
+   * The report object corresponding to the current combination. The fields vary based on the PolicyType.
    * 
    * @example
    * [{"ApplicationId":"pa-application-92b60359213a****"}]
@@ -75,7 +75,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   reportObject?: any;
   /**
    * @remarks
-   * The report type. If the creation is successful, BackendReport is returned, which indicates a backend report.
+   * The report type. Fixed to BackendReport when the creation is successful, indicating a backend report.
    * 
    * @example
    * BackendReport
@@ -83,7 +83,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   reportType?: string;
   /**
    * @remarks
-   * The approval status. If the creation is successful, Approved is returned, which indicates that the request is approved.
+   * The approval status. Returns Approved when the creation is successful, indicating that the request is approved.
    * 
    * @example
    * Approved
@@ -99,7 +99,7 @@ export class CreateBackendReportResponseBodyItems extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The target user corresponding to the current combination.
+   * The reported user corresponding to the current combination.
    */
   target?: CreateBackendReportResponseBodyItemsTarget;
   static names(): { [key: string]: string } {
@@ -153,7 +153,7 @@ export class CreateBackendReportResponseBody extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The processing results of each combination of user and report object. If some combinations fail, the operation still returns the results of all combinations.
+   * The processing results of each user × report object combination. If some combinations fail, the operation still returns the results of all combinations.
    */
   items?: CreateBackendReportResponseBodyItems[];
   /**
@@ -182,7 +182,7 @@ export class CreateBackendReportResponseBody extends $dara.Model {
   successCount?: number;
   /**
    * @remarks
-   * The number of deduplicated target users.
+   * The number of deduplicated reported users.
    * 
    * @example
    * 1
@@ -190,7 +190,7 @@ export class CreateBackendReportResponseBody extends $dara.Model {
   targetCount?: number;
   /**
    * @remarks
-   * The total number of combinations of users and report objects after expansion.
+   * The total number of expanded user × report object combinations.
    * 
    * @example
    * 1

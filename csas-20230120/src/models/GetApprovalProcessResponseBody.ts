@@ -896,7 +896,7 @@ export class GetApprovalProcessResponseBodyProcessProcessNodes extends $dara.Mod
    * The username of the approver.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   username?: string;
   static names(): { [key: string]: string } {
