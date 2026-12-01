@@ -6,12 +6,15 @@ import { QueueMeta } from "./QueueMeta";
 export class WorkloadInfo extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the task is scheduled.
+   * The scheduling status of the task.
+   * 
+   * @example
+   * true
    */
   isScheduled?: string;
   /**
    * @remarks
-   * The task priority.
+   * The priority of the task.
    * 
    * @example
    * 0
@@ -19,12 +22,12 @@ export class WorkloadInfo extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The information about the queue where the task resides.
+   * The information about the queue to which the task belongs.
    */
   queueMetas?: QueueMeta[];
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that created the task.
+   * The Alibaba Cloud account ID of the task creator.
    * 
    * @example
    * 123456789
@@ -32,7 +35,7 @@ export class WorkloadInfo extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The ID of the RAM user that created the task.
+   * The RAM user ID of the task creator.
    * 
    * @example
    * 123456789
@@ -48,7 +51,7 @@ export class WorkloadInfo extends $dara.Model {
   userName?: string;
   /**
    * @remarks
-   * The time when the task was created.
+   * The creation time of the task.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -56,7 +59,7 @@ export class WorkloadInfo extends $dara.Model {
   workloadCreatedTime?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * dlcxxxx
@@ -64,7 +67,7 @@ export class WorkloadInfo extends $dara.Model {
   workloadId?: string;
   /**
    * @remarks
-   * The task name.
+   * The name of the task.
    * 
    * @example
    * test-job
@@ -72,7 +75,7 @@ export class WorkloadInfo extends $dara.Model {
   workloadName?: string;
   /**
    * @remarks
-   * The task status.
+   * The status of the task.
    * 
    * @example
    * Running
@@ -80,7 +83,7 @@ export class WorkloadInfo extends $dara.Model {
   workloadStatus?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * dlc
@@ -88,7 +91,7 @@ export class WorkloadInfo extends $dara.Model {
   workloadType?: string;
   /**
    * @remarks
-   * The ID of the workspace where the task resides.
+   * The ID of the workspace to which the task belongs.
    * 
    * @example
    * 12345
@@ -96,7 +99,7 @@ export class WorkloadInfo extends $dara.Model {
   workspaceId?: string;
   /**
    * @remarks
-   * The name of the workspace where the task resides.
+   * The name of the workspace to which the task belongs.
    * 
    * @example
    * myshellprod

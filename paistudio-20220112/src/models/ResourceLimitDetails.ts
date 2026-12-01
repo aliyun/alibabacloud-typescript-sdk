@@ -6,6 +6,9 @@ export class ResourceLimitDetails extends $dara.Model {
   /**
    * @remarks
    * The GC level.
+   * 
+   * @example
+   * GC3
    */
   GCLevel?: string;
   /**
@@ -15,7 +18,7 @@ export class ResourceLimitDetails extends $dara.Model {
   resourceLimit?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to ignore the resource check.
+   * Specifies whether to ignore resource checks.
    */
   shouldIgnoreResourceCheck?: boolean;
   static names(): { [key: string]: string } {

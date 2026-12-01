@@ -31,7 +31,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   cliqueID?: string;
   /**
    * @remarks
-   * The performance level (PL) of the cloud disk.
+   * The performance level of the cloud disk.
    * 
    * @example
    * PL2
@@ -152,7 +152,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   orderStatuses?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 2
@@ -160,7 +160,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in a paged query. This parameter is used for paging.
+   * The number of entries to return per page in a paging query.
    * 
    * @example
    * 10
@@ -168,7 +168,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The billing method of the node order.
+   * The billing method of the node orders.
    * 
    * @example
    * PREPAY
@@ -200,11 +200,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   reasonCodes?: string;
   /**
    * @remarks
-   * The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or QuotaId.
-   * Constraints:
-   * 1. The user ID of the specified resource group must match the user ID of the request.
-   * 2. The resource groups in the list must be of the same type.
-   * 3. The VPCs associated with the resource groups in the list must be the same.
+   * The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
    * 
    * @example
    * rg69rj0leslwdnbe
@@ -220,7 +216,7 @@ export class ListNodesShrinkRequest extends $dara.Model {
   resourceGroupName?: string;
   /**
    * @remarks
-   * The field based on which the results are sorted.
+   * The field by which to sort the results.
    * 
    * @example
    * GmtCreateTime

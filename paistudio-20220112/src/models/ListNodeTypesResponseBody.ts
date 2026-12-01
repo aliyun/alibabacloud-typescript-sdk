@@ -7,7 +7,12 @@ import { NodeTypeStatistic } from "./NodeTypeStatistic";
 export class ListNodeTypesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A collection of node types.
+   * The collection of resource hypernode specifications.
+   */
+  hyperNodeTypes?: NodeType[];
+  /**
+   * @remarks
+   * The collection of resource node specifications.
    */
   nodeTypes?: NodeType[];
   /**
@@ -20,11 +25,12 @@ export class ListNodeTypesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Statistics for the node types that match the filter criteria.
+   * The node statistics information for the specification under the specified filter conditions.
    */
   statistics?: NodeTypeStatistic[];
   static names(): { [key: string]: string } {
     return {
+      hyperNodeTypes: 'HyperNodeTypes',
       nodeTypes: 'NodeTypes',
       requestId: 'RequestId',
       statistics: 'Statistics',
@@ -33,6 +39,7 @@ export class ListNodeTypesResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      hyperNodeTypes: { 'type': 'array', 'itemType': NodeType },
       nodeTypes: { 'type': 'array', 'itemType': NodeType },
       requestId: 'string',
       statistics: { 'type': 'array', 'itemType': NodeTypeStatistic },
@@ -40,6 +47,9 @@ export class ListNodeTypesResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.hyperNodeTypes)) {
+      $dara.Model.validateArray(this.hyperNodeTypes);
+    }
     if(Array.isArray(this.nodeTypes)) {
       $dara.Model.validateArray(this.nodeTypes);
     }

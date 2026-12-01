@@ -7,7 +7,7 @@ import { UserInfo } from "./UserInfo";
 export class Node extends $dara.Model {
   /**
    * @remarks
-   * The accelerator type of the node specifications (CPU/GPU).
+   * The accelerator type of the resource node specifications (CPU/GPU).
    * 
    * @example
    * CPU
@@ -60,7 +60,7 @@ export class Node extends $dara.Model {
   CPU?: string;
   /**
    * @remarks
-   * The ID of the creator of the resource node.
+   * The creator ID of the resource node.
    * 
    * @example
    * 281044699048527748
@@ -84,7 +84,7 @@ export class Node extends $dara.Model {
   diskCapacity?: number;
   /**
    * @remarks
-   * The data cloud disk performance level.
+   * The data cloud disk specification.
    * 
    * @example
    * PL2
@@ -116,7 +116,7 @@ export class Node extends $dara.Model {
   GPUType?: string;
   /**
    * @remarks
-   * The creation time of the resource node.
+   * The time when the resource node was created.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -126,7 +126,7 @@ export class Node extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The creation time of the resource node.
+   * The time when the resource node was created.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -134,7 +134,7 @@ export class Node extends $dara.Model {
   gmtCreatedTime?: string;
   /**
    * @remarks
-   * The expiration time of the resource node.
+   * The time when the resource node expires.
    * 
    * @example
    * 2025-06-22T00:00:00Z
@@ -142,7 +142,7 @@ export class Node extends $dara.Model {
   gmtExpiredTime?: string;
   /**
    * @remarks
-   * The update time of the resource node.
+   * The time when the resource node was updated.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -158,7 +158,7 @@ export class Node extends $dara.Model {
   hyperZone?: string;
   /**
    * @remarks
-   * Indicates whether a quota is bound.
+   * Specifies whether a quota is bound.
    * 
    * @example
    * false
@@ -174,7 +174,7 @@ export class Node extends $dara.Model {
   limitCPU?: string;
   /**
    * @remarks
-   * The limit on the number of GPU cores.
+   * The limit on the number of GPUs.
    * 
    * @example
    * 0
@@ -238,7 +238,7 @@ export class Node extends $dara.Model {
   nodeStatus?: string;
   /**
    * @remarks
-   * The type of node specifications of the resource node.
+   * The type of the resource node specifications.
    * 
    * @example
    * ecs.c8i.xlarge
@@ -286,7 +286,7 @@ export class Node extends $dara.Model {
   requestCPU?: string;
   /**
    * @remarks
-   * The number of requested GPU cores.
+   * The number of requested GPUs.
    * 
    * @example
    * 0
@@ -318,7 +318,7 @@ export class Node extends $dara.Model {
   resourceGroupName?: string;
   /**
    * @remarks
-   * The number of workloads that use this quota.
+   * The number of workloads that use the current quota.
    * 
    * @example
    * 1
@@ -331,7 +331,7 @@ export class Node extends $dara.Model {
   subNodes?: string[];
   /**
    * @remarks
-   * The number of system-reserved CPU cores.
+   * The number of CPU cores reserved for the system.
    * 
    * @example
    * 0

@@ -10,7 +10,7 @@ export class ListTrainingJobLogsResponseBody extends $dara.Model {
   logs?: string[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CBF05F13-B24C-5129-9048-4FA684DCD579
@@ -18,7 +18,7 @@ export class ListTrainingJobLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of logs that match the filter condition.
+   * The total number of logs that match the filter conditions.
    * 
    * @example
    * 23

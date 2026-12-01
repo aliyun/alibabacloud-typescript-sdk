@@ -27,8 +27,8 @@ export class ListResourceGroupsRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Valid values:
-   * - desc: descending order.
-   * - asc: ascending order.
+   * - desc: descending order
+   * - asc: ascending order
    * 
    * @example
    * desc
@@ -62,8 +62,8 @@ export class ListResourceGroupsRequest extends $dara.Model {
    * @remarks
    * The list of resource types. Valid values:
    * 
-   * - ECS: general compute resources.
-   * - Lingjun: Lingjun AI compute resources.
+   * - ECS: general compute resources
+   * - Lingjun: Lingjun AI compute resources
    * 
    * @example
    * Lingjun

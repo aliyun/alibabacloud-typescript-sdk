@@ -19,7 +19,10 @@ export class QuotaCluster extends $dara.Model {
   dataSources?: DataSource[];
   /**
    * @remarks
-   * The service access endpoints.
+   * The service endpoints.
+   * 
+   * @example
+   * {"key":"dlc16u8sndvcmu74-dashboard.cn-wulanchabu.aliyuncs.com"}
    */
   endpoints?: { [key: string]: string };
   /**

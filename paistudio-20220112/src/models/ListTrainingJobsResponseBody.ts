@@ -417,7 +417,7 @@ export class ListTrainingJobsResponseBodyTrainingJobsOutputChannels extends $dar
 export class ListTrainingJobsResponseBodyTrainingJobsScheduler extends $dara.Model {
   /**
    * @remarks
-   * The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.
+   * The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.
    * 
    * @example
    * 0
@@ -595,7 +595,7 @@ export class ListTrainingJobsResponseBodyTrainingJobs extends $dara.Model {
   algorithmName?: string;
   /**
    * @remarks
-   * The algorithm provider.
+   * The provider of the algorithm.
    * 
    * @example
    * pai
@@ -635,6 +635,9 @@ export class ListTrainingJobsResponseBodyTrainingJobs extends $dara.Model {
   /**
    * @remarks
    * The list of environment variables.
+   * 
+   * @example
+   * {"key":"debug=true"}
    */
   environments?: { [key: string]: string };
   /**

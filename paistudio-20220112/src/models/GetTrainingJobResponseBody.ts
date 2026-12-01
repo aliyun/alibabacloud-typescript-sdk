@@ -9,7 +9,7 @@ import { JobSettings } from "./JobSettings";
 export class GetTrainingJobResponseBodyComputeResourceInstanceSpec extends $dara.Model {
   /**
    * @remarks
-   * The number of CPU cores for the instance.
+   * The number of CPU cores of the instance.
    * 
    * @example
    * 8
@@ -17,7 +17,7 @@ export class GetTrainingJobResponseBodyComputeResourceInstanceSpec extends $dara
   CPU?: string;
   /**
    * @remarks
-   * The number of GPUs for the instance.
+   * The number of GPUs of the instance.
    * 
    * @example
    * 1
@@ -33,7 +33,7 @@ export class GetTrainingJobResponseBodyComputeResourceInstanceSpec extends $dara
   GPUType?: string;
   /**
    * @remarks
-   * The memory size of the instance in GiB.
+   * The memory size of the instance, in GiB.
    * 
    * @example
    * 32
@@ -41,7 +41,7 @@ export class GetTrainingJobResponseBodyComputeResourceInstanceSpec extends $dara
   memory?: string;
   /**
    * @remarks
-   * The shared memory size of the instance in GiB.
+   * The shared memory size of the instance, in GiB.
    * 
    * @example
    * 32
@@ -79,7 +79,7 @@ export class GetTrainingJobResponseBodyComputeResourceInstanceSpec extends $dara
 export class GetTrainingJobResponseBodyComputeResourceSpotSpec extends $dara.Model {
   /**
    * @remarks
-   * The maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+   * The maximum hourly price discount of the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
    * 
    * @example
    * 0.9
@@ -87,9 +87,9 @@ export class GetTrainingJobResponseBodyComputeResourceSpotSpec extends $dara.Mod
   spotDiscountLimit?: number;
   /**
    * @remarks
-   * The preemption policy for the instance. Valid values:
-   * - SpotWithPriceLimit: Sets a maximum price for the spot instance.
-   * - SpotAsPriceGo: The system automatically bids and follows the current market price.
+   * The preemption policy of the instance. Valid values:
+   * - SpotWithPriceLimit: spot instances with a maximum price.
+   * - SpotAsPriceGo: spot instances whose price automatically follows the current market price.
    * 
    * @example
    * SpotWithPriceLimit
@@ -137,7 +137,7 @@ export class GetTrainingJobResponseBodyComputeResource extends $dara.Model {
   ecsSpec?: string;
   /**
    * @remarks
-   * The number of instances used by the resource quota.
+   * The number of instances used in the resource quota.
    * 
    * @example
    * 1
@@ -150,7 +150,7 @@ export class GetTrainingJobResponseBodyComputeResource extends $dara.Model {
   instanceSpec?: GetTrainingJobResponseBodyComputeResourceInstanceSpec;
   /**
    * @remarks
-   * The resource quota ID.
+   * The ID of the resource quota.
    * 
    * @example
    * quotam670lixikcl
@@ -166,7 +166,7 @@ export class GetTrainingJobResponseBodyComputeResource extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The spot instance configuration.
+   * The configuration of the spot instance.
    */
   spotSpec?: GetTrainingJobResponseBodyComputeResourceSpotSpec;
   /**
@@ -221,7 +221,7 @@ export class GetTrainingJobResponseBodyComputeResource extends $dara.Model {
 export class GetTrainingJobResponseBodyExperimentConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the experiment associated with the training job.
+   * The ID of the experiment associated with the training task.
    * 
    * @example
    * exp-ds9aefia90v
@@ -229,7 +229,7 @@ export class GetTrainingJobResponseBodyExperimentConfig extends $dara.Model {
   experimentId?: string;
   /**
    * @remarks
-   * The name of the experiment associated with the training job.
+   * The name of the experiment associated with the training task.
    * 
    * @example
    * large_language_model_train
@@ -261,7 +261,7 @@ export class GetTrainingJobResponseBodyExperimentConfig extends $dara.Model {
 export class GetTrainingJobResponseBodyHyperParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The name of the parameter.
    * 
    * @example
    * learning_rate
@@ -269,7 +269,7 @@ export class GetTrainingJobResponseBodyHyperParameters extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The parameter value.
+   * The value of the parameter.
    * 
    * @example
    * 0.0001
@@ -301,7 +301,7 @@ export class GetTrainingJobResponseBodyHyperParameters extends $dara.Model {
 export class GetTrainingJobResponseBodyInputChannels extends $dara.Model {
   /**
    * @remarks
-   * The dataset ID.
+   * The ID of the dataset.
    * 
    * @example
    * d-475megosidivjfgfq6
@@ -325,7 +325,7 @@ export class GetTrainingJobResponseBodyInputChannels extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The file system parameters for the input data.
+   * The file system parameters of the input data.
    * 
    * @example
    * ossAppendable=true
@@ -341,7 +341,7 @@ export class GetTrainingJobResponseBodyInputChannels extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The dataset version.
+   * The version of the dataset.
    * 
    * @example
    * v1
@@ -381,7 +381,7 @@ export class GetTrainingJobResponseBodyInputChannels extends $dara.Model {
 export class GetTrainingJobResponseBodyInstances extends $dara.Model {
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * train1oug3yehan4-master-0
@@ -389,7 +389,7 @@ export class GetTrainingJobResponseBodyInstances extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The instance role.
+   * The role of the instance.
    * 
    * @example
    * master
@@ -431,7 +431,7 @@ export class GetTrainingJobResponseBodyInstances extends $dara.Model {
 export class GetTrainingJobResponseBodyLabels extends $dara.Model {
   /**
    * @remarks
-   * The label key.
+   * The key of the label.
    * 
    * @example
    * CreatedBy
@@ -439,7 +439,7 @@ export class GetTrainingJobResponseBodyLabels extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The label value.
+   * The value of the label.
    * 
    * @example
    * QuickStart
@@ -471,7 +471,7 @@ export class GetTrainingJobResponseBodyLabels extends $dara.Model {
 export class GetTrainingJobResponseBodyLatestMetrics extends $dara.Model {
   /**
    * @remarks
-   * The metric name.
+   * The name of the metric.
    * 
    * @example
    * loss
@@ -479,7 +479,7 @@ export class GetTrainingJobResponseBodyLatestMetrics extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The time when the metric was collected, in ISO 8601 format and the UTC time zone.
+   * The time when the metric was collected, in ISO 8601 format and UTC.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -487,7 +487,7 @@ export class GetTrainingJobResponseBodyLatestMetrics extends $dara.Model {
   timestamp?: string;
   /**
    * @remarks
-   * The metric value.
+   * The value of the metric.
    * 
    * @example
    * 0.11
@@ -521,7 +521,7 @@ export class GetTrainingJobResponseBodyLatestMetrics extends $dara.Model {
 export class GetTrainingJobResponseBodyLatestProgressOverallProgress extends $dara.Model {
   /**
    * @remarks
-   * The timestamp of the progress in ISO 8601 format. The time zone is UTC.
+   * The progress timestamp in ISO 8601 format. The time zone is UTC.
    * 
    * @example
    * 2023-07-04T13:20:18Z
@@ -561,7 +561,7 @@ export class GetTrainingJobResponseBodyLatestProgressOverallProgress extends $da
 export class GetTrainingJobResponseBodyLatestProgressRemainingTime extends $dara.Model {
   /**
    * @remarks
-   * The timestamp of the progress in ISO 8601 format. The time zone is UTC.
+   * The progress timestamp in ISO 8601 format. The time zone is UTC.
    * 
    * @example
    * 2023-07-04T13:20:18Z
@@ -569,7 +569,7 @@ export class GetTrainingJobResponseBodyLatestProgressRemainingTime extends $dara
   timestamp?: string;
   /**
    * @remarks
-   * The remaining time in seconds.
+   * The remaining time, in seconds.
    * 
    * @example
    * 3600
@@ -601,12 +601,12 @@ export class GetTrainingJobResponseBodyLatestProgressRemainingTime extends $dara
 export class GetTrainingJobResponseBodyLatestProgress extends $dara.Model {
   /**
    * @remarks
-   * The overall progress of the training job execution.
+   * The overall progress of the training task execution.
    */
   overallProgress?: GetTrainingJobResponseBodyLatestProgressOverallProgress;
   /**
    * @remarks
-   * The estimated remaining time for the training job execution in seconds.
+   * The estimated remaining time for the training task execution, in seconds.
    */
   remainingTime?: GetTrainingJobResponseBodyLatestProgressRemainingTime;
   static names(): { [key: string]: string } {
@@ -641,7 +641,7 @@ export class GetTrainingJobResponseBodyLatestProgress extends $dara.Model {
 export class GetTrainingJobResponseBodyOutputChannels extends $dara.Model {
   /**
    * @remarks
-   * The dataset ID.
+   * The ID of the dataset.
    * 
    * @example
    * d-8o0hh35po15ejcdq2p
@@ -673,7 +673,7 @@ export class GetTrainingJobResponseBodyOutputChannels extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The dataset version.
+   * The version of the dataset.
    * 
    * @example
    * v1
@@ -751,7 +751,7 @@ export class GetTrainingJobResponseBodyOutputModel extends $dara.Model {
 export class GetTrainingJobResponseBodyScheduler extends $dara.Model {
   /**
    * @remarks
-   * The maximum running duration in minutes.
+   * The maximum running time, in minutes.
    * 
    * @example
    * 100
@@ -759,7 +759,7 @@ export class GetTrainingJobResponseBodyScheduler extends $dara.Model {
   maxRunningTimeInMinutes?: string;
   /**
    * @remarks
-   * The maximum training duration in seconds. A value of 0 indicates that the maximum duration is not limited.
+   * The maximum running time of the training job, in seconds. A value of 0 indicates that the maximum running time is not limited.
    * 
    * @example
    * 0
@@ -791,7 +791,7 @@ export class GetTrainingJobResponseBodyScheduler extends $dara.Model {
 export class GetTrainingJobResponseBodyStatusTransitions extends $dara.Model {
   /**
    * @remarks
-   * The end time of the status, in ISO 8601 format and the UTC time zone.
+   * The end time of the status, in ISO 8601 format and UTC.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -815,7 +815,7 @@ export class GetTrainingJobResponseBodyStatusTransitions extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The start time of the status, in ISO 8601 format and the UTC time zone.
+   * The start time of the status, in ISO 8601 format and UTC.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -823,7 +823,7 @@ export class GetTrainingJobResponseBodyStatusTransitions extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The training job status.
+   * The status of the training job.
    * 
    * @example
    * Creating
@@ -921,7 +921,7 @@ export class GetTrainingJobResponseBodyUserVpc extends $dara.Model {
 export class GetTrainingJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The training algorithm ID.
+   * The ID of the training algorithm.
    * 
    * @example
    * algo-xsldfvu1334
@@ -929,7 +929,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   algorithmId?: string;
   /**
    * @remarks
-   * The algorithm name.
+   * The name of the algorithm.
    * 
    * @example
    * llm_training
@@ -937,7 +937,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   algorithmName?: string;
   /**
    * @remarks
-   * The algorithm provider.
+   * The provider of the algorithm.
    * 
    * @example
    * pai
@@ -950,7 +950,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   algorithmSpec?: AlgorithmSpec;
   /**
    * @remarks
-   * The algorithm version.
+   * The version of the algorithm.
    * 
    * @example
    * v0.0.1
@@ -963,7 +963,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   assignNodeSpec?: AssignNodeSpec;
   /**
    * @remarks
-   * The compute resource configuration.
+   * The configuration of the compute resources.
    */
   computeResource?: GetTrainingJobResponseBodyComputeResource;
   /**
@@ -973,7 +973,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   credentialConfig?: CredentialConfig;
   /**
    * @remarks
-   * The running duration of the training job. Unit: seconds.
+   * The running duration of the training task. Unit: seconds.
    * 
    * @example
    * 7200
@@ -981,17 +981,20 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The environment variables of the training job.
+   * The environment variables of the training task.
+   * 
+   * @example
+   * {"key":"debug=true"}
    */
   environments?: { [key: string]: string };
   /**
    * @remarks
-   * The experiment configuration associated with the training job.
+   * The experiment configuration associated with the training task.
    */
   experimentConfig?: GetTrainingJobResponseBodyExperimentConfig;
   /**
    * @remarks
-   * The time when the training job was created, in ISO 8601 format and the UTC time zone.
+   * The time when the training job was created, in ISO 8601 format and UTC.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -999,7 +1002,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the training job status was updated, in ISO 8601 format and the UTC time zone.
+   * The time when the status of the training job was updated, in ISO 8601 format and UTC.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -1007,12 +1010,12 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The training hyperparameter settings.
+   * The parameter settings for training hyperparameters.
    */
   hyperParameters?: GetTrainingJobResponseBodyHyperParameters[];
   /**
    * @remarks
-   * The training input data configuration.
+   * The configuration of the training input data.
    */
   inputChannels?: GetTrainingJobResponseBodyInputChannels[];
   /**
@@ -1030,32 +1033,32 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   isTempAlgo?: boolean;
   /**
    * @remarks
-   * The labels of the training job.
+   * The list of labels for the training job.
    */
   labels?: GetTrainingJobResponseBodyLabels[];
   /**
    * @remarks
-   * The list of metrics for the training job.
+   * The list of latest metrics for the training job.
    */
   latestMetrics?: GetTrainingJobResponseBodyLatestMetrics[];
   /**
    * @remarks
-   * The latest progress value of the training job.
+   * The latest progress value of the training task.
    */
   latestProgress?: GetTrainingJobResponseBodyLatestProgress;
   /**
    * @remarks
-   * The training output data configuration.
+   * The configuration of the training output data.
    */
   outputChannels?: GetTrainingJobResponseBodyOutputChannels[];
   /**
    * @remarks
-   * The model generated by the training job.
+   * The model generated by the training task.
    */
   outputModel?: GetTrainingJobResponseBodyOutputModel;
   /**
    * @remarks
-   * The job priority.
+   * The priority of the task.
    * 
    * @example
    * 0
@@ -1063,7 +1066,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The Python package configuration for the training job.
+   * The Python package configuration for the training task.
    */
   pythonRequirements?: string[];
   /**
@@ -1084,7 +1087,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -1092,7 +1095,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ARN of the role used for delegated authorization.
+   * The ARN of the role used for authorization.
    * 
    * @example
    * acs:ram::{accountID}:role/{roleName}
@@ -1105,12 +1108,12 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   scheduler?: GetTrainingJobResponseBodyScheduler;
   /**
    * @remarks
-   * The additional parameter settings for the training job.
+   * The additional parameter settings for the training task.
    */
   settings?: JobSettings;
   /**
    * @remarks
-   * The job status.
+   * The status of the training job.
    * 
    * @example
    * Running
@@ -1155,7 +1158,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   trainingJobUrl?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 123456789
@@ -1168,7 +1171,7 @@ export class GetTrainingJobResponseBody extends $dara.Model {
   userVpc?: GetTrainingJobResponseBodyUserVpc;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * 86995

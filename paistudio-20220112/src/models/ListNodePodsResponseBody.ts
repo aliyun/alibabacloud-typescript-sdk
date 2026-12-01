@@ -6,7 +6,7 @@ import { NodePodInfo } from "./NodePodInfo";
 export class ListNodePodsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The node pod information.
+   * **Node pod information**
    */
   nodePodInfos?: NodePodInfo[];
   /**

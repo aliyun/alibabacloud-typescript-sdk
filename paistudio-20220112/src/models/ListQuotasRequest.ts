@@ -53,7 +53,7 @@ export class ListQuotasRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The number of the page to return. Minimum value: 1.
+   * The page number. Minimum value: 1.
    * 
    * @example
    * 1
@@ -71,11 +71,11 @@ export class ListQuotasRequest extends $dara.Model {
    * @remarks
    * Filters the results by ParentQuotaId.
    * 
-   * - If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.
+   * - If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.
    * 
-   * - If this parameter is left empty, all root quotas are listed.
+   * - If this parameter is left empty, all root quotas are returned.
    * 
-   * - If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.
+   * - If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.
    * 
    * @example
    * quotajradxh43rgb
@@ -83,7 +83,7 @@ export class ListQuotasRequest extends $dara.Model {
   parentQuotaId?: string;
   /**
    * @remarks
-   * Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.
+   * Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.
    * 
    * @example
    * quota1ci8g793pgm,quotajradxh43rgb
@@ -91,7 +91,7 @@ export class ListQuotasRequest extends $dara.Model {
   quotaIds?: string;
   /**
    * @remarks
-   * Filters the results by QuotaName. Fuzzy matching is supported.
+   * Filters the results by QuotaName. Fuzzy match is supported.
    * 
    * @example
    * quotajradxh43rgb
@@ -129,7 +129,7 @@ export class ListQuotasRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.
+   * Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.
    * 
    * @example
    * Creating
@@ -155,7 +155,7 @@ export class ListQuotasRequest extends $dara.Model {
   versions?: string;
   /**
    * @remarks
-   * Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.
+   * Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.
    * 
    * @example
    * 21345,38727

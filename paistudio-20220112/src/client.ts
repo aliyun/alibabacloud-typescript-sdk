@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "PaiStudio";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-beijing': "pai.cn-beijing.aliyuncs.com",
@@ -244,7 +248,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource quota by calling the CreateQuota operation.
+   * Creates a resource quota.
    * 
    * @param request - CreateQuotaRequest
    * @param headers - map
@@ -317,7 +321,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource quota by calling the CreateQuota operation.
+   * Creates a resource quota.
    * 
    * @param request - CreateQuotaRequest
    * @returns CreateQuotaResponse
@@ -751,7 +755,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a training task.
+   * Deletes a training job.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -776,7 +780,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a training task.
+   * Deletes a training job.
    * @returns DeleteTrainingJobResponse
    */
   async deleteTrainingJob(TrainingJobId: string): Promise<$_model.DeleteTrainingJobResponse> {
@@ -1414,7 +1418,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the runtime fault error message of a training node.
+   * Retrieves the error message for a runtime fault of a training node.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1439,7 +1443,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the runtime fault error message of a training node.
+   * Retrieves the error message for a runtime fault of a training node.
    * @returns GetTrainingJobErrorInfoResponse
    */
   async getTrainingJobErrorInfo(TrainingJobId: string): Promise<$_model.GetTrainingJobErrorInfoResponse> {
@@ -1449,7 +1453,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the latest metrics for a training task.
+   * Retrieves the latest metrics of a training job.
    * 
    * @param request - GetTrainingJobLatestMetricsRequest
    * @param headers - map
@@ -1482,7 +1486,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the latest metrics for a training task.
+   * Retrieves the latest metrics of a training job.
    * 
    * @param request - GetTrainingJobLatestMetricsRequest
    * @returns GetTrainingJobLatestMetricsResponse
@@ -1682,13 +1686,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed information about all pods on a specified node.
+   * Queries the details of all pods on a specified node.
    * 
    * @remarks
-   * ## Operation description
-   * - This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.
-   * - NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.
-   * - Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.
+   * ## Request description
+   * - This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.
+   * - `NodeName` and `ResourceGroupId` are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.
+   * - Optional parameters include `OversoldTypes` and `GPUIndexes`, which are used to further filter or specify conditions.
    * 
    * @param request - ListNodePodsRequest
    * @param headers - map
@@ -1729,13 +1733,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed information about all pods on a specified node.
+   * Queries the details of all pods on a specified node.
    * 
    * @remarks
-   * ## Operation description
-   * - This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.
-   * - NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.
-   * - Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.
+   * ## Request description
+   * - This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.
+   * - `NodeName` and `ResourceGroupId` are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.
+   * - Optional parameters include `OversoldTypes` and `GPUIndexes`, which are used to further filter or specify conditions.
    * 
    * @param request - ListNodePodsRequest
    * @returns ListNodePodsResponse
@@ -1747,14 +1751,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the available node types.
+   * Retrieves a list of node specifications.
    * 
    * @remarks
-   * ## Description
-   * - Lists the node types that match the specified filter criteria.
-   * - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. The specified resource group IDs or quota ID must belong to the requesting user.
-   * - You can filter the results by using parameters such as accelerator type and GPU type.
-   * - The response includes details and statistics for each node type, indicating the availability of your resources.
+   * ## Request description
+   * - This API retrieves a list of resource node specifications that meet specific conditional filters.
+   * - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.
+   * - You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.
+   * - The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.
    * 
    * @param request - ListNodeTypesRequest
    * @param headers - map
@@ -1803,14 +1807,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the available node types.
+   * Retrieves a list of node specifications.
    * 
    * @remarks
-   * ## Description
-   * - Lists the node types that match the specified filter criteria.
-   * - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. The specified resource group IDs or quota ID must belong to the requesting user.
-   * - You can filter the results by using parameters such as accelerator type and GPU type.
-   * - The response includes details and statistics for each node type, indicating the availability of your resources.
+   * ## Request description
+   * - This API retrieves a list of resource node specifications that meet specific conditional filters.
+   * - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.
+   * - You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.
+   * - The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.
    * 
    * @param request - ListNodeTypesRequest
    * @returns ListNodeTypesResponse
@@ -1825,7 +1829,7 @@ export default class Client extends OpenApi {
    * Queries a list of resource nodes.
    * 
    * @remarks
-   * You can call ListNodes to retrieve resource nodes that meet specified filter conditions.
+   * You can use ListNodes to retrieve resource nodes that meet specified filter conditions.
    * 
    * @param tmpReq - ListNodesRequest
    * @param headers - map
@@ -1991,7 +1995,7 @@ export default class Client extends OpenApi {
    * Queries a list of resource nodes.
    * 
    * @remarks
-   * You can call ListNodes to retrieve resource nodes that meet specified filter conditions.
+   * You can use ListNodes to retrieve resource nodes that meet specified filter conditions.
    * 
    * @param request - ListNodesRequest
    * @returns ListNodesResponse
@@ -2003,10 +2007,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of users in the current resource quota and the resources that they use.
+   * Retrieves the list of users for the current resource quota and their resource usage.
    * 
    * @remarks
-   * Retrieves the resource usage of users for the specified QuotaId.
+   * Retrieves the resource usage of users for a specified quota ID.
    * 
    * @param request - ListQuotaActiveUserUsagesRequest
    * @param headers - map
@@ -2071,10 +2075,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of users in the current resource quota and the resources that they use.
+   * Retrieves the list of users for the current resource quota and their resource usage.
    * 
    * @remarks
-   * Retrieves the resource usage of users for the specified QuotaId.
+   * Retrieves the resource usage of users for a specified quota ID.
    * 
    * @param request - ListQuotaActiveUserUsagesRequest
    * @returns ListQuotaActiveUserUsagesResponse
@@ -2223,7 +2227,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of resource quotas.
+   * Queries a list of resource quotas.
    * 
    * @param request - ListQuotasRequest
    * @param headers - map
@@ -2324,7 +2328,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of resource quotas.
+   * Queries a list of resource quotas.
    * 
    * @param request - ListQuotasRequest
    * @returns ListQuotasResponse
@@ -2613,7 +2617,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve events for a specific training task to gain detailed insight into the training process.
+   * Retrieves the events of a specified training job to provide detailed information about the training process.
    * 
    * @param request - ListTrainingJobEventsRequest
    * @param headers - map
@@ -2658,7 +2662,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve events for a specific training task to gain detailed insight into the training process.
+   * Retrieves the events of a specified training job to provide detailed information about the training process.
    * 
    * @param request - ListTrainingJobEventsRequest
    * @returns ListTrainingJobEventsResponse
@@ -2670,7 +2674,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve events for a training job instance.
+   * Retrieves the events of a training job instance.
    * 
    * @param request - ListTrainingJobInstanceEventsRequest
    * @param headers - map
@@ -2715,7 +2719,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve events for a training job instance.
+   * Retrieves the events of a training job instance.
    * 
    * @param request - ListTrainingJobInstanceEventsRequest
    * @returns ListTrainingJobInstanceEventsResponse
@@ -2788,7 +2792,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the logs for a training task.
+   * Retrieves the logs of a training job.
    * 
    * @param request - ListTrainingJobLogsRequest
    * @param headers - map
@@ -2841,7 +2845,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the logs for a training task.
+   * Retrieves the logs of a training job.
    * 
    * @param request - ListTrainingJobLogsRequest
    * @returns ListTrainingJobLogsResponse
@@ -2918,7 +2922,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about the output models of a training job.
+   * Retrieves the model information generated by a training job.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2943,7 +2947,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about the output models of a training job.
+   * Retrieves the model information generated by a training job.
    * @returns ListTrainingJobOutputModelsResponse
    */
   async listTrainingJobOutputModels(TrainingJobId: string): Promise<$_model.ListTrainingJobOutputModelsResponse> {
@@ -2953,7 +2957,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of training jobs.
+   * Lists training jobs.
    * 
    * @param tmpReq - ListTrainingJobsRequest
    * @param headers - map
@@ -3044,7 +3048,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of training jobs.
+   * Lists training jobs.
    * 
    * @param request - ListTrainingJobsRequest
    * @returns ListTrainingJobsResponse

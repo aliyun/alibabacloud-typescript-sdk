@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTrainingJobLatestMetricsResponseBodyMetrics extends $dara.Model {
   /**
    * @remarks
-   * The name of the metric.
+   * The names of the metrics.
    * 
    * @example
    * loss
@@ -23,7 +23,7 @@ export class GetTrainingJobLatestMetricsResponseBodyMetrics extends $dara.Model 
   timestamp?: string;
   /**
    * @remarks
-   * The value of the metric.
+   * The metric value.
    * 
    * @example
    * 0.97

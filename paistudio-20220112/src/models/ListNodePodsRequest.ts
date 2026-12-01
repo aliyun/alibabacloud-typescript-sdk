@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodePodsRequest extends $dara.Model {
   /**
    * @remarks
-   * The GPU index number.
+   * The GPU indexes.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListNodePodsRequest extends $dara.Model {
   GPUIndexes?: string;
   /**
    * @remarks
-   * The resource type used by the pod.
+   * The type of resources used by the pod.
    * 
    * @example
    * ForceQuotaOversold

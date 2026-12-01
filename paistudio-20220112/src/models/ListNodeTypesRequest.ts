@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodeTypesRequest extends $dara.Model {
   /**
    * @remarks
-   * The accelerator type used to filter the results. Valid values: `CPU` and `GPU`.
+   * The accelerator type, such as CPU or GPU.
    * 
    * @example
    * GPU
@@ -13,7 +13,7 @@ export class ListNodeTypesRequest extends $dara.Model {
   acceleratorType?: string;
   /**
    * @remarks
-   * The GPU type used to filter the results. Fuzzy matching is supported.
+   * The GPU type. Fuzzy match is supported.
    * 
    * @example
    * A10
@@ -21,7 +21,7 @@ export class ListNodeTypesRequest extends $dara.Model {
   GPUType?: string;
   /**
    * @remarks
-   * A comma-separated list of node types. If omitted, all node types are returned.
+   * The list of resource node specifications, separated by commas. If this parameter is not specified, a list of machines for all resource node specifications is returned.
    * 
    * @example
    * ecs.c6.large,ecs.gn7i-c32g1.8xlarge
@@ -29,7 +29,7 @@ export class ListNodeTypesRequest extends $dara.Model {
   nodeTypes?: string;
   /**
    * @remarks
-   * The quota ID. You must specify either this parameter or `ResourceGroupIds`.
+   * The resource quota ID. You must specify either this parameter or the `ResourceGroupIds` parameter.
    * 
    * @example
    * quota123
@@ -37,7 +37,7 @@ export class ListNodeTypesRequest extends $dara.Model {
   quotaId?: string;
   /**
    * @remarks
-   * A comma-separated list of resource group IDs. You must specify either this parameter or `QuotaId`. The `UserId` for the specified `ResourceGroupId` must match the `UserId` of the requesting user. All specified `resource group` instances must be of the same type and associated with the same Virtual Private Cloud (VPC).
+   * The list of resource group IDs, separated by commas. You must specify either this parameter or the `QuotaIds` parameter. Constraints: The `UserId` of the specified `ResourceGroupId` must match the `UserId` of the request. The types of the specified resource groups must be consistent. The VPCs recorded for the specified resource groups must be consistent.
    * 
    * @example
    * rg123,rg456

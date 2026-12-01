@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateQuotaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The resource quota ID.
+   * The ID of the resource quota.
    * 
    * @example
    * quotad2kd8ljpsno

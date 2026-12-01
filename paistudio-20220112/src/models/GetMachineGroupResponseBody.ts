@@ -78,6 +78,9 @@ export class GetMachineGroupResponseBody extends $dara.Model {
   /**
    * @remarks
    * The order ID.
+   * 
+   * @example
+   * 1234567890
    */
   orderID?: string;
   /**
@@ -91,11 +94,14 @@ export class GetMachineGroupResponseBody extends $dara.Model {
   /**
    * @remarks
    * The PAI resource ID.
+   * 
+   * @example
+   * pai-resource-example
    */
   PAIResourceID?: string;
   /**
    * @remarks
-   * The billing type.
+   * The billing method.
    * 
    * @example
    * PrePay
@@ -103,7 +109,7 @@ export class GetMachineGroupResponseBody extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The pricing cycle.
+   * The billing cycle.
    * 
    * @example
    * Monthly

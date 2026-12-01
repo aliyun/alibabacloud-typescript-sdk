@@ -17,7 +17,7 @@ export class ResourceGroupMetric extends $dara.Model {
    * The performance metrics.
    * 
    * @example
-   * 23000
+   * [{"Value":"23000"}]
    */
   metrics?: Metric[];
   /**

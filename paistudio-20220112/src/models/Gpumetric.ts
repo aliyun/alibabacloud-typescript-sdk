@@ -21,10 +21,20 @@ export class GPUMetric extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The card status.
+   * The number of pods on the node.
    * 
    * @example
-   * 0：异常；1：正常
+   * 1
+   */
+  podNum?: number;
+  /**
+   * @remarks
+   * The GPU status. Valid values:
+   * - 0: Abnormal.
+   * - 1: Normal.
+   * 
+   * @example
+   * 0
    */
   status?: number;
   /**
@@ -39,6 +49,7 @@ export class GPUMetric extends $dara.Model {
     return {
       index: 'Index',
       model: 'Model',
+      podNum: 'PodNum',
       status: 'Status',
       usageRate: 'UsageRate',
     };
@@ -48,6 +59,7 @@ export class GPUMetric extends $dara.Model {
     return {
       index: 'number',
       model: 'string',
+      podNum: 'number',
       status: 'number',
       usageRate: 'number',
     };

@@ -22,6 +22,9 @@ export class ResourceInfos extends $dara.Model {
   /**
    * @remarks
    * The GPU card type.
+   * 
+   * @example
+   * V100
    */
   gpuCardType?: string;
   /**
@@ -44,7 +47,7 @@ export class ResourceInfos extends $dara.Model {
   networkPodId?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-hangzhou

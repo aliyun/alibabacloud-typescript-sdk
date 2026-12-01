@@ -101,7 +101,7 @@ export class NodeViewMetric extends $dara.Model {
   nodeType?: string;
   /**
    * @remarks
-   * The used CPU.
+   * The requested CPU.
    * 
    * @example
    * 100
@@ -109,7 +109,7 @@ export class NodeViewMetric extends $dara.Model {
   requestCPU?: number;
   /**
    * @remarks
-   * The used GPU.
+   * The requested GPU.
    * 
    * @example
    * 10
@@ -117,7 +117,7 @@ export class NodeViewMetric extends $dara.Model {
   requestGPU?: number;
   /**
    * @remarks
-   * The used memory.
+   * The requested memory.
    * 
    * @example
    * 102400000
@@ -126,6 +126,9 @@ export class NodeViewMetric extends $dara.Model {
   /**
    * @remarks
    * The node tasks.
+   * 
+   * @example
+   * {"dlc":["dlcbt6j2b52k8b7v","dlc9ua96ri1kzj54"],"dsw":["dsw-16132"]}
    */
   taskIdMap?: { [key: string]: any };
   /**

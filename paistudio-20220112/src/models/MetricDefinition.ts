@@ -28,7 +28,7 @@ export class MetricDefinition extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * .*train:loss=([-+]?[0-9]*\\\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*
+   * .*train:loss=([-+]?[0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*
    */
   regex?: string;
   static names(): { [key: string]: string } {

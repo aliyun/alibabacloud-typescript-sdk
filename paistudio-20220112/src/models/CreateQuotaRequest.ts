@@ -9,7 +9,7 @@ import { QuotaConfig } from "./QuotaConfig";
 export class CreateQuotaRequest extends $dara.Model {
   /**
    * @remarks
-   * The quota allocation strategy. Currently, only ByNodeSpecs is supported.
+   * The allocation strategy of the quota. Currently, only ByNodeSpecs is supported.
    * 
    * @example
    * ByNodeSpecs
@@ -22,7 +22,7 @@ export class CreateQuotaRequest extends $dara.Model {
   clusterSpec?: ClusterSpec;
   /**
    * @remarks
-   * The quota description.
+   * The description of the quota.
    * 
    * @example
    * this is a test quota
@@ -30,27 +30,26 @@ export class CreateQuotaRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The quota labels.
+   * The labels of the quota.
    */
   labels?: Label[];
   /**
    * @remarks
-   * The minimum quota configuration. Valid options:
-   * - ResourceAmount: specifies CPU, memory, or GPU details.
-   * - NodeSpecs: specifies the instance type and quantity.
-   * 
+   * The minimum quota configuration. Details:
+   * - ResourceAmount: specifies the CPU, memory, and GPU details.
+   * - NodeSpecs: specifies the machine specifications and quantity.
    * Constraints:
    * - If the quota allocates resources from a dedicated resource group, only the NodeSpecs strategy is allowed.
    * - If the quota allocates resources from a parent quota, both strategies are allowed, but all child quotas must use the same strategy.
-   * - All GPU specifications within a quota must use the same GPU type.
-   * - Resource quotas with the ECS or Lingjun resource type can only use the NodeSpecs strategy.
+   * - All GPU specifications within a quota must use the same GPU model.
+   * - Resource quotas of the ECS or Lingjun resource type can only use the NodeSpecs strategy.
    */
   min?: ResourceSpec;
   /**
    * @remarks
-   * The parent QuotaId:
-   * - If ParentQuotaId is empty, a root quota is created and machines are allocated from the dedicated resource group.
-   * - If ParentQuotaId is not empty, a child quota is created and resources are allocated from the nodes bound to the root quota.
+   * The ID of the parent quota.
+   * - If this parameter is left empty, a root quota is created, and machines are allocated from the dedicated resource group.
+   * - If this parameter is specified, a child quota is created, and resources are allocated from the nodes bound to the root quota.
    * 
    * @example
    * quota1ci8g793pgm
@@ -58,11 +57,10 @@ export class CreateQuotaRequest extends $dara.Model {
   parentQuotaId?: string;
   /**
    * @remarks
-   * Four queuing policies are supported for quotas.
-   * 
+   * Four queuing policies are supported for the quota. Valid values:
    * - PaiStrategyIntelligent: intelligent policies.
    * - PaiStrategyBalance: balanced policy.
-   * - PaiStrategyRoundRobin: resource-priority policy.
+   * - PaiStrategyRoundRobin: resource-first policy.
    * - PaiStrategyStrictFIFO: FIFO policy.
    * 
    * @example
@@ -74,14 +72,14 @@ export class CreateQuotaRequest extends $dara.Model {
   queueStrategy?: string;
   /**
    * @remarks
-   * QuotaConfig configuration constraints:
+   * The quota configuration constraints:
    * - This configuration does not take effect when the ECS or Lingjun resource type is used.
    * - When the ACS resource type is used, the user VPC information and ACS configuration take effect.
    */
   quotaConfig?: QuotaConfig;
   /**
    * @remarks
-   * The quota name.
+   * The name of the quota.
    * 
    * @example
    * test-quota
@@ -90,13 +88,13 @@ export class CreateQuotaRequest extends $dara.Model {
   /**
    * @remarks
    * The list of dedicated resource groups. Constraints:
-   * - Only root quotas (where ParentQuotaId is empty) can allocate machines from resource groups.
+   * - Only root quotas (where the parent quota ID is empty) can allocate machines from resource groups.
    * - The VPC configurations in the specified resource groups must be consistent.
    */
   resourceGroupIds?: string[];
   /**
    * @remarks
-   * The quota resource type (Lingjun/ECS/ACS). Default value: ECS.
+   * The resource type of the quota. Valid values: Lingjun, ECS, and ACS. Default value: ECS.
    * 
    * @example
    * ECS

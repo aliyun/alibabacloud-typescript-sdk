@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class Metric extends $dara.Model {
   /**
    * @remarks
-   * The UNIX timestamp.
+   * The timestamp.
    * 
    * @example
-   * rg17tmvwiokh****
+   * 1675220407000
    */
   time?: number;
   /**

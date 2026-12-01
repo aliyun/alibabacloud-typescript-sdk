@@ -21,7 +21,7 @@ export class GetTrainingJobErrorInfoResponseBodyErrorInfo extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The fault error message.
+   * The error message.
    * 
    * @example
    * success
@@ -55,7 +55,7 @@ export class GetTrainingJobErrorInfoResponseBodyErrorInfo extends $dara.Model {
 export class GetTrainingJobErrorInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The fault error message.
+   * The error message.
    */
   errorInfo?: GetTrainingJobErrorInfoResponseBodyErrorInfo;
   /**

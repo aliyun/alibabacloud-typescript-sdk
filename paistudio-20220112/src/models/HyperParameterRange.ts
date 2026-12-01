@@ -61,7 +61,7 @@ export class HyperParameterRange extends $dara.Model {
    * Regular expression.
    * 
    * @example
-   * ^\\+?[1-9][0-9]*$
+   * ^\+?[1-9][0-9]*$
    */
   pattern?: string;
   static names(): { [key: string]: string } {

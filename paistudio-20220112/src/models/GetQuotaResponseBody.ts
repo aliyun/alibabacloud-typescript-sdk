@@ -44,7 +44,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   GPUType?: string;
   /**
    * @remarks
-   * The time when the quota was created, in ISO 8601 format and UTC time zone.
+   * The time when the quota was created, in ISO 8601 format and UTC.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -52,7 +52,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   gmtCreatedTime?: string;
   /**
    * @remarks
-   * The time when the quota was last modified, in ISO 8601 format and UTC time zone.
+   * The time when the quota was last modified, in ISO 8601 format and UTC.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -99,7 +99,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   queueStrategy?: string;
   /**
    * @remarks
-   * The specifications and status of the cluster composed of resources in the quota.
+   * The specifications and status of the cluster composed of resources within the quota.
    */
   quotaCluster?: QuotaCluster;
   /**
@@ -160,7 +160,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group information corresponding to the resource quota.
+   * The resource groups associated with the resource quota.
    */
   resourceGroupIds?: string[];
   /**
@@ -181,12 +181,12 @@ export class GetQuotaResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of sub-quotas of the quota.
+   * The list of sub-quotas under the quota.
    */
   subQuotas?: QuotaIdName[];
   /**
    * @remarks
-   * The version information. This parameter takes effect when the resource type is ECS.
+   * The version information. This takes effect when the resource type is ECS.
    * 
    * @example
    * 1.0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics extends $dara.Model {
   /**
    * @remarks
-   * The UTC time in ISO 8601 format.
+   * The time in UTC. The time is in the ISO 8601 format.
    * 
    * @example
    * 2020-11-08T16:00:00Z
@@ -58,7 +58,7 @@ export class ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics extends $
   metrics?: ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics[];
   /**
    * @remarks
-   * The node name.
+   * The name of the node.
    * 
    * @example
    * trains930928remn-master-0
@@ -95,12 +95,12 @@ export class ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics extends $
 export class ListTrainingJobInstanceMetricsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of all monitoring metrics that match the filter conditions.
+   * The list of all monitoring metrics that meet the filter conditions.
    */
   instanceMetrics?: ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F082BD0D-21E1-5F9B-81A0-AB07485B03CD

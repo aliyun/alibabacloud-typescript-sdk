@@ -80,7 +80,7 @@ export class CreateTrainingJobRequestComputeResourceInstanceSpec extends $dara.M
 export class CreateTrainingJobRequestComputeResourceSpotSpec extends $dara.Model {
   /**
    * @remarks
-   * Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+   * Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
    * 
    * @example
    * 9
@@ -90,7 +90,7 @@ export class CreateTrainingJobRequestComputeResourceSpotSpec extends $dara.Model
    * @remarks
    * The preemption policy for the instance. Valid values:
    * - SpotWithPriceLimit: Sets a maximum price for the spot instance.
-   * - SpotAsPriceGo: The system automatically bids and follows the actual market price.
+   * - SpotAsPriceGo: The system automatically bids based on the current market price.
    * 
    * @example
    * SpotWithPriceLimit
@@ -512,7 +512,7 @@ export class CreateTrainingJobRequestScheduler extends $dara.Model {
 export class CreateTrainingJobRequestUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
+   * The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
    * 
    * @example
    * eth0
@@ -632,6 +632,9 @@ export class CreateTrainingJobRequest extends $dara.Model {
   /**
    * @remarks
    * The environment variables for the training job.
+   * 
+   * @example
+   * {"key":"debug=true"}
    */
   environments?: { [key: string]: string };
   /**
@@ -641,7 +644,7 @@ export class CreateTrainingJobRequest extends $dara.Model {
   experimentConfig?: CreateTrainingJobRequestExperimentConfig;
   /**
    * @remarks
-   * The training hyperparameter settings.
+   * The hyperparameter settings for training.
    */
   hyperParameters?: CreateTrainingJobRequestHyperParameters[];
   /**

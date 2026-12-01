@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResourceOperation extends $dara.Model {
   /**
    * @remarks
-   * The ID of the creator of the resource change.
+   * The resource change initiator ID.
    * 
    * @example
    * 1884692****
@@ -13,7 +13,7 @@ export class ResourceOperation extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The time when the resource change was created.
+   * The resource change creation time.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -21,7 +21,7 @@ export class ResourceOperation extends $dara.Model {
   gmtCreatedTime?: string;
   /**
    * @remarks
-   * The time when the resource change ended.
+   * The resource change end time.
    * 
    * @example
    * 2023-06-22T00:02:00Z
@@ -29,7 +29,7 @@ export class ResourceOperation extends $dara.Model {
   gmtEndTime?: string;
   /**
    * @remarks
-   * The time when the resource change was updated.
+   * The resource change update time.
    * 
    * @example
    * 2024-07-10T11:49:47Z
@@ -37,7 +37,7 @@ export class ResourceOperation extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The time when the resource change started.
+   * The resource change start time.
    * 
    * @example
    * 2023-06-22T00:01:00Z
@@ -45,7 +45,7 @@ export class ResourceOperation extends $dara.Model {
   gmtStartTime?: string;
   /**
    * @remarks
-   * The object ID of the resource change.
+   * The resource change object ID.
    * 
    * @example
    * quotaxxx
@@ -53,7 +53,7 @@ export class ResourceOperation extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The object type of the resource change.
+   * The resource change object type.
    * 
    * @example
    * Quota
@@ -61,7 +61,7 @@ export class ResourceOperation extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The description of the resource change.
+   * The resource change description.
    * 
    * @example
    * A user requests to change the Desired Capacity from 4 to 5.
@@ -77,7 +77,7 @@ export class ResourceOperation extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * The details of the resource change.
+   * The resource change details.
    * 
    * @example
    * {"ScaleQuota":{"Min":{"NodeSpecs":[{"Type":"ecs.gn6i-c8g1.2xlarge","Count":20,"IncludeNodes":["A","B","C"],"ExcludeNodes":["D"]}]}}}
@@ -85,7 +85,7 @@ export class ResourceOperation extends $dara.Model {
   operationSpecJson?: string;
   /**
    * @remarks
-   * The type of the resource change.
+   * The resource change type.
    * 
    * @example
    * ScaleQuota
@@ -94,6 +94,9 @@ export class ResourceOperation extends $dara.Model {
   /**
    * @remarks
    * The error code.
+   * 
+   * @example
+   * ResourceCreating
    */
   reasonCode?: string;
   /**
@@ -101,12 +104,12 @@ export class ResourceOperation extends $dara.Model {
    * The error message.
    * 
    * @example
-   * ""
+   * Creating Quota Cluster
    */
   reasonMessage?: string;
   /**
    * @remarks
-   * The status of the resource change.
+   * The resource change status.
    * 
    * @example
    * Executing

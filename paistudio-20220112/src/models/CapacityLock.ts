@@ -88,6 +88,9 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The ID of the private pool.
+   * 
+   * @example
+   * pp-c6-6
    */
   privatePoolId?: string;
   /**

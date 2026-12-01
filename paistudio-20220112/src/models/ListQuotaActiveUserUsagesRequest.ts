@@ -15,7 +15,7 @@ export class ListQuotaActiveUserUsagesRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: 1.
+   * The page number. Default value: 1.
    * 
    * @example
    * 999
@@ -39,7 +39,7 @@ export class ListQuotaActiveUserUsagesRequest extends $dara.Model {
   selfOnly?: boolean;
   /**
    * @remarks
-   * The name of the field by which to sort the response. Valid values:
+   * The field by which to sort the returned results. Valid values:
    * - QuotaId
    * - SubmittedCPU
    * - SubmittedMemory
@@ -71,7 +71,7 @@ export class ListQuotaActiveUserUsagesRequest extends $dara.Model {
   username?: string;
   /**
    * @remarks
-   * The number of workloads.
+   * The number of tasks.
    * 
    * @example
    * 1

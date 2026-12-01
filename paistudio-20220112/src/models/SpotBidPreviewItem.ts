@@ -72,6 +72,9 @@ export class SpotBidPreviewItem extends $dara.Model {
   /**
    * @remarks
    * The phase.
+   * 
+   * @example
+   * Pending
    */
   phase?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrainingJobEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * End UTC time (ISO8601 format). If empty, it is the current time.
+   * The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -15,7 +15,7 @@ export class ListTrainingJobEventsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Page number (default is 1).
+   * The page number. Default value: 1.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListTrainingJobEventsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Page size (default is 100).
+   * The page size. Default value: 100.
    * 
    * @example
    * 100
@@ -31,7 +31,7 @@ export class ListTrainingJobEventsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Start UTC time (ISO8601 format). If empty, it is the task start time.
+   * The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the training job is used.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 

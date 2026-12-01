@@ -31,7 +31,7 @@ export class QuotaConfig extends $dara.Model {
   controlPlaneClusterId?: string;
   /**
    * @remarks
-   * The default driver version of the resource quota.
+   * The default driver version for the resource quota.
    * 
    * @example
    * 470.199.02
@@ -44,7 +44,7 @@ export class QuotaConfig extends $dara.Model {
   enableGPUShare?: boolean;
   /**
    * @remarks
-   * Specifies whether sub-quota resources can be preempted.
+   * Specifies whether subquota resources can be preempted.
    * 
    * @example
    * false
@@ -52,12 +52,12 @@ export class QuotaConfig extends $dara.Model {
   enablePreemptSubquotaWorkloads?: boolean;
   /**
    * @remarks
-   * Specifies whether guaranteed resource preemption for the current quota is enabled.
+   * Specifies whether guaranteed resource preemption within the quota is enabled.
    */
   enableSelfQuotaPreemption?: boolean;
   /**
    * @remarks
-   * Specifies whether sub-quota resources can be preempted.
+   * Specifies whether subquota resources can be preempted.
    */
   enableSubQuotaPreemption?: boolean;
   /**
@@ -87,12 +87,12 @@ export class QuotaConfig extends $dara.Model {
   sandboxCacheConfig?: SandboxCacheConfig;
   /**
    * @remarks
-   * The self-quota preemption configuration.
+   * The preemption configuration for the current quota.
    */
   selfQuotaPreemptionConfig?: SelfQuotaPreemptionConfig;
   /**
    * @remarks
-   * The sub-quota task preemption configuration.
+   * The subquota workload preemption configuration.
    */
   subQuotaPreemptionConfig?: SubQuotaPreemptionConfig;
   /**
@@ -110,7 +110,7 @@ export class QuotaConfig extends $dara.Model {
   supportRDMA?: boolean;
   /**
    * @remarks
-   * The scenarios of the resource quota.
+   * The scenarios for the resource quota.
    */
   useCase?: string;
   /**

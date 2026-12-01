@@ -13,7 +13,7 @@ export class ListTrainingJobsRequest extends $dara.Model {
   algorithmName?: string;
   /**
    * @remarks
-   * The algorithm provider.
+   * The provider of the algorithm.
    * 
    * @example
    * pai
@@ -21,7 +21,7 @@ export class ListTrainingJobsRequest extends $dara.Model {
   algorithmProvider?: string;
   /**
    * @remarks
-   * The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.
+   * The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.
    * 
    * @example
    * 2023-12-27T02:10:00Z
@@ -29,7 +29,7 @@ export class ListTrainingJobsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Specifies whether the algorithm is temporary.
+   * Specifies whether the algorithm is a temporary algorithm.
    * 
    * @example
    * false
@@ -54,7 +54,7 @@ export class ListTrainingJobsRequest extends $dara.Model {
    * - DESC: Descending order.
    * 
    * @example
-   * DESC
+   * desc
    */
   order?: string;
   /**
@@ -83,7 +83,7 @@ export class ListTrainingJobsRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.
+   * The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.
    * 
    * @example
    * 2024-06-22T01:00:00Z

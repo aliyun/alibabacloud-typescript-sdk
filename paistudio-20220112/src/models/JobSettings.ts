@@ -6,6 +6,9 @@ export class JobSettings extends $dara.Model {
   /**
    * @remarks
    * The additional advanced parameter settings.
+   * 
+   * @example
+   * {"test":"test","test2":1}
    */
   advancedSettings?: { [key: string]: any };
   /**
@@ -42,7 +45,7 @@ export class JobSettings extends $dara.Model {
   enableErrorMonitoringInAIMaster?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable OSS append writing.
+   * Specifies whether to run OSS append writes.
    * 
    * @example
    * true
@@ -82,7 +85,7 @@ export class JobSettings extends $dara.Model {
   errorMonitoringArgs?: string;
   /**
    * @remarks
-   * The retention duration after the job ends, in minutes.
+   * The retention duration in minutes after the job is completed.
    * 
    * @example
    * 30
@@ -90,7 +93,7 @@ export class JobSettings extends $dara.Model {
   jobReservedMinutes?: number;
   /**
    * @remarks
-   * The retention policy after the job ends.
+   * The retention policy after the job is completed.
    * 
    * @example
    * Always
@@ -98,7 +101,7 @@ export class JobSettings extends $dara.Model {
   jobReservedPolicy?: string;
   /**
    * @remarks
-   * The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.
+   * The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.
    * 
    * @example
    * AcceptQuotaOverSold
@@ -106,7 +109,7 @@ export class JobSettings extends $dara.Model {
   oversoldType?: string;
   /**
    * @remarks
-   * The pipeline ID.
+   * The workflow ID.
    * 
    * @example
    * pid-123456
@@ -123,6 +126,9 @@ export class JobSettings extends $dara.Model {
   /**
    * @remarks
    * The custom labels.
+   * 
+   * @example
+   * {"example":"1"}
    */
   tags?: { [key: string]: string };
   static names(): { [key: string]: string } {

@@ -4,6 +4,7 @@ export { AlgorithmSpecCustomization } from './AlgorithmSpec';
 export { AlgorithmSpecProgressDefinitionsOverallProgress } from './AlgorithmSpec';
 export { AlgorithmSpecProgressDefinitionsRemainingTime } from './AlgorithmSpec';
 export { AlgorithmSpecProgressDefinitions } from './AlgorithmSpec';
+export { CacheServiceSettings } from './CacheService';
 export { FeaturesQuota } from './Features';
 export { NodeSnapshotWorkloads } from './NodeSnapshot';
 export { NodeStatisticsGPUDetails } from './NodeStatistics';

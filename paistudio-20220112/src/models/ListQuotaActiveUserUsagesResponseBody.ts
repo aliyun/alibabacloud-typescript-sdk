@@ -24,7 +24,7 @@ export class ListQuotaActiveUserUsagesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of instances that match the filter conditions.
+   * The number of instances that meet the filter conditions.
    * 
    * @example
    * 1

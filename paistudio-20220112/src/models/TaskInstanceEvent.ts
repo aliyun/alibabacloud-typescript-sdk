@@ -22,6 +22,9 @@ export class TaskInstanceEvent extends $dara.Model {
   /**
    * @remarks
    * The message content.
+   * 
+   * @example
+   * Task completed successfully.
    */
   message?: string;
   /**

@@ -14,7 +14,7 @@ export class NodeGPUMetric extends $dara.Model {
   acceleratorType?: string;
   /**
    * @remarks
-   * The GPU count.
+   * The number of GPUs.
    * 
    * @example
    * 1
@@ -35,6 +35,22 @@ export class NodeGPUMetric extends $dara.Model {
   GPUType?: string;
   /**
    * @remarks
+   * The hypernode name.
+   * 
+   * @example
+   * lingjrev4snwupny-mggap81z7lkpz11q-hyper
+   */
+  hyperNodeName?: string;
+  /**
+   * @remarks
+   * The hypernode specifications.
+   * 
+   * @example
+   * ml.abc.def
+   */
+  hyperNodeType?: string;
+  /**
+   * @remarks
    * The memory utilization.
    * 
    * @example
@@ -51,12 +67,28 @@ export class NodeGPUMetric extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
+   * The node name.
+   * 
+   * @example
+   * lingjrev4snwupny-mggap81z7lkpz11q-33
+   */
+  nodeName?: string;
+  /**
+   * @remarks
    * The node type.
    * 
    * @example
    * ecs.c8i.xlarge
    */
   nodeType?: string;
+  /**
+   * @remarks
+   * The number of pods on the node.
+   * 
+   * @example
+   * 1
+   */
+  podNum?: number;
   /**
    * @remarks
    * The total memory.
@@ -76,9 +108,13 @@ export class NodeGPUMetric extends $dara.Model {
       GPUCount: 'GPUCount',
       GPUMetrics: 'GPUMetrics',
       GPUType: 'GPUType',
+      hyperNodeName: 'HyperNodeName',
+      hyperNodeType: 'HyperNodeType',
       memoryUtil: 'MemoryUtil',
       nodeId: 'NodeId',
+      nodeName: 'NodeName',
       nodeType: 'NodeType',
+      podNum: 'PodNum',
       totalMemory: 'TotalMemory',
       usedMemory: 'UsedMemory',
     };
@@ -90,9 +126,13 @@ export class NodeGPUMetric extends $dara.Model {
       GPUCount: 'number',
       GPUMetrics: { 'type': 'array', 'itemType': GPUMetric },
       GPUType: 'string',
+      hyperNodeName: 'string',
+      hyperNodeType: 'string',
       memoryUtil: 'number',
       nodeId: 'string',
+      nodeName: 'string',
       nodeType: 'string',
+      podNum: 'number',
       totalMemory: 'number',
       usedMemory: 'number',
     };

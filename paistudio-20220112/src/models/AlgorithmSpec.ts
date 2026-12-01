@@ -17,7 +17,7 @@ export class AlgorithmSpecComputeResourcePolicy extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"MinTotalCount\\":1,\\"MaxTotalCount\\":4,\\"RolePolicies\\":{\\"chief\\":{\\"Count\\":1},\\"ps\\":{\\"Count\\":1},\\"worker\\":{\\"Percentage\\":100}}},{\\"MinTotalCount\\":5,\\"MaxTotalCount\\":10,\\"RolePolicies\\":{\\"chief\\":{\\"Count\\":1},\\"ps\\":{\\"Percentage\\":20},\\"worker\\":{\\"Percentage\\":80}}},{\\"MinTotalCount\\":11,\\"RolePolicies\\":{\\"chief\\":{\\"Count\\":1},\\"ps\\":{\\"Percentage\\":40},\\"worker\\":{\\"Percentage\\":60}}}]
+   * [{\"MinTotalCount\":1,\"MaxTotalCount\":4,\"RolePolicies\":{\"chief\":{\"Count\":1},\"ps\":{\"Count\":1},\"worker\":{\"Percentage\":100}}},{\"MinTotalCount\":5,\"MaxTotalCount\":10,\"RolePolicies\":{\"chief\":{\"Count\":1},\"ps\":{\"Percentage\":20},\"worker\":{\"Percentage\":80}}},{\"MinTotalCount\":11,\"RolePolicies\":{\"chief\":{\"Count\":1},\"ps\":{\"Percentage\":40},\"worker\":{\"Percentage\":60}}}]
    */
   value?: string;
   /**

@@ -17,7 +17,7 @@ export class ListResourceGroupsResponseBody extends $dara.Model {
    * The list of resource groups.
    * 
    * @example
-   * RG1
+   * [{"Name":"RG1"}]
    */
   resourceGroups?: ResourceGroup[];
   /**

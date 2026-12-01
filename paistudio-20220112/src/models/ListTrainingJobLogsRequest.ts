@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrainingJobLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end UTC time in ISO 8601 format. If empty, the current time is used.
+   * The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -31,7 +31,7 @@ export class ListTrainingJobLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 100
@@ -39,7 +39,7 @@ export class ListTrainingJobLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start UTC time in ISO 8601 format. If empty, the task start time is used.
+   * The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -49,7 +49,7 @@ export class ListTrainingJobLogsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The instance ID of the training task. This parameter is deprecated. Use InstanceId instead.
+   * The instance ID of the training node. **[Deprecated]** Use InstanceId instead.
    * 
    * @example
    * train129f212o89d-master-0
