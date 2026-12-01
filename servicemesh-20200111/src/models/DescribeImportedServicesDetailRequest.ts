@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImportedServicesDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the ASM gateway.
+   * The name of the gateway.
    * 
    * @example
    * ingressgateway
@@ -13,7 +13,7 @@ export class DescribeImportedServicesDetailRequest extends $dara.Model {
   ASMGatewayName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh instance ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeImportedServicesDetailRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The namespace in which the services reside.
+   * The namespace where the service resides.
    * 
    * @example
    * default

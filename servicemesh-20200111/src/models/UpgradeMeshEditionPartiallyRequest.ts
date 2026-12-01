@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeMeshEditionPartiallyRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to upgrade the ASM gateways for the ASM instance. Valid values:
+   * Specifies whether to continue upgrading the ASM gateway. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Upgrades the ASM gateway.
+   * 
+   * - `false`: Does not upgrade the ASM gateway.
    * 
    * @example
    * true
@@ -16,7 +17,7 @@ export class UpgradeMeshEditionPartiallyRequest extends $dara.Model {
   ASMGatewayContinue?: boolean;
   /**
    * @remarks
-   * The expected version that desired to be upgraded to.
+   * The version to which you want to upgrade the instance. If you set this parameter, the backend checks if the target version matches this expected version. The upgrade proceeds only if the versions match. If they do not match, the `UpgradedVersion.NotExpected` fault is returned.
    * 
    * @example
    * v1.15.3.118-g4712daf0-aliyun
@@ -24,15 +25,15 @@ export class UpgradeMeshEditionPartiallyRequest extends $dara.Model {
   expectedVersion?: string;
   /**
    * @remarks
-   * Specifies whether to perform an upgrade check. If the value of this parameter is set to true, only the upgrade check is performed and the ASM instance is not upgraded.
+   * Specifies whether to perform only a precheck. If set to true, the system performs a precheck but does not start the upgrade.
    * 
    * @example
-   * true
+   * false
    */
   preCheck?: boolean;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 
@@ -42,10 +43,11 @@ export class UpgradeMeshEditionPartiallyRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * Specifies whether to upgrade the ASM instance to Professional Edition. Valid values:
+   * Specifies whether to switch the instance to the Professional Edition. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Switches the instance to the Professional Edition.
+   * 
+   * - `false`: Does not switch the instance to the Professional Edition.
    * 
    * @example
    * true
@@ -55,10 +57,10 @@ export class UpgradeMeshEditionPartiallyRequest extends $dara.Model {
   switchToPro?: boolean;
   /**
    * @remarks
-   * Specifies the ASM gateways to be upgraded. Separate multiple ASM gateways with commas (,).
+   * The list of ASM gateways to upgrade. Separate multiple gateway names with commas.
    * 
    * @example
-   * ingressgateway1,ingressgateway2
+   * istio-system:ingressgateway1,istio-system:ingressgateway2
    */
   upgradeGatewayRecords?: string;
   static names(): { [key: string]: string } {

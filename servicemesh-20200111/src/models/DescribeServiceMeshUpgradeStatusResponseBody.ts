@@ -6,7 +6,7 @@ import { UpgradeDetailGatewayStatusRecordValue } from "./UpgradeDetailGatewaySta
 export class DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail extends $dara.Model {
   /**
    * @remarks
-   * The number of ingress gateways that are upgraded.
+   * The number of gateways that are upgraded.
    * 
    * @example
    * 1
@@ -14,16 +14,18 @@ export class DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail extends $
   finishedGatewaysNum?: number;
   /**
    * @remarks
-   * The information about the status of the ingress gateways.
+   * The status records of the ASM gateways.
    */
   gatewayStatusRecord?: { [key: string]: UpgradeDetailGatewayStatusRecordValue };
   /**
    * @remarks
    * The status of the ASM instance. Valid values:
    * 
-   * *   running: The instance is running.
-   * *   `upgrading`: The instance is being upgraded.
-   * *   `upgrading_failed`: The upgrade of the instance fails.
+   * - running: The instance is running.
+   * 
+   * - `upgrading`: The instance is being upgraded.
+   * 
+   * - `upgrading_failed`: The upgrade failed.
    * 
    * @example
    * running
@@ -31,7 +33,7 @@ export class DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail extends $
   meshStatus?: string;
   /**
    * @remarks
-   * The total number of ingress gateways in the ASM instance.
+   * The total number of gateways.
    * 
    * @example
    * 2
@@ -78,7 +80,7 @@ export class DescribeServiceMeshUpgradeStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The upgrade results.
+   * The details of the upgrade status.
    */
   upgradeDetail?: DescribeServiceMeshUpgradeStatusResponseBodyUpgradeDetail;
   static names(): { [key: string]: string } {

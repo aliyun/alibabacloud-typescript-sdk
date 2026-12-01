@@ -14,7 +14,7 @@ export class DeleteGatewaySecretResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The records of deleting the secret in all clusters.
+   * The record of the deletion result.
    */
   secretDeleteRecord?: { [key: string]: SecretDeleteRecordValue };
   static names(): { [key: string]: string } {

@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDetails extends $dara.Model {
   /**
    * @remarks
-   * The port of the registered service.
+   * The endpoint of the service.
    * 
    * @example
-   * ``127.2.**.**``
+   * `127.2.**.**`
    */
   address?: string;
   /**
    * @remarks
-   * The ID of the region in which the registered service resides.
+   * The endpoint of the service.
    * 
    * @example
    * www.demo.com
@@ -21,7 +21,7 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDeta
   hostname?: string;
   /**
    * @remarks
-   * The IP address of the registered service.
+   * The pod name.
    * 
    * @example
    * provider-v1-8c86b6898-h***
@@ -29,15 +29,12 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDeta
   podName?: string;
   /**
    * @remarks
-   * The host name of the registered service.
+   * A list of ports.
    */
   ports?: number[];
   /**
    * @remarks
-   * Indicates whether sidecar proxies are injected. Valid values:
-   * 
-   * *   `true`: yes
-   * *   `false`: no
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -45,7 +42,11 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDeta
   region?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * Indicates whether a sidecar proxy is injected. Valid values:
+   * 
+   * - `true`: A sidecar proxy is injected.
+   * 
+   * - `false`: A sidecar proxy is not injected.
    * 
    * @example
    * false
@@ -88,12 +89,16 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDeta
 export class GetRegisteredServiceEndpointsResponseBodyEndPointSlice extends $dara.Model {
   /**
    * @remarks
-   * The name of the pod.
+   * A list of detailed information about the service endpoints.
    */
   endpointsDetails?: GetRegisteredServiceEndpointsResponseBodyEndPointSliceEndpointsDetails[];
   /**
    * @remarks
-   * The details of the endpoint of the registered service.
+   * The location of the service. Valid values:
+   * 
+   * - `MESH_INTERNAL`: The service is inside the mesh.
+   * 
+   * - `MESH_EXTERNAL`: The service is outside the mesh.
    * 
    * @example
    * MESH_INTERNAL
@@ -101,10 +106,7 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSlice extends $dar
   location?: string;
   /**
    * @remarks
-   * The location of the registered service. Valid values:
-   * 
-   * *   `MESH_INTERNAL`: The service is deployed inside the ASM instance.
-   * *   `MESH_EXTERNAL`: The service is deployed outside the ASM instance.
+   * The namespace.
    * 
    * @example
    * default
@@ -112,7 +114,7 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSlice extends $dar
   namespace?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The service name.
    * 
    * @example
    * reviews
@@ -151,7 +153,7 @@ export class GetRegisteredServiceEndpointsResponseBodyEndPointSlice extends $dar
 export class GetRegisteredServiceEndpointsResponseBodyServiceEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The endpoint of the service.
    * 
    * @example
    * 192.168.25.153
@@ -159,7 +161,7 @@ export class GetRegisteredServiceEndpointsResponseBodyServiceEndpoints extends $
   address?: string;
   /**
    * @remarks
-   * The details of the endpoints of the registered service.
+   * The ID of the cluster on the data plane.
    * 
    * @example
    * c80f45444b3da447da60a911390c2****
@@ -191,17 +193,20 @@ export class GetRegisteredServiceEndpointsResponseBodyServiceEndpoints extends $
 export class GetRegisteredServiceEndpointsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the registered service.
+   * A list of detailed information about the service endpoints.
    */
   endPointSlice?: GetRegisteredServiceEndpointsResponseBodyEndPointSlice;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 31d3a0f0-07ed-4f6e-9004-1804498c****
    */
   requestId?: string;
   /**
    * @remarks
-   * The IP address of the registered service.
+   * A list of service endpoint information.
    */
   serviceEndpoints?: GetRegisteredServiceEndpointsResponseBodyServiceEndpoints[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIstioGatewayDomainsRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain names of the one or more hosts that are exposed by the ASM gateway. Separate multiple domain names with commas (,).
+   * One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).
    * 
    * @example
    * example.com,demo.com
@@ -21,7 +21,7 @@ export class DeleteIstioGatewayDomainsRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The maximum number of Istio gateways to query.
+   * The maximum number of gateway resources to query.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class DeleteIstioGatewayDomainsRequest extends $dara.Model {
   limit?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The namespace.
    * 
    * @example
    * default
@@ -45,7 +45,7 @@ export class DeleteIstioGatewayDomainsRequest extends $dara.Model {
   portName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

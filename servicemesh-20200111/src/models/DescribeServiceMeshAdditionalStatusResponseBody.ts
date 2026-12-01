@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServerLoadBalancerStatus extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the CLB instance is locked. Valid values:
+   * Indicates whether the SLB instance is locked. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The SLB instance is locked.
+   * 
+   * - `false`: The SLB instance is not locked.
    * 
    * @example
    * false
@@ -16,10 +17,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServ
   locked?: boolean;
   /**
    * @remarks
-   * The billing method of the CLB instance. Valid values:
+   * The billing method of the SLB instance. Valid values:
    * 
-   * *   `PrePay`: subscription
-   * *   `PayOnDemand`: pay-as-you-go
+   * - `PrePay`: subscription
+   * 
+   * - `PayOnDemand`: pay-as-you-go
    * 
    * @example
    * PrePay
@@ -27,10 +29,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServ
   payType?: string;
   /**
    * @remarks
-   * Indicates whether the CLB instance is reused. Valid values:
+   * Indicates whether the SLB instance is reused. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The SLB instance is reused.
+   * 
+   * - `false`: The SLB instance is not reused.
    * 
    * @example
    * false
@@ -38,11 +41,13 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServ
   reused?: boolean;
   /**
    * @remarks
-   * The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:
+   * The status of the number of backend servers of the SLB instance. Valid values:
    * 
-   * *   `too_much`: An excessive number of backend servers are created.
-   * *   `num_exact`: A proper number of backend servers are created.
-   * *   `too_little`: The number of backend servers falls short.
+   * - `too_much`: The number of backend servers is greater than expected.
+   * 
+   * - `num_exact`: The number of backend servers is as expected.
+   * 
+   * - `too_little`: The number of backend servers is less than expected.
    * 
    * @example
    * num_exact
@@ -50,13 +55,17 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServ
   SLBBackEndServerNumStatus?: string;
   /**
    * @remarks
-   * The check results of the CLB instance. Valid values:
+   * The status of the SLB instance. Valid values:
    * 
-   * *   `exist`: The CLB instance exists.
-   * *   `not_exist`: The CLB instance does not exist.
-   * *   `conflict`: Conflicts are detected.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `exist`: The SLB instance exists.
+   * 
+   * - `not_exist`: The SLB instance does not exist.
+   * 
+   * - `conflict`: A conflict is detected.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * exist
@@ -94,10 +103,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServ
 export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryPilotLoadBalancerStatus extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the CLB instance is locked due to overdue payments. Valid values:
+   * Indicates whether the SLB instance has a financial lock. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The SLB instance has a financial lock.
+   * 
+   * - `false`: The SLB instance does not have a financial lock.
    * 
    * @example
    * false
@@ -105,10 +115,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryP
   locked?: boolean;
   /**
    * @remarks
-   * The billing method of the CLB instance. Valid values:
+   * The billing method of the SLB instance. Valid values:
    * 
-   * *   `PrePay`: subscription
-   * *   `PayOnDemand` (default): pay-as-you-go
+   * - `PrePay`: subscription
+   * 
+   * - `PayOnDemand` (default): pay-as-you-go
    * 
    * @example
    * PayOnDemand
@@ -116,10 +127,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryP
   payType?: string;
   /**
    * @remarks
-   * Indicates whether the CLB instance is reused. Valid values:
+   * Indicates whether the SLB instance is reused. Valid values:
    * 
-   * *   `true`: The CLB instance is reused. Non-ASM listener configuration is detected in the listener configurations of the CLB instance.
-   * *   `false`: The CLB instance is not reused.
+   * - `true`: The SLB instance is reused. A listener that is not for the service mesh is detected on the SLB instance.
+   * 
+   * - `false`: The SLB instance is not reused.
    * 
    * @example
    * false
@@ -127,11 +139,13 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryP
   reused?: boolean;
   /**
    * @remarks
-   * The check result of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:
+   * The status of the number of backend servers of the SLB instance. Valid values:
    * 
-   * *   `num_exact`: A proper number of backend servers are created.
-   * *   `too_much`: An excessive number of backend servers are created.
-   * *   `too_little`: The number of backend servers falls short.
+   * - `num_exact`: The number is as expected.
+   * 
+   * - `too_much`: The number of backend servers is too large.
+   * 
+   * - `too_little`: The number of backend servers is too small.
    * 
    * @example
    * num_exact
@@ -139,12 +153,15 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryP
   SLBBackEndServerNumStatus?: string;
   /**
    * @remarks
-   * The check result of the CLB instance. Valid values:
+   * Indicates whether the SLB instance exists. Valid values:
    * 
-   * *   `exist`: The CLB instance exists.
-   * *   `not_exist`: The CLB instance does not exist.
-   * *   `time_out`: The check times out.
-   * *   `failed`: The CLB instance has expired.
+   * - `exist`: The SLB instance exists.
+   * 
+   * - `not_exist`: The SLB instance does not exist.
+   * 
+   * - `time_out`: A timeout occurred when obtaining the status.
+   * 
+   * - `failed`: The instance is invalid.
    * 
    * @example
    * exist
@@ -182,10 +199,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryP
 export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLoadBalancerStatus extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the CLB instance is locked. Valid values:
+   * Indicates whether the SLB instance is locked. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The SLB instance is locked.
+   * 
+   * - `false`: The SLB instance is not locked.
    * 
    * @example
    * false
@@ -193,10 +211,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLo
   locked?: boolean;
   /**
    * @remarks
-   * The billing method of the CLB instance. Valid values:
+   * The billing method of the SLB instance. Valid values:
    * 
-   * *   `PrePay`: subscription
-   * *   `PayOnDemand`: pay-as-you-go
+   * - `PrePay`: subscription
+   * 
+   * - `PayOnDemand`: pay-as-you-go
    * 
    * @example
    * PayOnDemand
@@ -204,10 +223,11 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLo
   payType?: string;
   /**
    * @remarks
-   * Indicates whether the CLB instance is reused. Valid values:
+   * Indicates whether the SLB instance is reused. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The SLB instance is reused.
+   * 
+   * - `false`: The SLB instance is not reused.
    * 
    * @example
    * true
@@ -215,11 +235,13 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLo
   reused?: boolean;
   /**
    * @remarks
-   * The check results of the number of backend servers of the CLB instance created for exposing Istio Pilot. Valid values:
+   * The status of the number of backend servers of the SLB instance. Valid values:
    * 
-   * *   `too_much`: An excessive number of backend servers are created.
-   * *   `num_exact`: A proper number of backend servers are created.
-   * *   `too_little`: The number of backend servers falls short.
+   * - `too_much`: The number of backend servers is greater than expected.
+   * 
+   * - `num_exact`: The number of backend servers is as expected.
+   * 
+   * - `too_little`: The number of backend servers is less than expected.
    * 
    * @example
    * num_exact
@@ -227,13 +249,17 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLo
   SLBBackEndServerNumStatus?: string;
   /**
    * @remarks
-   * The check results of the CLB instance. Valid values:
+   * The status of the SLB instance. Valid values:
    * 
-   * *   `exist`: The CLB instance exists.
-   * *   `not_exist`: The CLB instance does not exist.
-   * *   `conflict`: Conflicts are detected.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `exist`: The SLB instance exists.
+   * 
+   * - `not_exist`: The SLB instance does not exist.
+   * 
+   * - `conflict`: A conflict is detected.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * exist
@@ -271,12 +297,15 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLo
 export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether access logs exist. Valid values:
+   * The status of the access log project. Valid values:
    * 
-   * *   `exist`: Access logs exist.
-   * *   `not_exist`: Access logs do not exist.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `exist`: The project exists.
+   * 
+   * - `not_exist`: The project does not exist.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * exist
@@ -284,14 +313,19 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
   accessLogProjectStatus?: string;
   /**
    * @remarks
-   * The check result of the EIP associated with the API server. Valid values:
+   * The status of the elastic IP address (EIP) that is attached to the API Server. Valid values:
    * 
-   * *   `exist`: The EIP exists.
-   * *   `not_exist`: The EIP does not exist.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
-   * *   `not_in_use`: The EIP is not associated with the API Server.
-   * *   `locked`: The EIP is locked.
+   * - `exist`: The EIP exists.
+   * 
+   * - `not_exist`: The EIP does not exist.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
+   * 
+   * - `not_in_use`: The EIP is not attached to the API Server.
+   * 
+   * - `locked`: The EIP is locked.
    * 
    * @example
    * exist
@@ -299,34 +333,45 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
   apiServerEIPStatus?: string;
   /**
    * @remarks
-   * The check results of the CLB instance created for exposing the API server.
+   * The status of API Server load balancing.
    */
   apiServerLoadBalancerStatus?: DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusApiServerLoadBalancerStatus;
   /**
    * @remarks
-   * Indicates whether audit logs exist. Valid values:
+   * The status of the audit log project. Valid values:
    * 
-   * *   `exist`
-   * *   `not exist`
+   * - `exist`: The project exists.
+   * 
+   * - `not exist`: The project does not exist.
    * 
    * @example
    * exist
    */
   auditProjectStatus?: string;
+  /**
+   * @remarks
+   * The status of the EIP for the canary release version of Pilot.
+   * 
+   * @example
+   * exist
+   */
   canaryPilotEIPStatus?: string;
   /**
    * @remarks
-   * The check results of the CLB instance that is created for exposing Istio Pilot and used during canary release.
+   * The status of Pilot load balancing for the canary release version.
    */
   canaryPilotLoadBalancerStatus?: DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusCanaryPilotLoadBalancerStatus;
   /**
    * @remarks
-   * Indicates whether control plane logs exist. Valid values:
+   * The status of the control plane log project. Valid values:
    * 
-   * *   `exist`: Control plane logs exist.
-   * *   `not_exist`: Control plane logs do not exist.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `exist`: The project exists.
+   * 
+   * - `not_exist`: The project does not exist.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * exist
@@ -334,19 +379,24 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
   controlPlaneProjectStatus?: string;
   /**
    * @remarks
-   * Indicates whether Logtail is installed in clusters on the data plane.
+   * The Logtail installation status of each data plane cluster.
    */
   logtailStatusRecord?: { [key: string]: any };
   /**
    * @remarks
-   * The check result of whether the EIP is associated with the API server. Valid values:
+   * The status of the EIP that is attached to Pilot. Valid values:
    * 
-   * *   `exist`: The EIP exists.
-   * *   `not_exist`: The EIP does not exist.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check is timed out.
-   * *   `not_in_use`: The EIP is not associated with the API server.
-   * *   `locked`: The EIP is locked.
+   * - `exist`: The EIP exists.
+   * 
+   * - `not_exist`: The EIP does not exist.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
+   * 
+   * - `not_in_use`: The EIP is not attached to the API Server.
+   * 
+   * - `locked`: The EIP is locked.
    * 
    * @example
    * exist
@@ -354,18 +404,22 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
   pilotEIPStatus?: string;
   /**
    * @remarks
-   * The check results of the CLB instance created for exposing Istio Pilot.
+   * The status of Pilot load balancing.
    */
   pilotLoadBalancerStatus?: DescribeServiceMeshAdditionalStatusResponseBodyClusterStatusPilotLoadBalancerStatus;
   /**
    * @remarks
-   * The status of the RAM OAuth application that is integrated with Mesh Topology. Valid values:
+   * The status of the RAM OAuth application that is integrated with the service mesh topology. Valid values:
    * 
-   * *   `exist`: The RAM OAuth application exists.
-   * *   `reused`: The RAM OAuth application is reused.
-   * *   `not_exist`: The RAM OAuth application does not exist.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `exist`: The application exists.
+   * 
+   * - `reused`: The application is reused.
+   * 
+   * - `not_exist`: The application does not exist.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * reused
@@ -373,12 +427,15 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
   RAMApplicationStatus?: string;
   /**
    * @remarks
-   * Indicates whether the security group is reused. Valid values:
+   * The reuse status of the service mesh security group. Valid values:
    * 
-   * *   `reused`: The security group is reused.
-   * *   `not_reused`: The security group is not reused.
-   * *   `failed`: The check fails.
-   * *   `time_out`: The check times out.
+   * - `reused`: The security group is reused.
+   * 
+   * - `not_reused`: The security group is not reused.
+   * 
+   * - `failed`: The check failed.
+   * 
+   * - `time_out`: The check timed out.
    * 
    * @example
    * reused
@@ -442,7 +499,7 @@ export class DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus extend
 export class DescribeServiceMeshAdditionalStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The cluster status.
+   * The status of the cluster.
    */
   clusterStatus?: DescribeServiceMeshAdditionalStatusResponseBodyClusterStatus;
   /**

@@ -25,6 +25,8 @@ export { DescribeClusterGrafanaResponseBodyDashboards } from './DescribeClusterG
 export { DescribeClustersInServiceMeshResponseBodyClustersAccessLogDashboards } from './DescribeClustersInServiceMeshResponseBody';
 export { DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfigSMC } from './DescribeClustersInServiceMeshResponseBody';
 export { DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig } from './DescribeClustersInServiceMeshResponseBody';
+export { DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpointsLoadBalancers } from './DescribeClustersInServiceMeshResponseBody';
+export { DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpoints } from './DescribeClustersInServiceMeshResponseBody';
 export { DescribeClustersInServiceMeshResponseBodyClusters } from './DescribeClustersInServiceMeshResponseBody';
 export { DescribeCrTemplatesResponseBodyTemplates } from './DescribeCrTemplatesResponseBody';
 export { DescribeEipResourcesResponseBodyEipList } from './DescribeEipResourcesResponseBody';

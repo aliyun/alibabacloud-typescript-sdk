@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSwimLaneRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swim lane group.
    * 
    * @example
    * test
@@ -13,17 +13,17 @@ export class DeleteSwimLaneRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The Service Mesh ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * The name of the lane.
+   * The name of the swim lane.
    * 
    * @example
    * s1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVmMetaResponseBodyVmMetaInfo extends $dara.Model {
   /**
    * @remarks
-   * The content of the EnvoyEnv file.
+   * The content of the EnvoyEnv configuration.
    * 
    * @example
    * ....
@@ -21,7 +21,7 @@ export class GetVmMetaResponseBodyVmMetaInfo extends $dara.Model {
   hostsContent?: string;
   /**
    * @remarks
-   * The content of the Token file.
+   * The content of the token.
    * 
    * @example
    * ....
@@ -63,7 +63,7 @@ export class GetVmMetaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The metadata that is required to add a non-containerized application to the ASM instance.
+   * The metadata required for adding a VM to the mesh.
    */
   vmMetaInfo?: GetVmMetaResponseBodyVmMetaInfo;
   static names(): { [key: string]: string } {

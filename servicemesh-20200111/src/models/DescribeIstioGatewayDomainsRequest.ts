@@ -13,7 +13,7 @@ export class DescribeIstioGatewayDomainsRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The maximum number of Istio gateways to query.
+   * The maximum number of entries to return.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeIstioGatewayDomainsRequest extends $dara.Model {
   limit?: string;
   /**
    * @remarks
-   * The namespace in which the ASM gateway resides.
+   * The namespace.
    * 
    * @example
    * default
@@ -29,7 +29,7 @@ export class DescribeIstioGatewayDomainsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

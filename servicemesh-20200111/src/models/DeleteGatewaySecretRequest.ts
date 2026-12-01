@@ -13,7 +13,7 @@ export class DeleteGatewaySecretRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The name of the secret.
+   * The name of the key.
    * 
    * @example
    * bookinfo-secret
@@ -21,7 +21,7 @@ export class DeleteGatewaySecretRequest extends $dara.Model {
   secretName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 

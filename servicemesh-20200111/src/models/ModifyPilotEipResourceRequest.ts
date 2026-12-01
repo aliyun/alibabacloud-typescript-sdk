@@ -4,16 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class ModifyPilotEipResourceRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the Elastic IP Address (EIP) instance.
+   * 
    * @example
    * eip-hp36jpqq5eged********
    */
   eipId?: string;
   /**
    * @remarks
-   * The type of the Istio Pilot with which you want to associate the EIPs. Valid values:
+   * The type of pilot to which the EIP is attached. Valid values:
    * 
-   * *   `true`: Bind an EIP to the Istio Pilot during canary release (only valid during the canary release).
-   * *   `false`: Bind an EIP to the Istio Pilot in stable state.
+   * - `true`: The EIP is attached to a canary pilot. This value is valid only during a canary release.
+   * 
+   * - `false`: The EIP is attached to a stable pilot.
    * 
    * @example
    * false
@@ -21,16 +25,20 @@ export class ModifyPilotEipResourceRequest extends $dara.Model {
   isCanary?: boolean;
   /**
    * @remarks
-   * The type of the operation that you want to perform. Valid values:
+   * The operation to perform. Valid values:
    * 
-   * *   `UnBindEip`: unbinds an elastic IP address (EIP) from the Istio Pilot.
-   * *   `BindEip`: binds an EIP to the Istio Pilot.
+   * - `UnBindEip`: Detach an EIP.
+   * 
+   * - `BindEip`: Attach an EIP.
    * 
    * @example
    * BindEip
    */
   operation?: string;
   /**
+   * @remarks
+   * The Service Mesh instance ID.
+   * 
    * @example
    * c1f5a67154bec40629c2698ec********
    */

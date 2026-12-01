@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ID of the Service Mesh instance.
    * 
    * @example
-   * 863c333b-9a8e-4b53-a13f-52a979362431
+   * 863c333b-9a8e-4b53-a13f-52a97936****
    */
   resourceId?: string;
   /**
    * @remarks
-   * The resource type. Set the value to `servicemesh`.
+   * The resource type. The value is `servicemesh`.
    * 
    * @example
    * servicemesh
@@ -65,7 +65,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+   * The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.
    * 
    * @example
    * ""
@@ -81,7 +81,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the queried clusters and tags.
+   * Information about the queried instances and their tags.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources[];
   static names(): { [key: string]: string } {

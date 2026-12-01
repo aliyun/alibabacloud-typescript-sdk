@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeReusableSlbRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane. If you specify this parameter, you cannot specify ServiceMeshId. This parameter and ServiceMeshId cannot be left empty at the same time.
+   * The ID of the data plane cluster. You must specify either this parameter or ServiceMeshId, but not both.
    * 
    * @example
    * ca2cfe41fefeb489d9b9dba18a7c5****
@@ -13,13 +13,13 @@ export class DescribeReusableSlbRequest extends $dara.Model {
   k8sClusterId?: string;
   /**
    * @remarks
-   * Load balancer type, value:
+   * The type of the load balancer. Valid values:
    * 
-   * * `clb`: Classic Load Balancer
+   * - `clb`: Classic Load Balancer
    * 
-   * * `nlb`: Network Load Balancer
+   * - `nlb`: Network Load Balancer (NLB)
    * 
-   * default is `clb`.
+   * The default value is `clb`.
    * 
    * @example
    * clb
@@ -27,10 +27,11 @@ export class DescribeReusableSlbRequest extends $dara.Model {
   lbType?: string;
   /**
    * @remarks
-   * The network type of the SLB instance. Valid values:
+   * The network type. Valid values:
    * 
-   * *   `intranet`
-   * *   `internet`
+   * - `intranet`: virtual private cloud (VPC)
+   * 
+   * - `internet`: Internet
    * 
    * This parameter is required.
    * 
@@ -40,7 +41,7 @@ export class DescribeReusableSlbRequest extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance. If you specify this parameter, you cannot specify K8sClusterId. This parameter and K8sClusterId cannot be left empty at the same time.
+   * The ID of the ASM instance. You must specify either this parameter or K8sClusterId, but not both.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****

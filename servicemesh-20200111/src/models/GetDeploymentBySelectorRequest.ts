@@ -8,17 +8,17 @@ export class GetDeploymentBySelectorRequest extends $dara.Model {
    * The name of the cluster.
    * 
    * @example
-   * cbe80a56d07ed45818b4d39273e23****
+   * cbe80a56d07ed45818b4d39273e234688
    */
   guestCluster?: string;
   /**
    * @remarks
-   * The label selector information.
+   * The label selector.
    */
   labelSelector?: { [key: string]: string };
   /**
    * @remarks
-   * The maximum number of returned data entries.
+   * The maximum number of entries to return.
    * 
    * @example
    * 10
@@ -26,10 +26,10 @@ export class GetDeploymentBySelectorRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The marker of data queried last time.
+   * The pagination token that is returned from the previous query.
    * 
    * @example
-   * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NzgxODk3MCwic3RhcnQiOiJuZ2lueDQ1N1x1MDAw****
+   * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NzgxODk3MCwic3RhcnQiOiJuZ2lueDQ1N1x1MDAwMCJ9
    */
   mark?: string;
   /**
@@ -42,12 +42,12 @@ export class GetDeploymentBySelectorRequest extends $dara.Model {
   nameSpace?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud Service Mesh (ASM) instance.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 
    * @example
-   * ce9fc65def2aa4c918747b9360fbd****
+   * ce9fc65def2aa4c918747b9360fbda737
    */
   serviceMeshId?: string;
   static names(): { [key: string]: string } {

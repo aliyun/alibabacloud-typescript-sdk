@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWaypointsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListWaypointsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Used in conjunction with Limit, it is used to query waypoints starting from a specified offset. When calling for the first time, no need to care abount it. If the Continue in the returned result is not empty, it means that there is still data that has not been returned, and you need to continue the call with the returned Continue.
+   * A pagination token used to retrieve the next page of results. For the first call, leave this parameter empty. If the response includes a Continue value, more results are available. To get the next page, include the returned Continue value in your next request.
    * 
    * @example
    * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjY4Njc5Miwic3RhcnQiOiJkZWZhdWx0L2Jvb2tpbmZvLXByb2R1Y3RwYWdlXHUwMDAwIn0
@@ -23,7 +23,7 @@ export class ListWaypointsRequest extends $dara.Model {
   continue?: string;
   /**
    * @remarks
-   * Limit the number of waypoints returned.
+   * The maximum number of waypoints to return.
    * 
    * @example
    * 30
@@ -31,7 +31,7 @@ export class ListWaypointsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * Waypoint which you want to get. If empty, return all waypoints.
+   * The name of the waypoint. If this parameter is left empty, all waypoints are returned. Otherwise, only the waypoint with the specified name is returned.
    * 
    * @example
    * bookinfo-productpage
@@ -47,7 +47,7 @@ export class ListWaypointsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The Service Mesh (ASM) instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

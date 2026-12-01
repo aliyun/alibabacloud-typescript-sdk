@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCaCertRequest extends $dara.Model {
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh ID.
    * 
    * This parameter is required.
    * 

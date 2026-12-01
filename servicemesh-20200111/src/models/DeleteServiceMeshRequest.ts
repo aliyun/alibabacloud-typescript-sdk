@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteServiceMeshRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to forcibly delete the ASM instance. Valid values:
+   * Specifies whether to force delete the ASM instance. Valid values:
    * 
-   * *   `true`: forcibly deletes the ASM instance.
-   * *   `false`: does not forcibly delete the ASM instance.
+   * - `true`: Force deletes the ASM instance.
+   * 
+   * - `false`: Does not force delete the ASM instance.
    * 
    * Default value: false.
    * 
@@ -18,7 +19,7 @@ export class DeleteServiceMeshRequest extends $dara.Model {
   force?: boolean;
   /**
    * @remarks
-   * A JSON string that can be parsed into a string array. You can use this JSON string to specify the IDs of the resource instances that need to be retained when the ASM instance is deleted.
+   * A JSON string that can be parsed into an array of strings. The array contains the instance IDs of the resources to retain when you delete the Service Mesh instance.
    * 
    * @example
    * [" lb-bp1fxvl3q8akbj6m*****", "lb-bp1hoxkolggdw0y3*****"]
@@ -26,7 +27,7 @@ export class DeleteServiceMeshRequest extends $dara.Model {
   retainResources?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh instance ID.
    * 
    * This parameter is required.
    * 

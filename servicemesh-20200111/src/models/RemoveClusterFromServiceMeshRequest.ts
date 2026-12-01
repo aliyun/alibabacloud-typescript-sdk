@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveClusterFromServiceMeshRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to delete.
+   * The ID of the cluster to delete.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RemoveClusterFromServiceMeshRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to reserve the istio-system namespace when you delete the cluster. Valid values: true and false.
+   * Specifies whether to retain the istio-system namespace when the cluster is removed.
    * 
    * @example
    * false
@@ -23,7 +23,7 @@ export class RemoveClusterFromServiceMeshRequest extends $dara.Model {
   reserveNamespace?: boolean;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The service mesh ID.
    * 
    * This parameter is required.
    * 

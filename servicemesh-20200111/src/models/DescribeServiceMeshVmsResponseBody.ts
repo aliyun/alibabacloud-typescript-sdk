@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the ECS instance has labels.
+   * Indicates whether the VM has been tagged.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   hasTag?: boolean;
   /**
    * @remarks
-   * The host name.
+   * The hostname.
    * 
    * @example
    * iZ2ze45cgxkx4q12eh****
@@ -21,7 +21,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   hostName?: string;
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The ID of the VM.
    * 
    * @example
    * i-2ze0kub9scdguom****
@@ -29,7 +29,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The IP address of the ECS instance.
+   * The IP address of the VM.
    * 
    * @example
    * 192.168.2.241
@@ -45,7 +45,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The security group to which the ECS instance belongs.
+   * The security group.
    * 
    * @example
    * sg-2zeaqy08amco9osl****
@@ -53,7 +53,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   securityGroupIds?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh ID.
    * 
    * @example
    * ccb37ff104caf419fbf48fb38e6f3****
@@ -61,7 +61,7 @@ export class DescribeServiceMeshVMsResponseBodyVMs extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The state of the ECS instance.
+   * The status of the VM.
    * 
    * @example
    * Running
@@ -113,7 +113,7 @@ export class DescribeServiceMeshVMsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ECS instances that reside in the same VPC as the ASM instance.
+   * The list of VMs that reside in the same VPC as the Service Mesh.
    */
   VMs?: DescribeServiceMeshVMsResponseBodyVMs[];
   static names(): { [key: string]: string } {

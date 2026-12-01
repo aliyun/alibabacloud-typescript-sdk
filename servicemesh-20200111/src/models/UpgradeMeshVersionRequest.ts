@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeMeshVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to perform a precheck. Default value: false. If this parameter is set to true, this call only checks whether the current ASM instance meets the upgrade conditions and does not actually perform an upgrade.
+   * Specifies whether to perform a precheck. The default value is false. If this parameter is set to true, this operation checks whether the Service Mesh instance can be upgraded but does not perform the upgrade.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class UpgradeMeshVersionRequest extends $dara.Model {
   preCheck?: boolean;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

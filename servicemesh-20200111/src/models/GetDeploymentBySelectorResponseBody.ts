@@ -5,23 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class GetDeploymentBySelectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried workloads.
+   * A list of workload names.
    */
   deploymentNameList?: Buffer[];
   /**
    * @remarks
-   * The end-of-data marker.
+   * The token that marks the end of the returned data.
    * 
    * @example
-   * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NTgyMDUzMzk5MCwic3RhcnQiOiJwbXMtYWRhcHRlci1kZGxsXHUwMDA****
+   * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6NTgyMDUzMzk5MCwic3RhcnQiOiJwbXMtYWRhcHRlci1kZGxsXHUwMDAwIn0
    */
   mark?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
-   * 946690C2-41D3-55A0-A501-E2FFAB5F****
+   * 946690C2-41D3-55A0-A501-E2FFAB5F8C24
    */
   requestId?: string;
   static names(): { [key: string]: string } {

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMeshMultiClusterNetworkShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The network configuration descriptions of multiple Kubernetes clusters. The key in the map is the ID of a Kubernetes cluster, and the value is the network configuration of the cluster.
+   * A map that contains the network partition configurations for multiple Kubernetes clusters. The key is the cluster ID and the value is the network partition configuration.
    */
   multiClusterNetworksShrink?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

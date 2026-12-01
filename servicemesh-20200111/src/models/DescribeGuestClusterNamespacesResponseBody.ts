@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGuestClusterNamespacesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The labels of the namespaces. Labels are returned only when `ShowNsLabels` is set to `true`.
+   * The labels of the namespaces. This parameter is returned only when `ShowNsLabels` is set to `true`.
    * 
    * @example
    * {"default":{"istio-injection":"enabled"}}
@@ -13,7 +13,7 @@ export class DescribeGuestClusterNamespacesResponseBody extends $dara.Model {
   nsLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The names of the namespaces.
+   * A list of namespaces.
    */
   nsList?: string[];
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshKubeconfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to query the kubeconfig file that is used for Internet access or internal network access.
+   * Specifies whether to access the instance over an internal network.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DescribeServiceMeshKubeconfigRequest extends $dara.Model {
   privateIpAddress?: boolean;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

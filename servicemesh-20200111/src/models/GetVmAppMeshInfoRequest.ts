@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVmAppMeshInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyServiceMeshNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The new name of the ASM instance.
+   * The new name of the Service Mesh instance.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ModifyServiceMeshNameRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

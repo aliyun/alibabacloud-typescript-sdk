@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVmMetaRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the namespace. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.
+   * The namespace. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.
    * 
    * @example
    * hello
@@ -13,7 +13,7 @@ export class GetVmMetaRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The service account. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.
+   * The service account. This parameter takes effect only when both the namespace and the service account are specified. Otherwise, it is ignored.
    * 
    * @example
    * http-sa
@@ -21,7 +21,7 @@ export class GetVmMetaRequest extends $dara.Model {
   serviceAccount?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class GetVmMetaRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The trusted domain. Default value: cluster.local. This parameter is valid only after you set the Namespace and the ServiceAccount parameters.
+   * The trust domain. If both the namespace and the service account are specified, the default value is cluster.local. Otherwise, this parameter is ignored.
    * 
    * @example
    * cluster.local

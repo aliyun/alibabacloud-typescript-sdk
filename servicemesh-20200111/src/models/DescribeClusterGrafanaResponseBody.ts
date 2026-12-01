@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterGrafanaResponseBodyDashboards extends $dara.Model {
   /**
    * @remarks
-   * The title of the Grafana dashboard.
+   * The title of the report.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class DescribeClusterGrafanaResponseBodyDashboards extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The endpoint of the Grafana dashboard.
+   * The endpoint of the Grafana report.
    * 
    * @example
    * test.com
@@ -45,7 +45,7 @@ export class DescribeClusterGrafanaResponseBodyDashboards extends $dara.Model {
 export class DescribeClusterGrafanaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about Grafana dashboards.
+   * The information about the Grafana reports.
    */
   dashboards?: DescribeClusterGrafanaResponseBodyDashboards[];
   /**

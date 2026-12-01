@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRegisteredServiceNamespacesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The names of the queried namespaces.
+   * The list of namespaces.
    */
   namespaces?: string[];
   /**

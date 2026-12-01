@@ -13,7 +13,7 @@ export class UpdateASMGatewayImportedServicesRequest extends $dara.Model {
   ASMGatewayName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateASMGatewayImportedServicesRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The names of the services. Separate multiple service names with commas (,). Example: reviews,sleep.
+   * A list of service names. Separate multiple names with commas (,). For example: reviews,sleep
    * 
    * @example
    * reviews,sleep
@@ -31,7 +31,7 @@ export class UpdateASMGatewayImportedServicesRequest extends $dara.Model {
   serviceNames?: string;
   /**
    * @remarks
-   * The namespace in which the service resides.
+   * The namespace where the services reside.
    * 
    * @example
    * default

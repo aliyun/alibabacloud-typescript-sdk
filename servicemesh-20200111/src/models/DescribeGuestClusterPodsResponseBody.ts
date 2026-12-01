@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGuestClusterPodsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of the names of the queried pods.
+   * The list of pod names in the Kubernetes cluster.
    */
   podList?: string[];
   /**

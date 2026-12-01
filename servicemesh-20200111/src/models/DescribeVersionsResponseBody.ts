@@ -7,8 +7,9 @@ export class DescribeVersionsResponseBodyVersionInfo extends $dara.Model {
    * @remarks
    * The edition of the ASM instance. Valid values:
    * 
-   * *   `Default`: Standard Edition
-   * *   `Pro`: Professional Edition that is commercially released
+   * - `Default`: ASM Standard Edition
+   * 
+   * - `Pro`: ASM Professional Edition
    * 
    * @example
    * Default
@@ -16,7 +17,7 @@ export class DescribeVersionsResponseBodyVersionInfo extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * The list of ASM versions available for the ASM instance of the current edition.
+   * A list of available ASM versions for the specified edition.
    */
   versions?: string[];
   static names(): { [key: string]: string } {
@@ -56,7 +57,7 @@ export class DescribeVersionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The available ASM versions.
+   * The information about the available ASM versions.
    */
   versionInfo?: DescribeVersionsResponseBodyVersionInfo[];
   static names(): { [key: string]: string } {

@@ -7,7 +7,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
    * @remarks
    * The tag key.
    * 
-   * A tag key can be up to 128 characters in length. The tag key cannot contain `http://` or `https://` and cannot start with `aliyun` or `acs:`.
+   * The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * test
@@ -15,11 +15,11 @@ export class ListTagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource.
+   * The tag value.
    * 
-   * The tag value can be left empty or a string of up to 128 characters. The tag value cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The value can be an empty string or a string of up to 128 characters. It cannot start with aliyun or acs:. It cannot contain http\:// or https\://.
    * 
-   * Each tag key must have a unique tag value. You can specify at most 20 tag values in each call.
+   * Each tag key must have a corresponding tag value. You can specify up to 20 tag key-value pairs at a time.
    * 
    * @example
    * yahaha
@@ -51,7 +51,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+   * The token that is used to retrieve the next page of results. If this parameter is empty, all results have been returned.
    * 
    * @example
    * ""
@@ -59,7 +59,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The region ID of the ASM instance.
+   * The ID of the region where the Service Mesh (ASM) instance is located.
    * 
    * This parameter is required.
    * 
@@ -69,12 +69,12 @@ export class ListTagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the ASM instances.
+   * A list of Service Mesh instance IDs.
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The resource type. Set the value to `servicemesh`.
+   * A required parameter. The value must be `servicemesh`.
    * 
    * This parameter is required.
    * 
@@ -84,7 +84,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags. A maximum of 20 tags are supported.
+   * A list of tags. It can contain up to 20 items.
    */
   tag?: ListTagResourcesRequestTag[];
   static names(): { [key: string]: string } {

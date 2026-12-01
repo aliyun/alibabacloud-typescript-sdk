@@ -5,14 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeDetailGatewayStatusRecordValue extends $dara.Model {
   /**
    * @remarks
-   * The upgrade status of the ingress gateway. Valid values:
+   * The upgrade status of the ASM gateway. Valid values:
    * 
-   * *   `upgrading`: The ingress gateway is being upgraded.
-   * *   `pending`: The ingress gateway waits to be upgraded.
-   * *   `finished`: The ingress gateway upgrade is complete.
-   * *   `notStart`: The ingress gateway upgrade does not start.
-   * *   `failed`: The ingress gateway upgrade fails.
-   * *   `unknown`: The upgrade status of the ingress gateway is unknown.
+   * - `upgrading`: The gateway is being upgraded.
+   * 
+   * - `pending`: The upgrade is pending.
+   * 
+   * - `finished`: The upgrade is complete.
+   * 
+   * - `notStart`: The upgrade has not started.
+   * 
+   * - `failed`: The upgrade failed.
+   * 
+   * - `unknown`: The status is unknown.
    * 
    * @example
    * upgrading
@@ -20,7 +25,7 @@ export class UpgradeDetailGatewayStatusRecordValue extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Additional status information of the ingress gateway.
+   * The additional status information about the ASM gateway.
    * 
    * @example
    * success
@@ -28,7 +33,7 @@ export class UpgradeDetailGatewayStatusRecordValue extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The version of the ingress gateway.
+   * The version of the ASM gateway.
    * 
    * @example
    * 1.9.7

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMeshCRAggregationRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of CPU cores that are available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.
+   * When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource limit for the component. Use the standard Kubernetes format for CPU resources.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   CPULimit?: string;
   /**
    * @remarks
-   * The number of CPU cores that are requested by the components installed in the Container Service for Kubernetes (ACK) cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes.
+   * When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the CPU resource request for the component. Use the standard Kubernetes format for CPU resources.
    * 
    * @example
    * 1
@@ -21,10 +21,11 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   CPURequirement?: string;
   /**
    * @remarks
-   * Specifies whether to enable the Kubernetes API on the data plane to access Istio resources in the ASM instance. Valid values:
+   * Specifies whether the data plane can access Istio resources in ASM using the KubeAPI. Valid values:
    * 
-   * *   `true`: enables the Kubernetes API to access Istio resources in the ASM instance.
-   * *   `false`: disables the Kubernetes API to access Istio resources in the ASM instance.
+   * - `true`: Enable the feature.
+   * 
+   * - `false`: Disable the feature.
    * 
    * @example
    * true
@@ -32,7 +33,7 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The maximum size of the memory that is available for the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.
+   * When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource limit for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.
    * 
    * @example
    * 500Mi
@@ -40,7 +41,7 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   memoryLimit?: string;
   /**
    * @remarks
-   * The size of the memory that is requested by the components installed in the ACK cluster on the data plane if you enable the Kubernetes API to access Istio resources in the ASM instance. You can specify the parameter value in the standard quantity representation used by Kubernetes. 1 Mi equals 1,024 KB.
+   * When KubeAPI-based access to Istio resources is enabled, a component is installed in the data plane cluster. This parameter specifies the memory resource request for the component. Use the standard Kubernetes format for memory resources. 1 Mi is equivalent to 1024 KiB.
    * 
    * @example
    * 500Mi
@@ -48,7 +49,7 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   memoryRequirement?: string;
   /**
    * @remarks
-   * The Service Mesh (ASM) instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 
@@ -58,12 +59,13 @@ export class UpdateMeshCRAggregationRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * Specifies whether the Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance. Valid values:
+   * Specifies whether the data plane uses the public endpoint of the ASM API server to access Istio resources. This parameter applies only when KubeAPI-based access is enabled. Valid values:
    * 
-   * *   `true`: The Kubernetes API on the data plane uses the public endpoint of the API server to access Istio resources in the ASM instance.
-   * *   `false`: The Kubernetes API on the data plane uses the private endpoint of the API server to access Istio resources in the ASM instance.
+   * - `true`: The data plane uses the public endpoint of the ASM API server to access Istio resources.
    * 
-   * Default value: `false`.
+   * - `false`: The data plane uses the private endpoint of the ASM API server to access Istio resources.
+   * 
+   * The default value is `false`.
    * 
    * @example
    * false

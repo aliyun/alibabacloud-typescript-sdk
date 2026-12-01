@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeKubeconfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The new kubeconfig file generated.
+   * The new Kubeconfig that is generated after the revocation.
    * 
    * @example
    * apiVersion: v1 clusters: - cluster:     server: https://121.**.**.**:6443     certificate-authority-data: *****   name: kubernetes contexts: - context:     cluster: kubernetes     user: "*****"   name: ***** current-context: ***** kind: Config preferences: {} users: - name: "*****"   user:     client-certificate-data: *****     client-key-data: *****

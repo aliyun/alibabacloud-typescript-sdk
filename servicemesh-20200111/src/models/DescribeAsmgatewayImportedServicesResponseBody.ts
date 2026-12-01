@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeASMGatewayImportedServicesResponseBodyImportedServices extends $dara.Model {
   /**
    * @remarks
-   * The name of a service.
+   * The service name.
    * 
    * @example
    * productpage
@@ -13,7 +13,7 @@ export class DescribeASMGatewayImportedServicesResponseBodyImportedServices exte
   serviceName?: string;
   /**
    * @remarks
-   * The namespace in which the service resides.
+   * The namespace where the service resides.
    * 
    * @example
    * default
@@ -45,7 +45,7 @@ export class DescribeASMGatewayImportedServicesResponseBodyImportedServices exte
 export class DescribeASMGatewayImportedServicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of the imported services.
+   * A list of imported services.
    */
   importedServices?: DescribeASMGatewayImportedServicesResponseBodyImportedServices[];
   /**

@@ -13,7 +13,7 @@ export class DescribeUsersWithPermissionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of the IDs of the RAM users or RAM roles to which an RBAC role is assigned.
+   * A list of IDs for the RAM users or RAM roles that currently have RBAC permissions.
    */
   UIDs?: string[];
   static names(): { [key: string]: string } {

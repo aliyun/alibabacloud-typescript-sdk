@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGuestClusterNamespacesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Kubernetes cluster that is added to the ASM instance.
+   * The ID of the Kubernetes cluster that is added to the service mesh.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeGuestClusterNamespacesRequest extends $dara.Model {
   guestClusterID?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

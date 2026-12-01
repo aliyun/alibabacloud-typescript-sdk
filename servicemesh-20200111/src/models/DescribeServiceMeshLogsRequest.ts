@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

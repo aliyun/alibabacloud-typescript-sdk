@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEipResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: 1.
+   * The page number for paged queries. The first page is returned by default.
    * 
    * @example
    * 1

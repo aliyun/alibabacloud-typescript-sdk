@@ -10,7 +10,7 @@ export class DescribeMetadataResponseBodyMetaDataPlaygroundScene extends $dara.M
   observability?: string[];
   /**
    * @remarks
-   * Other scenarios.
+   * Other scenario categories.
    */
   other?: string[];
   /**
@@ -73,17 +73,17 @@ export class DescribeMetadataResponseBodyMetaDataProEdition extends $dara.Model 
   currentVersion?: string;
   /**
    * @remarks
-   * The CRDs of all ASM versions.
+   * The CRD information for each ASM version.
    */
   versionCrds?: { [key: string]: any }[];
   /**
    * @remarks
-   * The Istio versions corresponding to the ASM versions.
+   * The Istio version that corresponds to the ASM version.
    */
   versionRegistry?: { [key: string]: any }[];
   /**
    * @remarks
-   * The list of ASM versions.
+   * A list of ASM versions.
    */
   versions?: string[];
   static names(): { [key: string]: string } {
@@ -125,7 +125,7 @@ export class DescribeMetadataResponseBodyMetaDataProEdition extends $dara.Model 
 export class DescribeMetadataResponseBodyMetaData extends $dara.Model {
   /**
    * @remarks
-   * The Kubernetes versions compatible with ASM.
+   * A list of ASM and Kubernetes (K8s) version compatibilities.
    */
   compatibilityInfoList?: { [key: string]: any }[];
   /**
@@ -138,32 +138,32 @@ export class DescribeMetadataResponseBodyMetaData extends $dara.Model {
   currentVersion?: string;
   /**
    * @remarks
-   * The data of the ASM Playground.
+   * The data for ASM lab scenarios.
    */
   playgroundScene?: DescribeMetadataResponseBodyMetaDataPlaygroundScene;
   /**
    * @remarks
-   * The version information about ASM of a commercial edition.
+   * The version information of ASM Commercial Edition.
    */
   proEdition?: DescribeMetadataResponseBodyMetaDataProEdition;
   /**
    * @remarks
-   * The regions where ASM instances can be created.
+   * A list of regions where ASM is available.
    */
   regions?: string[];
   /**
    * @remarks
-   * The custom resource definitions (CRDs) of all ASM versions.
+   * The CustomResourceDefinition (CRD) information for each ASM version.
    */
   versionCrds?: { [key: string]: any }[];
   /**
    * @remarks
-   * The Istio versions corresponding to the ASM versions.
+   * The Istio version that corresponds to the ASM version.
    */
   versionRegistry?: { [key: string]: any }[];
   /**
    * @remarks
-   * The list of ASM versions.
+   * A list of ASM versions.
    */
   versions?: string[];
   static names(): { [key: string]: string } {
@@ -225,7 +225,7 @@ export class DescribeMetadataResponseBodyMetaData extends $dara.Model {
 export class DescribeMetadataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ASM metadata, including the basic information about ASM.
+   * The metadata of the ASM instance. This includes basic information about the ASM product.
    */
   metaData?: DescribeMetadataResponseBodyMetaData;
   /**

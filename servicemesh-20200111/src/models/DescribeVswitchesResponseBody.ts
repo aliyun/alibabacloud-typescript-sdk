@@ -7,8 +7,9 @@ export class DescribeVSwitchesResponseBodyVSwitches extends $dara.Model {
    * @remarks
    * Indicates whether the vSwitch is the default vSwitch. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The vSwitch is the default vSwitch.
+   * 
+   * - `false`: The vSwitch is not the default vSwitch.
    * 
    * @example
    * false
@@ -16,10 +17,11 @@ export class DescribeVSwitchesResponseBodyVSwitches extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The state of the vSwitch. Valid values:
+   * The status of the vSwitch. Valid values:
    * 
-   * *   `Pending`: The vSwitch is being configured.
-   * *   `Available`: The vSwitch is available.
+   * - `Pending`: The vSwitch is being configured.
+   * 
+   * - `Available`: The vSwitch is available.
    * 
    * @example
    * Available
@@ -27,7 +29,7 @@ export class DescribeVSwitchesResponseBodyVSwitches extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp1g24p9no0iqir46****
@@ -51,7 +53,7 @@ export class DescribeVSwitchesResponseBodyVSwitches extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The zone to which the switch belongs.
+   * The zone to which the vSwitch belongs.
    * 
    * @example
    * cn-hangzhou-k
@@ -91,7 +93,7 @@ export class DescribeVSwitchesResponseBodyVSwitches extends $dara.Model {
 export class DescribeVSwitchesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned.
+   * The maximum number of entries returned on a single page.
    * 
    * @example
    * 10
@@ -99,7 +101,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+   * The token that indicates the start of the next page of results. If this parameter is empty, all results have been returned.
    * 
    * This parameter is required.
    * 
@@ -117,7 +119,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of vSwitches that are deployed in the VPC in the region. This parameter is optional and is not returned by default.
+   * The total number of entries that meet the query conditions. This parameter is optional and may not be returned.
    * 
    * @example
    * 10
@@ -125,7 +127,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The available vSwitches.
+   * The list of available vSwitches.
    */
   vSwitches?: DescribeVSwitchesResponseBodyVSwitches[];
   static names(): { [key: string]: string } {

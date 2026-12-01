@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteWaypointRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteWaypointRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Waypoint name.
+   * The name of the Waypoint.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class DeleteWaypointRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The Service Mesh (ASM) instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

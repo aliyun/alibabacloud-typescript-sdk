@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara.Model {
   /**
    * @remarks
-   * The update status of the proxy. Valid values:
+   * The status of the proxy. Valid values:
    * 
-   * *   `SYNCED`: The status of the proxy is updated.
-   * *   `NOT SENT`: The status of the proxy is not updated.
-   * *   `STALE (Never Acknowledged)`: Istiod has sent multiple requests to the Envoy proxy to update the status of the proxy but receives no response.
-   * *   `STALE`: Istiod has sent a request to the Envoy proxy to update the status of the proxy but receives no response.
+   * - `SYNCED`: The proxy status is synchronized.
+   * 
+   * - `NOT SENT`: The proxy status is not synchronized.
+   * 
+   * - `STALE (Never Acknowledged)`: Istiod sent a proxy status update to Envoy, but an acknowledgment was never received.
+   * 
+   * - `STALE`: Istiod sent a proxy status update to Envoy, but an acknowledgment has not been received.
    * 
    * @example
    * SYNCED
@@ -18,7 +21,7 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   clusterSynced?: string;
   /**
    * @remarks
-   * The percentage of the updated endpoints.
+   * The percentage of endpoints.
    * 
    * @example
    * 1
@@ -26,12 +29,15 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   endpointPercent?: string;
   /**
    * @remarks
-   * The update status of the endpoint. Valid values:
+   * The synchronization status of the endpoint. Valid values:
    * 
-   * *   `SYNCED`: The status of the endpoint is updated.
-   * *   `NOT SENT`: The status of the endpoint is not updated.
-   * *   `STALE (Never Acknowledged)`: Istiod has sent multiple requests to the Envoy proxy to update the status of the endpoint but receives no response.
-   * *   `STALE`: Istiod has sent a request to the Envoy proxy to update the status of the endpoint but receives no response.
+   * - `SYNCED`: The endpoint status is synchronized.
+   * 
+   * - `NOT SENT`: The endpoint status is not synchronized.
+   * 
+   * - `STALE (Never Acknowledged)`: Istiod sent an endpoint status update to Envoy, but an acknowledgment was never received.
+   * 
+   * - `STALE`: Istiod sent an endpoint status update to Envoy, but an acknowledgment has not been received.
    * 
    * @example
    * SYNCED
@@ -47,12 +53,15 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   istioVersion?: string;
   /**
    * @remarks
-   * The update status of the listener. Valid values:
+   * The synchronization status of the listener. Valid values:
    * 
-   * *   `SYNCED`: The status of the listener is updated.
-   * *   `NOT SENT`: The status of the listener is not updated.
-   * *   `STALE (Never Acknowledged)`: Istiod has sent multiple requests to the Envoy proxy to update the status of the listener but receives no response.
-   * *   `STALE`: Istiod has sent a request to the Envoy proxy to update the status of the listener but receives no response.
+   * - `SYNCED`: The listener status is synchronized.
+   * 
+   * - `NOT SENT`: The listener status is not synchronized.
+   * 
+   * - `STALE (Never Acknowledged)`: Istiod sent a listener status update to Envoy, but an acknowledgment was never received.
+   * 
+   * - `STALE`: Istiod sent a listener status update to Envoy, but an acknowledgment has not been received.
    * 
    * @example
    * SYNCED
@@ -60,7 +69,7 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   listenerSynced?: string;
   /**
    * @remarks
-   * The ID of the proxy on the data plane.
+   * The ID of the proxy.
    * 
    * @example
    * 119q****
@@ -68,7 +77,7 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   proxyId?: string;
   /**
    * @remarks
-   * The version number of a proxy on the data plane.
+   * The version of the proxy.
    * 
    * @example
    * 1.9.7
@@ -76,12 +85,15 @@ export class DescribeServiceMeshProxyStatusResponseBodyProxyStatus extends $dara
   proxyVersion?: string;
   /**
    * @remarks
-   * The update status of the route. Valid values:
+   * The synchronization status of the route. Valid values:
    * 
-   * *   `SYNCED`: The status of the route is updated.
-   * *   `NOT SENT`: The status of the route is not updated.
-   * *   `STALE (Never Acknowledged)`: Istiod has sent multiple requests to the Envoy proxy to update the status of the route but receives no response.
-   * *   `STALE`: Istiod has sent a request to the Envoy proxy to update the status of the route but receives no response.
+   * - `SYNCED`: The route status is synchronized.
+   * 
+   * - `NOT SENT`: The route status is not synchronized.
+   * 
+   * - `STALE (Never Acknowledged)`: Istiod sent a route status update to Envoy, but an acknowledgment was never received.
+   * 
+   * - `STALE`: Istiod sent a route status update to Envoy, but an acknowledgment has not been received.
    * 
    * @example
    * SYNCED
@@ -127,10 +139,11 @@ export class DescribeServiceMeshProxyStatusResponseBody extends $dara.Model {
    * @remarks
    * The status code. Valid values:
    * 
-   * `200`: The operation is successful.
+   * -` 200`: The status of the Istio proxy was queried.
    * 
-   * *   `403`: You are not authorized to perform this operation.
-   * *   `503`: A backend server error occurs.
+   * - `403`: Permission denied.
+   * 
+   * - `503`: A backend service error occurred.
    * 
    * @example
    * 200
@@ -138,7 +151,7 @@ export class DescribeServiceMeshProxyStatusResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The response message.
    * 
    * @example
    * success
@@ -146,12 +159,12 @@ export class DescribeServiceMeshProxyStatusResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The information about the status of the proxies on the data plane.
+   * A list of proxy statuses.
    */
   proxyStatus?: DescribeServiceMeshProxyStatusResponseBodyProxyStatus[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 31d3a0f0-07ed-4f6e-9004-1804498c****

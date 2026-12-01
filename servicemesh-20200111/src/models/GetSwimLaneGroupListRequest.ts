@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetSwimLaneGroupListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   static names(): { [key: string]: string } {

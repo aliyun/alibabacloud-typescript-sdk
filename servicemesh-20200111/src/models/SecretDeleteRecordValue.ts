@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class SecretDeleteRecordValue extends $dara.Model {
   /**
    * @remarks
-   * The result of deleting the secret. Valid values:
+   * The status of the key deletion. Valid values:
    * 
-   * *   `success`: The secret was deleted.
-   * *   `fail`: The secret failed to be deleted.
+   * - `success`: The key was deleted.
+   * 
+   * - `fail`: The deletion failed.
    * 
    * @example
    * success
@@ -16,7 +17,7 @@ export class SecretDeleteRecordValue extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****
@@ -24,7 +25,7 @@ export class SecretDeleteRecordValue extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The error message returned when exceptions occur. Otherwise, an empty value is returned.
+   * The error message that is returned if an error occurs. This parameter is empty if the operation is successful.
    * 
    * @example
    * timeout

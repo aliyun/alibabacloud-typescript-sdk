@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateNamespaceScopeSidecarConfigRequestScaledSidecarResource extends $dara.Model {
+  /**
+   * @remarks
+   * The baseline container for calculating sidecar resources.
+   * 
+   * @example
+   * app
+   */
   containerRef?: string;
+  /**
+   * @remarks
+   * The resource calculation strategy for the sidecar.
+   * 
+   * @example
+   * PercentageRef
+   */
   resourceCalculationStrategy?: string;
+  /**
+   * @remarks
+   * The resource percentage for the sidecar.
+   * 
+   * @example
+   * 10
+   */
   resourcePercentage?: number;
   static names(): { [key: string]: string } {
     return {
@@ -34,7 +55,7 @@ export class UpdateNamespaceScopeSidecarConfigRequestScaledSidecarResource exten
 export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of worker threads to run in Istio Proxy.
+   * The concurrency settings for the istio-proxy.
    * 
    * @example
    * 2
@@ -42,10 +63,11 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   concurrency?: number;
   /**
    * @remarks
-   * Specifies whether to enable the core dump feature for the sidecar proxy containers. Valid values:
+   * Specifies whether to enable core dumps for the sidecar proxy container. A core dump captures the memory state when a program crashes. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: enables core dumps for the sidecar proxy container.
+   * 
+   * - `false`: disables core dumps for the sidecar proxy container.
    * 
    * @example
    * false
@@ -53,7 +75,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   enableCoreDump?: boolean;
   /**
    * @remarks
-   * The range of IP addresses that are allowed to access external services. (`global.proxy.excludelPRanges`)
+   * The IP address ranges for outbound access that are not intercepted, corresponding to `global.proxy.excludelPRanges`.
    * 
    * @example
    * 172.16.0.0/12
@@ -61,7 +83,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   excludeIPRanges?: string;
   /**
    * @remarks
-   * The port that the inbound traffic of the sidecar proxy does not pass through.
+   * The inbound traffic ports that bypass the sidecar proxy.
    * 
    * @example
    * 82
@@ -69,7 +91,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   excludeInboundPorts?: string;
   /**
    * @remarks
-   * The port that the outbound traffic of the sidecar proxy does not pass through.
+   * The outbound traffic ports that bypass the sidecar proxy.
    * 
    * @example
    * 81
@@ -77,10 +99,11 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   excludeOutboundPorts?: string;
   /**
    * @remarks
-   * Specifies whether applications can be started only after Istio Proxy starts. Valid values:
+   * Specifies whether to wait for the istio-proxy to start before the application starts. Valid values:
    * 
-   * *   `true`: Applications can be started only after Istio Proxy starts.
-   * *   `false`: Applications can be started before Istio Proxy starts.
+   * - `true`: waits for the istio-proxy to start before the application starts.
+   * 
+   * - `false`: does not wait for the istio-proxy to start before the application starts.
    * 
    * @example
    * true
@@ -88,7 +111,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   holdApplicationUntilProxyStarts?: boolean;
   /**
    * @remarks
-   * The range of IP addresses that are denied to access external services. (`global.proxy.includelPRanges`)
+   * The IP address ranges for outbound access that are intercepted, corresponding to `global.proxy.includelPRanges`.
    * 
    * @example
    * *
@@ -96,7 +119,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   includeIPRanges?: string;
   /**
    * @remarks
-   * The port that the inbound traffic of the sidecar proxy passes through.
+   * The inbound traffic ports that are routed through the sidecar proxy.
    * 
    * @example
    * 83
@@ -104,7 +127,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   includeInboundPorts?: string;
   /**
    * @remarks
-   * The port that the outbound traffic of the sidecar proxy passes through.
+   * The outbound traffic ports that are routed through the sidecar proxy.
    * 
    * @example
    * 84
@@ -112,10 +135,9 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   includeOutboundPorts?: string;
   /**
    * @remarks
-   * The mode in which the sidecar proxy intercepts inbound traffic. Valid values:
-   * 
-   * *   `REDIRECT`: The sidecar proxy intercepts inbound traffic in the REDIRECT mode.
-   * *   `TPROXY`: The sidecar proxy intercepts inbound traffic in the TPROXY mode.
+   * The interception policy of the sidecar proxy for inbound traffic. Valid values:
+   * - `REDIRECT`: the default interception policy. The sidecar proxy intercepts inbound traffic by using redirection.
+   * - `TPROXY`: the transparent proxy interception policy. The sidecar proxy intercepts inbound traffic in transparent proxy mode.
    * 
    * @example
    * TPROXY
@@ -123,10 +145,11 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   interceptionMode?: string;
   /**
    * @remarks
-   * Specifies whether to enable the Domain Name System (DNS) proxy feature. Valid values:
+   * Specifies whether to enable the DNS proxy feature. Valid values:
    * 
-   * *   `true`: The DNS proxy feature is enabled.
-   * *   `false`: The DNS proxy feature is disabled.
+   * - `true`: enables the DNS proxy feature.
+   * 
+   * - `false`: disables the DNS proxy feature.
    * 
    * @example
    * true
@@ -134,7 +157,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   istioDNSProxyEnabled?: boolean;
   /**
    * @remarks
-   * The lifecycle of the sidecar proxy.
+   * The lifecycle settings of the sidecar proxy.
    * 
    * @example
    * {"postStart":{"exec":{"command":["pilot-agent","wait"]}},"preStop":{"exec":{"command":["/bin/sh","-c","sleep 15"]}}}
@@ -150,7 +173,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   logLevel?: string;
   /**
    * @remarks
-   * The namespace for which you want to update the sidecar proxy configurations.
+   * The namespace.
    * 
    * @example
    * default
@@ -158,7 +181,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The post-start parameters of Istio Proxy.
+   * The post-start hook parameters for the istio-proxy.
    * 
    * @example
    * {"exec":{"command":["pilot-agent","wait"]}}
@@ -166,7 +189,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   postStart?: string;
   /**
    * @remarks
-   * The pre-close parameters of Istio Proxy.
+   * The pre-stop hook parameters for the istio-proxy.
    * 
    * @example
    * {"exec":{"command":["/bin/sh","-c","sleep 15"]}}
@@ -174,10 +197,11 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   preStop?: string;
   /**
    * @remarks
-   * Specifies whether to enable the privileged mode in the security context of the sidecar proxy containers. Valid values:
+   * Specifies whether to run the sidecar proxy container in privileged mode in its security context. Valid values:
    * 
-   * *   `true`: enables the privileged mode. This means that the sidecar proxy containers run in privileged mode.
-   * *   `false`: does not enable the privileged mode.
+   * - `true`: The sidecar proxy container runs in privileged mode.
+   * 
+   * - `false`: The sidecar proxy container does not run in privileged mode.
    * 
    * @example
    * false
@@ -185,7 +209,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   privileged?: boolean;
   /**
    * @remarks
-   * The maximum number of reclaimed CPU cores provided by Container Service for Kubernetes (ACK) that are available to the istio-init container. Reclaimed resources, including CPU cores and memory, are resources that can be dynamically overcommitted. This configuration item is used to set the maximum number of CPU cores that are available to the istio-init container in a pod labeled with `koordinator.sh/qosClass`. Unit: millicore.
+   * The CPU resource limit for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the CPU resource limit for the sidecar proxy init container. Unit: millicore.
    * 
    * @example
    * 2000
@@ -193,7 +217,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitAckSloCPUResourceLimit?: string;
   /**
    * @remarks
-   * The minimum number of reclaimed CPU cores provided by ACK that the istio-init container requires at runtime. This configuration item is used to set the minimum number of reclaimed CPU cores for the istio-init container in a pod labeled with `koordinator.sh/qosClass`. Unit: millicore.
+   * The minimum CPU resource request for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the minimum CPU resource request for the sidecar proxy init container. Unit: millicore.
    * 
    * @example
    * 100
@@ -201,7 +225,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitAckSloCPUResourceRequest?: string;
   /**
    * @remarks
-   * The maximum size of reclaimed memory resources provided by ACK that are available to the istio-init container. This configuration item is used to set the maximum size of memory that is available to the istio-init container in a pod labeled with `koordinator.sh/qosClass`.
+   * The memory resource limit for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the memory resource limit for the sidecar proxy init container.
    * 
    * @example
    * 2048Mi
@@ -209,7 +233,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitAckSloMemoryResourceLimit?: string;
   /**
    * @remarks
-   * The minimum size of reclaimed memory provided by ACK that the istio-init container requires at runtime. This configuration item is used to set the minimum size of reclaimed memory for the istio-init container in a pod labeled with `koordinator.sh/qosClass`.
+   * The minimum memory resource request for the sidecar proxy init container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the minimum memory resource request for the sidecar proxy init container.
    * 
    * @example
    * 128Mi
@@ -217,7 +241,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitAckSloMemoryResourceRequest?: string;
   /**
    * @remarks
-   * The maximum number of CPU cores that are available to the sidecar proxy init container.
+   * The CPU resource limit for the sidecar proxy init container.
    * 
    * @example
    * 2000 m
@@ -225,7 +249,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitCPUResourceLimit?: string;
   /**
    * @remarks
-   * The minimum number of CPU cores that are requested by the sidecar proxy init container.
+   * The minimum CPU resource request for the sidecar proxy init container.
    * 
    * @example
    * 60 m
@@ -233,7 +257,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitCPUResourceRequest?: string;
   /**
    * @remarks
-   * The maximum size of memory that is available to the sidecar proxy init container.
+   * The memory resource limit for the sidecar proxy init container.
    * 
    * @example
    * 50 Mi
@@ -241,7 +265,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitMemoryResourceLimit?: string;
   /**
    * @remarks
-   * The minimum size of memory that is requested by the sidecar proxy init container.
+   * The minimum memory resource request for the sidecar proxy init container.
    * 
    * @example
    * 30 Mi
@@ -249,7 +273,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyInitMemoryResourceRequest?: string;
   /**
    * @remarks
-   * The environment variables that are added to a sidecar proxy. The environment variables are represented as JSON objects. The keys and values in the JSON objects represent the keys and values added to the environment variables of the sidecar proxy.
+   * The additional environment variables added to the sidecar proxy, represented as a JSON object. The keys and values in the JSON object represent the keys and values of the environment variables added to the sidecar proxy.
    * 
    * @example
    * {"EXIT_ON_ZERO_ACTIVE_CONNECTIONS":"true"}
@@ -257,7 +281,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyMetadata?: string;
   /**
    * @remarks
-   * The monitoring metrics for data collected by Envoy proxies. The value is in the JSON format.
+   * The metrics used for Envoy monitoring and statistics, represented in JSON format.
    * 
    * @example
    * { "inclusionPrefixes": [ "cluster.outbound", "cluster_manager", "listener_manager", "server", "cluster.xds-grpc" ], "inclusionRegexps": [ "listener.*.downstream_cx_total", "listener.*.downstream_cx_active" ] }
@@ -265,7 +289,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   proxyStatsMatcher?: string;
   /**
    * @remarks
-   * The number of readiness check failures required before marking a sidecar proxy container as not ready.
+   * The minimum number of consecutive failed readiness probes required to consider the sidecar proxy container not ready.
    * 
    * @example
    * 5
@@ -273,7 +297,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   readinessFailureThreshold?: number;
   /**
    * @remarks
-   * The amount of time to wait before the first readiness check of a sidecar proxy container is performed. Unit: seconds.
+   * The wait time before the readiness probe starts for the sidecar proxy container. Unit: seconds.
    * 
    * @example
    * 1
@@ -281,7 +305,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   readinessInitialDelaySeconds?: number;
   /**
    * @remarks
-   * The interval between two readiness checks of a sidecar proxy container. Unit: seconds.
+   * The interval between two consecutive readiness probes for the sidecar proxy container. Unit: seconds.
    * 
    * @example
    * 2
@@ -289,11 +313,10 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   readinessPeriodSeconds?: number;
   /**
    * @remarks
-   * Indicates the runtime parameters of Envoy proxy processes in the sidecar proxy container. This parameter is a serialized JSON string. The keys and values of a JSON object are the keys and the values of a Envoy Runtime Parameter respectively.
+   * The Envoy runtime parameters in the sidecar proxy. The value is a serialized JSON string of an object, where the keys are the Envoy runtime parameters and the values are the corresponding parameter values.
    * 
-   * Valid values:
-   * 
-   * *   global_downstream_max_connections: indicates that the limits on the number of connections from downstream to Envoy.
+   * Currently, the following runtime parameter can be configured:
+   * * global_downstream_max_connections: the maximum number of downstream connections allowed by Envoy.
    * 
    * @example
    * {"overload.global_downstream_max_connections":"65536"}
@@ -301,16 +324,20 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   runtimeValues?: string;
   /**
    * @remarks
-   * Specifies whether to enable Shared Memory Communications over Remote Direct Memory Access (SMC-R) optimization. The SMC-R optimization feature uses Alibaba Cloud Linux 3 and elastic remote direct memory access (eRDMA) network devices, which optimizes cross-node communication.
+   * Specifies whether to enable SMC-R optimization. SMC-R optimization improves cross-node communication performance and relies on Alibaba Cloud Linux 3 and eRDMA network devices on nodes.
    * 
    * @example
    * false
    */
   SMCEnabled?: boolean;
+  /**
+   * @remarks
+   * The dynamic configuration of sidecar resources by proportion.
+   */
   scaledSidecarResource?: UpdateNamespaceScopeSidecarConfigRequestScaledSidecarResource;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ASM instance ID.
    * 
    * This parameter is required.
    * 
@@ -320,7 +347,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The maximum number of reclaimed CPU cores provided by ACK that are available to the sidecar proxy container. This configuration item is used to set the maximum number of CPU cores that are available to the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`. Unit: millicore.
+   * The CPU resource limit for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the CPU resource limit for the sidecar proxy container. Unit: millicore.
    * 
    * @example
    * 2000
@@ -328,7 +355,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyAckSloCPUResourceLimit?: string;
   /**
    * @remarks
-   * The minimum number of reclaimed CPU cores provided by ACK that the sidecar proxy container requires at runtime. This configuration item is used to set the minimum number of reclaimed CPU cores for the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`. Unit: millicore.
+   * The minimum CPU resource request for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the minimum CPU resource request for the sidecar proxy container. Unit: millicore.
    * 
    * @example
    * 100
@@ -336,7 +363,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyAckSloCPUResourceRequest?: string;
   /**
    * @remarks
-   * The maximum size of reclaimed memory resources provided by ACK that are available to the sidecar proxy container. This configuration item is used to set the maximum size of memory that is available to the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`.
+   * The memory resource limit for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the memory resource limit for the sidecar proxy container.
    * 
    * @example
    * 2048Mi
@@ -344,7 +371,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyAckSloMemoryResourceLimit?: string;
   /**
    * @remarks
-   * The minimum size of reclaimed memory provided by ACK that the sidecar proxy container requires at runtime. This configuration item is used to set the minimum size of reclaimed memory for the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`.
+   * The minimum memory resource request for the sidecar proxy container in the form of ACK dynamic resource overcommitment. When a pod has the ACK dynamic resource overcommitment label `labelkoordinator.sh/qosClass`, this value is used to set the minimum memory resource request for the sidecar proxy container.
    * 
    * @example
    * 128Mi
@@ -352,7 +379,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyAckSloMemoryResourceRequest?: string;
   /**
    * @remarks
-   * The maximum number of CPU cores that are available to the sidecar proxy container.
+   * The CPU resource limit for the sidecar proxy container.
    * 
    * @example
    * 2000 m
@@ -360,7 +387,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyCPUResourceLimit?: string;
   /**
    * @remarks
-   * The minimum number of CPU cores that are requested by the sidecar proxy container.
+   * The minimum CPU resource request for the sidecar proxy container.
    * 
    * @example
    * 60 m
@@ -368,7 +395,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyCPUResourceRequest?: string;
   /**
    * @remarks
-   * The maximum size of memory that is available to the sidecar proxy container.
+   * The memory resource limit for the sidecar proxy container.
    * 
    * @example
    * 50 Mi
@@ -376,7 +403,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyMemoryResourceLimit?: string;
   /**
    * @remarks
-   * The minimum size of memory that is requested by the sidecar proxy container.
+   * The minimum memory resource request for the sidecar proxy container.
    * 
    * @example
    * 30 Mi
@@ -384,7 +411,7 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   sidecarProxyMemoryResourceRequest?: string;
   /**
    * @remarks
-   * The maximum period of time that the sidecar proxy waits for a request to end.
+   * The termination drain duration of the sidecar proxy.
    * 
    * @example
    * 6s
@@ -392,15 +419,15 @@ export class UpdateNamespaceScopeSidecarConfigRequest extends $dara.Model {
   terminationDrainDuration?: string;
   /**
    * @remarks
-   * The custom configurations of Tracing Analysis. The configurations must be serialized into JSON strings. The configurations contain the following parameters:
+   * The custom tracing configuration. You must serialize the tracing configuration into a JSON string. The tracing configuration includes the following fields:
    * 
-   * *   `sampling`: The sampling rate, which is of the DOUBLE type.
+   * - `sampling`: the sampling rate for tracing, of the Double type.
    * 
-   * *   `custom_tags`: The custom tags added to reported spans, which are of the MAP type. The key of a tag is of the string type. The value of a tag is in the JSON format. A custom tag can belong to one of the following types:
+   * - `custom_tags`: the custom tracing tags, of the Map type. The key is the key of the custom tracing tag, of the String type. The value is the value of the custom tracing tag, of the JSON object type. You can specify one of the following fields:
    * 
-   *     *   `literal`: The tag value is a fixed value in the JSON format. This tag must contain the `value` field that specifies a literal. Example: `{"value":"test"}`.
-   *     *   `header`: The tag value is a request header in the JSON format. This tag must contain the `name` field and `defaultValue` field.The name field indicates the name of the request header. The defaultValue field indicates the default value that is used when no request header is available. Example: `{"name":"test","defaultValue":"test"}`.
-   *     *   `environment`: The tag value is an environment variable in the JSON format. This tag must contain the `name` field and `defaultValue` field. The name field indicates the name of the environment variable. The defaultValue field indicates the environment variable that is used when no environment variable is available. Example: `{"name":"test","defaultValue":"test"}`.
+   *     - `literal`: the tracing tag value is a fixed value, of the JSON object type. It must contain the `value` field to specify the fixed literal value, such as `{"value":"test"}`.
+   *     - `header`: the tracing tag value is obtained from a specified request header, of the JSON object type. It must contain the `name` and `defaultValue` fields to specify the name of the request header and the default value when the header is not found, such as `{"name":"test","defaultValue":"test"}`.
+   *     - `environment`: the tracing tag value is obtained from a specified environment variable, of the JSON object type. It must contain the `name` and `defaultValue` fields to specify the name of the environment variable and the default value when the variable is not found, such as `{"name":"test","defaultValue":"test"}`.
    * 
    * @example
    * {"sampling":99.8,"custom_tags":{"test":{"literal":{"value":"testnamespace"}}}}

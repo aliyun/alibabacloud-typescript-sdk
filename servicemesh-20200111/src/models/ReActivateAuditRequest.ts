@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ReActivateAuditRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to recreate a project that is used to store audit logs. Valid values:
+   * Specifies whether to recreate the ASM audit log. Valid values:
    * 
-   * *   true: recreates a project.
-   * *   false: does not recreate a project.
+   * - true: Recreates the ASM audit log.
+   * 
+   * - false: Does not recreate the ASM audit log.
    * 
    * @example
    * true
@@ -16,7 +17,7 @@ export class ReActivateAuditRequest extends $dara.Model {
   enableAudit?: boolean;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

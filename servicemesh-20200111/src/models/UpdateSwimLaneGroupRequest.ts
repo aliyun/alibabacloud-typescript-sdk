@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSwimLaneGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the baseline lane in the lane group if the lane group is in permissive mode. This parameter is valid only for a lane group in permissive mode.
+   * The name of the baseline swim lane for the group. This parameter is used only if the group operates in loose mode.
    * 
    * @example
    * s1
@@ -13,7 +13,7 @@ export class UpdateSwimLaneGroupRequest extends $dara.Model {
   fallbackTarget?: string;
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swim lane group.
    * 
    * @example
    * test
@@ -21,29 +21,34 @@ export class UpdateSwimLaneGroupRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The policy used to route requests among multiple lanes in a lane group. Valid values:
+   * The policy for routing requests to the swim lanes in the group. Valid values:
    * 
-   * *   weighted: a weight-based request routing policy. Requests are matched based on uniform rules and then routed to different lanes in a lane group at a specified ratio.
-   * *   rule-based: a rule-based request routing policy. Each lane is configured with request routing rules. Only requests that match the request routing rules of a specific lane are routed to the lane.
+   * - `weighted`: Specifies a weight-based routing policy. Requests that match a single, group-wide routing rule are routed to different swim lanes based on specified weights.
+   * 
+   * - `rule-based`: Specifies a rule-based routing policy. Each swim lane has its own routing rule. A request is forwarded to a swim lane only if it matches that swim lane\"s routing rule.
    * 
    * @example
    * weighted
    */
   ingressRoutingStrategy?: string;
+  /**
+   * @remarks
+   * This parameter is not in use.
+   */
   serviceLevelFallbackTarget?: string;
   /**
    * @remarks
-   * The Service Mesh (ASM) instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * A list of services associated with the lane group.
+   * The list of services associated with the swim lane group.
    * 
    * @example
    * ["sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc"]
@@ -51,7 +56,7 @@ export class UpdateSwimLaneGroupRequest extends $dara.Model {
   servicesList?: string;
   /**
    * @remarks
-   * The weight-based request routing rules for a lane group. You can specify this parameter only when the IngressRoutingStrategy parameter is set to weighted.
+   * The routing rule for the entire swim lane group. This parameter is used when the group\"s routing policy is `weighted`.
    * 
    * @example
    * {"Domains":["*"],"MatchRequests":[{"URI":{"MatchingMode":"exact","MatchingContent":"/mock"},"Headers":[{"Name":"test","MatchingMode":"exact","MatchingContent":"yes"}]}]}

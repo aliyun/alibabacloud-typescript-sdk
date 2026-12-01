@@ -13,7 +13,7 @@ export class CreateServiceMeshResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The Service Mesh instance ID.
    * 
    * @example
    * c08ba3fd1e6484b0f8cc1ad8fe10d****

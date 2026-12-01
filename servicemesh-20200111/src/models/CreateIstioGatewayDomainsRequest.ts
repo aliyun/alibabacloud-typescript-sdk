@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.
+   * The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.
    * 
    * @example
    * bookinfo-secret
@@ -13,10 +13,11 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   credential?: string;
   /**
    * @remarks
-   * Specifies whether to forcibly use TLS to protect connection security.
+   * Specifies whether to enforce TLS encryption for connections. Valid values:
    * 
-   * *   `true`: forcibly uses TLS to protect connection security.
-   * *   `false`: does not forcibly use TLS to protect connection security.
+   * - `true`: Enforces TLS encryption for connections.
+   * 
+   * - `false`: Does not enforce TLS encryption for connections.
    * 
    * @example
    * true
@@ -24,7 +25,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   forceHttps?: boolean;
   /**
    * @remarks
-   * The one or more domain names that are exposed by the ASM gateway. Separate multiple domain names with commas (,).
+   * One or more hosts exposed by the gateway. Separate multiple hosts with commas (,).
    * 
    * This parameter is required.
    * 
@@ -44,7 +45,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The maximum number of ASM gateways to query.
+   * The maximum number of gateway resources to query.
    * 
    * @example
    * 10
@@ -52,7 +53,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   limit?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The namespace.
    * 
    * @example
    * default
@@ -60,7 +61,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The port that is provided by the ASM gateway.
+   * The port number provided by the gateway.
    * 
    * This parameter is required.
    * 
@@ -80,7 +81,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   portName?: string;
   /**
    * @remarks
-   * The type of the protocol. Valid values: `HTTP`, `HTTPS`, `GRPC`, `HTTP2`, `MONGO`, `TCP`, and `TLS`.
+   * The protocol. Valid values: `HTTP`, `HTTPS`, `GRPC`, `HTTP2`, `MONGO`, `TCP`, and `TLS`.
    * 
    * This parameter is required.
    * 
@@ -90,7 +91,7 @@ export class CreateIstioGatewayDomainsRequest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 

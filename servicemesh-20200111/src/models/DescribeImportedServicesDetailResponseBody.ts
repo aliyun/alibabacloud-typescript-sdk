@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImportedServicesDetailResponseBodyDetailsPorts extends $dara.Model {
   /**
    * @remarks
-   * The name of a port.
+   * The name of the port.
    * 
    * @example
    * http-0
@@ -75,17 +75,17 @@ export class DescribeImportedServicesDetailResponseBodyDetailsPorts extends $dar
 export class DescribeImportedServicesDetailResponseBodyDetails extends $dara.Model {
   /**
    * @remarks
-   * The clusters on the data plane.
+   * A list of data plane clusters.
    */
   clusterIds?: string[];
   /**
    * @remarks
-   * The labels of the service.
+   * A list of labels.
    */
   labels?: { [key: string]: string };
   /**
    * @remarks
-   * The namespace in which the service resides.
+   * The namespace where the service resides.
    * 
    * @example
    * default
@@ -93,12 +93,12 @@ export class DescribeImportedServicesDetailResponseBodyDetails extends $dara.Mod
   namespace?: string;
   /**
    * @remarks
-   * The ports declared for the service.
+   * A list of ports that are declared for the service.
    */
   ports?: DescribeImportedServicesDetailResponseBodyDetailsPorts[];
   /**
    * @remarks
-   * The name of a service.
+   * The name of the service.
    * 
    * @example
    * productpage
@@ -155,7 +155,7 @@ export class DescribeImportedServicesDetailResponseBodyDetails extends $dara.Mod
 export class DescribeImportedServicesDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the services.
+   * A list of service details.
    */
   details?: DescribeImportedServicesDetailResponseBodyDetails[];
   /**

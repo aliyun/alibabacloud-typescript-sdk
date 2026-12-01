@@ -45,7 +45,7 @@ export class DescribeServiceMeshesRequestTag extends $dara.Model {
 export class DescribeServiceMeshesRequest extends $dara.Model {
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: DescribeServiceMeshesRequestTag[];
   static names(): { [key: string]: string } {

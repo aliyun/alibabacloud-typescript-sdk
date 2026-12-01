@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshUpgradeStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The fully qualified names of ingress gateways in the ASM instance. Separate multiple names with commas (,).
+   * The fully qualified names of the ASM gateways. Separate multiple names with commas.
    * 
    * @example
    * istio-system:ingressgateway1,istio-system:ingressgateway2
@@ -13,7 +13,7 @@ export class DescribeServiceMeshUpgradeStatusRequest extends $dara.Model {
   allIstioGatewayFullNames?: string;
   /**
    * @remarks
-   * The IDs of the clusters on the data plane of the ASM instance. Separate multiple clusters with commas (,).
+   * The IDs of the data plane clusters that are added to the ASM instance. Separate multiple IDs with commas.
    * 
    * @example
    * caeac85a793c94afbbb0a4bb20320****
@@ -21,7 +21,7 @@ export class DescribeServiceMeshUpgradeStatusRequest extends $dara.Model {
   guestClusterIds?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

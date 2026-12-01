@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNodesInstanceTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud Service Mesh (ASM) instance.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

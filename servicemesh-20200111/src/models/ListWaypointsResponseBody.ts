@@ -13,7 +13,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   HPAEnabled?: string;
   /**
    * @remarks
-   * The maximum number of waypoint proxy pods when HPA is enabled.
+   * The maximum number of replicas for HPA.
    * 
    * @example
    * 4
@@ -21,7 +21,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   HPAMaxReplicas?: string;
   /**
    * @remarks
-   * The minimum number of waypoint proxy pods when HPA is enabled.
+   * The minimum number of replicas for HPA.
    * 
    * @example
    * 2
@@ -29,7 +29,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   HPAMinReplicas?: string;
   /**
    * @remarks
-   * The expected CPU utilization when HPA is enabled.
+   * The target CPU utilization for HPA.
    * 
    * @example
    * 93
@@ -37,7 +37,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   HPATargetCPU?: string;
   /**
    * @remarks
-   * The expected memory usage when HPA is enabled.
+   * The target memory usage for HPA.
    * 
    * @example
    * 91
@@ -45,7 +45,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   HPATargetMemory?: string;
   /**
    * @remarks
-   * The maximum amount of CPU resources that are available to the waypoint proxy pods.
+   * The CPU resource limit for the Waypoint pod.
    * 
    * @example
    * 2000m
@@ -53,7 +53,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   limitCPU?: string;
   /**
    * @remarks
-   * The maximum amount of memory resources that are available to the waypoint proxy pods.
+   * The memory resource limit for the Waypoint pod.
    * 
    * @example
    * 1024Mi
@@ -61,7 +61,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   limitMemory?: string;
   /**
    * @remarks
-   * The name of the gateway resource for the waypoint proxy. If the waypoint proxy applies to a service account, the name is the service account name. If the waypoint proxy applies to the entire namespace, the name is `namespace`.
+   * The name of the Gateway resource for the Waypoint. If the Waypoint applies to a service account, this value is the same as the service account name. If the Waypoint applies to a namespace, the name is `namespace`.
    * 
    * @example
    * namespace
@@ -77,7 +77,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Indicates whether waypoint proxy pods are preferentially scheduled to elastic container instances.
+   * Indicates whether the Waypoint is preferentially scheduled to Elastic Container Instance (ECI) nodes.
    * 
    * @example
    * false
@@ -85,7 +85,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   preferECI?: string;
   /**
    * @remarks
-   * The number of waypoint proxy pods.
+   * The number of replicas for the Waypoint pod.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   replicas?: string;
   /**
    * @remarks
-   * The amount of CPU resources requested by the waypoint proxy pods.
+   * The CPU resources requested for the Waypoint pod.
    * 
    * @example
    * 100m
@@ -101,7 +101,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   requestCPU?: string;
   /**
    * @remarks
-   * The amount of memory resources requested by the waypoint proxy pods.
+   * The memory resources requested for the Waypoint pod.
    * 
    * @example
    * 128Mi
@@ -109,7 +109,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
   requestMemory?: string;
   /**
    * @remarks
-   * The service account to which the waypoint proxy applies. If no value is returned for this parameter, the waypoint proxy applies to the entire namespace.
+   * The service account for which the Waypoint is effective. If this parameter is empty, the Waypoint applies to the entire namespace.
    * 
    * @example
    * bookinfo-productpage
@@ -165,7 +165,7 @@ export class ListWaypointsResponseBodyWaypoints extends $dara.Model {
 export class ListWaypointsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Base64 encoded string. If it is empty, it means that all waypoints have been obtained; if it is not empty, this value should be included in the next list, and you can continue to obtain it from the offset that ends this time.
+   * A Base64-encoded string. If this parameter is empty, all waypoints have been returned. If this parameter is not empty, include it in your next request to retrieve the next page of results.
    * 
    * @example
    * eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjY4Njc5Miwic3RhcnQiOiJkZWZhdWx0L2Jvb2tpbmZvLXByb2R1Y3RwYWdlXHUwMDAwIn0
@@ -181,7 +181,7 @@ export class ListWaypointsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The configurations of waypoint proxies.
+   * A list of Waypoint configurations.
    */
   waypoints?: ListWaypointsResponseBodyWaypoints[];
   static names(): { [key: string]: string } {

@@ -45,7 +45,7 @@ export class GetGrafanaDashboardUrlResponseBodyDashboards extends $dara.Model {
 export class GetGrafanaDashboardUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the dashboard.
+   * The dashboard information.
    */
   dashboards?: GetGrafanaDashboardUrlResponseBodyDashboards[];
   /**

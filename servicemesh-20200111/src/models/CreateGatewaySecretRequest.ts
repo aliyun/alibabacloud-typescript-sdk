@@ -37,7 +37,7 @@ export class CreateGatewaySecretRequest extends $dara.Model {
   secretName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

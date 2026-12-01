@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSwimLaneGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
-   * xxxx
+   * 12345678-1234-4abc-8def-1234567890ab
    */
   requestId?: string;
   static names(): { [key: string]: string } {

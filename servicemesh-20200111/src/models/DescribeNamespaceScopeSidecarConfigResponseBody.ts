@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesProxyStatsMatcher extends $dara.Model {
   /**
    * @remarks
-   * The prefixes of the custom Envoy statistics that are reported by the sidecar proxy.
+   * The prefixes for the metrics to be included in Envoy monitoring.
    */
   inclusionPrefixes?: string[];
   /**
    * @remarks
-   * The regular expressions for specifying the custom Envoy statistics that are reported by the sidecar proxy.
+   * The regular expressions for including metrics in Envoy monitoring.
    */
   inclusionRegexps?: string[];
   /**
    * @remarks
-   * The suffixes of the custom Envoy statistics that are reported by the sidecar proxy.
+   * The suffixes for the metrics to be included in Envoy monitoring.
    */
   inclusionSuffixes?: string[];
   static names(): { [key: string]: string } {
@@ -55,7 +55,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesProxySt
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSMCConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the SMC-R optimization feature is enabled. The SMC-R optimization feature uses Alibaba Cloud Linux 3 and elastic remote direct memory access (eRDMA) network devices, which optimizes cross-node communication.
+   * Enables or disables SMC-R optimization. SMC-R improves cross-node communication performance and requires Alibaba Cloud Linux 3 and an elastic Remote Direct Memory Access (eRDMA) network device on the node.
    * 
    * @example
    * true
@@ -83,8 +83,29 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSMCConf
 }
 
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesScaledSidecarResource extends $dara.Model {
+  /**
+   * @remarks
+   * The baseline container for calculating sidecar resources.
+   * 
+   * @example
+   * app
+   */
   containerRef?: string;
+  /**
+   * @remarks
+   * The calculation strategy for sidecar resources.
+   * 
+   * @example
+   * PercentageRef
+   */
   resourceCalculationStrategy?: string;
+  /**
+   * @remarks
+   * The resource percentage for the sidecar.
+   * 
+   * @example
+   * 10
+   */
   resourcePercentage?: number;
   static names(): { [key: string]: string } {
     return {
@@ -114,18 +135,20 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesScaledS
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyAckSloResource extends $dara.Model {
   /**
    * @remarks
-   * The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`. The object can contain the following two types of keys, which indicate two types of resources:
+   * The resource limits for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`. The object can contain keys for the following resource types:
    * 
-   * *   `kubernetes.io/batch-cpu`: CPU resources that can be dynamically overcommitted. Unit: millicore.
-   * *   `kubernetes.io/batch-memory`: memory resources that can be dynamically overcommitted.
+   * - `kubernetes.io/batch-cpu`: The CPU resources of the ACK overcommitment type. Unit: millicores.
+   * 
+   * - `kubernetes.io/batch-memory`: The memory resources of the ACK overcommitment type.
    */
   limits?: { [key: string]: string };
   /**
    * @remarks
-   * The minimum size of reclaimed ACK resources that the sidecar proxy container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`. The object can contain the following two types of keys, which indicate two types of resources:
+   * The resource requests for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`. The object can contain keys for the following resource types:
    * 
-   * *   `kubernetes.io/batch-cpu`: CPU resources that can be dynamically overcommitted. Unit: millicore.
-   * *   `kubernetes.io/batch-memory`: memory resources that can be dynamically overcommitted.
+   * - `kubernetes.io/batch-cpu`: The CPU resources of the ACK overcommitment type. Unit: millicores.
+   * 
+   * - `kubernetes.io/batch-memory`: The memory resources of the ACK overcommitment type.
    */
   requests?: { [key: string]: string };
   static names(): { [key: string]: string } {
@@ -160,18 +183,20 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitAckSloResource extends $dara.Model {
   /**
    * @remarks
-   * The maximum size of reclaimed ACK resources that are available to the istio-init container. This configuration item indicates the maximum size of resources that are available to the istio-init container in a pod labeled with `koordinator.sh/qosClass`. The object can contain the following two types of keys, which indicate two types of resources:
+   * The resource limits for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`. The object can contain keys for the following resource types:
    * 
-   * *   `kubernetes.io/batch-cpu`: CPU resources that can be dynamically overcommitted. Unit: millicore.
-   * *   `kubernetes.io/batch-memory`: memory resources that can be dynamically overcommitted.
+   * - `kubernetes.io/batch-cpu`: The CPU resources of the ACK overcommitment type. Unit: millicores.
+   * 
+   * - `kubernetes.io/batch-memory`: The memory resources of the ACK overcommitment type.
    */
   limits?: { [key: string]: string };
   /**
    * @remarks
-   * The minimum size of reclaimed ACK resources that the istio-init container needs to use at runtime. This configuration item indicates the minimum size of reclaimed ACK resources for the istio-init container in a pod labeled with `koordinator.sh/qosClass`. The object can contain the following two types of keys, which indicate two types of resources:
+   * The resource requests for the sidecar proxy init container, specified as ACK dynamic overcommitment resources. These settings apply when the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`. The object can contain keys for the following resource types:
    * 
-   * *   `kubernetes.io/batch-cpu`: CPU resources that can be dynamically overcommitted. Unit: millicore.
-   * *   `kubernetes.io/batch-memory`: memory resources that can be dynamically overcommitted.
+   * - `kubernetes.io/batch-cpu`: The CPU resources of the ACK overcommitment type. Unit: millicores.
+   * 
+   * - `kubernetes.io/batch-memory`: The memory resources of the ACK overcommitment type.
    */
   requests?: { [key: string]: string };
   static names(): { [key: string]: string } {
@@ -206,7 +231,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceLimit extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of CPU cores.
+   * The CPU resource limit.
    * 
    * @example
    * 2000 m
@@ -214,7 +239,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
   resourceCPULimit?: string;
   /**
    * @remarks
-   * The maximum size of the memory.
+   * The memory resource limit.
    * 
    * @example
    * 50 Mi
@@ -246,7 +271,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The minimum number of CPU cores.
+   * The CPU resource request.
    * 
    * @example
    * 60 m
@@ -254,7 +279,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
   resourceCPURequest?: string;
   /**
    * @remarks
-   * The minimum size of the memory.
+   * The memory resource request.
    * 
    * @example
    * 30 Mi
@@ -286,7 +311,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceLimit extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of CPU cores.
+   * The CPU resource limit.
    * 
    * @example
    * 2000 m
@@ -294,7 +319,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
   resourceCPULimit?: string;
   /**
    * @remarks
-   * The maximum size of the memory.
+   * The memory resource limit.
    * 
    * @example
    * 50 Mi
@@ -326,7 +351,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The minimum number of CPU cores.
+   * The CPU resource request.
    * 
    * @example
    * 60 m
@@ -334,7 +359,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
   resourceCPURequest?: string;
   /**
    * @remarks
-   * The minimum size of the memory.
+   * The Memory Resource Request.
    * 
    * @example
    * 30 Mi
@@ -366,11 +391,13 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecar
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing extends $dara.Model {
   /**
    * @remarks
-   * The custom tags added to reported spans. The key of a tag is of the string type. The value of a tag is in the JSON format. A custom tag can belong to one of the following types:
+   * The custom tags to add to reported traces. The key is the custom tag name. The value is a JSON object that defines how to obtain the tag\"s value. You can source the value in one of the following ways:
    * 
-   * *   `literal`: The tag value is a fixed value in the JSON format. This tag must contain the `value` field that specifies a literal. Example: `{"value":"test"}`.
-   * *   `header`: The tag value is a request header in the JSON format. This tag must contain the `name` field and the `defaultValue` field. The name field indicates the name of the request header. The defaultValue field indicates the default value that is used when no request header is available. Example: `{"name":"test","defaultValue":"test"}`.
-   * *   `environment`: The tag value is an environment variable in the JSON format. This tag must contain the `name` field and the `defaultValue` field. The name field indicates the name of the environment variable. The defaultValue field indicates the environment variable that is used when no environment variable is available. Example: `{"name":"test","defaultValue":"test"}`.
+   * - `literal`: The tag has a static value. The JSON object must contain a `value` field to specify the literal value. For example: `{"value":"test"}`.
+   * 
+   * - `header`: The tag takes its value from a request header. The JSON object must contain `name` and `defaultValue` fields. The `name` field specifies the name of the request header, and the `defaultValue` field provides a fallback value. For example: `{"name":"test","defaultValue":"test"}`.
+   * 
+   * - `environment`: The tag takes its value from an environment variable. The JSON object must contain `name` and `defaultValue` fields. The `name` field specifies the name of the environment variable, and the `defaultValue` field provides a fallback value. For example: `{"name":"test","defaultValue":"test"}`.
    * 
    * @example
    * {"test":{"literal":{"value":"test"}}}
@@ -378,7 +405,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing
   customTags?: { [key: string]: any };
   /**
    * @remarks
-   * The maximum tag length.
+   * The maximum length of the tracing tag.
    * 
    * @example
    * 10
@@ -386,7 +413,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing
   maxPathTagLength?: number;
   /**
    * @remarks
-   * The sampling rate.
+   * The sampling rate for tracing.
    * 
    * @example
    * 99.8
@@ -423,7 +450,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing
 export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extends $dara.Model {
   /**
    * @remarks
-   * The number of worker threads to run in the istio-proxy container.
+   * The number of worker threads for the istio-proxy.
    * 
    * @example
    * 2
@@ -431,10 +458,11 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   concurrency?: number;
   /**
    * @remarks
-   * Indicates whether the core dump feature is enabled for the sidecar proxy containers. Valid values:
+   * Specifies whether to enable core dump for the sidecar proxy container. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Enables core dump.
+   * 
+   * - `false`: Disables core dump.
    * 
    * @example
    * false
@@ -442,7 +470,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   enableCoreDump?: boolean;
   /**
    * @remarks
-   * The inbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.
+   * The inbound traffic ports to exclude from sidecar proxy interception.
    * 
    * @example
    * 82
@@ -450,7 +478,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   excludeInboundPorts?: string;
   /**
    * @remarks
-   * The outbound IP ranges in CIDR form to be excluded from redirection to the sidecar proxy in the ASM instance.
+   * The outbound traffic IP ranges to exclude from sidecar proxy interception.
    * 
    * @example
    * 192.168.1.3/31
@@ -458,7 +486,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   excludeOutboundIPRanges?: string;
   /**
    * @remarks
-   * The outbound ports to be excluded from redirection to the sidecar proxy in the ASM instance.
+   * The outbound traffic ports to exclude from sidecar proxy interception.
    * 
    * @example
    * 81
@@ -466,10 +494,11 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   excludeOutboundPorts?: string;
   /**
    * @remarks
-   * Indicates whether applications can be started only after the istio-proxy container starts. Valid values:
+   * Specifies whether the application container should wait for the istio-proxy container to be ready before starting. Valid values:
    * 
-   * *   `true`: Applications can be started only after the istio-proxy container starts.
-   * *   `false`: Applications can be started before the istio-proxy container starts.
+   * - `true`: Wait for the istio-proxy container to be ready.
+   * 
+   * - `false`: Do not wait for the istio-proxy container to be ready.
    * 
    * @example
    * true
@@ -477,7 +506,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   holdApplicationUntilProxyStarts?: boolean;
   /**
    * @remarks
-   * The inbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.
+   * The inbound traffic ports to include in sidecar proxy interception.
    * 
    * @example
    * 83
@@ -485,7 +514,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   includeInboundPorts?: string;
   /**
    * @remarks
-   * The outbound IP ranges in CIDR form for which traffic is to be redirected to the sidecar proxy in the ASM instance.
+   * The outbound traffic IP ranges to include in sidecar proxy interception.
    * 
    * @example
    * 192.168.1.4/31
@@ -493,7 +522,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   includeOutboundIPRanges?: string;
   /**
    * @remarks
-   * The outbound ports for which traffic is to be redirected to the sidecar proxy in the ASM instance.
+   * The outbound traffic ports to include in sidecar proxy interception.
    * 
    * @example
    * 84
@@ -501,10 +530,11 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   includeOutboundPorts?: string;
   /**
    * @remarks
-   * The mode in which the sidecar proxy intercepts inbound traffic. Valid values:
+   * The traffic interception mode for the sidecar. Valid values:
    * 
-   * *   `REDIRECT` (default): In this mode, source IP addresses are lost during traffic redirection to the sidecar proxy.
-   * *   `TPROXY`: In this mode, both the source and destination IP addresses and ports are preserved.
+   * - `REDIRECT`: The default mode. The sidecar proxy uses iptables redirection to intercept traffic.
+   * 
+   * - `TPROXY`: The transparent proxy mode. The sidecar proxy uses TPROXY to intercept traffic.
    * 
    * @example
    * TPROXY
@@ -512,10 +542,11 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   interceptionMode?: string;
   /**
    * @remarks
-   * Indicates whether the Domain Name System (DNS) proxy feature is enabled. Valid values:
+   * Specifies whether to enable the DNS proxy feature. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Enables the DNS proxy feature.
+   * 
+   * - `false`: Disables the DNS proxy feature.
    * 
    * @example
    * true
@@ -523,7 +554,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   istioDNSProxyEnabled?: boolean;
   /**
    * @remarks
-   * The JSON string that describes the lifecycle of the sidecar proxy.
+   * The lifecycle of the sidecar proxy, defined as a JSON string.
    * 
    * @example
    * {"postStart":{"exec":{"command":["pilot-agent","wait"]}},"preStop":{"exec":{"command":["/bin/sh","-c","sleep 15"]}}}
@@ -539,24 +570,29 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   logLevel?: string;
   /**
    * @remarks
-   * Indicates whether the privileged mode is enabled in the security context of the sidecar proxy containers. Valid values:
+   * Specifies whether to run the sidecar proxy container in privileged mode. Valid values:
    * 
-   * *   `true`: The privileged mode is enabled, that is, the sidecar proxy containers run in privileged mode.
-   * *   `false`: The privileged mode is not enabled.
+   * - `true`: The sidecar proxy container runs in privileged mode.
+   * 
+   * - `false`: The sidecar proxy container does not run in privileged mode.
    * 
    * @example
    * false
    */
   privileged?: boolean;
+  /**
+   * @remarks
+   * Additional environment variables for the sidecar proxy. The keys are the variable names and the values are their corresponding values.
+   */
   proxyMetadata?: { [key: string]: string };
   /**
    * @remarks
-   * The custom Envoy statistics that are reported by the sidecar proxy.
+   * The metrics for Envoy monitoring.
    */
   proxyStatsMatcher?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesProxyStatsMatcher;
   /**
    * @remarks
-   * The number of readiness check failures required before marking a sidecar proxy container as not ready.
+   * The number of consecutive failed readiness probes before the sidecar proxy container is marked as not ready.
    * 
    * @example
    * 5
@@ -564,7 +600,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   readinessFailureThreshold?: number;
   /**
    * @remarks
-   * The amount of time to wait before the first readiness check of a sidecar proxy container is performed. Unit: seconds.
+   * The delay in seconds before the first readiness probe is run on the sidecar proxy container.
    * 
    * @example
    * 2
@@ -572,7 +608,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   readinessInitialDelaySeconds?: number;
   /**
    * @remarks
-   * The interval between two readiness checks of a sidecar proxy container. Unit: seconds.
+   * The interval in seconds between readiness probes for the sidecar proxy container.
    * 
    * @example
    * 3
@@ -580,48 +616,52 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   readinessPeriodSeconds?: number;
   /**
    * @remarks
-   * Indicates the runtime parameters of Envoy proxy processes in the sidecar proxy container.
+   * The runtime parameters for the Envoy proxy.
    */
   runtimeValues?: { [key: string]: string };
   /**
    * @remarks
-   * The configurations of the Shared Memory Communications over Remote Direct Memory Access (SMC-R) optimization feature.
+   * The configurations for SMC-R optimization.
    */
   SMCConfiguration?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSMCConfiguration;
+  /**
+   * @remarks
+   * The settings for dynamically scaling sidecar resources based on a specified percentage.
+   */
   scaledSidecarResource?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesScaledSidecarResource;
   /**
    * @remarks
-   * The maximum size of reclaimed ACK resources that are available to the sidecar proxy container. This configuration item indicates the maximum size of resources that are available to the sidecar proxy container in a pod labeled with `koordinator.sh/qosClass`.
+   * The resource settings for the sidecar proxy container, specified as ACK dynamic overcommitment resources. These settings are used when the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`.
    */
   sidecarProxyAckSloResource?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyAckSloResource;
   /**
    * @remarks
-   * The reclaimed Container Service for Kubernetes (ACK) resources for the istio-init container. This configuration item indicates the resources of the istio-init container in a pod labeled with `koordinator.sh/qosClass`. Reclaimed ACK resources are resources that can be dynamically overcommitted.
+   * The resource limit and resource request for the sidecar proxy init container, specified as ACK (Alibaba Cloud Container Service for Kubernetes) dynamic overcommitment resources. These settings apply if the pod has the ACK dynamic overcommitment label `labelkoordinator.sh/qosClass`.
    */
   sidecarProxyInitAckSloResource?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitAckSloResource;
   /**
    * @remarks
-   * The maximum size of resources that are available to the istio-init container in the pod into which the sidecar proxy is injected. The istio-init container is used in this topic.
+   * The resource limits for the sidecar proxy init container.
    */
   sidecarProxyInitResourceLimit?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceLimit;
   /**
    * @remarks
-   * The minimum size of resources that are required by the istio-init container.
+   * The resource requests for the sidecar proxy init container.
    */
   sidecarProxyInitResourceRequest?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyInitResourceRequest;
   /**
    * @remarks
-   * The maximum size of resources that are available to the sidecar proxy container.
+   * The resource limits for the sidecar proxy container.
    */
   sidecarProxyResourceLimit?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceLimit;
   /**
    * @remarks
-   * The minimum size of resources that are required by the sidecar proxy container.
+   * The resource requests for the sidecar proxy container.
    */
   sidecarProxyResourceRequest?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesSidecarProxyResourceRequest;
   /**
    * @remarks
-   * The maximum period of time allowed for connections to complete on sidecar proxy shutdown.
+   * The termination drain duration for the sidecar proxy.
    * 
    * @example
    * 6s
@@ -629,7 +669,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
   terminationDrainDuration?: string;
   /**
    * @remarks
-   * The custom configurations of Tracing Analysis.
+   * The custom tracing configurations.
    */
   tracing?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatchesTracing;
   static names(): { [key: string]: string } {
@@ -750,7 +790,7 @@ export class DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches extend
 export class DescribeNamespaceScopeSidecarConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The namespace-level sidecar configurations.
+   * The Sidecar Proxy configurations for the namespace.
    */
   configPatches?: DescribeNamespaceScopeSidecarConfigResponseBodyConfigPatches;
   /**

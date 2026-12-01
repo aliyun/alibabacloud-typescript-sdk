@@ -5,11 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class CCMVersionsValue extends $dara.Model {
   /**
    * @remarks
-   * The status of the query. Valid values:
+   * The cause of the query failure. Valid values:
    * 
-   * *   `time_out`: The query times out.
-   * *   `failed`: The query fails.
-   * *   `Empty string`: The query is successful.
+   * - `time_out`: Timeout.
+   * 
+   * - `failed`: Failure.
+   * 
+   * - `Empty string`: Normal.
    * 
    * @example
    * time_out
@@ -25,7 +27,7 @@ export class CCMVersionsValue extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * Indicates whether Classic Load Balancer (CLB) graceful shutdown is supported.
+   * Indicates whether graceful shutdown of CLB is supported.
    * 
    * @example
    * true
@@ -33,7 +35,7 @@ export class CCMVersionsValue extends $dara.Model {
   SLBGracefulDrainSupported?: boolean;
   /**
    * @remarks
-   * The ID of the cluster instance on the data plane.
+   * The data plane cluster instance ID.
    * 
    * @example
    * cfbb81b9b51a44b299349xxxxxxxxxxxx
@@ -41,13 +43,16 @@ export class CCMVersionsValue extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The additional information that is returned when the query fails. This parameter is empty if the query is successful.
+   * The additional information when the query fails. This parameter is empty when the query succeeds.
    * 
    * @example
    * timeout error
    */
   message?: string;
   /**
+   * @remarks
+   * Indicates whether graceful shutdown of CLB is supported.
+   * 
    * @deprecated
    */
   SLBGracefulDrainSupport?: boolean;

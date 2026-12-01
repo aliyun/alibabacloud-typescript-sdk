@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends $dara.Model {
   /**
    * @remarks
-   * The name of the secret that contains the Transport Layer Security (TLS) certificate and certificate authority (CA) certificate.
+   * The name of the secret that contains the Transport Layer Security (TLS) certificate and the certificate authority (CA) certificate.
    * 
    * @example
    * bookinfo-secret
@@ -13,7 +13,7 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
   credentialName?: string;
   /**
    * @remarks
-   * The details of the domain name in the JSON format.
+   * The detailed information in JSON format.
    * 
    * @example
    * {   "servers": [     {       "port": {         "number": 27018,         "name": "mongo",         "protocol": "MONGO"       },       "hosts": [         "*"       ]     }   ] }
@@ -21,12 +21,12 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
   detail?: string;
   /**
    * @remarks
-   * The list of domain names.
+   * A list of domain names.
    */
   domains?: string[];
   /**
    * @remarks
-   * The name of the Istio gateway.
+   * The name of the gateway custom resource (CR).
    * 
    * @example
    * ingressgateway
@@ -34,7 +34,7 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
   gatewayCRName?: string;
   /**
    * @remarks
-   * The namespace in which the ASM gateway resides.
+   * The namespace.
    * 
    * @example
    * default
@@ -42,7 +42,7 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
   namespace?: string;
   /**
    * @remarks
-   * The port name.
+   * The name of the port.
    * 
    * @example
    * https-demo
@@ -50,7 +50,7 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
   portName?: string;
   /**
    * @remarks
-   * The type of the protocol. Valid values: `HTTP`, `HTTPS`, `GRPC`, `HTTP2`, `MONGO`, `TCP`, and `TLS`.
+   * The protocol. Valid values: `HTTP`, `HTTPS`, `GRPC`, `HTTP2`, `MONGO`, `TCP`, and `TLS`.
    * 
    * @example
    * HTTPS
@@ -95,7 +95,7 @@ export class DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails extends
 export class DescribeIstioGatewayDomainsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The domain names that are exposed by the ASM gateway.
+   * A list of gateway domain name details.
    */
   gatewaySecretDetails?: DescribeIstioGatewayDomainsResponseBodyGatewaySecretDetails[];
   /**

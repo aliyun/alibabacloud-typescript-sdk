@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSwimLaneRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swim lane group.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class UpdateSwimLaneRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The label key of the associated service workload. Set the value to `ASM_TRAFFIC_TAG`.
+   * The value is fixed to `ASM_TRAFFIC_TAG`.
    * 
    * @example
    * ASM_TRAFFIC_TAG
@@ -21,7 +21,7 @@ export class UpdateSwimLaneRequest extends $dara.Model {
   labelSelectorKey?: string;
   /**
    * @remarks
-   * The label value of the associated service workload.``
+   * The value of the `ASM_TRAFFIC_TAG` label.
    * 
    * @example
    * v1
@@ -29,17 +29,17 @@ export class UpdateSwimLaneRequest extends $dara.Model {
   labelSelectorValue?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The Service Mesh instance ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * A list of services associated with the lane.
+   * A list of services to associate with the swim lane.
    * 
    * @example
    * ["sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc"]
@@ -47,7 +47,7 @@ export class UpdateSwimLaneRequest extends $dara.Model {
   servicesList?: string;
   /**
    * @remarks
-   * The name of the lane.
+   * The name of the swim lane.
    * 
    * @example
    * s1

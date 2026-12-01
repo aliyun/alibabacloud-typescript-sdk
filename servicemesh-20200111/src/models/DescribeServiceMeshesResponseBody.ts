@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The endpoint that is used to access the API server over the internal network.
+   * The internal endpoint of the API server.
    * 
    * @example
    * https://192.168.xx.xx:6443
@@ -13,7 +13,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $da
   intranetApiServerEndpoint?: string;
   /**
    * @remarks
-   * The endpoint that is used to access Istio Pilot from the internal network.
+   * The internal endpoint of Istio Pilot.
    * 
    * @example
    * 192.168.xx.xx:15011
@@ -21,7 +21,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $da
   intranetPilotEndpoint?: string;
   /**
    * @remarks
-   * The endpoint that is used to access the API server over the Internet.
+   * The public endpoint of the API server.
    * 
    * @example
    * https://123.56.xx.xx:6443
@@ -29,7 +29,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $da
   publicApiServerEndpoint?: string;
   /**
    * @remarks
-   * The public endpoint of the Pilot of the ASM instance.
+   * The public endpoint of the Istio Pilot for the mesh instance.
    * 
    * @example
    * xx.xx.xx.xx
@@ -37,7 +37,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $da
   publicPilotEndpoint?: string;
   /**
    * @remarks
-   * The endpoint of the reverse tunnel (Deprecated).
+   * The endpoint of the reverse tunnel. This parameter is deprecated.
    * 
    * @example
    * none
@@ -75,7 +75,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesEndpoints extends $da
 export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo extends $dara.Model {
   /**
    * @remarks
-   * The time when the ASM instance was created.
+   * The time when the service mesh was created.
    * 
    * @example
    * 2020-04-21T09:42:20+08:00
@@ -83,7 +83,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   creationTime?: string;
   /**
    * @remarks
-   * The returned error message.
+   * The error message.
    * 
    * @example
    * error
@@ -91,7 +91,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   errorMessage?: string;
   /**
    * @remarks
-   * The name of the ASM instance.
+   * The name of the service mesh.
    * 
    * @example
    * test
@@ -99,10 +99,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   name?: string;
   /**
    * @remarks
-   * The edition of the ASM instance before ASM is available for commercial use. Valid values:
+   * The edition of the service mesh instance before commercialization. Valid values:
    * 
-   * *   `Pro`: Professional Edition
-   * *   `Default`: Standard Edition
+   * - `Pro`: Professional Edition.
+   * 
+   * - `Default`: Standard Edition.
    * 
    * @example
    * Pro
@@ -110,7 +111,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   profile?: string;
   /**
    * @remarks
-   * The region ID of the ASM instance.
+   * The ID of the region where the service mesh resides.
    * 
    * @example
    * cn-beijing
@@ -118,7 +119,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   regionId?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The service mesh ID.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****
@@ -126,7 +127,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   serviceMeshId?: string;
   /**
    * @remarks
-   * The state of the ASM instance.
+   * The status of the service mesh.
    * 
    * @example
    * success
@@ -134,7 +135,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   state?: string;
   /**
    * @remarks
-   * The time when the ASM instance was last modified.
+   * The time when the service mesh was last modified.
    * 
    * @example
    * 2020-04-21T09:42:20+08:00
@@ -142,7 +143,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
   updateTime?: string;
   /**
    * @remarks
-   * The version number of the ASM instance.
+   * The version of the service mesh.
    * 
    * @example
    * 1
@@ -188,7 +189,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo exten
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer extends $dara.Model {
   /**
    * @remarks
-   * The ID of the CLB instance that is used when the API server is exposed to the Internet.
+   * The ID of the Server Load Balancer instance that is used to expose the API server.
    * 
    * @example
    * lb-2zekaak10uxds44vx****
@@ -196,10 +197,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer exte
   apiServerLoadbalancerId?: string;
   /**
    * @remarks
-   * Indicates whether the API server is exposed to the Internet. Valid values:
+   * Indicates whether to expose the API server to the internet. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The API server is exposed to the internet.
+   * 
+   * - `false`: The API server is not exposed to the internet.
    * 
    * @example
    * true
@@ -207,10 +209,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer exte
   apiServerPublicEip?: boolean;
   /**
    * @remarks
-   * Indicates whether Istio Pilot is exposed to the Internet. Valid values:
+   * Indicates whether to expose Istio Pilot to the internet. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Istio Pilot is exposed to the internet.
+   * 
+   * - `false`: Istio Pilot is not exposed to the internet.
    * 
    * @example
    * true
@@ -218,7 +221,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer exte
   pilotPublicEip?: boolean;
   /**
    * @remarks
-   * The ID of the Classic Load Balancer (CLB) instance that is used when Istio Pilot is exposed to the Internet.
+   * The ID of the Server Load Balancer instance that is used to expose Istio Pilot.
    * 
    * @example
    * lb-2zesa8qs8kbkj9jkl****
@@ -254,7 +257,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer exte
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfigurationPlayground extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ASM Playground scenario.
+   * The ID of the ASM lab scenario.
    * 
    * @example
    * ewmaLb
@@ -284,7 +287,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraCo
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the ASM Playground (valid only for ASM Playground instances).
+   * The configurations of the ASM lab. This parameter is valid only for ASM lab instances.
    */
   playground?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfigurationPlayground;
   static names(): { [key: string]: string } {
@@ -314,10 +317,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraCo
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the support for HTTP 1.0 is enabled. Valid values:
+   * Indicates whether to enable HTTP 1.0. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: HTTP 1.0 is supported.
+   * 
+   * - `false`: HTTP 1.0 is not supported.
    * 
    * @example
    * true
@@ -325,7 +329,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot e
   http10Enabled?: boolean;
   /**
    * @remarks
-   * The sampling rate when Managed Service for OpenTelemetry is enabled.
+   * The sample rate for Tracing Analysis.
    * 
    * @example
    * 0.2
@@ -357,10 +361,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot e
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjectorInitCNIConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether elevated privileges are required for the istio-init container when you perform traffic redirection for the istio-proxy container. Valid values:
+   * Indicates whether the istio-init container has privileged permissions for traffic redirection to istio-proxy. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The istio-init container does not have privileged permissions.
+   * 
+   * - `false`: The istio-init container has privileged permissions.
    * 
    * @example
    * true
@@ -368,7 +373,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecar
   enabled?: boolean;
   /**
    * @remarks
-   * The namespaces in which the CNI plug-in does not check the pods.
+   * The namespaces that are excluded from the Istio pod check.
    * 
    * @example
    * default,foo
@@ -400,7 +405,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecar
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjector extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic sidecar proxy injection is enabled by using annotations.
+   * Indicates whether to enable automatic sidecar injection using pod annotations.
    * 
    * @example
    * true
@@ -408,10 +413,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecar
   autoInjectionPolicyEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether automatic sidecar proxy injection is enabled for all namespaces. Valid values:
+   * Indicates whether to enable automatic sidecar injection for all namespaces.
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Automatic sidecar injection is enabled for all namespaces.
+   * 
+   * - `false`: Automatic sidecar injection is not enabled for all namespaces.
    * 
    * @example
    * false
@@ -419,7 +425,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecar
   enableNamespacesByDefault?: boolean;
   /**
    * @remarks
-   * The initial configurations of Container Network Interface (CNI).
+   * The configurations of Container Network Interface (CNI) initialization.
    */
   initCNIConfiguration?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjectorInitCNIConfiguration;
   static names(): { [key: string]: string } {
@@ -453,15 +459,16 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecar
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extends $dara.Model {
   /**
    * @remarks
-   * The extended configurations of the ASM instance.
+   * The extended configurations of the Service Mesh instance.
    */
   extraConfiguration?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigExtraConfiguration;
   /**
    * @remarks
-   * Indicates whether nearby access is enabled. Valid values:
+   * Indicates whether to enable locality load balancing. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Locality load balancing is enabled.
+   * 
+   * - `false`: Locality load balancing is not enabled.
    * 
    * @example
    * true
@@ -471,8 +478,9 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extend
    * @remarks
    * The outbound traffic policy. Valid values:
    * 
-   * *   `ALLOW_ANY`: Outbound traffic to an external service is allowed.
-   * *   `REGISTRY_ONLY`: Outbound traffic is allowed to only external services that are defined in the service registry of the ASM instance.
+   * - `ALLOW_ANY`: allows access to services outside the mesh.
+   * 
+   * - `REGISTRY_ONLY`: allows access to only services that are registered in the mesh.
    * 
    * @example
    * ALLOW_ANY
@@ -480,17 +488,17 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extend
   outboundTrafficPolicy?: string;
   /**
    * @remarks
-   * The configurations of the control plane.
+   * The control plane configurations.
    */
   pilot?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigPilot;
   /**
    * @remarks
-   * The configurations of sidecar proxy injection.
+   * The configurations of the sidecar injector.
    */
   sidecarInjector?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfigSidecarInjector;
   /**
    * @remarks
-   * Indicates whether mutual Transport Layer Security (mTLS) is strictly enforced.
+   * The mode.
    * 
    * @example
    * true
@@ -498,10 +506,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extend
   strictMtls?: boolean;
   /**
    * @remarks
-   * Indicates whether Prometheus monitoring is enabled. We recommend that you use Managed Service for Prometheus. Valid values:
+   * Indicates whether to enable Prometheus to collect metrics. (Managed Service for Prometheus is recommended.) Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Prometheus is enabled to collect metrics.
+   * 
+   * - `false`: Prometheus is not enabled to collect metrics.
    * 
    * @example
    * true
@@ -509,10 +518,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extend
   telemetry?: boolean;
   /**
    * @remarks
-   * Indicates whether the tracing feature is enabled. This feature can be enabled only after Managed Service for OpenTelemetry is activated. Valid values:
+   * Indicates whether to enable Tracing Analysis. To enable this feature, activate Managed Service for OpenTelemetry. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Tracing Analysis is enabled.
+   * 
+   * - `false`: Tracing Analysis is not enabled.
    * 
    * @example
    * true
@@ -565,7 +575,7 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig extend
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork extends $dara.Model {
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-2ze384sxttxbctnj****
@@ -573,12 +583,12 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork extends $
   securityGroupId?: string;
   /**
    * @remarks
-   * The IDs of the vSwitches.
+   * The list of virtual switch IDs.
    */
   vSwitches?: string[];
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC).
+   * The virtual private cloud (VPC) ID.
    * 
    * @example
    * vpc-2zew0rajjkmxy2369****
@@ -615,17 +625,17 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork extends $
 export class DescribeServiceMeshesResponseBodyServiceMeshesSpec extends $dara.Model {
   /**
    * @remarks
-   * The information about load balancing.
+   * The Server Load Balancer information.
    */
   loadBalancer?: DescribeServiceMeshesResponseBodyServiceMeshesSpecLoadBalancer;
   /**
    * @remarks
-   * The configurations of the ASM instance.
+   * The configurations of the service mesh.
    */
   meshConfig?: DescribeServiceMeshesResponseBodyServiceMeshesSpecMeshConfig;
   /**
    * @remarks
-   * The network configurations of the ASM instance.
+   * The network configurations of the service mesh.
    */
   network?: DescribeServiceMeshesResponseBodyServiceMeshesSpecNetwork;
   static names(): { [key: string]: string } {
@@ -705,11 +715,13 @@ export class DescribeServiceMeshesResponseBodyServiceMeshesTag extends $dara.Mod
 export class DescribeServiceMeshesResponseBodyServiceMeshes extends $dara.Model {
   /**
    * @remarks
-   * The edition of the ASM instance. Valid values:
+   * The instance type of the Service Mesh instance. Valid values:
    * 
-   * *   `standard`: Standard Edition
-   * *   `enterprise`: Enterprise Edition
-   * *   `ultimate`: Ultimate Edition
+   * - `standard`: Standard Edition.
+   * 
+   * - `enterprise`: Enterprise Edition.
+   * 
+   * - `ultimate`: Ultimate Edition.
    * 
    * @example
    * standard
@@ -717,17 +729,17 @@ export class DescribeServiceMeshesResponseBodyServiceMeshes extends $dara.Model 
   clusterSpec?: string;
   /**
    * @remarks
-   * The clusters.
+   * The list of clusters.
    */
   clusters?: string[];
   /**
    * @remarks
-   * The information about all endpoints of the ASM instance.
+   * The endpoint details.
    */
   endpoints?: DescribeServiceMeshesResponseBodyServiceMeshesEndpoints;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud service instance for which the ASM instance is created.
+   * The ID of the cloud service instance that created the mesh.
    * 
    * @example
    * cc3e96f249d124eb38b72718ec5*****
@@ -735,10 +747,11 @@ export class DescribeServiceMeshesResponseBodyServiceMeshes extends $dara.Model 
   ownerId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud service for which the ASM instance is created. Valid values:
+   * The type of the cloud service that created the mesh. Valid values:
    * 
-   * *   `ackone`: The ASM instance is created for Alibaba Cloud Distributed Cloud Container Platform (ACK One).
-   * *   An empty value indicates that the ASM instance is created by the user.
+   * - `ackone`: The mesh is created by ACK One.
+   * 
+   * - If this parameter is empty, the mesh is created by a user.
    * 
    * @example
    * ackone
@@ -746,22 +759,22 @@ export class DescribeServiceMeshesResponseBodyServiceMeshes extends $dara.Model 
   ownerType?: string;
   /**
    * @remarks
-   * The basic information about the ASM instances.
+   * The basic information about the service mesh.
    */
   serviceMeshInfo?: DescribeServiceMeshesResponseBodyServiceMeshesServiceMeshInfo;
   /**
    * @remarks
-   * The specifications of the ASM instance.
+   * The specifications.
    */
   spec?: DescribeServiceMeshesResponseBodyServiceMeshesSpec;
   /**
    * @remarks
-   * The details about the tags.
+   * The collection of tags.
    */
   tag?: DescribeServiceMeshesResponseBodyServiceMeshesTag[];
   /**
    * @remarks
-   * Indicates whether the ASM instance can be upgraded.
+   * Indicates whether the mesh can be upgraded.
    * 
    * @example
    * false
@@ -830,7 +843,7 @@ export class DescribeServiceMeshesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the ASM instance.
+   * The details of the service meshes.
    */
   serviceMeshes?: DescribeServiceMeshesResponseBodyServiceMeshes[];
   static names(): { [key: string]: string } {

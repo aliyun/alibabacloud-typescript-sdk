@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReActivateAuditResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the project that is used to store audit logs.
+   * The name of the SLS project for the mesh audit.
    * 
    * @example
    * k8s-log-c0703599f695f4b8fa1c6492a33af****

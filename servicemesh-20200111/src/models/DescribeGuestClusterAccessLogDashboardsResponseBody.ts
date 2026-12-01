@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards extends $dara.Model {
   /**
    * @remarks
-   * The title of the dashboard.
+   * The title of the report.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards exten
   title?: string;
   /**
    * @remarks
-   * The URL of a dashboard.
+   * The URL of the report.
    * 
    * @example
    * test.com
@@ -45,12 +45,12 @@ export class DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards exten
 export class DescribeGuestClusterAccessLogDashboardsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access log dashboards of the cluster on the data plane.
+   * The access log reports of the data plane cluster.
    */
   dashboards?: DescribeGuestClusterAccessLogDashboardsResponseBodyDashboards[];
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * @example
    * ce3c25e247da24f3aab9b7edfae83****

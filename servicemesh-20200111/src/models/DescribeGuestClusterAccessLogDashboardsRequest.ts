@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGuestClusterAccessLogDashboardsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 

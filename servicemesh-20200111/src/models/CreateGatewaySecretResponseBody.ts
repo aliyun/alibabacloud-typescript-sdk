@@ -14,7 +14,7 @@ export class CreateGatewaySecretResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The record of creating the secret.
+   * The record of the creation result.
    */
   secretCreateRecord?: { [key: string]: SecretCreateRecordValue };
   static names(): { [key: string]: string } {

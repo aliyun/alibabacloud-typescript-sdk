@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSwimLaneRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swimlane group.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class CreateSwimLaneRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The label key of the associated service workload. Set the value to `ASM_TRAFFIC_TAG`.
+   * The label of the workload. The value is fixed to `ASM_TRAFFIC_TAG`.
    * 
    * @example
    * ASM_TRAFFIC_TAG
@@ -21,7 +21,7 @@ export class CreateSwimLaneRequest extends $dara.Model {
   labelSelectorKey?: string;
   /**
    * @remarks
-   * The label value of the associated service workload.``
+   * The value of the `ASM_TRAFFIC_TAG` label for the service workload.
    * 
    * @example
    * v3
@@ -29,25 +29,25 @@ export class CreateSwimLaneRequest extends $dara.Model {
   labelSelectorValue?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The Service Mesh (ASM) instance ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * *****
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * The list of services associated with the lane. The value is a JSON array. The format of a single service is `$Cluster name/$Cluster ID/$Namespace/$Service name`.
+   * The list of services to associate with the swimlane. The value is a JSON array. The format for a single service is `$ClusterName/$ClusterID/$Namespace/$ServiceName`.
    * 
    * @example
-   * [\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka\\",\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb\\",\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc\\"]
+   * [\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka\",\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb\",\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc\"]
    */
   servicesList?: string;
   /**
    * @remarks
-   * The name of the lane.
+   * The name of the swimlane.
    * 
    * @example
    * s3

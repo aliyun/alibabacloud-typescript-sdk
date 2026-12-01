@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeKubeconfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return the kubeconfig file for private access.
+   * Specifies whether to return a Kubeconfig for internal access. Valid values:
    * 
-   * *   `true`: returns the kubeconfig file for private access.
-   * *   `false`: returns the kubeconfig file for public access.
+   * - `true`: Returns the Kubeconfig for internal access.
+   * 
+   * - `false`: Returns the Kubeconfig for Internet access.
    * 
    * @example
    * false
@@ -16,7 +17,7 @@ export class RevokeKubeconfigRequest extends $dara.Model {
   privateIpAddress?: boolean;
   /**
    * @remarks
-   * The ID of the ASM instance for which you want to revoke its kubeconfig file.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

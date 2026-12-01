@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshClustersRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page.
+   * The maximum number of clusters to return.
    * 
    * @example
    * 30
@@ -13,7 +13,7 @@ export class DescribeServiceMeshClustersRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The position where the query starts.
+   * The start position of the query.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class DescribeServiceMeshClustersRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The service mesh ID.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****

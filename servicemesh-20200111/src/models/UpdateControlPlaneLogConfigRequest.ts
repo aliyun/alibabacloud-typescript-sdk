@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateControlPlaneLogConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to collect control plane logs to Simple Log Service.
+   * Specifies whether to collect control plane logs and send them to SLS.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateControlPlaneLogConfigRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The time to live (TTL) period of the collected logs. Unit: day.
+   * The retention period of the collected logs, in days.
    * 
    * @example
    * 30
@@ -23,7 +23,7 @@ export class UpdateControlPlaneLogConfigRequest extends $dara.Model {
   logTTLInDay?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project to which control plane logs are collected.
+   * The name of the custom SLS project where control plane logs are stored.
    * 
    * @example
    * aia-asm-deva-sh
@@ -31,7 +31,7 @@ export class UpdateControlPlaneLogConfigRequest extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 

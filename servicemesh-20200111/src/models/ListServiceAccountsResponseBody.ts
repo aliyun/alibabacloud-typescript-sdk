@@ -13,7 +13,7 @@ export class ListServiceAccountsResponseBodyServiceAccounts extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The namespace where the service account resides.
+   * The namespace of the service account.
    * 
    * @example
    * default
@@ -45,7 +45,7 @@ export class ListServiceAccountsResponseBodyServiceAccounts extends $dara.Model 
 export class ListServiceAccountsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 8349374D-0F22-5CAB-9DE3-8CCE8EFA71FF
@@ -53,7 +53,7 @@ export class ListServiceAccountsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of service accounts.
+   * A list of service accounts.
    */
   serviceAccounts?: ListServiceAccountsResponseBodyServiceAccounts[];
   static names(): { [key: string]: string } {

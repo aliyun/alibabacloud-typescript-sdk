@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterGrafanaRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeClusterGrafanaRequest extends $dara.Model {
   k8sClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to integrate Managed Service for Prometheus for the cluster on the data plane.
+   * Specifies whether to reintegrate Prometheus for the data plane cluster.
    * 
    * @example
    * false
@@ -26,7 +26,7 @@ export class DescribeClusterGrafanaRequest extends $dara.Model {
   reAddPrometheusIntegration?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (SM) instance.
    * 
    * This parameter is required.
    * 

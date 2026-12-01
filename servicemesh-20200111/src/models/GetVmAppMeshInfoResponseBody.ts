@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVmAppMeshInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The returned information.
    * 
    * @example
    * ...
@@ -13,7 +13,7 @@ export class GetVmAppMeshInfoResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9522f7c9-63a1-4603-b850-37d12a****

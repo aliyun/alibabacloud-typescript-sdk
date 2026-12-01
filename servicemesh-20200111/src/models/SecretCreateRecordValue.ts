@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class SecretCreateRecordValue extends $dara.Model {
   /**
    * @remarks
-   * The result of creating the secret. Valid values:
+   * The state of the gateway secret creation. Valid values:
    * 
-   * *   `success`: The secret was created.
-   * *   `fail`: The secret failed to be created.
+   * - `success`: The creation is successful.
+   * 
+   * - `fail`: The creation failed.
    * 
    * @example
    * success
@@ -16,7 +17,7 @@ export class SecretCreateRecordValue extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * @example
    * c08ba3fd1e6484b0f8cc1ad8xe10d****
@@ -24,7 +25,7 @@ export class SecretCreateRecordValue extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The error message returned when exceptions occur. Otherwise, an empty value is returned.
+   * If an error occurs, an error message is returned. If the operation is successful, this parameter is empty.
    * 
    * @example
    * timeout

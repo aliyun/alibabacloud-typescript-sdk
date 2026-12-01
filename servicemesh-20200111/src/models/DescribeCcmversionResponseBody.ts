@@ -6,12 +6,12 @@ import { CCMVersionsValue } from "./CcmversionsValue";
 export class DescribeCCMVersionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The versions of the CCM component in all clusters on the data plane.
+   * The CCM version information for all data plane clusters.
    */
   CCMVersions?: { [key: string]: CCMVersionsValue };
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****

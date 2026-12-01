@@ -21,7 +21,7 @@ export class UpdateASMGatewayRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 

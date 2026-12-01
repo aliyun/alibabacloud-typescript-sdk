@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServiceAccountsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListServiceAccountsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The ID of the service mesh.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class DescribeNamespaceScopeSidecarConfigRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The Service Mesh (ASM) instance ID.
    * 
    * This parameter is required.
    * 

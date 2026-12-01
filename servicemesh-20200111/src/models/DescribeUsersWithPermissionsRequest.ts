@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUsersWithPermissionsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to query the IDs of all RAM users or RAM roles to which an RBAC role is assigned. Valid values:
+   * Specifies whether to list the IDs of RAM users or RAM roles. Valid values:
    * 
-   * *   `SubUser`: Query the IDs of all RAM users to which an RBAC role is assigned.
-   * *   `RamRole`: Query the IDs of all RAM roles to which an RBAC role is assigned.
+   * - `SubUser`: Lists the IDs of RAM users.
+   * 
+   * - `RamRole`: Lists the IDs of RAM roles.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCensRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * @example
    * ce134b0727aa2492db69f6c3880e1****

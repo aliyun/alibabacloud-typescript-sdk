@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWaypointRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateWaypointRequest extends $dara.Model {
   HPAEnabled?: boolean;
   /**
    * @remarks
-   * The maximum number of waypoint proxy pods when HPA is enabled.
+   * The maximum number of replicas for HPA.
    * 
    * @example
    * 4
@@ -31,7 +31,7 @@ export class CreateWaypointRequest extends $dara.Model {
   HPAMaxReplicas?: number;
   /**
    * @remarks
-   * The minimum number of waypoint proxy pods when HPA is enabled.
+   * The minimum number of replicas for HPA.
    * 
    * @example
    * 2
@@ -39,7 +39,7 @@ export class CreateWaypointRequest extends $dara.Model {
   HPAMinReplicas?: number;
   /**
    * @remarks
-   * The expected CPU utilization when HPA is enabled.
+   * The target CPU utilization for HPA.
    * 
    * @example
    * 93
@@ -47,7 +47,7 @@ export class CreateWaypointRequest extends $dara.Model {
   HPATargetCPU?: number;
   /**
    * @remarks
-   * The expected memory usage when HPA is enabled.
+   * The target memory usage for HPA.
    * 
    * @example
    * 91
@@ -55,7 +55,7 @@ export class CreateWaypointRequest extends $dara.Model {
   HPATargetMemory?: number;
   /**
    * @remarks
-   * The maximum number of CPU cores that are available to the waypoint proxy pods.
+   * The CPU limit for the waypoint pod.
    * 
    * @example
    * 2000m
@@ -63,7 +63,7 @@ export class CreateWaypointRequest extends $dara.Model {
   limitCPU?: string;
   /**
    * @remarks
-   * The maximum size of the memory that is available to the waypoint proxy pods.
+   * The memory limit for the waypoint pod.
    * 
    * @example
    * 1024Mi
@@ -81,7 +81,7 @@ export class CreateWaypointRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Specifies whether to deploy waypoint proxy pods based on Elastic Container Instance (ECI).
+   * Specifies whether to preferentially schedule the waypoint to Elastic Container Instance (ECI) nodes.
    * 
    * @example
    * false
@@ -89,7 +89,7 @@ export class CreateWaypointRequest extends $dara.Model {
   preferECI?: boolean;
   /**
    * @remarks
-   * The number of waypoint proxy pods.
+   * The number of replicas for the waypoint pod.
    * 
    * @example
    * 1
@@ -97,7 +97,7 @@ export class CreateWaypointRequest extends $dara.Model {
   replicas?: number;
   /**
    * @remarks
-   * The number of CPU cores requested by the waypoint proxy pods.
+   * The CPU resources requested for the waypoint pod.
    * 
    * @example
    * 100m
@@ -105,7 +105,7 @@ export class CreateWaypointRequest extends $dara.Model {
   requestCPU?: string;
   /**
    * @remarks
-   * The size of the memory requested by the waypoint proxy pods.
+   * The memory resources requested for the waypoint pod.
    * 
    * @example
    * 128Mi
@@ -113,7 +113,7 @@ export class CreateWaypointRequest extends $dara.Model {
   requestMemory?: string;
   /**
    * @remarks
-   * The service account on which the waypoint proxy takes effect. If you do not specify this parameter, the waypoint proxy takes effect for the entire namespace.
+   * The service account for the waypoint. If this parameter is empty, the waypoint applies to the entire namespace.
    * 
    * @example
    * bookinfo-productpage
@@ -121,7 +121,7 @@ export class CreateWaypointRequest extends $dara.Model {
   serviceAccount?: string;
   /**
    * @remarks
-   * The Service Mesh (ASM) instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 

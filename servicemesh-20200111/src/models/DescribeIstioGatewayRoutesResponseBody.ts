@@ -13,7 +13,7 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   ASMGatewayName?: string;
   /**
    * @remarks
-   * The description of the routing rule.
+   * The description of the route.
    * 
    * @example
    * demo route
@@ -21,12 +21,12 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   description?: string;
   /**
    * @remarks
-   * Destination hosts list.
+   * A list of domain names that are matched by the request.
    */
   destinationHost?: string[];
   /**
    * @remarks
-   * Destination subset list.
+   * A list of destination service subsets.
    */
   destinationSubSet?: string[];
   /**
@@ -39,7 +39,7 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   namespace?: string;
   /**
    * @remarks
-   * The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.
+   * The route priority. The value is an integer. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -47,7 +47,7 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   priority?: number;
   /**
    * @remarks
-   * The name of the routing rule.
+   * The name of the route.
    * 
    * @example
    * http-route
@@ -55,7 +55,7 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   routeName?: string;
   /**
    * @remarks
-   * The path that is used to match request URLs.
+   * The path of the route.
    * 
    * @example
    * /reviews/v1
@@ -63,11 +63,13 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
   routePath?: string;
   /**
    * @remarks
-   * The status of the routing rule. Valid values:
+   * The status of the gateway route. Valid values:
    * 
-   * *   `0`: The routing rule is valid.
-   * *   `1`: The routing rule is invalid.
-   * *   `2`: An error occurs during the creation or update of the routing rule.
+   * - `0`: The route is online.
+   * 
+   * - `1`: The route is offline.
+   * 
+   * - `2`: A fault occurred when the route was created or updated.
    * 
    * @example
    * 1
@@ -119,7 +121,7 @@ export class DescribeIstioGatewayRoutesResponseBodyManagementRoutes extends $dar
 export class DescribeIstioGatewayRoutesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The routing rules.
+   * The list of routes.
    */
   managementRoutes?: DescribeIstioGatewayRoutesResponseBodyManagementRoutes[];
   /**

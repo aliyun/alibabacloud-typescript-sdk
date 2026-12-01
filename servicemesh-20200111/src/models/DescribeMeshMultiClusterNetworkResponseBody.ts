@@ -4,10 +4,14 @@ import { MultiClusterNetworksValue } from "./MultiClusterNetworksValue";
 
 
 export class DescribeMeshMultiClusterNetworkResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The network partition configurations for multiple Kubernetes clusters. The key is the cluster ID, and the value is the network partition configuration for the cluster.
+   */
   multiClusterNetworks?: { [key: string]: MultiClusterNetworksValue };
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 71680038-8009-5073-B43E-C057E9******

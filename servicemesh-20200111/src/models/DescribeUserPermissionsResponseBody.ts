@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model {
   /**
    * @remarks
-   * The entity to which the permissions are granted. A value of `true` indicates that the permissions are granted to a RAM user. A value of `false` indicates that the permissions are granted to a RAM role.
+   * The entity to which the permissions are granted. The value is `true` if the entity is a RAM role. Otherwise, the value is `false`.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
   isRamRole?: string;
   /**
    * @remarks
-   * The value is fixed as `0`.
+   * A required parameter. The value is fixed to `0`.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
   parentId?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The ID of the grid instance.
    * 
    * @example
    * c57b848115458460583a4260cb713****
@@ -29,7 +29,7 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
   resourceId?: string;
   /**
    * @remarks
-   * The value is fixed as `cluster`.
+   * A required parameter. The value is fixed to `cluster`.
    * 
    * @example
    * cluster
@@ -37,11 +37,13 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
   resourceType?: string;
   /**
    * @remarks
-   * The name of the permissions. Valid values:
+   * The name of the permission. Valid values:
    * 
-   * *   `istio-admin`: the permissions of ASM administrators.
-   * *   `istio-ops`: the permissions of ASM restricted users.
-   * *   `istio-readonly`: the read-only permissions.
+   * - `istio-admin`: administrator.
+   * 
+   * - `istio-ops`: grid resource administrator.
+   * 
+   * - `istio-readonly`: read-only permission.
    * 
    * @example
    * istio-admin
@@ -49,7 +51,7 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
   roleName?: string;
   /**
    * @remarks
-   * The value is fixed as `custom`.
+   * A required parameter. The value is fixed to `custom`.
    * 
    * @example
    * custom
@@ -89,7 +91,7 @@ export class DescribeUserPermissionsResponseBodyPermissions extends $dara.Model 
 export class DescribeUserPermissionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The permissions that are granted to an entity.
+   * The list of permissions.
    */
   permissions?: DescribeUserPermissionsResponseBodyPermissions[];
   /**

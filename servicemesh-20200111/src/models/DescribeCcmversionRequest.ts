@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCCMVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The ASM instance ID.
    * 
    * This parameter is required.
    * 

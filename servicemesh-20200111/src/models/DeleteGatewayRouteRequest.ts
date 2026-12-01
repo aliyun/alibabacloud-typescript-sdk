@@ -13,7 +13,7 @@ export class DeleteGatewayRouteRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The name of the routing rule.
+   * The name of the route.
    * 
    * @example
    * http-route
@@ -21,7 +21,7 @@ export class DeleteGatewayRouteRequest extends $dara.Model {
   routeName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh instance ID.
    * 
    * This parameter is required.
    * 

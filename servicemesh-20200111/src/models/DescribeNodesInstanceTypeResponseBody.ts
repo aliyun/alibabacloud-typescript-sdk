@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNodesInstanceTypeResponseBodyInstanceTypes extends $dara.Model {
   /**
    * @remarks
-   * The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by this field and its value equals with the value field)
+   * The key of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has this label key and a label value that matches the \`Value\` parameter.
    * 
    * @example
    * feature.node.kubernetes.io/mb-feature-enable
@@ -13,10 +13,11 @@ export class DescribeNodesInstanceTypeResponseBodyInstanceTypes extends $dara.Mo
   key?: string;
   /**
    * @remarks
-   * Indicates whether the instance type supports Multi-Buffer acceleration. Valid values:
+   * Indicates whether the MultiBuffer acceleration feature is supported. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: The MultiBuffer acceleration feature is supported.
+   * 
+   * - `false`: The MultiBuffer acceleration feature is not supported.
    * 
    * @example
    * true
@@ -32,7 +33,7 @@ export class DescribeNodesInstanceTypeResponseBodyInstanceTypes extends $dara.Mo
   nodeType?: string;
   /**
    * @remarks
-   * The label keys of nodes which have MultiBuffer optimization supported. (Enable optimization only if pod being scheduled to node which have a label key specified by the key field and its value equals with this field)
+   * The value of the node label that supports MultiBuffer optimization. If you specify this parameter, MultiBuffer optimization is enabled only when a pod is scheduled to a node that has the specified \`Key\` and a label value that matches this parameter.
    * 
    * @example
    * true
@@ -68,7 +69,7 @@ export class DescribeNodesInstanceTypeResponseBodyInstanceTypes extends $dara.Mo
 export class DescribeNodesInstanceTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance types of the nodes.
+   * A list of node type information.
    */
   instanceTypes?: DescribeNodesInstanceTypeResponseBodyInstanceTypes[];
   /**

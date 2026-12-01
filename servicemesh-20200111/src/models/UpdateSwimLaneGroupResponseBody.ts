@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSwimLaneGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The Request ID.
    * 
    * @example
    * yyy

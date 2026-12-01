@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyApiServerEipResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****

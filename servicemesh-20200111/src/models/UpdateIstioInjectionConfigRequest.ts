@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The data plane mode of the namespace. This parameter is valid only when the Ambient Mesh mode is enabled for the current Service Mesh (ASM) instance. Valid values:
+   * The data plane mode of the namespace. This parameter is valid only if Ambient Mesh mode is enabled for the Service Mesh instance. Valid values:
    * 
-   * *   ambient: sets the data plane mode of the namespace to the Ambient Mesh mode.
-   * *   sidecar: sets the data plane mode of the namespace to the Sidecar mode.
+   * - ambient: Sets the data plane mode of the namespace to ambient.
+   * 
+   * - sidecar: Sets the data plane mode of the namespace to sidecar.
    * 
    * @example
    * ambient
@@ -16,7 +17,7 @@ export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   dataPlaneMode?: string;
   /**
    * @remarks
-   * Specifies whether to enable Istio automatic sidecar injection.
+   * Specifies whether to enable automatic injection.
    * 
    * @example
    * true
@@ -24,7 +25,7 @@ export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   enableIstioInjection?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable automatic sidecar injection by using SidecarSet.
+   * Specifies whether to enable SidecarSet injection.
    * 
    * @example
    * false
@@ -32,7 +33,7 @@ export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   enableSidecarSetInjection?: boolean;
   /**
    * @remarks
-   * Specifies the version to be injected into the namespace. This parameter is valid only when the ASM instance performs a canary release. When IstioRev is not empty, you must not specify EnableIstioInjection and EnableSidecarSetInjection.
+   * The injection version for the namespace. This parameter is valid only during a canary upgrade of the service mesh. If you specify IstioRev, do not specify EnableIstioInjection or EnableSidecarSetInjection.
    * 
    * @example
    * canary
@@ -40,7 +41,7 @@ export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   istioRev?: string;
   /**
    * @remarks
-   * The namespace for which you want to modify the sidecar injection setting.
+   * The namespace.
    * 
    * This parameter is required.
    * 
@@ -50,7 +51,7 @@ export class UpdateIstioInjectionConfigRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The ID of the ASM instance.
+   * The service mesh ID.
    * 
    * This parameter is required.
    * 

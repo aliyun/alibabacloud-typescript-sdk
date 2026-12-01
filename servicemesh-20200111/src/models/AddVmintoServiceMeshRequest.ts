@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddVMIntoServiceMeshRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The virtual machine ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddVMIntoServiceMeshRequest extends $dara.Model {
   ecsId?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The service mesh ID.
    * 
    * This parameter is required.
    * 

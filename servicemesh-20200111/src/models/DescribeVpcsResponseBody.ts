@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the VPC is the default VPC in the specified region. Valid values:
+   * Whether it is the default VPC for the region, values:
    * 
-   * *   `true`: yes
-   * *   `false`: no
+   * - `true`: Default VPC
+   * - `false`: Not the default VPC
    * 
    * @example
    * false
@@ -16,10 +16,10 @@ export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The status of the VPC. Valid values:
+   * The status of the VPC, values:
    * 
-   * *   `Pending`: The VPC is being configured.
-   * *   `Available`: The VPC is available for use.
+   * - `Pending`: Configuring
+   * - `Available`: Available
    * 
    * @example
    * Available
@@ -27,7 +27,7 @@ export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of a VPC.
+   * The ID of the VPC
    * 
    * @example
    * vpc-bp1qkf2o3xmqc2519****
@@ -35,7 +35,7 @@ export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The name of the VPC.
+   * VPC name
    * 
    * @example
    * vpc-test
@@ -71,7 +71,7 @@ export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
 export class DescribeVpcsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned on a single page.
+   * The maximum number of records returned by this request
    * 
    * @example
    * 10
@@ -79,7 +79,7 @@ export class DescribeVpcsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that marks the end of the current returned page. If this parameter is empty, it indicates that you have retrieved all the data.
+   * Indicates the position where the current call returns reading to. Empty indicates that all data has been read
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class DescribeVpcsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * Request ID
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****
@@ -97,7 +97,7 @@ export class DescribeVpcsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned. By default, this parameter is not returned.
+   * The total amount of data under the current request conditions. This parameter is optional and can be omitted by default
    * 
    * @example
    * 10
@@ -105,7 +105,7 @@ export class DescribeVpcsResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The list of VPCs that are available in the specified region.
+   * List of available VPCs in the specified region
    */
   vpcs?: DescribeVpcsResponseBodyVpcs[];
   static names(): { [key: string]: string } {

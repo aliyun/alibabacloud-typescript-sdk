@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClustersInServiceMeshResponseBodyClustersAccessLogDashboards extends $dara.Model {
   /**
    * @remarks
-   * The name of the dashboard for access logs.
+   * The title of the access log.
    * 
    * @example
    * mesh-access-log_details_cn
@@ -13,7 +13,7 @@ export class DescribeClustersInServiceMeshResponseBodyClustersAccessLogDashboard
   title?: string;
   /**
    * @remarks
-   * The URL of the dashboard for access logs.
+   * The URL of the access log.
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -40,6 +40,10 @@ export class DescribeClustersInServiceMeshResponseBodyClustersAccessLogDashboard
 }
 
 export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfigSMC extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether SMC-R optimization is enabled.
+   */
   enabled?: boolean;
   static names(): { [key: string]: string } {
     return {
@@ -63,6 +67,10 @@ export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig
 }
 
 export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The SMC-R optimization configuration.
+   */
   SMC?: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfigSMC;
   static names(): { [key: string]: string } {
     return {
@@ -88,10 +96,107 @@ export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig
   }
 }
 
+export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpointsLoadBalancers extends $dara.Model {
+  /**
+   * @remarks
+   * The address used to access the API server of the ACK cluster through load balancing.
+   * 
+   * @example
+   * https://nlb-bp1example123456789.cn-hangzhou.nlb.aliyuncsslb.com:6443
+   */
+  endpoint?: string;
+  /**
+   * @remarks
+   * The endpoint type of the API server. private indicates the private network, and public indicates the public network.
+   * 
+   * @example
+   * private
+   */
+  endpointType?: string;
+  /**
+   * @remarks
+   * The ID of the load balancing instance.
+   * 
+   * @example
+   * nlb-bp1example123456789
+   */
+  loadBalancerId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      endpoint: 'Endpoint',
+      endpointType: 'EndpointType',
+      loadBalancerId: 'LoadBalancerId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      endpoint: 'string',
+      endpointType: 'string',
+      loadBalancerId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpoints extends $dara.Model {
+  /**
+   * @remarks
+   * The API server address of the ACK cluster currently used by ASM.
+   * 
+   * @example
+   * https://192.0.2.10:6443
+   */
+  currentServer?: string;
+  /**
+   * @remarks
+   * The list of load balancing instances attached to the API server of the ACK cluster.
+   */
+  loadBalancers?: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpointsLoadBalancers[];
+  /**
+   * @remarks
+   * Indicates whether the system failed to read the current API server address. true indicates that the read operation failed.
+   */
+  loadFailed?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      currentServer: 'CurrentServer',
+      loadBalancers: 'LoadBalancers',
+      loadFailed: 'LoadFailed',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      currentServer: 'string',
+      loadBalancers: { 'type': 'array', 'itemType': DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpointsLoadBalancers },
+      loadFailed: 'boolean',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.loadBalancers)) {
+      $dara.Model.validateArray(this.loadBalancers);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Model {
   /**
    * @remarks
-   * The configurations of access log collection.
+   * The list of access log configurations.
    */
   accessLogDashboards?: DescribeClustersInServiceMeshResponseBodyClustersAccessLogDashboards[];
   /**
@@ -134,16 +239,25 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
    * ,
    */
   errorMessage?: string;
+  /**
+   * @remarks
+   * The guest cluster configuration, including SMC-R optimization settings.
+   */
   guestClusterConfig?: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig;
   /**
    * @remarks
-   * Indicates whether the Logtail component is installed in the cluster. Valid values:
+   * The API server address of the ACK cluster currently used by ASM and the load balancing attach information for the cluster.
+   */
+  guestClusterEndpoints?: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpoints;
+  /**
+   * @remarks
+   * The installation state of the Logtail component in the cluster. Valid values:
    * 
-   * *   `logtail_installed`: The Logtail component is installed.
+   * - `logtail_installed`: The Logtail component is installed.
    * 
-   * \\-`logtail_uninstalled`: The Logtail component is not installed.
+   * - `logtail_uninstalled`: The Logtail component is not installed.
    * 
-   * *   `logtail_state_get_error`: The Logtail component failed to be installed.
+   * - `logtail_state_get_error`: The installation of the Logtail component failed.
    * 
    * @example
    * logtail_installed
@@ -159,7 +273,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The ID of the region in which the cluster resides.
+   * The ID of the region where the cluster resides.
    * 
    * @example
    * cn-hangzhou
@@ -175,7 +289,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
   sgId?: string;
   /**
    * @remarks
-   * The status of the cluster.
+   * The state of the cluster.
    * 
    * @example
    * running
@@ -183,7 +297,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
   state?: string;
   /**
    * @remarks
-   * The time when the cluster was last modified.
+   * The time when the cluster was last updated.
    * 
    * @example
    * 2020-05-12T15:38:16+08:00
@@ -191,7 +305,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
   updateTime?: string;
   /**
    * @remarks
-   * The version number of the cluster.
+   * The version of the cluster.
    * 
    * @example
    * v1.16.6-aliyun.1
@@ -199,7 +313,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
   version?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC).
+   * The ID of the VPC.
    * 
    * @example
    * vpc-2zew0rajjkmxy2369****
@@ -214,6 +328,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
       creationTime: 'CreationTime',
       errorMessage: 'ErrorMessage',
       guestClusterConfig: 'GuestClusterConfig',
+      guestClusterEndpoints: 'GuestClusterEndpoints',
       logtailInstalledState: 'LogtailInstalledState',
       name: 'Name',
       regionId: 'RegionId',
@@ -234,6 +349,7 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
       creationTime: 'string',
       errorMessage: 'string',
       guestClusterConfig: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterConfig,
+      guestClusterEndpoints: DescribeClustersInServiceMeshResponseBodyClustersGuestClusterEndpoints,
       logtailInstalledState: 'string',
       name: 'string',
       regionId: 'string',
@@ -252,6 +368,9 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
     if(this.guestClusterConfig && typeof (this.guestClusterConfig as any).validate === 'function') {
       (this.guestClusterConfig as any).validate();
     }
+    if(this.guestClusterEndpoints && typeof (this.guestClusterEndpoints as any).validate === 'function') {
+      (this.guestClusterEndpoints as any).validate();
+    }
     super.validate();
   }
 
@@ -263,12 +382,12 @@ export class DescribeClustersInServiceMeshResponseBodyClusters extends $dara.Mod
 export class DescribeClustersInServiceMeshResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of the clusters in the ASM instance.
+   * The list of clusters.
    */
   clusters?: DescribeClustersInServiceMeshResponseBodyClusters[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 31d3a0f0-07ed-4f6e-9004-1804498c****

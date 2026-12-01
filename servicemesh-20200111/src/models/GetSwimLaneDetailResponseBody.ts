@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSwimLaneDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The traffic routing rule that routes traffic to the lane by using the ingress gateway. The traffic routing rule contains one or more custom routes.
+   * The traffic routing rule. This rule corresponds to one or more custom routes defined for the ASM gateway.
    * 
    * @example
    * [{"Domains":["*"],"RouteName":"r1","MatchRequest":{"Headers":[{"Name":"x-asm-prefer-tag","MatchingMode":"exact","MatchingContent":"s1"}],"URI":{"MatchingMode":"exact","MatchingContent":"/mock"}},"RouteDestinations":[{"Destination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"}}]},{"Domains":["*"],"RouteName":"hello","MatchRequest":{"Headers":[{"Name":"x-asm-prefer-tag","MatchingMode":"exact","MatchingContent":"s1"}],"URI":{"MatchingMode":"exact","MatchingContent":"/mocktest"}},"RouteDestinations":[{"Destination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"}}]}]
@@ -13,7 +13,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   ingressRule?: string;
   /**
    * @remarks
-   * This parameter is deprecated.
+   * This field is deprecated.
    * 
    * @example
    * mocka.default.svc.cluster.local
@@ -21,7 +21,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   ingressService?: string;
   /**
    * @remarks
-   * The label key of the associated service workload. The value is fixed as **ASM_TRAFFIC_TAG**.
+   * The value is fixed to **ASM_TRAFFIC_TAG**.
    * 
    * @example
    * ASM_TRAFFIC_TAG
@@ -29,7 +29,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   labelSelectorKey?: string;
   /**
    * @remarks
-   * The value of ASM_TRAFFIC_TAG.
+   * The value of the ASM_TRAFFIC_TAG label.
    * 
    * @example
    * v1
@@ -45,7 +45,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * A list of services associated with the lane.
+   * A list of all services associated with the swimlane.
    * 
    * @example
    * ["sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc"]
@@ -53,7 +53,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   servicesList?: string;
   /**
    * @remarks
-   * The status of the swimlane. If the configuration is successful and takes effect, a `null` is returned. Otherwise, an error message is returned.
+   * The current status of the swimlane. If the configuration is successful and takes effect, \`null\` is returned. Otherwise, an error message is returned.
    * 
    * @example
    * [{"code":"CODE_UNEFFECTED_SWIMLANE_LABEL","level":"warning","message":"The label selector defined in the ASMSwimLane has no effect on any workload instance."}]
@@ -61,7 +61,7 @@ export class GetSwimLaneDetailResponseBody extends $dara.Model {
   validationMessage?: string;
   /**
    * @remarks
-   * This parameter is returned only when the IngressRoutingStrategy parameter is set to weighted. This parameter indicates the domain name of Services in each lane and the request routing weight. The value of this parameter is a serialized JSON string.
+   * This parameter is available when the traffic routing policy of the swimlane group is \`weighted\`. The value is a JSON string that specifies the domain name of the ingress service and the traffic weight for each swimlane.
    * 
    * @example
    * {"RouteDestination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"},"Weight":40}

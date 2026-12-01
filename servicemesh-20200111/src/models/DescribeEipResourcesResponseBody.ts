@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEipResourcesResponseBodyEipList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the EIP.
+   * The ID of the EIP instance.
    * 
    * @example
    * eip-2zeerraiwb7ujxscd****
@@ -13,15 +13,19 @@ export class DescribeEipResourcesResponseBodyEipList extends $dara.Model {
   allocationId?: string;
   /**
    * @remarks
-   * The type of the resource that is associated with the EIP. Valid values:
+   * The type of the EIP. Valid values:
    * 
-   * *   `EcsInstance`: an ECS instance in a VPC
-   * *   `SlbInstance`: a Server Load Balancer (SLB) instance in a VPC
-   * *   `Nat`: a NAT gateway
-   * *   `HaVip`: a high-availability virtual IP address (HAVIP)
-   * *   `NetworkInterface`: a secondary elastic network interface (ENI)
+   * - `EcsInstance`: an ECS instance in a VPC.
    * 
-   * Default value: `EcsInstance`.
+   * - `SlbInstance`: an SLB instance in a VPC.
+   * 
+   * - `Nat`: a NAT Gateway.
+   * 
+   * - `HaVip`: a high-availability virtual IP address.
+   * 
+   * - `NetworkInterface`: a secondary elastic network interface (ENI).
+   * 
+   * Default: `EcsInstance`.
    * 
    * @example
    * SlbInstance
@@ -39,10 +43,13 @@ export class DescribeEipResourcesResponseBodyEipList extends $dara.Model {
    * @remarks
    * The status of the EIP. Valid values:
    * 
-   * *   `Associating`: The EIP is being associated with a resource.
-   * *   `Unassociating`: The EIP is being disassociated from a resource.
-   * *   `InUse`: The EIP is associated with a resource.
-   * *   `Available`: The EIP is available.
+   * - `Associating`: The EIP is being attached.
+   * 
+   * - `Unassociating`: The EIP is being detached.
+   * 
+   * - `InUse`: The EIP is allocated.
+   * 
+   * - `Available`: The EIP is available.
    * 
    * @example
    * InUse
@@ -78,7 +85,7 @@ export class DescribeEipResourcesResponseBodyEipList extends $dara.Model {
 export class DescribeEipResourcesResponseBodyPageResult extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number.
    * 
    * @example
    * 1
@@ -86,7 +93,7 @@ export class DescribeEipResourcesResponseBodyPageResult extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -94,7 +101,7 @@ export class DescribeEipResourcesResponseBodyPageResult extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 10
@@ -128,17 +135,17 @@ export class DescribeEipResourcesResponseBodyPageResult extends $dara.Model {
 export class DescribeEipResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The EIPs.
+   * A list of EIP resources.
    */
   eipList?: DescribeEipResourcesResponseBodyEipList[];
   /**
    * @remarks
-   * The pagination information.
+   * The paging information.
    */
   pageResult?: DescribeEipResourcesResponseBodyPageResult;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****

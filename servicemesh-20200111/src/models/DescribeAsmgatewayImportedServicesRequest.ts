@@ -13,7 +13,7 @@ export class DescribeASMGatewayImportedServicesRequest extends $dara.Model {
   ASMGatewayName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeASMGatewayImportedServicesRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The namespace in which the services reside.
+   * The namespace where the service resides.
    * 
    * @example
    * default

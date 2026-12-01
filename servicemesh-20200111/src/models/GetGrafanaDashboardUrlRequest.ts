@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGrafanaDashboardUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Container Service for Kubernetes (ACK) or ACK Serverless cluster.
+   * The ID of the ACK or ASK cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetGrafanaDashboardUrlRequest extends $dara.Model {
   k8sClusterId?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The service mesh ID.
    * 
    * This parameter is required.
    * 

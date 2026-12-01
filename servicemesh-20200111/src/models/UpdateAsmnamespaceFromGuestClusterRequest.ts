@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateASMNamespaceFromGuestClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Kubernetes cluster whose namespace information you want to synchronize to ASM. The Kubernetes cluster is added to the ASM instance that is specified by the ServiceMeshId parameter.
+   * The ID of the Kubernetes cluster from which to sync namespaces. The Kubernetes cluster is added to the service mesh that is specified by the ServiceMeshId parameter.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateASMNamespaceFromGuestClusterRequest extends $dara.Model {
   k8sClusterId?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The Service Mesh (ASM) instance ID.
    * 
    * This parameter is required.
    * 

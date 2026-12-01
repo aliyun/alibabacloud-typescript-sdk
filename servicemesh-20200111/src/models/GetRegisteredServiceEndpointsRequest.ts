@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRegisteredServiceEndpointsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the registered service.
+   * A list of cluster IDs, separated by commas.
    * 
    * @example
    * c8b054ee8c3914d079b5ce9733328****,c58faedb8a78640d3aeb0372e4c02****
@@ -13,10 +13,7 @@ export class GetRegisteredServiceEndpointsRequest extends $dara.Model {
   clusterIds?: string;
   /**
    * @remarks
-   * The type of the registered service. Valid values:
-   * 
-   * *   `ServiceEntry`: indicates that the service is registered by creating a service entry.
-   * *   `Kubernetes`: indicates that the service is registered on a Kubernetes cluster on the data plane.
+   * The service name.
    * 
    * @example
    * reviews
@@ -24,7 +21,7 @@ export class GetRegisteredServiceEndpointsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The IDs of clusters in the ASM instance. Separate multiple cluster IDs with commas (,).
+   * The namespace.
    * 
    * @example
    * default
@@ -32,7 +29,7 @@ export class GetRegisteredServiceEndpointsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The ID of the Service Mesh instance.
    * 
    * This parameter is required.
    * 
@@ -42,7 +39,11 @@ export class GetRegisteredServiceEndpointsRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The endpoints of the registered service.
+   * The type of the service. Valid values:
+   * 
+   * - `ServiceEntry`: a service registered in the Service Mesh by a service entry.
+   * 
+   * - `Kubernetes`: a service registered in a Kubernetes cluster on the data plane.
    * 
    * @example
    * Kubernetes

@@ -8,7 +8,7 @@ export class CreateSwimLaneResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * *****
+   * 12345678-1234-4abc-8def-1234567890ab
    */
   requestId?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIstioRouteAdditionalStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the routing rule.
+   * The description of the route.
    * 
    * @example
    * demo route
@@ -21,7 +21,7 @@ export class UpdateIstioRouteAdditionalStatusRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.
+   * The route priority. This is an integer. A smaller value indicates a higher priority.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class UpdateIstioRouteAdditionalStatusRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The name of the routing rule.
+   * The name of the route.
    * 
    * @example
    * http-test
@@ -37,7 +37,7 @@ export class UpdateIstioRouteAdditionalStatusRequest extends $dara.Model {
   routeName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class UpdateIstioRouteAdditionalStatusRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The status of the routing rule. Valid values: 0: The routing rule is valid. 1: The routing rule is invalid. 2: An error occurs during the creation or update of the routing rule.
+   * The status of the route. A value of 0 indicates that the route is published. A value of 1 indicates that the route is unpublished. A value of 2 indicates that a fault occurred when the route was created or updated.
    * 
    * @example
    * 0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIstioGatewayRoutesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the routing rule.
+   * The description of the route.
    * 
    * @example
    * demo route
@@ -13,7 +13,7 @@ export class CreateIstioGatewayRoutesShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The information about the routing rule to be created for the ASM gateway.
+   * The information about the gateway route.
    */
   gatewayRouteShrink?: string;
   /**
@@ -26,7 +26,7 @@ export class CreateIstioGatewayRoutesShrinkRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.
+   * The priority of the route. A smaller integer indicates a higher priority.
    * 
    * @example
    * 1
@@ -34,7 +34,7 @@ export class CreateIstioGatewayRoutesShrinkRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 
@@ -44,11 +44,13 @@ export class CreateIstioGatewayRoutesShrinkRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The status of the routing rule. Valid values:
+   * The status of the gateway route. Valid values:
    * 
-   * *   `0`: The routing rule is valid.
-   * *   `1`: The routing rule is invalid.
-   * *   `2`: An error occurs during the creation or update of the routing rule.
+   * - `0`: online.
+   * 
+   * - `1`: offline.
+   * 
+   * - `2`: creation or update error.
    * 
    * @example
    * 1

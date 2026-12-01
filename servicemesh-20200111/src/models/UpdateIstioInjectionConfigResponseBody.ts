@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIstioInjectionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 98B268E6-9381-5A98-8012-6E7E82******

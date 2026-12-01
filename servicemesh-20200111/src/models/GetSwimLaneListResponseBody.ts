@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   /**
    * @remarks
-   * The name of a lane group.
+   * The name of the swimlane group.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The request routing rules.
+   * The traffic routing rule.
    * 
    * @example
    * [{"Domains":["*"],"RouteName":"r1","MatchRequest":{"Headers":[{"Name":"x-asm-prefer-tag","MatchingMode":"exact","MatchingContent":"s1"}],"URI":{"MatchingMode":"exact","MatchingContent":"/mock"}},"RouteDestinations":[{"Destination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"}}]},{"Domains":["*"],"RouteName":"hello","MatchRequest":{"Headers":[{"Name":"x-asm-prefer-tag","MatchingMode":"exact","MatchingContent":"s1"}],"URI":{"MatchingMode":"exact","MatchingContent":"/mocktest"}},"RouteDestinations":[{"Destination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"}}]}]
@@ -29,7 +29,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   ingressService?: string;
   /**
    * @remarks
-   * The label key of the associated service workload. The value is fixed as `ASM_TRAFFIC_TAG`.
+   * The label key for the associated service workload. The value is fixed to `ASM_TRAFFIC_TAG`.
    * 
    * @example
    * ASM_TRAFFIC_TAG
@@ -37,7 +37,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   labelSelectorKey?: string;
   /**
    * @remarks
-   * The label value of the associated service workload. The value is fixed as `ASM_TRAFFIC_TAG`.
+   * The value of the `ASM_TRAFFIC_TAG `label.
    * 
    * @example
    * v1
@@ -45,7 +45,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   labelSelectorValue?: string;
   /**
    * @remarks
-   * The name of the lane.
+   * The name of the swimlane.
    * 
    * @example
    * s1
@@ -53,7 +53,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Services associated with the lane.
+   * A list of associated services.
    * 
    * @example
    * ["sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb","sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc"]
@@ -61,7 +61,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   serviceList?: string;
   /**
    * @remarks
-   * The verification messages of the lane group. If the service does not exist in the lane group, the verification message is displayed in the verification messages of the lane group.
+   * A list of validation messages for the swimlane. If an issue occurs, such as a service in the swimlane group not existing, this list displays the corresponding validation information. If the configuration is successful and takes effect, \`null\` is returned.
    * 
    * @example
    * [{"code":"CODE_UNEFFECTED_SWIMLANE_LABEL","level":"warning","message":"The label selector defined in the ASMSwimLane has no effect on any workload instance."}]
@@ -69,7 +69,7 @@ export class GetSwimLaneListResponseBodySwimLaneList extends $dara.Model {
   validationMessage?: string;
   /**
    * @remarks
-   * This parameter is returned only when the IngressRoutingStrategy parameter is set to weighted. This parameter indicates the domain name of Services in each lane and the request routing weight. The value of this parameter is a serialized JSON string.
+   * This parameter is available when the traffic routing policy of the swimlane group is \`weighted\`. The value is a JSON-serialized string that specifies the ingress service domain name and traffic weight for the swimlane.
    * 
    * @example
    * {"RouteDestination":{"Host":"mocka.default.svc.cluster.local","Subset":"s1"},"Weight":40}
@@ -123,7 +123,7 @@ export class GetSwimLaneListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The swimlanes.
+   * A list of swimlanes.
    */
   swimLaneList?: GetSwimLaneListResponseBodySwimLaneList[];
   static names(): { [key: string]: string } {

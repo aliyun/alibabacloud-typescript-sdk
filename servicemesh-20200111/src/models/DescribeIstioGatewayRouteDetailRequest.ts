@@ -21,7 +21,7 @@ export class DescribeIstioGatewayRouteDetailRequest extends $dara.Model {
   routeName?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 

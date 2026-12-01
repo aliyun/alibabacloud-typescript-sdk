@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddClusterIntoServiceMeshRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to be added.
+   * The ID of the cluster to add.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddClusterIntoServiceMeshRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Indicates whether to add the cluster to an ASM instance in only service discovery mode.
+   * Specifies whether to add the cluster for service discovery only.
    * 
    * @example
    * false
@@ -23,7 +23,7 @@ export class AddClusterIntoServiceMeshRequest extends $dara.Model {
   discoveryOnly?: boolean;
   /**
    * @remarks
-   * Specifies whether to check that the cluster you want to add to the ASM instance belongs to the istio-system namespace. This parameter is often used in scenarios where you migrate traffic from self-managed open source Istio to ASM. Valid values: true and false.
+   * Specifies whether to skip checking for the \`istio-system\` namespace in the target cluster. This parameter is typically used when you migrate from a self-managed Istio instance to ASM.
    * 
    * @example
    * false

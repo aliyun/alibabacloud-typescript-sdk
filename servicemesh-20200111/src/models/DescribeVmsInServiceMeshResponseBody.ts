@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the ECS instance has labels.
+   * Indicates whether the virtual machine has been tagged.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   hasTag?: boolean;
   /**
    * @remarks
-   * The host name.
+   * The hostname.
    * 
    * @example
    * iZ2ze45cgxkx4q12eh9l****
@@ -21,7 +21,7 @@ export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   hostName?: string;
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The virtual machine ID.
    * 
    * @example
    * i-2ze45cgxkx4q12e****
@@ -29,7 +29,7 @@ export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The IP address of the ECS instance.
+   * The IP address of the virtual machine.
    * 
    * @example
    * 10.0.*,***
@@ -45,7 +45,7 @@ export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The security group to which the ECS instance belongs.
+   * The security group IDs.
    * 
    * @example
    * sg-2zeaqy08amco9osl****
@@ -53,7 +53,7 @@ export class DescribeVMsInServiceMeshResponseBodyVMs extends $dara.Model {
   securityGroupIds?: string;
   /**
    * @remarks
-   * The state of the ECS instance.
+   * The virtual machine status.
    * 
    * @example
    * Running
@@ -103,7 +103,7 @@ export class DescribeVMsInServiceMeshResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The VMs that are added to the ASM instance.
+   * The list of virtual machines that have been added to the service mesh.
    */
   VMs?: DescribeVMsInServiceMeshResponseBodyVMs[];
   static names(): { [key: string]: string } {

@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to delete all tags. This parameter takes effect only when the TagKey.N parameter is not specified. Valid values:
+   * Specifies whether to remove all tags. This parameter is valid only when you leave TagKey.N empty. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: Remove all tags.
+   * 
+   * - false: Do not remove all tags.
    * 
    * Default value: false.
    * 
@@ -18,7 +19,7 @@ export class UntagResourcesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The region ID of the ASM instance.
+   * The ID of the region where the Service Mesh instance is located.
    * 
    * This parameter is required.
    * 
@@ -28,14 +29,14 @@ export class UntagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the ASM instances.
+   * The IDs of the Service Mesh instances.
    * 
    * This parameter is required.
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The resource type. Set the value to `servicemesh`.
+   * A required parameter. The value must be `servicemesh`.
    * 
    * This parameter is required.
    * 

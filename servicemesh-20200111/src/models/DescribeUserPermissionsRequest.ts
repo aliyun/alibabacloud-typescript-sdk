@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserPermissionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of a RAM user or RAM role.
+   * The ID of the RAM user or RAM role.
    * 
    * This parameter is required.
    * 

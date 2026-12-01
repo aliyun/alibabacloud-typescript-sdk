@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMeshMultiClusterNetworkRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the Service Mesh (ASM) instance.
+   * 
    * This parameter is required.
    * 
    * @example

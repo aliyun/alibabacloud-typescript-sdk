@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDelegate extends $dara.Model {
   /**
    * @remarks
-   * The name of the virtual service.
+   * The name.
    * 
    * @example
    * reviews
@@ -13,7 +13,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDeleg
   name?: string;
   /**
    * @remarks
-   * The namespace to which the virtual service belongs.
+   * The namespace.
    * 
    * @example
    * default
@@ -45,7 +45,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDeleg
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultAbortPercentage extends $dara.Model {
   /**
    * @remarks
-   * The percentage of requests that are aborted with the specified error code, which is expressed as a decimal.
+   * The percentage of requests to be aborted with the specified error code. The value is a decimal.
    * 
    * @example
    * 0.1
@@ -83,7 +83,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
   httpStatus?: number;
   /**
    * @remarks
-   * The percentage of requests that are aborted with the specified error code.
+   * The percentage of requests to be aborted with the specified error code.
    */
   percentage?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultAbortPercentage;
   static names(): { [key: string]: string } {
@@ -115,7 +115,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelayPercentage extends $dara.Model {
   /**
    * @remarks
-   * The percentage of requests to which the delay fault is injected, which is expressed as a decimal.
+   * The percentage of requests to which the delay is injected. The value is a decimal.
    * 
    * @example
    * 0.1
@@ -145,7 +145,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelay extends $dara.Model {
   /**
    * @remarks
-   * The fixed duration for request delay.
+   * The fixed delay time.
    * 
    * @example
    * 5s
@@ -153,7 +153,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
   fixedDelay?: string;
   /**
    * @remarks
-   * The percentage of requests to which the delay fault is injected.
+   * The percentage of requests to which the delay is injected.
    */
   percentage?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelayPercentage;
   static names(): { [key: string]: string } {
@@ -185,12 +185,12 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault extends $dara.Model {
   /**
    * @remarks
-   * The configurations for aborting requests with specified error codes.
+   * Aborts a request with a specified error code in advance.
    */
   abort?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultAbort;
   /**
    * @remarks
-   * The duration to delay a request.
+   * The delay settings.
    */
   delay?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFaultDelay;
   static names(): { [key: string]: string } {
@@ -225,7 +225,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPRedirect extends $dara.Model {
   /**
    * @remarks
-   * The value to be used to overwrite the value of the Authority or Host header during redirection.
+   * The value to be used to overwrite the authority or host of the URL during redirection.
    * 
    * @example
    * newratings.default.svc.cluster.local
@@ -233,7 +233,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPR
   authority?: string;
   /**
    * @remarks
-   * The HTTP status code to be used to indicate URL redirection. Default value: 301.
+   * The HTTP status code to be used in the redirection response. The default status code is 301.
    * 
    * @example
    * 301
@@ -241,7 +241,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPR
   redirectCode?: number;
   /**
    * @remarks
-   * The value to be used to overwrite the URL path during redirection.
+   * The value to be used to overwrite the path of the URL during redirection.
    * 
    * @example
    * /v1/getProductRatings
@@ -275,7 +275,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPR
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirror extends $dara.Model {
   /**
    * @remarks
-   * The name of the service defined in the service registry.
+   * The name of the service in the registry.
    * 
    * @example
    * reviews.default.svc.cluster.local
@@ -283,7 +283,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirro
   host?: string;
   /**
    * @remarks
-   * The name of the service subset.
+   * The name of the subset of the service.
    * 
    * @example
    * v1
@@ -315,7 +315,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirro
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirrorPercentage extends $dara.Model {
   /**
    * @remarks
-   * The percentage of requests that are mirrored to another destination except for the original destination, which is expressed as a decimal.
+   * The percentage of traffic to be mirrored. The value is a decimal.
    * 
    * @example
    * 0.2
@@ -345,10 +345,11 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirro
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetriesRetryRemoteLocalities extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow retries to other localities. Valid values:
+   * The flag that specifies whether to retry the request to other locations. Valid values:
    * 
-   * *   `true`
-   * *   `false`
+   * - `true`: Retries the request to other locations.
+   * 
+   * - `false`: Does not retry the request to other locations.
    * 
    * Default value: `false`.
    * 
@@ -380,7 +381,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetri
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetries extends $dara.Model {
   /**
    * @remarks
-   * The number of retries that are allowed for a request.
+   * The number of retries allowed for a given request.
    * 
    * @example
    * 3
@@ -396,7 +397,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetri
   perTryTimeout?: string;
   /**
    * @remarks
-   * The condition for retries. Example: `connect-failure,refused-stream,503`.
+   * The flag that specifies whether to retry the request to other locations. Example: `connect-failure,refused-stream,503`.
    * 
    * @example
    * connect-failure,refused-stream,503
@@ -404,7 +405,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetri
   retryOn?: string;
   /**
    * @remarks
-   * Specifies whether to allow retries to other localities.
+   * The flag that specifies whether to retry the request to other locations.
    */
   retryRemoteLocalities?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetriesRetryRemoteLocalities;
   static names(): { [key: string]: string } {
@@ -440,7 +441,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetri
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRewrite extends $dara.Model {
   /**
    * @remarks
-   * The value to be used to overwrite the value of the Authority or Host header.
+   * The value to be used to overwrite the authority or host header.
    * 
    * @example
    * newratings.default.svc.cluster.local
@@ -480,42 +481,42 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRewri
 export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptions extends $dara.Model {
   /**
    * @remarks
-   * The virtual service that defines traffic routing.
+   * The delegate virtual service.
    */
   delegate?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsDelegate;
   /**
    * @remarks
-   * The configurations of fault injection.
+   * The fault injection settings.
    */
   fault?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsFault;
   /**
    * @remarks
-   * The HTTP redirection rule.
+   * The HTTP redirection.
    */
   HTTPRedirect?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsHTTPRedirect;
   /**
    * @remarks
-   * The configurations for mirroring HTTP traffic to another destination in addition to forwarding requests to the specified destination.
+   * Mirrors HTTP traffic to another destination in addition to forwarding the requests to the intended destination.
    */
   mirror?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirror;
   /**
    * @remarks
-   * The percentage of requests that are mirrored to another destination except for the original destination.
+   * The percentage of traffic to be mirrored.
    */
   mirrorPercentage?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsMirrorPercentage;
   /**
    * @remarks
-   * The configurations of retries for failed requests.
+   * The configurations for request retries.
    */
   retries?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRetries;
   /**
    * @remarks
-   * The configurations for rewriting the virtual service.
+   * The virtual service to be rewritten.
    */
   rewrite?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptionsRewrite;
   /**
    * @remarks
-   * The timeout period for requests.
+   * The timeout period.
    * 
    * @example
    * 5s
@@ -580,7 +581,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptions exte
 export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders extends $dara.Model {
   /**
    * @remarks
-   * The header value to be matched.
+   * The content to match in the header.
    * 
    * @example
    * v1
@@ -590,9 +591,11 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders exte
    * @remarks
    * The matching mode for the header value. Valid values:
    * 
-   * *   `exact`: exact match
-   * *   `prefix`: match by prefix
-   * *   `regex`: match by regular expression
+   * - `exact`: exact match.
+   * 
+   * - `prefix`: prefix match.
+   * 
+   * - `regex`: regular expression match.
    * 
    * @example
    * exact
@@ -600,7 +603,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders exte
   matchingMode?: string;
   /**
    * @remarks
-   * The header key to be matched.
+   * The key of the header to match.
    * 
    * @example
    * x-request-id
@@ -634,7 +637,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders exte
 export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestTLSMatchAttributes extends $dara.Model {
   /**
    * @remarks
-   * The Server Name Indication (SNI) values to be matched.
+   * The list of Server Name Indication (SNI) values.
    */
   SNIHosts?: string[];
   /**
@@ -674,7 +677,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestTLSMatchAttr
 export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI extends $dara.Model {
   /**
    * @remarks
-   * The content to be matched.
+   * The content to match.
    * 
    * @example
    * /ratings/v2/
@@ -684,9 +687,11 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI extends 
    * @remarks
    * The matching mode for the routing rule. Valid values:
    * 
-   * *   `exact`: exact match
-   * *   `prefix`: match by prefix
-   * *   `regex`: match by regular expression
+   * - `exact`: exact match.
+   * 
+   * - `prefix`: prefix match.
+   * 
+   * - `regex`: regular expression match.
    * 
    * @example
    * prefix
@@ -718,22 +723,22 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI extends 
 export class UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The request headers to be matched.
+   * The list of request headers to match.
    */
   headers?: UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestHeaders[];
   /**
    * @remarks
-   * The ports.
+   * The list of ports.
    */
   ports?: number[];
   /**
    * @remarks
-   * The matching rule for Transport Layer Security (TLS) traffic.
+   * The list of Transport Layer Security (TLS) connection matching attributes.
    */
   TLSMatchAttributes?: UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestTLSMatchAttributes[];
   /**
    * @remarks
-   * The matching rule for URIs.
+   * The URI matching rules.
    */
   URI?: UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequestURI;
   static names(): { [key: string]: string } {
@@ -808,7 +813,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestina
 export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestination extends $dara.Model {
   /**
    * @remarks
-   * The name of the service defined in the service registry.
+   * The name of the service in the registry.
    * 
    * @example
    * reviews
@@ -818,12 +823,12 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestina
    * @remarks
    * The port of the destination service.
    * 
-   * >  If the destination service of the route has only one port, this field can be left empty. If the destination service has multiple ports, you must specify the port number.
+   * > You do not need to specify this parameter if the destination service has only one port. If the destination service has multiple ports, you must specify a port number.
    */
   port?: UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestinationPort;
   /**
    * @remarks
-   * The name of the service subset.
+   * The name of the subset of the service.
    * 
    * @example
    * v1
@@ -860,7 +865,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestina
 export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinations extends $dara.Model {
   /**
    * @remarks
-   * The unique endpoint of the destination service to which the specified requests are sent.
+   * The destination that uniquely identifies the service instance to which requests or connections are forwarded.
    */
   destination?: UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinationsDestination;
   /**
@@ -900,17 +905,17 @@ export class UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinations extend
 export class UpdateIstioGatewayRoutesRequestGatewayRoute extends $dara.Model {
   /**
    * @remarks
-   * The list of requested domain names.
+   * The list of domain names for the request.
    */
   domains?: string[];
   /**
    * @remarks
-   * The advanced settings for routing HTTP traffic.
+   * The advanced settings for HTTP routing.
    */
   HTTPAdvancedOptions?: UpdateIstioGatewayRoutesRequestGatewayRouteHTTPAdvancedOptions;
   /**
    * @remarks
-   * The matching rules for traffic routing.
+   * The route matching rules.
    */
   matchRequest?: UpdateIstioGatewayRoutesRequestGatewayRouteMatchRequest;
   /**
@@ -923,7 +928,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRoute extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The original YAML file of the virtual service that is serialized in a JSON string.
+   * The raw YAML of the virtual service, which is serialized into a JSON string.
    * 
    * @example
    * {}
@@ -931,12 +936,12 @@ export class UpdateIstioGatewayRoutesRequestGatewayRoute extends $dara.Model {
   rawVSRoute?: any;
   /**
    * @remarks
-   * The endpoints of destination services for Layer 4 weighted routing.
+   * The list of weighted destinations for the Layer 4 routing rule.
    */
   routeDestinations?: UpdateIstioGatewayRoutesRequestGatewayRouteRouteDestinations[];
   /**
    * @remarks
-   * The name of the routing rule.
+   * The name of the route.
    * 
    * @example
    * reviews-v2-routes
@@ -944,7 +949,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRoute extends $dara.Model {
   routeName?: string;
   /**
    * @remarks
-   * The type of the traffic to be routed. Valid values: `HTTP`, `TLS`, and `TCP`.
+   * The route type. Valid values: `HTTP`, `TLS`, and `TCP`.
    * 
    * @example
    * HTTP
@@ -1000,7 +1005,7 @@ export class UpdateIstioGatewayRoutesRequestGatewayRoute extends $dara.Model {
 export class UpdateIstioGatewayRoutesRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the routing rule.
+   * The description of the route.
    * 
    * @example
    * demo route
@@ -1008,7 +1013,7 @@ export class UpdateIstioGatewayRoutesRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The information about the routing rule to be updated for the ASM gateway.
+   * The information about the gateway route.
    */
   gatewayRoute?: UpdateIstioGatewayRoutesRequestGatewayRoute;
   /**
@@ -1021,7 +1026,7 @@ export class UpdateIstioGatewayRoutesRequest extends $dara.Model {
   istioGatewayName?: string;
   /**
    * @remarks
-   * The priority of the routing rule. The value of this parameter is an integer. A smaller value indicates a higher priority.
+   * The route priority. The value is an integer. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -1029,7 +1034,7 @@ export class UpdateIstioGatewayRoutesRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the ASM instance.
    * 
    * This parameter is required.
    * 
@@ -1039,11 +1044,13 @@ export class UpdateIstioGatewayRoutesRequest extends $dara.Model {
   serviceMeshId?: string;
   /**
    * @remarks
-   * The status of the routing rule. Valid values:
+   * The status of the gateway route. Valid values:
    * 
-   * *   `0`: The routing rule is valid.
-   * *   `1`: The routing rule is invalid.
-   * *   `2`: An error occurs during the creation or update of the routing rule.
+   * - `0`: The gateway route is in service.
+   * 
+   * - `1`: The gateway route is unpublished.
+   * 
+   * - `2`: An error occurred when the gateway route was created or updated.
    * 
    * @example
    * 1

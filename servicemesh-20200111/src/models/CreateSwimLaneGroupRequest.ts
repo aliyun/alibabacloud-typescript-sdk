@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSwimLaneGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swimlane group.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateSwimLaneGroupRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The name of the ingress gateway.
+   * The name of the ASM gateway used for traffic routing. A gateway rule that has the same name as the ASM gateway is required. For ASM instances of v1.17.2.28 or later, you can specify the name of a gateway rule. The gateway rule does not need to have the same name as the ASM gateway.
    * 
    * This parameter is required.
    * 
@@ -24,13 +24,16 @@ export class CreateSwimLaneGroupRequest extends $dara.Model {
    */
   ingressGatewayName?: string;
   /**
+   * @remarks
+   * The namespace of the gateway rule used to route traffic for the swimlane group. This parameter is available for ASM instances of v1.17.2.28 or later.
+   * 
    * @example
    * istio-system
    */
   ingressGatewayNamespace?: string;
   /**
    * @remarks
-   * The type of the gateway for ingress traffic. Only ASM ingress gateways are supported.
+   * The type of Ingress traffic. Only ASM gateways are supported.
    * 
    * This parameter is required.
    * 
@@ -40,7 +43,7 @@ export class CreateSwimLaneGroupRequest extends $dara.Model {
   ingressType?: string;
   /**
    * @remarks
-   * Specifies whether the permissive mode is enabled for the lane group to be created.
+   * Specifies whether to create the swimlane in loose mode.
    * 
    * @example
    * false
@@ -48,7 +51,7 @@ export class CreateSwimLaneGroupRequest extends $dara.Model {
   isPermissive?: boolean;
   /**
    * @remarks
-   * The request routing header of the lane group if you plan to create a lane group in permissive mode. This parameter must be specified when IsPermissive is set to true.
+   * The request header for routing traffic in a loose-mode swimlane group. This parameter is required if IsPermissive is set to true.
    * 
    * @example
    * x-asm-prefer-tag
@@ -56,27 +59,27 @@ export class CreateSwimLaneGroupRequest extends $dara.Model {
   routeHeader?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud Service Mesh (ASM) instance.
+   * The ID of the Service Mesh (ASM) instance.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * A list of services associated with the lane group. The value is a JSON array. The format of a service is `$Cluster name/$Cluster ID/$Namespace/$Service name`.
+   * The services to associate with the swimlane group. The value must be a JSON array. The format for a single service is `$ClusterName/$ClusterID/$Namespace/$ServiceName`.
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka\\",\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb\\",\\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc\\"]
+   * [\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mocka\",\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockb\",\"sh01/c089443ea9e50403fa4f0a6237d11e0a9/default/mockc\"]
    */
   servicesList?: string;
   /**
    * @remarks
-   * The end-to-end (E2E) pass-through request header of the lane group if you plan to create a lane group in permissive mode. This parameter must be specified when IsPermissive is set to true.
+   * The request header for passing through requests in a loose-mode swimlane group. This parameter is required if IsPermissive is set to true.
    * 
    * @example
    * my-request-id

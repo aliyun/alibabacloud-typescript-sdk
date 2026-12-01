@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterPrometheusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The public endpoint of the Prometheus service that is used to monitor a cluster in the ASM instance.
+   * The public endpoint of Prometheus.
    * 
    * @example
    * p.com

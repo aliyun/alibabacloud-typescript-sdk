@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCensResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of Kubernetes clusters that are added to the same ASM instance but are in different VPCs and are not connected by using a Cloud Enterprise Network (CEN) instance.
+   * A list of Kubernetes clusters that are added to the same service mesh but are in different VPCs and are not connected through Cloud Enterprise Network (CEN).
    */
   clusters?: string[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * BD65C0AD-D3C6-48D3-8D93-38D2015C****

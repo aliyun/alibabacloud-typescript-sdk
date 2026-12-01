@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeReusableSlbResponseBodyReusableSlbList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SLB instance.
+   * The ID of the load balancer instance.
    * 
    * @example
    * lb-bp17xygzsxth0bwlz****
@@ -13,10 +13,10 @@ export class DescribeReusableSlbResponseBodyReusableSlbList extends $dara.Model 
   loadBalancerId?: string;
   /**
    * @remarks
-   * The name of the SLB instance.
+   * The name of the load balancer instance.
    * 
    * @example
-   * ad6044b015ac54484a20c47241175bb3
+   * ad6044b015ac54484a20c4724117****
    */
   loadBalancerName?: string;
   static names(): { [key: string]: string } {
@@ -53,7 +53,7 @@ export class DescribeReusableSlbResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of SLB instances that can be reused.
+   * The list of reusable load balancer instances.
    */
   reusableSlbList?: DescribeReusableSlbResponseBodyReusableSlbList[];
   static names(): { [key: string]: string } {

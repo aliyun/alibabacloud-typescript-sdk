@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSwimLaneDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the lane group.
+   * The name of the swimlane group.
    * 
    * @example
    * test
@@ -13,17 +13,17 @@ export class GetSwimLaneDetailRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The ID of the Service Mesh (ASM) instance.
+   * The service mesh ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * c1234567890abcdef1234567890abcdef
    */
   serviceMeshId?: string;
   /**
    * @remarks
-   * The name of the lane.
+   * The name of the swimlane.
    * 
    * @example
    * s1

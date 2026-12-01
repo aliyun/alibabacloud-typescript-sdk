@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterPrometheusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster on the data plane.
+   * The ID of the data plane cluster.
    * 
    * @example
    * ce3c25e247da24f3aab9b7edfae83****
@@ -13,7 +13,7 @@ export class DescribeClusterPrometheusRequest extends $dara.Model {
   k8sClusterId?: string;
   /**
    * @remarks
-   * The ID of the region where the cluster on the data plane resides.
+   * The region ID of the data plane cluster.
    * 
    * @example
    * cn-hangzhou
@@ -21,7 +21,7 @@ export class DescribeClusterPrometheusRequest extends $dara.Model {
   k8sClusterRegionId?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The ID of the Service Mesh instance.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****

@@ -8,7 +8,7 @@ export class GetCaCertResponseBody extends $dara.Model {
    * The Base64-encoded content of the CA certificate.
    * 
    * @example
-   * -----BEGIN CERTIFICATE-----\\nMIIFszCCA5ugAwIBAgIDM/1OMA0GCSqGSIb3DQEBCwUAME427zhT4HDLcCEW****-----END CERTIFICATE-----\\n
+   * -----BEGIN CERTIFICATE-----\nMIIFszCCA5ugAwIBAgIDM/1OMA0GCSqGSIb3DQEBCwUAME427zhT4HDLcCEW****-----END CERTIFICATE-----\n
    */
   caCert?: string;
   /**

@@ -6,6 +6,9 @@ export class DescribeCrTemplatesResponseBodyTemplates extends $dara.Model {
   /**
    * @remarks
    * The Chinese name of the YAML template.
+   * 
+   * @example
+   * HTTP基础路由
    */
   chineseName?: string;
   /**
@@ -18,10 +21,10 @@ export class DescribeCrTemplatesResponseBodyTemplates extends $dara.Model {
   englishName?: string;
   /**
    * @remarks
-   * The content in the YAML template.
+   * The content of the YAML template.
    * 
    * @example
-   * apiVersion: networking.istio.io/v1beta1\\nkind: VirtualService\\nmetadata:\\n  name: reviews-route # Name for this VirtualService.\\nspec:\\n  hosts:\\n  - reviews.prod.svc.cluster.local # Service that this VirtualSerivce belongs to. \\n  http:\\n  - name: \\"reviews-route\\" # Name for the route.\\n    route:\\n    - destination: # Uniquely identifies the instances of a service to which all traffic should be forwarded to.\\n        host: reviews.prod.svc.cluster.local # The name of a service from the service registry or ServiceEntry.\\n        port:\\n          number: 8080"
+   * apiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: reviews-route # Name for this VirtualService.\nspec:\n  hosts:\n  - reviews.prod.svc.cluster.local # Service that this VirtualSerivce belongs to. \n  http:\n  - name: \"reviews-route\" # Name for the route.\n    route:\n    - destination: # Uniquely identifies the instances of a service to which all traffic should be forwarded to.\n        host: reviews.prod.svc.cluster.local # The name of a service from the service registry or ServiceEntry.\n        port:\n          number: 8080"
    */
   yaml?: string;
   static names(): { [key: string]: string } {
@@ -60,7 +63,7 @@ export class DescribeCrTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The common YAML templates for the specified type of Istio resource.
+   * The common YAML templates for the specified Istio resource type.
    */
   templates?: DescribeCrTemplatesResponseBodyTemplates[];
   static names(): { [key: string]: string } {

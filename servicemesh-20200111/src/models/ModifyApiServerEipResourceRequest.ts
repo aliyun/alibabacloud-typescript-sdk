@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyApiServerEipResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the EIP.
+   * The ID of the EIP instance.
    * 
    * @example
    * eip-bp1adu9jegmxnaoq****
@@ -15,8 +15,9 @@ export class ModifyApiServerEipResourceRequest extends $dara.Model {
    * @remarks
    * The type of the operation. Valid values:
    * 
-   * *   `UnBindEip`: disassociates an EIP from the API server.
-   * *   `BindEip`: associates an EIP with the API server.
+   * - `UnBindEip`: Detaches an EIP.
+   * 
+   * - `BindEip`: Attaches an EIP.
    * 
    * @example
    * BindEip
@@ -24,7 +25,7 @@ export class ModifyApiServerEipResourceRequest extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud Service Mesh (ASM) instance.
+   * The ID of the ASM instance.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****

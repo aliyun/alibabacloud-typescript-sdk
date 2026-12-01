@@ -21,7 +21,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   clusterId?: string;
   /**
    * @remarks
-   * The cluster type.
+   * The type of the cluster.
    * 
    * @example
    * Ask
@@ -37,7 +37,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   creationTime?: string;
   /**
    * @remarks
-   * The error message about the cluster.
+   * The error message returned if the cluster is in an abnormal state.
    * 
    * @example
    * fail
@@ -45,13 +45,17 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   errorMessage?: string;
   /**
    * @remarks
-   * Indicates that the cluster is available or the reason why the cluster cannot be added to the ASM instance. Valid values:
+   * The reason why the data plane cluster cannot be added to the ASM instance. Valid values:
    * 
-   * *   `0`: The cluster can be added to the ASM instance.
-   * *   `1`: The cluster cannot be added to the ASM instance because you do not have administrator permissions on the cluster.
-   * *   `2`: The cluster cannot be added to the ASM instance because the cluster and the ASM instance reside in different VPCs between which no private connections are built.
-   * *   `3`: The CIDR block of the cluster conflicts with that of the ASM instance.
-   * *   `4`: The cluster has a namespace that is named istio-system.
+   * - `0`: The cluster is normal and can be added.
+   * 
+   * - `1`: You do not have the administrative permissions on the cluster.
+   * 
+   * - `2`: The cluster and the service mesh are in different VPCs, and no Cloud Enterprise Network (CEN) instance is used to connect them.
+   * 
+   * - `3`: The CIDR block of the cluster conflicts with that of the service mesh.
+   * 
+   * - `4`: The cluster has a namespace named istio-system.
    * 
    * @example
    * 0
@@ -59,30 +63,36 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   forbiddenFlag?: number;
   /**
    * @remarks
-   * The reason why the cluster on the data plane cannot be added to the ASM instance. The value is a JSON string in the following format:
+   * The detailed reason why the data plane cluster cannot be added to the ASM instance. The value is a JSON string in the following format:
    * 
-   *     [
-   *       {
-   *         "cluster": "cdd55bd6e054b4c6ca18ec02614******",
-   *         "object": "Pod",
-   *         "cidr": "172.16.0.0/24"
-   *       },
-   *       {
-   *         "cluster": "cfa37fdf7cb1641e1976f8293ac******",
-   *         "object": "Pod",
-   *         "cidr": "172.16.0.0/24"
-   *       }
-   *     ]
+   * ```
+   * [
+   *   {
+   *     "cluster": "cdd55bd6e054b4c6ca18ec02614******",
+   *     "object": "Pod",
+   *     "cidr": "172.16.0.0/24"
+   *   },
+   *   {
+   *     "cluster": "cfa37fdf7cb1641e1976f8293ac******",
+   *     "object": "Pod",
+   *     "cidr": "172.16.0.0/24"
+   *   }
+   * ]
+   * ```
    * 
-   * In the preceding example, the CIDR block `172.16.0.0/24` of the pod in the `cdd55bd6e054b4c6ca18ec02614******` cluster conflicts with the CIDR block `172.16.0.0/24` of the pod in the `cfa37fdf7cb1641e1976f8293ac******` cluster.
+   * The preceding example indicates that the pod CIDR block `172.16.0.0/24` of the cluster `cdd55bd6e054b4c6ca18ec02614******` conflicts with the pod CIDR block `172.16.0.0/24` of the cluster `cfa37fdf7cb1641e1976f8293ac******`.
    * 
-   * Valid values of the `object` parameter:
+   * Valid values of `object`:
    * 
-   * *   `Pod`
-   * *   `Service`
-   * *   `VSwitch`
-   * *   `VPC`
-   * *   `VPC CIDR`
+   * - `Pod`
+   * 
+   * - `Service`
+   * 
+   * - `VSwitch`
+   * 
+   * - `VPC`
+   * 
+   * - `VPC CIDR`
    * 
    * @example
    * [{"cluster":"cdd55bd6e054b4c6ca18ec02614******", "object":"Pod", "cidr":"172.16.0.0/24"},{"cluster":"cfa37fdf7cb1641e1976f8293ac******", "object":"Pod", "cidr":"172.16.0.0/24"}]
@@ -98,7 +108,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   name?: string;
   /**
    * @remarks
-   * The ID of the region in which the cluster resides.
+   * The ID of the region where the cluster resides.
    * 
    * @example
    * cn-hangzhou
@@ -106,7 +116,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   regionId?: string;
   /**
    * @remarks
-   * The ASM instance ID.
+   * The service mesh ID.
    * 
    * @example
    * cb8963379255149cb98c8686f274x****
@@ -114,7 +124,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   serviceMeshId?: string;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-bp197668l6iupljy****
@@ -122,13 +132,17 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   sgId?: string;
   /**
    * @remarks
-   * The state of the cluster. Valid values:
+   * The status of the cluster. Valid values:
    * 
-   * *   `running`: The cluster is running.
-   * *   `starting`: The cluster is starting.
-   * *   `stopping`: The cluster is being stopped.
-   * *   `stopped`: The cluster is stopped.
-   * *   `failed`: The cluster fails to be run.
+   * - `running`: The cluster is running.
+   * 
+   * - `starting `: The cluster is being started.
+   * 
+   * - `stopping `: The cluster is being stopped.
+   * 
+   * - `stopped`: The cluster is stopped.
+   * 
+   * - `failed`: The cluster is in the failed state.
    * 
    * @example
    * running
@@ -152,7 +166,7 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
   version?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC).
+   * The virtual private cloud (VPC) ID.
    * 
    * @example
    * vpc-8vbrwmt95b4zf6wf7****
@@ -210,12 +224,12 @@ export class DescribeServiceMeshClustersResponseBodyClusters extends $dara.Model
 export class DescribeServiceMeshClustersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried clusters.
+   * A list of clusters.
    */
   clusters?: DescribeServiceMeshClustersResponseBodyClusters[];
   /**
    * @remarks
-   * The total number of ACK clusters in the current Region.
+   * The total number of container service clusters in the current region.
    * 
    * @example
    * 5

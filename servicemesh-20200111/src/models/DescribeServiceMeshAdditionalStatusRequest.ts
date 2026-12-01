@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeServiceMeshAdditionalStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The check mode of the ASM instance. Valid values:
+   * The check mode of the service mesh. Valid values:
    * 
-   * *   `normal`: checks the Server Load Balancer (SLB) instances created for exposing the API server and Istio Pilot, audit logs, and installation of Logtail for clusters on the data plane.
-   * *   `full`: checks control plane logs, access logs, security groups, and the elastic IP addresses (EIPs) of the API server in addition to the check items in normal mode.
+   * - `normal`: Checks the status of only the API Server load balancing, Pilot load balancing, audit logs, and Logtail installation on the data plane.
+   * 
+   * - full: Checks the items in `normal` mode and the status of control plane logs, access logs, the service mesh security group, and the API Server EIP.
    * 
    * @example
    * full

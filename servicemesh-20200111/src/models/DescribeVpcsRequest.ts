@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpcsRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID.
+   * Region ID
    * 
    * This parameter is required.
    * 

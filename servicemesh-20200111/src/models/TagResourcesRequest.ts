@@ -5,15 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag keys.
+   * The tag key.
    * 
-   * The following limits apply:
+   * Constraints:
    * 
-   * *   The key of tag N cannot be an empty string.
-   * *   Valid values of N: 1 to 20.
-   * *   The tag key can be up to 128 characters in length.
-   * *   The tag key cannot start with `aliyun` or `acs:`.
-   * *   The tag key cannot contain `http://` or `https://`.
+   * - The tag key cannot be an empty string.
+   * 
+   * - The tag key can be up to 128 characters in length.
+   * 
+   * - The tag key cannot start with `aliyun` or `acs:`.
+   * 
+   * - The tag key cannot contain `http://` or `https://`.
+   * 
+   * - Must not contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -23,14 +27,17 @@ export class TagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag values.
+   * The tag value.
    * 
-   * The following limits apply:
+   * Constraints:
    * 
-   * *   The value of tag N cannot be an empty string.
-   * *   Valid values of N: 1 to 20.
-   * *   The tag value can be up to 128 characters in length.
-   * *   The tag value cannot contain `http://` or `https://`.
+   * - The tag value cannot be an empty string.
+   * 
+   * - The tag value can be up to 128 characters in length.
+   * 
+   * - The tag value cannot contain `http://` or `https://`.
+   * 
+   * - Cannot contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -64,7 +71,7 @@ export class TagResourcesRequestTag extends $dara.Model {
 export class TagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID of the Service Mesh (ASM) instance.
+   * The ID of the region where the Service Mesh instance is located.
    * 
    * This parameter is required.
    * 
@@ -74,14 +81,14 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the ASM instances.
+   * A list of mesh instance IDs.
    * 
    * This parameter is required.
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The resource type. Set the value to `servicemesh`.
+   * A required parameter. Set the value to `servicemesh`.
    * 
    * This parameter is required.
    * 
@@ -91,7 +98,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    * 
    * This parameter is required.
    */

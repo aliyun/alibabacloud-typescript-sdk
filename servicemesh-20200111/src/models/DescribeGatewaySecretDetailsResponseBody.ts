@@ -29,8 +29,9 @@ export class DescribeGatewaySecretDetailsResponseBodyGatewaySecretDetails extend
   issueTime?: string;
   /**
    * @remarks
-   * *   An error message is returned if the status of the gateway is abnormal. Examples: `tls.crt not exist`, `tls.key not exist`, and `secret type must be kubernetes.io/tls`.
-   * *   An empty value is returned if the status of the gateway is normal.
+   * - If the gateway is abnormal, this parameter provides the cause of the error, such as `tls.crt not exist`, `tls.key not exist`, or `secret type must be kubernetes.io/tls`.
+   * 
+   * - If the gateway is Normal, this parameter is empty.
    * 
    * @example
    * tls.crt not exist
@@ -38,7 +39,7 @@ export class DescribeGatewaySecretDetailsResponseBodyGatewaySecretDetails extend
   message?: string;
   /**
    * @remarks
-   * The Server Name Indication (SNI) value.
+   * The Server Name Indication (SNI).
    * 
    * @example
    * demo.com
@@ -56,8 +57,9 @@ export class DescribeGatewaySecretDetailsResponseBodyGatewaySecretDetails extend
    * @remarks
    * The status of the certificate. Valid values:
    * 
-   * *   `normal`
-   * *   `abnormal`
+   * - `normal`: The gateway is Normal.
+   * 
+   * - `abnormal`: The gateway is abnormal.
    * 
    * @example
    * normal
@@ -99,7 +101,7 @@ export class DescribeGatewaySecretDetailsResponseBodyGatewaySecretDetails extend
 export class DescribeGatewaySecretDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about the secret of the ASM gateway.
+   * A list of the details of gateway certificates and keys.
    */
   gatewaySecretDetails?: DescribeGatewaySecretDetailsResponseBodyGatewaySecretDetails[];
   /**

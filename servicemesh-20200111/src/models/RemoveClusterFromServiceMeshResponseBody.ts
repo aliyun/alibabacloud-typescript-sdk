@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveClusterFromServiceMeshResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The status code.
    * 
    * @example
    * 200
