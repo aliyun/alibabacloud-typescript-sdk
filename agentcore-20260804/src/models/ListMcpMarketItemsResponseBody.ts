@@ -23,6 +23,9 @@ export class ListMcpMarketItemsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The display metadata of the template.
+   * 
+   * @example
+   * {"featured":true,"badge":"Officially Recommended","tags":["Knowledge Base","RAG"]}
    */
   displayMetadata?: { [key: string]: any };
   /**
@@ -88,7 +91,7 @@ export class ListMcpMarketItemsResponseBodyItems extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The usage instructions for the MCP marketplace template.
+   * The readme of the MCP marketplace template.
    * 
    * @example
    * # Knowledge\nKnowledge base query service
@@ -96,7 +99,7 @@ export class ListMcpMarketItemsResponseBodyItems extends $dara.Model {
   readme?: string;
   /**
    * @remarks
-   * The template schema version.
+   * The schema version of the template.
    * 
    * @example
    * 1.0
@@ -104,7 +107,7 @@ export class ListMcpMarketItemsResponseBodyItems extends $dara.Model {
   schemaVersion?: string;
   /**
    * @remarks
-   * The template input schema, represented as a JSON Schema string.
+   * The input schema of the template, represented as a JSON Schema string.
    * 
    * @example
    * {"type":"object","properties":{"addresses":{"type":"array","items":{"type":"string"}}}}
@@ -112,7 +115,7 @@ export class ListMcpMarketItemsResponseBodyItems extends $dara.Model {
   templateInputSchema?: string;
   /**
    * @remarks
-   * The MCP marketplace template version.
+   * The version of the MCP marketplace template.
    * 
    * @example
    * 1.0.0
@@ -197,7 +200,7 @@ export class ListMcpMarketItemsResponseBody extends $dara.Model {
   items?: ListMcpMarketItemsResponseBodyItems[];
   /**
    * @remarks
-   * The maximum number of records to return for this query.
+   * The maximum number of records to return in this query.
    * 
    * @example
    * 20
@@ -234,7 +237,7 @@ export class ListMcpMarketItemsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records that meet the conditions.
+   * The total number of records that match the conditions.
    * 
    * @example
    * 12

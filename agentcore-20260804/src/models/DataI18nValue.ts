@@ -16,15 +16,15 @@ export class DataI18nValue extends $dara.Model {
    * The name of the MCP marketplace template in the language.
    * 
    * @example
-   * Knowledge base
+   * Knowledge Base
    */
   name?: string;
   /**
    * @remarks
-   * The instructions for the MCP marketplace template in the language.
+   * The usage instructions for the MCP marketplace template in the language.
    * 
    * @example
-   * # Knowledge base\nKnowledge base query service
+   * # Knowledge Base\nKnowledge base query service
    */
   readme?: string;
   static names(): { [key: string]: string } {

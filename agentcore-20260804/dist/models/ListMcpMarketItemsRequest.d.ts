@@ -10,7 +10,7 @@ export declare class ListMcpMarketItemsRequest extends $dara.Model {
     keyword?: string;
     /**
      * @remarks
-     * The maximum number of records to return for this query.
+     * The maximum number of records to return in this query.
      *
      * @example
      * 20

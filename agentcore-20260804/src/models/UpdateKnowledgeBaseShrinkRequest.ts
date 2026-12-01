@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeBaseShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Provide at least one field to be updated. Unprovided fields remain unchanged. You can pass an empty string for the description field to clear the description, or omit it to keep the description unchanged.
+   * The request body for updating a knowledge base. You must provide at least one field to update. Fields that are not provided remain unchanged. You can pass an empty string for the description field to clear the description. If the description field is omitted, it is not modified.
    * 
    * This parameter is required.
    */
   bodyShrink?: string;
   /**
    * @remarks
-   * Optional. For retries on the same knowledge base with the same client token and identical update content, the accepted result is returned without further modifications. If the content differs, an IdempotencyConflict error is returned.
+   * Optional. The client token for idempotency. If a retry is performed on the same knowledge base with the same client token and the same update content, the accepted result is returned without further modifications. If the content is different, an IdempotencyConflict error is returned.
    * 
    * @example
    * kb-update-001

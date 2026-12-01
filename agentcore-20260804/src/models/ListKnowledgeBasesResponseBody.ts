@@ -45,7 +45,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRule
 export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend based on the strategy.
+   * This parameter is required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. It is ignored for other strategies and verified by the backend based on the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   headingLevel?: number;
   /**
    * @remarks
-   * The maximum chunk size, ranging from 1 to 6,000 characters. It follows the character length metric of EB and is not the token count. If omitted, the server-side default value is used.
+   * Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the number of tokens. If this parameter is omitted, the server-side default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   maxChunkSize?: number;
   /**
    * @remarks
-   * The overlap size in characters. It takes effect only when the strategy is BY_LENGTH. Default value: 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend based on the strategy.
+   * This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters. Default value: 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. It is ignored for other strategies and verified by the backend based on the strategy.
    * 
    * @example
    * 40
@@ -69,12 +69,12 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   overlapSize?: number;
   /**
    * @remarks
-   * The text preprocessing rules applied before splitting.
+   * The text preprocessing rules before splitting.
    */
   preprocessRules?: ListKnowledgeBasesResponseBodyItemsChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+   * This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. It is ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
   separator?: string;
   /**
    * @remarks
-   * The saved chunking strategy. Valid values: AUTO (automatic chunking) and BY_SEPARATOR (separator-based chunking). BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
+   * The saved chunking strategy. AUTO indicates automatic chunking. BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
    * 
    * This parameter is required.
    * 
@@ -127,7 +127,7 @@ export class ListKnowledgeBasesResponseBodyItemsChunkConfiguration extends $dara
 export class ListKnowledgeBasesResponseBodyItemsLastError extends $dara.Model {
   /**
    * @remarks
-   * The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.
+   * The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.
    * 
    * @example
    * ProcessingFailed
@@ -135,7 +135,7 @@ export class ListKnowledgeBasesResponseBodyItemsLastError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The desensitized error summary that can be displayed to users.
+   * The redacted error summary that can be displayed to users.
    * 
    * @example
    * File parsing failed
@@ -167,7 +167,7 @@ export class ListKnowledgeBasesResponseBodyItemsLastError extends $dara.Model {
 export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Model {
   /**
    * @remarks
-   * The name of the metadata field for the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system control fields.
+   * The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and must not use reserved system control fields.
    * 
    * This parameter is required.
    * 
@@ -177,7 +177,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
+   * The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.
    * 
    * This parameter is required.
    * 
@@ -187,7 +187,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.
+   * The fixed value or system variable name. The following variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this API operation. The variable names are retained for EB compatibility.
    * 
    * @example
    * engineering
@@ -195,7 +195,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
   value?: string;
   /**
    * @remarks
-   * The value mode. CONSTANT indicates a constant: a fixed value is used if the value is not empty, and the value is assigned during upload if not configured. SYSTEM_VARIABLE indicates a system-generated value that cannot be overwritten by customers. The mode cannot be modified after the schema is created.
+   * CONSTANT indicates a constant: if the value is not empty, a fixed value is used. If no value is configured, it is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and must not be overwritten by the customer. The schema cannot be modified after creation.
    * 
    * This parameter is required.
    * 
@@ -233,7 +233,7 @@ export class ListKnowledgeBasesResponseBodyItemsMetadataSchema extends $dara.Mod
 export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The retrieve mode. Valid values: KEYWORD (keyword retrieve), VECTOR (vector retrieve), and HYBRID (hybrid retrieve). The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+   * KEYWORD indicates keyword retrieval. VECTOR indicates vector retrieval. HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used to retrieve results.
    * 
    * @example
    * HYBRID
@@ -241,7 +241,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   mode?: string;
   /**
    * @remarks
-   * The ranking algorithm. Valid values: RRF (reciprocal rank fusion) and WEIGHTED (weighted normalization fusion). It takes effect only in HYBRID mode. Default value: RRF.
+   * RRF indicates reciprocal rank fusion. WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the mode is HYBRID. Default value: RRF.
    * 
    * @example
    * RRF
@@ -249,7 +249,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rankAlgorithm?: string;
   /**
    * @remarks
-   * Specifies whether reranking is enabled by default. It applies to all three search modes. An explicit specification in the request overrides this configuration. If neither is configured, the value is false.
+   * This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the value is false.
    * 
    * @example
    * false
@@ -257,7 +257,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rerankEnabled?: boolean;
   /**
    * @remarks
-   * Specifies the rerank model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
+   * Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
    * 
    * @example
    * qwen3-rerank
@@ -273,7 +273,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
   rrfK?: number;
   /**
    * @remarks
-   * The maximum number of results to return. Maximum value: 100. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.
+   * A maximum of 100 results can be returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.
    * 
    * @example
    * 20
@@ -323,7 +323,7 @@ export class ListKnowledgeBasesResponseBodyItemsSearchConfiguration extends $dar
 export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The valid configuration with parsed default values. It only affects subsequently uploaded or explicitly reprocessed assets.
+   * The valid configuration with default values resolved. It only affects subsequently uploaded or explicitly reprocessed assets.
    */
   chunkConfiguration?: ListKnowledgeBasesResponseBodyItemsChunkConfiguration;
   /**
@@ -355,7 +355,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   embeddingDimension?: number;
   /**
    * @remarks
-   * The effective model name. It cannot be modified after creation. Default value: text-embedding-v4.
+   * The name of the effective model. It cannot be modified after creation. Default value: text-embedding-v4.
    * 
    * @example
    * text-embedding-v4
@@ -363,7 +363,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   embeddingModel?: string;
   /**
    * @remarks
-   * The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
+   * The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three IDs simultaneously. Access based solely on the knowledge base ID is not allowed.
    * 
    * @example
    * kb-001
@@ -371,7 +371,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The desensitized error summary when a lifecycle operation fails.
+   * The redacted error summary for failed lifecycle operations.
    * 
    * **if can be null:**
    * true
@@ -379,7 +379,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   lastError?: ListKnowledgeBasesResponseBodyItemsLastError;
   /**
    * @remarks
-   * The metadata schema. It is determined upon creation and cannot be modified afterward. It includes constant or system variable configurations.
+   * The metadata schema is determined during creation and cannot be modified afterward. It includes constant or system variable configurations.
    */
   metadataSchema?: ListKnowledgeBasesResponseBodyItemsMetadataSchema[];
   /**
@@ -392,7 +392,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The region where the knowledge base is located. It is consistent with the workspace to which it belongs and is maintained by the server.
+   * The region where the knowledge base is located. This is consistent with the associated workspace and is maintained by the server.
    * 
    * @example
    * cn-hangzhou
@@ -400,12 +400,12 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The valid search configuration with parsed platform default values. It can be overridden by a single search request.
+   * The valid search configuration with platform default values resolved. It can be overridden by a single search request.
    */
   searchConfiguration?: ListKnowledgeBasesResponseBodyItemsSearchConfiguration;
   /**
    * @remarks
-   * The lifecycle status. You can query the creation progress by using GetKnowledgeBase and ListKnowledgeBases. Valid values: Creating (creation in progress), Active (creation successful), and CreateFailed (creation failed). A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the backend continues cleanup. For the cause of a creation failure, refer to lastError.
+   * You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.
    * 
    * @example
    * Active
@@ -413,7 +413,7 @@ export class ListKnowledgeBasesResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified values or modifications are not accepted.
+   * The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the knowledge base belongs. Client-specified or modified values are not accepted.
    * 
    * @example
    * 1234567890123456
@@ -528,7 +528,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The description of the data masking result.
+   * The description of the masking result.
    * 
    * @example
    * success
@@ -536,7 +536,7 @@ export class ListKnowledgeBasesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token used to retrieve the next page of results. Pass the nextToken value from the previous response as is to continue pagination. If the value is empty, no more results are available.
+   * The token used to continue pagination. Pass the nextToken value from the previous response. If the value is empty, pagination ends.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==

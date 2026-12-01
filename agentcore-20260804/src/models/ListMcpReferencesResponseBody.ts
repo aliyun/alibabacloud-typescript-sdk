@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMcpReferencesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * 引用对象名称。
+   * The name of the referenced object.
    * 
    * @example
    * my-virtual-mcp
@@ -13,7 +13,7 @@ export class ListMcpReferencesResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * 引用对象 ID。
+   * The ID of the referenced object.
    * 
    * @example
    * mcp-server-virtual-1
@@ -21,7 +21,7 @@ export class ListMcpReferencesResponseBodyItems extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * 引用状态：ACTIVE、PENDING、REMOVING 或 UNKNOWN。
+   * The reference status. Valid values: ACTIVE, PENDING, REMOVING, or UNKNOWN.
    * 
    * @example
    * ACTIVE
@@ -29,7 +29,7 @@ export class ListMcpReferencesResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * 引用对象类型：VIRTUAL_MCP 或 AGENT。
+   * The object type. Valid values: VIRTUAL_MCP or AGENT.
    * 
    * @example
    * VIRTUAL_MCP
@@ -65,7 +65,7 @@ export class ListMcpReferencesResponseBodyItems extends $dara.Model {
 export class ListMcpReferencesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 业务状态码。
+   * The business status code.
    * 
    * @example
    * SUCCESS
@@ -73,7 +73,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * HTTP 状态码。
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -81,12 +81,12 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * 引用列表。
+   * The list of references.
    */
   items?: ListMcpReferencesResponseBodyItems[];
   /**
    * @remarks
-   * 单页数量。
+   * The maximum number of results per page.
    * 
    * @example
    * 20
@@ -94,7 +94,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * 响应消息。
+   * The response message.
    * 
    * @example
    * success
@@ -102,7 +102,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 下一页令牌。
+   * The token for the next page.
    * 
    * @example
    * next-token-123
@@ -110,7 +110,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * 请求 ID
+   * The request ID.
    * 
    * @example
    * request-123456
@@ -118,7 +118,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 请求是否成功。
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -126,7 +126,7 @@ export class ListMcpReferencesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * 引用总数。
+   * The total number of references.
    * 
    * @example
    * 2

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAssetShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * At least one of the following parameters must be provided: name, enabled, metadata, or chunkConfiguration.
+   * At least one of name, enabled, metadata, or chunkConfiguration must be provided.
    * 
    * This parameter is required.
    */

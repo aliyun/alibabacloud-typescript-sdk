@@ -6,6 +6,9 @@ export class RedraftSkillVersionShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The request body.
+   * 
+   * @example
+   * {}
    */
   bodyShrink?: string;
   static names(): { [key: string]: string } {

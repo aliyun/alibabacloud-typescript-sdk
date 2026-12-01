@@ -18,7 +18,7 @@ export declare class ItemsI18nValue extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The usage instructions for the MCP marketplace template in the specified language.
+     * The readme of the MCP marketplace template in the specified language.
      *
      * @example
      * # Knowledge Base\nKnowledge base query service

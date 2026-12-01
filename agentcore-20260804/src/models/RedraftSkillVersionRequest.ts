@@ -26,6 +26,9 @@ export class RedraftSkillVersionRequest extends $dara.Model {
   /**
    * @remarks
    * The request body.
+   * 
+   * @example
+   * {}
    */
   body?: RedraftSkillVersionRequestBody;
   static names(): { [key: string]: string } {

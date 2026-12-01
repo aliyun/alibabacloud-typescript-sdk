@@ -21,7 +21,7 @@ export class GetAssetDownloadUrlResponseBodyData extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The short-term presigned GET URL authorized only for downloading the published original object, using a unified OSS public endpoint. Long-term credentials are not returned, and the URL is not recorded in common logs.
+   * The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.
    * 
    * @example
    * https://example.com/tenants/1234567890123456/workspaces/ws-001/kb/kb-001/assets/asset-001/original/upload-001/source?signature=REDACTED

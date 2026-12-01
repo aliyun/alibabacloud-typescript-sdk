@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl extends $dara.Model {
     /**
      * @remarks
-     * The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+     * References an AgentCore credential when mode is set to CREDENTIAL.
      *
      * @example
      * credential-id
@@ -15,7 +15,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessC
     enabled?: boolean;
     /**
      * @remarks
-     * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication by using AgentCore credentials.
+     * ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
      *
      * @example
      * CREDENTIAL
@@ -40,7 +40,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentId
     authorizationEnabled?: boolean;
     /**
      * @remarks
-     * The ARN of the credential provider.
+     * The credential provider ARN.
      *
      * @example
      * acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
@@ -48,7 +48,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentId
     credentialProviderArn?: string;
     /**
      * @remarks
-     * The type of the credential provider.
+     * The credential provider type.
      *
      * @example
      * oauth2
@@ -56,7 +56,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentId
     credentialProviderType?: string;
     /**
      * @remarks
-     * Specifies whether to enable agent identity.
+     * Specifies whether to enable Agent Identity.
      */
     enabled?: boolean;
     static names(): {
@@ -86,7 +86,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeCon
     command?: string[];
     /**
      * @remarks
-     * The code package runtime. Valid values: python3.13, nodejs22, and java17.
+     * The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.
      *
      * @example
      * python3.13
@@ -106,7 +106,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeCon
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends $dara.Model {
     /**
      * @remarks
-     * 镜像仓库密码，由服务端加密保存，查询时不返回。更新时省略该字段保留已有密码。
+     * The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.
      *
      * @example
      * example-password
@@ -114,7 +114,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     password?: string;
     /**
      * @remarks
-     * 镜像仓库用户名
+     * The username for the image registry.
      *
      * @example
      * puller
@@ -134,7 +134,10 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends $dara.Model {
     /**
      * @remarks
-     * true 表示不校验镜像仓库 TLS 证书，默认 false
+     * Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:
+     * - true: Skips the verification.
+     * - false: Verifies the certificate.
+     * Default value: false.
      *
      * @example
      * false
@@ -142,7 +145,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     insecure?: boolean;
     /**
      * @remarks
-     * Base64 编码的镜像仓库根 CA 证书，用于校验自签证书
+     * The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.
      *
      * @example
      * LS0tLS1CRUdJTi...
@@ -162,7 +165,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig extends $dara.Model {
     /**
      * @remarks
-     * 拉取镜像使用的安全组 ID
+     * The ID of the security group used to pull images.
      *
      * @example
      * sg-example
@@ -170,7 +173,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     securityGroupId?: string;
     /**
      * @remarks
-     * 拉取镜像使用的交换机 ID
+     * The ID of the vSwitch used to pull images.
      *
      * @example
      * vsw-example
@@ -178,7 +181,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     vSwitchId?: string;
     /**
      * @remarks
-     * 镜像仓库所在 VPC ID
+     * The ID of the VPC where the image registry is located.
      *
      * @example
      * vpc-example
@@ -198,17 +201,17 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig extends $dara.Model {
     /**
      * @remarks
-     * 镜像仓库需要用户名密码认证时填写
+     * The authentication configuration for the image registry. Specify this parameter when the image registry requires username and password authentication.
      */
     authConfig?: InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig;
     /**
      * @remarks
-     * 镜像仓库 TLS 证书校验配置
+     * The TLS certificate verification configuration for the image registry.
      */
     certConfig?: InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig;
     /**
      * @remarks
-     * 镜像仓库仅在 VPC 内可访问时填写，FC 通过该网络拉取镜像
+     * The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
      */
     networkConfig?: InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig;
     static names(): {
@@ -225,7 +228,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The ACR instance ID.
+     * The ID of the ACR instance.
      *
      * @example
      * cri-example
@@ -238,12 +241,12 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     command?: string[];
     /**
      * @remarks
-     * The container entrypoint arguments.
+     * The entrypoint parameters of the container.
      */
     entrypoint?: string[];
     /**
      * @remarks
-     * The container image URL.
+     * The URL of the container image.
      *
      * @example
      * registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
@@ -251,7 +254,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     image?: string;
     /**
      * @remarks
-     * The image repository type.
+     * The type of the image registry.
      *
      * @example
      * ACR
@@ -259,7 +262,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     imageRegistryType?: string;
     /**
      * @remarks
-     * The MCP runtime mode. Custom containers must expose standard MCP by themselves. Set the value to SELF_HOSTED.
+     * The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
      *
      * @example
      * SELF_HOSTED
@@ -267,12 +270,12 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
     mcpRuntimeMode?: string;
     /**
      * @remarks
-     * 仅 ImageRegistryType 为 CUSTOM 时生效，用于配置镜像拉取认证、TLS 证书校验和私网拉取网络
+     * The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
      */
     registryConfig?: InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig;
     /**
      * @remarks
-     * The container source type. Currently fixed to CONTAINER_IMAGE.
+     * The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.
      *
      * @example
      * CONTAINER_IMAGE
@@ -292,7 +295,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigContain
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfigurationHooks extends $dara.Model {
     /**
      * @remarks
-     * The API version of the hook.
+     * The hook API version.
      *
      * @example
      * 1.0
@@ -300,10 +303,10 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookCon
     apiVersion?: string;
     /**
      * @remarks
-     * The description of the hook.
+     * The hook description.
      *
      * @example
-     * Log MCP tool calling
+     * Record MCP tool calling
      */
     description?: string;
     /**
@@ -328,7 +331,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookCon
     };
     /**
      * @remarks
-     * The timeout in milliseconds.
+     * The timeout period in milliseconds.
      *
      * @example
      * 3000
@@ -336,7 +339,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookCon
     timeout?: number;
     /**
      * @remarks
-     * The callback URL of the hook.
+     * The hook callback URL.
      *
      * @example
      * https://example.com/mcp-hook
@@ -356,7 +359,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookCon
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the sequence of the array.
+     * Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
      */
     hooks?: InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfigurationHooks[];
     static names(): {
@@ -383,7 +386,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigLogConf
     enableRequestMetrics?: boolean;
     /**
      * @remarks
-     * The start rule for splitting Function Compute logs.
+     * The Function Compute log splitting start rule.
      *
      * @example
      * DefaultRegex
@@ -419,7 +422,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigLogConf
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigMcpConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The MCP endpoint path, such as /mcp or /sse.
+     * The endpoint path, such as /mcp or /sse.
      *
      * @example
      * /mcp
@@ -427,7 +430,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigMcpConf
     endpointPath?: string;
     /**
      * @remarks
-     * The session concurrency per instance. Currently fixed to 1.
+     * The session concurrency per instance. Currently fixed at 1.
      *
      * @example
      * 1
@@ -435,7 +438,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigMcpConf
     sessionConcurrencyPerInstance?: number;
     /**
      * @remarks
-     * The session idle timeout period in seconds. Default value: 1800.
+     * The session idle timeout in seconds. Default value: 1800.
      *
      * @example
      * 1800
@@ -451,7 +454,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigMcpConf
     sessionMaxLifetimeSeconds?: number;
     /**
      * @remarks
-     * The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP by themselves.
+     * Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
      *
      * @example
      * STATEFUL
@@ -484,7 +487,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigNasConf
     mountDir?: string;
     /**
      * @remarks
-     * The NAS server address.
+     * The NAS service address.
      *
      * @example
      * example.cn-hangzhou.nas.aliyuncs.com
@@ -512,7 +515,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigNasConf
     groupId?: number;
     /**
      * @remarks
-     * The NAS mount points.
+     * The list of NAS mount points.
      */
     mountPoints?: InstallMcpMarketItemResponseBodyDataDeploymentConfigNasConfigurationMountPoints[];
     /**
@@ -553,7 +556,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigNetwork
     securityGroupId?: string;
     /**
      * @remarks
-     * The vSwitch IDs.
+     * The list of vSwitch IDs.
      */
     vSwitchIds?: string[];
     /**
@@ -627,7 +630,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigOssMoun
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigOssMountConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The OSS mount points.
+     * The list of OSS mount points.
      */
     mountPoints?: InstallMcpMarketItemResponseBodyDataDeploymentConfigOssMountConfigurationMountPoints[];
     static names(): {
@@ -649,7 +652,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigParamet
     enabled?: boolean;
     /**
      * @remarks
-     * The reserved reference to the parameter transformation and result enhancement rule set.
+     * The reserved reference for the parameter transformation and result enhancement rule set.
      *
      * @example
      * rules-1
@@ -657,7 +660,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigParamet
     ruleSetId?: string;
     /**
      * @remarks
-     * The version of the transformation rule.
+     * The transformation rule version.
      *
      * @example
      * 1.0
@@ -694,7 +697,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigProxyCo
 export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The CPU specification in cores. Default value: 0.25.
+     * The CPU specifications. Unit: cores. Default value: 0.25.
      *
      * @example
      * 0.25
@@ -702,7 +705,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     cpu?: number;
     /**
      * @remarks
-     * The ephemeral disk size in MB. Valid values: 512 and 10240.
+     * The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.
      *
      * @example
      * 512
@@ -717,7 +720,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     };
     /**
      * @remarks
-     * The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
+     * The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
      *
      * @example
      * acs:ram::1234567890123456:role/agentcore-mcp-execution
@@ -725,7 +728,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     executionRoleArn?: string;
     /**
      * @remarks
-     * The request concurrency per instance. Default value: 200.
+     * The maximum number of concurrent requests per instance. Default value: 200.
      *
      * @example
      * 200
@@ -733,7 +736,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     instanceConcurrency?: number;
     /**
      * @remarks
-     * The memory specification in MB. Default value: 512.
+     * The memory specifications. Unit: MB. Default value: 512.
      *
      * @example
      * 512
@@ -741,7 +744,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     memory?: number;
     /**
      * @remarks
-     * The service port. Default value: 9000.
+     * Default value: 9000.
      *
      * @example
      * 9000
@@ -749,7 +752,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntime
     port?: number;
     /**
      * @remarks
-     * The function timeout period in seconds. Default value: 300.
+     * The timeout period of the function. Unit: seconds. Default value: 300.
      *
      * @example
      * 300
@@ -774,7 +777,7 @@ export declare class InstallMcpMarketItemResponseBodyDataDeploymentConfig extend
     accessControl?: InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl;
     /**
      * @remarks
-     * The agent identity configuration.
+     * The Agent Identity configuration.
      */
     agentIdentityConfiguration?: InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentIdentityConfiguration;
     /**
@@ -906,7 +909,7 @@ export declare class InstallMcpMarketItemResponseBodyDataTemplate extends $dara.
     templateInputSchema?: string;
     /**
      * @remarks
-     * Indicates whether a template update is available.
+     * Indicates whether an updated template version is available.
      */
     updateAvailable?: boolean;
     static names(): {
@@ -954,7 +957,7 @@ export declare class InstallMcpMarketItemResponseBodyData extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The name of the Function Compute function for the code-deployed MCP.
+     * The name of the Function Compute function corresponding to the code-deployed MCP.
      *
      * @example
      * agentcore-mcp-example
@@ -962,7 +965,7 @@ export declare class InstallMcpMarketItemResponseBodyData extends $dara.Model {
     functionName?: string;
     /**
      * @remarks
-     * The source marketplace template of the MCP.
+     * The marketplace template source of the MCP.
      */
     marketSource?: InstallMcpMarketItemResponseBodyDataMarketSource;
     /**
@@ -1053,7 +1056,7 @@ export declare class InstallMcpMarketItemResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The response data.
+     * The returned result.
      */
     data?: InstallMcpMarketItemResponseBodyData;
     /**

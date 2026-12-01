@@ -77,7 +77,9 @@ exports.CreateCustomAgentRequestBodyArtifactCode = CreateCustomAgentRequestBodyA
 class CreateCustomAgentRequestBodyArtifactContainer extends $dara.Model {
     static names() {
         return {
+            accountType: 'accountType',
             entrypoint: 'entrypoint',
+            image: 'image',
             instanceId: 'instanceId',
             namespace: 'namespace',
             repo: 'repo',
@@ -87,7 +89,9 @@ class CreateCustomAgentRequestBodyArtifactContainer extends $dara.Model {
     }
     static types() {
         return {
+            accountType: 'string',
             entrypoint: 'string',
+            image: 'string',
             instanceId: 'string',
             namespace: 'string',
             repo: 'string',

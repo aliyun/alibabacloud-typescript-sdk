@@ -65,7 +65,7 @@ export class GetVirtualMcpToolValidationResponseBodyDataItemsSourcesToolsCurrent
 export class GetVirtualMcpToolValidationResponseBodyDataItemsSourcesTools extends $dara.Model {
   /**
    * @remarks
-   * The current definition. This field is not returned if the read operation fails or the tool does not exist.
+   * The current definition. This field is not returned if the read fails or the tool does not exist.
    */
   currentDefinition?: GetVirtualMcpToolValidationResponseBodyDataItemsSourcesToolsCurrentDefinition;
   /**
@@ -215,7 +215,7 @@ export class GetVirtualMcpToolValidationResponseBodyDataItemsSources extends $da
 export class GetVirtualMcpToolValidationResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The revision number of this check.
+   * The revision number for this check.
    * 
    * @example
    * 3
@@ -281,7 +281,7 @@ export class GetVirtualMcpToolValidationResponseBodyData extends $dara.Model {
   failureCode?: string;
   /**
    * @remarks
-   * The security reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When you query a failed task, the API operation itself still succeeds. You need to read data.status and this field.
+   * The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API operation itself still succeeds. You need to read data.status and this field.
    * 
    * @example
    * Failed to validate virtual MCP tools.
@@ -297,7 +297,7 @@ export class GetVirtualMcpToolValidationResponseBodyData extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The itemized validation report. It does not modify tool selection.
+   * The itemized validation report. Tool selection is not modified.
    */
   items?: GetVirtualMcpToolValidationResponseBodyDataItems[];
   /**

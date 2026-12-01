@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesToolsCurrentDefinition extends $dara.Model {
   /**
    * @remarks
-   * The JSON Schema for input parameters.
+   * The JSON schema for input parameters.
    * 
    * @example
    * {"type":"object","properties":{}}
@@ -13,7 +13,7 @@ export class BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesToolsCurren
   inputSchema?: string;
   /**
    * @remarks
-   * The JSON Schema for output results.
+   * The JSON schema for output results.
    * 
    * @example
    * {"type":"object","properties":{"time":{"type":"string"}}}
@@ -70,7 +70,7 @@ export class BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesTools exten
   currentDefinition?: BatchValidateVirtualMcpToolsResponseBodyDataItemsSourcesToolsCurrentDefinition;
   /**
    * @remarks
-   * The current definition digest.
+   * The digest of the current definition.
    * 
    * @example
    * e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -156,7 +156,7 @@ export class BatchValidateVirtualMcpToolsResponseBodyDataItemsSources extends $d
   mcpServerId?: string;
   /**
    * @remarks
-   * The reason code for an unreadable source. Read failures are not treated as tool deletions.
+   * The reason code for an unreadable source. A read failure is not treated as a tool deletion.
    * 
    * @example
    * SourceUnavailable
@@ -215,7 +215,7 @@ export class BatchValidateVirtualMcpToolsResponseBodyDataItemsSources extends $d
 export class BatchValidateVirtualMcpToolsResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The revision number for this check.
+   * The revision number checked in this validation.
    * 
    * @example
    * 3
@@ -281,7 +281,7 @@ export class BatchValidateVirtualMcpToolsResponseBodyData extends $dara.Model {
   failureCode?: string;
   /**
    * @remarks
-   * The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API operation itself still succeeds. You must read data.status and this field.
+   * The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API itself still returns a success response. You need to read data.status and this field.
    * 
    * @example
    * Failed to validate virtual MCP tools.

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMcpReferencesRequest extends $dara.Model {
   /**
    * @remarks
-   * 单页数量，1～100，默认 20。
+   * The maximum number of results per page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListMcpReferencesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * 上一页返回的分页令牌。
+   * The pagination token returned from the previous page.
    * 
    * @example
    * next-token-123

@@ -217,10 +217,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
+   * Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
    * 
    * @remarks
-   * Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.
+   * Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.
    * 
    * @param tmpReq - BatchValidateVirtualMcpToolsRequest
    * @param headers - map
@@ -259,10 +259,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validates in batch whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
+   * Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
    * 
    * @remarks
-   * Compares the saved tools with the current tools of the source MCPs in batch based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, ListMcps returns the validation status of each MCP, and you can also use validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns 409. You can re-validate immediately after the previous task enters the desired state.
+   * Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.
    * 
    * @param request - BatchValidateVirtualMcpToolsRequest
    * @returns BatchValidateVirtualMcpToolsResponse
@@ -337,10 +337,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
    * 
    * @remarks
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
    * 
    * @param tmpReq - CompleteAssetUploadRequest
    * @param headers - map
@@ -379,10 +379,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
    * 
    * @remarks
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
    * 
    * @param request - CompleteAssetUploadRequest
    * @returns CompleteAssetUploadResponse
@@ -397,7 +397,7 @@ export default class Client extends OpenApi {
    * Converts an MCP service to free-edit mode.
    * 
    * @remarks
-   * Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.
+   * Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
    * 
    * @param request - ConvertMcpToFreeEditRequest
    * @param headers - map
@@ -433,7 +433,7 @@ export default class Client extends OpenApi {
    * Converts an MCP service to free-edit mode.
    * 
    * @remarks
-   * Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.
+   * Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
    * 
    * @param request - ConvertMcpToFreeEditRequest
    * @returns ConvertMcpToFreeEditResponse
@@ -768,7 +768,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+   * Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
    * 
    * @remarks
    * Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
@@ -778,7 +778,7 @@ export default class Client extends OpenApi {
    * | Deployment method | Required configuration |
    * | --- | --- |
    * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
-   * | Custom image | artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required. |
+   * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
    * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
    * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
    * ### Code package
@@ -786,9 +786,9 @@ export default class Client extends OpenApi {
    * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
    * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
    * - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
-   * - Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
+   * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
    * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-   * Sample request body for a code package (the runtime environment is subject to the query result):
+   * Sample request body for a code package (the runtime environment is subject to the query results):
    * ```json
    * {
    *   "name": "code-agent",
@@ -812,13 +812,13 @@ export default class Client extends OpenApi {
    * }
    * ```
    * ### Custom image
-   * For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+   * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
    * | Pull method | Configuration |
    * | --- | --- |
-   * | Internet | type=public. Do not specify VPC fields. |
+   * | Public network | type=public. Do not specify VPC fields. |
    * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
-   * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
-   * useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.
+   * If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+   * useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
    * ### Runtime configuration
    * Omitted fields in runtime.hpa use the following default values:
    * | Field | Default value | Valid values and description |
@@ -828,15 +828,15 @@ export default class Client extends OpenApi {
    * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-   * If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
-   * If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.
-   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+   * When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+   * When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
    * File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
-   * The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
-   * Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.
+   * The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+   * Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
    * ### Query results and retries
-   * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-   * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+   * A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+   * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
    * 
    * @param tmpReq - CreateCustomAgentRequest
    * @param headers - map
@@ -881,7 +881,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+   * Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
    * 
    * @remarks
    * Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
@@ -891,7 +891,7 @@ export default class Client extends OpenApi {
    * | Deployment method | Required configuration |
    * | --- | --- |
    * | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
-   * | Custom image | artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required. |
+   * | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
    * | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
    * artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
    * ### Code package
@@ -899,9 +899,9 @@ export default class Client extends OpenApi {
    * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
    * - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
    * - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
-   * - Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
+   * - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
    * - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-   * Sample request body for a code package (the runtime environment is subject to the query result):
+   * Sample request body for a code package (the runtime environment is subject to the query results):
    * ```json
    * {
    *   "name": "code-agent",
@@ -925,13 +925,13 @@ export default class Client extends OpenApi {
    * }
    * ```
    * ### Custom image
-   * For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+   * Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
    * | Pull method | Configuration |
    * | --- | --- |
-   * | Internet | type=public. Do not specify VPC fields. |
+   * | Public network | type=public. Do not specify VPC fields. |
    * | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
-   * If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
-   * useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.
+   * If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+   * useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
    * ### Runtime configuration
    * Omitted fields in runtime.hpa use the following default values:
    * | Field | Default value | Valid values and description |
@@ -941,15 +941,15 @@ export default class Client extends OpenApi {
    * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-   * If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
-   * If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.
-   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+   * When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+   * When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+   * The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
    * File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
-   * The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
-   * Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.
+   * The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+   * Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
    * ### Query results and retries
-   * A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-   * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+   * A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+   * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
    * 
    * @param request - CreateCustomAgentRequest
    * @returns CreateCustomAgentResponse
@@ -2412,6 +2412,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.
+   * 
+   * @remarks
+   * Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.
+   * 
+   * @param tmpReq - CreateWorkspaceCrossAccountAcrConfigRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateWorkspaceCrossAccountAcrConfigResponse
+   */
+  async createWorkspaceCrossAccountAcrConfigWithOptions(workspaceId: string, tmpReq: $_model.CreateWorkspaceCrossAccountAcrConfigRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateWorkspaceCrossAccountAcrConfigResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateWorkspaceCrossAccountAcrConfigShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.body)) {
+      request.bodyShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.bodyShrink)) {
+      body["body"] = request.bodyShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateWorkspaceCrossAccountAcrConfig",
+      version: "2026-08-04",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/cross-account-acr-configs`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateWorkspaceCrossAccountAcrConfigResponse>(await this.callApi(params, req, runtime), new $_model.CreateWorkspaceCrossAccountAcrConfigResponse({}));
+  }
+
+  /**
+   * Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.
+   * 
+   * @remarks
+   * Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.
+   * 
+   * @param request - CreateWorkspaceCrossAccountAcrConfigRequest
+   * @returns CreateWorkspaceCrossAccountAcrConfigResponse
+   */
+  async createWorkspaceCrossAccountAcrConfig(workspaceId: string, request: $_model.CreateWorkspaceCrossAccountAcrConfigRequest): Promise<$_model.CreateWorkspaceCrossAccountAcrConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, request, headers, runtime);
+  }
+
+  /**
    * Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.
    * 
    * @remarks
@@ -2708,10 +2765,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
    * 
    * @remarks
-   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
    * 
    * @param request - DeleteAssetRequest
    * @param headers - map
@@ -2738,10 +2795,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
    * 
    * @remarks
-   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For undeleted assets that are eligible for deletion, the control plane conditionally writes a tombstone. The operation returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+   * Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
    * 
    * @param request - DeleteAssetRequest
    * @returns DeleteAssetResponse
@@ -3164,10 +3221,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
+   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
    * 
    * @remarks
-   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
+   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
    * 
    * @param request - DeleteKnowledgeBaseRequest
    * @param headers - map
@@ -3194,10 +3251,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
+   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
    * 
    * @remarks
-   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without re-initiating cleanup. After the deletion is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
+   * Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
    * 
    * @param request - DeleteKnowledgeBaseRequest
    * @returns DeleteKnowledgeBaseResponse
@@ -3898,6 +3955,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.deleteWorkspaceWithOptions(workspaceId, request, headers, runtime);
+  }
+
+  /**
+   * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
+   * 
+   * @remarks
+   * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+   * 
+   * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteWorkspaceCrossAccountAcrConfigResponse
+   */
+  async deleteWorkspaceCrossAccountAcrConfigWithOptions(workspaceId: string, instanceId: string, request: $_model.DeleteWorkspaceCrossAccountAcrConfigRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteWorkspaceCrossAccountAcrConfigResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteWorkspaceCrossAccountAcrConfig",
+      version: "2026-08-04",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/cross-account-acr-configs/${$dara.URL.percentEncode(instanceId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteWorkspaceCrossAccountAcrConfigResponse>(await this.callApi(params, req, runtime), new $_model.DeleteWorkspaceCrossAccountAcrConfigResponse({}));
+  }
+
+  /**
+   * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
+   * 
+   * @remarks
+   * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+   * 
+   * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
+   * @returns DeleteWorkspaceCrossAccountAcrConfigResponse
+   */
+  async deleteWorkspaceCrossAccountAcrConfig(workspaceId: string, instanceId: string, request: $_model.DeleteWorkspaceCrossAccountAcrConfigRequest): Promise<$_model.DeleteWorkspaceCrossAccountAcrConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
   }
 
   /**
@@ -4761,10 +4863,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+   * Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
    * 
    * @remarks
-   * Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+   * Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
    * 
    * @param request - GetAssetRequest
    * @param headers - map
@@ -4791,10 +4893,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+   * Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
    * 
    * @remarks
-   * Queries the asset management properties and current processing status. For upload, rebuild, and chunk content editing operations, poll the status of this API until it returns COMPLETED or FAILED. For failure causes, refer to lastError. The publishedResultAvailable field indicates whether the published result is still available. This API does not accept clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+   * Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
    * 
    * @param request - GetAssetRequest
    * @returns GetAssetResponse
@@ -4806,10 +4908,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+   * Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
    * 
    * @remarks
-   * Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+   * Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
    * 
    * @param request - GetAssetDownloadUrlRequest
    * @param headers - map
@@ -4836,10 +4938,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+   * Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
    * 
    * @remarks
-   * Returns a time-limited download URL for the published original file of an asset, using a unified OSS public endpoint. Returns a status conflict if the asset is not published during initial processing. The published original file remains downloadable during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+   * Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
    * 
    * @param request - GetAssetDownloadUrlRequest
    * @returns GetAssetDownloadUrlResponse
@@ -4954,21 +5056,21 @@ export default class Client extends OpenApi {
    * Queries the latest deployment configuration, version processing results, code package or image information, and running instance status of a custom code or image agent.
    * 
    * @remarks
-   * Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
+   * Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.
    * ### Query configuration processing results
-   * After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+   * After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.
    * | Field | Description |
    * | --- | --- |
-   * | `latestSpecVersion` | The latest expected configuration version. |
-   * | `effectiveSpecVersion` | The currently effective configuration version. |
-   * | `latestVersionStatus` | The processing status of the latest expected version. |
-   * | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
-   * | `status` | The overall status of the agent. |
-   * | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
-   * The `pending`, `processing`, and `waiting_retry` values indicate that processing is continuing. The `succeeded` value indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
+   * | latestSpecVersion | The latest expected configuration version. |
+   * | effectiveSpecVersion | The currently effective configuration version. |
+   * | latestVersionStatus | The processing status of the latest expected version. |
+   * | latestExecutionError | The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried. |
+   * | status | The overall status of the agent. |
+   * | sandboxPhaseCounts | The snapshot of the number of running instances in each phase. |
+   * `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration has been processed successfully. If the status is `failed`, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.
    * ### Code packages and images
-   * In code package mode, `artifact.code.sourceUri` is the saved fixed package URL, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
-   * In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. These values may differ. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. The `imageCachePreparation.statusAtAcceptance` parameter only indicates the cache status at the time of acceptance.
+   * In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
+   * In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
    * The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
    * 
    * @param request - GetCustomAgentRequest
@@ -4999,21 +5101,21 @@ export default class Client extends OpenApi {
    * Queries the latest deployment configuration, version processing results, code package or image information, and running instance status of a custom code or image agent.
    * 
    * @remarks
-   * Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
+   * Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.
    * ### Query configuration processing results
-   * After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+   * After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.
    * | Field | Description |
    * | --- | --- |
-   * | `latestSpecVersion` | The latest expected configuration version. |
-   * | `effectiveSpecVersion` | The currently effective configuration version. |
-   * | `latestVersionStatus` | The processing status of the latest expected version. |
-   * | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
-   * | `status` | The overall status of the agent. |
-   * | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
-   * The `pending`, `processing`, and `waiting_retry` values indicate that processing is continuing. The `succeeded` value indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
+   * | latestSpecVersion | The latest expected configuration version. |
+   * | effectiveSpecVersion | The currently effective configuration version. |
+   * | latestVersionStatus | The processing status of the latest expected version. |
+   * | latestExecutionError | The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried. |
+   * | status | The overall status of the agent. |
+   * | sandboxPhaseCounts | The snapshot of the number of running instances in each phase. |
+   * `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration has been processed successfully. If the status is `failed`, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.
    * ### Code packages and images
-   * In code package mode, `artifact.code.sourceUri` is the saved fixed package URL, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
-   * In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. These values may differ. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. The `imageCachePreparation.statusAtAcceptance` parameter only indicates the cache status at the time of acceptance.
+   * In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
+   * In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
    * The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
    * 
    * @param request - GetCustomAgentRequest
@@ -5655,10 +5757,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @param headers - map
@@ -5685,10 +5787,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. The status and lastError fields indicate the creation and deletion progress and failure causes.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @returns GetKnowledgeBaseResponse
@@ -5890,8 +5992,7 @@ export default class Client extends OpenApi {
    * Queries the details of an MCP marketplace template.
    * 
    * @remarks
-   * Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-   * Returns the current template version and the installation form schema.
+   * Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.
    * 
    * @param request - GetMcpMarketItemRequest
    * @param headers - map
@@ -5921,8 +6022,7 @@ export default class Client extends OpenApi {
    * Queries the details of an MCP marketplace template.
    * 
    * @remarks
-   * Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-   * Returns the current template version and the installation form schema.
+   * Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.
    * 
    * @param request - GetMcpMarketItemRequest
    * @returns GetMcpMarketItemResponse
@@ -6585,7 +6685,7 @@ export default class Client extends OpenApi {
    * Queries the execution status, detailed validation report, and failure causes of an asynchronous validation task for virtual MCP tools.
    * 
    * @remarks
-   * Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
+   * Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
    * 
    * @param request - GetVirtualMcpToolValidationRequest
    * @param headers - map
@@ -6615,7 +6715,7 @@ export default class Client extends OpenApi {
    * Queries the execution status, detailed validation report, and failure causes of an asynchronous validation task for virtual MCP tools.
    * 
    * @remarks
-   * Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are desired states. When you query a failed task, the API operation itself still succeeds. You can determine whether the task failed based on data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
+   * Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
    * 
    * @param request - GetVirtualMcpToolValidationRequest
    * @returns GetVirtualMcpToolValidationResponse
@@ -7322,10 +7422,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
    * 
    * @remarks
-   * Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
    * 
    * @param request - ListAssetsRequest
    * @param headers - map
@@ -7370,10 +7470,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
    * 
    * @remarks
-   * Performs a paged query for undeleted assets in a knowledge base based on the file name prefix and processing status. The results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical upload times. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. It is updated upon overwrite uploads but remains unchanged for replays with the same token or when you deduplicate the source. It does not represent the processing time. The list index is updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Stop paging only when nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
    * 
    * @param request - ListAssetsRequest
    * @returns ListAssetsResponse
@@ -7385,10 +7485,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+   * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
    * 
    * @remarks
-   * Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+   * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
    * 
    * @param request - ListChunksRequest
    * @param headers - map
@@ -7437,10 +7537,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+   * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
    * 
    * @remarks
-   * Performs a paged query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If an assetId is specified, results are sorted by chunkSeq, and the nextToken is attached to the current publish result of the asset. A VersionConflict (409) error is returned if the publish result changes. If no assetId is specified, results are sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+   * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
    * 
    * @param request - ListChunksRequest
    * @returns ListChunksResponse
@@ -7641,14 +7741,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+   * Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
    * 
    * @remarks
-   * Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
-   * ### Paging query
-   * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.
+   * Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+   * ### Paging
+   * If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
    * ### Response content
-   * This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent).
+   * This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
    * 
    * @param request - ListCustomAgentsRequest
    * @param headers - map
@@ -7685,14 +7785,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+   * Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
    * 
    * @remarks
-   * Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
-   * ### Paging query
-   * If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.
+   * Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+   * ### Paging
+   * If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
    * ### Response content
-   * This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent).
+   * This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
    * 
    * @param request - ListCustomAgentsRequest
    * @returns ListCustomAgentsResponse
@@ -8202,10 +8302,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.
+   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
    * 
    * @remarks
-   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.
+   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @param headers - map
@@ -8242,10 +8342,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.
+   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
    * 
    * @remarks
-   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each returned item includes the status and lastError fields, which can be used to query the creation and deletion progress of knowledge bases and the causes of failures.
+   * Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @returns ListKnowledgeBasesResponse
@@ -8387,10 +8487,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询 MCP 引用
+   * Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.
    * 
    * @remarks
-   * 查询 MCP 引用。校验仅返回报告，不修改网关工具配置。
+   * Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.
    * 
    * @param request - ListMcpReferencesRequest
    * @param headers - map
@@ -8427,10 +8527,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询 MCP 引用
+   * Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.
    * 
    * @remarks
-   * 查询 MCP 引用。校验仅返回报告，不修改网关工具配置。
+   * Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.
    * 
    * @param request - ListMcpReferencesRequest
    * @returns ListMcpReferencesResponse
@@ -8497,10 +8597,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
    * 
    * @remarks
-   * Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
    * 
    * @param request - ListMcpsRequest
    * @param headers - map
@@ -8565,10 +8665,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
    * 
    * @remarks
-   * Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
    * 
    * @param request - ListMcpsRequest
    * @returns ListMcpsResponse
@@ -9816,6 +9916,120 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
+   * 
+   * @remarks
+   * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+   * 
+   * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListWorkspaceCrossAccountAcrConfigAgentsResponse
+   */
+  async listWorkspaceCrossAccountAcrConfigAgentsWithOptions(workspaceId: string, instanceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigAgentsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListWorkspaceCrossAccountAcrConfigAgentsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListWorkspaceCrossAccountAcrConfigAgents",
+      version: "2026-08-04",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/cross-account-acr-configs/${$dara.URL.percentEncode(instanceId)}/agents`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListWorkspaceCrossAccountAcrConfigAgentsResponse>(await this.callApi(params, req, runtime), new $_model.ListWorkspaceCrossAccountAcrConfigAgentsResponse({}));
+  }
+
+  /**
+   * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
+   * 
+   * @remarks
+   * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+   * 
+   * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
+   * @returns ListWorkspaceCrossAccountAcrConfigAgentsResponse
+   */
+  async listWorkspaceCrossAccountAcrConfigAgents(workspaceId: string, instanceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigAgentsRequest): Promise<$_model.ListWorkspaceCrossAccountAcrConfigAgentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listWorkspaceCrossAccountAcrConfigAgentsWithOptions(workspaceId, instanceId, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+   * 
+   * @remarks
+   * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+   * 
+   * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListWorkspaceCrossAccountAcrConfigsResponse
+   */
+  async listWorkspaceCrossAccountAcrConfigsWithOptions(workspaceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListWorkspaceCrossAccountAcrConfigsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.keyword)) {
+      query["keyword"] = request.keyword;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListWorkspaceCrossAccountAcrConfigs",
+      version: "2026-08-04",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/cross-account-acr-configs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListWorkspaceCrossAccountAcrConfigsResponse>(await this.callApi(params, req, runtime), new $_model.ListWorkspaceCrossAccountAcrConfigsResponse({}));
+  }
+
+  /**
+   * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+   * 
+   * @remarks
+   * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+   * 
+   * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
+   * @returns ListWorkspaceCrossAccountAcrConfigsResponse
+   */
+  async listWorkspaceCrossAccountAcrConfigs(workspaceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigsRequest): Promise<$_model.ListWorkspaceCrossAccountAcrConfigsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listWorkspaceCrossAccountAcrConfigsWithOptions(workspaceId, request, headers, runtime);
+  }
+
+  /**
    * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
    * 
    * @remarks
@@ -10411,12 +10625,12 @@ export default class Client extends OpenApi {
    * Resubmits the creation request for an ACR image cache in a specified workspace.
    * 
    * @remarks
-   * Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.
+   * Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.
    * ### Scope
-   * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.
+   * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
    * ### Query retry results
-   * A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
-   * Currently, `clientToken` is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.
+   * A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+   * Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
    * 
    * @param tmpReq - RetryImageCacheRequest
    * @param headers - map
@@ -10472,12 +10686,12 @@ export default class Client extends OpenApi {
    * Resubmits the creation request for an ACR image cache in a specified workspace.
    * 
    * @remarks
-   * Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.
+   * Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.
    * ### Scope
-   * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.
+   * Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
    * ### Query retry results
-   * A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
-   * Currently, `clientToken` is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.
+   * A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+   * Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
    * 
    * @param request - RetryImageCacheRequest
    * @returns RetryImageCacheResponse
@@ -10579,10 +10793,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @param tmpReq - SearchKnowledgeBaseRequest
    * @param headers - map
@@ -10621,10 +10835,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the order of the current request, knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results after filtering and permission verification may be less than topK. The search feature provides eventual consistency, and newly published results become searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @param request - SearchKnowledgeBaseRequest
    * @returns SearchKnowledgeBaseResponse
@@ -11051,10 +11265,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @remarks
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @param tmpReq - UpdateAssetRequest
    * @param headers - map
@@ -11093,10 +11307,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @remarks
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, previously published results remain readable as long as the asset is not disabled, deleted, or unauthorized, and published results are not modified in place. Processing failures in the current phase are not retried. For assets in the FAILED state, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @param request - UpdateAssetRequest
    * @returns UpdateAssetResponse
@@ -11108,10 +11322,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
    * 
    * @remarks
-   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
    * 
    * @param tmpReq - UpdateChunkRequest
    * @param headers - map
@@ -11156,10 +11370,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
    * 
    * @remarks
-   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query operation. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published result, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete result. You can call GetAsset to query the current status, lastError, and publishedResultAvailable of the document. Content edits with the same clientToken are idempotently replayed with the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
    * 
    * @param request - UpdateChunkRequest
    * @returns UpdateChunkResponse
@@ -11376,69 +11590,69 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.
+   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
    * 
    * @remarks
    * Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
    * ### Update rules
-   * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+   * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
    * The update rules for each configuration are as follows.
-   * | Configuration | Update method and precautions |
+   * | Configuration | Update rules and precautions |
    * | --- | --- |
-   * | `name` | Omitted to retain the original name. It cannot be `null` or a blank string. |
-   * | `description` | Omitted to retain the original description. Pass `null` to clear the description. |
-   * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
-   * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
-   * | `environment` | The environment variable list is replaced as a whole. You must include all variables that need to be retained. |
-   * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
-   * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
-   * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
-   * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
+   * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
+   * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
+   * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+   * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
+   * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
+   * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+   * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
+   * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
+   * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
    * ### Deployment artifacts
    * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
    * | Deployment method | Configuration requirements |
    * | --- | --- |
-   * | ACR image | When updating the image tag, also provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
-   * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
-   * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+   * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+   * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
+   * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
    * **Custom images**
-   * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
-   * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
-   * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
-   * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
-   * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+   * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
+   * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
+   * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
+   * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
+   * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
    * **Code packages**
-   * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.
-   * - Call [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the available `languageRuntime`.
-   * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
-   * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
-   * - The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
-   * ### Runtime configuration and elasticity
-   * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
-   * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
+   * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
+   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
+   * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
+   * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
+   * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
+   * ### Runtime configuration and auto-scaling
+   * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
+   * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
    * | Field | Default value | Description |
    * | --- | --- | --- |
-   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+   * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. |
-   * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
    * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
    * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
    * ### Network and mounts
-   * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
-   * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
+   * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
+   * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
+   * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
    * ### Environment variables
-   * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-   * The following methods all clear the environment variables configured by the user:
+   * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+   * The following methods clear the user-configured environment variables:
    * - `environment.variables=[]`.
    * - `environment=null`.
-   * - Submit `environment` but omit `variables`, such as `environment={}`.
+   * - Submitting `environment` but omitting `variables`, such as `environment={}`.
    * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
    * ### Health checks and logging
-   * Omitting the entire `healthCheck` retains the original configuration. Pass `null` to remove the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
+   * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
    * | Field | Default value |
    * | --- | --- |
    * | `path` | `/healthz` |
@@ -11446,7 +11660,7 @@ export default class Client extends OpenApi {
    * | `timeoutSeconds` | `2` seconds |
    * | `unhealthyThreshold` | `3` times |
    * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
-   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
+   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
    * ### Asynchronous results and retries
    * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
    * | Field | Purpose |
@@ -11454,10 +11668,10 @@ export default class Client extends OpenApi {
    * | `latestSpecVersion` | The latest expected configuration version. |
    * | `effectiveSpecVersion` | The effective configuration version. |
    * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
-   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
+   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
    * | `status` | The overall status of the agent. |
    * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
-   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
+   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
    * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
    * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
    * 
@@ -11504,69 +11718,69 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.
+   * Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
    * 
    * @remarks
    * Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.
    * ### Update rules
-   * Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+   * Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
    * The update rules for each configuration are as follows.
-   * | Configuration | Update method and precautions |
+   * | Configuration | Update rules and precautions |
    * | --- | --- |
-   * | `name` | Omitted to retain the original name. It cannot be `null` or a blank string. |
-   * | `description` | Omitted to retain the original description. Pass `null` to clear the description. |
-   * | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
-   * | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
-   * | `environment` | The environment variable list is replaced as a whole. You must include all variables that need to be retained. |
-   * | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
-   * | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
-   * | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
-   * | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
+   * | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
+   * | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
+   * | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+   * | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
+   * | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
+   * | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+   * | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
+   * | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
+   * | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
    * ### Deployment artifacts
    * Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.
    * | Deployment method | Configuration requirements |
    * | --- | --- |
-   * | ACR image | When updating the image tag, also provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
-   * | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
-   * | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+   * | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+   * | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
+   * | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
    * **Custom images**
-   * - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
-   * - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
-   * - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
-   * - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
-   * - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+   * - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
+   * - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
+   * - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
+   * - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
+   * - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
    * **Code packages**
-   * - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.
-   * - Call [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the available `languageRuntime`.
-   * - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
-   * - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
-   * - The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
-   * ### Runtime configuration and elasticity
-   * Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
-   * If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
+   * - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
+   * - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
+   * - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
+   * - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
+   * - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
+   * ### Runtime configuration and auto-scaling
+   * Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
+   * If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
    * | Field | Default value | Description |
    * | --- | --- | --- |
-   * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+   * | `enabled` | `false` | Specifies whether to enable auto-scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. |
-   * | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
+   * | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. |
    * The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through `sandboxPhaseCounts`.
    * When `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify a valid HTTP request header name `headerName`. Do not specify `headerName` for other session policies.
    * ### Network and mounts
-   * Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
-   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
-   * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
+   * Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
+   * To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
+   * The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
+   * In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
    * ### Environment variables
-   * Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
-   * The following methods all clear the environment variables configured by the user:
+   * Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
+   * The following methods clear the user-configured environment variables:
    * - `environment.variables=[]`.
    * - `environment=null`.
-   * - Submit `environment` but omit `variables`, such as `environment={}`.
+   * - Submitting `environment` but omitting `variables`, such as `environment={}`.
    * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
    * ### Health checks and logging
-   * Omitting the entire `healthCheck` retains the original configuration. Pass `null` to remove the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
+   * Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
    * | Field | Default value |
    * | --- | --- |
    * | `path` | `/healthz` |
@@ -11574,7 +11788,7 @@ export default class Client extends OpenApi {
    * | `timeoutSeconds` | `2` seconds |
    * | `unhealthyThreshold` | `3` times |
    * The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
-   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
+   * When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
    * ### Asynchronous results and retries
    * `success=true` indicates that the update request has been accepted. Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the configuration processing result.
    * | Field | Purpose |
@@ -11582,10 +11796,10 @@ export default class Client extends OpenApi {
    * | `latestSpecVersion` | The latest expected configuration version. |
    * | `effectiveSpecVersion` | The effective configuration version. |
    * | `latestVersionStatus` | The processing status of the latest expected configuration version. |
-   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
+   * | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
    * | `status` | The overall status of the agent. |
    * | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
-   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
+   * When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
    * When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
    * When retrying the same submission, reuse the original `clientToken`. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.
    * 
@@ -11872,10 +12086,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @param tmpReq - UpdateKnowledgeBaseRequest
    * @param headers - map
@@ -11920,10 +12134,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @param request - UpdateKnowledgeBaseRequest
    * @returns UpdateKnowledgeBaseResponse
@@ -12941,6 +13155,63 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateWorkspaceWithOptions(workspaceId, request, headers, runtime);
+  }
+
+  /**
+   * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+   * 
+   * @remarks
+   * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+   * 
+   * @param tmpReq - UpdateWorkspaceCrossAccountAcrConfigRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateWorkspaceCrossAccountAcrConfigResponse
+   */
+  async updateWorkspaceCrossAccountAcrConfigWithOptions(workspaceId: string, instanceId: string, tmpReq: $_model.UpdateWorkspaceCrossAccountAcrConfigRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateWorkspaceCrossAccountAcrConfigResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateWorkspaceCrossAccountAcrConfigShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.body)) {
+      request.bodyShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.bodyShrink)) {
+      body["body"] = request.bodyShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateWorkspaceCrossAccountAcrConfig",
+      version: "2026-08-04",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/cross-account-acr-configs/${$dara.URL.percentEncode(instanceId)}`,
+      method: "PATCH",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateWorkspaceCrossAccountAcrConfigResponse>(await this.callApi(params, req, runtime), new $_model.UpdateWorkspaceCrossAccountAcrConfigResponse({}));
+  }
+
+  /**
+   * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+   * 
+   * @remarks
+   * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+   * 
+   * @param request - UpdateWorkspaceCrossAccountAcrConfigRequest
+   * @returns UpdateWorkspaceCrossAccountAcrConfigResponse
+   */
+  async updateWorkspaceCrossAccountAcrConfig(workspaceId: string, instanceId: string, request: $_model.UpdateWorkspaceCrossAccountAcrConfigRequest): Promise<$_model.UpdateWorkspaceCrossAccountAcrConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateWorkspaceCrossAccountAcrConfigWithOptions(workspaceId, instanceId, request, headers, runtime);
   }
 
   /**

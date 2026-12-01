@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateChunkRequestBody extends $dara.Model {
   /**
    * @remarks
-   * Pass back the chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase as is. Do not parse or generate it yourself. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.
+   * The chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase. Pass this token back as is without parsing or generating it. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateChunkRequestBody extends $dara.Model {
   chunkToken?: string;
   /**
    * @remarks
-   * Replaces the chunk content. The maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.
+   * The content to replace the chunk content. Maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.
    * 
    * @example
    * Welcome to the product
@@ -23,10 +23,7 @@ export class UpdateChunkRequestBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Specifies whether the chunk is enabled. Valid values:
-   * - true: Enabled.
-   * - false: Disabled.
-   * Enabling or disabling only modifies the published result determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If omitted, the original enabled status is retained.
+   * Specifies whether to enable the chunk. Valid values: true: Enabled. false: Disabled. Enabling or disabling only modifies the published results determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If omitted, the original enabled status is retained.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -57,14 +54,14 @@ export class UpdateChunkRequestBody extends $dara.Model {
 export class UpdateChunkRequest extends $dara.Model {
   /**
    * @remarks
-   * You must provide the chunkToken and at least one of the content or enabled parameters.
+   * The chunkToken must be provided, and at least one of content or enabled must be specified.
    * 
    * This parameter is required.
    */
   body?: UpdateChunkRequestBody;
   /**
    * @remarks
-   * Required when modifying the content. Used for idempotent retries of asynchronous edits. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only modifying the enabled status, and no asynchronous receipt is created.
+   * Required when modifying the content. Used for idempotent retries of asynchronous editing. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.
    * 
    * @example
    * chunk-update-001

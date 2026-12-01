@@ -23,11 +23,14 @@ export class GetMcpMarketItemResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The display metadata of the template.
+   * 
+   * @example
+   * {"featured":true,"badge":"Officially Recommended","tags":["Knowledge Base","RAG"]}
    */
   displayMetadata?: { [key: string]: any };
   /**
    * @remarks
-   * The multilingual display content, organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
+   * The multilingual display content organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.
    */
   i18n?: { [key: string]: DataI18nValue };
   /**
@@ -40,7 +43,7 @@ export class GetMcpMarketItemResponseBodyData extends $dara.Model {
   iconUrl?: string;
   /**
    * @remarks
-   * The number of times the template has been installed.
+   * The template installation count.
    * 
    * @example
    * 12
@@ -88,7 +91,7 @@ export class GetMcpMarketItemResponseBodyData extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The instructions for the MCP marketplace template.
+   * The usage instructions for the MCP marketplace template.
    * 
    * @example
    * # Knowledge\nKnowledge base query service
@@ -205,7 +208,7 @@ export class GetMcpMarketItemResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to locate and troubleshoot the request.
+   * The request ID used to locate and troubleshoot requests.
    * 
    * @example
    * request-123456

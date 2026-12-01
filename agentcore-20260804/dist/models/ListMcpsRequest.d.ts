@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListMcpsRequest extends $dara.Model {
     /**
      * @remarks
-     * The custom tags used to filter results. An exact match is required.
+     * Filters the results by custom tag. The value must exactly match the tag.
      *
      * @example
      * Knowledge base
@@ -10,7 +10,7 @@ export declare class ListMcpsRequest extends $dara.Model {
     customTag?: string;
     /**
      * @remarks
-     * 默认 false，仅返回修订号、状态、源和工具数量。需要完整配置时使用 GetMcp，或显式设置为 true。
+     * Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
      *
      * @example
      * false
@@ -42,7 +42,7 @@ export declare class ListMcpsRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The official usage tags used to filter results.
+     * Filters the results by official usage tag.
      *
      * @example
      * KNOWLEDGE_BASE
@@ -58,7 +58,7 @@ export declare class ListMcpsRequest extends $dara.Model {
     searchType?: string;
     /**
      * @remarks
-     * 按 MCP 类型筛选，省略时返回全部类型。
+     * Filters the results by MCP type. If this parameter is not specified, all types are returned.
      *
      * @example
      * VIRTUAL
@@ -66,7 +66,7 @@ export declare class ListMcpsRequest extends $dara.Model {
     type?: string;
     /**
      * @remarks
-     * Specifies whether the service is still subject to official template usage constraints.
+     * Specifies whether the service is still subject to the official template usage constraints.
      */
     usageActive?: boolean;
     static names(): {

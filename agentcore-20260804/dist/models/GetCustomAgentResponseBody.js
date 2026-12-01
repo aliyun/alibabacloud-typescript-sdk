@@ -77,20 +77,30 @@ exports.GetCustomAgentResponseBodyDataArtifactCode = GetCustomAgentResponseBodyD
 class GetCustomAgentResponseBodyDataArtifactContainer extends $dara.Model {
     static names() {
         return {
+            accountType: 'accountType',
             entrypoint: 'entrypoint',
+            image: 'image',
             instanceId: 'instanceId',
+            instanceName: 'instanceName',
             namespace: 'namespace',
+            pullRoleArn: 'pullRoleArn',
             repo: 'repo',
+            resolvedDigest: 'resolvedDigest',
             tag: 'tag',
             type: 'type',
         };
     }
     static types() {
         return {
+            accountType: 'string',
             entrypoint: 'string',
+            image: 'string',
             instanceId: 'string',
+            instanceName: 'string',
             namespace: 'string',
+            pullRoleArn: 'string',
             repo: 'string',
+            resolvedDigest: 'string',
             tag: 'string',
             type: 'string',
         };
@@ -187,6 +197,7 @@ exports.GetCustomAgentResponseBodyDataCurrentImagePullNetwork = GetCustomAgentRe
 class GetCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
     static names() {
         return {
+            digest: 'digest',
             image: 'image',
             instanceId: 'instanceId',
             namespace: 'namespace',
@@ -200,6 +211,7 @@ class GetCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
     }
     static types() {
         return {
+            digest: 'string',
             image: 'string',
             instanceId: 'string',
             namespace: 'string',

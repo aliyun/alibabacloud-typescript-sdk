@@ -21,7 +21,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   chunkSeq?: number;
   /**
    * @remarks
-   * The number of UTF-16 code units in the chunk content, using the same ChunkSize metric as EB.
+   * The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
    * 
    * @example
    * 512
@@ -29,7 +29,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   chunkSize?: number;
   /**
    * @remarks
-   * An opaque token that must be passed back as-is during updates. It is verified against the current published result at the beginning of the request, and an error is reported if it has expired. After a pure enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.
+   * The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if the token has expired. After a pure enable or disable operation starts, the token does not follow new results of concurrent publishing. Do not parse or generate the token manually.
    * 
    * @example
    * ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -45,7 +45,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The time in ISO 8601 UTC format.
+   * The creation time in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-27T02:00:00Z
@@ -53,7 +53,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+   * Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
    * 
    * @example
    * true
@@ -69,7 +69,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned when manual editing invalidates the mapping.
+   * The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The previous location is not returned when manual editing invalidates the mapping.
    * 
    * @example
    * p.3
@@ -77,7 +77,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   sourceLocation?: string;
   /**
    * @remarks
-   * The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.
+   * The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
    * 
    * @example
    * Product Guide > Configuration
@@ -85,7 +85,7 @@ export class GetChunkResponseBodyData extends $dara.Model {
   titlePath?: string;
   /**
    * @remarks
-   * The time in ISO 8601 UTC format.
+   * The creation time in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-27T02:05:00Z

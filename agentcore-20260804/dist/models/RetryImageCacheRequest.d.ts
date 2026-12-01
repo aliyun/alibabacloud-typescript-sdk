@@ -15,11 +15,14 @@ export declare class RetryImageCacheRequest extends $dara.Model {
     /**
      * @remarks
      * The retry image cache request body.
+     *
+     * @example
+     * {}
      */
     body?: RetryImageCacheRequestBody;
     /**
      * @remarks
-     * The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.
+     * The non-empty request identifier passed as a query parameter. The current implementation does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
      *
      * This parameter is required.
      *

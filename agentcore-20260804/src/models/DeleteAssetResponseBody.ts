@@ -45,7 +45,7 @@ export class DeleteAssetResponseBodyDataChunkConfigurationPreprocessRules extend
 export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The heading level used for splitting, ranging from 1 to 6. This parameter is required when the strategy is BY_HEADING. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * This parameter is required when the strategy is set to BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is verified by the backend based on the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
   headingLevel?: number;
   /**
    * @remarks
-   * The maximum chunk length, ranging from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+   * The maximum chunk size, which ranges from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server-side default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
   maxChunkSize?: number;
   /**
    * @remarks
-   * The overlap size in characters. This parameter takes effect only when the strategy is BY_LENGTH. The default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The chunk length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is validated by the backend based on the strategy.
+   * This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The size after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend based on the strategy.
    * 
    * @example
    * 40
@@ -69,12 +69,12 @@ export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
   overlapSize?: number;
   /**
    * @remarks
-   * The text preprocessing rules applied before splitting.
+   * The text preprocessing rules before splitting.
    */
   preprocessRules?: DeleteAssetResponseBodyDataChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * The separator string. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.
+   * This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
   separator?: string;
   /**
    * @remarks
-   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
+   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
    * 
    * This parameter is required.
    * 
@@ -127,7 +127,7 @@ export class DeleteAssetResponseBodyDataChunkConfiguration extends $dara.Model {
 export class DeleteAssetResponseBodyDataLastError extends $dara.Model {
   /**
    * @remarks
-   * The stable product error code. This code does not return internal task identifiers, stacks, or storage addresses.
+   * The stable product error code. Internal task IDs, stacks, or storage addresses are not returned.
    * 
    * @example
    * ProcessingFailed
@@ -167,7 +167,7 @@ export class DeleteAssetResponseBodyDataLastError extends $dara.Model {
 export class DeleteAssetResponseBodyDataMetadata extends $dara.Model {
   /**
    * @remarks
-   * The field name declared in metadataSchema. This name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
+   * The field name declared in metadataSchema. The name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.
    * 
    * This parameter is required.
    * 
@@ -177,7 +177,7 @@ export class DeleteAssetResponseBodyDataMetadata extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The string value parsed according to the schema type. If omitted or set to null during upload, no value is assigned and the field is populated by the schema. In the UpdateAsset operation, omitting the key, setting it to null, or providing an empty string deletes the key. Unsubmitted keys remain unchanged. For the DATETIME type, accepted formats include ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.
+   * The string parsed based on the schema type. If omitted or set to null during upload, no value is assigned and the field is populated by the schema. In the UpdateAsset operation, if the field is omitted, set to null, or set to an empty string, the key is deleted. Unsubmitted keys remain unchanged. For the DATETIME type, accepted formats include ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, and yyyy-MM-dd.
    * 
    * @example
    * engineering
@@ -217,12 +217,12 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The effective chunk configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
+   * The effective chunk configuration used for the current asset processing. Explicitly uploaded configurations take precedence over the default values of the knowledge base. Subsequent modifications to the knowledge base configuration do not change this snapshot.
    */
   chunkConfiguration?: DeleteAssetResponseBodyDataChunkConfiguration;
   /**
    * @remarks
-   * The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.
+   * The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.
    * 
    * @example
    * 20
@@ -262,7 +262,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The ID of the knowledge base to which the asset belongs.
+   * The knowledge base to which the asset belongs.
    * 
    * @example
    * kb-001
@@ -270,12 +270,12 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   knowledgeBaseId?: string;
   /**
    * @remarks
-   * The masked error of the current upload or processing. This error does not contain internal credentials, paths, or run identifiers.
+   * The masked error of the current upload or processing. This error does not contain internal credentials, paths, or run IDs.
    */
   lastError?: DeleteAssetResponseBodyDataLastError;
   /**
    * @remarks
-   * The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite old effective values until a new result is published.
+   * The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projection do not overwrite old effective values before a new result is published.
    * 
    * @example
    * [{"key":"department","value":"engineering"}]
@@ -283,7 +283,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   metadata?: DeleteAssetResponseBodyDataMetadata[];
   /**
    * @remarks
-   * The display name of the asset. By default, the uploaded file name is used. You can modify the display name by calling UpdateAsset.
+   * The display name of the asset. By default, the uploaded file name is used. You can call the UpdateAsset operation to modify the display name.
    * 
    * @example
    * guide.pdf
@@ -291,7 +291,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.
+   * Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the first processing fails.
    * 
    * @example
    * true
@@ -299,7 +299,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   publishedResultAvailable?: boolean;
   /**
    * @remarks
-   * The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
+   * The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.
    * 
    * @example
    * 102400
@@ -307,7 +307,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   sizeBytes?: number;
   /**
    * @remarks
-   * The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.
+   * The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if the time is not provided.
    * 
    * @example
    * 1793066400000
@@ -323,7 +323,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The URI of the original file source. This URI is used only for tracing. It does not grant download authorization or trigger server-side fetching.
+   * The URI of the original file source. This URI is used only for tracing. It does not grant download permissions or trigger server-side fetching.
    * 
    * @example
    * oss://source-bucket/path/guide.pdf
@@ -331,7 +331,7 @@ export class DeleteAssetResponseBodyData extends $dara.Model {
   sourceUri?: string;
   /**
    * @remarks
-   * The current upload or processing status of the document. Upload, rebuild, and chunk body editing operations are polled by using GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates a final failure and returns lastError. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.
+   * The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled by using GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This status does not indicate the result of a historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.
    * 
    * @example
    * DELETING
@@ -451,7 +451,7 @@ export class DeleteAssetResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 01A00000-0000-0000-0000-000000000001

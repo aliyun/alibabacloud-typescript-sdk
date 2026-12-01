@@ -26,6 +26,9 @@ export class SubmitSkillVersionRequest extends $dara.Model {
   /**
    * @remarks
    * The request body.
+   * 
+   * @example
+   * {}
    */
   body?: SubmitSkillVersionRequestBody;
   static names(): { [key: string]: string } {

@@ -37,7 +37,7 @@ export class CompleteAssetUploadRequestBody extends $dara.Model {
 export class CompleteAssetUploadRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.
+   * Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.
    * 
    * This parameter is required.
    */

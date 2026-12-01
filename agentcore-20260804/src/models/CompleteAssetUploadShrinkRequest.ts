@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CompleteAssetUploadShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.
+   * Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.
    * 
    * This parameter is required.
    */

@@ -13,7 +13,7 @@ export class ListCustomAgentsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The opaque token for querying the next page. Omit this parameter in the first request. For subsequent requests, use the `nextToken` value from the previous response as is and keep the same workspace. Do not construct the token manually.
+   * The opaque token for querying the next page. Omit this parameter in the first request. For subsequent requests, use the nextToken value from the previous response as is and keep the same workspace. Do not construct this token manually.
    * 
    * @example
    * djE6YWdlbnRjb3JlLmFnZW50Lmxpc3QuY3VzdG9tOjIw
