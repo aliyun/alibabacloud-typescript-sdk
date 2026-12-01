@@ -37,7 +37,7 @@ export class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model 
   id?: string;
   /**
    * @remarks
-   * The plugin type. This operation returns only plugins of the source type.
+   * The plugin type. This operation returns only source plugins.
    * 
    * @example
    * source
@@ -45,12 +45,22 @@ export class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model 
   kind?: string;
   /**
    * @remarks
-   * The datasource config template (JSON character string, structure varies depending on the plugin).
+   * The datasource config template. It is a JSON string and its structure varies depending on the plugin.
    * 
    * @example
-   * {"hint":"Select import scope","fields":[{"key":"folderIds","type":"string-list","label":"Folder / document scope"}]}
+   * {"hint":"Select the import scope","fields":[{"key":"folderIds","type":"string-list","label":"Folder / Document scope"}]}
    */
   sourceConfig?: string;
+  /**
+   * @remarks
+   * Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.
+   */
+  userEgressAllowlist?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.
+   */
+  userSourceDomain?: boolean;
   /**
    * @remarks
    * The version.
@@ -67,6 +77,8 @@ export class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model 
       id: 'Id',
       kind: 'Kind',
       sourceConfig: 'SourceConfig',
+      userEgressAllowlist: 'UserEgressAllowlist',
+      userSourceDomain: 'UserSourceDomain',
       version: 'Version',
     };
   }
@@ -79,6 +91,8 @@ export class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model 
       id: 'string',
       kind: 'string',
       sourceConfig: 'string',
+      userEgressAllowlist: 'boolean',
+      userSourceDomain: 'boolean',
       version: 'string',
     };
   }

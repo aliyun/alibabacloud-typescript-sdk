@@ -15,7 +15,7 @@ export class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
   authKind?: string;
   /**
    * @remarks
-   * The idempotency token.
+   * The idempotence token.
    * 
    * @example
    * sync-connection-20260923-001
@@ -28,9 +28,14 @@ export class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * R&D team DingTalk data source
+   * R&D Team DingTalk Data Source
    */
   displayName?: string;
+  /**
+   * @remarks
+   * The connection-level additional outbound whitelist used to allow other HTTPS origins required for the plugin to access the instance. Elements must be HTTPS origins without paths, query parameters, or fragments, with a maximum of 20 entries. The host must resolve to a public IP address. Passing an empty array indicates no additions. This parameter can only be submitted when the plugin returns UserEgressAllowlist=true.
+   */
+  egressAllowlist?: string[];
   /**
    * @remarks
    * The plugin ID.
@@ -41,6 +46,14 @@ export class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
    * dingtalk
    */
   pluginId?: string;
+  /**
+   * @remarks
+   * The base URL of the private deployment instance, which can include a subpath such as https://kb.example.com/wiki. This parameter is required when the plugin returns UserSourceDomain=true. Only HTTPS absolute addresses are supported. The host must be a publicly accessible domain name, not an IP address or a wildcard. The URL cannot contain user information, query parameters, or fragments. This parameter cannot be modified after creation.
+   * 
+   * @example
+   * https://kb.example.com/wiki
+   */
+  sourceDomain?: string;
   /**
    * @remarks
    * The workspace ID.
@@ -56,7 +69,9 @@ export class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
       authKind: 'AuthKind',
       clientToken: 'ClientToken',
       displayName: 'DisplayName',
+      egressAllowlist: 'EgressAllowlist',
       pluginId: 'PluginId',
+      sourceDomain: 'SourceDomain',
       workspaceId: 'WorkspaceId',
     };
   }
@@ -66,12 +81,17 @@ export class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
       authKind: 'string',
       clientToken: 'string',
       displayName: 'string',
+      egressAllowlist: { 'type': 'array', 'itemType': 'string' },
       pluginId: 'string',
+      sourceDomain: 'string',
       workspaceId: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.egressAllowlist)) {
+      $dara.Model.validateArray(this.egressAllowlist);
+    }
     super.validate();
   }
 

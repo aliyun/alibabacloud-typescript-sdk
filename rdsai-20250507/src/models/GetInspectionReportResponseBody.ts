@@ -66,7 +66,7 @@ export class GetInspectionReportResponseBodyDataDataItems extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The category name.
+   * The name of the category.
    * 
    * @example
    * instance_runningstatus
@@ -113,7 +113,7 @@ export class GetInspectionReportResponseBodyDataData extends $dara.Model {
   group?: string;
   /**
    * @remarks
-   * The attached resource names.
+   * The name of the attached resource.
    */
   items?: GetInspectionReportResponseBodyDataDataItems[];
   static names(): { [key: string]: string } {
@@ -145,7 +145,7 @@ export class GetInspectionReportResponseBodyDataData extends $dara.Model {
 export class GetInspectionReportResponseBodyDataLevelSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of error items.
+   * Error.
    * 
    * @example
    * 2
@@ -153,7 +153,7 @@ export class GetInspectionReportResponseBodyDataLevelSummary extends $dara.Model
   error?: number;
   /**
    * @remarks
-   * The number of failed items.
+   * Failed.
    * 
    * @example
    * 3
@@ -161,7 +161,7 @@ export class GetInspectionReportResponseBodyDataLevelSummary extends $dara.Model
   failed?: number;
   /**
    * @remarks
-   * The number of normal items.
+   * Normal.
    * 
    * @example
    * 10
@@ -169,7 +169,7 @@ export class GetInspectionReportResponseBodyDataLevelSummary extends $dara.Model
   normal?: number;
   /**
    * @remarks
-   * The number of warning items.
+   * Warning.
    * 
    * @example
    * 1
@@ -210,7 +210,7 @@ export class GetInspectionReportResponseBodyData extends $dara.Model {
   data?: GetInspectionReportResponseBodyDataData[];
   /**
    * @remarks
-   * The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.
+   * The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2026-01-31T02:05:04Z
@@ -248,11 +248,11 @@ export class GetInspectionReportResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The Markdown text.
-   * * If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty ("").
-   * * If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.
+   * * If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty ("").
+   * * If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.
    * 
    * @example
-   * # RDS Instance Inspection Report\n\n**Instance ID**: `rm-2zep6e5u6l2yu****`\n\n**Engine Type**: MySQL\n\n**Region**: cn-beijing\n\n**Time Range (UTC)**: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n> This inspection includes **60** checks, of which 1 warning, 57 normal, and 2 failed to retrieve data..
+   * # RDS Instance Inspection Report\n\n**Instance ID**: `rm-2zep6e5u6l2yu****`\n\n**Engine Type**: MySQL\n\n**Region**: cn-beijing\n\n**Time Range (UTC)**: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n> This inspection includes a total of **60** checks, including 1 warning, 57 normal items, and 2 data retrieval failures..
    */
   markdownText?: string;
   /**
@@ -265,7 +265,7 @@ export class GetInspectionReportResponseBodyData extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.
+   * The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2025-11-06T16:00:00Z
@@ -325,7 +325,7 @@ export class GetInspectionReportResponseBody extends $dara.Model {
    * The Markdown text.
    * 
    * @example
-   * # RDS Batch Inspection Summary Report\n\n> This batch inspection checked **1** instance; **1** instance was found with warnings (1 warning in total)..
+   * # RDS Batch Inspection Summary Report\n\n> This batch inspection checked a total of **1** instance and found **1** instance with warnings (1 warning in total)..
    */
   markdownText?: string;
   /**
@@ -345,13 +345,19 @@ export class GetInspectionReportResponseBody extends $dara.Model {
    */
   taskId?: string;
   /**
+   * @remarks
+   * The ID of the inspection template used to generate the inspection report.
+   * 
    * @example
    * system-default-mysql-template
    */
   templateId?: string;
   /**
+   * @remarks
+   * The name of the inspection template used to generate the inspection report.
+   * 
    * @example
-   * MySQL 默认巡检模板
+   * MySQL default inspection template
    */
   templateName?: string;
   static names(): { [key: string]: string } {

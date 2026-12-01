@@ -32,6 +32,7 @@ class UpdateContextDatabaseSyncConnectionRequest extends $dara.Model {
             clientToken: 'ClientToken',
             connectionId: 'ConnectionId',
             displayName: 'DisplayName',
+            egressAllowlist: 'EgressAllowlist',
             workspaceId: 'WorkspaceId',
         };
     }
@@ -40,10 +41,14 @@ class UpdateContextDatabaseSyncConnectionRequest extends $dara.Model {
             clientToken: 'string',
             connectionId: 'string',
             displayName: 'string',
+            egressAllowlist: { 'type': 'array', 'itemType': 'string' },
             workspaceId: 'string',
         };
     }
     validate() {
+        if (Array.isArray(this.egressAllowlist)) {
+            $dara.Model.validateArray(this.egressAllowlist);
+        }
         super.validate();
     }
     constructor(map) {

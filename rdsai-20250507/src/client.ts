@@ -740,14 +740,21 @@ export default class Client extends OpenApi {
    * Creates a synchronization connection.
    * 
    * @remarks
-   * For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.
+   * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+   * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.
    * 
-   * @param request - CreateContextDatabaseSyncConnectionRequest
+   * @param tmpReq - CreateContextDatabaseSyncConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateContextDatabaseSyncConnectionResponse
    */
-  async createContextDatabaseSyncConnectionWithOptions(request: $_model.CreateContextDatabaseSyncConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateContextDatabaseSyncConnectionResponse> {
-    request.validate();
+  async createContextDatabaseSyncConnectionWithOptions(tmpReq: $_model.CreateContextDatabaseSyncConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateContextDatabaseSyncConnectionResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateContextDatabaseSyncConnectionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.egressAllowlist)) {
+      request.egressAllowlistShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.egressAllowlist, "EgressAllowlist", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.authKind)) {
       query["AuthKind"] = request.authKind;
@@ -761,8 +768,16 @@ export default class Client extends OpenApi {
       query["DisplayName"] = request.displayName;
     }
 
+    if (!$dara.isNull(request.egressAllowlistShrink)) {
+      query["EgressAllowlist"] = request.egressAllowlistShrink;
+    }
+
     if (!$dara.isNull(request.pluginId)) {
       query["PluginId"] = request.pluginId;
+    }
+
+    if (!$dara.isNull(request.sourceDomain)) {
+      query["SourceDomain"] = request.sourceDomain;
     }
 
     if (!$dara.isNull(request.workspaceId)) {
@@ -790,7 +805,8 @@ export default class Client extends OpenApi {
    * Creates a synchronization connection.
    * 
    * @remarks
-   * For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.
+   * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+   * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.
    * 
    * @param request - CreateContextDatabaseSyncConnectionRequest
    * @returns CreateContextDatabaseSyncConnectionResponse
@@ -2238,9 +2254,9 @@ export default class Client extends OpenApi {
    * Queries the list of supported sandbox templates.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * RDS Supabase
-   * ### Related documentation
+   * ### Related feature documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
    * 
    * @param request - DescribeCommonSandboxTemplatesRequest
@@ -2283,9 +2299,9 @@ export default class Client extends OpenApi {
    * Queries the list of supported sandbox templates.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * RDS Supabase
-   * ### Related documentation
+   * ### Related feature documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
    * 
    * @param request - DescribeCommonSandboxTemplatesRequest
@@ -3065,10 +3081,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the sandbox templates used to create Supabase sandboxes.
+   * Queries a list of sandbox templates for creating Supabase sandboxes.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * RDS Supabase
    * ### Related documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -3130,10 +3146,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the sandbox templates used to create Supabase sandboxes.
+   * Queries a list of sandbox templates for creating Supabase sandboxes.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * RDS Supabase
    * ### Related documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -3424,10 +3440,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
+   * Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
    * 
    * @remarks
-   * Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
+   * Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
    * 
    * @param request - GetContextDatabaseCreditUsageSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3482,10 +3498,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
+   * Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
    * 
    * @remarks
-   * Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
+   * Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
    * 
    * @param request - GetContextDatabaseCreditUsageSummaryRequest
    * @returns GetContextDatabaseCreditUsageSummaryResponse
@@ -3496,10 +3512,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the member credit consumption ranking for a single workspace under the caller\\"s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call `ListContextDatabaseCreditUsageRecords`.
+   * Queries the ranking of member credit consumption for a single workspace within the caller\\"s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.
    * 
    * @remarks
-   * Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.
+   * Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.
    * 
    * @param request - GetContextDatabaseCreditUsageSummaryByMemberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3554,10 +3570,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the member credit consumption ranking for a single workspace under the caller\\"s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call `ListContextDatabaseCreditUsageRecords`.
+   * Queries the ranking of member credit consumption for a single workspace within the caller\\"s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.
    * 
    * @remarks
-   * Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.
+   * Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.
    * 
    * @param request - GetContextDatabaseCreditUsageSummaryByMemberRequest
    * @returns GetContextDatabaseCreditUsageSummaryByMemberResponse
@@ -3568,7 +3584,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a datasource configuration.
+   * Retrieves the details of a data source.
    * 
    * @remarks
    * Retrieves the details of a connection.
@@ -3606,7 +3622,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a datasource configuration.
+   * Retrieves the details of a data source.
    * 
    * @remarks
    * Retrieves the details of a connection.
@@ -4036,7 +4052,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
+   * Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
    * 
    * @remarks
    * Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.
@@ -4078,7 +4094,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
+   * Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
    * 
    * @remarks
    * Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.
@@ -4408,7 +4424,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.
+   * Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.
    * 
    * @param request - GetScheduledReportsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4455,7 +4471,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.
+   * Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.
    * 
    * @param request - GetScheduledReportsRequest
    * @returns GetScheduledReportsResponse
@@ -4528,7 +4544,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.
+   * Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.
    * 
    * @param request - GetStandAloneReportsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4575,7 +4591,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.
+   * Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.
    * 
    * @param request - GetStandAloneReportsRequest
    * @returns GetStandAloneReportsResponse
@@ -4704,10 +4720,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.
+   * Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.
    * 
    * @remarks
-   * Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.
+   * Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.
    * 
    * @param request - ListContextDatabaseCreditUsageRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4774,10 +4790,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.
+   * Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.
    * 
    * @remarks
-   * Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.
+   * Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.
    * 
    * @param request - ListContextDatabaseCreditUsageRecordsRequest
    * @returns ListContextDatabaseCreditUsageRecordsResponse
@@ -4847,8 +4863,8 @@ export default class Client extends OpenApi {
    * Lists the data sources in a workspace.
    * 
    * @remarks
-   * By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-   * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.
+   * By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+   * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.
    * 
    * @param request - ListContextDatabaseSyncConnectionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4894,8 +4910,8 @@ export default class Client extends OpenApi {
    * Lists the data sources in a workspace.
    * 
    * @remarks
-   * By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-   * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.
+   * By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+   * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.
    * 
    * @param request - ListContextDatabaseSyncConnectionsRequest
    * @returns ListContextDatabaseSyncConnectionsResponse
@@ -5085,8 +5101,7 @@ export default class Client extends OpenApi {
    * Lists available synchronization plugins.
    * 
    * @remarks
-   * This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-   * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+   * This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.
    * 
    * @param request - ListContextDatabaseSyncPluginsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5120,8 +5135,7 @@ export default class Client extends OpenApi {
    * Lists available synchronization plugins.
    * 
    * @remarks
-   * This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-   * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+   * This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.
    * 
    * @param request - ListContextDatabaseSyncPluginsRequest
    * @returns ListContextDatabaseSyncPluginsResponse
@@ -5695,7 +5709,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of basic information about all inspection configurations under a specified user UID.
+   * Queries a list of basic information about all inspection configurations for a specified user ID.
    * 
    * @param request - ListScheduledTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5734,7 +5748,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of basic information about all inspection configurations under a specified user UID.
+   * Queries a list of basic information about all inspection configurations for a specified user ID.
    * 
    * @param request - ListScheduledTasksRequest
    * @returns ListScheduledTasksResponse
@@ -5818,7 +5832,7 @@ export default class Client extends OpenApi {
    * Modifies the modules of an RDS AI application instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -5868,6 +5882,10 @@ export default class Client extends OpenApi {
       query["RegionId"] = request.regionId;
     }
 
+    if (!$dara.isNull(request.vSwitchId)) {
+      query["VSwitchId"] = request.vSwitchId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -5889,7 +5907,7 @@ export default class Client extends OpenApi {
    * Modifies the modules of an RDS AI application instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
    * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -7609,17 +7627,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the metadata of a data source.
+   * Updates datasource metadata.
    * 
    * @remarks
-   * For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.
+   * For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.
    * 
-   * @param request - UpdateContextDatabaseSyncConnectionRequest
+   * @param tmpReq - UpdateContextDatabaseSyncConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateContextDatabaseSyncConnectionResponse
    */
-  async updateContextDatabaseSyncConnectionWithOptions(request: $_model.UpdateContextDatabaseSyncConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateContextDatabaseSyncConnectionResponse> {
-    request.validate();
+  async updateContextDatabaseSyncConnectionWithOptions(tmpReq: $_model.UpdateContextDatabaseSyncConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateContextDatabaseSyncConnectionResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateContextDatabaseSyncConnectionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.egressAllowlist)) {
+      request.egressAllowlistShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.egressAllowlist, "EgressAllowlist", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
@@ -7631,6 +7655,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.displayName)) {
       query["DisplayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.egressAllowlistShrink)) {
+      query["EgressAllowlist"] = request.egressAllowlistShrink;
     }
 
     if (!$dara.isNull(request.workspaceId)) {
@@ -7655,10 +7683,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the metadata of a data source.
+   * Updates datasource metadata.
    * 
    * @remarks
-   * For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.
+   * For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.
    * 
    * @param request - UpdateContextDatabaseSyncConnectionRequest
    * @returns UpdateContextDatabaseSyncConnectionResponse

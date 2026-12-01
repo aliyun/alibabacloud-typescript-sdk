@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetContextDatabaseCreditUsageSummaryResponseBodyBuckets extends $dara.Model {
   /**
    * @remarks
-   * The start time of the bucket, in ISO 8601 UTC time format ending with `Z`.
+   * The start time of the bucket, in ISO 8601 UTC time format ending with Z.
    * 
    * @example
    * 2026-10-01T00:00:00Z
@@ -13,7 +13,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBodyBuckets extends $da
   bucketStart?: string;
   /**
    * @remarks
-   * The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when all records are unpriced.
+   * The total credit consumption of priced records in the bucket. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when all records are unpriced.
    * 
    * @example
    * 0.2513
@@ -21,7 +21,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBodyBuckets extends $da
   credits?: string;
   /**
    * @remarks
-   * The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).
+   * The billing item corresponding to the bucket. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).
    * 
    * @example
    * ContextGrowth
@@ -108,7 +108,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBody extends $dara.Mode
   dimension?: string;
   /**
    * @remarks
-   * The end time of the query interval passed in the request, exclusive.
+   * The end time of the query range passed in the request, exclusive.
    * 
    * @example
    * 2026-10-15T00:00:00Z
@@ -124,7 +124,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBody extends $dara.Mode
   interval?: string;
   /**
    * @remarks
-   * The ID of the API request, which is used to troubleshoot call issues.
+   * The ID of the OpenAPI request, used to troubleshoot call issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -132,7 +132,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * The start time of the query interval passed in the request, inclusive.
+   * The start time of the query range passed in the request, inclusive.
    * 
    * @example
    * 2026-09-15T00:00:00Z
@@ -140,7 +140,7 @@ export class GetContextDatabaseCreditUsageSummaryResponseBody extends $dara.Mode
   startTime?: string;
   /**
    * @remarks
-   * The total credit consumption of priced records that meet the filter conditions within the query interval. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string `0` when there are no priced records. Unpriced records are not included in the total. Do not treat this value as the final bill amount.
+   * The total credit consumption of priced records that meet the filter conditions within the query range. Returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. Returns the string 0 when there are no priced records. Unpriced records are not included in the total, and this value should not be considered the final bill amount.
    * 
    * @example
    * 0.2513

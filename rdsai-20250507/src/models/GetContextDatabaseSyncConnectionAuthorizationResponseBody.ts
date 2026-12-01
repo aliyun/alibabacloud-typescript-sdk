@@ -13,7 +13,7 @@ export class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData exten
   authKind?: string;
   /**
    * @remarks
-   * The authorization status.
+   * The authorization state.
    * 
    * @example
    * ready
@@ -35,6 +35,11 @@ export class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData exten
    * R&D team DingTalk data source
    */
   displayName?: string;
+  /**
+   * @remarks
+   * The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.
+   */
+  egressAllowlist?: string[];
   /**
    * @remarks
    * The connection ID, which is a system-generated UUID.
@@ -85,6 +90,14 @@ export class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData exten
   secretUpdatedAt?: string;
   /**
    * @remarks
+   * The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.
+   * 
+   * @example
+   * https://kb.example.com/wiki
+   */
+  sourceDomain?: string;
+  /**
+   * @remarks
    * The update time.
    * 
    * @example
@@ -105,12 +118,14 @@ export class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData exten
       authState: 'AuthState',
       createdAt: 'CreatedAt',
       displayName: 'DisplayName',
+      egressAllowlist: 'EgressAllowlist',
       id: 'Id',
       pluginId: 'PluginId',
       remediation: 'Remediation',
       scopeReport: 'ScopeReport',
       secretFingerprint: 'SecretFingerprint',
       secretUpdatedAt: 'SecretUpdatedAt',
+      sourceDomain: 'SourceDomain',
       updatedAt: 'UpdatedAt',
       verifiedAt: 'VerifiedAt',
     };
@@ -122,18 +137,23 @@ export class GetContextDatabaseSyncConnectionAuthorizationResponseBodyData exten
       authState: 'string',
       createdAt: 'string',
       displayName: 'string',
+      egressAllowlist: { 'type': 'array', 'itemType': 'string' },
       id: 'string',
       pluginId: 'string',
       remediation: 'string',
       scopeReport: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       secretFingerprint: 'string',
       secretUpdatedAt: 'string',
+      sourceDomain: 'string',
       updatedAt: 'string',
       verifiedAt: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.egressAllowlist)) {
+      $dara.Model.validateArray(this.egressAllowlist);
+    }
     if(this.scopeReport) {
       $dara.Model.validateMap(this.scopeReport);
     }

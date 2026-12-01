@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetContextDatabaseCreditUsageSummaryByMemberRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query interval, exclusive. It must be later than `StartTime`. Use the ISO 8601 time format, such as `2026-10-08T00:00:00Z` (UTC).
+   * The end time of the query range, exclusive. It must be later than StartTime. Use the ISO 8601 format, such as `2026-10-08T00:00:00Z` (UTC).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetContextDatabaseCreditUsageSummaryByMemberRequest extends $dara.M
   endTime?: string;
   /**
    * @remarks
-   * The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an `InvalidParameter` error.
+   * The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory read), MemoryWrite (memory write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Specifying storage items or unlisted values returns an InvalidParameter error.
    * 
    * @example
    * MemoryWrite
@@ -23,7 +23,7 @@ export class GetContextDatabaseCreditUsageSummaryByMemberRequest extends $dara.M
   item?: string;
   /**
    * @remarks
-   * The member ID used to filter the aggregated results. If specified, only this member is analyzed without changing the caller identity. An empty list is returned if no matching records are found.
+   * The member ID used to filter the aggregated results. If specified, only this member is analyzed, and the caller identity remains unchanged. An empty list is returned if no matching records are found.
    * 
    * @example
    * mb-abcdefghijklmno
@@ -47,7 +47,7 @@ export class GetContextDatabaseCreditUsageSummaryByMemberRequest extends $dara.M
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the query interval, inclusive. Use the ISO 8601 time format, such as `2026-10-01T00:00:00Z` (UTC).
+   * The start time of the query range, inclusive. Use the ISO 8601 format, such as `2026-10-01T00:00:00Z` (UTC).
    * 
    * This parameter is required.
    * 

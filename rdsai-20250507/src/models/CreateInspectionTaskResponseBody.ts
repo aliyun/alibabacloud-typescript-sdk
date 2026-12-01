@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInspectionTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The inspection task ID.
+   * The ID of the inspection task.
    * 
    * @example
    * 9adf8567-b619-4d37-8ff2-01d38a76****
@@ -40,7 +40,7 @@ export class CreateInspectionTaskResponseBody extends $dara.Model {
   data?: CreateInspectionTaskResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * Task created successfully
@@ -56,7 +56,7 @@ export class CreateInspectionTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The request result.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

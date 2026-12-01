@@ -5,20 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCommonSandboxTemplatesResponseBodyTemplates extends $dara.Model {
   /**
    * @remarks
-   * The default number of CPUs for a sandbox created by using this template.
+   * The default number of CPUs for sandboxes created by using this template.
    * 
    * @example
    * 1
    */
   defaultCpu?: string;
   /**
+   * @remarks
+   * The default disk space for sandboxes created by using this template.
+   * 
    * @example
    * 30Gi
    */
   defaultDisk?: string;
   /**
    * @remarks
-   * The default memory size for a sandbox created by using this template. The unit ends with Gi.
+   * The default memory size for sandboxes created by using this template, in Gi.
    * 
    * @example
    * 1Gi
@@ -26,7 +29,7 @@ export class DescribeCommonSandboxTemplatesResponseBodyTemplates extends $dara.M
   defaultMemory?: string;
   /**
    * @remarks
-   * The default number of prewarmed sandboxes.
+   * The default number of pre-warmed sandboxes.
    * 
    * @example
    * 1
@@ -34,7 +37,7 @@ export class DescribeCommonSandboxTemplatesResponseBodyTemplates extends $dara.M
   defaultReplicas?: number;
   /**
    * @remarks
-   * The sandbox template description.
+   * The description of the sandbox template.
    * 
    * @example
    * Execute user-provided Python code in the sandbox environment. Runs any Python script the user provides and returns the output.
@@ -42,7 +45,7 @@ export class DescribeCommonSandboxTemplatesResponseBodyTemplates extends $dara.M
   description?: string;
   /**
    * @remarks
-   * The sandbox template name.
+   * The name of the sandbox template.
    * 
    * @example
    * desktop
@@ -82,7 +85,7 @@ export class DescribeCommonSandboxTemplatesResponseBodyTemplates extends $dara.M
 export class DescribeCommonSandboxTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter. You do not need to specify this parameter.
+   * A reserved parameter. You can ignore this parameter.
    * 
    * @example
    * None
@@ -90,7 +93,7 @@ export class DescribeCommonSandboxTemplatesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+   * The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
    * 
    * @example
    * AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=

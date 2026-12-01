@@ -33,12 +33,14 @@ class GetContextDatabaseSyncConnectionResponseBodyData extends $dara.Model {
             authState: 'AuthState',
             createdAt: 'CreatedAt',
             displayName: 'DisplayName',
+            egressAllowlist: 'EgressAllowlist',
             id: 'Id',
             pluginId: 'PluginId',
             remediation: 'Remediation',
             scopeReport: 'ScopeReport',
             secretFingerprint: 'SecretFingerprint',
             secretUpdatedAt: 'SecretUpdatedAt',
+            sourceDomain: 'SourceDomain',
             updatedAt: 'UpdatedAt',
             verifiedAt: 'VerifiedAt',
         };
@@ -49,17 +51,22 @@ class GetContextDatabaseSyncConnectionResponseBodyData extends $dara.Model {
             authState: 'string',
             createdAt: 'string',
             displayName: 'string',
+            egressAllowlist: { 'type': 'array', 'itemType': 'string' },
             id: 'string',
             pluginId: 'string',
             remediation: 'string',
             scopeReport: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             secretFingerprint: 'string',
             secretUpdatedAt: 'string',
+            sourceDomain: 'string',
             updatedAt: 'string',
             verifiedAt: 'string',
         };
     }
     validate() {
+        if (Array.isArray(this.egressAllowlist)) {
+            $dara.Model.validateArray(this.egressAllowlist);
+        }
         if (this.scopeReport) {
             $dara.Model.validateMap(this.scopeReport);
         }

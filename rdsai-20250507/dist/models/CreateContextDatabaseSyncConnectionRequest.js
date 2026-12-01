@@ -32,7 +32,9 @@ class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
             authKind: 'AuthKind',
             clientToken: 'ClientToken',
             displayName: 'DisplayName',
+            egressAllowlist: 'EgressAllowlist',
             pluginId: 'PluginId',
+            sourceDomain: 'SourceDomain',
             workspaceId: 'WorkspaceId',
         };
     }
@@ -41,11 +43,16 @@ class CreateContextDatabaseSyncConnectionRequest extends $dara.Model {
             authKind: 'string',
             clientToken: 'string',
             displayName: 'string',
+            egressAllowlist: { 'type': 'array', 'itemType': 'string' },
             pluginId: 'string',
+            sourceDomain: 'string',
             workspaceId: 'string',
         };
     }
     validate() {
+        if (Array.isArray(this.egressAllowlist)) {
+            $dara.Model.validateArray(this.egressAllowlist);
+        }
         super.validate();
     }
     constructor(map) {

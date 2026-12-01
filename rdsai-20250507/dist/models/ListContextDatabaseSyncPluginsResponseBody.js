@@ -35,6 +35,8 @@ class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model {
             id: 'Id',
             kind: 'Kind',
             sourceConfig: 'SourceConfig',
+            userEgressAllowlist: 'UserEgressAllowlist',
+            userSourceDomain: 'UserSourceDomain',
             version: 'Version',
         };
     }
@@ -46,6 +48,8 @@ class ListContextDatabaseSyncPluginsResponseBodyData extends $dara.Model {
             id: 'string',
             kind: 'string',
             sourceConfig: 'string',
+            userEgressAllowlist: 'boolean',
+            userSourceDomain: 'boolean',
             version: 'string',
         };
     }

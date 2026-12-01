@@ -17,7 +17,7 @@ export declare class DescribeSandboxTemplatesRequest extends $dara.Model {
     instanceName?: string;
     /**
      * @remarks
-     * A reserved parameter. Ignore this parameter.
+     * The backup parameter. You can ignore this parameter.
      *
      * @example
      * 5

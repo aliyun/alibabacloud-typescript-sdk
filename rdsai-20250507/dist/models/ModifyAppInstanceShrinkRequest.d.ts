@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyAppInstanceShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * A reserved parameter.
+     * The reserved parameter.
      *
      * @example
      * Reserved parameter
@@ -10,7 +10,7 @@ export declare class ModifyAppInstanceShrinkRequest extends $dara.Model {
     branchName?: string;
     /**
      * @remarks
-     * The client token used to ensure idempotence.
+     * The idempotency parameter.
      *
      * @example
      * ETnLKlblzczshOTUbOCz****
@@ -49,7 +49,7 @@ export declare class ModifyAppInstanceShrinkRequest extends $dara.Model {
     instanceName?: string;
     /**
      * @remarks
-     * A reserved parameter.
+     * The reserved parameter.
      *
      * @example
      * Reserved parameter
@@ -63,6 +63,14 @@ export declare class ModifyAppInstanceShrinkRequest extends $dara.Model {
      * cn-beijing
      */
     regionId?: string;
+    /**
+     * @remarks
+     * The reserved parameter.
+     *
+     * @example
+     * Reserved parameter
+     */
+    vSwitchId?: string;
     static names(): {
         [key: string]: string;
     };

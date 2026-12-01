@@ -10,7 +10,7 @@ export declare class GetContextDatabaseSyncConnectionAuthorizationResponseBodyDa
     authKind?: string;
     /**
      * @remarks
-     * The authorization status.
+     * The authorization state.
      *
      * @example
      * ready
@@ -32,6 +32,11 @@ export declare class GetContextDatabaseSyncConnectionAuthorizationResponseBodyDa
      * R&D team DingTalk data source
      */
     displayName?: string;
+    /**
+     * @remarks
+     * The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.
+     */
+    egressAllowlist?: string[];
     /**
      * @remarks
      * The connection ID, which is a system-generated UUID.
@@ -82,6 +87,14 @@ export declare class GetContextDatabaseSyncConnectionAuthorizationResponseBodyDa
      * 2026-09-23T10:00:00+08:00
      */
     secretUpdatedAt?: string;
+    /**
+     * @remarks
+     * The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.
+     *
+     * @example
+     * https://kb.example.com/wiki
+     */
+    sourceDomain?: string;
     /**
      * @remarks
      * The update time.

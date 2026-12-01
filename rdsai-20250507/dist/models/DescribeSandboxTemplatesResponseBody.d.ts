@@ -2,7 +2,9 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extends $dara.Model {
     /**
      * @remarks
-     * The creation source of the sandbox template. Valid values: user (created by a user) and system (created by the system).
+     * The creation source of the sandbox template. Valid values:
+     * - user: Created by a user.
+     * - system: Created by the system.
      *
      * @example
      * user
@@ -10,7 +12,7 @@ export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extend
     createdBy?: string;
     /**
      * @remarks
-     * The number of vCPUs allocated to the sandbox created by using this template.
+     * The number of CPUs for the sandbox created by using this template.
      *
      * @example
      * 2
@@ -18,7 +20,7 @@ export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extend
     defaultCpu?: string;
     /**
      * @remarks
-     * The default disk space of the sandbox created by using this template.
+     * The default disk space size of the sandbox created by using this template.
      *
      * @example
      * 30Gi
@@ -66,7 +68,7 @@ export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extend
     name?: string;
     /**
      * @remarks
-     * The number of replicas of the sandbox template.
+     * The number of replicas for the sandbox template.
      *
      * @example
      * 1
@@ -74,14 +76,14 @@ export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extend
     replicas?: number;
     /**
      * @remarks
-     * The custom tags of the sandbox template. The key is the tag name and the value is the tag value.
+     * The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.
      */
     tags?: {
         [key: string]: string;
     };
     /**
      * @remarks
-     * The ID of the sandbox template. Specify this ID when you create a sandbox by using this template.
+     * The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.
      *
      * @example
      * code-interpreter-asdxxxx
@@ -101,7 +103,7 @@ export declare class DescribeSandboxTemplatesResponseBodySandboxTemplates extend
 export declare class DescribeSandboxTemplatesResponseBody extends $dara.Model {
     /**
      * @remarks
-     * A reserved parameter. Ignore this parameter.
+     * The backup parameter. You can ignore this parameter.
      *
      * @example
      * None
@@ -109,7 +111,7 @@ export declare class DescribeSandboxTemplatesResponseBody extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The position from which the current query starts. If this parameter is left empty, the query starts from the beginning.
+     * The position from which the current read starts. An empty value indicates that the read starts from the beginning.
      *
      * @example
      * AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=
@@ -146,7 +148,7 @@ export declare class DescribeSandboxTemplatesResponseBody extends $dara.Model {
     sandboxTemplates?: DescribeSandboxTemplatesResponseBodySandboxTemplates[];
     /**
      * @remarks
-     * The total number of entries that meet the request conditions.
+     * The total count of data under the current request conditions.
      *
      * @example
      * 20

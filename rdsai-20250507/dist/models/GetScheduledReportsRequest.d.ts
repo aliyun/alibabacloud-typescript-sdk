@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetScheduledReportsRequest extends $dara.Model {
     /**
      * @remarks
-     * The end time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.
+     * The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.
      *
      * @example
      * 2026-01-25T02:02:00Z
@@ -36,7 +36,7 @@ export declare class GetScheduledReportsRequest extends $dara.Model {
     scheduledId?: string;
     /**
      * @remarks
-     * The start time for filtering. Format: YYYY-MM-DDTHH:mm:ssZ. If you do not specify this parameter, no filtering is applied.
+     * The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied.
      *
      * @example
      * 2026-01-25T01:02:00Z

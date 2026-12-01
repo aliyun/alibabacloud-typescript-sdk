@@ -2,16 +2,23 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateSandboxTemplateShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.
+     * The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.
      *
      * @example
      * 1
      */
     defaultCpu?: string;
+    /**
+     * @remarks
+     * The default disk space size for sandboxes created by using this template.
+     *
+     * @example
+     * 30Gi
+     */
     defaultDisk?: string;
     /**
      * @remarks
-     * The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
+     * The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
      *
      * @example
      * 1Gi
@@ -19,7 +26,7 @@ export declare class CreateSandboxTemplateShrinkRequest extends $dara.Model {
     defaultMemory?: string;
     /**
      * @remarks
-     * The description of the sandbox template. It must be unique within the VPC.
+     * The description of the sandbox template. The description must be unique within the VPC.
      *
      * @example
      * code-interpreter

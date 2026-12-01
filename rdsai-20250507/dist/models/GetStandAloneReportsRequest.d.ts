@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetStandAloneReportsRequest extends $dara.Model {
     /**
      * @remarks
-     * The end time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the end time.
+     * The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
      *
      * @example
      * 2026-01-19T02:20:20Z
@@ -25,13 +25,16 @@ export declare class GetStandAloneReportsRequest extends $dara.Model {
      */
     pageSize?: number;
     /**
+     * @remarks
+     * The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type. If not specified, no filtering by report type is applied.
+     *
      * @example
      * mysql
      */
     reportType?: string;
     /**
      * @remarks
-     * The start time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the start time.
+     * The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
      *
      * @example
      * 2025-03-11T02:09:00Z

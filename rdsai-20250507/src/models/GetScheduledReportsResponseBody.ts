@@ -13,13 +13,16 @@ export class GetScheduledReportsResponseBodyReports extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+   * The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2025-01-01T23:59:59Z
    */
   endTime?: string;
   /**
+   * @remarks
+   * The list of legacy inspection items. Separate multiple values with commas. This field is maintained for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
+   * 
    * @example
    * instance_info,resource_usage
    */
@@ -33,18 +36,24 @@ export class GetScheduledReportsResponseBodyReports extends $dara.Model {
    */
   regionId?: string;
   /**
+   * @remarks
+   * The language of the report. Valid values: zh-CN for Simplified Chinese, zh-TW for Traditional Chinese, en-US for English, and ja-JP for Japanese.
+   * 
    * @example
    * zh-CN
    */
   reportLanguage?: string;
   /**
+   * @remarks
+   * The report type. Valid values: mysql for the standard inspection compatibility type and rds_custom_report for the extended report type.
+   * 
    * @example
    * mysql
    */
   reportType?: string;
   /**
    * @remarks
-   * The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+   * The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2025-01-01T00:00:00Z
@@ -143,7 +152,7 @@ export class GetScheduledReportsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

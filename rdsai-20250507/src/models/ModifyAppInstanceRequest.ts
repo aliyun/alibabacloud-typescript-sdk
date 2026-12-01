@@ -45,7 +45,7 @@ export class ModifyAppInstanceRequestComponents extends $dara.Model {
 export class ModifyAppInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * Reserved parameter
@@ -53,7 +53,7 @@ export class ModifyAppInstanceRequest extends $dara.Model {
   branchName?: string;
   /**
    * @remarks
-   * The client token used to ensure idempotence.
+   * The idempotency parameter.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -92,7 +92,7 @@ export class ModifyAppInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * Reserved parameter
@@ -106,6 +106,14 @@ export class ModifyAppInstanceRequest extends $dara.Model {
    * cn-beijing
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The reserved parameter.
+   * 
+   * @example
+   * Reserved parameter
+   */
+  vSwitchId?: string;
   static names(): { [key: string]: string } {
     return {
       branchName: 'BranchName',
@@ -116,6 +124,7 @@ export class ModifyAppInstanceRequest extends $dara.Model {
       instanceName: 'InstanceName',
       migrationMode: 'MigrationMode',
       regionId: 'RegionId',
+      vSwitchId: 'VSwitchId',
     };
   }
 
@@ -129,6 +138,7 @@ export class ModifyAppInstanceRequest extends $dara.Model {
       instanceName: 'string',
       migrationMode: 'string',
       regionId: 'string',
+      vSwitchId: 'string',
     };
   }
 

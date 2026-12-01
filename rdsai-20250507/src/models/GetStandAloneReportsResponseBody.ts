@@ -13,35 +13,47 @@ export class GetStandAloneReportsResponseBodyReports extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2026-01-23T08:20:31Z
    */
   endTime?: string;
   /**
+   * @remarks
+   * The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.
+   * 
    * @example
    * instance_info,resource_usage
    */
   inspectionItems?: string;
   /**
+   * @remarks
+   * The region ID.
+   * 
    * @example
    * cn-beijing
    */
   regionId?: string;
   /**
+   * @remarks
+   * The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.
+   * 
    * @example
    * zh-CN
    */
   reportLanguage?: string;
   /**
+   * @remarks
+   * The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.
+   * 
    * @example
    * mysql
    */
   reportType?: string;
   /**
    * @remarks
-   * The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2026-01-23T08:00:31Z
@@ -57,20 +69,26 @@ export class GetStandAloneReportsResponseBodyReports extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The inspection report ID.
+   * The ID of the inspection report.
    * 
    * @example
    * 0f19210c-7bb8-4e38-a099-f94152df****
    */
   taskId?: string;
   /**
+   * @remarks
+   * The ID of the inspection template used to generate the inspection report.
+   * 
    * @example
    * system-default-mysql-template
    */
   templateId?: string;
   /**
+   * @remarks
+   * The name of the inspection template used to generate the inspection report.
+   * 
    * @example
-   * MySQL 默认巡检模板
+   * MySQL default inspection template
    */
   templateName?: string;
   static names(): { [key: string]: string } {
@@ -117,10 +135,10 @@ export class GetStandAloneReportsResponseBodyReports extends $dara.Model {
 export class GetStandAloneReportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
-   * Successfully retrieved the inspection report list
+   * The inspection report list was retrieved successfully
    */
   message?: string;
   /**
@@ -154,7 +172,7 @@ export class GetStandAloneReportsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The request result.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

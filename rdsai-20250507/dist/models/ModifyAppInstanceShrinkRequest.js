@@ -37,6 +37,7 @@ class ModifyAppInstanceShrinkRequest extends $dara.Model {
             instanceName: 'InstanceName',
             migrationMode: 'MigrationMode',
             regionId: 'RegionId',
+            vSwitchId: 'VSwitchId',
         };
     }
     static types() {
@@ -49,6 +50,7 @@ class ModifyAppInstanceShrinkRequest extends $dara.Model {
             instanceName: 'string',
             migrationMode: 'string',
             regionId: 'string',
+            vSwitchId: 'string',
         };
     }
     validate() {

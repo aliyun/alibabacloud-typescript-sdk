@@ -2,15 +2,15 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeCommonSandboxTemplatesRequest extends $dara.Model {
     /**
      * @remarks
-     * A reserved parameter. You do not need to specify this parameter.
+     * A reserved parameter. You can ignore this parameter.
      *
      * @example
-     * None
+     * 10
      */
     maxResults?: number;
     /**
      * @remarks
-     * The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+     * The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
      *
      * @example
      * AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=

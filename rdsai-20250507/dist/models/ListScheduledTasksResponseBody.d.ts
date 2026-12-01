@@ -10,10 +10,10 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
     createTime?: string;
     /**
      * @remarks
-     * The inspection description.
+     * The description of the inspection.
      *
      * @example
-     * Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day
+     * Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day
      */
     description?: string;
     /**
@@ -27,13 +27,16 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
      * * Friday: Friday
      * * Saturday: Saturday
      * * Sunday: Sunday
-     * ### Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+     * ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
      *
      * @example
      * Monday
      */
     frequency?: string;
     /**
+     * @remarks
+     * The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
+     *
      * @example
      * instance_info,resource_usage
      */
@@ -48,23 +51,32 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
     instanceCount?: number;
     /**
      * @remarks
-     * The task name.
+     * The name of the task.
      *
      * @example
      * Inspection test
      */
     name?: string;
     /**
+     * @remarks
+     * The region ID.
+     *
      * @example
      * cn-beijing
      */
     regionId?: string;
     /**
+     * @remarks
+     * The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+     *
      * @example
      * zh-CN
      */
     reportLanguage?: string;
     /**
+     * @remarks
+     * The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
+     *
      * @example
      * mysql
      */
@@ -86,13 +98,19 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
      */
     taskStartTime?: string;
     /**
+     * @remarks
+     * The ID of the inspection template associated with the scheduled inspection task.
+     *
      * @example
      * system-default-mysql-template
      */
     templateId?: string;
     /**
+     * @remarks
+     * The name of the inspection template associated with the scheduled inspection task.
+     *
      * @example
-     * MySQL 默认巡检模板
+     * MySQL default inspection template
      */
     templateName?: string;
     /**
@@ -117,7 +135,7 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
 export declare class ListScheduledTasksResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The response message.
+     * The returned message.
      *
      * @example
      * Task information queried successfully
@@ -162,7 +180,7 @@ export declare class ListScheduledTasksResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of records.
+     * The total number of entries.
      *
      * @example
      * 20

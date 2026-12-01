@@ -178,6 +178,7 @@ export { CreateContextDatabaseMemberRequest } from './CreateContextDatabaseMembe
 export { CreateContextDatabaseMemberResponseBody } from './CreateContextDatabaseMemberResponseBody';
 export { CreateContextDatabaseMemberResponse } from './CreateContextDatabaseMemberResponse';
 export { CreateContextDatabaseSyncConnectionRequest } from './CreateContextDatabaseSyncConnectionRequest';
+export { CreateContextDatabaseSyncConnectionShrinkRequest } from './CreateContextDatabaseSyncConnectionShrinkRequest';
 export { CreateContextDatabaseSyncConnectionResponseBody } from './CreateContextDatabaseSyncConnectionResponseBody';
 export { CreateContextDatabaseSyncConnectionResponse } from './CreateContextDatabaseSyncConnectionResponse';
 export { CreateContextDatabaseSyncJobRequest } from './CreateContextDatabaseSyncJobRequest';
@@ -523,6 +524,7 @@ export { UpdateContextDatabaseMemberRequest } from './UpdateContextDatabaseMembe
 export { UpdateContextDatabaseMemberResponseBody } from './UpdateContextDatabaseMemberResponseBody';
 export { UpdateContextDatabaseMemberResponse } from './UpdateContextDatabaseMemberResponse';
 export { UpdateContextDatabaseSyncConnectionRequest } from './UpdateContextDatabaseSyncConnectionRequest';
+export { UpdateContextDatabaseSyncConnectionShrinkRequest } from './UpdateContextDatabaseSyncConnectionShrinkRequest';
 export { UpdateContextDatabaseSyncConnectionResponseBody } from './UpdateContextDatabaseSyncConnectionResponseBody';
 export { UpdateContextDatabaseSyncConnectionResponse } from './UpdateContextDatabaseSyncConnectionResponse';
 export { UpdateContextDatabaseSyncConnectionCredentialRequest } from './UpdateContextDatabaseSyncConnectionCredentialRequest';
