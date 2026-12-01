@@ -61,7 +61,7 @@ export class CreateJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of tasks.
+   * The task list.
    */
   tasks?: CreateJobResponseBodyTasks[];
   static names(): { [key: string]: string } {

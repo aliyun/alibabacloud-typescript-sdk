@@ -13,6 +13,14 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   enableExternalIpAddress?: boolean;
   /**
    * @remarks
+   * The network connectivity ID.
+   * 
+   * @example
+   * vc-xxx
+   */
+  vpcConnectionId?: string;
+  /**
+   * @remarks
    * The vSwitches.
    * 
    * @example
@@ -22,6 +30,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   static names(): { [key: string]: string } {
     return {
       enableExternalIpAddress: 'EnableExternalIpAddress',
+      vpcConnectionId: 'VpcConnectionId',
       vswitch: 'Vswitch',
     };
   }
@@ -29,6 +38,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   static types(): { [key: string]: any } {
     return {
       enableExternalIpAddress: 'boolean',
+      vpcConnectionId: 'string',
       vswitch: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -48,7 +58,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
 export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags extends $dara.Model {
   /**
    * @remarks
-   * The job tag key.
+   * The key of the tag.
    * 
    * This parameter is required.
    * 
@@ -58,7 +68,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags exten
   key?: string;
   /**
    * @remarks
-   * The job tag value.
+   * The value of the tag.
    * 
    * @example
    * TestValue
@@ -98,7 +108,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   allocationSpec?: string;
   /**
    * @remarks
-   * The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: performance-enhanced.
+   * The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General: general-purpose. Performance: compute-optimized.
    * 
    * @example
    * General
@@ -111,7 +121,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   network?: UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork;
   /**
    * @remarks
-   * The job resource pool.
+   * The resource pool of the job.
    * 
    * @example
    * my-pool
@@ -119,7 +129,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   pool?: string;
   /**
    * @remarks
-   * The job priority. A larger value indicates a higher scheduling priority for the job.
+   * The priority of the job. A larger value indicates a higher scheduling priority.
    * 
    * @example
    * 1
@@ -127,7 +137,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   priority?: number;
   /**
    * @remarks
-   * The job tags.
+   * The tags of the job.
    */
   tags?: UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags[];
   static names(): { [key: string]: string } {
@@ -167,10 +177,40 @@ export class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   }
 }
 
+export class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The firewall policy array.
+   */
+  firewallPolicyIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      firewallPolicyIds: 'FirewallPolicyIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      firewallPolicyIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.firewallPolicyIds)) {
+      $dara.Model.validateArray(this.firewallPolicyIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup extends $dara.Model {
   /**
    * @remarks
-   * The security group IDs.
+   * The IDs of the security groups.
    * 
    * @example
    * sg-xxxx
@@ -203,22 +243,32 @@ export class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGrou
 export class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy extends $dara.Model {
   /**
    * @remarks
+   * The firewall policy.
+   */
+  fireWallPolicy?: UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy;
+  /**
+   * @remarks
    * The security group.
    */
   securityGroup?: UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup;
   static names(): { [key: string]: string } {
     return {
+      fireWallPolicy: 'FireWallPolicy',
       securityGroup: 'SecurityGroup',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      fireWallPolicy: UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy,
       securityGroup: UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup,
     };
   }
 
   validate() {
+    if(this.fireWallPolicy && typeof (this.fireWallPolicy as any).validate === 'function') {
+      (this.fireWallPolicy as any).validate();
+    }
     if(this.securityGroup && typeof (this.securityGroup as any).validate === 'function') {
       (this.securityGroup as any).validate();
     }
@@ -233,7 +283,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy extends $da
 export class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec extends $dara.Model {
   /**
    * @remarks
-   * The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+   * The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
    * 
    * @example
    * 9
@@ -241,7 +291,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySp
   indexEnd?: number;
   /**
    * @remarks
-   * The start value of the array job index. Valid values: 0 to 4999.
+   * The start index of the array job. Valid values: 0 to 4999.
    * 
    * @example
    * 0
@@ -249,7 +299,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySp
   indexStart?: number;
   /**
    * @remarks
-   * The step size of the array job index.
+   * The index step of the array job.
    * 
    * @example
    * 1
@@ -283,12 +333,12 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySp
 export class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy extends $dara.Model {
   /**
    * @remarks
-   * The array job details.
+   * The details of the array job.
    */
   arraySpec?: UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec;
   /**
    * @remarks
-   * The maximum number of nodes for job execution.
+   * The maximum number of nodes on which the job can run.
    * 
    * @example
    * 1
@@ -331,7 +381,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks
   size?: number;
   /**
    * @remarks
-   * The type of the cloud disk.
+   * The cloud disk type.
    * 
    * @example
    * System
@@ -363,7 +413,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks
 export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource extends $dara.Model {
   /**
    * @remarks
-   * The number of CPUs in the runtime environment.
+   * The number of CPU cores in the runtime environment.
    * 
    * @example
    * 2
@@ -456,7 +506,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyEx
   action?: string;
   /**
    * @remarks
-   * The task exit code. This parameter is used together with Action to form the job retry rule. Valid values: 0 to 255.
+   * The exit code of the task. This code is used with Action to define the retry rules for the job. Valid values: 0 to 255.
    * 
    * @example
    * 1
@@ -576,7 +626,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   appId?: string;
   /**
    * @remarks
-   * The arguments for the container startup command.
+   * The arguments for the container startup commands.
    * 
    * @example
    * 60s
@@ -613,7 +663,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   image?: string;
   /**
    * @remarks
-   * The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.
+   * The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {}
@@ -708,7 +758,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorV
   password?: string;
   /**
    * @remarks
-   * The preprocessing script. The script must be Base64-encoded.
+   * The prolog script. The script must be Base64-encoded.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -794,7 +844,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor 
 export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount extends $dara.Model {
   /**
    * @remarks
-   * The list of mount options for the data volume. The options are passed as key-value pairs in JSON format.
+   * The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
@@ -802,7 +852,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount e
   mountOptions?: string;
   /**
    * @remarks
-   * The directory where the data volume is mounted for the task.
+   * The directory where the data volume is mounted to the task.
    * 
    * @example
    * /mnt
@@ -869,7 +919,7 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
   taskExecutor?: UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor[];
   /**
    * @remarks
-   * The list of data volumes mounted to the task. You can mount up to 10 data volumes.
+   * The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
    */
   volumeMount?: UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount[];
   static names(): { [key: string]: string } {
@@ -932,7 +982,10 @@ export class UpdateJobTemplateRequestJobTemplateConfigTasks extends $dara.Model 
   taskSpec?: UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec;
   /**
    * @remarks
-   * Specifies whether the job is long-running. Valid values: true: Background service job. false: Batch job. Default value: false.
+   * Specifies whether the job is a long-running job. Valid values:
+   * - true: The job is a background service job.
+   * - false: The job is a batch job.
+   * Default value: false.
    * 
    * @example
    * false
@@ -979,7 +1032,7 @@ export class UpdateJobTemplateRequestJobTemplateConfig extends $dara.Model {
   deploymentPolicy?: UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy;
   /**
    * @remarks
-   * The job description.
+   * The description of the job.
    * 
    * @example
    * Demo
@@ -987,7 +1040,7 @@ export class UpdateJobTemplateRequestJobTemplateConfig extends $dara.Model {
   jobDescription?: string;
   /**
    * @remarks
-   * The job name.
+   * The name of the job.
    * 
    * @example
    * test-job
@@ -995,7 +1048,7 @@ export class UpdateJobTemplateRequestJobTemplateConfig extends $dara.Model {
   jobName?: string;
   /**
    * @remarks
-   * The job scheduler type.
+   * The type of the job scheduler.
    * 
    * @example
    * HPC
@@ -1008,7 +1061,7 @@ export class UpdateJobTemplateRequestJobTemplateConfig extends $dara.Model {
   securityPolicy?: UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy;
   /**
    * @remarks
-   * The task list. A maximum of five tasks are supported.
+   * The list of tasks. A maximum of 5 tasks are supported.
    */
   tasks?: UpdateJobTemplateRequestJobTemplateConfigTasks[];
   static names(): { [key: string]: string } {
@@ -1054,12 +1107,12 @@ export class UpdateJobTemplateRequestJobTemplateConfig extends $dara.Model {
 export class UpdateJobTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The template configuration.
+   * The configuration of the template.
    */
   jobTemplateConfig?: UpdateJobTemplateRequestJobTemplateConfig;
   /**
    * @remarks
-   * The template description.
+   * The description of the template.
    * 
    * @example
    * Demo
@@ -1067,7 +1120,7 @@ export class UpdateJobTemplateRequest extends $dara.Model {
   jobTemplateDescription?: string;
   /**
    * @remarks
-   * The job template ID.
+   * The ID of the job template.
    * 
    * This parameter is required.
    * 
@@ -1077,7 +1130,7 @@ export class UpdateJobTemplateRequest extends $dara.Model {
   jobTemplateId?: string;
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * my-template

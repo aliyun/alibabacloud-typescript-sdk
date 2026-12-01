@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateJobTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The template configuration.
+   * The configuration of the template.
    */
   jobTemplateConfigShrink?: string;
   /**
    * @remarks
-   * The template description.
+   * The description of the template.
    * 
    * @example
    * Demo
@@ -18,7 +18,7 @@ export class UpdateJobTemplateShrinkRequest extends $dara.Model {
   jobTemplateDescription?: string;
   /**
    * @remarks
-   * The job template ID.
+   * The ID of the job template.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class UpdateJobTemplateShrinkRequest extends $dara.Model {
   jobTemplateId?: string;
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * my-template

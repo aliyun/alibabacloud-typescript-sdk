@@ -19,7 +19,7 @@ export class CreateJobRequestDependencyPolicyJobDependency extends $dara.Model {
    * 
    * - AfterSucceeded: All child jobs of the dependent job or array job run successfully (the exit code is 0).
    * - AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).
-   * - AfterAny: The dependent job finishes running, regardless of success or failure.
+   * - AfterAny: The dependent job finishes running (succeeds or fails).
    * - AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).
    * 
    * Default value: AfterSucceeded.
@@ -84,7 +84,7 @@ export class CreateJobRequestDependencyPolicy extends $dara.Model {
 export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.
+   * Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.
    * 
    * @example
    * true
@@ -92,9 +92,9 @@ export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
   enableENIMapping?: boolean;
   /**
    * @remarks
-   * Specifies whether to create a public IP address for the job. Valid values:
-   * - true: A public IP address is created.
-   * - false: No public IP address is created.
+   * Specifies whether to assign a public IP address to the job. Valid values:
+   * - true: Assigns a public IP address.
+   * - false: Does not assign a public IP address.
    * 
    * Default value: false.
    * 
@@ -104,6 +104,14 @@ export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
   enableExternalIpAddress?: boolean;
   /**
    * @remarks
+   * The VPC connection ID.
+   * 
+   * @example
+   * vc-xxx
+   */
+  vpcConnectionId?: string;
+  /**
+   * @remarks
    * The vSwitch array.
    */
   vswitch?: string[];
@@ -111,6 +119,7 @@ export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
     return {
       enableENIMapping: 'EnableENIMapping',
       enableExternalIpAddress: 'EnableExternalIpAddress',
+      vpcConnectionId: 'VpcConnectionId',
       vswitch: 'Vswitch',
     };
   }
@@ -119,6 +128,7 @@ export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
     return {
       enableENIMapping: 'boolean',
       enableExternalIpAddress: 'boolean',
+      vpcConnectionId: 'string',
       vswitch: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -138,7 +148,7 @@ export class CreateJobRequestDeploymentPolicyNetwork extends $dara.Model {
 export class CreateJobRequestDeploymentPolicyTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+   * The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
    * 
    * This parameter is required.
    * 
@@ -148,7 +158,7 @@ export class CreateJobRequestDeploymentPolicyTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+   * The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
    * 
    * @example
    * TestValue
@@ -181,9 +191,9 @@ export class CreateJobRequestDeploymentPolicy extends $dara.Model {
   /**
    * @remarks
    * The resource type. Valid values:
-   * - Standard: standard.
-   * - Dedicated: dedicated. You must be added to the whitelist to use this type.
-   * - Economic: economic. You must be added to the whitelist to use this type.
+   * - Standard: Standard.
+   * - Dedicated: Dedicated. You must be added to the whitelist to use this type.
+   * - Economic: Economic. You must be added to the whitelist to use this type.
    * 
    * @example
    * Dedicated
@@ -192,8 +202,8 @@ export class CreateJobRequestDeploymentPolicy extends $dara.Model {
   /**
    * @remarks
    * The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-   * - General: general-purpose.
-   * - Performance: compute-optimized.
+   * - General: General-purpose.
+   * - Performance: Performance.
    * 
    * Default value: General.
    * 
@@ -264,6 +274,36 @@ export class CreateJobRequestDeploymentPolicy extends $dara.Model {
   }
 }
 
+export class CreateJobRequestSecurityPolicyFireWallPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The firewall policy array.
+   */
+  firewallPolicyIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      firewallPolicyIds: 'FirewallPolicyIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      firewallPolicyIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.firewallPolicyIds)) {
+      $dara.Model.validateArray(this.firewallPolicyIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateJobRequestSecurityPolicySecurityGroup extends $dara.Model {
   /**
    * @remarks
@@ -297,22 +337,32 @@ export class CreateJobRequestSecurityPolicySecurityGroup extends $dara.Model {
 export class CreateJobRequestSecurityPolicy extends $dara.Model {
   /**
    * @remarks
+   * The firewall policy.
+   */
+  fireWallPolicy?: CreateJobRequestSecurityPolicyFireWallPolicy;
+  /**
+   * @remarks
    * The security group.
    */
   securityGroup?: CreateJobRequestSecurityPolicySecurityGroup;
   static names(): { [key: string]: string } {
     return {
+      fireWallPolicy: 'FireWallPolicy',
       securityGroup: 'SecurityGroup',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      fireWallPolicy: CreateJobRequestSecurityPolicyFireWallPolicy,
       securityGroup: CreateJobRequestSecurityPolicySecurityGroup,
     };
   }
 
   validate() {
+    if(this.fireWallPolicy && typeof (this.fireWallPolicy as any).validate === 'function') {
+      (this.fireWallPolicy as any).validate();
+    }
     if(this.securityGroup && typeof (this.securityGroup as any).validate === 'function') {
       (this.securityGroup as any).validate();
     }
@@ -378,22 +428,22 @@ export class CreateJobRequestTasksExecutorPolicyArraySpec extends $dara.Model {
 export class CreateJobRequestTasksExecutorPolicy extends $dara.Model {
   /**
    * @remarks
-   * The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
-   * - EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.
-   * - EHPC_JOB_ID: the job ID.
-   * - EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.
-   * - EHPC_EXECUTOR_ID: the executor ID.
-   * - EHPC_ARRAY_TASK_ID: the index value of the sub-job.
-   * - EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.
-   * - EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.
-   * - EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.
-   * - EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.
+   * The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
+   * - EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.
+   * - EHPC_JOB_ID: The ID of the job.
+   * - EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.
+   * - EHPC_EXECUTOR_ID: The ID of the execution unit.
+   * - EHPC_ARRAY_TASK_ID: The index value of the sub-job.
+   * - EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.
+   * - EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.
+   * - EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.
+   * - EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.
    */
   arraySpec?: CreateJobRequestTasksExecutorPolicyArraySpec;
   /**
    * @remarks
    * The maximum number of nodes for the job execution.
-   * > The value must follow the formula: `MaxCount = (IndexEnd - IndexStart) / IndexStep + 1`.
+   * > The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.
    * 
    * @example
    * 1
@@ -436,7 +486,7 @@ export class CreateJobRequestTasksTaskSpecResourceDisks extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The cloud disk type. Only System is supported, which indicates a system cloud disk.
+   * The type of the cloud disk. Only System is supported, which indicates a system cloud disk.
    * 
    * @example
    * System
@@ -491,9 +541,9 @@ export class CreateJobRequestTasksTaskSpecResource extends $dara.Model {
    * @remarks
    * The hostname prefix of the runtime environment. Limits:
    * 
-   * - The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
-   * - Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
-   * - Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+   * - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+   * - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+   * - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
    * 
    * @example
    * compute
@@ -566,7 +616,7 @@ export class CreateJobRequestTasksTaskSpecRetryPolicyExitCodeActions extends $da
   action?: string;
   /**
    * @remarks
-   * The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.
+   * The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.
    * 
    * This parameter is required.
    * 
@@ -693,7 +743,7 @@ export class CreateJobRequestTasksTaskSpecTaskExecutorContainer extends $dara.Mo
   arg?: string[];
   /**
    * @remarks
-   * The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    
+   * The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    
    * > 1. If a startup command contains spaces (for example, `sleep 60s`), pass the parameter in JSON format as `["sleep", "60s"]`.
    * > 2. If the startup command is complex, you can combine `Command: ["/bin/bash"]` and `Arg:["-c", "<customized command>"]`. `<customized command>` is a custom command combination defined by the user and can contain spaces and other characters.
    */
@@ -723,7 +773,7 @@ export class CreateJobRequestTasksTaskSpecTaskExecutorContainer extends $dara.Mo
   image?: string;
   /**
    * @remarks
-   * The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.
+   * The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
    * 
    * - Sample format: {"ImageRegistryType":"https","ImageRegistryServer":"xxx","ImageRegistryUserName":"xxx","ImageRegistryPassword":"xxx"}
    * 
@@ -836,7 +886,7 @@ export class CreateJobRequestTasksTaskSpecTaskExecutorVMEnvironmentVars extends 
 export class CreateJobRequestTasksTaskSpecTaskExecutorVM extends $dara.Model {
   /**
    * @remarks
-   * The ID of the virtual machine application.
+   * The ID of the VM application.
    * 
    * @example
    * ci-vm-9jc58Pm5Leky
@@ -844,12 +894,12 @@ export class CreateJobRequestTasksTaskSpecTaskExecutorVM extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The environment variables of the virtual machine.
+   * The environment variables of the VM.
    */
   environmentVars?: CreateJobRequestTasksTaskSpecTaskExecutorVMEnvironmentVars[];
   /**
    * @remarks
-   * The image ID.
+   * The ID of the image.
    * 
    * This parameter is required.
    * 
@@ -859,10 +909,10 @@ export class CreateJobRequestTasksTaskSpecTaskExecutorVM extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
+   * The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
    * 
-   * ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
-   * The password for a Windows environment cannot start with a forward slash (/).
+   * `~!@#$%^&*-_+=|{}[]:;\"<>,.?/
+   * In a Windows environment, the password cannot start with a forward slash (/).
    * 
    * > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
    * 
@@ -928,7 +978,7 @@ export class CreateJobRequestTasksTaskSpecTaskExecutor extends $dara.Model {
   container?: CreateJobRequestTasksTaskSpecTaskExecutorContainer;
   /**
    * @remarks
-   * The virtual machine environment.
+   * The virtual machine (VM) environment.
    */
   VM?: CreateJobRequestTasksTaskSpecTaskExecutorVM;
   static names(): { [key: string]: string } {
@@ -963,12 +1013,12 @@ export class CreateJobRequestTasksTaskSpecTaskExecutor extends $dara.Model {
 export class CreateJobRequestTasksTaskSpecVolumeMount extends $dara.Model {
   /**
    * @remarks
-   * The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.
+   * The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
    * - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
-   * > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of "xxx,xxx,xxx".
+   * > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
    * 
    * - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
-   * > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
+   * > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
    * 
    * @example
    * {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
@@ -976,9 +1026,9 @@ export class CreateJobRequestTasksTaskSpecVolumeMount extends $dara.Model {
   mountOptions?: string;
   /**
    * @remarks
-   * The directory to which the data volume is mounted.
+   * The directory where the data volume is mounted to the task.
    * 
-   * > The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.
+   * > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
    * 
    * @example
    * /mnt
@@ -995,8 +1045,8 @@ export class CreateJobRequestTasksTaskSpecVolumeMount extends $dara.Model {
   /**
    * @remarks
    * The type of the data volume. Valid values:
-   * - alicloud/nas: mounts a NAS file system.
-   * - alicloud/oss: mounts an OSS bucket.
+   * - alicloud/nas: Mounts a NAS file system.
+   * - alicloud/oss: Mounts an OSS bucket.
    * 
    * @example
    * alicloud/nas
@@ -1037,12 +1087,12 @@ export class CreateJobRequestTasksTaskSpec extends $dara.Model {
   resource?: CreateJobRequestTasksTaskSpecResource;
   /**
    * @remarks
-   * The task retry policy.
+   * The retry policy of the task.
    */
   retryPolicy?: CreateJobRequestTasksTaskSpecRetryPolicy;
   /**
    * @remarks
-   * The task execution configuration.
+   * The execution configuration of the task.
    * 
    * This parameter is required.
    */
@@ -1094,12 +1144,12 @@ export class CreateJobRequestTasksTaskSpec extends $dara.Model {
 export class CreateJobRequestTasks extends $dara.Model {
   /**
    * @remarks
-   * The task execution policy.
+   * The execution policy of the task.
    */
   executorPolicy?: CreateJobRequestTasksExecutorPolicy;
   /**
    * @remarks
-   * The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+   * The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
    * 
    * @example
    * task0
@@ -1107,7 +1157,7 @@ export class CreateJobRequestTasks extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The task specification details.
+   * The details of the task specifications.
    */
   taskSpec?: CreateJobRequestTasksTaskSpec;
   /**
@@ -1168,7 +1218,7 @@ export class CreateJobRequest extends $dara.Model {
   deploymentPolicy?: CreateJobRequestDeploymentPolicy;
   /**
    * @remarks
-   * The job description.
+   * The description of the job.
    * 
    * @example
    * Demo
@@ -1176,7 +1226,7 @@ export class CreateJobRequest extends $dara.Model {
   jobDescription?: string;
   /**
    * @remarks
-   * The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+   * The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
    * 
    * This parameter is required.
    * 

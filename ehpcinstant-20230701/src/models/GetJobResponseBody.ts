@@ -14,12 +14,10 @@ export class GetJobResponseBodyJobInfoDependencyPolicyJobDependency extends $dar
   /**
    * @remarks
    * The dependency type. Valid values:
-   * 
    * - AfterSucceeded: All subtasks of the dependent job or array job run successfully (the exit code is 0).
    * - AfterFailed: Any subtask of the dependent job or array job fails (the exit code is not 0).
    * - AfterAny: The dependent job finishes running, regardless of success or failure.
    * - AfterCorresponding: The corresponding subtask of the dependent array job runs successfully (the exit code is 0).
-   * 
    * Default value: AfterSucceeded.
    * 
    * @example
@@ -82,9 +80,9 @@ export class GetJobResponseBodyJobInfoDependencyPolicy extends $dara.Model {
 export class GetJobResponseBodyJobInfoDeploymentPolicyNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the resource is created in the zone corresponding to the specified vSwitch parameter. Valid values:
+   * Specifies whether to create the resource in the zone corresponding to the passed vSwitch parameter. Valid values:
    * 
-   * - true: The resource is created in the zone corresponding to the specified vSwitch parameter.
+   * - true: The resource is created in the zone corresponding to the passed vSwitch parameter.
    * 
    * - false: The resource is created in any zone with available resources.
    * 
@@ -102,6 +100,14 @@ export class GetJobResponseBodyJobInfoDeploymentPolicyNetwork extends $dara.Mode
   enableExternalIpAddress?: boolean;
   /**
    * @remarks
+   * The VPC connection ID.
+   * 
+   * @example
+   * vc-xxx
+   */
+  vpcConnectionId?: string;
+  /**
+   * @remarks
    * The vSwitch array.
    */
   vswitch?: string[];
@@ -109,6 +115,7 @@ export class GetJobResponseBodyJobInfoDeploymentPolicyNetwork extends $dara.Mode
     return {
       enableENIMapping: 'EnableENIMapping',
       enableExternalIpAddress: 'EnableExternalIpAddress',
+      vpcConnectionId: 'VpcConnectionId',
       vswitch: 'Vswitch',
     };
   }
@@ -117,6 +124,7 @@ export class GetJobResponseBodyJobInfoDeploymentPolicyNetwork extends $dara.Mode
     return {
       enableENIMapping: 'boolean',
       enableExternalIpAddress: 'boolean',
+      vpcConnectionId: 'string',
       vswitch: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -176,7 +184,7 @@ export class GetJobResponseBodyJobInfoDeploymentPolicyTags extends $dara.Model {
 export class GetJobResponseBodyJobInfoDeploymentPolicy extends $dara.Model {
   /**
    * @remarks
-   * The resource type. Currently, only Dedicated is supported. You must be added to the whitelist to use this feature.
+   * The resource type. Currently, only Dedicated is supported. To use this value, you must apply to be added to the whitelist.
    * 
    * @example
    * Dedicated
@@ -185,8 +193,8 @@ export class GetJobResponseBodyJobInfoDeploymentPolicy extends $dara.Model {
   /**
    * @remarks
    * The computing power level. Valid values:
-   * - General: General-purpose.
-   * - Performance: Performance-optimized.
+   * - General: general-purpose.
+   * - Performance: high-performance.
    * 
    * Default value: General.
    * 
@@ -257,6 +265,36 @@ export class GetJobResponseBodyJobInfoDeploymentPolicy extends $dara.Model {
   }
 }
 
+export class GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The firewall policy array.
+   */
+  firewallPolicyIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      firewallPolicyIds: 'FirewallPolicyIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      firewallPolicyIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.firewallPolicyIds)) {
+      $dara.Model.validateArray(this.firewallPolicyIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetJobResponseBodyJobInfoSecurityPolicySecurityGroup extends $dara.Model {
   /**
    * @remarks
@@ -290,22 +328,32 @@ export class GetJobResponseBodyJobInfoSecurityPolicySecurityGroup extends $dara.
 export class GetJobResponseBodyJobInfoSecurityPolicy extends $dara.Model {
   /**
    * @remarks
+   * The firewall policy.
+   */
+  fireWallPolicy?: GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy;
+  /**
+   * @remarks
    * The security group.
    */
   securityGroup?: GetJobResponseBodyJobInfoSecurityPolicySecurityGroup;
   static names(): { [key: string]: string } {
     return {
+      fireWallPolicy: 'FireWallPolicy',
       securityGroup: 'SecurityGroup',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      fireWallPolicy: GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy,
       securityGroup: GetJobResponseBodyJobInfoSecurityPolicySecurityGroup,
     };
   }
 
   validate() {
+    if(this.fireWallPolicy && typeof (this.fireWallPolicy as any).validate === 'function') {
+      (this.fireWallPolicy as any).validate();
+    }
     if(this.securityGroup && typeof (this.securityGroup as any).validate === 'function') {
       (this.securityGroup as any).validate();
     }
@@ -320,7 +368,7 @@ export class GetJobResponseBodyJobInfoSecurityPolicy extends $dara.Model {
 export class GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec extends $dara.Model {
   /**
    * @remarks
-   * The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+   * The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
    * 
    * @example
    * 9
@@ -337,7 +385,7 @@ export class GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec extends $dara
   /**
    * @remarks
    * The step size of the array job index.
-   * > If the array job attributes are IndexStart=1, IndexEnd=5, and IndexStep=2, the array job contains three subtasks with indexes 1, 3, and 5.
+   * > For example, if IndexStart is 1, IndexEnd is 5, and IndexStep is 2, the array job contains three subtasks with indexes 1, 3, and 5.
    * 
    * @example
    * 1
@@ -419,7 +467,7 @@ export class GetJobResponseBodyJobInfoTasksExecutorStatus extends $dara.Model {
   arrayId?: number;
   /**
    * @remarks
-   * The time when the job was created. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-02-04 13:54:10
@@ -427,7 +475,7 @@ export class GetJobResponseBodyJobInfoTasksExecutorStatus extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-02-04 13:54:10
@@ -435,7 +483,7 @@ export class GetJobResponseBodyJobInfoTasksExecutorStatus extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-02-04 13:54:10
@@ -491,7 +539,7 @@ export class GetJobResponseBodyJobInfoTasksExecutorStatus extends $dara.Model {
 export class GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks extends $dara.Model {
   /**
    * @remarks
-   * The cloud disk size.
+   * The size of the cloud disk.
    * 
    * @example
    * 100
@@ -501,8 +549,8 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks extends $dara.M
    * @remarks
    * The cloud disk type. Valid values:
    * 
-   * - System: System cloud disk.
-   * - Data: Data cloud disk.
+   * - System: system cloud disk.
+   * - Data: data cloud disk.
    * 
    * @example
    * System
@@ -547,7 +595,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecResource extends $dara.Model 
   disks?: GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks[];
   /**
    * @remarks
-   * Specifies whether to enable hyper-threading for the runtime environment. Default value: true.
+   * Specifies whether to enable hyper-threading in the runtime environment. Default value: true.
    * 
    * @example
    * true
@@ -555,11 +603,11 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecResource extends $dara.Model 
   enableHT?: boolean;
   /**
    * @remarks
-   * The hostname prefix of the runtime environment. The limits are as follows:
+   * The hostname prefix of the runtime environment. The following limits apply:
    * 
-   * - A period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.
-   * - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. Uppercase and lowercase letters, digits, and hyphens (-) are allowed.
-   * - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between periods is considered a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+   * - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
+   * - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+   * - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
    * 
    * @example
    * compute
@@ -567,7 +615,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecResource extends $dara.Model 
   hostNamePrefix?: string;
   /**
    * @remarks
-   * The instance types of the runtime environment. A maximum of 5 instance types are supported.
+   * The instance types of the runtime environment. A maximum of five instance types are supported.
    */
   instanceTypes?: string[];
   /**
@@ -618,7 +666,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecResource extends $dara.Model 
 export class GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicyExitCodeActions extends $dara.Model {
   /**
    * @remarks
-   * The next action for the task. Valid values:
+   * The next action of the task. Valid values:
    * 
    * - Retry: The job starts a new retry when a specific exit code is matched.
    * 
@@ -710,7 +758,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM extends $dara.
   image?: string;
   /**
    * @remarks
-   * The pre-processing script. Base64 encoding is required.
+   * The pre-processing script. The script must be Base64-encoded.
    * 
    * @example
    * ZWNobyAiMTIzNCIgPiBgZGF0ZSArJXNg
@@ -718,7 +766,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM extends $dara.
   prologScript?: string;
   /**
    * @remarks
-   * The script used to run the job. Base64 encoding is required.
+   * The job execution script. The script must be Base64-encoded.
    * 
    * @example
    * ZWNobyAiMTIzNCIgPiBgZGF0ZSArJXNg
@@ -752,7 +800,7 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM extends $dara.
 export class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ECS instance used.
+   * The ECS instance.
    */
   VM?: GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM;
   static names(): { [key: string]: string } {
@@ -782,12 +830,12 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutor extends $dara.Mo
 export class GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount extends $dara.Model {
   /**
    * @remarks
-   * The list of mount parameters for the data volume. The parameters are key-value pairs in JSON format.
-   * - Format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
-   * > server specifies the mount target address of the NAS file system. path specifies the subdirectory under the NAS path, which must start with / and must already exist. vers specifies the NFS protocol version used to mount the NAS file system. Use v3. options specifies the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
+   * The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
+   * - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
+   * > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
    * 
-   * - Format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
-   * > bucket specifies the name of the OSS bucket. url specifies the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path specifies the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId specifies the AccessKey ID used for direct authorization with an AccessKey pair. akSecret specifies the AccessKey secret used for direct authorization with an AccessKey pair.
+   * - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
+   * > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
    * 
    * @example
    * {"bucket":"demo-bucket","otherOpts":"-o allow_other","url":"oss-cn-hangzhou.aliyuncs.com"}
@@ -795,9 +843,9 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount extends $dara.Mod
   mountOptions?: string;
   /**
    * @remarks
-   * The directory where the data volume is mounted to the task.
+   * The directory where the data volume is mounted.
    * 
-   * > The content in the mount directory will be directly overwritten by the content of the volume. Use this parameter with caution.
+   * > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
    * 
    * @example
    * /cromwell_inputs/1234abcd
@@ -806,8 +854,8 @@ export class GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount extends $dara.Mod
   /**
    * @remarks
    * The supported data volume types. Valid values:
-   * - alicloud/nas: Mount a NAS file system.
-   * - alicloud/oss: Mount an OSS bucket.
+   * - alicloud/nas: mounts a NAS file system.
+   * - alicloud/oss: mounts an OSS bucket.
    * 
    * @example
    * alicloud/nas
@@ -971,15 +1019,15 @@ export class GetJobResponseBodyJobInfoTasks extends $dara.Model {
 export class GetJobResponseBodyJobInfo extends $dara.Model {
   /**
    * @remarks
-   * The additional application information.
+   * The additional information about the application.
    * 
    * @example
-   * {\\"xxx\\": \\"xxxxx\\"}
+   * {\"xxx\": \"xxxxx\"}
    */
   appExtraInfo?: string;
   /**
    * @remarks
-   * The time when the job was submitted. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job was submitted. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-03-05 20:00:46
@@ -997,7 +1045,7 @@ export class GetJobResponseBodyJobInfo extends $dara.Model {
   deploymentPolicy?: GetJobResponseBodyJobInfoDeploymentPolicy;
   /**
    * @remarks
-   * The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-03-05 20:01:48
@@ -1035,7 +1083,7 @@ export class GetJobResponseBodyJobInfo extends $dara.Model {
   securityPolicy?: GetJobResponseBodyJobInfoSecurityPolicy;
   /**
    * @remarks
-   * The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+   * The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-03-05 20:00:48
@@ -1044,17 +1092,16 @@ export class GetJobResponseBodyJobInfo extends $dara.Model {
   /**
    * @remarks
    * The job status. Valid values:
-   * 
    * - Pending: The job is queued.
    * - Initing: The job is being initialized.
-   * - Succeed: The job ran successfully.
-   * - Failed: The job failed to run.
+   * - Succeed: The job completed successfully.
+   * - Failed: The job failed.
    * - Running: The job is running.
    * - Exception: A scheduling exception occurred.
    * - Retrying: The job is being retried.
    * - Expired: The job timed out.
    * - Deleted: The job is deleted.
-   * - Suspended: The job is hibernated.
+   * - Suspended: The job is suspended.
    * - Restarting: The job is being restarted.
    * 
    * @example
@@ -1063,7 +1110,7 @@ export class GetJobResponseBodyJobInfo extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task list. Currently, only one task is supported.
+   * The list of tasks. Currently, only one task is supported.
    */
   tasks?: GetJobResponseBodyJobInfoTasks[];
   static names(): { [key: string]: string } {

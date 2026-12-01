@@ -15,7 +15,7 @@ export class CreateJobShrinkRequest extends $dara.Model {
   deploymentPolicyShrink?: string;
   /**
    * @remarks
-   * The job description.
+   * The description of the job.
    * 
    * @example
    * Demo
@@ -23,7 +23,7 @@ export class CreateJobShrinkRequest extends $dara.Model {
   jobDescription?: string;
   /**
    * @remarks
-   * The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+   * The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
    * 
    * This parameter is required.
    * 

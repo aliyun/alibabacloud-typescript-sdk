@@ -5,12 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to create a public IP address for the job. Default value: false.
+   * Specifies whether to assign a public IP address to the job. Default value: false.
    * 
    * @example
    * false
    */
   enableExternalIpAddress?: boolean;
+  /**
+   * @remarks
+   * The network connectivity ID.
+   * 
+   * @example
+   * vc-xxx
+   */
+  vpcConnectionId?: string;
   /**
    * @remarks
    * The vSwitches.
@@ -22,6 +30,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork 
   static names(): { [key: string]: string } {
     return {
       enableExternalIpAddress: 'EnableExternalIpAddress',
+      vpcConnectionId: 'VpcConnectionId',
       vswitch: 'Vswitch',
     };
   }
@@ -29,6 +38,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork 
   static types(): { [key: string]: any } {
     return {
       enableExternalIpAddress: 'boolean',
+      vpcConnectionId: 'string',
       vswitch: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -96,9 +106,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicy extends
   allocationSpec?: string;
   /**
    * @remarks
-   * The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-   * - General: general-purpose.
-   * - Performance: compute-optimized.
+   * The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.
    * 
    * @example
    * General
@@ -167,6 +175,36 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicy extends
   }
 }
 
+export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The firewall policy IDs.
+   */
+  firewallPolicyIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      firewallPolicyIds: 'FirewallPolicyIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      firewallPolicyIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.firewallPolicyIds)) {
+      $dara.Model.validateArray(this.firewallPolicyIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup extends $dara.Model {
   /**
    * @remarks
@@ -203,22 +241,32 @@ export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGr
 export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy extends $dara.Model {
   /**
    * @remarks
+   * The firewall policy.
+   */
+  fireWallPolicy?: GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy;
+  /**
+   * @remarks
    * The security group.
    */
   securityGroup?: GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup;
   static names(): { [key: string]: string } {
     return {
+      fireWallPolicy: 'FireWallPolicy',
       securityGroup: 'SecurityGroup',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      fireWallPolicy: GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy,
       securityGroup: GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup,
     };
   }
 
   validate() {
+    if(this.fireWallPolicy && typeof (this.fireWallPolicy as any).validate === 'function') {
+      (this.fireWallPolicy as any).validate();
+    }
     if(this.securityGroup && typeof (this.securityGroup as any).validate === 'function') {
       (this.securityGroup as any).validate();
     }
@@ -376,7 +424,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource ex
   disks?: GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks[];
   /**
    * @remarks
-   * Indicates whether hyper-threading is enabled in the runtime environment.
+   * Specifies whether hyper-threading is enabled in the runtime environment.
    * 
    * @example
    * true
@@ -446,7 +494,9 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource ex
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions extends $dara.Model {
   /**
    * @remarks
-   * The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.
+   * The next action for the task. Valid values:
+   * - Retry: Retries the task.
+   * - Exit: Exits the task.
    * 
    * @example
    * Retry
@@ -454,7 +504,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicy
   action?: string;
   /**
    * @remarks
-   * The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.
+   * The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.
    * 
    * @example
    * 1
@@ -534,7 +584,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   name?: string;
   /**
    * @remarks
-   * The value of the environment variable.
+   * The environment variable value.
    * 
    * @example
    * /usr/local/bin
@@ -566,7 +616,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer extends $dara.Model {
   /**
    * @remarks
-   * The application ID of the container.
+   * The container application ID.
    * 
    * @example
    * ci-vm-32k6LXAi3cOG
@@ -582,7 +632,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   arg?: string[];
   /**
    * @remarks
-   * The startup commands of the container.
+   * The container startup commands.
    * 
    * @example
    * sleep
@@ -611,7 +661,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   image?: string;
   /**
    * @remarks
-   * The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.
+   * The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {}
@@ -682,7 +732,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM extends $dara.Model {
   /**
    * @remarks
-   * The VM application ID.
+   * The virtual machine application ID.
    * 
    * @example
    * ci-vm-9jc58Pm5Leky
@@ -698,7 +748,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   image?: string;
   /**
    * @remarks
-   * The logon password for the VM environment.
+   * The logon password for the virtual machine environment.
    * 
    * @example
    * EHPC@1234
@@ -706,7 +756,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   password?: string;
   /**
    * @remarks
-   * The prolog script. It must be Base64-encoded.
+   * The prolog script. The script must be Base64-encoded.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -714,7 +764,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   prologScript?: string;
   /**
    * @remarks
-   * The job script. It must be Base64-encoded.
+   * The job execution script. The script must be Base64-encoded.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -792,7 +842,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount extends $dara.Model {
   /**
    * @remarks
-   * The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.
+   * The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
@@ -800,7 +850,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount
   mountOptions?: string;
   /**
    * @remarks
-   * The mount path of the data volume for the task.
+   * The directory where the data volume is mounted to the task.
    * 
    * @example
    * /mnt
@@ -808,7 +858,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount
   mountPath?: string;
   /**
    * @remarks
-   * Indicates whether the data volume is read-only.
+   * Specifies whether the data volume is read-only.
    * 
    * @example
    * false
@@ -816,7 +866,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount
   readOnly?: boolean;
   /**
    * @remarks
-   * The type of the data volume.
+   * The supported data volume type.
    * 
    * @example
    * alicloud/nas
@@ -912,7 +962,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec extends $d
 export class GetJobTemplateResponseBodyJobTemplateConfigTasks extends $dara.Model {
   /**
    * @remarks
-   * The execution policy of the task.
+   * The execution policy for the task.
    */
   executorPolicy?: GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicy;
   /**
@@ -930,7 +980,10 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasks extends $dara.Mode
   taskSpec?: GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec;
   /**
    * @remarks
-   * Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
+   * Specifies whether the job is a long-running job. Valid values:
+   * - true: The job is a background service job.
+   * - false: The job is a batch job.
+   * Default value: false.
    * 
    * @example
    * false
@@ -1073,7 +1126,7 @@ export class GetJobTemplateResponseBody extends $dara.Model {
   jobTemplateDescription?: string;
   /**
    * @remarks
-   * The job template ID.
+   * The ID of the job template.
    * 
    * @example
    * jt-xxxx

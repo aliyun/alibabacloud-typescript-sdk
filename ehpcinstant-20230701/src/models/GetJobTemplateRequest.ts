@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetJobTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The job template ID.
+   * The ID of the job template.
    * 
    * This parameter is required.
    * 

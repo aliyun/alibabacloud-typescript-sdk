@@ -48,7 +48,7 @@ export class ListJobsResponseBodyJobList extends $dara.Model {
    * The additional information about the application.
    * 
    * @example
-   * {\\"xxx\\": \\"xxxxx\\"}
+   * {\"xxx\": \"xxxxx\"}
    */
   appExtraInfo?: string;
   /**

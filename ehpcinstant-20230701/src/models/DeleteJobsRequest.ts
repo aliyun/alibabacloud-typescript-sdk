@@ -45,7 +45,7 @@ export class DeleteJobsRequestJobSpecTaskSpec extends $dara.Model {
 export class DeleteJobsRequestJobSpec extends $dara.Model {
   /**
    * @remarks
-   * The ID of the job to be deleted.\\
+   * The ID of the job to be deleted.\
    * You can call the ListJobs operation to query job IDs.
    * 
    * @example

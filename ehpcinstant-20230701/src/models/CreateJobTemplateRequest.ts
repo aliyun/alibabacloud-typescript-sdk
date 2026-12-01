@@ -13,7 +13,15 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   enableExternalIpAddress?: boolean;
   /**
    * @remarks
-   * The vSwitches.
+   * The ID of the VPC connection.
+   * 
+   * @example
+   * vc-xxx
+   */
+  vpcConnectionId?: string;
+  /**
+   * @remarks
+   * The array of vSwitches.
    * 
    * @example
    * vsw-xxxx
@@ -22,6 +30,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   static names(): { [key: string]: string } {
     return {
       enableExternalIpAddress: 'EnableExternalIpAddress',
+      vpcConnectionId: 'VpcConnectionId',
       vswitch: 'Vswitch',
     };
   }
@@ -29,6 +38,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
   static types(): { [key: string]: any } {
     return {
       enableExternalIpAddress: 'boolean',
+      vpcConnectionId: 'string',
       vswitch: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -100,7 +110,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
    * @remarks
    * The computing power level. This parameter is valid only when the resource type is economy. Valid values:
    * - General: general-purpose.
-   * - Performance: performance-enhanced.
+   * - Performance: compute-optimized.
    * 
    * @example
    * General
@@ -169,10 +179,40 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   }
 }
 
+export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The firewall policy array.
+   */
+  firewallPolicyIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      firewallPolicyIds: 'FirewallPolicyIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      firewallPolicyIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.firewallPolicyIds)) {
+      $dara.Model.validateArray(this.firewallPolicyIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup extends $dara.Model {
   /**
    * @remarks
-   * The security group IDs.
+   * The array of security group IDs.
    * 
    * @example
    * sg-xxxx
@@ -205,22 +245,32 @@ export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGrou
 export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicy extends $dara.Model {
   /**
    * @remarks
+   * The firewall policy.
+   */
+  fireWallPolicy?: CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy;
+  /**
+   * @remarks
    * The security group.
    */
   securityGroup?: CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup;
   static names(): { [key: string]: string } {
     return {
+      fireWallPolicy: 'FireWallPolicy',
       securityGroup: 'SecurityGroup',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      fireWallPolicy: CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy,
       securityGroup: CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup,
     };
   }
 
   validate() {
+    if(this.fireWallPolicy && typeof (this.fireWallPolicy as any).validate === 'function') {
+      (this.fireWallPolicy as any).validate();
+    }
     if(this.securityGroup && typeof (this.securityGroup as any).validate === 'function') {
       (this.securityGroup as any).validate();
     }
@@ -285,12 +335,12 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySp
 export class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy extends $dara.Model {
   /**
    * @remarks
-   * The details of the array job.
+   * The array job details.
    */
   arraySpec?: CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec;
   /**
    * @remarks
-   * The maximum number of nodes on which the job can run.
+   * The maximum number of nodes for job execution.
    * 
    * @example
    * 1
@@ -365,7 +415,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource extends $dara.Model {
   /**
    * @remarks
-   * The number of CPU cores in the runtime environment.
+   * The number of CPUs in the runtime environment.
    * 
    * @example
    * 2
@@ -373,7 +423,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource exte
   cores?: number;
   /**
    * @remarks
-   * The array of cloud disks.
+   * The cloud disk array.
    */
   disks?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks[];
   /**
@@ -394,7 +444,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource exte
   hostNamePrefix?: string;
   /**
    * @remarks
-   * The instance types of the runtime environment.
+   * The instance type of the runtime environment.
    * 
    * @example
    * ecs.c7a.8xlarge
@@ -448,7 +498,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource exte
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions extends $dara.Model {
   /**
    * @remarks
-   * The next action of the task. Valid values:
+   * The next action for the task. Valid values:
    * - Retry: Retries the task.
    * - Exit: Exits the task.
    * 
@@ -458,7 +508,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyEx
   action?: string;
   /**
    * @remarks
-   * The exit code of the task. This code is used together with the Action parameter to form the retry rules for the job. Valid values: 0 to 255.
+   * The exit code of the task. This parameter is used together with Action to form the retry rules for the job. Valid values: 0 to 255.
    * 
    * @example
    * 1
@@ -578,7 +628,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   appId?: string;
   /**
    * @remarks
-   * The arguments for the container startup commands.
+   * The arguments for the container startup command.
    * 
    * @example
    * 60s
@@ -586,7 +636,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   arg?: string[];
   /**
    * @remarks
-   * The list of startup commands for the container.
+   * The list of container startup commands.
    * 
    * @example
    * sleep
@@ -615,7 +665,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   image?: string;
   /**
    * @remarks
-   * The list of mount parameters for the custom image registry. The parameters are in key-value pair format and passed in JSON.
+   * The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {}
@@ -756,12 +806,12 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorV
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor extends $dara.Model {
   /**
    * @remarks
-   * The container environment configuration.
+   * The container environment.
    */
   container?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainer;
   /**
    * @remarks
-   * The virtual machine environment configuration.
+   * The virtual machine environment.
    */
   VM?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorVM;
   static names(): { [key: string]: string } {
@@ -820,7 +870,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount e
   readOnly?: boolean;
   /**
    * @remarks
-   * The type of the data volume.
+   * The supported data volume type.
    * 
    * @example
    * alicloud/nas
@@ -861,12 +911,12 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
   resource?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource;
   /**
    * @remarks
-   * The retry policy of the task.
+   * The retry policy for the task.
    */
   retryPolicy?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicy;
   /**
    * @remarks
-   * The execution configuration of the task.
+   * The task execution configuration.
    */
   taskExecutor?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor[];
   /**
@@ -929,7 +979,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasks extends $dara.Model 
   taskName?: string;
   /**
    * @remarks
-   * The specification details of the task.
+   * The task specification details.
    */
   taskSpec?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec;
   /**
