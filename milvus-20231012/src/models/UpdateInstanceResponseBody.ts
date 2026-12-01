@@ -22,11 +22,14 @@ export class UpdateInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The order ID.
+   * 
+   * @example
+   * 2001234567890123
    */
   orderId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeResourceGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * AccessDeniedDetail
    * 
    * @example
    * None
@@ -13,7 +13,7 @@ export class ChangeResourceGroupResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    * 
    * @example
    * true

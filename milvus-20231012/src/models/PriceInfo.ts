@@ -6,12 +6,18 @@ import { PromotionInfo } from "./PromotionInfo";
 export class PriceInfoPriceModules extends $dara.Model {
   /**
    * @remarks
-   * The original amount of the price module.
+   * The original amount of the module.
+   * 
+   * @example
+   * 100.0000
    */
   originalAmount?: string;
   /**
    * @remarks
-   * The type of the price module.
+   * The type of the pricing module.
+   * 
+   * @example
+   * worker
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -40,17 +46,26 @@ export class PriceInfoPriceModules extends $dara.Model {
 export class PriceInfoRules extends $dara.Model {
   /**
    * @remarks
-   * The amount associated with the pricing rule.
+   * The discount amount for the rule.
+   * 
+   * @example
+   * 20.0000
    */
   amount?: string;
   /**
    * @remarks
-   * The name of the pricing rule.
+   * The name of the discount rule.
+   * 
+   * @example
+   * Sample discount rule
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the pricing rule.
+   * The ID of the discount rule.
+   * 
+   * @example
+   * 100001
    */
   ruleId?: string;
   static names(): { [key: string]: string } {
@@ -82,41 +97,56 @@ export class PriceInfo extends $dara.Model {
   /**
    * @remarks
    * The currency of the price.
+   * 
+   * @example
+   * CNY
    */
   currency?: string;
   /**
    * @remarks
    * The discount amount.
+   * 
+   * @example
+   * 20.0000
    */
   discountAmount?: string;
   /**
    * @remarks
-   * The optional promotions.
+   * The list of optional promotions.
    */
   optionalPromotions?: PromotionInfo[];
   /**
    * @remarks
-   * The original price.
+   * The original amount.
+   * 
+   * @example
+   * 100.0000
    */
   originalAmount?: string;
   /**
    * @remarks
-   * The price modules.
+   * The pricing details by module.
    */
   priceModules?: PriceInfoPriceModules[];
   /**
    * @remarks
-   * The pricing rules.
+   * The list of discount rules.
    */
   rules?: PriceInfoRules[];
   /**
    * @remarks
    * The tax amount.
+   * 
+   * @example
+   * 0.0000
    */
   taxAmount?: string;
   /**
    * @remarks
-   * The actual trade price.
+   * The final transaction amount.
+   * 
+   * @example
+   * 80.0000
    */
   tradeAmount?: string;
   static names(): { [key: string]: string } {

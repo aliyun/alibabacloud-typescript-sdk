@@ -72,7 +72,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags to add to the resources. You can add up to 20 tags.
+   * The list of tags to add. You can specify up to 20 tags.
    * 
    * This parameter is required.
    */

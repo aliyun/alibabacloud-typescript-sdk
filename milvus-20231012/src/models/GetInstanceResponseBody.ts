@@ -19,7 +19,7 @@ export class GetInstanceResponseBody extends $dara.Model {
   instance?: InstanceDetail;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

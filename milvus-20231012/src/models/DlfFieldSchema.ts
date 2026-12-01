@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DlfFieldSchema extends $dara.Model {
   /**
    * @remarks
-   * A comment for the field.
+   * The field comment.
    * 
    * @example
    * Primary key field
@@ -13,7 +13,7 @@ export class DlfFieldSchema extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The dimension of the vector field. This parameter applies only when `isVectorField` is `true`.
+   * The vector dimensions.
    * 
    * @example
    * 128
@@ -45,7 +45,7 @@ export class DlfFieldSchema extends $dara.Model {
   isPrimaryKey?: boolean;
   /**
    * @remarks
-   * Indicates whether the DLF field type can be mapped to a Milvus field type.
+   * Indicates whether mapping is supported.
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class DlfFieldSchema extends $dara.Model {
   isVectorField?: boolean;
   /**
    * @remarks
-   * The corresponding Milvus field type.
+   * The Milvus field type.
    * 
    * @example
    * Int64
@@ -77,7 +77,7 @@ export class DlfFieldSchema extends $dara.Model {
   nullable?: boolean;
   /**
    * @remarks
-   * The reason the DLF field type is unsupported. This field is present only when `isSupported` is `false`.
+   * The reason mapping is not supported.
    * 
    * @example
    * Unsupported type

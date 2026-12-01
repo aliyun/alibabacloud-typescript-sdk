@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * ABCD-1234-5678-EFGH
@@ -29,7 +29,7 @@ export class DeleteInstanceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

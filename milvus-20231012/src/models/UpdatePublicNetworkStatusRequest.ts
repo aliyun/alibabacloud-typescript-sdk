@@ -6,14 +6,11 @@ export class UpdatePublicNetworkStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The CIDR block.
-   * 
-   * @example
-   * ``192.168.**.**``/24,``172.1.**.**``/16
    */
   cidr?: string;
   /**
    * @remarks
-   * The component type. Valid value:
+   * The component type. Valid values:
    * 
    * - Proxy
    * 
@@ -35,7 +32,7 @@ export class UpdatePublicNetworkStatusRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether to enable public network access.
+   * Specifies whether public network access is enabled.
    * 
    * This parameter is required.
    * 

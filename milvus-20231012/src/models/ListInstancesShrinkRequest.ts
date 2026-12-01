@@ -29,7 +29,7 @@ export class ListInstancesShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -56,6 +56,22 @@ export class ListInstancesShrinkRequest extends $dara.Model {
    * The tag information.
    */
   tagShrink?: string;
+  /**
+   * @remarks
+   * The Milvus version.
+   * 
+   * @example
+   * 3.0
+   */
+  dbVersion?: string;
+  /**
+   * @remarks
+   * The Milvus versions to exclude.
+   * 
+   * @example
+   * 3.0
+   */
+  excludeDbVersion?: string;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
@@ -65,6 +81,8 @@ export class ListInstancesShrinkRequest extends $dara.Model {
       regionId: 'RegionId',
       resourceGroupId: 'ResourceGroupId',
       tagShrink: 'Tag',
+      dbVersion: 'dbVersion',
+      excludeDbVersion: 'excludeDbVersion',
     };
   }
 
@@ -77,6 +95,8 @@ export class ListInstancesShrinkRequest extends $dara.Model {
       regionId: 'string',
       resourceGroupId: 'string',
       tagShrink: 'string',
+      dbVersion: 'string',
+      excludeDbVersion: 'string',
     };
   }
 

@@ -6,21 +6,33 @@ export class MigrationSourceAuthInfo extends $dara.Model {
   /**
    * @remarks
    * The authentication type.
+   * 
+   * @example
+   * TOKEN
    */
   authType?: string;
   /**
    * @remarks
    * The password used for authentication.
+   * 
+   * @example
+   * YourPassword123
    */
   password?: string;
   /**
    * @remarks
    * The token used for authentication.
+   * 
+   * @example
+   * root:YourPassword123
    */
   token?: string;
   /**
    * @remarks
    * The username used for authentication.
+   * 
+   * @example
+   * root
    */
   username?: string;
   static names(): { [key: string]: string } {
@@ -53,12 +65,18 @@ export class MigrationSourceAuthInfo extends $dara.Model {
 export class MigrationSourceEndpoint extends $dara.Model {
   /**
    * @remarks
-   * The endpoint address of the migration source.
+   * The endpoint of the migration source.
+   * 
+   * @example
+   * c-example-internal.milvus.aliyuncs.com
    */
   endpoint?: string;
   /**
    * @remarks
    * The port number of the migration source.
+   * 
+   * @example
+   * 19530
    */
   port?: string;
   static names(): { [key: string]: string } {
@@ -92,7 +110,10 @@ export class MigrationSource extends $dara.Model {
   authInfo?: MigrationSourceAuthInfo;
   /**
    * @remarks
-   * The name of the database to migrate.
+   * The name of the database to be migrated.
+   * 
+   * @example
+   * test_db
    */
   database?: string;
   /**

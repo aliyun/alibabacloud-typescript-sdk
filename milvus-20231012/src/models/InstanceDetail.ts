@@ -4,8 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class InstanceDetailComponentsDataDisk extends $dara.Model {
   enabled?: boolean;
+  /**
+   * @example
+   * PL1
+   */
   performanceLevel?: string;
+  /**
+   * @example
+   * 100
+   */
   size?: number;
+  /**
+   * @example
+   * alicloud-disk-essd-pl1
+   */
   storageClass?: string;
   static names(): { [key: string]: string } {
     return {
@@ -35,7 +47,15 @@ export class InstanceDetailComponentsDataDisk extends $dara.Model {
 }
 
 export class InstanceDetailComponentsPodsList extends $dara.Model {
+  /**
+   * @example
+   * milvus-milvus-standalone-123abc456-7defg
+   */
   podId?: string;
+  /**
+   * @example
+   * milvus-milvus-standalone-123abc456-7defg
+   */
   podName?: string;
   static names(): { [key: string]: string } {
     return {
@@ -62,44 +82,33 @@ export class InstanceDetailComponentsPodsList extends $dara.Model {
 
 export class InstanceDetailComponents extends $dara.Model {
   /**
-   * @remarks
-   * The number of CUs.
-   * 
    * @example
    * 4
    */
   cuNum?: number;
   /**
-   * @remarks
-   * The CU type.
-   * 
    * @example
    * general
    */
   cuType?: string;
   dataDisk?: InstanceDetailComponentsDataDisk;
   /**
-   * @remarks
-   * The disk size type for the Query Node. Set this parameter to Large for storage-optimized configurations, and to Normal for other configurations.
-   * 
    * @example
    * Normal
    */
   diskSizeType?: string;
+  /**
+   * @example
+   * postPaid
+   */
   payType?: string;
   podsList?: InstanceDetailComponentsPodsList[];
   /**
-   * @remarks
-   * The number of replicas.
-   * 
    * @example
    * 1
    */
   replica?: number;
   /**
-   * @remarks
-   * The component type.
-   * 
    * @example
    * data
    */
@@ -147,17 +156,11 @@ export class InstanceDetailComponents extends $dara.Model {
 
 export class InstanceDetailTags extends $dara.Model {
   /**
-   * @remarks
-   * The tag key.
-   * 
    * @example
    * k1
    */
   key?: string;
   /**
-   * @remarks
-   * The tag value.
-   * 
    * @example
    * v1
    */
@@ -187,17 +190,11 @@ export class InstanceDetailTags extends $dara.Model {
 
 export class InstanceDetailVSwitchIds extends $dara.Model {
   /**
-   * @remarks
-   * The vSwitch IDs.
-   * 
    * @example
    * vsw-xxx
    */
   vswId?: string;
   /**
-   * @remarks
-   * The zone ID.
-   * 
    * @example
    * cn-hangzhou-i
    */
@@ -227,22 +224,12 @@ export class InstanceDetailVSwitchIds extends $dara.Model {
 
 export class InstanceDetail extends $dara.Model {
   /**
-   * @remarks
-   * The automatic backup configuration.
-   * 
    * @example
    * true
    */
   autoBackup?: boolean;
-  /**
-   * @remarks
-   * The component information.
-   */
   components?: InstanceDetailComponents[];
   /**
-   * @remarks
-   * The configuration.
-   * 
    * @example
    * rootCoord:
    *     maxDatabaseNum: 64 # Maximum number of database
@@ -251,8 +238,6 @@ export class InstanceDetail extends $dara.Model {
   configuration?: string;
   /**
    * @remarks
-   * The creation time.
-   * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
    * @example
@@ -260,25 +245,17 @@ export class InstanceDetail extends $dara.Model {
    */
   createTime?: string;
   /**
-   * @remarks
-   * The instance version.
-   * 
    * @example
    * 2.5
    */
   dbVersion?: string;
   /**
-   * @remarks
-   * Indicates whether data encryption is enabled.
-   * 
    * @example
    * false
    */
   encrypted?: boolean;
   /**
    * @remarks
-   * The expiration time.
-   * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
    * @example
@@ -286,127 +263,69 @@ export class InstanceDetail extends $dara.Model {
    */
   expireTime?: string;
   /**
-   * @remarks
-   * Indicates whether high availability is enabled.
-   * 
    * @example
    * true
    */
   ha?: boolean;
   /**
-   * @remarks
-   * The instance ID.
-   * 
    * @example
    * c-xxx
    */
   instanceId?: string;
   /**
-   * @remarks
-   * The instance name.
-   * 
    * @example
    * milvus-test
    */
   instanceName?: string;
   /**
-   * @remarks
-   * kms key Id。
-   * 
    * @example
    * key-xxx
    */
   kmsKeyId?: string;
   /**
-   * @remarks
-   * The multi-zone deployment mode.
-   * 
    * @example
    * Single
    */
   multiZoneMode?: string;
   /**
-   * @remarks
-   * The order ID.
-   * 
    * @example
    * 4751
    */
   orderId?: string;
   /**
-   * @remarks
-   * The billing method. Valid values: PayAsYouGo: pay-as-you-go billing method. Subscription: subscription.
-   * 
    * @example
    * PayAsYouGo
    */
   paymentType?: string;
   /**
-   * @remarks
-   * The region ID.
-   * 
    * @example
    * cn-beijing
    */
   regionId?: string;
   /**
-   * @remarks
-   * The resource group ID.
-   * 
    * @example
    * rg-aek3dcgyq7pnqwa
    */
   resourceGroupId?: string;
   /**
-   * @remarks
-   * The running time.
-   * 
    * @example
    * 1
    */
   runningTime?: number;
-  /**
-   * @remarks
-   * The security group IDs.
-   */
   securityGroupIds?: string[];
   /**
-   * @remarks
-   * The instance status. Valid values:
-   * 
-   * - creating: Being created.
-   * - running: Running.
-   * - updating: Being upgraded. This includes specification changes, configuration changes, and public network access changes.
-   * - disable: Unavailable. The cluster has expired and requires renewal to reactivate.
-   * - deleting: Being deleted.
-   * - deleted: Deleted.
-   * 
    * @example
    * running
    */
   status?: string;
-  /**
-   * @remarks
-   * The tags.
-   */
   tags?: InstanceDetailTags[];
-  /**
-   * @remarks
-   * The vSwitch IDs.
-   */
   vSwitchIds?: InstanceDetailVSwitchIds[];
   /**
-   * @remarks
-   * The VPC ID.
-   * 
    * @example
    * vpc-xxx
    */
   vpcId?: string;
   /**
-   * @remarks
-   * The zone ID of the instance.
-   * 
    * @example
    * cn-hangzhou-i
    */

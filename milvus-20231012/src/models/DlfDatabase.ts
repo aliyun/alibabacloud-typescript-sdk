@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DlfDatabase extends $dara.Model {
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * my_database
@@ -13,7 +13,7 @@ export class DlfDatabase extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The description of the database.
+   * The database description.
    * 
    * @example
    * Test database
@@ -21,7 +21,7 @@ export class DlfDatabase extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The number of tables in the database. Read-only.
+   * The number of tables.
    * 
    * @example
    * 10

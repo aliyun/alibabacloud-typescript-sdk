@@ -10,6 +10,11 @@ export class OpenStructDlfTagDto extends $dara.Model {
   snapshotId?: number;
   /**
    * @example
+   * 9007199254740993
+   */
+  snapshotIdString?: string;
+  /**
+   * @example
    * milvus-auto-20260101
    */
   tagName?: string;
@@ -26,6 +31,7 @@ export class OpenStructDlfTagDto extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       snapshotId: 'snapshotId',
+      snapshotIdString: 'snapshotIdString',
       tagName: 'tagName',
       timeMillis: 'timeMillis',
       totalRecordCount: 'totalRecordCount',
@@ -35,6 +41,7 @@ export class OpenStructDlfTagDto extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       snapshotId: 'number',
+      snapshotIdString: 'string',
       tagName: 'string',
       timeMillis: 'number',
       totalRecordCount: 'number',

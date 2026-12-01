@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeResourceGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The new resource group ID.
+   * The ID of the destination resource group.
    * 
    * This parameter is required.
    * 

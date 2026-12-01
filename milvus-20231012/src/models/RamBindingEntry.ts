@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RamBindingEntry extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier (UID) of the bound RAM user.
+   * The bound Alibaba Cloud UID.
    * 
    * @example
    * 1234567890123456
@@ -13,7 +13,7 @@ export class RamBindingEntry extends $dara.Model {
   boundUid?: string;
   /**
    * @remarks
-   * The bound RAM username.
+   * The name of the bound RAM user.
    * 
    * @example
    * test-user
@@ -21,7 +21,7 @@ export class RamBindingEntry extends $dara.Model {
   boundUserName?: string;
   /**
    * @remarks
-   * The Milvus username.
+   * The Milvus database username.
    * 
    * @example
    * root

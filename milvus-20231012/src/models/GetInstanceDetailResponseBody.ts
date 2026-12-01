@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList extends $dara.Model {
+  /**
+   * @remarks
+   * The pod ID.
+   * 
+   * @example
+   * milvus-milvus-standalone-123abc456-7defg
+   */
   podId?: string;
+  /**
+   * @remarks
+   * The name of the pod.
+   * 
+   * @example
+   * milvus-milvus-standalone-123abc456-7defg
+   */
   podName?: string;
   static names(): { [key: string]: string } {
     return {
@@ -45,7 +59,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   componentType?: string;
   /**
    * @remarks
-   * The number of compute units (CUs).
+   * The number of CUs.
    * 
    * @example
    * 8
@@ -77,6 +91,13 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
    * essd
    */
   diskType?: string;
+  /**
+   * @remarks
+   * The billing method of the component.
+   * 
+   * @example
+   * postPaid
+   */
   payType?: string;
   /**
    * @remarks
@@ -86,10 +107,17 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
    * 2
    */
   replica?: number;
+  /**
+   * @remarks
+   * The ID of the zone where the component is deployed.
+   * 
+   * @example
+   * cn-shanghai-f
+   */
   zoneId?: string;
   /**
    * @remarks
-   * Indicates whether the data cloud disk is enabled.
+   * Specifies whether the data cloud disk is enabled.
    * 
    * @example
    * true
@@ -97,7 +125,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   dataDiskEnabled?: boolean;
   /**
    * @remarks
-   * The data cloud disk capacity, in GiB.
+   * The capacity of the data cloud disk, in GiB.
    * 
    * @example
    * 100
@@ -105,13 +133,22 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   dataDiskSize?: number;
   /**
    * @remarks
-   * The StorageClass of the data cloud disk.
+   * The storage class of the data cloud disk.
    * 
    * @example
    * alicloud-disk-essd-pl1
    */
   dataDiskStorageClass?: string;
+  /**
+   * @remarks
+   * The list of pods for the component.
+   */
   podsList?: GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList[];
+  /**
+   * @remarks
+   * Specifies whether the DN/SN uses a local disk. If this parameter is not returned, the legacy storage policy is used.
+   */
+  serviceLocalDisk?: boolean;
   static names(): { [key: string]: string } {
     return {
       componentType: 'ComponentType',
@@ -126,6 +163,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
       dataDiskSize: 'dataDiskSize',
       dataDiskStorageClass: 'dataDiskStorageClass',
       podsList: 'podsList',
+      serviceLocalDisk: 'serviceLocalDisk',
     };
   }
 
@@ -143,6 +181,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
       dataDiskSize: 'number',
       dataDiskStorageClass: 'string',
       podsList: { 'type': 'array', 'itemType': GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoListPodsList },
+      serviceLocalDisk: 'boolean',
     };
   }
 
@@ -161,7 +200,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
 export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
   /**
    * @remarks
-   * The Attu component port.
+   * The port of the Attu component.
    * 
    * @example
    * 3000
@@ -169,7 +208,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
   attuPort?: number;
   /**
    * @remarks
-   * The HTTPS download URL of the CA certificate.
+   * The HTTPS download URL for the CA certificate.
    * 
    * @example
    * https://example.com/ca.pem
@@ -206,7 +245,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
   milvusResourceInfoList?: GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList[];
   /**
    * @remarks
-   * The OSS storage data size.
+   * The size of data stored in OSS.
    * 
    * @example
    * 125.15 GB
@@ -214,7 +253,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
   ossStorageSize?: string;
   /**
    * @remarks
-   * The OSS storage metric timestamp.
+   * The timestamp for OSS storage metrics.
    * 
    * @example
    * 1718604000000
@@ -262,7 +301,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
   totalCuNum?: number;
   /**
    * @remarks
-   * The total disk size.
+   * The total number of disks.
    * 
    * @example
    * 500
@@ -319,9 +358,37 @@ export class GetInstanceDetailResponseBodyDataClusterInfo extends $dara.Model {
 }
 
 export class GetInstanceDetailResponseBodyDataHighAvailability extends $dara.Model {
+  /**
+   * @remarks
+   * The current active zone.
+   * 
+   * @example
+   * primary
+   */
   currentActiveAZ?: string;
+  /**
+   * @remarks
+   * The high-availability mode.
+   * 
+   * @example
+   * single
+   */
   mode?: string;
+  /**
+   * @remarks
+   * The primary zone ID in the high-availability deployment.
+   * 
+   * @example
+   * cn-shanghai-f
+   */
   primaryZoneId?: string;
+  /**
+   * @remarks
+   * The secondary zone ID in the high-availability deployment.
+   * 
+   * @example
+   * cn-shenzhen-e
+   */
   secondaryZoneId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -385,7 +452,7 @@ export class GetInstanceDetailResponseBodyDataMeasureConfig extends $dara.Model 
   indexNodeReplica?: number;
   /**
    * @remarks
-   * The number of CUs for MixCoordinator nodes.
+   * The number of CUs for mix coordinator nodes.
    * 
    * @example
    * 4
@@ -393,7 +460,7 @@ export class GetInstanceDetailResponseBodyDataMeasureConfig extends $dara.Model 
   mixCoodinatorNodeCuNum?: number;
   /**
    * @remarks
-   * The number of replicas for MixCoordinator nodes.
+   * The number of replicas for mix coordinator nodes.
    * 
    * @example
    * 2
@@ -473,7 +540,7 @@ export class GetInstanceDetailResponseBodyDataMeasureConfig extends $dara.Model 
 export class GetInstanceDetailResponseBodyDataTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * key1
@@ -481,7 +548,7 @@ export class GetInstanceDetailResponseBodyDataTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * value1
@@ -511,7 +578,21 @@ export class GetInstanceDetailResponseBodyDataTags extends $dara.Model {
 }
 
 export class GetInstanceDetailResponseBodyDataVSwitches extends $dara.Model {
+  /**
+   * @remarks
+   * The vSwitch ID.
+   * 
+   * @example
+   * vsw-123xxx
+   */
   vswId?: string;
+  /**
+   * @remarks
+   * The zone ID of the vSwitch.
+   * 
+   * @example
+   * cn-beijing-g
+   */
   zoneId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -539,7 +620,7 @@ export class GetInstanceDetailResponseBodyDataVSwitches extends $dara.Model {
 export class GetInstanceDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The public network access control ACL ID.
+   * The ACL ID for public network access control.
    * 
    * @example
    * acl-123xxx
@@ -547,7 +628,7 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   aclId?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time, which is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1716863508000
@@ -584,21 +665,32 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * Indicates whether high availability (HA) is enabled.
+   * Indicates whether high availability is enabled.
    * 
    * @example
    * true
    */
   enableHa?: boolean;
+  /**
+   * @remarks
+   * The encryption information of the instance.
+   * 
+   * @example
+   * true
+   */
   encrypted?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time, which is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1721664000000
    */
   expireTime?: number;
+  /**
+   * @remarks
+   * The high-availability configuration information of the instance.
+   */
   highAvailability?: GetInstanceDetailResponseBodyDataHighAvailability;
   /**
    * @remarks
@@ -611,18 +703,32 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The instance status. Valid values:
-   * - creating: Being created.
-   * - running: Running.
-   * - updating: Being upgraded. This includes specification changes, configuration changes, and public network access toggling.
-   * - disable: Unavailable. The cluster has expired and requires renewal to reactivate.
-   * - deleting: Being deleted.
-   * - deleted: Deleted.
+   * - creating: The instance is being created.
+   * - running: The instance is running.
+   * - updating: The instance is being upgraded. This includes cluster specification upgrades and downgrades, configuration changes, and enabling or disabling public network access.
+   * - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
+   * - deleting: The instance is being deleted.
+   * - deleted: The instance is deleted.
    * 
    * @example
    * running
    */
   instanceStatus?: string;
+  /**
+   * @remarks
+   * The KMS key ID.
+   * 
+   * @example
+   * key-xxx
+   */
   kmsKeyId?: string;
+  /**
+   * @remarks
+   * The maintenance window of the instance.
+   * 
+   * @example
+   * 00:00-02:00
+   */
   maintainablePeriod?: string;
   /**
    * @remarks
@@ -631,14 +737,17 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   measureConfig?: GetInstanceDetailResponseBodyDataMeasureConfig;
   /**
    * @remarks
-   * Single,Two,Three
+   * The zone deployment mode of the instance.
+   * 
+   * @example
+   * Single
    */
   multiZoneMode?: string;
   /**
    * @remarks
    * The node type. Valid values:
-   * * perf: compute-optimized instance.
-   * * cap: storage-optimized.
+   * * perf: Compute-optimized instance.
+   * * cap: Storage-optimized.
    * 
    * @example
    * perf
@@ -654,9 +763,8 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   openPublicNet?: boolean;
   /**
    * @remarks
-   * The edition. Valid values:
-   * 
-   * - trial: Trial Edition.
+   * The edition details. Valid values:
+   * - trial: Starter Edition.
    * - standard: Standard Edition.
    * 
    * @example
@@ -665,9 +773,9 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * The billing type. Valid values:
-   * - 0: pay-as-you-go.
-   * - 1: subscription.
+   * The billing method. Valid values:
+   * - 0: Pay-as-you-go.
+   * - 1: Subscription.
    * 
    * @example
    * 1
@@ -699,7 +807,7 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The running time.
+   * The running time of the instance, in seconds.
    * 
    * @example
    * 1743679
@@ -728,12 +836,16 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
   templateVersion?: string;
   /**
    * @remarks
-   * The user-defined configuration.
+   * The custom user configuration.
    * 
    * @example
-   * dataCoord:\\n  segment:\\n    maxSize: 1024
+   * dataCoord:\n  segment:\n    maxSize: 1024
    */
   userConfig?: string;
+  /**
+   * @remarks
+   * The list of vSwitches associated with the instance.
+   */
   vSwitches?: GetInstanceDetailResponseBodyDataVSwitches[];
   /**
    * @remarks
@@ -767,7 +879,22 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
    * cn-beijing-g
    */
   zoneId?: string;
+  /**
+   * @remarks
+   * The time zone used for the instance maintenance time window.
+   * 
+   * @example
+   * Asia/Shanghai
+   */
   maintainablePeriodTimeZone?: string;
+  /**
+   * @remarks
+   * The Alibaba Cloud account ID of the resource owner.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  resourceOwnerId?: number;
   static names(): { [key: string]: string } {
     return {
       aclId: 'AclId',
@@ -804,6 +931,7 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
       vswId: 'VswId',
       zoneId: 'ZoneId',
       maintainablePeriodTimeZone: 'maintainablePeriodTimeZone',
+      resourceOwnerId: 'resourceOwnerId',
     };
   }
 
@@ -843,6 +971,7 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
       vswId: 'string',
       zoneId: 'string',
       maintainablePeriodTimeZone: 'string',
+      resourceOwnerId: 'number',
     };
   }
 
@@ -873,7 +1002,7 @@ export class GetInstanceDetailResponseBodyData extends $dara.Model {
 export class GetInstanceDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denial details.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxxx",     "EncodedDiagnosticMessage": "xxxx",     "AuthPrincipalType": "SubUser",     "AuthPrincipalDisplayName": "xxxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "milvus:xxxx" }
@@ -918,7 +1047,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

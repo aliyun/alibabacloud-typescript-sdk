@@ -13,7 +13,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -19,7 +19,7 @@ export class ListInstancesV2ResponseBody extends $dara.Model {
   instances?: InstanceDetail[];
   /**
    * @remarks
-   * The maximum number of records to retrieve in a single request.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 20
@@ -27,7 +27,7 @@ export class ListInstancesV2ResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token (not currently enabled).
+   * The pagination token. This parameter is currently not enabled.
    * 
    * @example
    * None
@@ -35,7 +35,7 @@ export class ListInstancesV2ResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -43,7 +43,7 @@ export class ListInstancesV2ResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 15

@@ -32,6 +32,7 @@ export { ListInstancesResponseBodyDataClusterInfo } from './ListInstancesRespons
 export { ListInstancesResponseBodyDataTags } from './ListInstancesResponseBody';
 export { ListInstancesResponseBodyData } from './ListInstancesResponseBody';
 export { ListInstancesV2RequestTag } from './ListInstancesV2request';
+export { ModifyInstanceConfigRequestBody } from './ModifyInstanceConfigRequest';
 export { TagResourcesRequestTag } from './TagResourcesRequest';
 export { UpdateInstanceRequestComponentsDataDisk } from './UpdateInstanceRequest';
 export { UpdateInstanceRequestComponents } from './UpdateInstanceRequest';
@@ -89,6 +90,7 @@ export { ListInstancesV2ShrinkRequest } from './ListInstancesV2shrinkRequest';
 export { ListInstancesV2ResponseBody } from './ListInstancesV2responseBody';
 export { ListInstancesV2Response } from './ListInstancesV2response';
 export { ModifyInstanceConfigRequest } from './ModifyInstanceConfigRequest';
+export { ModifyInstanceConfigShrinkRequest } from './ModifyInstanceConfigShrinkRequest';
 export { ModifyInstanceConfigResponseBody } from './ModifyInstanceConfigResponseBody';
 export { ModifyInstanceConfigResponse } from './ModifyInstanceConfigResponse';
 export { TagResourcesRequest } from './TagResourcesRequest';

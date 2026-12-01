@@ -8,36 +8,54 @@ export class DBVersionDetailSpecsComponentSpecs extends $dara.Model {
   /**
    * @remarks
    * The default number of replicas for the component.
+   * 
+   * @example
+   * 2
    */
   defaultReplicas?: number;
   /**
    * @remarks
-   * The maximum number of replicas for the component.
+   * The maximum number of replicas allowed for the component.
+   * 
+   * @example
+   * 50
    */
   maxReplicas?: number;
   /**
    * @remarks
-   * The minimum number of replicas for the component.
+   * The minimum number of replicas allowed for the component.
+   * 
+   * @example
+   * 1
    */
   minReplicas?: number;
   /**
    * @remarks
    * The name of the component.
+   * 
+   * @example
+   * query
    */
   name?: string;
   /**
    * @remarks
-   * The available specifications for the component.
+   * The list of specifications supported by the component.
    */
   specs?: string[];
   /**
    * @remarks
-   * The step size for scaling the number of replicas.
+   * The step size for adjusting the number of component replicas.
+   * 
+   * @example
+   * 1
    */
   step?: number;
   /**
    * @remarks
    * The type of the component.
+   * 
+   * @example
+   * perf
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -79,27 +97,30 @@ export class DBVersionDetailSpecsComponentSpecs extends $dara.Model {
 export class DBVersionDetailSpecs extends $dara.Model {
   /**
    * @remarks
-   * The component specifications.
+   * The list of component specification configurations.
    */
   componentSpecs?: DBVersionDetailSpecsComponentSpecs[];
   /**
    * @remarks
-   * Indicates whether the high availability (HA) edition is supported.
+   * Specifies whether high-availability deployment is supported.
    */
   isHA?: boolean;
   /**
    * @remarks
-   * Indicates whether the Standalone edition is supported.
+   * Specifies whether standalone deployment is supported.
    */
   isStandalone?: boolean;
   /**
    * @remarks
-   * Indicates whether the Standalone Pro edition is supported.
+   * Specifies whether Standalone Pro deployment is supported.
    */
   isStandalonePro?: boolean;
   /**
    * @remarks
-   * The zone mode of the specification.
+   * The zone deployment mode supported by the specification.
+   * 
+   * @example
+   * single
    */
   zoneMode?: string;
   static names(): { [key: string]: string } {
@@ -137,17 +158,23 @@ export class DBVersionDetailSpecs extends $dara.Model {
 export class DBVersionDetail extends $dara.Model {
   /**
    * @remarks
-   * The specifications supported by the version.
+   * The list of specifications supported by the database version.
    */
   specs?: DBVersionDetailSpecs[];
   /**
    * @remarks
-   * The status of the version.
+   * The status of the database version.
+   * 
+   * @example
+   * normal
    */
   status?: string;
   /**
    * @remarks
-   * The version number.
+   * The database version.
+   * 
+   * @example
+   * 2.4
    */
   version?: string;
   static names(): { [key: string]: string } {

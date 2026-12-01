@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DlfInstance extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the DLF instance.
+   * The DLF instance ID.
    * 
    * @example
    * dlf-cn-xxx
@@ -13,7 +13,7 @@ export class DlfInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the DLF instance.
+   * The DLF instance name.
    * 
    * @example
    * my-dlf-instance
@@ -21,7 +21,7 @@ export class DlfInstance extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The type of the DLF instance.
+   * The instance type.
    * 
    * @example
    * DLF_2_0
@@ -29,7 +29,7 @@ export class DlfInstance extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The ID of the region where the DLF instance is located.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -37,7 +37,7 @@ export class DlfInstance extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The current status of the DLF instance.
+   * The instance status.
    * 
    * @example
    * RUNNING

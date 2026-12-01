@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "milvus";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("milvus", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group of a resource.
+   * Transfers a resource to another resource group.
    * 
    * @param request - ChangeResourceGroupRequest
    * @param headers - map
@@ -79,7 +83,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group of a resource.
+   * Transfers a resource to another resource group.
    * 
    * @param request - ChangeResourceGroupRequest
    * @returns ChangeResourceGroupResponse
@@ -91,7 +95,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ACL group.
+   * Creates an access control list (ACL) group.
    * 
    * @param request - CreateAclGroupRequest
    * @param headers - map
@@ -136,7 +140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ACL group.
+   * Creates an access control list (ACL) group.
    * 
    * @param request - CreateAclGroupRequest
    * @returns CreateAclGroupResponse
@@ -148,7 +152,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates the server role required by Milvus to access other cloud products.
+   * Creates the service role required for Milvus to access other Alibaba Cloud services.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -173,7 +177,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates the server role required by Milvus to access other cloud products.
+   * Creates the service role required for Milvus to access other Alibaba Cloud services.
    * @returns CreateDefaultRoleResponse
    */
   async createDefaultRole(): Promise<$_model.CreateDefaultRoleResponse> {
@@ -193,6 +197,10 @@ export default class Client extends OpenApi {
   async createInstanceWithOptions(request: $_model.CreateInstanceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateInstanceResponse> {
     request.validate();
     let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
@@ -387,7 +395,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get the public IP address whitelist of a Milvus instance.
+   * Retrieves the public network access IP whitelist for a Milvus instance.
    * 
    * @param request - DescribeAccessControlListRequest
    * @param headers - map
@@ -420,7 +428,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get the public IP address whitelist of a Milvus instance.
+   * Retrieves the public network access IP whitelist for a Milvus instance.
    * 
    * @param request - DescribeAccessControlListRequest
    * @returns DescribeAccessControlListResponse
@@ -432,7 +440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get information about the custom configuration of each component of Milvus.
+   * Retrieves the custom configuration information of each Milvus component.
    * 
    * @param request - DescribeInstanceConfigsRequest
    * @param headers - map
@@ -465,7 +473,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get information about the custom configuration of each component of Milvus.
+   * Retrieves the custom configuration information of each Milvus component.
    * 
    * @param request - DescribeInstanceConfigsRequest
    * @returns DescribeInstanceConfigsResponse
@@ -571,7 +579,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves one or more access control list (ACL) groups.
+   * Retrieves the group information and content for the current user.
    * 
    * @param request - ListAclGroupsRequest
    * @param headers - map
@@ -608,7 +616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves one or more access control list (ACL) groups.
+   * Retrieves the group information and content for the current user.
    * 
    * @param request - ListAclGroupsRequest
    * @returns ListAclGroupsResponse
@@ -620,7 +628,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of Milvus instances under the current account.
+   * Queries the Milvus instances under the current account.
    * 
    * @param tmpReq - ListInstancesRequest
    * @param headers - map
@@ -664,6 +672,14 @@ export default class Client extends OpenApi {
       query["Tag"] = request.tagShrink;
     }
 
+    if (!$dara.isNull(request.dbVersion)) {
+      query["dbVersion"] = request.dbVersion;
+    }
+
+    if (!$dara.isNull(request.excludeDbVersion)) {
+      query["excludeDbVersion"] = request.excludeDbVersion;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
       query: OpenApiUtil.query(query),
@@ -683,7 +699,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of Milvus instances under the current account.
+   * Queries the Milvus instances under the current account.
    * 
    * @param request - ListInstancesRequest
    * @returns ListInstancesResponse
@@ -695,7 +711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for clusters by cluster ID or name.
+   * Queries clusters by cluster ID or name.
    * 
    * @param tmpReq - ListInstancesV2Request
    * @param headers - map
@@ -766,7 +782,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Searches for clusters by cluster ID or name.
+   * Queries clusters by cluster ID or name.
    * 
    * @param request - ListInstancesV2Request
    * @returns ListInstancesV2Response
@@ -778,15 +794,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration parameters of various Milvus components.
+   * Updates the configuration parameters of Milvus components.
    * 
-   * @param request - ModifyInstanceConfigRequest
+   * @param tmpReq - ModifyInstanceConfigRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyInstanceConfigResponse
    */
-  async modifyInstanceConfigWithOptions(request: $_model.ModifyInstanceConfigRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyInstanceConfigResponse> {
-    request.validate();
+  async modifyInstanceConfigWithOptions(tmpReq: $_model.ModifyInstanceConfigRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyInstanceConfigResponse> {
+    tmpReq.validate();
+    let request = new $_model.ModifyInstanceConfigShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.body)) {
+      request.bodyShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+    }
+
     let query : {[key: string ]: any} = { };
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
@@ -800,9 +822,15 @@ export default class Client extends OpenApi {
       query["UserConfig"] = request.userConfig;
     }
 
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.bodyShrink)) {
+      body["body"] = request.bodyShrink;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
       query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
       action: "ModifyInstanceConfig",
@@ -812,14 +840,14 @@ export default class Client extends OpenApi {
       method: "POST",
       authType: "AK",
       style: "ROA",
-      reqBodyType: "json",
+      reqBodyType: "formData",
       bodyType: "json",
     });
     return $dara.cast<$_model.ModifyInstanceConfigResponse>(await this.callApi(params, req, runtime), new $_model.ModifyInstanceConfigResponse({}));
   }
 
   /**
-   * Updates the configuration parameters of various Milvus components.
+   * Updates the configuration parameters of Milvus components.
    * 
    * @param request - ModifyInstanceConfigRequest
    * @returns ModifyInstanceConfigResponse
@@ -831,7 +859,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds tags to resources.
+   * Tags specified resources.
    * 
    * @param request - TagResourcesRequest
    * @param headers - map
@@ -876,7 +904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds tags to resources.
+   * Tags specified resources.
    * 
    * @param request - TagResourcesRequest
    * @returns TagResourcesResponse
@@ -888,7 +916,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Remove resource tags.
+   * Deletes tags.
    * 
    * @param tmpReq - UnTagResourcesRequest
    * @param headers - map
@@ -947,7 +975,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Remove resource tags.
+   * Deletes tags.
    * 
    * @param request - UnTagResourcesRequest
    * @returns UnTagResourcesResponse
@@ -959,7 +987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the IP address whitelist for public access to a Milvus instance.
+   * Configures the IP address whitelist for public network access to Milvus.
    * 
    * @param request - UpdateAccessControlListRequest
    * @param headers - map
@@ -1000,7 +1028,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the IP address whitelist for public access to a Milvus instance.
+   * Configures the IP address whitelist for public network access to Milvus.
    * 
    * @param request - UpdateAccessControlListRequest
    * @returns UpdateAccessControlListResponse
@@ -1012,7 +1040,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the CIDR blocks in a specified allow list group.
+   * Modifies the whitelist in a group.
    * 
    * @param request - UpdateAclGroupCidrsRequest
    * @param headers - map
@@ -1053,7 +1081,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the CIDR blocks in a specified allow list group.
+   * Modifies the whitelist in a group.
    * 
    * @param request - UpdateAclGroupCidrsRequest
    * @returns UpdateAclGroupCidrsResponse
@@ -1144,7 +1172,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the name of an instance.
+   * Modifies the name of an instance.
    * 
    * @param request - UpdateInstanceNameRequest
    * @param headers - map
@@ -1181,7 +1209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the name of an instance.
+   * Modifies the name of an instance.
    * 
    * @param request - UpdateInstanceNameRequest
    * @returns UpdateInstanceNameResponse
@@ -1193,7 +1221,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables public network access for a Milvus instance.
+   * Enables or disables public network access for a Milvus cluster.
    * 
    * @param request - UpdatePublicNetworkStatusRequest
    * @param headers - map
@@ -1238,7 +1266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables public network access for a Milvus instance.
+   * Enables or disables public network access for a Milvus cluster.
    * 
    * @param request - UpdatePublicNetworkStatusRequest
    * @returns UpdatePublicNetworkStatusResponse

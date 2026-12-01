@@ -30,6 +30,11 @@ export class OpenStructDlfSnapshotDto extends $dara.Model {
   snapshotId?: number;
   /**
    * @example
+   * 9007199254740993
+   */
+  snapshotIdString?: string;
+  /**
+   * @example
    * 1711334400000
    */
   timeMillis?: number;
@@ -45,6 +50,7 @@ export class OpenStructDlfSnapshotDto extends $dara.Model {
       deltaRecordCount: 'deltaRecordCount',
       schemaId: 'schemaId',
       snapshotId: 'snapshotId',
+      snapshotIdString: 'snapshotIdString',
       timeMillis: 'timeMillis',
       totalRecordCount: 'totalRecordCount',
     };
@@ -57,6 +63,7 @@ export class OpenStructDlfSnapshotDto extends $dara.Model {
       deltaRecordCount: 'number',
       schemaId: 'number',
       snapshotId: 'number',
+      snapshotIdString: 'string',
       timeMillis: 'number',
       totalRecordCount: 'number',
     };

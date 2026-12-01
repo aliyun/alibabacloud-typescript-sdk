@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAclGroupCidrsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the allow list group.
+   * The name of the whitelist group.
+   * 
+   * @example
+   * acl_demo_001
    */
   groupName?: string;
   /**
@@ -18,7 +21,7 @@ export class UpdateAclGroupCidrsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The new CIDR blocks for the allow list group. To specify multiple CIDR blocks, separate them with a comma.
+   * The CIDR blocks.
    * 
    * @example
    * 140.205.11.0/24,140.205.11.2

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAclGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * Specify one or more CIDR blocks, separated by commas.
+   * A comma-separated list of CIDR blocks.
    * 
    * @example
    * 140.205.11.0/24,140.205.11.2
@@ -13,7 +13,7 @@ export class CreateAclGroupRequest extends $dara.Model {
   cidrs?: string;
   /**
    * @remarks
-   * The name of the ACL group.
+   * The ACL group name.
    * 
    * @example
    * test

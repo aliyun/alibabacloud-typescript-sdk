@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAclGroupsRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The cluster ID.
    * 
    * @example
    * c-123xxx

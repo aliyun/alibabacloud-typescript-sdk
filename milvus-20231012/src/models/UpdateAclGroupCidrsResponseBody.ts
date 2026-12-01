@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAclGroupCidrsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about why access was denied. Returned only when RAM denies access due to insufficient permissions.
+   * The details of the access denial. This parameter is returned only when access is denied due to insufficient RAM permissions.
    * 
    * @example
    * None
@@ -13,7 +13,7 @@ export class UpdateAclGroupCidrsResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * A value of `true` indicates that the operation was successful.
+   * The operation result.
    * 
    * @example
    * true

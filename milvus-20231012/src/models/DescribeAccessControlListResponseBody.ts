@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAccessControlListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * AclId for public network access control.
+   * The ACL ID for public network access control.
    * 
    * @example
    * acl-xxxx
@@ -13,7 +13,7 @@ export class DescribeAccessControlListResponseBodyData extends $dara.Model {
   aclId?: string;
   /**
    * @remarks
-   * The CIDR blocks.
+   * The CIDR block.
    */
   cidr?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class DescribeAccessControlListResponseBodyData extends $dara.Model {
 export class DescribeAccessControlListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about the failed permission verification.
+   * The access denial details.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxxx",     "EncodedDiagnosticMessage": "xxxx",     "AuthPrincipalType": "SubUser",     "AuthPrincipalDisplayName": "xxxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "milvus:xxxx" }
@@ -53,7 +53,7 @@ export class DescribeAccessControlListResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    */
   data?: DescribeAccessControlListResponseBodyData;
   /**
@@ -66,7 +66,7 @@ export class DescribeAccessControlListResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * Instance.NotFound
@@ -74,7 +74,7 @@ export class DescribeAccessControlListResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The HTTP status code.
+   * The HTTP request status code.
    * 
    * @example
    * 200
@@ -82,7 +82,7 @@ export class DescribeAccessControlListResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * ABCD-1234-5678-EFGH
@@ -90,7 +90,7 @@ export class DescribeAccessControlListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

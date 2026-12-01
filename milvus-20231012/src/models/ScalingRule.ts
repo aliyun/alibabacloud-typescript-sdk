@@ -5,12 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class ScalingRuleAdjustInfos extends $dara.Model {
   /**
    * @remarks
-   * The type of the component to be adjusted.
+   * index  query data proxy streaming mix_coordinator
+   * 
+   * @example
+   * query
    */
   componentType?: string;
   /**
    * @remarks
-   * The target value for the adjustment.
+   * The target number of nodes for the component after the rule is executed.
+   * 
+   * @example
+   * 2
    */
   targetValue?: string;
   static names(): { [key: string]: string } {
@@ -39,42 +45,60 @@ export class ScalingRuleAdjustInfos extends $dara.Model {
 export class ScalingRule extends $dara.Model {
   /**
    * @remarks
-   * The adjustment information of the scaling rule.
+   * The list of target resource configurations for each component.
    */
   adjustInfos?: ScalingRuleAdjustInfos[];
   /**
    * @remarks
-   * The cron expression for the scaling schedule.
+   * The cron expression that defines when the rule runs.
+   * 
+   * @example
+   * 0 0 8 * * ?
    */
   cronStr?: string;
   /**
    * @remarks
-   * Indicates whether the scaling rule is disabled.
+   * Indicates whether the rule is disabled.
    */
   disabled?: boolean;
   /**
    * @remarks
-   * The end time of the scaling rule. Unit: milliseconds.
+   * The end time of the effective period for the rule.
+   * 
+   * @example
+   * 1794268800000
    */
   endTime?: number;
   /**
    * @remarks
-   * The ID of the scaling rule.
+   * The ID of the elastic scaling rule.
+   * 
+   * @example
+   * asr-7f3a2c186c474eb7a6bb8432a394a620
    */
   ruleId?: string;
   /**
    * @remarks
-   * The name of the scaling rule.
+   * The name of the elastic scaling rule.
+   * 
+   * @example
+   * rule1
    */
   scalingRuleName?: string;
   /**
    * @remarks
-   * The start time of the scaling rule. Unit: milliseconds.
+   * The start time of the effective period for the rule.
+   * 
+   * @example
+   * 1794182400000
    */
   startTime?: number;
   /**
    * @remarks
-   * The time zone of the scaling rule.
+   * The time zone used to schedule the rule.
+   * 
+   * @example
+   * Asia/Shanghai
    */
   timeZone?: string;
   static names(): { [key: string]: string } {

@@ -69,7 +69,7 @@ export class ListInstancesV2Request extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The maximum number of records to retrieve in a single request.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 100
@@ -77,7 +77,7 @@ export class ListInstancesV2Request extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next request (not currently enabled).
+   * The pagination token for the next request. This parameter is currently not enabled.
    * 
    * @example
    * None

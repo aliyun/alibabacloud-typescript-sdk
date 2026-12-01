@@ -16,12 +16,12 @@ export class CreateInstanceRequestBackupRestoreInfo extends $dara.Model {
    * The backup name.
    * 
    * @example
-   * Backup1
+   * Backup 1
    */
   backupName?: string;
   /**
    * @remarks
-   * The ID of the source cluster for the backup.
+   * The source cluster ID.
    * 
    * @example
    * c-xxxxxxx
@@ -63,7 +63,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The ESSD performance level (PL). Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this parameter is used for parsing.
+   * The performance level (PL) of the ESSD. Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is parsed.
    * 
    * @example
    * PL1
@@ -71,7 +71,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The data cloud disk capacity. Unit: GiB.
+   * The size of the data cloud disk. Unit: GiB.
    * 
    * @example
    * 100
@@ -79,7 +79,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The StorageClass of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
+   * The storage class of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
    * 
    * @example
    * alicloud-disk-essd-pl1
@@ -115,7 +115,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
 export class CreateInstanceRequestComponents extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs).
+   * The number of CUs.
    * 
    * This parameter is required.
    * 
@@ -138,7 +138,7 @@ export class CreateInstanceRequestComponents extends $dara.Model {
   dataDisk?: CreateInstanceRequestComponentsDataDisk;
   /**
    * @remarks
-   * The disk size type for the Query Node. Set this parameter to Large for storage-optimized instances, and to Normal for compute-optimized and other instance types.
+   * The QueryNode configuration. Set to Large for storage-optimized configurations and Normal for other configurations.
    * 
    * @example
    * Normal
@@ -241,7 +241,7 @@ export class CreateInstanceRequestTags extends $dara.Model {
 export class CreateInstanceRequestVSwitchIds extends $dara.Model {
   /**
    * @remarks
-   * The vSwitch ID configuration in the zone.
+   * The ID of the vSwitch in the zone.
    * 
    * @example
    * vsw-xxx
@@ -281,6 +281,14 @@ export class CreateInstanceRequestVSwitchIds extends $dara.Model {
 export class CreateInstanceRequest extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether to only validate the creation request. If you set this parameter to true, only the creation parameters and purchasing conditions are validated. If the validation succeeds, the system returns HTTP 200 and success is set to true. No instance or order is created, and the ClientToken is not consumed. If you set this parameter to false or do not specify this parameter, the instance is created normally.
+   * 
+   * @example
+   * true
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * The region ID.
    * 
    * @example
@@ -289,7 +297,7 @@ export class CreateInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether to enable AI function.
+   * Specifies whether to enable the AI function.
    */
   aiFunction?: boolean;
   /**
@@ -303,8 +311,8 @@ export class CreateInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable automatic payment. Default value: true. Valid values:
-   * - true: Automatic payment is enabled.
-   * - false: Only an order is generated. No payment is made.
+   * - true: Automatic payment.
+   * - false: Only generates an order without payment.
    * 
    * @example
    * true
@@ -312,7 +320,7 @@ export class CreateInstanceRequest extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is Subscription.
+   * Specifies whether to enable auto-renewal. This parameter takes effect only when the billing method of the instance is set to Subscription.
    * 
    * @example
    * true
@@ -326,11 +334,14 @@ export class CreateInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The component information.
+   * 
+   * @example
+   * [{"type":"standalone_pro","replica":1,"cuNum":8,"cuType":"general"}]
    */
   components?: CreateInstanceRequestComponents[];
   /**
    * @remarks
-   * The configuration items.
+   * The configuration item.
    * 
    * @example
    * rootCoord:
@@ -366,7 +377,7 @@ export class CreateInstanceRequest extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable high availability (HA).
+   * Specifies whether to enable high availability.
    * 
    * @example
    * true
@@ -395,7 +406,7 @@ export class CreateInstanceRequest extends $dara.Model {
   kmsKeyId?: string;
   /**
    * @remarks
-   * The number of load replicas.
+   * The number of loaded replicas.
    * 
    * @example
    * 2
@@ -411,7 +422,7 @@ export class CreateInstanceRequest extends $dara.Model {
   multiZoneMode?: string;
   /**
    * @remarks
-   * The node type. Valid values for Milvus standalone: perf, enhanced, and cap. Default value: perf.
+   * The QueryNode type.
    * 
    * @example
    * perf
@@ -419,7 +430,7 @@ export class CreateInstanceRequest extends $dara.Model {
   nodeType?: string;
   /**
    * @remarks
-   * The payment duration.
+   * The subscription duration.
    * 
    * @example
    * 1
@@ -427,7 +438,7 @@ export class CreateInstanceRequest extends $dara.Model {
   paymentDuration?: number;
   /**
    * @remarks
-   * The unit of the payment duration.
+   * The billing unit.
    * 
    * @example
    * month
@@ -435,7 +446,7 @@ export class CreateInstanceRequest extends $dara.Model {
   paymentDurationUnit?: string;
   /**
    * @remarks
-   * The payment type.
+   * The billing method.
    * 
    * This parameter is required.
    * 
@@ -494,14 +505,15 @@ export class CreateInstanceRequest extends $dara.Model {
   zoneId?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
-   * xxx
+   * 7f3a2c18-6c47-4eb7-a6bb-8432a394a620
    */
   clientToken?: string;
   static names(): { [key: string]: string } {
     return {
+      dryRun: 'DryRun',
       regionId: 'RegionId',
       aiFunction: 'aiFunction',
       autoBackup: 'autoBackup',
@@ -535,6 +547,7 @@ export class CreateInstanceRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      dryRun: 'boolean',
       regionId: 'string',
       aiFunction: 'boolean',
       autoBackup: 'boolean',

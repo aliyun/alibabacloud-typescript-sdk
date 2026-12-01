@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAccessControlListRequest extends $dara.Model {
   /**
    * @remarks
-   * The public access control ID.
+   * The public network access control ID.
    * 
    * @example
    * acl-123xxx
@@ -14,9 +14,6 @@ export class UpdateAccessControlListRequest extends $dara.Model {
   /**
    * @remarks
    * The CIDR block.
-   * 
-   * @example
-   * ``192.168.**.**``/24,``172.1.**.**``/16
    */
   cidr?: string;
   /**

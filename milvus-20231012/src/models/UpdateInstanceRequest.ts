@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateInstanceRequestComponentsDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the QueryNode data cloud disk.
+   * Specifies whether to enable the data disk for QueryNode.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class UpdateInstanceRequestComponentsDataDisk extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The ESSD performance level (PL). Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is used for parsing.
+   * The performance level of the enhanced SSD (ESSD). Valid values: PL0, PL1, PL2, and PL3. If StorageClass is not specified, this field is used for parsing.
    * 
    * @example
    * PL1
@@ -21,7 +21,7 @@ export class UpdateInstanceRequestComponentsDataDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The data cloud disk capacity. Unit: GiB.
+   * The size of the data disk. Unit: GiB.
    * 
    * @example
    * 100
@@ -29,7 +29,7 @@ export class UpdateInstanceRequestComponentsDataDisk extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The StorageClass of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
+   * The StorageClass of the data disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
    * 
    * @example
    * alicloud-disk-essd-pl1
@@ -75,7 +75,7 @@ export class UpdateInstanceRequestComponents extends $dara.Model {
   cuNum?: number;
   /**
    * @remarks
-   * The CU type. general indicates a 1:4 ratio, and ram indicates a 1:8 ratio.
+   * The compute unit (CU) type. general indicates a 1:4 ratio, and ram indicates a 1:8 ratio.
    * 
    * @example
    * general
@@ -83,9 +83,16 @@ export class UpdateInstanceRequestComponents extends $dara.Model {
   cuType?: string;
   /**
    * @remarks
-   * The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.
+   * The data disk configuration for QueryNode. This parameter is supported only when type is set to query.
    */
   dataDisk?: UpdateInstanceRequestComponentsDataDisk;
+  /**
+   * @remarks
+   * The billing method of the component.
+   * 
+   * @example
+   * postPaid
+   */
   payType?: string;
   /**
    * @remarks
@@ -158,10 +165,17 @@ export class UpdateInstanceRequest extends $dara.Model {
    * true
    */
   autoBackup?: boolean;
+  /**
+   * @remarks
+   * Specifies whether automatic payment is enabled for the order.
+   */
   autoPay?: boolean;
   /**
    * @remarks
    * The component information.
+   * 
+   * @example
+   * [{"type":"standalone_pro","replica":1,"cuNum":8,"cuType":"general"}]
    */
   components?: UpdateInstanceRequestComponents[];
   /**
@@ -169,12 +183,12 @@ export class UpdateInstanceRequest extends $dara.Model {
    * The configuration information.
    * 
    * @example
-   * rootCoord:\\n  maxDatabaseNum: 64
+   * rootCoord:\n  maxDatabaseNum: 64
    */
   configuration?: string;
   /**
    * @remarks
-   * Specifies whether to enable high availability (HA).
+   * Specifies whether to enable high availability.
    * 
    * @example
    * true
@@ -200,10 +214,10 @@ export class UpdateInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
-   * xxx
+   * 7f3a2c18-6c47-4eb7-a6bb-8432a394a620
    */
   clientToken?: string;
   static names(): { [key: string]: string } {

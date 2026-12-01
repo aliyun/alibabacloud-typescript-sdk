@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListAclGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The CIDR blocks in the group.
+   * The CIDR block.
    */
   cidrs?: string[];
   /**
    * @remarks
-   * The timestamp of the group\\"s creation.
+   * The creation time in RFC 3339 format.
    * 
    * @example
    * 2022-10-17T13:53:27Z
@@ -26,7 +26,7 @@ export class ListAclGroupsResponseBodyData extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The group ID.
+   * The audio ID.
    * 
    * @example
    * 376774
@@ -42,7 +42,7 @@ export class ListAclGroupsResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account. This parameter is read-only.
+   * The ID of the current Alibaba Cloud account. This field is read-only.
    * 
    * @example
    * 50832118
@@ -85,7 +85,7 @@ export class ListAclGroupsResponseBodyData extends $dara.Model {
 export class ListAclGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about the access denial. Returned only for requests denied due to insufficient RAM permissions.
+   * The details of the access denial. This field is returned only when access is denied due to insufficient RAM permissions.
    * 
    * @example
    * None
@@ -93,7 +93,7 @@ export class ListAclGroupsResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned result.
    */
   data?: ListAclGroupsResponseBodyData[];
   /**

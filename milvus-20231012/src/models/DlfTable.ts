@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DlfTable extends $dara.Model {
   /**
    * @remarks
-   * A description of the table.
+   * The table description.
    * 
    * @example
    * Test table
@@ -13,7 +13,7 @@ export class DlfTable extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The location of the table data, specified as an Object Storage Service (OSS) URI.
+   * The table storage location.
    * 
    * @example
    * oss://bucket/path
@@ -21,7 +21,7 @@ export class DlfTable extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The table format, such as `PAIMON`.
+   * The table format.
    * 
    * @example
    * PAIMON
@@ -37,7 +37,7 @@ export class DlfTable extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The table type. For example, `MANAGED` indicates that DLF manages the data and metadata lifecycle.
+   * The table type.
    * 
    * @example
    * MANAGED

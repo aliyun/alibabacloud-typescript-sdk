@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAclGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about the access denial. This parameter is returned only if a request is denied due to insufficient RAM permissions.
+   * The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
    * 
    * @example
    * None
@@ -13,15 +13,15 @@ export class CreateAclGroupResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The data returned for the request.
+   * The returned result.
    * 
    * @example
-   * {\\"instanceId\\": \\"c-fa521a2393de4623\\", \\"orderId\\": \\"271129670950939\\"}
+   * true
    */
   data?: boolean;
   /**
    * @remarks
-   * The error code returned if the request fails.
+   * The error code.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class CreateAclGroupResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error message returned if the request fails.
+   * The error message.
    * 
    * @example
    * [%60wget Nds0v6lx.popscan.xaliyun.com%60]
@@ -45,7 +45,7 @@ export class CreateAclGroupResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The unique ID generated for the request. Use this ID for troubleshooting.
+   * The request ID.
    * 
    * @example
    * BE7E95C4-10DE-5EA7-9D10-2D3E0FCCE68C
@@ -53,7 +53,7 @@ export class CreateAclGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates if the request succeeded, where a value of `true` means success.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

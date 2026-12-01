@@ -19,7 +19,7 @@ export class ListInstancesResponseBodyDataClusterInfoMilvusResourceInfoList exte
   componentType?: string;
   /**
    * @remarks
-   * The number of CUs.
+   * The number of compute units (CUs).
    * 
    * @example
    * 16
@@ -81,7 +81,7 @@ export class ListInstancesResponseBodyDataClusterInfoMilvusResourceInfoList exte
 export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
   /**
    * @remarks
-   * The port of the Attu component.
+   * The Attu component port.
    * 
    * @example
    * 3000
@@ -89,7 +89,7 @@ export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
   attuPort?: number;
   /**
    * @remarks
-   * The public endpoint.
+   * The public network address.
    * 
    * @example
    * c-123xxx.milvus.aliyuncs.com
@@ -97,7 +97,7 @@ export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
   internetUrl?: string;
   /**
    * @remarks
-   * The internal endpoint.
+   * The internal network address.
    * 
    * @example
    * c-123xxx-internal.milvus.aliyuncs.com
@@ -118,7 +118,7 @@ export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
   proxyPort?: number;
   /**
    * @remarks
-   * The ID of the resource owner account.
+   * The account ID of the resource owner.
    * 
    * @example
    * 1234567890123456
@@ -126,7 +126,7 @@ export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
   resourceOwnerId?: string;
   /**
    * @remarks
-   * The number of CUs.
+   * The number of compute units (CUs).
    * 
    * @example
    * 24
@@ -181,7 +181,7 @@ export class ListInstancesResponseBodyDataClusterInfo extends $dara.Model {
 export class ListInstancesResponseBodyDataTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * key1
@@ -189,7 +189,7 @@ export class ListInstancesResponseBodyDataTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * value1
@@ -229,7 +229,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   autoBackup?: boolean;
   /**
    * @remarks
-   * The start time.
+   * The start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1718608505000
@@ -250,7 +250,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1721232000000
@@ -267,12 +267,12 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The instance status. Valid values:
-   * - creating: Being created.
-   * - running: Running.
-   * - updating: Being upgraded. This includes specification changes, configuration changes, and enabling or disabling public network access.
-   * - disable: Unavailable. The cluster has expired and requires renewal to reactivate.
-   * - deleting: Being deleted.
-   * - deleted: Deleted.
+   * - creating: The instance is being created.
+   * - running: The instance is running.
+   * - updating: The instance is being upgraded, such as cluster scaling, configuration changes, and enabling or disabling public network access.
+   * - disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.
+   * - deleting: The instance is being deleted.
+   * - deleted: The instance is deleted.
    * 
    * @example
    * running
@@ -296,8 +296,8 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   openPublicNet?: boolean;
   /**
    * @remarks
-   * The edition. Valid values:
-   * - trial: Trial Edition.
+   * The edition details. Valid values:
+   * - trial: Starter Edition.
    * - standard: Standard Edition.
    * 
    * @example
@@ -306,7 +306,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * The billing type. Valid values:
+   * The billing method. Valid values:
    * - 0: Pay-as-you-go.
    * - 1: Subscription.
    * 
@@ -340,7 +340,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the resource owner account.
+   * The account ID of the resource owner.
    * 
    * @example
    * 1234567890123456
@@ -348,7 +348,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   resourceOwnerId?: string;
   /**
    * @remarks
-   * The running time.
+   * The runtime of the instance, in seconds.
    * 
    * @example
    * 536611
@@ -367,7 +367,21 @@ export class ListInstancesResponseBodyData extends $dara.Model {
    * The tag information.
    */
   tags?: ListInstancesResponseBodyDataTags[];
+  /**
+   * @remarks
+   * The software stack version.
+   * 
+   * @example
+   * 2.4.1-1.0-0.0.1
+   */
   templateVersion?: string;
+  /**
+   * @remarks
+   * The Milvus version.
+   * 
+   * @example
+   * 2.4
+   */
   version?: string;
   /**
    * @remarks
@@ -387,7 +401,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
   vswId?: string;
   /**
    * @remarks
-   * The zone.
+   * The zone ID.
    * 
    * @example
    * cn-beijing-g
@@ -467,7 +481,7 @@ export class ListInstancesResponseBodyData extends $dara.Model {
 export class ListInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denied details.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxxx",     "EncodedDiagnosticMessage": "xxxx",     "AuthPrincipalType": "SubUser",     "AuthPrincipalDisplayName": "xxxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "milvus:xxxx" }
@@ -475,7 +489,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListInstancesResponseBodyData[];
   /**
@@ -512,7 +526,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -16,7 +16,7 @@ export class CreateInstanceResponseBodyData extends $dara.Model {
    * The order ID.
    * 
    * @example
-   * xxx
+   * 270000000000001
    */
   orderId?: string;
   static names(): { [key: string]: string } {
@@ -53,12 +53,12 @@ export class CreateInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    */
   data?: CreateInstanceResponseBodyData;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

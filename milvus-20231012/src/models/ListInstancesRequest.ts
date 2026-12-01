@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * key1
@@ -13,7 +13,7 @@ export class ListInstancesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * value1
@@ -69,7 +69,7 @@ export class ListInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -96,6 +96,22 @@ export class ListInstancesRequest extends $dara.Model {
    * The tag information.
    */
   tag?: ListInstancesRequestTag[];
+  /**
+   * @remarks
+   * The Milvus version.
+   * 
+   * @example
+   * 3.0
+   */
+  dbVersion?: string;
+  /**
+   * @remarks
+   * The Milvus versions to exclude.
+   * 
+   * @example
+   * 3.0
+   */
+  excludeDbVersion?: string;
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
@@ -105,6 +121,8 @@ export class ListInstancesRequest extends $dara.Model {
       regionId: 'RegionId',
       resourceGroupId: 'ResourceGroupId',
       tag: 'Tag',
+      dbVersion: 'dbVersion',
+      excludeDbVersion: 'excludeDbVersion',
     };
   }
 
@@ -117,6 +135,8 @@ export class ListInstancesRequest extends $dara.Model {
       regionId: 'string',
       resourceGroupId: 'string',
       tag: { 'type': 'array', 'itemType': ListInstancesRequestTag },
+      dbVersion: 'string',
+      excludeDbVersion: 'string',
     };
   }
 
