@@ -16,7 +16,7 @@ export class CreateKyuubiServiceRequest extends $dara.Model {
    * The Kyuubi service configurations.
    * 
    * @example
-   * [{\\"key\\":\\"kyuubi.engine.share.level\\",\\"value\\":\\"USER\\"}]
+   * [{\"key\":\"kyuubi.engine.share.level\",\"value\":\"USER\"}]
    */
   kyuubiConfigs?: string;
   /**
@@ -72,7 +72,7 @@ export class CreateKyuubiServiceRequest extends $dara.Model {
    * The Spark configurations.
    * 
    * @example
-   * [{\\"key\\":\\"spark.app.name\\",\\"value\\":\\"test\\"}]
+   * [{\"key\":\"spark.app.name\",\"value\":\"test\"}]
    */
   sparkConfigs?: string;
   static names(): { [key: string]: string } {

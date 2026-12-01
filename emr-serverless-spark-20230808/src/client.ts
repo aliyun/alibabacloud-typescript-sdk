@@ -1545,7 +1545,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a ciphertext.
+   * Deletes the ciphertext.
    * 
    * @param request - DeleteSecretValueRequest
    * @param headers - map
@@ -1572,7 +1572,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a ciphertext.
+   * Deletes the ciphertext.
    * 
    * @param request - DeleteSecretValueRequest
    * @returns DeleteSecretValueResponse
@@ -1943,7 +1943,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a job run.
+   * Queries the details of a job run.
    * 
    * @param request - GetJobRunRequest
    * @param headers - map
@@ -1976,7 +1976,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a job run.
+   * Queries the details of a job run.
    * 
    * @param request - GetJobRunRequest
    * @returns GetJobRunResponse
@@ -2193,7 +2193,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves Ray Job information.
+   * Retrieves Ray job information.
    * 
    * @param request - GetRayJobRequest
    * @param headers - map
@@ -2220,7 +2220,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves Ray Job information.
+   * Retrieves Ray job information.
    * 
    * @param request - GetRayJobRequest
    * @returns GetRayJobResponse
@@ -4183,6 +4183,110 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.refreshLivyComputeTokenWithOptions(workspaceBizId, livyComputeId, tokenId, request, headers, runtime);
+  }
+
+  /**
+   * Deletes a user.
+   * 
+   * @param request - RemoveMemberRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveMemberResponse
+   */
+  async removeMemberWithOptions(request: $_model.RemoveMemberRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveMemberResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.memberArn)) {
+      query["memberArn"] = request.memberArn;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveMember",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/auth/member`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveMemberResponse>(await this.callApi(params, req, runtime), new $_model.RemoveMemberResponse({}));
+  }
+
+  /**
+   * Deletes a user.
+   * 
+   * @param request - RemoveMemberRequest
+   * @returns RemoveMemberResponse
+   */
+  async removeMember(request: $_model.RemoveMemberRequest): Promise<$_model.RemoveMemberResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeMemberWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Revokes a list of roles from a user.
+   * 
+   * @param request - RevokeRoleFromUsersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RevokeRoleFromUsersResponse
+   */
+  async revokeRoleFromUsersWithOptions(request: $_model.RevokeRoleFromUsersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RevokeRoleFromUsersResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.roleArn)) {
+      body["roleArn"] = request.roleArn;
+    }
+
+    if (!$dara.isNull(request.userArns)) {
+      body["userArns"] = request.userArns;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RevokeRoleFromUsers",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/auth/roles/revoke`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RevokeRoleFromUsersResponse>(await this.callApi(params, req, runtime), new $_model.RevokeRoleFromUsersResponse({}));
+  }
+
+  /**
+   * Revokes a list of roles from a user.
+   * 
+   * @param request - RevokeRoleFromUsersRequest
+   * @returns RevokeRoleFromUsersResponse
+   */
+  async revokeRoleFromUsers(request: $_model.RevokeRoleFromUsersRequest): Promise<$_model.RevokeRoleFromUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.revokeRoleFromUsersWithOptions(request, headers, runtime);
   }
 
   /**

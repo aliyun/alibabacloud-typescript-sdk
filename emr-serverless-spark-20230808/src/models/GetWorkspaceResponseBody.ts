@@ -5,18 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkspaceResponseBodyWorkspaceFeatures extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether fine-grained permissions are enabled for the workspace.
+   * Specifies whether fine-grained access control is enabled for the workspace.
    */
   fineGrainedAuthz?: boolean;
+  /**
+   * @remarks
+   * Specifies whether system components are metered at a fixed 2 CUs.
+   */
+  systemComponentMetering?: boolean;
   static names(): { [key: string]: string } {
     return {
       fineGrainedAuthz: 'fineGrainedAuthz',
+      systemComponentMetering: 'systemComponentMetering',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       fineGrainedAuthz: 'boolean',
+      systemComponentMetering: 'boolean',
     };
   }
 
@@ -40,7 +47,8 @@ export class GetWorkspaceResponseBodyWorkspacePrePaidQuota extends $dara.Model {
   allocatedResource?: string;
   /**
    * @remarks
-   * Specifies whether auto-renewal is enabled for the resource. Valid values:
+   * Specifies whether auto-renewal is enabled for the resource.
+   * 
    * - true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.
    * - false: Auto-renewal is disabled. The resource is stopped upon expiration.
    * 
@@ -208,7 +216,7 @@ export class GetWorkspaceResponseBodyWorkspacePrePaidQuotaGpu extends $dara.Mode
   gpuNum?: number;
   /**
    * @remarks
-   * The GPU model.
+   * The GPU instance type.
    * 
    * @example
    * ecs.gn7i-c8g1.2xlarge
@@ -357,7 +365,7 @@ export class GetWorkspaceResponseBodyWorkspaceTags extends $dara.Model {
    * The tag key.
    * 
    * @example
-   * [\\"COST\\"]
+   * [\"COST\"]
    */
   tagKey?: string;
   /**
@@ -410,7 +418,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * The auto-renewal cycle. This parameter is required for subscription resources.
+   * The auto-renewal epoch. This parameter is required for subscription resources.
    * 
    * @example
    * YEAR, MONTH, WEEK, DAY, HOUR, MINUTE
@@ -434,7 +442,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   dlfCatalogId?: string;
   /**
    * @remarks
-   * The type of the associated DLF.
+   * The type of the bound DLF.
    * 
    * @example
    * DLF-NEXT
@@ -442,7 +450,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   dlfType?: string;
   /**
    * @remarks
-   * The duration of the subscription period. This parameter is required for subscription resources.
+   * The subscription duration. This parameter is required for subscription resources.
    * 
    * @example
    * 1
@@ -466,7 +474,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   failReason?: string;
   /**
    * @remarks
-   * The features of the workspace.
+   * The workspace features.
    */
   features?: GetWorkspaceResponseBodyWorkspaceFeatures;
   /**
@@ -505,7 +513,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The information about the subscription resource quota.
+   * The information about the upfront resource quota.
    */
   prePaidQuota?: GetWorkspaceResponseBodyWorkspacePrePaidQuota;
   /**
@@ -531,7 +539,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The reason for the workspace release.
+   * The reason why the workspace was released.
    * 
    * @example
    * stable
@@ -539,7 +547,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   releaseType?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-aek4f7uj74wdthi
@@ -555,7 +563,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
   resourceOwnerId?: string;
   /**
    * @remarks
-   * The resource specification.
+   * The resource specifications.
    * 
    * @example
    * {"cu": 100}
@@ -592,7 +600,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
    * The name of the workspace.
    * 
    * @example
-   * Spark batch job workspace-1
+   * SparkBatchJobWorkspace-1
    */
   workspaceName?: string;
   /**
@@ -704,7 +712,7 @@ export class GetWorkspaceResponseBodyWorkspace extends $dara.Model {
 export class GetWorkspaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

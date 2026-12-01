@@ -6,7 +6,7 @@ import { Task } from "./Task";
 export class TaskInstance extends $dara.Model {
   /**
    * @remarks
-   * The ID of the folder.
+   * The folder business ID.
    * 
    * @example
    * w-d8********
@@ -14,7 +14,7 @@ export class TaskInstance extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The ID of the user who creates the job.
+   * The creator UID.
    * 
    * @example
    * 150978934701****
@@ -22,7 +22,7 @@ export class TaskInstance extends $dara.Model {
   creator?: number;
   /**
    * @remarks
-   * The job run ID.
+   * The node run ID.
    * 
    * @example
    * jr-93d98d2f7061****
@@ -30,7 +30,7 @@ export class TaskInstance extends $dara.Model {
   fenixRunId?: string;
   /**
    * @remarks
-   * The time when the job was created.
+   * The creation time.
    * 
    * @example
    * 2024-09-05T02:03:19Z
@@ -38,7 +38,7 @@ export class TaskInstance extends $dara.Model {
   gmtCreated?: string;
   /**
    * @remarks
-   * The ID of the data development job.
+   * The data development node ID.
    * 
    * @example
    * TSK-d87******************
@@ -46,12 +46,12 @@ export class TaskInstance extends $dara.Model {
   taskBizId?: string;
   /**
    * @remarks
-   * The details of the job.
+   * The node details.
    */
   taskInfo?: Task;
   /**
    * @remarks
-   * The job run ID.
+   * The node instance status.
    * 
    * @example
    * Running

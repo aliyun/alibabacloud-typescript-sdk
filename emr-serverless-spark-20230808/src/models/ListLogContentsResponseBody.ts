@@ -8,7 +8,7 @@ export class ListLogContentsResponseBodyListLogContentContents extends $dara.Mod
    * The content of the log line.
    * 
    * @example
-   * spark pi is 3.14\\n
+   * spark pi is 3.14\n
    */
   lineContent?: string;
   static names(): { [key: string]: string } {

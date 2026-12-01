@@ -12,8 +12,8 @@ export class GetTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * - If success is false, a business error code is returned.
-   * 
-   * - If success is true, an empty value is returned.
+   *  
+   * - If success is true, null is returned.
    * 
    * @example
    * 040003
@@ -21,9 +21,9 @@ export class GetTemplateResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * - Returns an error message if success is false.
+   * - If success is false, a business error message is returned.
    * 
-   * - Returns an empty value if success is true.
+   * - If success is true, null is returned.
    * 
    * @example
    * InvalidUser.NotFound
@@ -31,7 +31,7 @@ export class GetTemplateResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The HTTP status code.
+   * Id of the request
    * 
    * @example
    * 200
@@ -47,7 +47,7 @@ export class GetTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

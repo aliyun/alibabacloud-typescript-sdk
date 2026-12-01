@@ -13,7 +13,7 @@ export class SubmitRayJobRequestHeadSpec extends $dara.Model {
   cpu?: string;
   /**
    * @remarks
-   * The Ray DPI engine database engine version.
+   * The Ray DPI engine version.
    * 
    * @example
    * err-1.3.0 (Ray 2.55.1, Python 3.12)
@@ -21,7 +21,7 @@ export class SubmitRayJobRequestHeadSpec extends $dara.Model {
   displayReleaseVersion?: string;
   /**
    * @remarks
-   * Specifies whether to enable auto-scaling for worker nodes.
+   * Specifies whether to enable auto scaling for workers.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class SubmitRayJobRequestHeadSpec extends $dara.Model {
   gpuSpec?: string;
   /**
    * @remarks
-   * The idle time for worker nodes after auto-scaling is enabled.
+   * The worker idle time after auto scaling is enabled.
    * 
    * @example
    * 60
@@ -167,7 +167,7 @@ export class SubmitRayJobRequestWorkerSpec extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The maximum number of workers when automatic scaling is enabled.
+   * The maximum number of workers after auto-scaling is enabled.
    * 
    * @example
    * 10
@@ -183,7 +183,7 @@ export class SubmitRayJobRequestWorkerSpec extends $dara.Model {
   memory?: string;
   /**
    * @remarks
-   * The minimum number of workers when automatic scaling is enabled.
+   * The minimum number of workers after auto-scaling is enabled.
    * 
    * @example
    * 1
@@ -255,7 +255,7 @@ export class SubmitRayJobRequestWorkerSpec extends $dara.Model {
 export class SubmitRayJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The job timeout period, which includes the cluster creation and job execution time. The job is canceled if it exceeds this period.
+   * The job timeout period, which includes the cluster creation time and job execution time. If this period is exceeded, the job is canceled.
    * 
    * @example
    * 3600
@@ -263,7 +263,7 @@ export class SubmitRayJobRequest extends $dara.Model {
   activeDeadlineSeconds?: number;
   /**
    * @remarks
-   * The ID of the existing Ray cluster.
+   * The ID of the existing Ray cluster to submit to. This parameter is not fully supported. Do not use it.
    * 
    * @example
    * ray-xxxxxxxxx
@@ -271,7 +271,7 @@ export class SubmitRayJobRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The Ray DPI engine database engine version number.
+   * The Ray DPI engine version number.
    * 
    * @example
    * err-1.2.0 (Ray 2.55.1, Python 3.12)
@@ -282,7 +282,7 @@ export class SubmitRayJobRequest extends $dara.Model {
    * The entrypoint command.
    * 
    * @example
-   * python -c "print(\\"hello ray job\\")"
+   * python -c "print(\"hello ray job\")"
    */
   entrypoint?: string;
   /**
@@ -319,7 +319,7 @@ export class SubmitRayJobRequest extends $dara.Model {
   entrypointResources?: string;
   /**
    * @remarks
-   * The JSON string for additional parameters.
+   * The JSON string for extra parameters.
    * 
    * @example
    * {"userDefinedFiles": "oss://mybucket/artifact/config.json,oss://mybucket/artifact/config2.json", "userRequirementsFile": "oss://mybucket/requirements.txt"}

@@ -11,10 +11,17 @@ export class GetTemplateRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The business ID of the Spark task template.
+   * 
+   * @example
+   * TPL-xxxxxxx
+   */
   templateBizId?: string;
   /**
    * @remarks
-   * The template type.
+   * The templatetype.
    * 
    * @example
    * TASK

@@ -8,7 +8,7 @@ export class GetSqlStatementResponseBodyDataSqlOutputs extends $dara.Model {
    * The query data, formatted as a string serialized in JSON.
    * 
    * @example
-   * [{\\"values\\":[\\"test_db\\",\\"test_table\\",false]}
+   * [{\"values\":[\"test_db\",\"test_table\",false]}
    */
   rows?: string;
   rowsFilePath?: string;
@@ -17,7 +17,7 @@ export class GetSqlStatementResponseBodyDataSqlOutputs extends $dara.Model {
    * The detailed schema information, formatted as a string serialized in JSON.
    * 
    * @example
-   * {\\"type\\":\\"struct\\",\\"fields\\":[{\\"name\\":\\"namespace\\",\\"type\\":\\"string\\",\\"nullable\\":false,\\"metadata\\":{}},{\\"name\\":\\"tableName\\",\\"type\\":\\"string\\",\\"nullable\\":false,\\"metadata\\":{}},{\\"name\\":\\"isTemporary\\",\\"type\\":\\"boolean\\",\\"nullable\\":false,\\"metadata\\":{}}]}
+   * {\"type\":\"struct\",\"fields\":[{\"name\":\"namespace\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"tableName\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"isTemporary\",\"type\":\"boolean\",\"nullable\":false,\"metadata\":{}}]}
    */
   schema?: string;
   static names(): { [key: string]: string } {

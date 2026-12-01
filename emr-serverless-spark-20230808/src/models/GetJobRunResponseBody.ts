@@ -90,12 +90,12 @@ export class GetJobRunResponseBodyJobRunTokenDetails extends $dara.Model {
    * The input modality.
    * 
    * @example
-   * -
+   * text
    */
   inputModality?: string;
   /**
    * @remarks
-   * The model name.
+   * The name of the model.
    * 
    * @example
    * qwen-plus
@@ -103,7 +103,7 @@ export class GetJobRunResponseBodyJobRunTokenDetails extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The input token range.
+   * The range of input tokens.
    * 
    * @example
    * 0<Token≤256K
@@ -173,7 +173,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   codeType?: string;
   /**
    * @remarks
-   * The configuration overrides for the Spark job run.
+   * The Spark job configurations.
    */
   configurationOverrides?: GetJobRunResponseBodyJobRunConfigurationOverrides;
   /**
@@ -186,7 +186,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   displayReleaseVersion?: string;
   /**
    * @remarks
-   * The end time of the job run. The value is a UNIX timestamp in milliseconds.
+   * The time when the job run ended. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1684122914000
@@ -210,7 +210,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   executionTimeoutSeconds?: number;
   /**
    * @remarks
-   * The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.
+   * The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.
    * 
    * @example
    * 1684119314000
@@ -218,7 +218,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   firstReportTime?: number;
   /**
    * @remarks
-   * Specifies whether the Fusion engine acceleration is enabled.
+   * Specifies whether Fusion engine acceleration is enabled.
    * 
    * @example
    * false
@@ -239,12 +239,12 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   jobRunId?: string;
   /**
    * @remarks
-   * The execution log path.
+   * The path to the execution log.
    */
   log?: RunLog;
   /**
    * @remarks
-   * The job run name.
+   * The name of the job run.
    * 
    * @example
    * jobName
@@ -268,7 +268,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   priority?: string;
   /**
    * @remarks
-   * The database engine version of the Spark DPI engine for the node.
+   * The database engine version of the Spark DPI engine used to run the node.
    * 
    * @example
    * esr-3.3.1
@@ -284,7 +284,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   resourceOwnerId?: string;
   /**
    * @remarks
-   * The name of the resource queue for the job run.
+   * The name of the queue used to run the job.
    * 
    * @example
    * root_queue
@@ -292,7 +292,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   resourceQueueId?: string;
   /**
    * @remarks
-   * The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.
+   * The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.
    * 
    * @example
    * 60000
@@ -300,7 +300,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   resourceStartupDurationMs?: number;
   /**
    * @remarks
-   * The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
+   * The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.
    * 
    * @example
    * 120000
@@ -321,7 +321,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   stateChangeReason?: GetJobRunResponseBodyJobRunStateChangeReason;
   /**
    * @remarks
-   * The submission time of the job run. The value is a UNIX timestamp in milliseconds.
+   * The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1684119314000
@@ -334,7 +334,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   tags?: Tag[];
   /**
    * @remarks
-   * The details of the tokens consumed.
+   * The details of the number of tokens consumed.
    */
   tokenDetails?: GetJobRunResponseBodyJobRunTokenDetails[];
   /**
@@ -347,7 +347,7 @@ export class GetJobRunResponseBodyJobRun extends $dara.Model {
   totalTokens?: number;
   /**
    * @remarks
-   * The Web UI of the job run.
+   * The web UI of the job run.
    * 
    * @example
    * http://spark-ui

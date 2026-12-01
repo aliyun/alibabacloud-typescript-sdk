@@ -13,7 +13,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The secret content.
+   * The content of the secret.
    * 
    * @example
    * password
@@ -45,7 +45,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The secret name.
+   * The name of the secret.
    * 
    * @example
    * mysecret
@@ -61,7 +61,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   secretId?: string;
   /**
    * @remarks
-   * The secret type. The value is fixed to secret.
+   * The type of the secret. The value is fixed to secret.
    * 
    * @example
    * secret

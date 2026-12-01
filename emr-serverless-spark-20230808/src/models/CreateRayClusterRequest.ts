@@ -82,7 +82,7 @@ export class CreateRayClusterRequestHeadSpec extends $dara.Model {
    * The environment variables.
    * 
    * @example
-   * MY_ENV=hello\\nMY_ENV2=hello2
+   * MY_ENV=hello\nMY_ENV2=hello2
    */
   env?: string;
   /**
@@ -214,7 +214,7 @@ export class CreateRayClusterRequestWorkerSpec extends $dara.Model {
    * The environment variables.
    * 
    * @example
-   * MY_ENV=hello\\nMY_ENV2=hello2
+   * MY_ENV=hello\nMY_ENV2=hello2
    */
   env?: string;
   /**

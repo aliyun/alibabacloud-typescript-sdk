@@ -8,7 +8,7 @@ export class ListSqlStatementContentsResponseBodySqlStatementContents extends $d
    * The list of SQL execution result contents.
    * 
    * @example
-   * [{\\"values\\":[\\"wj*****\\",\\"test\\",\\"2025-04-15\\"]}]
+   * [{\"values\":[\"wj*****\",\"test\",\"2025-04-15\"]}]
    */
   contents?: string;
   /**

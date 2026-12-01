@@ -35,7 +35,7 @@ export class ListWorkspacesResponseBodyWorkspacesPrePaidQuota extends $dara.Mode
    * The amount of resources currently allocated.
    * 
    * @example
-   * {\\"cpu\\":\\"1\\",\\"memory\\":\\"4Gi\\",\\"cu\\":\\"1\\"}
+   * {\"cpu\":\"1\",\"memory\":\"4Gi\",\"cu\":\"1\"}
    */
   allocatedResource?: string;
   /**
@@ -77,7 +77,7 @@ export class ListWorkspacesResponseBodyWorkspacesPrePaidQuota extends $dara.Mode
    * The maximum amount of resources that can be used.
    * 
    * @example
-   * {\\"cpu\\":\\"1\\",\\"memory\\":\\"4Gi\\",\\"cu\\":\\"1\\"}
+   * {\"cpu\":\"1\",\"memory\":\"4Gi\",\"cu\":\"1\"}
    */
   maxResource?: string;
   /**
@@ -104,7 +104,7 @@ export class ListWorkspacesResponseBodyWorkspacesPrePaidQuota extends $dara.Mode
    * The amount of resources currently used.
    * 
    * @example
-   * {\\"cpu\\":\\"0\\",\\"memory\\":\\"0Gi\\",\\"cu\\":\\"0\\"}
+   * {\"cpu\":\"0\",\"memory\":\"0Gi\",\"cu\":\"0\"}
    */
   usedResource?: string;
   static names(): { [key: string]: string } {
@@ -360,7 +360,7 @@ export class ListWorkspacesResponseBodyWorkspacesTags extends $dara.Model {
    * The tag key.
    * 
    * @example
-   * [\\"COST\\"]
+   * [\"COST\"]
    */
   tagKey?: string;
   /**

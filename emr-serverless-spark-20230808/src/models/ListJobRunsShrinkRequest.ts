@@ -8,7 +8,7 @@ export class ListJobRunsShrinkRequest extends $dara.Model {
    * The Spark configurations.
    * 
    * @example
-   * [{\\"key\\":\\"spark.app.name\\",\\"value\\":\\"test\\"}]
+   * [{\"key\":\"spark.app.name\",\"value\":\"test\"}]
    */
   applicationConfigs?: string;
   /**
@@ -106,7 +106,7 @@ export class ListJobRunsShrinkRequest extends $dara.Model {
    * The runtime configurations.
    * 
    * @example
-   * [{\\"key\\":\\"mainClass\\",\\"value\\":\\"yourClass\\"}]
+   * [{\"key\":\"mainClass\",\"value\":\"yourClass\"}]
    */
   runtimeConfigs?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EditWorkspaceQueueRequestResourceSpec extends $dara.Model {
   /**
    * @remarks
-   * The resource limit for the workspace queue.
+   * The maximum resource limit for the workspace queue.
    * 
    * @example
    * 1000
@@ -22,6 +22,9 @@ export class EditWorkspaceQueueRequestResourceSpec extends $dara.Model {
   /**
    * @remarks
    * The number of GPU machines.
+   * 
+   * @example
+   * 2
    */
   gpuMachineNum?: number;
   /**
@@ -70,7 +73,7 @@ export class EditWorkspaceQueueRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The queue environment type.
+   * The environment type of the queue.
    */
   environments?: string[];
   /**
@@ -81,6 +84,9 @@ export class EditWorkspaceQueueRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the subscription GPU quota instance.
+   * 
+   * @example
+   * i-bp1gpuexample****
    */
   instanceId?: string;
   /**

@@ -157,10 +157,10 @@ export class CreateLivyComputeRequest extends $dara.Model {
    * 
    * @example
    * {
-   *   "sparkDefaultsConf": "spark.driver.cores     1\\nspark.driver.memory    4g\\nspark.executor.cores   1\\nspark.executor.memory  4g\\n",
-   *   "sparkBlackListConf": "spark.driver.cores\\nspark.driver.memory",
-   *   "livyConf": "livy.server.session.timeout  1h\\n",
-   *   "livyClientConf": "livy.rsc.sql.num-rows  1000\\n"
+   *   "sparkDefaultsConf": "spark.driver.cores     1\nspark.driver.memory    4g\nspark.executor.cores   1\nspark.executor.memory  4g\n",
+   *   "sparkBlackListConf": "spark.driver.cores\nspark.driver.memory",
+   *   "livyConf": "livy.server.session.timeout  1h\n",
+   *   "livyClientConf": "livy.rsc.sql.num-rows  1000\n"
    * }
    */
   livyServerConf?: string;

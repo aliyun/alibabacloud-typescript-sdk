@@ -8,6 +8,9 @@ export class Credential extends $dara.Model {
    * sts ak
    * 
    * This parameter is required.
+   * 
+   * @example
+   * STS.NTdbdgE5****
    */
   accessId?: string;
   /**
@@ -15,6 +18,9 @@ export class Credential extends $dara.Model {
    * The OSS path.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * uploads/spark/
    */
   dir?: string;
   /**
@@ -22,6 +28,9 @@ export class Credential extends $dara.Model {
    * The timeout period.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * 1893456000000
    */
   expire?: string;
   /**
@@ -29,6 +38,9 @@ export class Credential extends $dara.Model {
    * The OSS domain name.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * example-bucket.oss-cn-hangzhou.aliyuncs.com
    */
   host?: string;
   /**
@@ -36,6 +48,9 @@ export class Credential extends $dara.Model {
    * The OSS access policy.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * eyJleHBpcmF0aW9uIjoiMjAzMC0wMS0wMVQwMDowMDowMFoiLCJjb25kaXRpb25zIjpbWyJzdGFydHMtd2l0aCIsIiRrZXkiLCJ1cGxvYWRzL3NwYXJrLyJdXX0=
    */
   policy?: string;
   /**
@@ -43,6 +58,9 @@ export class Credential extends $dara.Model {
    * sts token
    * 
    * This parameter is required.
+   * 
+   * @example
+   * CAIS7AF1q6Ft5B2y****
    */
   securityToken?: string;
   /**
@@ -50,6 +68,9 @@ export class Credential extends $dara.Model {
    * The OSS access signature.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * d6Hf7Gq4WnE2****
    */
   signature?: string;
   static names(): { [key: string]: string } {
