@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChatRequestCommunicationUserInfo extends $dara.Model {
   /**
    * @remarks
-   * Optional. A string of up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass the gateway verification. If the current turn or history messages contain media, it must be a non-blank string without control characters when provided. Omit it when not in use. Example: device-001.
+   * Optional. A string of up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass the gateway verification. If the current turn or history messages contain media, the provided string must be non-blank and contain no control characters. Omit it when not in use. Example: device-001.
    * 
    * @example
    * device-001
@@ -15,7 +15,7 @@ export class ChatRequestCommunicationUserInfo extends $dara.Model {
   deviceId?: string;
   /**
    * @remarks
-   * It can always be omitted. If omitted, the user remains anonymous and user memory is not enabled. It does not automatically become required just because user mapping is configured. If explicitly provided, it is verified according to the user binding or delegation rules of the business credentials. It is not an Alibaba Cloud UID. It must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: user-001.
+   * You can always omit it. If omitted, the user remains anonymous and user memory is not enabled. It does not automatically become required because user mapping is configured. If explicitly provided, it is verified according to the user binding or delegation rules of the business credentials. It is not an Alibaba Cloud UID. It must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: user-001.
    * 
    * @example
    * user-001
@@ -67,7 +67,7 @@ export class ChatRequestCommunicationUserInfo extends $dara.Model {
 export class ChatRequestCommunication extends $dara.Model {
   /**
    * @remarks
-   * Conditionally required. It depends on the application authorization of the business credentials. It can be omitted for fixed applications. If provided, it must be consistent with the bound value. In delegation scenarios, provide it according to the authorization. The identity value must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: example-app.
+   * Conditionally required. It depends on the application authorization of the business credentials. You can omit it for fixed applications. If provided, it must be consistent with the bound value. In delegation scenarios, provide it according to the authorization. The identity value must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: example-app.
    * 
    * @example
    * example-app
@@ -83,7 +83,7 @@ export class ChatRequestCommunication extends $dara.Model {
   appScene?: string;
   /**
    * @remarks
-   * Required for each turn. GATEWAY or CLIENT, case-sensitive, no default value. For GATEWAY, pass only the `user` message for the current turn. For CLIENT, pass paired `user` and `assistant` history and the `user` message for the current turn. It cannot be switched after the first determination, otherwise a 409 error is returned. It can only be placed in communication.historyOwner, not at the top level or in params.
+   * Required for each turn. The value must be GATEWAY or CLIENT, and it is case-sensitive. There is no default value. For GATEWAY, pass only the user message for the current turn. For CLIENT, pass paired user and assistant history messages and the user message for the current turn. It cannot be switched after the first determination. Otherwise, a 409 error is returned. It can only be placed in communication.historyOwner, not at the top level or in params.
    * 
    * This parameter is required.
    * 
@@ -103,7 +103,7 @@ export class ChatRequestCommunication extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Required. The session ID created by the customer, which matches [A-Za-z0-9._:-]{1,512}. Example: conversation-001. Reuse it to continue the conversation in the same session, and keep the same identity and historyOwner. No default value. It is different from the business user ID, order number, or service instance ID.
+   * Required. The session ID created by the customer, which matches [A-Za-z0-9._:-]{1,512}. Example: conversation-001. Reuse it for continued conversations in the same session, and keep the same identity and historyOwner. There is no default value. It is different from the business user ID, order number, or service instance ID.
    * 
    * This parameter is required.
    * 
@@ -113,7 +113,7 @@ export class ChatRequestCommunication extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * Optional. An object. If omitted, the user identity remains anonymous, and it does not become required just because user mapping is configured. Explicit user values are verified according to the credential binding or delegation rules. Other fields are optional context.
+   * Optional. An object. If omitted, the user identity remains anonymous. It does not become required simply because user mapping is configured. Explicit user values are verified according to the credential binding or delegation rules. Other fields are optional context.
    */
   userInfo?: ChatRequestCommunicationUserInfo;
   static names(): { [key: string]: string } {
@@ -153,7 +153,7 @@ export class ChatRequestCommunication extends $dara.Model {
 export class ChatRequestDataMessages extends $dara.Model {
   /**
    * @remarks
-   * Required. For text, you can directly pass a string or use a content block with type=text and fill in text. When image input is enabled, use a content block with type=image_url and fill in imageUrl. The image reference can be a non-empty string or an object containing only url, and the value is an HTTPS image URL accessible by the service or a complete Base64 data URL. The compatible type=image and the field with the same name image are supported. For each block, specify only type and the corresponding content field. The `assistant` history accepts only text. If you have confirmed that the agent you use has the file input capability enabled, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.
+   * Required. For text, you can directly pass a string or use a content block with type=text and fill in text. When image input is enabled, use a content block with type=image_url and fill in imageUrl. Image references can be non-empty strings or objects containing only url. The value must be an HTTPS image URL accessible to the service or a complete Base64 data URL. The compatible type=image and the field with the same name image are supported. For each block, fill in only the type and the corresponding content field. assistant history accepts only text. If you have confirmed that the agent you are using has the file input capability enabled, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.
    * 
    * This parameter is required.
    * 
@@ -163,7 +163,7 @@ export class ChatRequestDataMessages extends $dara.Model {
   content?: any;
   /**
    * @remarks
-   * Required. Only user or assistant is allowed, and it is case-sensitive. Both hosting modes end with the `user` message for the current turn. system, tool, unknown roles, or two consecutive `user` messages are not accepted. The `assistant` history can only contain text.
+   * Required. Only user or assistant is allowed, and it is case-sensitive. Both hosting modes end with the user message for the current turn. system, tool, unknown roles, or two consecutive user messages are not accepted. assistant messages can only contain text history.
    * 
    * This parameter is required.
    * 
@@ -197,7 +197,7 @@ export class ChatRequestDataMessages extends $dara.Model {
 export class ChatRequestData extends $dara.Model {
   /**
    * @remarks
-   * Required. A non-empty array. For GATEWAY, there is exactly one `user` message for the current turn per round. For CLIENT, there are zero to multiple complete pairs of `user` and `assistant` history, followed by the `user` message for the current turn. The number of history messages is limited by the tenant policy. Each message can only have role and content.
+   * Required. A non-empty array. For GATEWAY, each turn contains exactly one user message for the current turn. For CLIENT, it contains zero to multiple complete pairs of user and assistant history messages, followed by the user message for the current turn. The number of history messages is limited by the tenant policy. Each message can only have role and content.
    * 
    * This parameter is required.
    */
@@ -229,7 +229,7 @@ export class ChatRequestData extends $dara.Model {
 export class ChatRequestParams extends $dara.Model {
   /**
    * @remarks
-   * Optional. Use the exact string debug_level=DEBUG1 to request joint debugging and diagnostics. When public diagnostics results are generated, they can be read in data.debug. Fields are allowed to be missing.
+   * Optional. Use the exact string debug_level=DEBUG1 to request debugging and diagnostics. When public diagnostic results are generated, you can read them in data.debug. Fields are allowed to be missing.
    * 
    * @example
    * debug_level=DEBUG1
@@ -237,7 +237,7 @@ export class ChatRequestParams extends $dara.Model {
   debug?: any;
   /**
    * @remarks
-   * Optional. A string. The exact string true requests deep thinking, while the string false or omission uses normal routing. The JSON boolean value true does not enable deep thinking in the hub. Deep thinking also requires the corresponding capability to be enabled.
+   * Optional. A string. The exact string true requests deep thinking. The string false or omission uses normal routing. The JSON boolean value true does not enable deep thinking in the hub. Deep thinking also requires the corresponding capability to be enabled.
    * 
    * @example
    * true
@@ -245,7 +245,7 @@ export class ChatRequestParams extends $dara.Model {
   deepthink?: string;
   /**
    * @remarks
-   * Optional. A string that selects the agent to use for the current turn. It must be an exact match for the authorization scope. It cannot be null, blank, or contain leading or trailing whitespace characters. If unauthorized, a 403 DIRECT_AGENT_FORBIDDEN error is returned. Use med_qa for medical Q&A with authorization, and study_qa for learning Q&A. If omitted, the default service processing method is used.
+   * Optional. A string of characters that selects the agent to be used for the current turn. It must be an exact match for the scope of authorization. It cannot be null, blank, or contain leading or trailing whitespace. If unauthorized, a 403 DIRECT_AGENT_FORBIDDEN error is returned. For authorized medical Q&A, use med_qa. For study Q&A, use study_qa. If omitted, the default service processing method is used.
    * 
    * @example
    * med_qa
@@ -253,7 +253,7 @@ export class ChatRequestParams extends $dara.Model {
   directAgent?: string;
   /**
    * @remarks
-   * Optional. A boolean value that controls the text-and-image mixed output when the selected agent has it enabled. The gateway retains and passes it down. The default behavior and supported card types are subject to the agent contract, and no unified default is assumed. Public messages and cards are still parsed according to mimeType and metaData.
+   * Optional. A boolean value that controls the mixed output of text and images when the selected agent has this feature enabled. The gateway retains and passes it down. The default behavior and supported card types are subject to the agent contract. A unified default is not assumed. Public messages and cards are still parsed according to mimeType and metaData.
    * 
    * @example
    * true
@@ -269,7 +269,7 @@ export class ChatRequestParams extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
-   * Optional. A JSON boolean value. true requests the gateway to read the business response aloud, which requires the HTTP audio resource to be enabled and the response to contain readable text. false or omission does not request additional voice. The JSON response may contain audioFrames, and SSE may have separate audio events.
+   * Optional. A JSON boolean value. A value of true requests the gateway to read the business response aloud. The HTTP audio resource must be enabled, and the response must contain readable text. A value of false or omission does not request additional speech. The JSON response may contain audioFrames, and SSE may have separate audio events.
    * 
    * @example
    * false
@@ -277,7 +277,7 @@ export class ChatRequestParams extends $dara.Model {
   outputAudio?: boolean;
   /**
    * @remarks
-   * Optional. A JSON boolean value. false returns a complete JSON response at once, and true returns SSE. If omitted, SSE is used if the actual Accept header contains text/event-stream or X-DashScope-SSE is enabled; otherwise, JSON is used. Strings, numbers, and null are invalid. Explicitly pass a value.
+   * Optional. A JSON boolean value. A value of false returns a complete JSON response at once, and true returns SSE. If omitted, SSE is used if the actual back-to-origin Accept header contains text/event-stream or X-DashScope-SSE is enable. Otherwise, JSON is used. Strings, numbers, and null are invalid. It is recommended to explicitly pass a value.
    * 
    * @example
    * false
@@ -346,14 +346,14 @@ export class ChatRequest extends $dara.Model {
   communication?: ChatRequestCommunication;
   /**
    * @remarks
-   * Required. An object that accepts only messages. No default value.
+   * Required. An object that accepts only messages. There is no default value.
    * 
    * This parameter is required.
    */
   data?: ChatRequestData;
   /**
    * @remarks
-   * Optional. A business parameter object, which cannot be null. responseStreaming selects the response format, and historyOwner is filled in communication. Agent extensions forward JSON values and are used only after explicit agreement with the selected agent. The extension types, allowed values, default values, and combination constraints are subject to the integration conventions of the selected agent.
+   * Optional. A business parameter object. It cannot be null. responseStreaming selects the response format, and historyOwner is filled in communication. Agent extensions forward JSON values and are used only after explicit agreement with the selected agent. The extension types, allowed values, default values, and combination constraints are subject to the integration conventions of the selected agent.
    */
   params?: ChatRequestParams;
   static names(): { [key: string]: string } {

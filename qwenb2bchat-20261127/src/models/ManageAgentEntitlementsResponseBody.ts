@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   /**
    * @remarks
-   * The error code for programmatic identification.
+   * The machine-readable error code.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request correlation ID for troubleshooting.
+   * The request correlation ID used for troubleshooting.
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   effective?: boolean;
   /**
    * @remarks
-   * The error details returned upon failure, including the error code, message, and request correlation ID.
+   * The error details returned upon failure, including the error code, error message, and request correlation ID.
    */
   error?: ManageAgentEntitlementsResponseBodyError;
   /**
