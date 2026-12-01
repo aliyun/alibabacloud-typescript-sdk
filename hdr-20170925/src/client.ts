@@ -1,4009 +1,20 @@
 // This file is auto-generated, don't edit it
-/**
- *
- */
-import Util, * as $Util from '@alicloud/tea-util';
-import OpenApi, * as $OpenApi from '@alicloud/openapi-client';
-import OpenApiUtil from '@alicloud/openapi-util';
-import EndpointUtil from '@alicloud/endpoint-util';
-import * as $tea from '@alicloud/tea-typescript';
+import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
+import OpenApi from '@alicloud/openapi-core';
+import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
-export class ChangeRecoveryPointRequest extends $tea.Model {
-  eipAddressId?: string;
-  recoveryCpu?: number;
-  recoveryEssdPerformanceLevel?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPointId?: string;
-  recoveryPointTime?: number;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  recoveryUseEssd?: boolean;
-  recoveryUseSsd?: boolean;
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      eipAddressId: 'EipAddressId',
-      recoveryCpu: 'RecoveryCpu',
-      recoveryEssdPerformanceLevel: 'RecoveryEssdPerformanceLevel',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPointId: 'RecoveryPointId',
-      recoveryPointTime: 'RecoveryPointTime',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      recoveryUseEssd: 'RecoveryUseEssd',
-      recoveryUseSsd: 'RecoveryUseSsd',
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
 
-  static types(): { [key: string]: any } {
-    return {
-      eipAddressId: 'string',
-      recoveryCpu: 'number',
-      recoveryEssdPerformanceLevel: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPointId: 'string',
-      recoveryPointTime: 'number',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      recoveryUseEssd: 'boolean',
-      recoveryUseSsd: 'boolean',
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ChangeRecoveryPointResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ChangeRecoveryPointResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: ChangeRecoveryPointResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ChangeRecoveryPointResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CommitFailoverRequest extends $tea.Model {
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CommitFailoverResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CommitFailoverResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: CommitFailoverResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CommitFailoverResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateRecoveryPlanRequest extends $tea.Model {
-  content?: string;
-  direction?: string;
-  name?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      content: 'Content',
-      direction: 'Direction',
-      name: 'Name',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      content: 'string',
-      direction: 'string',
-      name: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateRecoveryPlanResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateRecoveryPlanResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: CreateRecoveryPlanResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateRecoveryPlanResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateSitePairRequest extends $tea.Model {
-  primarySiteName?: string;
-  primarySiteRegionId?: string;
-  primarySiteType?: string;
-  primarySiteVpcId?: string;
-  primarySiteZoneId?: string;
-  secondarySiteName?: string;
-  secondarySiteRegionId?: string;
-  secondarySiteType?: string;
-  secondarySiteVpcId?: string;
-  secondarySiteZoneId?: string;
-  securityToken?: string;
-  sitePairType?: string;
-  static names(): { [key: string]: string } {
-    return {
-      primarySiteName: 'PrimarySiteName',
-      primarySiteRegionId: 'PrimarySiteRegionId',
-      primarySiteType: 'PrimarySiteType',
-      primarySiteVpcId: 'PrimarySiteVpcId',
-      primarySiteZoneId: 'PrimarySiteZoneId',
-      secondarySiteName: 'SecondarySiteName',
-      secondarySiteRegionId: 'SecondarySiteRegionId',
-      secondarySiteType: 'SecondarySiteType',
-      secondarySiteVpcId: 'SecondarySiteVpcId',
-      secondarySiteZoneId: 'SecondarySiteZoneId',
-      securityToken: 'SecurityToken',
-      sitePairType: 'SitePairType',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      primarySiteName: 'string',
-      primarySiteRegionId: 'string',
-      primarySiteType: 'string',
-      primarySiteVpcId: 'string',
-      primarySiteZoneId: 'string',
-      secondarySiteName: 'string',
-      secondarySiteRegionId: 'string',
-      secondarySiteType: 'string',
-      secondarySiteVpcId: 'string',
-      secondarySiteZoneId: 'string',
-      securityToken: 'string',
-      sitePairType: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateSitePairResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  primarySiteId?: string;
-  requestId?: string;
-  secondarySiteId?: string;
-  sitePairId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      primarySiteId: 'PrimarySiteId',
-      requestId: 'RequestId',
-      secondarySiteId: 'SecondarySiteId',
-      sitePairId: 'SitePairId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      primarySiteId: 'string',
-      requestId: 'string',
-      secondarySiteId: 'string',
-      sitePairId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class CreateSitePairResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: CreateSitePairResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: CreateSitePairResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteRecoveryPlanRequest extends $tea.Model {
-  recoveryPlanId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      recoveryPlanId: 'RecoveryPlanId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      recoveryPlanId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteRecoveryPlanResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteRecoveryPlanResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DeleteRecoveryPlanResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DeleteRecoveryPlanResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteSitePairRequest extends $tea.Model {
-  securityToken?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteSitePairResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DeleteSitePairResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DeleteSitePairResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DeleteSitePairResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeAvailableInstanceTypesRequest extends $tea.Model {
-  chargeType?: string;
-  diskType?: string;
-  filter?: string;
-  ioOptimized?: boolean;
-  network?: string;
-  order?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  region?: string;
-  securityToken?: string;
-  sortBy?: string;
-  userClient?: boolean;
-  zoneId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      chargeType: 'ChargeType',
-      diskType: 'DiskType',
-      filter: 'Filter',
-      ioOptimized: 'IoOptimized',
-      network: 'Network',
-      order: 'Order',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      region: 'Region',
-      securityToken: 'SecurityToken',
-      sortBy: 'SortBy',
-      userClient: 'UserClient',
-      zoneId: 'ZoneId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      chargeType: 'string',
-      diskType: 'string',
-      filter: 'string',
-      ioOptimized: 'boolean',
-      network: 'string',
-      order: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      region: 'string',
-      securityToken: 'string',
-      sortBy: 'string',
-      userClient: 'boolean',
-      zoneId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeAvailableInstanceTypesResponseBody extends $tea.Model {
-  code?: string;
-  instanceTypes?: DescribeAvailableInstanceTypesResponseBodyInstanceTypes;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  requestId?: string;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      instanceTypes: 'InstanceTypes',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      requestId: 'RequestId',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      instanceTypes: DescribeAvailableInstanceTypesResponseBodyInstanceTypes,
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      requestId: 'string',
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeAvailableInstanceTypesResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeAvailableInstanceTypesResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeAvailableInstanceTypesResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInfrastructuresRequest extends $tea.Model {
-  pageNumber?: number;
-  pageSize?: number;
-  securityToken?: string;
-  siteId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      securityToken: 'SecurityToken',
-      siteId: 'SiteId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      pageNumber: 'number',
-      pageSize: 'number',
-      securityToken: 'string',
-      siteId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInfrastructuresResponseBody extends $tea.Model {
-  code?: string;
-  infrastructures?: DescribeInfrastructuresResponseBodyInfrastructures;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  requestId?: string;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      infrastructures: 'Infrastructures',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      requestId: 'RequestId',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      infrastructures: DescribeInfrastructuresResponseBodyInfrastructures,
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      requestId: 'string',
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInfrastructuresResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeInfrastructuresResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeInfrastructuresResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlanRequest extends $tea.Model {
-  recoveryPlanId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      recoveryPlanId: 'RecoveryPlanId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      recoveryPlanId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlanResponseBody extends $tea.Model {
-  code?: string;
-  content?: string;
-  direction?: string;
-  message?: string;
-  name?: string;
-  recoveryPlanId?: string;
-  requestId?: string;
-  status?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      content: 'Content',
-      direction: 'Direction',
-      message: 'Message',
-      name: 'Name',
-      recoveryPlanId: 'RecoveryPlanId',
-      requestId: 'RequestId',
-      status: 'Status',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      content: 'string',
-      direction: 'string',
-      message: 'string',
-      name: 'string',
-      recoveryPlanId: 'string',
-      requestId: 'string',
-      status: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlanResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeRecoveryPlanResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeRecoveryPlanResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlansRequest extends $tea.Model {
-  pageNumber?: number;
-  pageSize?: number;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      pageNumber: 'number',
-      pageSize: 'number',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlansResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  recoveryPlans?: DescribeRecoveryPlansResponseBodyRecoveryPlans;
-  requestId?: string;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      recoveryPlans: 'RecoveryPlans',
-      requestId: 'RequestId',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      recoveryPlans: DescribeRecoveryPlansResponseBodyRecoveryPlans,
-      requestId: 'string',
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlansResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeRecoveryPlansResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeRecoveryPlansResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPointsRequest extends $tea.Model {
-  securityToken?: string;
-  serverId?: string;
-  startTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-      startTime: 'StartTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      serverId: 'string',
-      startTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPointsResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  recoveryPoints?: DescribeRecoveryPointsResponseBodyRecoveryPoints;
-  requestId?: string;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      recoveryPoints: 'RecoveryPoints',
-      requestId: 'RequestId',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      recoveryPoints: DescribeRecoveryPointsResponseBodyRecoveryPoints,
-      requestId: 'string',
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPointsResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeRecoveryPointsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeRecoveryPointsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServerRequest extends $tea.Model {
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServerResponseBody extends $tea.Model {
-  agentPort?: number;
-  agentVersion?: string;
-  alias?: string;
-  code?: string;
-  connectionStatus?: string;
-  consistent?: boolean;
-  cpu?: number;
-  crashConsistentPointPolicy?: string;
-  disks?: string;
-  errno?: string;
-  fullSyncCurrentSize?: number;
-  fullSyncProgress?: number;
-  fullSyncStartTime?: number;
-  fullSyncTotalSize?: number;
-  hostname?: string;
-  incrementalSyncStartTime?: number;
-  ipAddress?: string;
-  latestRecoveryPointTime?: string;
-  memory?: number;
-  message?: string;
-  operations?: string;
-  originalInstanceId?: string;
-  osDetail?: string;
-  osType?: string;
-  primarySiteId?: string;
-  recoveredInstanceId?: string;
-  recoveredIpAddress?: string;
-  recoveryCpu?: number;
-  recoveryEssdPerformanceLevel?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  recoveryUseEssd?: boolean;
-  recoveryUseSsd?: boolean;
-  replicationInfrastructureId?: string;
-  replicationInfrastructureType?: string;
-  replicationNetwork?: string;
-  replicationUseDhcp?: boolean;
-  replicationUseEssd?: boolean;
-  replicationUseOriginalInstance?: boolean;
-  replicationUseSsd?: boolean;
-  requestId?: string;
-  rpo?: number;
-  secondarySiteId?: string;
-  serverId?: string;
-  sourceGatewayVersion?: string;
-  status?: string;
-  success?: boolean;
-  targetGatewayVersion?: string;
-  taskId?: string;
-  testFailoverStatus?: string;
-  testRecoveredInstanceId?: string;
-  testRecoveredInstanceName?: string;
-  testRecoveredIpAddress?: string;
-  static names(): { [key: string]: string } {
-    return {
-      agentPort: 'AgentPort',
-      agentVersion: 'AgentVersion',
-      alias: 'Alias',
-      code: 'Code',
-      connectionStatus: 'ConnectionStatus',
-      consistent: 'Consistent',
-      cpu: 'Cpu',
-      crashConsistentPointPolicy: 'CrashConsistentPointPolicy',
-      disks: 'Disks',
-      errno: 'Errno',
-      fullSyncCurrentSize: 'FullSyncCurrentSize',
-      fullSyncProgress: 'FullSyncProgress',
-      fullSyncStartTime: 'FullSyncStartTime',
-      fullSyncTotalSize: 'FullSyncTotalSize',
-      hostname: 'Hostname',
-      incrementalSyncStartTime: 'IncrementalSyncStartTime',
-      ipAddress: 'IpAddress',
-      latestRecoveryPointTime: 'LatestRecoveryPointTime',
-      memory: 'Memory',
-      message: 'Message',
-      operations: 'Operations',
-      originalInstanceId: 'OriginalInstanceId',
-      osDetail: 'OsDetail',
-      osType: 'OsType',
-      primarySiteId: 'PrimarySiteId',
-      recoveredInstanceId: 'RecoveredInstanceId',
-      recoveredIpAddress: 'RecoveredIpAddress',
-      recoveryCpu: 'RecoveryCpu',
-      recoveryEssdPerformanceLevel: 'RecoveryEssdPerformanceLevel',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      recoveryUseEssd: 'RecoveryUseEssd',
-      recoveryUseSsd: 'RecoveryUseSsd',
-      replicationInfrastructureId: 'ReplicationInfrastructureId',
-      replicationInfrastructureType: 'ReplicationInfrastructureType',
-      replicationNetwork: 'ReplicationNetwork',
-      replicationUseDhcp: 'ReplicationUseDhcp',
-      replicationUseEssd: 'ReplicationUseEssd',
-      replicationUseOriginalInstance: 'ReplicationUseOriginalInstance',
-      replicationUseSsd: 'ReplicationUseSsd',
-      requestId: 'RequestId',
-      rpo: 'Rpo',
-      secondarySiteId: 'SecondarySiteId',
-      serverId: 'ServerId',
-      sourceGatewayVersion: 'SourceGatewayVersion',
-      status: 'Status',
-      success: 'Success',
-      targetGatewayVersion: 'TargetGatewayVersion',
-      taskId: 'TaskId',
-      testFailoverStatus: 'TestFailoverStatus',
-      testRecoveredInstanceId: 'TestRecoveredInstanceId',
-      testRecoveredInstanceName: 'TestRecoveredInstanceName',
-      testRecoveredIpAddress: 'TestRecoveredIpAddress',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      agentPort: 'number',
-      agentVersion: 'string',
-      alias: 'string',
-      code: 'string',
-      connectionStatus: 'string',
-      consistent: 'boolean',
-      cpu: 'number',
-      crashConsistentPointPolicy: 'string',
-      disks: 'string',
-      errno: 'string',
-      fullSyncCurrentSize: 'number',
-      fullSyncProgress: 'number',
-      fullSyncStartTime: 'number',
-      fullSyncTotalSize: 'number',
-      hostname: 'string',
-      incrementalSyncStartTime: 'number',
-      ipAddress: 'string',
-      latestRecoveryPointTime: 'string',
-      memory: 'number',
-      message: 'string',
-      operations: 'string',
-      originalInstanceId: 'string',
-      osDetail: 'string',
-      osType: 'string',
-      primarySiteId: 'string',
-      recoveredInstanceId: 'string',
-      recoveredIpAddress: 'string',
-      recoveryCpu: 'number',
-      recoveryEssdPerformanceLevel: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      recoveryUseEssd: 'boolean',
-      recoveryUseSsd: 'boolean',
-      replicationInfrastructureId: 'string',
-      replicationInfrastructureType: 'string',
-      replicationNetwork: 'string',
-      replicationUseDhcp: 'boolean',
-      replicationUseEssd: 'boolean',
-      replicationUseOriginalInstance: 'boolean',
-      replicationUseSsd: 'boolean',
-      requestId: 'string',
-      rpo: 'number',
-      secondarySiteId: 'string',
-      serverId: 'string',
-      sourceGatewayVersion: 'string',
-      status: 'string',
-      success: 'boolean',
-      targetGatewayVersion: 'string',
-      taskId: 'string',
-      testFailoverStatus: 'string',
-      testRecoveredInstanceId: 'string',
-      testRecoveredInstanceName: 'string',
-      testRecoveredIpAddress: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServerResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeServerResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeServerResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServersRequest extends $tea.Model {
-  pageNumber?: number;
-  pageSize?: number;
-  securityToken?: string;
-  serverIds?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      securityToken: 'SecurityToken',
-      serverIds: 'ServerIds',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      pageNumber: 'number',
-      pageSize: 'number',
-      securityToken: 'string',
-      serverIds: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServersResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  requestId?: string;
-  servers?: DescribeServersResponseBodyServers;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      requestId: 'RequestId',
-      servers: 'Servers',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      requestId: 'string',
-      servers: DescribeServersResponseBodyServers,
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServersResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeServersResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeServersResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSiteRequest extends $tea.Model {
-  siteId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      siteId: 'SiteId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      siteId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSiteResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  name?: string;
-  regionId?: string;
-  requestId?: string;
-  siteId?: string;
-  success?: boolean;
-  type?: string;
-  userSecurityGroupId?: string;
-  vpcId?: string;
-  zoneId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      name: 'Name',
-      regionId: 'RegionId',
-      requestId: 'RequestId',
-      siteId: 'SiteId',
-      success: 'Success',
-      type: 'Type',
-      userSecurityGroupId: 'UserSecurityGroupId',
-      vpcId: 'VpcId',
-      zoneId: 'ZoneId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      name: 'string',
-      regionId: 'string',
-      requestId: 'string',
-      siteId: 'string',
-      success: 'boolean',
-      type: 'string',
-      userSecurityGroupId: 'string',
-      vpcId: 'string',
-      zoneId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSiteResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeSiteResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeSiteResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairRequest extends $tea.Model {
-  securityToken?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairResponseBody extends $tea.Model {
-  code?: string;
-  createdTime?: number;
-  message?: string;
-  primarySiteId?: string;
-  primarySiteName?: string;
-  requestId?: string;
-  secondarySiteId?: string;
-  secondarySiteName?: string;
-  sitePairId?: string;
-  sitePairType?: string;
-  success?: boolean;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      createdTime: 'CreatedTime',
-      message: 'Message',
-      primarySiteId: 'PrimarySiteId',
-      primarySiteName: 'PrimarySiteName',
-      requestId: 'RequestId',
-      secondarySiteId: 'SecondarySiteId',
-      secondarySiteName: 'SecondarySiteName',
-      sitePairId: 'SitePairId',
-      sitePairType: 'SitePairType',
-      success: 'Success',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      createdTime: 'number',
-      message: 'string',
-      primarySiteId: 'string',
-      primarySiteName: 'string',
-      requestId: 'string',
-      secondarySiteId: 'string',
-      secondarySiteName: 'string',
-      sitePairId: 'string',
-      sitePairType: 'string',
-      success: 'boolean',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeSitePairResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeSitePairResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsRequest extends $tea.Model {
-  securityToken?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  primarySiteGatewayInfo?: DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo;
-  primarySiteServers?: DescribeSitePairStatisticsResponseBodyPrimarySiteServers;
-  requestId?: string;
-  secondarySiteGatewayInfo?: DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo;
-  secondarySiteServers?: DescribeSitePairStatisticsResponseBodySecondarySiteServers;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      primarySiteGatewayInfo: 'PrimarySiteGatewayInfo',
-      primarySiteServers: 'PrimarySiteServers',
-      requestId: 'RequestId',
-      secondarySiteGatewayInfo: 'SecondarySiteGatewayInfo',
-      secondarySiteServers: 'SecondarySiteServers',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      primarySiteGatewayInfo: DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo,
-      primarySiteServers: DescribeSitePairStatisticsResponseBodyPrimarySiteServers,
-      requestId: 'string',
-      secondarySiteGatewayInfo: DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo,
-      secondarySiteServers: DescribeSitePairStatisticsResponseBodySecondarySiteServers,
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeSitePairStatisticsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeSitePairStatisticsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsRequest extends $tea.Model {
-  pageNumber?: number;
-  pageSize?: number;
-  sitePairType?: string;
-  static names(): { [key: string]: string } {
-    return {
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      sitePairType: 'SitePairType',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      pageNumber: 'number',
-      pageSize: 'number',
-      sitePairType: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  requestId?: string;
-  sitePairs?: DescribeSitePairsResponseBodySitePairs;
-  success?: boolean;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      requestId: 'RequestId',
-      sitePairs: 'SitePairs',
-      success: 'Success',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      requestId: 'string',
-      sitePairs: DescribeSitePairsResponseBodySitePairs,
-      success: 'boolean',
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeSitePairsResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeSitePairsResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryRequest extends $tea.Model {
-  securityToken?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBody extends $tea.Model {
-  code?: string;
-  dbServerCount?: number;
-  message?: string;
-  replicationDetails?: DescribeSummaryResponseBodyReplicationDetails;
-  requestId?: string;
-  serverCount?: number;
-  siteCount?: number;
-  success?: boolean;
-  totalSize?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      dbServerCount: 'DbServerCount',
-      message: 'Message',
-      replicationDetails: 'ReplicationDetails',
-      requestId: 'RequestId',
-      serverCount: 'ServerCount',
-      siteCount: 'SiteCount',
-      success: 'Success',
-      totalSize: 'TotalSize',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      dbServerCount: 'number',
-      message: 'string',
-      replicationDetails: DescribeSummaryResponseBodyReplicationDetails,
-      requestId: 'string',
-      serverCount: 'number',
-      siteCount: 'number',
-      success: 'boolean',
-      totalSize: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeSummaryResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeSummaryResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTaskRequest extends $tea.Model {
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTaskResponseBody extends $tea.Model {
-  code?: string;
-  content?: string;
-  createdTime?: number;
-  message?: string;
-  name?: string;
-  progress?: number;
-  requestId?: string;
-  statusCode?: string;
-  success?: boolean;
-  taskId?: string;
-  updatedTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      content: 'Content',
-      createdTime: 'CreatedTime',
-      message: 'Message',
-      name: 'Name',
-      progress: 'Progress',
-      requestId: 'RequestId',
-      statusCode: 'StatusCode',
-      success: 'Success',
-      taskId: 'TaskId',
-      updatedTime: 'UpdatedTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      content: 'string',
-      createdTime: 'number',
-      message: 'string',
-      name: 'string',
-      progress: 'number',
-      requestId: 'string',
-      statusCode: 'string',
-      success: 'boolean',
-      taskId: 'string',
-      updatedTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTaskResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeTaskResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeTaskResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTasksRequest extends $tea.Model {
-  pageNumber?: number;
-  pageSize?: number;
-  securityToken?: string;
-  sitePairId?: string;
-  sortBy?: string;
-  static names(): { [key: string]: string } {
-    return {
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      securityToken: 'SecurityToken',
-      sitePairId: 'SitePairId',
-      sortBy: 'SortBy',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      pageNumber: 'number',
-      pageSize: 'number',
-      securityToken: 'string',
-      sitePairId: 'string',
-      sortBy: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTasksResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  pageNumber?: number;
-  pageSize?: number;
-  requestId?: string;
-  success?: boolean;
-  tasks?: DescribeTasksResponseBodyTasks;
-  totalCount?: number;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      pageNumber: 'PageNumber',
-      pageSize: 'PageSize',
-      requestId: 'RequestId',
-      success: 'Success',
-      tasks: 'Tasks',
-      totalCount: 'TotalCount',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      pageNumber: 'number',
-      pageSize: 'number',
-      requestId: 'string',
-      success: 'boolean',
-      tasks: DescribeTasksResponseBodyTasks,
-      totalCount: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTasksResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DescribeTasksResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DescribeTasksResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DisableReplicationRequest extends $tea.Model {
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DisableReplicationResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DisableReplicationResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: DisableReplicationResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: DisableReplicationResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class EnableReplicationRequest extends $tea.Model {
-  crashConsistentPointPolicy?: string;
-  recoveryNetwork?: string;
-  replicationNetwork?: string;
-  replicationUseEssd?: boolean;
-  replicationUseSsd?: boolean;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      crashConsistentPointPolicy: 'CrashConsistentPointPolicy',
-      recoveryNetwork: 'RecoveryNetwork',
-      replicationNetwork: 'ReplicationNetwork',
-      replicationUseEssd: 'ReplicationUseEssd',
-      replicationUseSsd: 'ReplicationUseSsd',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      crashConsistentPointPolicy: 'string',
-      recoveryNetwork: 'string',
-      replicationNetwork: 'string',
-      replicationUseEssd: 'boolean',
-      replicationUseSsd: 'boolean',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class EnableReplicationResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class EnableReplicationResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: EnableReplicationResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: EnableReplicationResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class FailbackRequest extends $tea.Model {
-  recoveryCpu?: number;
-  recoveryInfrastructureId?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPointId?: string;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      recoveryCpu: 'RecoveryCpu',
-      recoveryInfrastructureId: 'RecoveryInfrastructureId',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPointId: 'RecoveryPointId',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      recoveryCpu: 'number',
-      recoveryInfrastructureId: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPointId: 'string',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class FailbackResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class FailbackResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: FailbackResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: FailbackResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ForcedFailoverRequest extends $tea.Model {
-  eipAddressId?: string;
-  recoveryCpu?: number;
-  recoveryEssdPerformanceLevel?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPointId?: string;
-  recoveryPointTime?: number;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  recoveryUseEssd?: boolean;
-  recoveryUseSsd?: boolean;
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      eipAddressId: 'EipAddressId',
-      recoveryCpu: 'RecoveryCpu',
-      recoveryEssdPerformanceLevel: 'RecoveryEssdPerformanceLevel',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPointId: 'RecoveryPointId',
-      recoveryPointTime: 'RecoveryPointTime',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      recoveryUseEssd: 'RecoveryUseEssd',
-      recoveryUseSsd: 'RecoveryUseSsd',
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      eipAddressId: 'string',
-      recoveryCpu: 'number',
-      recoveryEssdPerformanceLevel: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPointId: 'string',
-      recoveryPointTime: 'number',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      recoveryUseEssd: 'boolean',
-      recoveryUseSsd: 'boolean',
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ForcedFailoverResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ForcedFailoverResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: ForcedFailoverResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ForcedFailoverResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class RegisterServersRequest extends $tea.Model {
-  agentPort?: number;
-  serverInstancesInfo?: string;
-  sitePairId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      agentPort: 'AgentPort',
-      serverInstancesInfo: 'ServerInstancesInfo',
-      sitePairId: 'SitePairId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      agentPort: 'number',
-      serverInstancesInfo: 'string',
-      sitePairId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class RegisterServersResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class RegisterServersResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: RegisterServersResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: RegisterServersResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedDisableReplicationRequest extends $tea.Model {
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedDisableReplicationResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedDisableReplicationResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: ReversedDisableReplicationResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ReversedDisableReplicationResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedEnableReplicationRequest extends $tea.Model {
-  appConsistentPointPolicy?: string;
-  crashConsistentPointPolicy?: string;
-  recoveryNetwork?: string;
-  replicationComputeResource?: string;
-  replicationDatastore?: string;
-  replicationDns?: string;
-  replicationGateway?: string;
-  replicationInfrastructureId?: string;
-  replicationIpAddress?: string;
-  replicationLocation?: string;
-  replicationNetMask?: string;
-  replicationNetwork?: string;
-  replicationUseDhcp?: boolean;
-  replicationUseOriginalInstance?: boolean;
-  securityToken?: string;
-  serverId?: string;
-  shadowInstanceType?: string;
-  static names(): { [key: string]: string } {
-    return {
-      appConsistentPointPolicy: 'AppConsistentPointPolicy',
-      crashConsistentPointPolicy: 'CrashConsistentPointPolicy',
-      recoveryNetwork: 'RecoveryNetwork',
-      replicationComputeResource: 'ReplicationComputeResource',
-      replicationDatastore: 'ReplicationDatastore',
-      replicationDns: 'ReplicationDns',
-      replicationGateway: 'ReplicationGateway',
-      replicationInfrastructureId: 'ReplicationInfrastructureId',
-      replicationIpAddress: 'ReplicationIpAddress',
-      replicationLocation: 'ReplicationLocation',
-      replicationNetMask: 'ReplicationNetMask',
-      replicationNetwork: 'ReplicationNetwork',
-      replicationUseDhcp: 'ReplicationUseDhcp',
-      replicationUseOriginalInstance: 'ReplicationUseOriginalInstance',
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-      shadowInstanceType: 'ShadowInstanceType',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      appConsistentPointPolicy: 'string',
-      crashConsistentPointPolicy: 'string',
-      recoveryNetwork: 'string',
-      replicationComputeResource: 'string',
-      replicationDatastore: 'string',
-      replicationDns: 'string',
-      replicationGateway: 'string',
-      replicationInfrastructureId: 'string',
-      replicationIpAddress: 'string',
-      replicationLocation: 'string',
-      replicationNetMask: 'string',
-      replicationNetwork: 'string',
-      replicationUseDhcp: 'boolean',
-      replicationUseOriginalInstance: 'boolean',
-      securityToken: 'string',
-      serverId: 'string',
-      shadowInstanceType: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedEnableReplicationResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class ReversedEnableReplicationResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: ReversedEnableReplicationResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: ReversedEnableReplicationResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestCleanupRequest extends $tea.Model {
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestCleanupResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestCleanupResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: TestCleanupResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: TestCleanupResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestFailoverRequest extends $tea.Model {
-  eipAddressId?: string;
-  recoveryCpu?: number;
-  recoveryEssdPerformanceLevel?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPointId?: string;
-  recoveryPointTime?: number;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  recoveryUseEssd?: boolean;
-  recoveryUseSsd?: boolean;
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      eipAddressId: 'EipAddressId',
-      recoveryCpu: 'RecoveryCpu',
-      recoveryEssdPerformanceLevel: 'RecoveryEssdPerformanceLevel',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPointId: 'RecoveryPointId',
-      recoveryPointTime: 'RecoveryPointTime',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      recoveryUseEssd: 'RecoveryUseEssd',
-      recoveryUseSsd: 'RecoveryUseSsd',
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      eipAddressId: 'string',
-      recoveryCpu: 'number',
-      recoveryEssdPerformanceLevel: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPointId: 'string',
-      recoveryPointTime: 'number',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      recoveryUseEssd: 'boolean',
-      recoveryUseSsd: 'boolean',
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestFailoverResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TestFailoverResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: TestFailoverResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: TestFailoverResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TriggerReversedRegisterRequest extends $tea.Model {
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TriggerReversedRegisterResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class TriggerReversedRegisterResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: TriggerReversedRegisterResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: TriggerReversedRegisterResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UnregisterServerRequest extends $tea.Model {
-  securityToken?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      securityToken: 'SecurityToken',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      securityToken: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UnregisterServerResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UnregisterServerResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: UnregisterServerResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: UnregisterServerResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpdateRecoveryPlanRequest extends $tea.Model {
-  content?: string;
-  name?: string;
-  recoveryPlanId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      content: 'Content',
-      name: 'Name',
-      recoveryPlanId: 'RecoveryPlanId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      content: 'string',
-      name: 'string',
-      recoveryPlanId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpdateRecoveryPlanResponseBody extends $tea.Model {
-  code?: string;
-  message?: string;
-  requestId?: string;
-  success?: boolean;
-  taskId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      code: 'Code',
-      message: 'Message',
-      requestId: 'RequestId',
-      success: 'Success',
-      taskId: 'TaskId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      code: 'string',
-      message: 'string',
-      requestId: 'string',
-      success: 'boolean',
-      taskId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class UpdateRecoveryPlanResponse extends $tea.Model {
-  headers: { [key: string]: string };
-  statusCode: number;
-  body: UpdateRecoveryPlanResponseBody;
-  static names(): { [key: string]: string } {
-    return {
-      headers: 'headers',
-      statusCode: 'statusCode',
-      body: 'body',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
-      statusCode: 'number',
-      body: UpdateRecoveryPlanResponseBody,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeAvailableInstanceTypesResponseBodyInstanceTypes extends $tea.Model {
-  instanceType?: string[];
-  static names(): { [key: string]: string } {
-    return {
-      instanceType: 'instanceType',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      instanceType: { 'type': 'array', 'itemType': 'string' },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInfrastructuresResponseBodyInfrastructuresInfrastructure extends $tea.Model {
-  errno?: string;
-  infrastructureId?: string;
-  ipAddress?: string;
-  name?: string;
-  status?: string;
-  type?: string;
-  static names(): { [key: string]: string } {
-    return {
-      errno: 'Errno',
-      infrastructureId: 'InfrastructureId',
-      ipAddress: 'IpAddress',
-      name: 'Name',
-      status: 'Status',
-      type: 'Type',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      errno: 'string',
-      infrastructureId: 'string',
-      ipAddress: 'string',
-      name: 'string',
-      status: 'string',
-      type: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeInfrastructuresResponseBodyInfrastructures extends $tea.Model {
-  infrastructure?: DescribeInfrastructuresResponseBodyInfrastructuresInfrastructure[];
-  static names(): { [key: string]: string } {
-    return {
-      infrastructure: 'infrastructure',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      infrastructure: { 'type': 'array', 'itemType': DescribeInfrastructuresResponseBodyInfrastructuresInfrastructure },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlansResponseBodyRecoveryPlansRecoveryPlan extends $tea.Model {
-  direction?: string;
-  name?: string;
-  recoveryPlanId?: string;
-  status?: string;
-  static names(): { [key: string]: string } {
-    return {
-      direction: 'Direction',
-      name: 'Name',
-      recoveryPlanId: 'RecoveryPlanId',
-      status: 'Status',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      direction: 'string',
-      name: 'string',
-      recoveryPlanId: 'string',
-      status: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPlansResponseBodyRecoveryPlans extends $tea.Model {
-  recoveryPlan?: DescribeRecoveryPlansResponseBodyRecoveryPlansRecoveryPlan[];
-  static names(): { [key: string]: string } {
-    return {
-      recoveryPlan: 'recoveryPlan',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      recoveryPlan: { 'type': 'array', 'itemType': DescribeRecoveryPlansResponseBodyRecoveryPlansRecoveryPlan },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPointsResponseBodyRecoveryPointsRecoveryPoint extends $tea.Model {
-  applicationConsistent?: boolean;
-  disableReason?: string;
-  disabled?: boolean;
-  recoveryPointId?: string;
-  recoveryPointTime?: number;
-  used?: boolean;
-  static names(): { [key: string]: string } {
-    return {
-      applicationConsistent: 'ApplicationConsistent',
-      disableReason: 'DisableReason',
-      disabled: 'Disabled',
-      recoveryPointId: 'RecoveryPointId',
-      recoveryPointTime: 'RecoveryPointTime',
-      used: 'Used',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      applicationConsistent: 'boolean',
-      disableReason: 'string',
-      disabled: 'boolean',
-      recoveryPointId: 'string',
-      recoveryPointTime: 'number',
-      used: 'boolean',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeRecoveryPointsResponseBodyRecoveryPoints extends $tea.Model {
-  recoveryPoint?: DescribeRecoveryPointsResponseBodyRecoveryPointsRecoveryPoint[];
-  static names(): { [key: string]: string } {
-    return {
-      recoveryPoint: 'recoveryPoint',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      recoveryPoint: { 'type': 'array', 'itemType': DescribeRecoveryPointsResponseBodyRecoveryPointsRecoveryPoint },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServersResponseBodyServersServer extends $tea.Model {
-  agentPort?: number;
-  agentVersion?: string;
-  alias?: string;
-  connectionStatus?: string;
-  consistent?: boolean;
-  cpu?: number;
-  crashConsistentPointPolicy?: string;
-  disks?: string;
-  errno?: string;
-  fullSyncCurrentSize?: number;
-  fullSyncProgress?: number;
-  fullSyncStartTime?: number;
-  fullSyncTotalSize?: number;
-  hostname?: string;
-  incrementalSyncStartTime?: number;
-  instanceId?: string;
-  ipAddress?: string;
-  latestRecoveryPointTime?: number;
-  memory?: number;
-  operations?: string;
-  originalInstanceId?: string;
-  osDetail?: string;
-  osType?: string;
-  primarySiteId?: string;
-  recoveredInstanceId?: string;
-  recoveredInstanceName?: string;
-  recoveredIpAddress?: string;
-  recoveryCpu?: number;
-  recoveryEssdPerformanceLevel?: string;
-  recoveryInstanceName?: string;
-  recoveryInstanceType?: string;
-  recoveryIpAddress?: string;
-  recoveryMemory?: number;
-  recoveryNetwork?: string;
-  recoveryPostScriptContent?: string;
-  recoveryPostScriptType?: string;
-  recoveryReserveIp?: boolean;
-  recoveryUseDhcp?: boolean;
-  recoveryUseEssd?: boolean;
-  recoveryUseSsd?: boolean;
-  replicationInfrastructureId?: string;
-  replicationInfrastructureType?: string;
-  replicationNetwork?: string;
-  replicationUseDhcp?: boolean;
-  replicationUseEssd?: boolean;
-  replicationUseOriginalInstance?: boolean;
-  replicationUseSsd?: boolean;
-  rpo?: number;
-  secondarySiteId?: string;
-  serverId?: string;
-  sourceGatewayVersion?: string;
-  status?: string;
-  targetGatewayVersion?: string;
-  taskId?: string;
-  testFailoverStatus?: string;
-  testRecoveredInstanceId?: string;
-  testRecoveredInstanceName?: string;
-  testRecoveredIpAddress?: string;
-  static names(): { [key: string]: string } {
-    return {
-      agentPort: 'AgentPort',
-      agentVersion: 'AgentVersion',
-      alias: 'Alias',
-      connectionStatus: 'ConnectionStatus',
-      consistent: 'Consistent',
-      cpu: 'Cpu',
-      crashConsistentPointPolicy: 'CrashConsistentPointPolicy',
-      disks: 'Disks',
-      errno: 'Errno',
-      fullSyncCurrentSize: 'FullSyncCurrentSize',
-      fullSyncProgress: 'FullSyncProgress',
-      fullSyncStartTime: 'FullSyncStartTime',
-      fullSyncTotalSize: 'FullSyncTotalSize',
-      hostname: 'Hostname',
-      incrementalSyncStartTime: 'IncrementalSyncStartTime',
-      instanceId: 'InstanceId',
-      ipAddress: 'IpAddress',
-      latestRecoveryPointTime: 'LatestRecoveryPointTime',
-      memory: 'Memory',
-      operations: 'Operations',
-      originalInstanceId: 'OriginalInstanceId',
-      osDetail: 'OsDetail',
-      osType: 'OsType',
-      primarySiteId: 'PrimarySiteId',
-      recoveredInstanceId: 'RecoveredInstanceId',
-      recoveredInstanceName: 'RecoveredInstanceName',
-      recoveredIpAddress: 'RecoveredIpAddress',
-      recoveryCpu: 'RecoveryCpu',
-      recoveryEssdPerformanceLevel: 'RecoveryEssdPerformanceLevel',
-      recoveryInstanceName: 'RecoveryInstanceName',
-      recoveryInstanceType: 'RecoveryInstanceType',
-      recoveryIpAddress: 'RecoveryIpAddress',
-      recoveryMemory: 'RecoveryMemory',
-      recoveryNetwork: 'RecoveryNetwork',
-      recoveryPostScriptContent: 'RecoveryPostScriptContent',
-      recoveryPostScriptType: 'RecoveryPostScriptType',
-      recoveryReserveIp: 'RecoveryReserveIp',
-      recoveryUseDhcp: 'RecoveryUseDhcp',
-      recoveryUseEssd: 'RecoveryUseEssd',
-      recoveryUseSsd: 'RecoveryUseSsd',
-      replicationInfrastructureId: 'ReplicationInfrastructureId',
-      replicationInfrastructureType: 'ReplicationInfrastructureType',
-      replicationNetwork: 'ReplicationNetwork',
-      replicationUseDhcp: 'ReplicationUseDhcp',
-      replicationUseEssd: 'ReplicationUseEssd',
-      replicationUseOriginalInstance: 'ReplicationUseOriginalInstance',
-      replicationUseSsd: 'ReplicationUseSsd',
-      rpo: 'Rpo',
-      secondarySiteId: 'SecondarySiteId',
-      serverId: 'ServerId',
-      sourceGatewayVersion: 'SourceGatewayVersion',
-      status: 'Status',
-      targetGatewayVersion: 'TargetGatewayVersion',
-      taskId: 'TaskId',
-      testFailoverStatus: 'TestFailoverStatus',
-      testRecoveredInstanceId: 'TestRecoveredInstanceId',
-      testRecoveredInstanceName: 'TestRecoveredInstanceName',
-      testRecoveredIpAddress: 'TestRecoveredIpAddress',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      agentPort: 'number',
-      agentVersion: 'string',
-      alias: 'string',
-      connectionStatus: 'string',
-      consistent: 'boolean',
-      cpu: 'number',
-      crashConsistentPointPolicy: 'string',
-      disks: 'string',
-      errno: 'string',
-      fullSyncCurrentSize: 'number',
-      fullSyncProgress: 'number',
-      fullSyncStartTime: 'number',
-      fullSyncTotalSize: 'number',
-      hostname: 'string',
-      incrementalSyncStartTime: 'number',
-      instanceId: 'string',
-      ipAddress: 'string',
-      latestRecoveryPointTime: 'number',
-      memory: 'number',
-      operations: 'string',
-      originalInstanceId: 'string',
-      osDetail: 'string',
-      osType: 'string',
-      primarySiteId: 'string',
-      recoveredInstanceId: 'string',
-      recoveredInstanceName: 'string',
-      recoveredIpAddress: 'string',
-      recoveryCpu: 'number',
-      recoveryEssdPerformanceLevel: 'string',
-      recoveryInstanceName: 'string',
-      recoveryInstanceType: 'string',
-      recoveryIpAddress: 'string',
-      recoveryMemory: 'number',
-      recoveryNetwork: 'string',
-      recoveryPostScriptContent: 'string',
-      recoveryPostScriptType: 'string',
-      recoveryReserveIp: 'boolean',
-      recoveryUseDhcp: 'boolean',
-      recoveryUseEssd: 'boolean',
-      recoveryUseSsd: 'boolean',
-      replicationInfrastructureId: 'string',
-      replicationInfrastructureType: 'string',
-      replicationNetwork: 'string',
-      replicationUseDhcp: 'boolean',
-      replicationUseEssd: 'boolean',
-      replicationUseOriginalInstance: 'boolean',
-      replicationUseSsd: 'boolean',
-      rpo: 'number',
-      secondarySiteId: 'string',
-      serverId: 'string',
-      sourceGatewayVersion: 'string',
-      status: 'string',
-      targetGatewayVersion: 'string',
-      taskId: 'string',
-      testFailoverStatus: 'string',
-      testRecoveredInstanceId: 'string',
-      testRecoveredInstanceName: 'string',
-      testRecoveredIpAddress: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeServersResponseBodyServers extends $tea.Model {
-  server?: DescribeServersResponseBodyServersServer[];
-  static names(): { [key: string]: string } {
-    return {
-      server: 'server',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      server: { 'type': 'array', 'itemType': DescribeServersResponseBodyServersServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo extends $tea.Model {
-  gatewayId?: string;
-  heartbeatedTime?: number;
-  status?: string;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      gatewayId: 'GatewayId',
-      heartbeatedTime: 'HeartbeatedTime',
-      status: 'Status',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      gatewayId: 'string',
-      heartbeatedTime: 'number',
-      status: 'string',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodyPrimarySiteServersServer extends $tea.Model {
-  agentVersion?: string;
-  connectionStatus?: string;
-  ipAddress?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      agentVersion: 'AgentVersion',
-      connectionStatus: 'ConnectionStatus',
-      ipAddress: 'IpAddress',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      agentVersion: 'string',
-      connectionStatus: 'string',
-      ipAddress: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodyPrimarySiteServers extends $tea.Model {
-  server?: DescribeSitePairStatisticsResponseBodyPrimarySiteServersServer[];
-  static names(): { [key: string]: string } {
-    return {
-      server: 'server',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      server: { 'type': 'array', 'itemType': DescribeSitePairStatisticsResponseBodyPrimarySiteServersServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo extends $tea.Model {
-  gatewayId?: string;
-  heartbeatedTime?: number;
-  status?: string;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      gatewayId: 'GatewayId',
-      heartbeatedTime: 'HeartbeatedTime',
-      status: 'Status',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      gatewayId: 'string',
-      heartbeatedTime: 'number',
-      status: 'string',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodySecondarySiteServersServer extends $tea.Model {
-  agentVersion?: string;
-  connectionStatus?: string;
-  ipAddress?: string;
-  serverId?: string;
-  static names(): { [key: string]: string } {
-    return {
-      agentVersion: 'AgentVersion',
-      connectionStatus: 'ConnectionStatus',
-      ipAddress: 'IpAddress',
-      serverId: 'ServerId',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      agentVersion: 'string',
-      connectionStatus: 'string',
-      ipAddress: 'string',
-      serverId: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairStatisticsResponseBodySecondarySiteServers extends $tea.Model {
-  server?: DescribeSitePairStatisticsResponseBodySecondarySiteServersServer[];
-  static names(): { [key: string]: string } {
-    return {
-      server: 'server',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      server: { 'type': 'array', 'itemType': DescribeSitePairStatisticsResponseBodySecondarySiteServersServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsResponseBodySitePairsSitePairReplicationStatistics extends $tea.Model {
-  critical?: number;
-  healthy?: number;
-  notApplicable?: number;
-  warning?: number;
-  static names(): { [key: string]: string } {
-    return {
-      critical: 'Critical',
-      healthy: 'Healthy',
-      notApplicable: 'NotApplicable',
-      warning: 'Warning',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      critical: 'number',
-      healthy: 'number',
-      notApplicable: 'number',
-      warning: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsResponseBodySitePairsSitePair extends $tea.Model {
-  cloudSiteName?: string;
-  createdTime?: number;
-  localSiteName?: string;
-  primarySiteId?: string;
-  primarySiteName?: string;
-  replicationStatistics?: DescribeSitePairsResponseBodySitePairsSitePairReplicationStatistics;
-  secondarySiteId?: string;
-  secondarySiteName?: string;
-  serverCount?: number;
-  sitePairId?: string;
-  sitePairType?: string;
-  version?: string;
-  static names(): { [key: string]: string } {
-    return {
-      cloudSiteName: 'CloudSiteName',
-      createdTime: 'CreatedTime',
-      localSiteName: 'LocalSiteName',
-      primarySiteId: 'PrimarySiteId',
-      primarySiteName: 'PrimarySiteName',
-      replicationStatistics: 'ReplicationStatistics',
-      secondarySiteId: 'SecondarySiteId',
-      secondarySiteName: 'SecondarySiteName',
-      serverCount: 'ServerCount',
-      sitePairId: 'SitePairId',
-      sitePairType: 'SitePairType',
-      version: 'Version',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      cloudSiteName: 'string',
-      createdTime: 'number',
-      localSiteName: 'string',
-      primarySiteId: 'string',
-      primarySiteName: 'string',
-      replicationStatistics: DescribeSitePairsResponseBodySitePairsSitePairReplicationStatistics,
-      secondarySiteId: 'string',
-      secondarySiteName: 'string',
-      serverCount: 'number',
-      sitePairId: 'string',
-      sitePairType: 'string',
-      version: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSitePairsResponseBodySitePairs extends $tea.Model {
-  sitePair?: DescribeSitePairsResponseBodySitePairsSitePair[];
-  static names(): { [key: string]: string } {
-    return {
-      sitePair: 'sitePair',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      sitePair: { 'type': 'array', 'itemType': DescribeSitePairsResponseBodySitePairsSitePair },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsCriticalServersCriticalServer extends $tea.Model {
-  connectionStatus?: string;
-  instanceId?: string;
-  rpo?: number;
-  serverId?: string;
-  sitePairId?: string;
-  status?: string;
-  static names(): { [key: string]: string } {
-    return {
-      connectionStatus: 'ConnectionStatus',
-      instanceId: 'InstanceId',
-      rpo: 'Rpo',
-      serverId: 'ServerId',
-      sitePairId: 'SitePairId',
-      status: 'Status',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      connectionStatus: 'string',
-      instanceId: 'string',
-      rpo: 'number',
-      serverId: 'string',
-      sitePairId: 'string',
-      status: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsCriticalServers extends $tea.Model {
-  criticalServer?: DescribeSummaryResponseBodyReplicationDetailsCriticalServersCriticalServer[];
-  static names(): { [key: string]: string } {
-    return {
-      criticalServer: 'criticalServer',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      criticalServer: { 'type': 'array', 'itemType': DescribeSummaryResponseBodyReplicationDetailsCriticalServersCriticalServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsNotApplicableServersNotApplicableServer extends $tea.Model {
-  connectionStatus?: string;
-  instanceId?: string;
-  rpo?: number;
-  serverId?: string;
-  sitePairId?: string;
-  status?: string;
-  static names(): { [key: string]: string } {
-    return {
-      connectionStatus: 'ConnectionStatus',
-      instanceId: 'InstanceId',
-      rpo: 'Rpo',
-      serverId: 'ServerId',
-      sitePairId: 'SitePairId',
-      status: 'Status',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      connectionStatus: 'string',
-      instanceId: 'string',
-      rpo: 'number',
-      serverId: 'string',
-      sitePairId: 'string',
-      status: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsNotApplicableServers extends $tea.Model {
-  notApplicableServer?: DescribeSummaryResponseBodyReplicationDetailsNotApplicableServersNotApplicableServer[];
-  static names(): { [key: string]: string } {
-    return {
-      notApplicableServer: 'notApplicableServer',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      notApplicableServer: { 'type': 'array', 'itemType': DescribeSummaryResponseBodyReplicationDetailsNotApplicableServersNotApplicableServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsWarningServersWarningServer extends $tea.Model {
-  connectionStatus?: string;
-  instanceId?: string;
-  rpo?: number;
-  serverId?: string;
-  sitePairId?: string;
-  status?: string;
-  static names(): { [key: string]: string } {
-    return {
-      connectionStatus: 'ConnectionStatus',
-      instanceId: 'InstanceId',
-      rpo: 'Rpo',
-      serverId: 'ServerId',
-      sitePairId: 'SitePairId',
-      status: 'Status',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      connectionStatus: 'string',
-      instanceId: 'string',
-      rpo: 'number',
-      serverId: 'string',
-      sitePairId: 'string',
-      status: 'string',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetailsWarningServers extends $tea.Model {
-  warningServer?: DescribeSummaryResponseBodyReplicationDetailsWarningServersWarningServer[];
-  static names(): { [key: string]: string } {
-    return {
-      warningServer: 'warningServer',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      warningServer: { 'type': 'array', 'itemType': DescribeSummaryResponseBodyReplicationDetailsWarningServersWarningServer },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeSummaryResponseBodyReplicationDetails extends $tea.Model {
-  criticalServers?: DescribeSummaryResponseBodyReplicationDetailsCriticalServers;
-  notApplicableServers?: DescribeSummaryResponseBodyReplicationDetailsNotApplicableServers;
-  warningServers?: DescribeSummaryResponseBodyReplicationDetailsWarningServers;
-  static names(): { [key: string]: string } {
-    return {
-      criticalServers: 'CriticalServers',
-      notApplicableServers: 'NotApplicableServers',
-      warningServers: 'WarningServers',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      criticalServers: DescribeSummaryResponseBodyReplicationDetailsCriticalServers,
-      notApplicableServers: DescribeSummaryResponseBodyReplicationDetailsNotApplicableServers,
-      warningServers: DescribeSummaryResponseBodyReplicationDetailsWarningServers,
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTasksResponseBodyTasksTask extends $tea.Model {
-  createdTime?: number;
-  name?: string;
-  progress?: number;
-  statusCode?: string;
-  targetName?: string;
-  taskId?: string;
-  updatedTime?: number;
-  static names(): { [key: string]: string } {
-    return {
-      createdTime: 'CreatedTime',
-      name: 'Name',
-      progress: 'Progress',
-      statusCode: 'StatusCode',
-      targetName: 'TargetName',
-      taskId: 'TaskId',
-      updatedTime: 'UpdatedTime',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      createdTime: 'number',
-      name: 'string',
-      progress: 'number',
-      statusCode: 'string',
-      targetName: 'string',
-      taskId: 'string',
-      updatedTime: 'number',
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
-export class DescribeTasksResponseBodyTasks extends $tea.Model {
-  task?: DescribeTasksResponseBodyTasksTask[];
-  static names(): { [key: string]: string } {
-    return {
-      task: 'task',
-    };
-  }
-
-  static types(): { [key: string]: any } {
-    return {
-      task: { 'type': 'array', 'itemType': DescribeTasksResponseBodyTasksTask },
-    };
-  }
-
-  constructor(map?: { [key: string]: any }) {
-    super(map);
-  }
-}
-
+import * as $_model from './models/model';
+export * from './models/model';
 
 export default class Client extends OpenApi {
 
-  constructor(config: $OpenApi.Config) {
+  constructor(config: $OpenApiUtil.Config) {
     super(config);
-    this._signatureAlgorithm = "v2";
+    this._productId = "hdr";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("hdr", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -4011,96 +22,103 @@ export default class Client extends OpenApi {
 
 
   getEndpoint(productId: string, regionId: string, endpointRule: string, network: string, suffix: string, endpointMap: {[key: string ]: string}, endpoint: string): string {
-    if (!Util.empty(endpoint)) {
+    if (!$dara.isNull(endpoint)) {
       return endpoint;
     }
 
-    if (!Util.isUnset(endpointMap) && !Util.empty(endpointMap[regionId])) {
+    if (!$dara.isNull(endpointMap) && !$dara.isNull(endpointMap[regionId])) {
       return endpointMap[regionId];
     }
 
-    return EndpointUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
+    return OpenApiUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
   }
 
-  async changeRecoveryPointWithOptions(request: ChangeRecoveryPointRequest, runtime: $Util.RuntimeOptions): Promise<ChangeRecoveryPointResponse> {
-    Util.validateModel(request);
+  /**
+   * Replaces the recovery point.
+   * 
+   * @param request - ChangeRecoveryPointRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ChangeRecoveryPointResponse
+   */
+  async changeRecoveryPointWithOptions(request: $_model.ChangeRecoveryPointRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ChangeRecoveryPointResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.eipAddressId)) {
+    if (!$dara.isNull(request.eipAddressId)) {
       query["EipAddressId"] = request.eipAddressId;
     }
 
-    if (!Util.isUnset(request.recoveryCpu)) {
+    if (!$dara.isNull(request.recoveryCpu)) {
       query["RecoveryCpu"] = request.recoveryCpu;
     }
 
-    if (!Util.isUnset(request.recoveryEssdPerformanceLevel)) {
+    if (!$dara.isNull(request.recoveryEssdPerformanceLevel)) {
       query["RecoveryEssdPerformanceLevel"] = request.recoveryEssdPerformanceLevel;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceName)) {
+    if (!$dara.isNull(request.recoveryInstanceName)) {
       query["RecoveryInstanceName"] = request.recoveryInstanceName;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceType)) {
+    if (!$dara.isNull(request.recoveryInstanceType)) {
       query["RecoveryInstanceType"] = request.recoveryInstanceType;
     }
 
-    if (!Util.isUnset(request.recoveryIpAddress)) {
+    if (!$dara.isNull(request.recoveryIpAddress)) {
       query["RecoveryIpAddress"] = request.recoveryIpAddress;
     }
 
-    if (!Util.isUnset(request.recoveryMemory)) {
+    if (!$dara.isNull(request.recoveryMemory)) {
       query["RecoveryMemory"] = request.recoveryMemory;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.recoveryPointId)) {
+    if (!$dara.isNull(request.recoveryPointId)) {
       query["RecoveryPointId"] = request.recoveryPointId;
     }
 
-    if (!Util.isUnset(request.recoveryPointTime)) {
+    if (!$dara.isNull(request.recoveryPointTime)) {
       query["RecoveryPointTime"] = request.recoveryPointTime;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptContent)) {
+    if (!$dara.isNull(request.recoveryPostScriptContent)) {
       query["RecoveryPostScriptContent"] = request.recoveryPostScriptContent;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptType)) {
+    if (!$dara.isNull(request.recoveryPostScriptType)) {
       query["RecoveryPostScriptType"] = request.recoveryPostScriptType;
     }
 
-    if (!Util.isUnset(request.recoveryReserveIp)) {
+    if (!$dara.isNull(request.recoveryReserveIp)) {
       query["RecoveryReserveIp"] = request.recoveryReserveIp;
     }
 
-    if (!Util.isUnset(request.recoveryUseDhcp)) {
+    if (!$dara.isNull(request.recoveryUseDhcp)) {
       query["RecoveryUseDhcp"] = request.recoveryUseDhcp;
     }
 
-    if (!Util.isUnset(request.recoveryUseEssd)) {
+    if (!$dara.isNull(request.recoveryUseEssd)) {
       query["RecoveryUseEssd"] = request.recoveryUseEssd;
     }
 
-    if (!Util.isUnset(request.recoveryUseSsd)) {
+    if (!$dara.isNull(request.recoveryUseSsd)) {
       query["RecoveryUseSsd"] = request.recoveryUseSsd;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ChangeRecoveryPoint",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4111,29 +129,42 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ChangeRecoveryPointResponse>(await this.callApi(params, req, runtime), new ChangeRecoveryPointResponse({}));
+    return $dara.cast<$_model.ChangeRecoveryPointResponse>(await this.callApi(params, req, runtime), new $_model.ChangeRecoveryPointResponse({}));
   }
 
-  async changeRecoveryPoint(request: ChangeRecoveryPointRequest): Promise<ChangeRecoveryPointResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Replaces the recovery point.
+   * 
+   * @param request - ChangeRecoveryPointRequest
+   * @returns ChangeRecoveryPointResponse
+   */
+  async changeRecoveryPoint(request: $_model.ChangeRecoveryPointRequest): Promise<$_model.ChangeRecoveryPointResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.changeRecoveryPointWithOptions(request, runtime);
   }
 
-  async commitFailoverWithOptions(request: CommitFailoverRequest, runtime: $Util.RuntimeOptions): Promise<CommitFailoverResponse> {
-    Util.validateModel(request);
+  /**
+   * Confirms a failover.
+   * 
+   * @param request - CommitFailoverRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CommitFailoverResponse
+   */
+  async commitFailoverWithOptions(request: $_model.CommitFailoverRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CommitFailoverResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CommitFailover",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4144,37 +175,304 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CommitFailoverResponse>(await this.callApi(params, req, runtime), new CommitFailoverResponse({}));
+    return $dara.cast<$_model.CommitFailoverResponse>(await this.callApi(params, req, runtime), new $_model.CommitFailoverResponse({}));
   }
 
-  async commitFailover(request: CommitFailoverRequest): Promise<CommitFailoverResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Confirms a failover.
+   * 
+   * @param request - CommitFailoverRequest
+   * @returns CommitFailoverResponse
+   */
+  async commitFailover(request: $_model.CommitFailoverRequest): Promise<$_model.CommitFailoverResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.commitFailoverWithOptions(request, runtime);
   }
 
-  async createRecoveryPlanWithOptions(request: CreateRecoveryPlanRequest, runtime: $Util.RuntimeOptions): Promise<CreateRecoveryPlanResponse> {
-    Util.validateModel(request);
+  /**
+   * Creates a site pair.
+   * 
+   * @remarks
+   * The disaster recovery site type.
+   * 
+   * @param request - CreateDrSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDrSitePairResponse
+   */
+  async createDrSitePairWithOptions(request: $_model.CreateDrSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDrSitePairResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.autoCreateDrVpc)) {
+      body["AutoCreateDrVpc"] = request.autoCreateDrVpc;
+    }
+
+    if (!$dara.isNull(request.primarySiteCloudId)) {
+      body["PrimarySiteCloudId"] = request.primarySiteCloudId;
+    }
+
+    if (!$dara.isNull(request.primarySiteName)) {
+      body["PrimarySiteName"] = request.primarySiteName;
+    }
+
+    if (!$dara.isNull(request.primarySiteRegionId)) {
+      body["PrimarySiteRegionId"] = request.primarySiteRegionId;
+    }
+
+    if (!$dara.isNull(request.primarySiteType)) {
+      body["PrimarySiteType"] = request.primarySiteType;
+    }
+
+    if (!$dara.isNull(request.primarySiteVpcId)) {
+      body["PrimarySiteVpcId"] = request.primarySiteVpcId;
+    }
+
+    if (!$dara.isNull(request.primarySiteZoneId)) {
+      body["PrimarySiteZoneId"] = request.primarySiteZoneId;
+    }
+
+    if (!$dara.isNull(request.replicationType)) {
+      body["ReplicationType"] = request.replicationType;
+    }
+
+    if (!$dara.isNull(request.secondarySiteCloudId)) {
+      body["SecondarySiteCloudId"] = request.secondarySiteCloudId;
+    }
+
+    if (!$dara.isNull(request.secondarySiteName)) {
+      body["SecondarySiteName"] = request.secondarySiteName;
+    }
+
+    if (!$dara.isNull(request.secondarySiteRegionId)) {
+      body["SecondarySiteRegionId"] = request.secondarySiteRegionId;
+    }
+
+    if (!$dara.isNull(request.secondarySiteType)) {
+      body["SecondarySiteType"] = request.secondarySiteType;
+    }
+
+    if (!$dara.isNull(request.secondarySiteVpcId)) {
+      body["SecondarySiteVpcId"] = request.secondarySiteVpcId;
+    }
+
+    if (!$dara.isNull(request.secondarySiteZoneId)) {
+      body["SecondarySiteZoneId"] = request.secondarySiteZoneId;
+    }
+
+    if (!$dara.isNull(request.sitePairType)) {
+      body["SitePairType"] = request.sitePairType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDrSitePair",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDrSitePairResponse>(await this.callApi(params, req, runtime), new $_model.CreateDrSitePairResponse({}));
+  }
+
+  /**
+   * Creates a site pair.
+   * 
+   * @remarks
+   * The disaster recovery site type.
+   * 
+   * @param request - CreateDrSitePairRequest
+   * @returns CreateDrSitePairResponse
+   */
+  async createDrSitePair(request: $_model.CreateDrSitePairRequest): Promise<$_model.CreateDrSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDrSitePairWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - CreateNetworkMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateNetworkMappingResponse
+   */
+  async createNetworkMappingWithOptions(request: $_model.CreateNetworkMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateNetworkMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.primaryInfrastructureId)) {
+      body["PrimaryInfrastructureId"] = request.primaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.primaryNetworkId)) {
+      body["PrimaryNetworkId"] = request.primaryNetworkId;
+    }
+
+    if (!$dara.isNull(request.secondaryInfrastructureId)) {
+      body["SecondaryInfrastructureId"] = request.secondaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.secondaryNetworkId)) {
+      body["SecondaryNetworkId"] = request.secondaryNetworkId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    if (!$dara.isNull(request.zoneMappingId)) {
+      body["ZoneMappingId"] = request.zoneMappingId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateNetworkMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateNetworkMappingResponse>(await this.callApi(params, req, runtime), new $_model.CreateNetworkMappingResponse({}));
+  }
+
+  /**
+   * Creates a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - CreateNetworkMappingRequest
+   * @returns CreateNetworkMappingResponse
+   */
+  async createNetworkMapping(request: $_model.CreateNetworkMappingRequest): Promise<$_model.CreateNetworkMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createNetworkMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a protection group.
+   * 
+   * @param request - CreateProtectionGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateProtectionGroupResponse
+   */
+  async createProtectionGroupWithOptions(request: $_model.CreateProtectionGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateProtectionGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.drStorageSetId)) {
+      body["DrStorageSetId"] = request.drStorageSetId;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.primaryInfrastructureId)) {
+      body["PrimaryInfrastructureId"] = request.primaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.primaryZoneId)) {
+      body["PrimaryZoneId"] = request.primaryZoneId;
+    }
+
+    if (!$dara.isNull(request.productStorageSetId)) {
+      body["ProductStorageSetId"] = request.productStorageSetId;
+    }
+
+    if (!$dara.isNull(request.replicaBandwidth)) {
+      body["ReplicaBandwidth"] = request.replicaBandwidth;
+    }
+
+    if (!$dara.isNull(request.rpo)) {
+      body["Rpo"] = request.rpo;
+    }
+
+    if (!$dara.isNull(request.secondaryInfrastructureId)) {
+      body["SecondaryInfrastructureId"] = request.secondaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.secondaryZoneId)) {
+      body["SecondaryZoneId"] = request.secondaryZoneId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateProtectionGroup",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateProtectionGroupResponse>(await this.callApi(params, req, runtime), new $_model.CreateProtectionGroupResponse({}));
+  }
+
+  /**
+   * Creates a protection group.
+   * 
+   * @param request - CreateProtectionGroupRequest
+   * @returns CreateProtectionGroupResponse
+   */
+  async createProtectionGroup(request: $_model.CreateProtectionGroupRequest): Promise<$_model.CreateProtectionGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createProtectionGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a recovery plan.
+   * 
+   * @param request - CreateRecoveryPlanRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateRecoveryPlanResponse
+   */
+  async createRecoveryPlanWithOptions(request: $_model.CreateRecoveryPlanRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateRecoveryPlanResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.content)) {
+    if (!$dara.isNull(request.content)) {
       query["Content"] = request.content;
     }
 
-    if (!Util.isUnset(request.direction)) {
+    if (!$dara.isNull(request.direction)) {
       query["Direction"] = request.direction;
     }
 
-    if (!Util.isUnset(request.name)) {
+    if (!$dara.isNull(request.name)) {
       query["Name"] = request.name;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateRecoveryPlan",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4185,69 +483,174 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateRecoveryPlanResponse>(await this.callApi(params, req, runtime), new CreateRecoveryPlanResponse({}));
+    return $dara.cast<$_model.CreateRecoveryPlanResponse>(await this.callApi(params, req, runtime), new $_model.CreateRecoveryPlanResponse({}));
   }
 
-  async createRecoveryPlan(request: CreateRecoveryPlanRequest): Promise<CreateRecoveryPlanResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Creates a recovery plan.
+   * 
+   * @param request - CreateRecoveryPlanRequest
+   * @returns CreateRecoveryPlanResponse
+   */
+  async createRecoveryPlan(request: $_model.CreateRecoveryPlanRequest): Promise<$_model.CreateRecoveryPlanResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createRecoveryPlanWithOptions(request, runtime);
   }
 
-  async createSitePairWithOptions(request: CreateSitePairRequest, runtime: $Util.RuntimeOptions): Promise<CreateSitePairResponse> {
-    Util.validateModel(request);
+  /**
+   * Creates a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
+   * 
+   * @param request - CreateSecurityGroupMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSecurityGroupMappingResponse
+   */
+  async createSecurityGroupMappingWithOptions(request: $_model.CreateSecurityGroupMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSecurityGroupMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.autoCreateSecurityGroup)) {
+      body["AutoCreateSecurityGroup"] = request.autoCreateSecurityGroup;
+    }
+
+    if (!$dara.isNull(request.autoSyncRule)) {
+      body["AutoSyncRule"] = request.autoSyncRule;
+    }
+
+    if (!$dara.isNull(request.createSecurityGroupName)) {
+      body["CreateSecurityGroupName"] = request.createSecurityGroupName;
+    }
+
+    if (!$dara.isNull(request.primaryInfrastructureId)) {
+      body["PrimaryInfrastructureId"] = request.primaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.primarySecurityGroupId)) {
+      body["PrimarySecurityGroupId"] = request.primarySecurityGroupId;
+    }
+
+    if (!$dara.isNull(request.secondaryInfrastructureId)) {
+      body["SecondaryInfrastructureId"] = request.secondaryInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.secondarySecurityGroupId)) {
+      body["SecondarySecurityGroupId"] = request.secondarySecurityGroupId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    if (!$dara.isNull(request.zoneMappingId)) {
+      body["ZoneMappingId"] = request.zoneMappingId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSecurityGroupMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSecurityGroupMappingResponse>(await this.callApi(params, req, runtime), new $_model.CreateSecurityGroupMappingResponse({}));
+  }
+
+  /**
+   * Creates a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
+   * 
+   * @param request - CreateSecurityGroupMappingRequest
+   * @returns CreateSecurityGroupMappingResponse
+   */
+  async createSecurityGroupMapping(request: $_model.CreateSecurityGroupMappingRequest): Promise<$_model.CreateSecurityGroupMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createSecurityGroupMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a disaster recovery site pair.
+   * 
+   * @param request - CreateSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSitePairResponse
+   */
+  async createSitePairWithOptions(request: $_model.CreateSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSitePairResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.primarySiteName)) {
+    if (!$dara.isNull(request.primarySiteName)) {
       query["PrimarySiteName"] = request.primarySiteName;
     }
 
-    if (!Util.isUnset(request.primarySiteRegionId)) {
+    if (!$dara.isNull(request.primarySiteRegionId)) {
       query["PrimarySiteRegionId"] = request.primarySiteRegionId;
     }
 
-    if (!Util.isUnset(request.primarySiteType)) {
+    if (!$dara.isNull(request.primarySiteType)) {
       query["PrimarySiteType"] = request.primarySiteType;
     }
 
-    if (!Util.isUnset(request.primarySiteVpcId)) {
+    if (!$dara.isNull(request.primarySiteVpcId)) {
       query["PrimarySiteVpcId"] = request.primarySiteVpcId;
     }
 
-    if (!Util.isUnset(request.primarySiteZoneId)) {
+    if (!$dara.isNull(request.primarySiteZoneId)) {
       query["PrimarySiteZoneId"] = request.primarySiteZoneId;
     }
 
-    if (!Util.isUnset(request.secondarySiteName)) {
+    if (!$dara.isNull(request.secondarySiteName)) {
       query["SecondarySiteName"] = request.secondarySiteName;
     }
 
-    if (!Util.isUnset(request.secondarySiteRegionId)) {
+    if (!$dara.isNull(request.secondarySiteRegionId)) {
       query["SecondarySiteRegionId"] = request.secondarySiteRegionId;
     }
 
-    if (!Util.isUnset(request.secondarySiteType)) {
+    if (!$dara.isNull(request.secondarySiteType)) {
       query["SecondarySiteType"] = request.secondarySiteType;
     }
 
-    if (!Util.isUnset(request.secondarySiteVpcId)) {
+    if (!$dara.isNull(request.secondarySiteVpcId)) {
       query["SecondarySiteVpcId"] = request.secondarySiteVpcId;
     }
 
-    if (!Util.isUnset(request.secondarySiteZoneId)) {
+    if (!$dara.isNull(request.secondarySiteZoneId)) {
       query["SecondarySiteZoneId"] = request.secondarySiteZoneId;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sitePairType)) {
+    if (!$dara.isNull(request.sitePairType)) {
       query["SitePairType"] = request.sitePairType;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "CreateSitePair",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4258,25 +661,234 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<CreateSitePairResponse>(await this.callApi(params, req, runtime), new CreateSitePairResponse({}));
+    return $dara.cast<$_model.CreateSitePairResponse>(await this.callApi(params, req, runtime), new $_model.CreateSitePairResponse({}));
   }
 
-  async createSitePair(request: CreateSitePairRequest): Promise<CreateSitePairResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Creates a disaster recovery site pair.
+   * 
+   * @param request - CreateSitePairRequest
+   * @returns CreateSitePairResponse
+   */
+  async createSitePair(request: $_model.CreateSitePairRequest): Promise<$_model.CreateSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.createSitePairWithOptions(request, runtime);
   }
 
-  async deleteRecoveryPlanWithOptions(request: DeleteRecoveryPlanRequest, runtime: $Util.RuntimeOptions): Promise<DeleteRecoveryPlanResponse> {
-    Util.validateModel(request);
+  /**
+   * Creates a zone mapping.
+   * 
+   * @remarks
+   * The zone ID of the production site.
+   * 
+   * @param request - CreateZoneMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateZoneMappingResponse
+   */
+  async createZoneMappingWithOptions(request: $_model.CreateZoneMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateZoneMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.primaryZoneId)) {
+      body["PrimaryZoneId"] = request.primaryZoneId;
+    }
+
+    if (!$dara.isNull(request.secondaryZoneId)) {
+      body["SecondaryZoneId"] = request.secondaryZoneId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateZoneMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateZoneMappingResponse>(await this.callApi(params, req, runtime), new $_model.CreateZoneMappingResponse({}));
+  }
+
+  /**
+   * Creates a zone mapping.
+   * 
+   * @remarks
+   * The zone ID of the production site.
+   * 
+   * @param request - CreateZoneMappingRequest
+   * @returns CreateZoneMappingResponse
+   */
+  async createZoneMapping(request: $_model.CreateZoneMappingRequest): Promise<$_model.CreateZoneMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createZoneMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a site pair.
+   * 
+   * @param request - DeleteDrSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDrSitePairResponse
+   */
+  async deleteDrSitePairWithOptions(request: $_model.DeleteDrSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDrSitePairResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDrSitePair",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDrSitePairResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDrSitePairResponse({}));
+  }
+
+  /**
+   * Deletes a site pair.
+   * 
+   * @param request - DeleteDrSitePairRequest
+   * @returns DeleteDrSitePairResponse
+   */
+  async deleteDrSitePair(request: $_model.DeleteDrSitePairRequest): Promise<$_model.DeleteDrSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteDrSitePairWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - DeleteNetworkMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteNetworkMappingResponse
+   */
+  async deleteNetworkMappingWithOptions(request: $_model.DeleteNetworkMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteNetworkMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.networkMappingId)) {
+      body["NetworkMappingId"] = request.networkMappingId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteNetworkMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteNetworkMappingResponse>(await this.callApi(params, req, runtime), new $_model.DeleteNetworkMappingResponse({}));
+  }
+
+  /**
+   * Deletes a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - DeleteNetworkMappingRequest
+   * @returns DeleteNetworkMappingResponse
+   */
+  async deleteNetworkMapping(request: $_model.DeleteNetworkMappingRequest): Promise<$_model.DeleteNetworkMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteNetworkMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a protection group.
+   * 
+   * @param request - DeleteProtectionGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteProtectionGroupResponse
+   */
+  async deleteProtectionGroupWithOptions(request: $_model.DeleteProtectionGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteProtectionGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteProtectionGroup",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteProtectionGroupResponse>(await this.callApi(params, req, runtime), new $_model.DeleteProtectionGroupResponse({}));
+  }
+
+  /**
+   * Deletes a protection group.
+   * 
+   * @param request - DeleteProtectionGroupRequest
+   * @returns DeleteProtectionGroupResponse
+   */
+  async deleteProtectionGroup(request: $_model.DeleteProtectionGroupRequest): Promise<$_model.DeleteProtectionGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteProtectionGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a specified recovery plan based on the recovery plan ID.
+   * 
+   * @param request - DeleteRecoveryPlanRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteRecoveryPlanResponse
+   */
+  async deleteRecoveryPlanWithOptions(request: $_model.DeleteRecoveryPlanRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteRecoveryPlanResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.recoveryPlanId)) {
+    if (!$dara.isNull(request.recoveryPlanId)) {
       query["RecoveryPlanId"] = request.recoveryPlanId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DeleteRecoveryPlan",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4287,29 +899,98 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DeleteRecoveryPlanResponse>(await this.callApi(params, req, runtime), new DeleteRecoveryPlanResponse({}));
+    return $dara.cast<$_model.DeleteRecoveryPlanResponse>(await this.callApi(params, req, runtime), new $_model.DeleteRecoveryPlanResponse({}));
   }
 
-  async deleteRecoveryPlan(request: DeleteRecoveryPlanRequest): Promise<DeleteRecoveryPlanResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Deletes a specified recovery plan based on the recovery plan ID.
+   * 
+   * @param request - DeleteRecoveryPlanRequest
+   * @returns DeleteRecoveryPlanResponse
+   */
+  async deleteRecoveryPlan(request: $_model.DeleteRecoveryPlanRequest): Promise<$_model.DeleteRecoveryPlanResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteRecoveryPlanWithOptions(request, runtime);
   }
 
-  async deleteSitePairWithOptions(request: DeleteSitePairRequest, runtime: $Util.RuntimeOptions): Promise<DeleteSitePairResponse> {
-    Util.validateModel(request);
+  /**
+   * Deletes a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - DeleteSecurityGroupMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSecurityGroupMappingResponse
+   */
+  async deleteSecurityGroupMappingWithOptions(request: $_model.DeleteSecurityGroupMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSecurityGroupMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.securityGroupMappingId)) {
+      body["SecurityGroupMappingId"] = request.securityGroupMappingId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSecurityGroupMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSecurityGroupMappingResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSecurityGroupMappingResponse({}));
+  }
+
+  /**
+   * Deletes a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - DeleteSecurityGroupMappingRequest
+   * @returns DeleteSecurityGroupMappingResponse
+   */
+  async deleteSecurityGroupMapping(request: $_model.DeleteSecurityGroupMappingRequest): Promise<$_model.DeleteSecurityGroupMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteSecurityGroupMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a site pair.
+   * 
+   * @param request - DeleteSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSitePairResponse
+   */
+  async deleteSitePairWithOptions(request: $_model.DeleteSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSitePairResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DeleteSitePair",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4320,73 +1001,132 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DeleteSitePairResponse>(await this.callApi(params, req, runtime), new DeleteSitePairResponse({}));
+    return $dara.cast<$_model.DeleteSitePairResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSitePairResponse({}));
   }
 
-  async deleteSitePair(request: DeleteSitePairRequest): Promise<DeleteSitePairResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Deletes a site pair.
+   * 
+   * @param request - DeleteSitePairRequest
+   * @returns DeleteSitePairResponse
+   */
+  async deleteSitePair(request: $_model.DeleteSitePairRequest): Promise<$_model.DeleteSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteSitePairWithOptions(request, runtime);
   }
 
-  async describeAvailableInstanceTypesWithOptions(request: DescribeAvailableInstanceTypesRequest, runtime: $Util.RuntimeOptions): Promise<DescribeAvailableInstanceTypesResponse> {
-    Util.validateModel(request);
+  /**
+   * Deletes a zone mapping.
+   * 
+   * @param request - DeleteZoneMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteZoneMappingResponse
+   */
+  async deleteZoneMappingWithOptions(request: $_model.DeleteZoneMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteZoneMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.zoneMappingId)) {
+      body["ZoneMappingId"] = request.zoneMappingId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteZoneMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteZoneMappingResponse>(await this.callApi(params, req, runtime), new $_model.DeleteZoneMappingResponse({}));
+  }
+
+  /**
+   * Deletes a zone mapping.
+   * 
+   * @param request - DeleteZoneMappingRequest
+   * @returns DeleteZoneMappingResponse
+   */
+  async deleteZoneMapping(request: $_model.DeleteZoneMappingRequest): Promise<$_model.DeleteZoneMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteZoneMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the available instance types for scenarios such as disaster recovery drills, failover, and failback.
+   * 
+   * @param request - DescribeAvailableInstanceTypesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAvailableInstanceTypesResponse
+   */
+  async describeAvailableInstanceTypesWithOptions(request: $_model.DescribeAvailableInstanceTypesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAvailableInstanceTypesResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.chargeType)) {
+    if (!$dara.isNull(request.chargeType)) {
       query["ChargeType"] = request.chargeType;
     }
 
-    if (!Util.isUnset(request.diskType)) {
+    if (!$dara.isNull(request.diskType)) {
       query["DiskType"] = request.diskType;
     }
 
-    if (!Util.isUnset(request.filter)) {
+    if (!$dara.isNull(request.filter)) {
       query["Filter"] = request.filter;
     }
 
-    if (!Util.isUnset(request.ioOptimized)) {
+    if (!$dara.isNull(request.ioOptimized)) {
       query["IoOptimized"] = request.ioOptimized;
     }
 
-    if (!Util.isUnset(request.network)) {
+    if (!$dara.isNull(request.network)) {
       query["Network"] = request.network;
     }
 
-    if (!Util.isUnset(request.order)) {
+    if (!$dara.isNull(request.order)) {
       query["Order"] = request.order;
     }
 
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.region)) {
+    if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sortBy)) {
+    if (!$dara.isNull(request.sortBy)) {
       query["SortBy"] = request.sortBy;
     }
 
-    if (!Util.isUnset(request.userClient)) {
+    if (!$dara.isNull(request.userClient)) {
       query["UserClient"] = request.userClient;
     }
 
-    if (!Util.isUnset(request.zoneId)) {
+    if (!$dara.isNull(request.zoneId)) {
       query["ZoneId"] = request.zoneId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeAvailableInstanceTypes",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4397,37 +1137,114 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeAvailableInstanceTypesResponse>(await this.callApi(params, req, runtime), new DescribeAvailableInstanceTypesResponse({}));
+    return $dara.cast<$_model.DescribeAvailableInstanceTypesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAvailableInstanceTypesResponse({}));
   }
 
-  async describeAvailableInstanceTypes(request: DescribeAvailableInstanceTypesRequest): Promise<DescribeAvailableInstanceTypesResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the available instance types for scenarios such as disaster recovery drills, failover, and failback.
+   * 
+   * @param request - DescribeAvailableInstanceTypesRequest
+   * @returns DescribeAvailableInstanceTypesResponse
+   */
+  async describeAvailableInstanceTypes(request: $_model.DescribeAvailableInstanceTypesRequest): Promise<$_model.DescribeAvailableInstanceTypesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeAvailableInstanceTypesWithOptions(request, runtime);
   }
 
-  async describeInfrastructuresWithOptions(request: DescribeInfrastructuresRequest, runtime: $Util.RuntimeOptions): Promise<DescribeInfrastructuresResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the disaster recovery site pairs.
+   * 
+   * @remarks
+   * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.
+   * 
+   * @param request - DescribeDrSitePairsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDrSitePairsResponse
+   */
+  async describeDrSitePairsWithOptions(request: $_model.DescribeDrSitePairsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDrSitePairsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sitePairIds)) {
+      body["SitePairIds"] = request.sitePairIds;
+    }
+
+    if (!$dara.isNull(request.sitePairType)) {
+      body["SitePairType"] = request.sitePairType;
+    }
+
+    if (!$dara.isNull(request.statistics)) {
+      body["Statistics"] = request.statistics;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeDrSitePairs",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeDrSitePairsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDrSitePairsResponse({}));
+  }
+
+  /**
+   * Queries the disaster recovery site pairs.
+   * 
+   * @remarks
+   * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.
+   * 
+   * @param request - DescribeDrSitePairsRequest
+   * @returns DescribeDrSitePairsResponse
+   */
+  async describeDrSitePairs(request: $_model.DescribeDrSitePairsRequest): Promise<$_model.DescribeDrSitePairsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeDrSitePairsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the site infrastructure information. Hybrid Disaster Recovery supports IDC-to-cloud disaster recovery, cross-region disaster recovery, and cross-zone disaster recovery. The infrastructure used by sites varies across scenarios. For example, the source site for IDC-to-cloud disaster recovery may use physical servers or vCenter as the infrastructure, whereas cross-region and cross-zone disaster recovery primarily use Alibaba Cloud as the infrastructure.
+   * 
+   * @param request - DescribeInfrastructuresRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeInfrastructuresResponse
+   */
+  async describeInfrastructuresWithOptions(request: $_model.DescribeInfrastructuresRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInfrastructuresResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.siteId)) {
+    if (!$dara.isNull(request.siteId)) {
       query["SiteId"] = request.siteId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeInfrastructures",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4438,25 +1255,178 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeInfrastructuresResponse>(await this.callApi(params, req, runtime), new DescribeInfrastructuresResponse({}));
+    return $dara.cast<$_model.DescribeInfrastructuresResponse>(await this.callApi(params, req, runtime), new $_model.DescribeInfrastructuresResponse({}));
   }
 
-  async describeInfrastructures(request: DescribeInfrastructuresRequest): Promise<DescribeInfrastructuresResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the site infrastructure information. Hybrid Disaster Recovery supports IDC-to-cloud disaster recovery, cross-region disaster recovery, and cross-zone disaster recovery. The infrastructure used by sites varies across scenarios. For example, the source site for IDC-to-cloud disaster recovery may use physical servers or vCenter as the infrastructure, whereas cross-region and cross-zone disaster recovery primarily use Alibaba Cloud as the infrastructure.
+   * 
+   * @param request - DescribeInfrastructuresRequest
+   * @returns DescribeInfrastructuresResponse
+   */
+  async describeInfrastructures(request: $_model.DescribeInfrastructuresRequest): Promise<$_model.DescribeInfrastructuresResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeInfrastructuresWithOptions(request, runtime);
   }
 
-  async describeRecoveryPlanWithOptions(request: DescribeRecoveryPlanRequest, runtime: $Util.RuntimeOptions): Promise<DescribeRecoveryPlanResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries network mappings.
+   * 
+   * @remarks
+   * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
+   * 
+   * @param request - DescribeNetworkMappingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeNetworkMappingsResponse
+   */
+  async describeNetworkMappingsWithOptions(request: $_model.DescribeNetworkMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeNetworkMappingsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    if (!$dara.isNull(request.zoneMappingId)) {
+      body["ZoneMappingId"] = request.zoneMappingId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeNetworkMappings",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeNetworkMappingsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeNetworkMappingsResponse({}));
+  }
+
+  /**
+   * Queries network mappings.
+   * 
+   * @remarks
+   * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
+   * 
+   * @param request - DescribeNetworkMappingsRequest
+   * @returns DescribeNetworkMappingsResponse
+   */
+  async describeNetworkMappings(request: $_model.DescribeNetworkMappingsRequest): Promise<$_model.DescribeNetworkMappingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeNetworkMappingsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries protection groups.
+   * 
+   * @remarks
+   * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
+   * 
+   * @param request - DescribeProtectionGroupsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionGroupsResponse
+   */
+  async describeProtectionGroupsWithOptions(request: $_model.DescribeProtectionGroupsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionGroupsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.directions)) {
+      body["Directions"] = request.directions;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.remoteCloudId)) {
+      body["RemoteCloudId"] = request.remoteCloudId;
+    }
+
+    if (!$dara.isNull(request.replicationTypes)) {
+      body["ReplicationTypes"] = request.replicationTypes;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.sitePairTypes)) {
+      body["SitePairTypes"] = request.sitePairTypes;
+    }
+
+    if (!$dara.isNull(request.statuses)) {
+      body["Statuses"] = request.statuses;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeProtectionGroups",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeProtectionGroupsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionGroupsResponse({}));
+  }
+
+  /**
+   * Queries protection groups.
+   * 
+   * @remarks
+   * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
+   * 
+   * @param request - DescribeProtectionGroupsRequest
+   * @returns DescribeProtectionGroupsResponse
+   */
+  async describeProtectionGroups(request: $_model.DescribeProtectionGroupsRequest): Promise<$_model.DescribeProtectionGroupsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeProtectionGroupsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a recovery plan.
+   * 
+   * @param request - DescribeRecoveryPlanRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRecoveryPlanResponse
+   */
+  async describeRecoveryPlanWithOptions(request: $_model.DescribeRecoveryPlanRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRecoveryPlanResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.recoveryPlanId)) {
+    if (!$dara.isNull(request.recoveryPlanId)) {
       query["RecoveryPlanId"] = request.recoveryPlanId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeRecoveryPlan",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4467,33 +1437,46 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeRecoveryPlanResponse>(await this.callApi(params, req, runtime), new DescribeRecoveryPlanResponse({}));
+    return $dara.cast<$_model.DescribeRecoveryPlanResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRecoveryPlanResponse({}));
   }
 
-  async describeRecoveryPlan(request: DescribeRecoveryPlanRequest): Promise<DescribeRecoveryPlanResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the details of a recovery plan.
+   * 
+   * @param request - DescribeRecoveryPlanRequest
+   * @returns DescribeRecoveryPlanResponse
+   */
+  async describeRecoveryPlan(request: $_model.DescribeRecoveryPlanRequest): Promise<$_model.DescribeRecoveryPlanResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRecoveryPlanWithOptions(request, runtime);
   }
 
-  async describeRecoveryPlansWithOptions(request: DescribeRecoveryPlansRequest, runtime: $Util.RuntimeOptions): Promise<DescribeRecoveryPlansResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the recovery plans in a site pair.
+   * 
+   * @param request - DescribeRecoveryPlansRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRecoveryPlansResponse
+   */
+  async describeRecoveryPlansWithOptions(request: $_model.DescribeRecoveryPlansRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRecoveryPlansResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeRecoveryPlans",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4504,33 +1487,46 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeRecoveryPlansResponse>(await this.callApi(params, req, runtime), new DescribeRecoveryPlansResponse({}));
+    return $dara.cast<$_model.DescribeRecoveryPlansResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRecoveryPlansResponse({}));
   }
 
-  async describeRecoveryPlans(request: DescribeRecoveryPlansRequest): Promise<DescribeRecoveryPlansResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the recovery plans in a site pair.
+   * 
+   * @param request - DescribeRecoveryPlansRequest
+   * @returns DescribeRecoveryPlansResponse
+   */
+  async describeRecoveryPlans(request: $_model.DescribeRecoveryPlansRequest): Promise<$_model.DescribeRecoveryPlansResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRecoveryPlansWithOptions(request, runtime);
   }
 
-  async describeRecoveryPointsWithOptions(request: DescribeRecoveryPointsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeRecoveryPointsResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries available recovery points.
+   * 
+   * @param request - DescribeRecoveryPointsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRecoveryPointsResponse
+   */
+  async describeRecoveryPointsWithOptions(request: $_model.DescribeRecoveryPointsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRecoveryPointsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    if (!Util.isUnset(request.startTime)) {
+    if (!$dara.isNull(request.startTime)) {
       query["StartTime"] = request.startTime;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeRecoveryPoints",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4541,25 +1537,38 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeRecoveryPointsResponse>(await this.callApi(params, req, runtime), new DescribeRecoveryPointsResponse({}));
+    return $dara.cast<$_model.DescribeRecoveryPointsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRecoveryPointsResponse({}));
   }
 
-  async describeRecoveryPoints(request: DescribeRecoveryPointsRequest): Promise<DescribeRecoveryPointsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries available recovery points.
+   * 
+   * @param request - DescribeRecoveryPointsRequest
+   * @returns DescribeRecoveryPointsResponse
+   */
+  async describeRecoveryPoints(request: $_model.DescribeRecoveryPointsRequest): Promise<$_model.DescribeRecoveryPointsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeRecoveryPointsWithOptions(request, runtime);
   }
 
-  async describeServerWithOptions(request: DescribeServerRequest, runtime: $Util.RuntimeOptions): Promise<DescribeServerResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries protected servers.
+   * 
+   * @param request - DescribeServerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeServerResponse
+   */
+  async describeServerWithOptions(request: $_model.DescribeServerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeServerResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeServer",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4570,41 +1579,54 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeServerResponse>(await this.callApi(params, req, runtime), new DescribeServerResponse({}));
+    return $dara.cast<$_model.DescribeServerResponse>(await this.callApi(params, req, runtime), new $_model.DescribeServerResponse({}));
   }
 
-  async describeServer(request: DescribeServerRequest): Promise<DescribeServerResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries protected servers.
+   * 
+   * @param request - DescribeServerRequest
+   * @returns DescribeServerResponse
+   */
+  async describeServer(request: $_model.DescribeServerRequest): Promise<$_model.DescribeServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeServerWithOptions(request, runtime);
   }
 
-  async describeServersWithOptions(request: DescribeServersRequest, runtime: $Util.RuntimeOptions): Promise<DescribeServersResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries protected servers.
+   * 
+   * @param request - DescribeServersRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeServersResponse
+   */
+  async describeServersWithOptions(request: $_model.DescribeServersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeServersResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverIds)) {
+    if (!$dara.isNull(request.serverIds)) {
       query["ServerIds"] = request.serverIds;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeServers",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4615,25 +1637,38 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeServersResponse>(await this.callApi(params, req, runtime), new DescribeServersResponse({}));
+    return $dara.cast<$_model.DescribeServersResponse>(await this.callApi(params, req, runtime), new $_model.DescribeServersResponse({}));
   }
 
-  async describeServers(request: DescribeServersRequest): Promise<DescribeServersResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries protected servers.
+   * 
+   * @param request - DescribeServersRequest
+   * @returns DescribeServersResponse
+   */
+  async describeServers(request: $_model.DescribeServersRequest): Promise<$_model.DescribeServersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeServersWithOptions(request, runtime);
   }
 
-  async describeSiteWithOptions(request: DescribeSiteRequest, runtime: $Util.RuntimeOptions): Promise<DescribeSiteResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the site information.
+   * 
+   * @param request - DescribeSiteRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSiteResponse
+   */
+  async describeSiteWithOptions(request: $_model.DescribeSiteRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSiteResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.siteId)) {
+    if (!$dara.isNull(request.siteId)) {
       query["SiteId"] = request.siteId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeSite",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4644,29 +1679,42 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeSiteResponse>(await this.callApi(params, req, runtime), new DescribeSiteResponse({}));
+    return $dara.cast<$_model.DescribeSiteResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSiteResponse({}));
   }
 
-  async describeSite(request: DescribeSiteRequest): Promise<DescribeSiteResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the site information.
+   * 
+   * @param request - DescribeSiteRequest
+   * @returns DescribeSiteResponse
+   */
+  async describeSite(request: $_model.DescribeSiteRequest): Promise<$_model.DescribeSiteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSiteWithOptions(request, runtime);
   }
 
-  async describeSitePairWithOptions(request: DescribeSitePairRequest, runtime: $Util.RuntimeOptions): Promise<DescribeSitePairResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries site pair information.
+   * 
+   * @param request - DescribeSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSitePairResponse
+   */
+  async describeSitePairWithOptions(request: $_model.DescribeSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSitePairResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeSitePair",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4677,29 +1725,102 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeSitePairResponse>(await this.callApi(params, req, runtime), new DescribeSitePairResponse({}));
+    return $dara.cast<$_model.DescribeSitePairResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSitePairResponse({}));
   }
 
-  async describeSitePair(request: DescribeSitePairRequest): Promise<DescribeSitePairResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries site pair information.
+   * 
+   * @param request - DescribeSitePairRequest
+   * @returns DescribeSitePairResponse
+   */
+  async describeSitePair(request: $_model.DescribeSitePairRequest): Promise<$_model.DescribeSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSitePairWithOptions(request, runtime);
   }
 
-  async describeSitePairStatisticsWithOptions(request: DescribeSitePairStatisticsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeSitePairStatisticsResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the security group mappings of a site pair.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: Production to disaster recovery.
+   * - DRILL: Production to drill.
+   * - PRODUCT: Non-cloud to Alibaba Cloud.
+   * Default value: DR.
+   * 
+   * @param request - DescribeSitePairSecurityGroupMappingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSitePairSecurityGroupMappingsResponse
+   */
+  async describeSitePairSecurityGroupMappingsWithOptions(request: $_model.DescribeSitePairSecurityGroupMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSitePairSecurityGroupMappingsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSitePairSecurityGroupMappings",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSitePairSecurityGroupMappingsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSitePairSecurityGroupMappingsResponse({}));
+  }
+
+  /**
+   * Queries the security group mappings of a site pair.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: Production to disaster recovery.
+   * - DRILL: Production to drill.
+   * - PRODUCT: Non-cloud to Alibaba Cloud.
+   * Default value: DR.
+   * 
+   * @param request - DescribeSitePairSecurityGroupMappingsRequest
+   * @returns DescribeSitePairSecurityGroupMappingsResponse
+   */
+  async describeSitePairSecurityGroupMappings(request: $_model.DescribeSitePairSecurityGroupMappingsRequest): Promise<$_model.DescribeSitePairSecurityGroupMappingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSitePairSecurityGroupMappingsWithOptions(request, runtime);
+  }
+
+  /**
+   * Query performance statistics for a site.
+   * 
+   * @param request - DescribeSitePairStatisticsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSitePairStatisticsResponse
+   */
+  async describeSitePairStatisticsWithOptions(request: $_model.DescribeSitePairStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSitePairStatisticsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeSitePairStatistics",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4710,33 +1831,46 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeSitePairStatisticsResponse>(await this.callApi(params, req, runtime), new DescribeSitePairStatisticsResponse({}));
+    return $dara.cast<$_model.DescribeSitePairStatisticsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSitePairStatisticsResponse({}));
   }
 
-  async describeSitePairStatistics(request: DescribeSitePairStatisticsRequest): Promise<DescribeSitePairStatisticsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Query performance statistics for a site.
+   * 
+   * @param request - DescribeSitePairStatisticsRequest
+   * @returns DescribeSitePairStatisticsResponse
+   */
+  async describeSitePairStatistics(request: $_model.DescribeSitePairStatisticsRequest): Promise<$_model.DescribeSitePairStatisticsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSitePairStatisticsWithOptions(request, runtime);
   }
 
-  async describeSitePairsWithOptions(request: DescribeSitePairsRequest, runtime: $Util.RuntimeOptions): Promise<DescribeSitePairsResponse> {
-    Util.validateModel(request);
+  /**
+   * Query site pair information.
+   * 
+   * @param request - DescribeSitePairsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSitePairsResponse
+   */
+  async describeSitePairsWithOptions(request: $_model.DescribeSitePairsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSitePairsResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.sitePairType)) {
+    if (!$dara.isNull(request.sitePairType)) {
       query["SitePairType"] = request.sitePairType;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeSitePairs",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4747,25 +1881,38 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeSitePairsResponse>(await this.callApi(params, req, runtime), new DescribeSitePairsResponse({}));
+    return $dara.cast<$_model.DescribeSitePairsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSitePairsResponse({}));
   }
 
-  async describeSitePairs(request: DescribeSitePairsRequest): Promise<DescribeSitePairsResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Query site pair information.
+   * 
+   * @param request - DescribeSitePairsRequest
+   * @returns DescribeSitePairsResponse
+   */
+  async describeSitePairs(request: $_model.DescribeSitePairsRequest): Promise<$_model.DescribeSitePairsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSitePairsWithOptions(request, runtime);
   }
 
-  async describeSummaryWithOptions(request: DescribeSummaryRequest, runtime: $Util.RuntimeOptions): Promise<DescribeSummaryResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the overview information.
+   * 
+   * @param request - DescribeSummaryRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSummaryResponse
+   */
+  async describeSummaryWithOptions(request: $_model.DescribeSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSummaryResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeSummary",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4776,25 +1923,38 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeSummaryResponse>(await this.callApi(params, req, runtime), new DescribeSummaryResponse({}));
+    return $dara.cast<$_model.DescribeSummaryResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSummaryResponse({}));
   }
 
-  async describeSummary(request: DescribeSummaryRequest): Promise<DescribeSummaryResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the overview information.
+   * 
+   * @param request - DescribeSummaryRequest
+   * @returns DescribeSummaryResponse
+   */
+  async describeSummary(request: $_model.DescribeSummaryRequest): Promise<$_model.DescribeSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSummaryWithOptions(request, runtime);
   }
 
-  async describeTaskWithOptions(request: DescribeTaskRequest, runtime: $Util.RuntimeOptions): Promise<DescribeTaskResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the details of a specified task by task ID.
+   * 
+   * @param request - DescribeTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeTaskResponse
+   */
+  async describeTaskWithOptions(request: $_model.DescribeTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeTaskResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.taskId)) {
+    if (!$dara.isNull(request.taskId)) {
       query["TaskId"] = request.taskId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeTask",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4805,41 +1965,54 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeTaskResponse>(await this.callApi(params, req, runtime), new DescribeTaskResponse({}));
+    return $dara.cast<$_model.DescribeTaskResponse>(await this.callApi(params, req, runtime), new $_model.DescribeTaskResponse({}));
   }
 
-  async describeTask(request: DescribeTaskRequest): Promise<DescribeTaskResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Queries the details of a specified task by task ID.
+   * 
+   * @param request - DescribeTaskRequest
+   * @returns DescribeTaskResponse
+   */
+  async describeTask(request: $_model.DescribeTaskRequest): Promise<$_model.DescribeTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeTaskWithOptions(request, runtime);
   }
 
-  async describeTasksWithOptions(request: DescribeTasksRequest, runtime: $Util.RuntimeOptions): Promise<DescribeTasksResponse> {
-    Util.validateModel(request);
+  /**
+   * Lists tasks.
+   * 
+   * @param request - DescribeTasksRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeTasksResponse
+   */
+  async describeTasksWithOptions(request: $_model.DescribeTasksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeTasksResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.pageNumber)) {
+    if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
 
-    if (!Util.isUnset(request.pageSize)) {
+    if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    if (!Util.isUnset(request.sortBy)) {
+    if (!$dara.isNull(request.sortBy)) {
       query["SortBy"] = request.sortBy;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DescribeTasks",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4850,25 +2023,80 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DescribeTasksResponse>(await this.callApi(params, req, runtime), new DescribeTasksResponse({}));
+    return $dara.cast<$_model.DescribeTasksResponse>(await this.callApi(params, req, runtime), new $_model.DescribeTasksResponse({}));
   }
 
-  async describeTasks(request: DescribeTasksRequest): Promise<DescribeTasksResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Lists tasks.
+   * 
+   * @param request - DescribeTasksRequest
+   * @returns DescribeTasksResponse
+   */
+  async describeTasks(request: $_model.DescribeTasksRequest): Promise<$_model.DescribeTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.describeTasksWithOptions(request, runtime);
   }
 
-  async disableReplicationWithOptions(request: DisableReplicationRequest, runtime: $Util.RuntimeOptions): Promise<DisableReplicationResponse> {
-    Util.validateModel(request);
+  /**
+   * Queries the list of zone mappings.
+   * 
+   * @param request - DescribeZoneMappingsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeZoneMappingsResponse
+   */
+  async describeZoneMappingsWithOptions(request: $_model.DescribeZoneMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeZoneMappingsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeZoneMappings",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeZoneMappingsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeZoneMappingsResponse({}));
+  }
+
+  /**
+   * Queries the list of zone mappings.
+   * 
+   * @param request - DescribeZoneMappingsRequest
+   * @returns DescribeZoneMappingsResponse
+   */
+  async describeZoneMappings(request: $_model.DescribeZoneMappingsRequest): Promise<$_model.DescribeZoneMappingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeZoneMappingsWithOptions(request, runtime);
+  }
+
+  /**
+   * Stop replication.
+   * 
+   * @param request - DisableReplicationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableReplicationResponse
+   */
+  async disableReplicationWithOptions(request: $_model.DisableReplicationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DisableReplicationResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "DisableReplication",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4879,45 +2107,58 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<DisableReplicationResponse>(await this.callApi(params, req, runtime), new DisableReplicationResponse({}));
+    return $dara.cast<$_model.DisableReplicationResponse>(await this.callApi(params, req, runtime), new $_model.DisableReplicationResponse({}));
   }
 
-  async disableReplication(request: DisableReplicationRequest): Promise<DisableReplicationResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Stop replication.
+   * 
+   * @param request - DisableReplicationRequest
+   * @returns DisableReplicationResponse
+   */
+  async disableReplication(request: $_model.DisableReplicationRequest): Promise<$_model.DisableReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.disableReplicationWithOptions(request, runtime);
   }
 
-  async enableReplicationWithOptions(request: EnableReplicationRequest, runtime: $Util.RuntimeOptions): Promise<EnableReplicationResponse> {
-    Util.validateModel(request);
+  /**
+   * Starts replication.
+   * 
+   * @param request - EnableReplicationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableReplicationResponse
+   */
+  async enableReplicationWithOptions(request: $_model.EnableReplicationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.EnableReplicationResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.crashConsistentPointPolicy)) {
+    if (!$dara.isNull(request.crashConsistentPointPolicy)) {
       query["CrashConsistentPointPolicy"] = request.crashConsistentPointPolicy;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.replicationNetwork)) {
+    if (!$dara.isNull(request.replicationNetwork)) {
       query["ReplicationNetwork"] = request.replicationNetwork;
     }
 
-    if (!Util.isUnset(request.replicationUseEssd)) {
+    if (!$dara.isNull(request.replicationUseEssd)) {
       query["ReplicationUseEssd"] = request.replicationUseEssd;
     }
 
-    if (!Util.isUnset(request.replicationUseSsd)) {
+    if (!$dara.isNull(request.replicationUseSsd)) {
       query["ReplicationUseSsd"] = request.replicationUseSsd;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "EnableReplication",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -4928,77 +2169,90 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<EnableReplicationResponse>(await this.callApi(params, req, runtime), new EnableReplicationResponse({}));
+    return $dara.cast<$_model.EnableReplicationResponse>(await this.callApi(params, req, runtime), new $_model.EnableReplicationResponse({}));
   }
 
-  async enableReplication(request: EnableReplicationRequest): Promise<EnableReplicationResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Starts replication.
+   * 
+   * @param request - EnableReplicationRequest
+   * @returns EnableReplicationResponse
+   */
+  async enableReplication(request: $_model.EnableReplicationRequest): Promise<$_model.EnableReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.enableReplicationWithOptions(request, runtime);
   }
 
-  async failbackWithOptions(request: FailbackRequest, runtime: $Util.RuntimeOptions): Promise<FailbackResponse> {
-    Util.validateModel(request);
+  /**
+   * Failback.
+   * 
+   * @param request - FailbackRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns FailbackResponse
+   */
+  async failbackWithOptions(request: $_model.FailbackRequest, runtime: $dara.RuntimeOptions): Promise<$_model.FailbackResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.recoveryCpu)) {
+    if (!$dara.isNull(request.recoveryCpu)) {
       query["RecoveryCpu"] = request.recoveryCpu;
     }
 
-    if (!Util.isUnset(request.recoveryInfrastructureId)) {
+    if (!$dara.isNull(request.recoveryInfrastructureId)) {
       query["RecoveryInfrastructureId"] = request.recoveryInfrastructureId;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceName)) {
+    if (!$dara.isNull(request.recoveryInstanceName)) {
       query["RecoveryInstanceName"] = request.recoveryInstanceName;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceType)) {
+    if (!$dara.isNull(request.recoveryInstanceType)) {
       query["RecoveryInstanceType"] = request.recoveryInstanceType;
     }
 
-    if (!Util.isUnset(request.recoveryIpAddress)) {
+    if (!$dara.isNull(request.recoveryIpAddress)) {
       query["RecoveryIpAddress"] = request.recoveryIpAddress;
     }
 
-    if (!Util.isUnset(request.recoveryMemory)) {
+    if (!$dara.isNull(request.recoveryMemory)) {
       query["RecoveryMemory"] = request.recoveryMemory;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.recoveryPointId)) {
+    if (!$dara.isNull(request.recoveryPointId)) {
       query["RecoveryPointId"] = request.recoveryPointId;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptContent)) {
+    if (!$dara.isNull(request.recoveryPostScriptContent)) {
       query["RecoveryPostScriptContent"] = request.recoveryPostScriptContent;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptType)) {
+    if (!$dara.isNull(request.recoveryPostScriptType)) {
       query["RecoveryPostScriptType"] = request.recoveryPostScriptType;
     }
 
-    if (!Util.isUnset(request.recoveryReserveIp)) {
+    if (!$dara.isNull(request.recoveryReserveIp)) {
       query["RecoveryReserveIp"] = request.recoveryReserveIp;
     }
 
-    if (!Util.isUnset(request.recoveryUseDhcp)) {
+    if (!$dara.isNull(request.recoveryUseDhcp)) {
       query["RecoveryUseDhcp"] = request.recoveryUseDhcp;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "Failback",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5009,93 +2263,106 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<FailbackResponse>(await this.callApi(params, req, runtime), new FailbackResponse({}));
+    return $dara.cast<$_model.FailbackResponse>(await this.callApi(params, req, runtime), new $_model.FailbackResponse({}));
   }
 
-  async failback(request: FailbackRequest): Promise<FailbackResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Failback.
+   * 
+   * @param request - FailbackRequest
+   * @returns FailbackResponse
+   */
+  async failback(request: $_model.FailbackRequest): Promise<$_model.FailbackResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.failbackWithOptions(request, runtime);
   }
 
-  async forcedFailoverWithOptions(request: ForcedFailoverRequest, runtime: $Util.RuntimeOptions): Promise<ForcedFailoverResponse> {
-    Util.validateModel(request);
+  /**
+   * Performs a forced failover.
+   * 
+   * @param request - ForcedFailoverRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ForcedFailoverResponse
+   */
+  async forcedFailoverWithOptions(request: $_model.ForcedFailoverRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ForcedFailoverResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.eipAddressId)) {
+    if (!$dara.isNull(request.eipAddressId)) {
       query["EipAddressId"] = request.eipAddressId;
     }
 
-    if (!Util.isUnset(request.recoveryCpu)) {
+    if (!$dara.isNull(request.recoveryCpu)) {
       query["RecoveryCpu"] = request.recoveryCpu;
     }
 
-    if (!Util.isUnset(request.recoveryEssdPerformanceLevel)) {
+    if (!$dara.isNull(request.recoveryEssdPerformanceLevel)) {
       query["RecoveryEssdPerformanceLevel"] = request.recoveryEssdPerformanceLevel;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceName)) {
+    if (!$dara.isNull(request.recoveryInstanceName)) {
       query["RecoveryInstanceName"] = request.recoveryInstanceName;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceType)) {
+    if (!$dara.isNull(request.recoveryInstanceType)) {
       query["RecoveryInstanceType"] = request.recoveryInstanceType;
     }
 
-    if (!Util.isUnset(request.recoveryIpAddress)) {
+    if (!$dara.isNull(request.recoveryIpAddress)) {
       query["RecoveryIpAddress"] = request.recoveryIpAddress;
     }
 
-    if (!Util.isUnset(request.recoveryMemory)) {
+    if (!$dara.isNull(request.recoveryMemory)) {
       query["RecoveryMemory"] = request.recoveryMemory;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.recoveryPointId)) {
+    if (!$dara.isNull(request.recoveryPointId)) {
       query["RecoveryPointId"] = request.recoveryPointId;
     }
 
-    if (!Util.isUnset(request.recoveryPointTime)) {
+    if (!$dara.isNull(request.recoveryPointTime)) {
       query["RecoveryPointTime"] = request.recoveryPointTime;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptContent)) {
+    if (!$dara.isNull(request.recoveryPostScriptContent)) {
       query["RecoveryPostScriptContent"] = request.recoveryPostScriptContent;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptType)) {
+    if (!$dara.isNull(request.recoveryPostScriptType)) {
       query["RecoveryPostScriptType"] = request.recoveryPostScriptType;
     }
 
-    if (!Util.isUnset(request.recoveryReserveIp)) {
+    if (!$dara.isNull(request.recoveryReserveIp)) {
       query["RecoveryReserveIp"] = request.recoveryReserveIp;
     }
 
-    if (!Util.isUnset(request.recoveryUseDhcp)) {
+    if (!$dara.isNull(request.recoveryUseDhcp)) {
       query["RecoveryUseDhcp"] = request.recoveryUseDhcp;
     }
 
-    if (!Util.isUnset(request.recoveryUseEssd)) {
+    if (!$dara.isNull(request.recoveryUseEssd)) {
       query["RecoveryUseEssd"] = request.recoveryUseEssd;
     }
 
-    if (!Util.isUnset(request.recoveryUseSsd)) {
+    if (!$dara.isNull(request.recoveryUseSsd)) {
       query["RecoveryUseSsd"] = request.recoveryUseSsd;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ForcedFailover",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5106,33 +2373,46 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ForcedFailoverResponse>(await this.callApi(params, req, runtime), new ForcedFailoverResponse({}));
+    return $dara.cast<$_model.ForcedFailoverResponse>(await this.callApi(params, req, runtime), new $_model.ForcedFailoverResponse({}));
   }
 
-  async forcedFailover(request: ForcedFailoverRequest): Promise<ForcedFailoverResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Performs a forced failover.
+   * 
+   * @param request - ForcedFailoverRequest
+   * @returns ForcedFailoverResponse
+   */
+  async forcedFailover(request: $_model.ForcedFailoverRequest): Promise<$_model.ForcedFailoverResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.forcedFailoverWithOptions(request, runtime);
   }
 
-  async registerServersWithOptions(request: RegisterServersRequest, runtime: $Util.RuntimeOptions): Promise<RegisterServersResponse> {
-    Util.validateModel(request);
+  /**
+   * Add servers to protection.
+   * 
+   * @param request - RegisterServersRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RegisterServersResponse
+   */
+  async registerServersWithOptions(request: $_model.RegisterServersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RegisterServersResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.agentPort)) {
+    if (!$dara.isNull(request.agentPort)) {
       query["AgentPort"] = request.agentPort;
     }
 
-    if (!Util.isUnset(request.serverInstancesInfo)) {
+    if (!$dara.isNull(request.serverInstancesInfo)) {
       query["ServerInstancesInfo"] = request.serverInstancesInfo;
     }
 
-    if (!Util.isUnset(request.sitePairId)) {
+    if (!$dara.isNull(request.sitePairId)) {
       query["SitePairId"] = request.sitePairId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "RegisterServers",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5143,29 +2423,42 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<RegisterServersResponse>(await this.callApi(params, req, runtime), new RegisterServersResponse({}));
+    return $dara.cast<$_model.RegisterServersResponse>(await this.callApi(params, req, runtime), new $_model.RegisterServersResponse({}));
   }
 
-  async registerServers(request: RegisterServersRequest): Promise<RegisterServersResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Add servers to protection.
+   * 
+   * @param request - RegisterServersRequest
+   * @returns RegisterServersResponse
+   */
+  async registerServers(request: $_model.RegisterServersRequest): Promise<$_model.RegisterServersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.registerServersWithOptions(request, runtime);
   }
 
-  async reversedDisableReplicationWithOptions(request: ReversedDisableReplicationRequest, runtime: $Util.RuntimeOptions): Promise<ReversedDisableReplicationResponse> {
-    Util.validateModel(request);
+  /**
+   * Stops reverse replication.
+   * 
+   * @param request - ReversedDisableReplicationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ReversedDisableReplicationResponse
+   */
+  async reversedDisableReplicationWithOptions(request: $_model.ReversedDisableReplicationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ReversedDisableReplicationResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ReversedDisableReplication",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5176,89 +2469,102 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ReversedDisableReplicationResponse>(await this.callApi(params, req, runtime), new ReversedDisableReplicationResponse({}));
+    return $dara.cast<$_model.ReversedDisableReplicationResponse>(await this.callApi(params, req, runtime), new $_model.ReversedDisableReplicationResponse({}));
   }
 
-  async reversedDisableReplication(request: ReversedDisableReplicationRequest): Promise<ReversedDisableReplicationResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Stops reverse replication.
+   * 
+   * @param request - ReversedDisableReplicationRequest
+   * @returns ReversedDisableReplicationResponse
+   */
+  async reversedDisableReplication(request: $_model.ReversedDisableReplicationRequest): Promise<$_model.ReversedDisableReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.reversedDisableReplicationWithOptions(request, runtime);
   }
 
-  async reversedEnableReplicationWithOptions(request: ReversedEnableReplicationRequest, runtime: $Util.RuntimeOptions): Promise<ReversedEnableReplicationResponse> {
-    Util.validateModel(request);
+  /**
+   * Start reverse replication.
+   * 
+   * @param request - ReversedEnableReplicationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ReversedEnableReplicationResponse
+   */
+  async reversedEnableReplicationWithOptions(request: $_model.ReversedEnableReplicationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ReversedEnableReplicationResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.appConsistentPointPolicy)) {
+    if (!$dara.isNull(request.appConsistentPointPolicy)) {
       query["AppConsistentPointPolicy"] = request.appConsistentPointPolicy;
     }
 
-    if (!Util.isUnset(request.crashConsistentPointPolicy)) {
+    if (!$dara.isNull(request.crashConsistentPointPolicy)) {
       query["CrashConsistentPointPolicy"] = request.crashConsistentPointPolicy;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.replicationComputeResource)) {
+    if (!$dara.isNull(request.replicationComputeResource)) {
       query["ReplicationComputeResource"] = request.replicationComputeResource;
     }
 
-    if (!Util.isUnset(request.replicationDatastore)) {
+    if (!$dara.isNull(request.replicationDatastore)) {
       query["ReplicationDatastore"] = request.replicationDatastore;
     }
 
-    if (!Util.isUnset(request.replicationDns)) {
+    if (!$dara.isNull(request.replicationDns)) {
       query["ReplicationDns"] = request.replicationDns;
     }
 
-    if (!Util.isUnset(request.replicationGateway)) {
+    if (!$dara.isNull(request.replicationGateway)) {
       query["ReplicationGateway"] = request.replicationGateway;
     }
 
-    if (!Util.isUnset(request.replicationInfrastructureId)) {
+    if (!$dara.isNull(request.replicationInfrastructureId)) {
       query["ReplicationInfrastructureId"] = request.replicationInfrastructureId;
     }
 
-    if (!Util.isUnset(request.replicationIpAddress)) {
+    if (!$dara.isNull(request.replicationIpAddress)) {
       query["ReplicationIpAddress"] = request.replicationIpAddress;
     }
 
-    if (!Util.isUnset(request.replicationLocation)) {
+    if (!$dara.isNull(request.replicationLocation)) {
       query["ReplicationLocation"] = request.replicationLocation;
     }
 
-    if (!Util.isUnset(request.replicationNetMask)) {
+    if (!$dara.isNull(request.replicationNetMask)) {
       query["ReplicationNetMask"] = request.replicationNetMask;
     }
 
-    if (!Util.isUnset(request.replicationNetwork)) {
+    if (!$dara.isNull(request.replicationNetwork)) {
       query["ReplicationNetwork"] = request.replicationNetwork;
     }
 
-    if (!Util.isUnset(request.replicationUseDhcp)) {
+    if (!$dara.isNull(request.replicationUseDhcp)) {
       query["ReplicationUseDhcp"] = request.replicationUseDhcp;
     }
 
-    if (!Util.isUnset(request.replicationUseOriginalInstance)) {
+    if (!$dara.isNull(request.replicationUseOriginalInstance)) {
       query["ReplicationUseOriginalInstance"] = request.replicationUseOriginalInstance;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    if (!Util.isUnset(request.shadowInstanceType)) {
+    if (!$dara.isNull(request.shadowInstanceType)) {
       query["ShadowInstanceType"] = request.shadowInstanceType;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "ReversedEnableReplication",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5269,25 +2575,132 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<ReversedEnableReplicationResponse>(await this.callApi(params, req, runtime), new ReversedEnableReplicationResponse({}));
+    return $dara.cast<$_model.ReversedEnableReplicationResponse>(await this.callApi(params, req, runtime), new $_model.ReversedEnableReplicationResponse({}));
   }
 
-  async reversedEnableReplication(request: ReversedEnableReplicationRequest): Promise<ReversedEnableReplicationResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Start reverse replication.
+   * 
+   * @param request - ReversedEnableReplicationRequest
+   * @returns ReversedEnableReplicationResponse
+   */
+  async reversedEnableReplication(request: $_model.ReversedEnableReplicationRequest): Promise<$_model.ReversedEnableReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.reversedEnableReplicationWithOptions(request, runtime);
   }
 
-  async testCleanupWithOptions(request: TestCleanupRequest, runtime: $Util.RuntimeOptions): Promise<TestCleanupResponse> {
-    Util.validateModel(request);
+  /**
+   * Reverse-registers a protected instance.
+   * 
+   * @param request - ReversedRegisterServerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ReversedRegisterServerResponse
+   */
+  async reversedRegisterServerWithOptions(request: $_model.ReversedRegisterServerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ReversedRegisterServerResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.agentVersion)) {
+      query["AgentVersion"] = request.agentVersion;
+    }
+
+    if (!$dara.isNull(request.bootMode)) {
+      query["BootMode"] = request.bootMode;
+    }
+
+    if (!$dara.isNull(request.cpu)) {
+      query["Cpu"] = request.cpu;
+    }
+
+    if (!$dara.isNull(request.disks)) {
+      query["Disks"] = request.disks;
+    }
+
+    if (!$dara.isNull(request.gatewayId)) {
+      query["GatewayId"] = request.gatewayId;
+    }
+
+    if (!$dara.isNull(request.hostname)) {
+      query["Hostname"] = request.hostname;
+    }
+
+    if (!$dara.isNull(request.ipAddress)) {
+      query["IpAddress"] = request.ipAddress;
+    }
+
+    if (!$dara.isNull(request.memory)) {
+      query["Memory"] = request.memory;
+    }
+
+    if (!$dara.isNull(request.osDetail)) {
+      query["OsDetail"] = request.osDetail;
+    }
+
+    if (!$dara.isNull(request.osType)) {
+      query["OsType"] = request.osType;
+    }
+
+    if (!$dara.isNull(request.securityToken)) {
+      query["SecurityToken"] = request.securityToken;
+    }
+
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    if (!$dara.isNull(request.userUid)) {
+      query["UserUid"] = request.userUid;
+    }
+
+    if (!$dara.isNull(request.volumes)) {
+      query["Volumes"] = request.volumes;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
+      action: "ReversedRegisterServer",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ReversedRegisterServerResponse>(await this.callApi(params, req, runtime), new $_model.ReversedRegisterServerResponse({}));
+  }
+
+  /**
+   * Reverse-registers a protected instance.
+   * 
+   * @param request - ReversedRegisterServerRequest
+   * @returns ReversedRegisterServerResponse
+   */
+  async reversedRegisterServer(request: $_model.ReversedRegisterServerRequest): Promise<$_model.ReversedRegisterServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.reversedRegisterServerWithOptions(request, runtime);
+  }
+
+  /**
+   * Cleans up the disaster recovery drills environment.
+   * 
+   * @param request - TestCleanupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TestCleanupResponse
+   */
+  async testCleanupWithOptions(request: $_model.TestCleanupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TestCleanupResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.serverId)) {
+      query["ServerId"] = request.serverId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
       action: "TestCleanup",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5298,93 +2711,106 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<TestCleanupResponse>(await this.callApi(params, req, runtime), new TestCleanupResponse({}));
+    return $dara.cast<$_model.TestCleanupResponse>(await this.callApi(params, req, runtime), new $_model.TestCleanupResponse({}));
   }
 
-  async testCleanup(request: TestCleanupRequest): Promise<TestCleanupResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Cleans up the disaster recovery drills environment.
+   * 
+   * @param request - TestCleanupRequest
+   * @returns TestCleanupResponse
+   */
+  async testCleanup(request: $_model.TestCleanupRequest): Promise<$_model.TestCleanupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.testCleanupWithOptions(request, runtime);
   }
 
-  async testFailoverWithOptions(request: TestFailoverRequest, runtime: $Util.RuntimeOptions): Promise<TestFailoverResponse> {
-    Util.validateModel(request);
+  /**
+   * Performs a disaster recovery drill.
+   * 
+   * @param request - TestFailoverRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TestFailoverResponse
+   */
+  async testFailoverWithOptions(request: $_model.TestFailoverRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TestFailoverResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.eipAddressId)) {
+    if (!$dara.isNull(request.eipAddressId)) {
       query["EipAddressId"] = request.eipAddressId;
     }
 
-    if (!Util.isUnset(request.recoveryCpu)) {
+    if (!$dara.isNull(request.recoveryCpu)) {
       query["RecoveryCpu"] = request.recoveryCpu;
     }
 
-    if (!Util.isUnset(request.recoveryEssdPerformanceLevel)) {
+    if (!$dara.isNull(request.recoveryEssdPerformanceLevel)) {
       query["RecoveryEssdPerformanceLevel"] = request.recoveryEssdPerformanceLevel;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceName)) {
+    if (!$dara.isNull(request.recoveryInstanceName)) {
       query["RecoveryInstanceName"] = request.recoveryInstanceName;
     }
 
-    if (!Util.isUnset(request.recoveryInstanceType)) {
+    if (!$dara.isNull(request.recoveryInstanceType)) {
       query["RecoveryInstanceType"] = request.recoveryInstanceType;
     }
 
-    if (!Util.isUnset(request.recoveryIpAddress)) {
+    if (!$dara.isNull(request.recoveryIpAddress)) {
       query["RecoveryIpAddress"] = request.recoveryIpAddress;
     }
 
-    if (!Util.isUnset(request.recoveryMemory)) {
+    if (!$dara.isNull(request.recoveryMemory)) {
       query["RecoveryMemory"] = request.recoveryMemory;
     }
 
-    if (!Util.isUnset(request.recoveryNetwork)) {
+    if (!$dara.isNull(request.recoveryNetwork)) {
       query["RecoveryNetwork"] = request.recoveryNetwork;
     }
 
-    if (!Util.isUnset(request.recoveryPointId)) {
+    if (!$dara.isNull(request.recoveryPointId)) {
       query["RecoveryPointId"] = request.recoveryPointId;
     }
 
-    if (!Util.isUnset(request.recoveryPointTime)) {
+    if (!$dara.isNull(request.recoveryPointTime)) {
       query["RecoveryPointTime"] = request.recoveryPointTime;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptContent)) {
+    if (!$dara.isNull(request.recoveryPostScriptContent)) {
       query["RecoveryPostScriptContent"] = request.recoveryPostScriptContent;
     }
 
-    if (!Util.isUnset(request.recoveryPostScriptType)) {
+    if (!$dara.isNull(request.recoveryPostScriptType)) {
       query["RecoveryPostScriptType"] = request.recoveryPostScriptType;
     }
 
-    if (!Util.isUnset(request.recoveryReserveIp)) {
+    if (!$dara.isNull(request.recoveryReserveIp)) {
       query["RecoveryReserveIp"] = request.recoveryReserveIp;
     }
 
-    if (!Util.isUnset(request.recoveryUseDhcp)) {
+    if (!$dara.isNull(request.recoveryUseDhcp)) {
       query["RecoveryUseDhcp"] = request.recoveryUseDhcp;
     }
 
-    if (!Util.isUnset(request.recoveryUseEssd)) {
+    if (!$dara.isNull(request.recoveryUseEssd)) {
       query["RecoveryUseEssd"] = request.recoveryUseEssd;
     }
 
-    if (!Util.isUnset(request.recoveryUseSsd)) {
+    if (!$dara.isNull(request.recoveryUseSsd)) {
       query["RecoveryUseSsd"] = request.recoveryUseSsd;
     }
 
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "TestFailover",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5395,29 +2821,42 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<TestFailoverResponse>(await this.callApi(params, req, runtime), new TestFailoverResponse({}));
+    return $dara.cast<$_model.TestFailoverResponse>(await this.callApi(params, req, runtime), new $_model.TestFailoverResponse({}));
   }
 
-  async testFailover(request: TestFailoverRequest): Promise<TestFailoverResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Performs a disaster recovery drill.
+   * 
+   * @param request - TestFailoverRequest
+   * @returns TestFailoverResponse
+   */
+  async testFailover(request: $_model.TestFailoverRequest): Promise<$_model.TestFailoverResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.testFailoverWithOptions(request, runtime);
   }
 
-  async triggerReversedRegisterWithOptions(request: TriggerReversedRegisterRequest, runtime: $Util.RuntimeOptions): Promise<TriggerReversedRegisterResponse> {
-    Util.validateModel(request);
+  /**
+   * Reverse register the instance that completed failover. This operation registers the instance from the destination site back to the source site to prepare the system for reverse replication and failback.
+   * 
+   * @param request - TriggerReversedRegisterRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TriggerReversedRegisterResponse
+   */
+  async triggerReversedRegisterWithOptions(request: $_model.TriggerReversedRegisterRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TriggerReversedRegisterResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "TriggerReversedRegister",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5428,29 +2867,42 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<TriggerReversedRegisterResponse>(await this.callApi(params, req, runtime), new TriggerReversedRegisterResponse({}));
+    return $dara.cast<$_model.TriggerReversedRegisterResponse>(await this.callApi(params, req, runtime), new $_model.TriggerReversedRegisterResponse({}));
   }
 
-  async triggerReversedRegister(request: TriggerReversedRegisterRequest): Promise<TriggerReversedRegisterResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Reverse register the instance that completed failover. This operation registers the instance from the destination site back to the source site to prepare the system for reverse replication and failback.
+   * 
+   * @param request - TriggerReversedRegisterRequest
+   * @returns TriggerReversedRegisterResponse
+   */
+  async triggerReversedRegister(request: $_model.TriggerReversedRegisterRequest): Promise<$_model.TriggerReversedRegisterResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.triggerReversedRegisterWithOptions(request, runtime);
   }
 
-  async unregisterServerWithOptions(request: UnregisterServerRequest, runtime: $Util.RuntimeOptions): Promise<UnregisterServerResponse> {
-    Util.validateModel(request);
+  /**
+   * Removes a protected server from the backup service.
+   * 
+   * @param request - UnregisterServerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UnregisterServerResponse
+   */
+  async unregisterServerWithOptions(request: $_model.UnregisterServerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UnregisterServerResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.securityToken)) {
+    if (!$dara.isNull(request.securityToken)) {
       query["SecurityToken"] = request.securityToken;
     }
 
-    if (!Util.isUnset(request.serverId)) {
+    if (!$dara.isNull(request.serverId)) {
       query["ServerId"] = request.serverId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "UnregisterServer",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5461,33 +2913,238 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<UnregisterServerResponse>(await this.callApi(params, req, runtime), new UnregisterServerResponse({}));
+    return $dara.cast<$_model.UnregisterServerResponse>(await this.callApi(params, req, runtime), new $_model.UnregisterServerResponse({}));
   }
 
-  async unregisterServer(request: UnregisterServerRequest): Promise<UnregisterServerResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Removes a protected server from the backup service.
+   * 
+   * @param request - UnregisterServerRequest
+   * @returns UnregisterServerResponse
+   */
+  async unregisterServer(request: $_model.UnregisterServerRequest): Promise<$_model.UnregisterServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.unregisterServerWithOptions(request, runtime);
   }
 
-  async updateRecoveryPlanWithOptions(request: UpdateRecoveryPlanRequest, runtime: $Util.RuntimeOptions): Promise<UpdateRecoveryPlanResponse> {
-    Util.validateModel(request);
+  /**
+   * Updates site pair information.
+   * 
+   * @param request - UpdateDrSitePairRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDrSitePairResponse
+   */
+  async updateDrSitePairWithOptions(request: $_model.UpdateDrSitePairRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDrSitePairResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.primarySiteName)) {
+      body["PrimarySiteName"] = request.primarySiteName;
+    }
+
+    if (!$dara.isNull(request.secondarySiteName)) {
+      body["SecondarySiteName"] = request.secondarySiteName;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDrSitePair",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDrSitePairResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDrSitePairResponse({}));
+  }
+
+  /**
+   * Updates site pair information.
+   * 
+   * @param request - UpdateDrSitePairRequest
+   * @returns UpdateDrSitePairResponse
+   */
+  async updateDrSitePair(request: $_model.UpdateDrSitePairRequest): Promise<$_model.UpdateDrSitePairResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateDrSitePairWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
+   * 
+   * @param request - UpdateNetworkMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNetworkMappingResponse
+   */
+  async updateNetworkMappingWithOptions(request: $_model.UpdateNetworkMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNetworkMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.drInfrastructureId)) {
+      body["DrInfrastructureId"] = request.drInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.networkMappingId)) {
+      body["NetworkMappingId"] = request.networkMappingId;
+    }
+
+    if (!$dara.isNull(request.primaryNetworkId)) {
+      body["PrimaryNetworkId"] = request.primaryNetworkId;
+    }
+
+    if (!$dara.isNull(request.productInfrastructureId)) {
+      body["ProductInfrastructureId"] = request.productInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.secondaryNetworkId)) {
+      body["SecondaryNetworkId"] = request.secondaryNetworkId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNetworkMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNetworkMappingResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNetworkMappingResponse({}));
+  }
+
+  /**
+   * Updates a network mapping.
+   * 
+   * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
+   * 
+   * @param request - UpdateNetworkMappingRequest
+   * @returns UpdateNetworkMappingResponse
+   */
+  async updateNetworkMapping(request: $_model.UpdateNetworkMappingRequest): Promise<$_model.UpdateNetworkMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNetworkMappingWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the information of a protection group.
+   * 
+   * @param request - UpdateProtectionGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateProtectionGroupResponse
+   */
+  async updateProtectionGroupWithOptions(request: $_model.UpdateProtectionGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateProtectionGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.drStorageSetId)) {
+      body["DrStorageSetId"] = request.drStorageSetId;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.productStorageSetId)) {
+      body["ProductStorageSetId"] = request.productStorageSetId;
+    }
+
+    if (!$dara.isNull(request.replicaBandwidth)) {
+      body["ReplicaBandwidth"] = request.replicaBandwidth;
+    }
+
+    if (!$dara.isNull(request.rpo)) {
+      body["Rpo"] = request.rpo;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateProtectionGroup",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateProtectionGroupResponse>(await this.callApi(params, req, runtime), new $_model.UpdateProtectionGroupResponse({}));
+  }
+
+  /**
+   * Updates the information of a protection group.
+   * 
+   * @param request - UpdateProtectionGroupRequest
+   * @returns UpdateProtectionGroupResponse
+   */
+  async updateProtectionGroup(request: $_model.UpdateProtectionGroupRequest): Promise<$_model.UpdateProtectionGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateProtectionGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the content of a recovery plan.
+   * 
+   * @param request - UpdateRecoveryPlanRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateRecoveryPlanResponse
+   */
+  async updateRecoveryPlanWithOptions(request: $_model.UpdateRecoveryPlanRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateRecoveryPlanResponse> {
+    request.validate();
     let query = { };
-    if (!Util.isUnset(request.content)) {
+    if (!$dara.isNull(request.content)) {
       query["Content"] = request.content;
     }
 
-    if (!Util.isUnset(request.name)) {
+    if (!$dara.isNull(request.name)) {
       query["Name"] = request.name;
     }
 
-    if (!Util.isUnset(request.recoveryPlanId)) {
+    if (!$dara.isNull(request.recoveryPlanId)) {
       query["RecoveryPlanId"] = request.recoveryPlanId;
     }
 
-    let req = new $OpenApi.OpenApiRequest({
+    let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
-    let params = new $OpenApi.Params({
+    let params = new $OpenApiUtil.Params({
       action: "UpdateRecoveryPlan",
       version: "2017-09-25",
       protocol: "HTTPS",
@@ -5498,12 +3155,102 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $tea.cast<UpdateRecoveryPlanResponse>(await this.callApi(params, req, runtime), new UpdateRecoveryPlanResponse({}));
+    return $dara.cast<$_model.UpdateRecoveryPlanResponse>(await this.callApi(params, req, runtime), new $_model.UpdateRecoveryPlanResponse({}));
   }
 
-  async updateRecoveryPlan(request: UpdateRecoveryPlanRequest): Promise<UpdateRecoveryPlanResponse> {
-    let runtime = new $Util.RuntimeOptions({ });
+  /**
+   * Modifies the content of a recovery plan.
+   * 
+   * @param request - UpdateRecoveryPlanRequest
+   * @returns UpdateRecoveryPlanResponse
+   */
+  async updateRecoveryPlan(request: $_model.UpdateRecoveryPlanRequest): Promise<$_model.UpdateRecoveryPlanResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
     return await this.updateRecoveryPlanWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - UpdateSecurityGroupMappingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSecurityGroupMappingResponse
+   */
+  async updateSecurityGroupMappingWithOptions(request: $_model.UpdateSecurityGroupMappingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSecurityGroupMappingResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.autoCreateSecurityGroup)) {
+      body["AutoCreateSecurityGroup"] = request.autoCreateSecurityGroup;
+    }
+
+    if (!$dara.isNull(request.autoSyncRule)) {
+      body["AutoSyncRule"] = request.autoSyncRule;
+    }
+
+    if (!$dara.isNull(request.createSecurityGroupName)) {
+      body["CreateSecurityGroupName"] = request.createSecurityGroupName;
+    }
+
+    if (!$dara.isNull(request.drInfrastructureId)) {
+      body["DrInfrastructureId"] = request.drInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.primarySecurityGroupId)) {
+      body["PrimarySecurityGroupId"] = request.primarySecurityGroupId;
+    }
+
+    if (!$dara.isNull(request.productInfrastructureId)) {
+      body["ProductInfrastructureId"] = request.productInfrastructureId;
+    }
+
+    if (!$dara.isNull(request.secondarySecurityGroupId)) {
+      body["SecondarySecurityGroupId"] = request.secondarySecurityGroupId;
+    }
+
+    if (!$dara.isNull(request.securityGroupMappingId)) {
+      body["SecurityGroupMappingId"] = request.securityGroupMappingId;
+    }
+
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSecurityGroupMapping",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSecurityGroupMappingResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSecurityGroupMappingResponse({}));
+  }
+
+  /**
+   * Updates a security group mapping.
+   * 
+   * @remarks
+   * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * 
+   * @param request - UpdateSecurityGroupMappingRequest
+   * @returns UpdateSecurityGroupMappingResponse
+   */
+  async updateSecurityGroupMapping(request: $_model.UpdateSecurityGroupMappingRequest): Promise<$_model.UpdateSecurityGroupMappingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateSecurityGroupMappingWithOptions(request, runtime);
   }
 
 }

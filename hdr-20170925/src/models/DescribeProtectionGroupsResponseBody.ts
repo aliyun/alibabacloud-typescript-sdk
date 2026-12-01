@@ -1,0 +1,491 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents extends $dara.Model {
+  /**
+   * @remarks
+   * The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.
+   * 
+   * @example
+   * 200
+   */
+  code?: string;
+  /**
+   * @remarks
+   * ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, SET_USER_AKSK
+   * 
+   * @example
+   * ALARM
+   */
+  eventType?: string;
+  /**
+   * @remarks
+   * CRITICAL, WARNING, INFO
+   * 
+   * @example
+   * CRITICAL
+   */
+  level?: string;
+  /**
+   * @remarks
+   * The event detail parameters. The parameters are in JSON string format.
+   * 
+   * @example
+   * {}
+   */
+  param?: string;
+  /**
+   * @remarks
+   * The ID of the associated resource.
+   * 
+   * @example
+   * pg-0000000000001
+   */
+  relationId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      eventType: 'EventType',
+      level: 'Level',
+      param: 'Param',
+      relationId: 'RelationId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      eventType: 'string',
+      level: 'string',
+      param: 'string',
+      relationId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup extends $dara.Model {
+  /**
+   * @remarks
+   * The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has active zone and secondary zone mappings, vSwitch mappings, and security group mappings at the same time. Otherwise, an empty array is returned.
+   */
+  allowActions?: string[];
+  /**
+   * @remarks
+   * The current replication direction. Valid values: FORWARD: forward replication; REVERSED: reverse replication.
+   * 
+   * @example
+   * FORWARD
+   */
+  direction?: string;
+  /**
+   * @remarks
+   * The ID of the storage set at the production site.
+   * 
+   * @example
+   * ss-000000000002
+   */
+  drStorageSetId?: string;
+  /**
+   * @remarks
+   * The name of the storage set at the disaster recovery site.
+   * 
+   * @example
+   * ssCluster2
+   */
+  drStorageSetName?: string;
+  /**
+   * @remarks
+   * The ID of the drill group.
+   * 
+   * @example
+   * dpg-000r5l3n9xnf953359fn
+   */
+  drillGroupId?: string;
+  /**
+   * @remarks
+   * The error code returned when an exception occurs in the protection group. The error code is in the format of an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+   * 
+   * @example
+   * hdr.replicaGroup.ReplicaGroupInInvalidStatus
+   */
+  errorCode?: string;
+  /**
+   * @remarks
+   * The parameters attached to the error code. The parameters are in JSON string format and are used to fill placeholders in the error message.
+   * 
+   * @example
+   * {"replicaGroupId":"pg-0007l1j3pd3vpljjlpv3","status":"invalid"}
+   */
+  errorParams?: string;
+  /**
+   * @remarks
+   * The list of events for the protection group. The events are stored as JSON strings in the database and are deserialized upon output.
+   */
+  events?: DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents[];
+  /**
+   * @remarks
+   * The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.
+   * 
+   * @example
+   * 90
+   */
+  fullSyncProgress?: number;
+  /**
+   * @remarks
+   * The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.
+   * 
+   * @example
+   * 22
+   */
+  fullSyncRemainingTime?: number;
+  /**
+   * @remarks
+   * The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This parameter is returned only when the protection group is in the full replication state.
+   * 
+   * @example
+   * 1680016800
+   */
+  fullSyncStartTime?: number;
+  /**
+   * @remarks
+   * The ID of the protection group.
+   * 
+   * @example
+   * pg-0006k0i2oc2uokiikou2
+   */
+  groupId?: string;
+  /**
+   * @remarks
+   * The actual recovery time objective (RTO) of the most recent failover or failback, in seconds.
+   * 
+   * @example
+   * 180
+   */
+  lastRto?: number;
+  /**
+   * @remarks
+   * The time of the latest recovery point. The value is a UNIX timestamp in seconds (UTC).
+   * 
+   * @example
+   * 1788488333
+   */
+  latestRecoveryPoint?: number;
+  /**
+   * @remarks
+   * The name of the protection group. The name must be 2 to 128 characters in length.
+   * 
+   * @example
+   * PG-hkg-example
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The number of production instances added to the protection group.
+   * 
+   * @example
+   * 1
+   */
+  numberOfEntities?: number;
+  /**
+   * @remarks
+   * The zone ID of the production site.
+   * 
+   * @example
+   * cn-hongkong-d
+   */
+  primaryZoneId?: string;
+  /**
+   * @remarks
+   * The ID of the storage set at the production site.
+   * 
+   * @example
+   * ss-000000000001
+   */
+  productStorageSetId?: string;
+  /**
+   * @remarks
+   * The name of the storage set at the production site.
+   * 
+   * @example
+   * ssCluster1
+   */
+  productStorageSetName?: string;
+  /**
+   * @remarks
+   * The actual current RPO of the protection group, in seconds. The minimum value is 5.
+   * 
+   * @example
+   * 300
+   */
+  realRpo?: number;
+  /**
+   * @remarks
+   * The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
+   * 
+   * @example
+   * 640
+   */
+  replicaBandwidth?: number;
+  /**
+   * @remarks
+   * The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
+   * 
+   * @example
+   * 900
+   */
+  rpo?: number;
+  /**
+   * @remarks
+   * The zone ID of the disaster recovery site.
+   * 
+   * @example
+   * cn-hongkong-c
+   */
+  secondaryZoneId?: string;
+  /**
+   * @remarks
+   * The site pair ID.
+   * 
+   * @example
+   * s-0007l1j3pd3vpljjlpv3
+   */
+  sitePairId?: string;
+  /**
+   * @remarks
+   * The status of the protection group. Valid values: initial: initializing; addingEntities: adding instances; addingEntitiesError: failed to add instances; removingEntities: removing instances; removingEntitiesError: failed to remove instances; enableReplicating: starting replication; enableReplicatingError: failed to start replication; disableReplicating: stopping replication; disableReplicatingError: failed to stop replication; fullReplicating: performing full replication; replicating: performing incremental replication; replicatingError: replication error; failovering: performing failover; failoverError: failover error; failovered: failover completed; committing: confirming failover; commitError: failover confirmation error; committed: failover confirmation completed; reversedRegistering: performing reverse registration (continuous replication only); reversedRegistered: reverse registration completed (continuous replication only); reversedRegisterError: reverse registration error (continuous replication only); reversedFullReplicating: performing reverse full replication; reversedReplicatingError: reverse replication error; reversedReplicating: performing reverse incremental replication; reversedEnableReplicating: starting reverse replication; reversedEnableReplicatingError: failed to start reverse replication; reversedDisableReplicating: stopping reverse replication; reversedDisableReplicatingError: failed to stop reverse replication; failbacking: performing failback; failbacked: failback completed; failbackError: failback failed.
+   * 
+   * @example
+   * initial
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The ID of the task. This parameter is returned when a task is being executed for the protection group. If no task is being executed, this parameter is empty.
+   * 
+   * @example
+   * t-000kyewg2qg82ywwy28g
+   */
+  taskId?: string;
+  /**
+   * @remarks
+   * The total number of target instances created on the disaster recovery side for the protection group.
+   * 
+   * @example
+   * 1
+   */
+  totalTargetInstances?: number;
+  static names(): { [key: string]: string } {
+    return {
+      allowActions: 'AllowActions',
+      direction: 'Direction',
+      drStorageSetId: 'DrStorageSetId',
+      drStorageSetName: 'DrStorageSetName',
+      drillGroupId: 'DrillGroupId',
+      errorCode: 'ErrorCode',
+      errorParams: 'ErrorParams',
+      events: 'Events',
+      fullSyncProgress: 'FullSyncProgress',
+      fullSyncRemainingTime: 'FullSyncRemainingTime',
+      fullSyncStartTime: 'FullSyncStartTime',
+      groupId: 'GroupId',
+      lastRto: 'LastRto',
+      latestRecoveryPoint: 'LatestRecoveryPoint',
+      name: 'Name',
+      numberOfEntities: 'NumberOfEntities',
+      primaryZoneId: 'PrimaryZoneId',
+      productStorageSetId: 'ProductStorageSetId',
+      productStorageSetName: 'ProductStorageSetName',
+      realRpo: 'RealRpo',
+      replicaBandwidth: 'ReplicaBandwidth',
+      rpo: 'Rpo',
+      secondaryZoneId: 'SecondaryZoneId',
+      sitePairId: 'SitePairId',
+      status: 'Status',
+      taskId: 'TaskId',
+      totalTargetInstances: 'TotalTargetInstances',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowActions: { 'type': 'array', 'itemType': 'string' },
+      direction: 'string',
+      drStorageSetId: 'string',
+      drStorageSetName: 'string',
+      drillGroupId: 'string',
+      errorCode: 'string',
+      errorParams: 'string',
+      events: { 'type': 'array', 'itemType': DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents },
+      fullSyncProgress: 'number',
+      fullSyncRemainingTime: 'number',
+      fullSyncStartTime: 'number',
+      groupId: 'string',
+      lastRto: 'number',
+      latestRecoveryPoint: 'number',
+      name: 'string',
+      numberOfEntities: 'number',
+      primaryZoneId: 'string',
+      productStorageSetId: 'string',
+      productStorageSetName: 'string',
+      realRpo: 'number',
+      replicaBandwidth: 'number',
+      rpo: 'number',
+      secondaryZoneId: 'string',
+      sitePairId: 'string',
+      status: 'string',
+      taskId: 'string',
+      totalTargetInstances: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.allowActions)) {
+      $dara.Model.validateArray(this.allowActions);
+    }
+    if(Array.isArray(this.events)) {
+      $dara.Model.validateArray(this.events);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeProtectionGroupsResponseBodyProtectionGroups extends $dara.Model {
+  /**
+   * @remarks
+   * The list of protection groups.
+   */
+  protectionGroup?: DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup[];
+  static names(): { [key: string]: string } {
+    return {
+      protectionGroup: 'ProtectionGroup',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      protectionGroup: { 'type': 'array', 'itemType': DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.protectionGroup)) {
+      $dara.Model.validateArray(this.protectionGroup);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeProtectionGroupsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.
+   * 
+   * @example
+   * 200
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The returned message. A value of successful indicates success. A value of an error description indicates failure.
+   * 
+   * @example
+   * successful
+   */
+  message?: string;
+  /**
+   * @remarks
+   * The current page number for paging query. Default value: 1.
+   * 
+   * @example
+   * 1
+   */
+  pageNumber?: number;
+  /**
+   * @remarks
+   * The number of entries per page for paging query. Default value: 10.
+   * 
+   * @example
+   * 10
+   */
+  pageSize?: number;
+  /**
+   * @remarks
+   * The protection groups.
+   */
+  protectionGroups?: DescribeProtectionGroupsResponseBodyProtectionGroups;
+  /**
+   * @remarks
+   * The ID of the request. The request ID is generated and passed through by the POP gateway for troubleshooting.
+   * 
+   * @example
+   * 01A20C92-85F8-8883-9741-74FFCEA51C9B
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
+   */
+  success?: boolean;
+  /**
+   * @remarks
+   * The total number of records that meet the query conditions.
+   * 
+   * @example
+   * 21
+   */
+  totalCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      message: 'Message',
+      pageNumber: 'PageNumber',
+      pageSize: 'PageSize',
+      protectionGroups: 'ProtectionGroups',
+      requestId: 'RequestId',
+      success: 'Success',
+      totalCount: 'TotalCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      message: 'string',
+      pageNumber: 'number',
+      pageSize: 'number',
+      protectionGroups: DescribeProtectionGroupsResponseBodyProtectionGroups,
+      requestId: 'string',
+      success: 'boolean',
+      totalCount: 'number',
+    };
+  }
+
+  validate() {
+    if(this.protectionGroups && typeof (this.protectionGroups as any).validate === 'function') {
+      (this.protectionGroups as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
