@@ -3198,6 +3198,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an architecture document from the entity portrait.
+   * 
+   * @remarks
+   * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * 
+   * @param request - DeleteEntityPortraitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteEntityPortraitResponse
+   */
+  async deleteEntityPortraitWithOptions(workspace: string, entityType: string, entityId: string, dimension: string, docSlug: string, request: $_model.DeleteEntityPortraitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteEntityPortraitResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteEntityPortrait",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait/${$dara.URL.percentEncode(dimension)}/${$dara.URL.percentEncode(docSlug)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteEntityPortraitResponse>(await this.callApi(params, req, runtime), new $_model.DeleteEntityPortraitResponse({}));
+  }
+
+  /**
+   * Deletes an architecture document from the entity portrait.
+   * 
+   * @remarks
+   * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * 
+   * @param request - DeleteEntityPortraitRequest
+   * @returns DeleteEntityPortraitResponse
+   */
+  async deleteEntityPortrait(workspace: string, entityType: string, entityId: string, dimension: string, docSlug: string, request: $_model.DeleteEntityPortraitRequest): Promise<$_model.DeleteEntityPortraitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteEntityPortraitWithOptions(workspace, entityType, entityId, dimension, docSlug, request, headers, runtime);
+  }
+
+  /**
    * Deletes an EntityStore.
    * 
    * @param request - DeleteEntityStoreRequest
@@ -3748,7 +3793,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes RUM symbol files.
+   * Deletes the RUM symbol files.
    * 
    * @param request - DeleteRumSymbolFilesRequest
    * @param headers - map
@@ -3789,7 +3834,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes RUM symbol files.
+   * Deletes the RUM symbol files.
    * 
    * @param request - DeleteRumSymbolFilesRequest
    * @returns DeleteRumSymbolFilesResponse
@@ -5440,6 +5485,165 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the cognitive profile of an entity.
+   * 
+   * @remarks
+   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+   * 
+   * @param request - GetEntityPortraitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetEntityPortraitResponse
+   */
+  async getEntityPortraitWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetEntityPortraitResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dims)) {
+      query["dims"] = request.dims;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetEntityPortrait",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetEntityPortraitResponse>(await this.callApi(params, req, runtime), new $_model.GetEntityPortraitResponse({}));
+  }
+
+  /**
+   * Retrieves the cognitive profile of an entity.
+   * 
+   * @remarks
+   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+   * 
+   * @param request - GetEntityPortraitRequest
+   * @returns GetEntityPortraitResponse
+   */
+  async getEntityPortrait(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitRequest): Promise<$_model.GetEntityPortraitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the fact graph of an entity portrait.
+   * 
+   * @remarks
+   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * 
+   * @param request - GetEntityPortraitGraphRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetEntityPortraitGraphResponse
+   */
+  async getEntityPortraitGraphWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitGraphRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetEntityPortraitGraphResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dimension)) {
+      query["dimension"] = request.dimension;
+    }
+
+    if (!$dara.isNull(request.factType)) {
+      query["factType"] = request.factType;
+    }
+
+    if (!$dara.isNull(request.limit)) {
+      query["limit"] = request.limit;
+    }
+
+    if (!$dara.isNull(request.q)) {
+      query["q"] = request.q;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetEntityPortraitGraph",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait/graph`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetEntityPortraitGraphResponse>(await this.callApi(params, req, runtime), new $_model.GetEntityPortraitGraphResponse({}));
+  }
+
+  /**
+   * Retrieves the fact graph of an entity portrait.
+   * 
+   * @remarks
+   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * 
+   * @param request - GetEntityPortraitGraphRequest
+   * @returns GetEntityPortraitGraphResponse
+   */
+  async getEntityPortraitGraph(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitGraphRequest): Promise<$_model.GetEntityPortraitGraphResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getEntityPortraitGraphWithOptions(workspace, entityType, entityId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the status of an entity portrait.
+   * 
+   * @remarks
+   * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+   * 
+   * @param request - GetEntityPortraitStatusRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetEntityPortraitStatusResponse
+   */
+  async getEntityPortraitStatusWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitStatusRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetEntityPortraitStatusResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetEntityPortraitStatus",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait/status`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetEntityPortraitStatusResponse>(await this.callApi(params, req, runtime), new $_model.GetEntityPortraitStatusResponse({}));
+  }
+
+  /**
+   * Retrieves the status of an entity portrait.
+   * 
+   * @remarks
+   * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+   * 
+   * @param request - GetEntityPortraitStatusRequest
+   * @returns GetEntityPortraitStatusResponse
+   */
+  async getEntityPortraitStatus(workspace: string, entityType: string, entityId: string, request: $_model.GetEntityPortraitStatusRequest): Promise<$_model.GetEntityPortraitStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getEntityPortraitStatusWithOptions(workspace, entityType, entityId, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the storage information of an EntityStore.
    * 
    * @param request - GetEntityStoreRequest
@@ -6241,7 +6445,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.
+   * Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.
    * 
    * @param request - GetRumSymbolFilesRequest
    * @param headers - map
@@ -6302,7 +6506,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.
+   * Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.
    * 
    * @param request - GetRumSymbolFilesRequest
    * @returns GetRumSymbolFilesResponse
@@ -6314,7 +6518,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the symbolicated stack for RUM.
+   * Retrieves the RUM symbolicated stack.
    * 
    * @param request - GetRumSymbolicStackRequest
    * @param headers - map
@@ -6375,7 +6579,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the symbolicated stack for RUM.
+   * Retrieves the RUM symbolicated stack.
    * 
    * @param request - GetRumSymbolicStackRequest
    * @returns GetRumSymbolicStackResponse
@@ -10021,7 +10225,7 @@ export default class Client extends OpenApi {
    * Queries alert rules.
    * 
    * @remarks
-   * This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+   * This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
    * 
    * @param tmpReq - QueryAlertRulesRequest
    * @param headers - map
@@ -10081,7 +10285,7 @@ export default class Client extends OpenApi {
    * Queries alert rules.
    * 
    * @remarks
-   * This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+   * This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
    * 
    * @param request - QueryAlertRulesRequest
    * @returns QueryAlertRulesResponse
@@ -10090,6 +10294,140 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.queryAlertRulesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries evidence for an entity profile.
+   * 
+   * @remarks
+   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+   * 
+   * @param request - QueryEntityPortraitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns QueryEntityPortraitResponse
+   */
+  async queryEntityPortraitWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.QueryEntityPortraitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.QueryEntityPortraitResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dimension)) {
+      body["dimension"] = request.dimension;
+    }
+
+    if (!$dara.isNull(request.lookbackDays)) {
+      body["lookbackDays"] = request.lookbackDays;
+    }
+
+    if (!$dara.isNull(request.needRawEvidence)) {
+      body["needRawEvidence"] = request.needRawEvidence;
+    }
+
+    if (!$dara.isNull(request.strictTimeFilter)) {
+      body["strictTimeFilter"] = request.strictTimeFilter;
+    }
+
+    if (!$dara.isNull(request.symptom)) {
+      body["symptom"] = request.symptom;
+    }
+
+    if (!$dara.isNull(request.tokenBudget)) {
+      body["tokenBudget"] = request.tokenBudget;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "QueryEntityPortrait",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait/query`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.QueryEntityPortraitResponse>(await this.callApi(params, req, runtime), new $_model.QueryEntityPortraitResponse({}));
+  }
+
+  /**
+   * Queries evidence for an entity profile.
+   * 
+   * @remarks
+   * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+   * 
+   * @param request - QueryEntityPortraitRequest
+   * @returns QueryEntityPortraitResponse
+   */
+  async queryEntityPortrait(workspace: string, entityType: string, entityId: string, request: $_model.QueryEntityPortraitRequest): Promise<$_model.QueryEntityPortraitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+  }
+
+  /**
+   * Performs inference based on an entity portrait.
+   * 
+   * @remarks
+   * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+   * 
+   * @param request - ReflectEntityPortraitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ReflectEntityPortraitResponse
+   */
+  async reflectEntityPortraitWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.ReflectEntityPortraitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ReflectEntityPortraitResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dimension)) {
+      body["dimension"] = request.dimension;
+    }
+
+    if (!$dara.isNull(request.maxTokens)) {
+      body["maxTokens"] = request.maxTokens;
+    }
+
+    if (!$dara.isNull(request.question)) {
+      body["question"] = request.question;
+    }
+
+    if (!$dara.isNull(request.responseSchema)) {
+      body["responseSchema"] = request.responseSchema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ReflectEntityPortrait",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait/reflect`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ReflectEntityPortraitResponse>(await this.callApi(params, req, runtime), new $_model.ReflectEntityPortraitResponse({}));
+  }
+
+  /**
+   * Performs inference based on an entity portrait.
+   * 
+   * @remarks
+   * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+   * 
+   * @param request - ReflectEntityPortraitRequest
+   * @returns ReflectEntityPortraitResponse
+   */
+  async reflectEntityPortrait(workspace: string, entityType: string, entityId: string, request: $_model.ReflectEntityPortraitRequest): Promise<$_model.ReflectEntityPortraitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.reflectEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
   }
 
   /**
@@ -12410,6 +12748,85 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.viewOncallScheduleWithOptions(oncallScheduleId, request, headers, runtime);
+  }
+
+  /**
+   * Writes entity profile materials.
+   * 
+   * @remarks
+   * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+   * 
+   * @param request - WriteEntityPortraitRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns WriteEntityPortraitResponse
+   */
+  async writeEntityPortraitWithOptions(workspace: string, entityType: string, entityId: string, request: $_model.WriteEntityPortraitRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.WriteEntityPortraitResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.content)) {
+      body["content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.dimension)) {
+      body["dimension"] = request.dimension;
+    }
+
+    if (!$dara.isNull(request.docSlug)) {
+      body["docSlug"] = request.docSlug;
+    }
+
+    if (!$dara.isNull(request.kind)) {
+      body["kind"] = request.kind;
+    }
+
+    if (!$dara.isNull(request.occurredAt)) {
+      body["occurredAt"] = request.occurredAt;
+    }
+
+    if (!$dara.isNull(request.source)) {
+      body["source"] = request.source;
+    }
+
+    if (!$dara.isNull(request.syncIngest)) {
+      body["syncIngest"] = request.syncIngest;
+    }
+
+    if (!$dara.isNull(request.title)) {
+      body["title"] = request.title;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "WriteEntityPortrait",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/v1/workspaces/${$dara.URL.percentEncode(workspace)}/entities/${$dara.URL.percentEncode(entityType)}/${$dara.URL.percentEncode(entityId)}/portrait`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.WriteEntityPortraitResponse>(await this.callApi(params, req, runtime), new $_model.WriteEntityPortraitResponse({}));
+  }
+
+  /**
+   * Writes entity profile materials.
+   * 
+   * @remarks
+   * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+   * 
+   * @param request - WriteEntityPortraitRequest
+   * @returns WriteEntityPortraitResponse
+   */
+  async writeEntityPortrait(workspace: string, entityType: string, entityId: string, request: $_model.WriteEntityPortraitRequest): Promise<$_model.WriteEntityPortraitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.writeEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
   }
 
 }

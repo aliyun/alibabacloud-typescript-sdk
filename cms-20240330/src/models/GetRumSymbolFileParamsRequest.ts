@@ -13,7 +13,7 @@ export class GetRumSymbolFileParamsRequest extends $dara.Model {
   debugId?: string;
   /**
    * @remarks
-   * The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to apply for upload signature parameters. The value dimension differs from the artifactType filter parameter in the GetRumSymbolFiles query operation. Specifically, dsym (.dSYM.zip) is classified as artifactType=dsym during queries. symbol-zip (.zip) files are directly uploaded and archived with their original file names, and the current query operation does not support filtering by zip for artifactType.
+   * The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to request upload signature parameters. Its valid values differ from those of the artifactType filter parameter in the GetRumSymbolFiles operation. For example, dsym (.dSYM.zip) is classified as artifactType=dsym in queries, and symbol-zip (.zip) is directly uploaded and archived by its original file name. The current query operation does not support filtering by zip for artifactType.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class GetRumSymbolFileParamsRequest extends $dara.Model {
   fileKind?: string;
   /**
    * @remarks
-   * The name of the symbol file to upload. The file extension must match the fileKind.
+   * The name of the symbol file to be uploaded. The file name extension must match the fileKind.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class GetRumSymbolFileParamsRequest extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The version number of the application.
+   * The application version.
    * 
    * This parameter is required.
    * 

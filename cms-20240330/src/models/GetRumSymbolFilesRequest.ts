@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRumSymbolFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and differs from the fileKind dimension in the upload API GetRumSymbolFileParams: uploading dsym (.dSYM.zip) corresponds to artifactType=dsym; standard symbol-zip (.zip) is not currently supported for filtering by artifactType.
+   * The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).
    * 
    * @example
    * txt
@@ -21,7 +21,7 @@ export class GetRumSymbolFilesRequest extends $dara.Model {
   keywords?: string[];
   /**
    * @remarks
-   * The paging token. To query the next page, specify the nextToken value returned in the previous response. The example is for illustration purposes only and cannot be used for actual queries.
+   * The paged query token. When paging to the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.
    * 
    * @example
    * next

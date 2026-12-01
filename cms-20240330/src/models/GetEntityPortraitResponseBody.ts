@@ -1,0 +1,283 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.Model {
+  /**
+   * @remarks
+   * The original architecture text at the time of writing.
+   * 
+   * @example
+   * The node pool uses pay-as-you-go elastic nodes
+   */
+  content?: string;
+  /**
+   * @remarks
+   * The stable name of the architecture document within the dimension.
+   * 
+   * @example
+   * vpc-plan
+   */
+  docSlug?: string;
+  /**
+   * @remarks
+   * The source of the architecture document. This is null if no source is provided.
+   * 
+   * @example
+   * gitops
+   * 
+   * **if can be null:**
+   * true
+   */
+  source?: string;
+  /**
+   * @remarks
+   * The title of the architecture document. This is null if no title is provided.
+   * 
+   * @example
+   * Production cluster VPC planning
+   * 
+   * **if can be null:**
+   * true
+   */
+  title?: string;
+  static names(): { [key: string]: string } {
+    return {
+      content: 'content',
+      docSlug: 'docSlug',
+      source: 'source',
+      title: 'title',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      content: 'string',
+      docSlug: 'string',
+      source: 'string',
+      title: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetEntityPortraitResponseBodySections extends $dara.Model {
+  /**
+   * @remarks
+   * The main text of the profile, which is the same text as the context.
+   * 
+   * @example
+   * The node pool uses pay-as-you-go elastic nodes
+   */
+  content?: string;
+  /**
+   * @remarks
+   * The profile context after extraction and summarization. This is an empty string if the summary has not been generated.
+   * 
+   * @example
+   * The node pool uses pay-as-you-go elastic nodes
+   */
+  context?: string;
+  /**
+   * @remarks
+   * The dimension identifier.
+   * 
+   * @example
+   * infrastructure
+   */
+  dimension?: string;
+  /**
+   * @remarks
+   * The extraction progress. Valid values:
+   * - none: No original architecture text is available.
+   * - pending: The original text is saved, but fact extraction is not complete.
+   * - extracting: Facts are extracted, but the summary is not up to date.
+   * - ready: The summary is up to date.
+   * - failed: The most recent summary refresh failed.
+   * 
+   * @example
+   * ready
+   */
+  extractionStatus?: string;
+  /**
+   * @remarks
+   * Indicates whether the profile is stale.
+   * 
+   * @example
+   * false
+   */
+  isStale?: boolean;
+  /**
+   * @remarks
+   * The time of the most recent refresh. This is null if the profile has not been refreshed.
+   * 
+   * @example
+   * 2026-12-01T06:00:00Z
+   * 
+   * **if can be null:**
+   * true
+   */
+  lastRefreshedAt?: string;
+  /**
+   * @remarks
+   * The dimension name.
+   * 
+   * @example
+   * Infrastructure and runtime foundation
+   */
+  name?: string;
+  /**
+   * @remarks
+   * Indicates whether the profile refresh is paused.
+   * 
+   * @example
+   * false
+   */
+  refreshPaused?: boolean;
+  /**
+   * @remarks
+   * The original architecture texts written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+   * 
+   * @example
+   * [{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}]
+   */
+  sourceDocuments?: GetEntityPortraitResponseBodySectionsSourceDocuments[];
+  /**
+   * @remarks
+   * The structured output. This is null if no structured results are available.
+   * 
+   * @example
+   * {"nodePool":"spot"}
+   * 
+   * **if can be null:**
+   * true
+   */
+  structuredOutput?: { [key: string]: any };
+  /**
+   * @remarks
+   * The updates that have not been consolidated into the profile.
+   * 
+   * @example
+   * ["新增一条节点池说明"]
+   */
+  unconsolidatedUpdates?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      content: 'content',
+      context: 'context',
+      dimension: 'dimension',
+      extractionStatus: 'extractionStatus',
+      isStale: 'isStale',
+      lastRefreshedAt: 'lastRefreshedAt',
+      name: 'name',
+      refreshPaused: 'refreshPaused',
+      sourceDocuments: 'sourceDocuments',
+      structuredOutput: 'structuredOutput',
+      unconsolidatedUpdates: 'unconsolidatedUpdates',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      content: 'string',
+      context: 'string',
+      dimension: 'string',
+      extractionStatus: 'string',
+      isStale: 'boolean',
+      lastRefreshedAt: 'string',
+      name: 'string',
+      refreshPaused: 'boolean',
+      sourceDocuments: { 'type': 'array', 'itemType': GetEntityPortraitResponseBodySectionsSourceDocuments },
+      structuredOutput: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      unconsolidatedUpdates: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.sourceDocuments)) {
+      $dara.Model.validateArray(this.sourceDocuments);
+    }
+    if(this.structuredOutput) {
+      $dara.Model.validateMap(this.structuredOutput);
+    }
+    if(Array.isArray(this.unconsolidatedUpdates)) {
+      $dara.Model.validateArray(this.unconsolidatedUpdates);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetEntityPortraitResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The entity identifier.
+   * 
+   * @example
+   * c1a2b3c4d5e6f7890
+   */
+  entityId?: string;
+  /**
+   * @remarks
+   * The entity type.
+   * 
+   * @example
+   * acs.ack.cluster
+   */
+  entityType?: string;
+  /**
+   * @remarks
+   * The profile sections returned by cognitive dimension. Each section contains the original architecture text, extraction progress, and summary context. Inspection texts are not included here and can be obtained by querying evidence or reasoning.
+   * 
+   * @example
+   * [{"dimension":"infrastructure","name":"基础设施与运行底座","content":"节点池使用按量付费弹性节点。","context":"节点池使用按量付费弹性节点。","sourceDocuments":[{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}],"extractionStatus":"ready","structuredOutput":{"nodePool":"spot"},"isStale":false,"refreshPaused":false,"lastRefreshedAt":"2026-12-01T06:00:00Z","unconsolidatedUpdates":[]}]
+   */
+  sections?: GetEntityPortraitResponseBodySections[];
+  /**
+   * @remarks
+   * The workspace.
+   * 
+   * @example
+   * prod-cn-beijing
+   */
+  workspace?: string;
+  static names(): { [key: string]: string } {
+    return {
+      entityId: 'entityId',
+      entityType: 'entityType',
+      sections: 'sections',
+      workspace: 'workspace',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      entityId: 'string',
+      entityType: 'string',
+      sections: { 'type': 'array', 'itemType': GetEntityPortraitResponseBodySections },
+      workspace: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.sections)) {
+      $dara.Model.validateArray(this.sections);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

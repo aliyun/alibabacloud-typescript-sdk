@@ -37,7 +37,7 @@ export class GetRumSymbolFilesResponseBodyFiles extends $dara.Model {
   matchedKeywords?: string[];
   /**
    * @remarks
-   * The platform type to which the file belongs.
+   * The platform type to which the symbol file belongs.
    * 
    * @example
    * web
@@ -53,7 +53,7 @@ export class GetRumSymbolFilesResponseBodyFiles extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The source of the symbol file. This query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for internal system symbols of the platform.
+   * The source of the symbol file. The current query API only returns symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.
    * 
    * @example
    * user
@@ -61,7 +61,7 @@ export class GetRumSymbolFilesResponseBodyFiles extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The timestamp of the last time the file was updated, in milliseconds.
+   * The timestamp when the file was last updated, in milliseconds.
    * 
    * @example
    * 1778806923000
@@ -141,7 +141,7 @@ export class GetRumSymbolFilesResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The pagination token for the next page. The example is for illustration purposes only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.
+   * The token for querying the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.
    * 
    * @example
    * next

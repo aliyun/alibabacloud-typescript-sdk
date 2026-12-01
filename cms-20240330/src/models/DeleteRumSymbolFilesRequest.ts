@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteRumSymbolFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of object paths of the symbol files to delete. This parameter is required and cannot be an empty array. Set the value to the artifactPath returned by GetRumSymbolFiles. Up to 1,000 paths are supported per call. Only user-uploaded symbol files under the current application can be deleted. System symbol files cannot be deleted.
+   * The list of object paths of the symbol files to be deleted. This parameter is required and cannot be an empty array. Set the value to the artifactPath returned by GetRumSymbolFiles. A maximum of 1,000 paths are supported per call. Only user-uploaded symbol files under the current application can be deleted. System symbol files cannot be deleted.
    * 
    * This parameter is required.
    * 
