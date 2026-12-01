@@ -6,7 +6,7 @@ import { RecipeResourceView } from "./RecipeResourceView";
 export class RecipeEvalDetailView extends $dara.Model {
   /**
    * @remarks
-   * The startup command for the evaluation.
+   * The startup command for evaluation.
    * 
    * @example
    * python -m verl.trainer.main_ppo val_only=true
@@ -14,7 +14,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   command?: string;
   /**
    * @remarks
-   * The ID of the evaluation child table row, which is always the specifically parsed row.
+   * The ID of the evaluation child table row, which always represents a specifically parsed row.
    * 
    * @example
    * 3001
@@ -22,7 +22,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   detailId?: number;
   /**
    * @remarks
-   * The template environment variables of the evaluation child table. The data type is map<string,string>. The values are fully echoed without masking. Therefore, credentials must not be stored in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.
+   * The template environment variables of the evaluation child table. The data type is map<string,string>. The values are fully returned without masking. Therefore, do not store credentials in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.
    * 
    * @example
    * {"PYTHONPATH":"/opt/eval/verl"}
@@ -38,7 +38,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * Indicates whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first checks the default of the current workspace and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.
+   * Specifies whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first queries the default of the current workspace, and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.
    * 
    * @example
    * false
@@ -54,7 +54,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The framework default parameter layer, which echoes the original JSON object.
+   * The default parameter layer of the framework, which returns the original JSON object.
    * 
    * @example
    * {"data.val_files":["/mnt/input/gsm8k/test.parquet"]}
@@ -62,7 +62,7 @@ export class RecipeEvalDetailView extends $dara.Model {
   paramsJson?: { [key: string]: any };
   /**
    * @remarks
-   * The configuration renderer. Valid values: hydra.
+   * The configuration renderer. Valid value: hydra.
    * 
    * @example
    * hydra

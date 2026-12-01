@@ -14,7 +14,7 @@ export class RLProgressStages extends $dara.Model {
   currentIndex?: number;
   /**
    * @remarks
-   * The disagg, colocate, or empty string.
+   * The disagg, colocate, or empty string mode.
    * 
    * @example
    * colocate
@@ -30,7 +30,7 @@ export class RLProgressStages extends $dara.Model {
   stages?: RLProgressStage[];
   /**
    * @remarks
-   * Indicates whether the stage pipeline for this step is completed.
+   * Indicates whether the stage pipeline for the current step is completed.
    * 
    * @example
    * false

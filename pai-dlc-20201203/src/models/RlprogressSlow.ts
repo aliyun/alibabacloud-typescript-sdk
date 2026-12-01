@@ -22,7 +22,7 @@ export class RLProgressSlow extends $dara.Model {
   elapsed?: number;
   /**
    * @remarks
-   * The log timestamp of the slowest entry in UNIX seconds.
+   * The log time of the slowest entry in UNIX seconds.
    * 
    * @example
    * 1787474487

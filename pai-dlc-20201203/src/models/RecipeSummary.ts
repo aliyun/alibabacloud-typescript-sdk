@@ -13,7 +13,7 @@ export class RecipeSummary extends $dara.Model {
   algorithmLabel?: string[];
   /**
    * @remarks
-   * The user ID of the creator. This field is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.
+   * The ID of the creator. This ID is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.
    * 
    * @example
    * 123456789
@@ -37,7 +37,7 @@ export class RecipeSummary extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The modification time in UTC RFC 3339 format.
+   * The update time in UTC RFC 3339 format.
    * 
    * @example
    * 2026-09-08T09:30:00Z
@@ -45,7 +45,7 @@ export class RecipeSummary extends $dara.Model {
   gmtModifyTime?: string;
   /**
    * @remarks
-   * The default recipe indicator for the model. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other records with empty workspaces are not exposed simply because they have the default indicator.
+   * The default recipe indicator. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other empty workspace records are not made public due to the default flag.
    * 
    * @example
    * false
@@ -69,7 +69,7 @@ export class RecipeSummary extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The owner type derived from the source. A value of preset maps to platform, and custom maps to user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to expose the record.
+   * The owner type derived from the source. Valid values: platform and user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to make the record public.
    * 
    * @example
    * user
@@ -85,7 +85,7 @@ export class RecipeSummary extends $dara.Model {
   recipeId?: string;
   /**
    * @remarks
-   * The list of recipe types. Valid values: train and eval. A value of ["train"] indicates training, ["eval"] indicates independent evaluation, and ["train","eval"] indicates both.
+   * The list of recipe types. Valid values: train and eval. ["train"] indicates training, ["eval"] indicates independent evaluation, and ["train","eval"] indicates both.
    * 
    * @example
    * ["train"]
@@ -93,7 +93,7 @@ export class RecipeSummary extends $dara.Model {
   recipeType?: string[];
   /**
    * @remarks
-   * The source of the recipe. Valid values: preset (platform preset) and custom (user-created).
+   * The source. Valid values: preset (platform preset) and custom (user-created).
    * 
    * @example
    * custom
@@ -101,7 +101,7 @@ export class RecipeSummary extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The persistent workspace to which the recipe belongs. Returns the actual workspace ID for custom recipes and an empty string for public official preset recipes. A public official preset recipe must simultaneously meet the following conditions: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other records with empty workspaces are not exposed. Access to official items requires the RAM permissions of the current request workspace.
+   * The persistent workspace. For custom recipes, the actual workspace ID is returned. For public official preset recipes, an empty string is returned. Public official preset recipes must meet the following conditions simultaneously: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other empty workspace records are not made public. When accessing official items, the RAM permissions of the current request workspace are used.
    * 
    * @example
    * ws-20210126170216-mtl37ge7gkvdz

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag key of the resource. The key can be up to 128 characters in length, cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * key
@@ -55,7 +55,7 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource IDs. Up to 50 items are supported.
+   * The resource IDs. You can specify up to 50 resource IDs.
    * 
    * This parameter is required.
    */
@@ -73,7 +73,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags to add. Up to 20 items are supported.
+   * The tags to be added. You can specify up to 20 tags.
    */
   tag?: TagResourcesRequestTag[];
   static names(): { [key: string]: string } {

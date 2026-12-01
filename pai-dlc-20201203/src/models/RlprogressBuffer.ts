@@ -46,7 +46,7 @@ export class RLProgressBuffer extends $dara.Model {
   finished?: number;
   /**
    * @remarks
-   * The completion percentage of the finished count relative to the target count, up to 100%. This value is provided when the target count is greater than 0. This value is not equivalent to the proportion of currently available samples indicated by the ready count.
+   * The completion percentage of the finished count relative to the target count, up to 100%. Provided when the target count is greater than 0. This value does not represent the proportion of currently available samples indicated by the ready count.
    * 
    * @example
    * 100
@@ -78,7 +78,7 @@ export class RLProgressBuffer extends $dara.Model {
   trainBatchSize?: number;
   /**
    * @remarks
-   * Indicates whether the consumed count is greater than 0, which means that batches have been fetched and the trainer is updating.
+   * The training indicator. A consumed count greater than 0 indicates that batches have been retrieved and the trainer is updating.
    * 
    * @example
    * true

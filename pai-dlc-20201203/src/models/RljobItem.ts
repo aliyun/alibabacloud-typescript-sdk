@@ -31,7 +31,7 @@ export class RLJobItem extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The end time in the UTC RFC 3339 format. This is consistent with the DLC GetJob operation. The job end time is used first. If the job end time is missing, the stop time is used. If both are missing, this field is not returned. The same value rule applies to sorting.
+   * The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.
    * 
    * @example
    * 2026-09-08T09:30:00Z
@@ -39,7 +39,7 @@ export class RLJobItem extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The start time in UTC RFC 3339 format.
+   * The execution start time in UTC RFC 3339 format.
    * 
    * @example
    * 2026-09-08T07:05:00Z
@@ -63,7 +63,7 @@ export class RLJobItem extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The model names and in-container paths associated with the job.
+   * The model names and container paths associated with the job.
    */
   models?: RLJobModelConfig[];
   /**
@@ -108,7 +108,7 @@ export class RLJobItem extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus. Examples include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
+   * The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
    * 
    * @example
    * Evaluating
@@ -124,7 +124,7 @@ export class RLJobItem extends $dara.Model {
   trainerMode?: string;
   /**
    * @remarks
-   * The ID of the user who submitted the job. This has the same meaning as UserId in DLC.
+   * The ID of the user who submitted the job. This is consistent with the UserId in DLC.
    * 
    * @example
    * 123456789

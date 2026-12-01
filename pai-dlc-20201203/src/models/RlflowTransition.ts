@@ -6,7 +6,7 @@ import { RLFlowSlowestItem } from "./RlflowSlowestItem";
 export class RLFlowTransition extends $dara.Model {
   /**
    * @remarks
-   * The average duration in seconds.
+   * The average execution duration in seconds.
    * 
    * @example
    * 1.9
@@ -22,7 +22,7 @@ export class RLFlowTransition extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.
+   * The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.
    * 
    * @example
    * traj
@@ -30,15 +30,15 @@ export class RLFlowTransition extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The Chinese name of the phase.
+   * The Chinese name of the stage.
    * 
    * @example
-   * 生成轨迹
+   * Trajectory generation
    */
   label?: string;
   /**
    * @remarks
-   * The maximum duration in seconds.
+   * The maximum execution duration in seconds.
    * 
    * @example
    * 9.2
@@ -46,7 +46,7 @@ export class RLFlowTransition extends $dara.Model {
   max?: number;
   /**
    * @remarks
-   * The P50 duration in seconds.
+   * The P50 execution duration in seconds.
    * 
    * @example
    * 0.8
@@ -54,7 +54,7 @@ export class RLFlowTransition extends $dara.Model {
   p50?: number;
   /**
    * @remarks
-   * The P90 duration in seconds.
+   * The P90 execution duration in seconds.
    * 
    * @example
    * 5.9
@@ -62,7 +62,7 @@ export class RLFlowTransition extends $dara.Model {
   p90?: number;
   /**
    * @remarks
-   * The P99 duration in seconds.
+   * The P99 execution duration in seconds.
    * 
    * @example
    * 8.6
@@ -70,7 +70,7 @@ export class RLFlowTransition extends $dara.Model {
   p99?: number;
   /**
    * @remarks
-   * The slowest 5 trajectories.
+   * The top 5 slowest trajectories.
    * 
    * @example
    * [{"PromptUid":"321fa56f-e1e5-4eb3-8047-db7a230c9a75","SampleIndex":"2","Sec":9.2}]

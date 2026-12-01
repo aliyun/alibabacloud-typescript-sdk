@@ -35,7 +35,7 @@ export class CredentialRole extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The role type. Valid values: service and user.
+   * The role type. Valid values: service, user.
    * 
    * @example
    * service

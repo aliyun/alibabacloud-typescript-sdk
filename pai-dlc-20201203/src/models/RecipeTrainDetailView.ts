@@ -6,7 +6,7 @@ import { RecipeResourceView } from "./RecipeResourceView";
 export class RecipeTrainDetailView extends $dara.Model {
   /**
    * @remarks
-   * The training start command.
+   * The training startup command.
    * 
    * @example
    * python -m verl.trainer.main_ppo
@@ -14,7 +14,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   command?: string;
   /**
    * @remarks
-   * The ID of the training detail row, which is always the specifically resolved row.
+   * The ID of the training child table row, which is always the specifically parsed row.
    * 
    * @example
    * 2001
@@ -22,7 +22,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   detailId?: number;
   /**
    * @remarks
-   * The template environment variables of the training detail table, in map<string,string> format. Values are fully echoed without desensitization, so credentials must not be stored in the template. An empty value indicates that the template does not set environment variables. When creating a job, it is merged with the requested Envs by key, and the requested values take precedence for identical keys.
+   * The template environment variables of the training child table, in map<string,string> format. The values are fully echoed without masking, so credentials must not be stored in the template. An empty value indicates that the template does not set environment variables. When a job is created, these variables are merged with the requested Envs by key, and the requested values take precedence for identical keys.
    * 
    * @example
    * {"PYTHONPATH":"/workspace/verl"}
@@ -38,7 +38,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The inference-side rollout image with a fixed digest. It is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide an inference-side image.
+   * The inference-side rollout image with a fixed digest. This image is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide an inference-side image.
    * 
    * @example
    * registry.example.com/rls/sglang@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -46,7 +46,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   inferenceImage?: string;
   /**
    * @remarks
-   * The default parameter layer of the inference-side framework, which echoes the original JSON object. It participates in merging and overrides TrainingParamsJson only when TrainerMode is set to SeparateAsync. In other modes, it is echoed but does not take effect.
+   * The default parameter layer of the inference-side framework, which echoes the original JSON object. This layer participates in merging and overrides TrainingParamsJson only when TrainerMode is set to SeparateAsync. In other modes, it is echoed but does not take effect.
    * 
    * @example
    * {"actor_rollout_ref.rollout.name":"sglang","trainer.disaggregated.enable":true}
@@ -54,12 +54,12 @@ export class RecipeTrainDetailView extends $dara.Model {
   inferenceParamsJson?: { [key: string]: any };
   /**
    * @remarks
-   * The resolved inference-side resource pool of the inference type. It is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide inference-side resources.
+   * The parsed inference-side resource pool of the inference type. This pool is consumed by created jobs only when TrainerMode is set to SeparateAsync. An empty value indicates that the template does not provide inference-side resources.
    */
   inferenceResource?: RecipeResourceView;
   /**
    * @remarks
-   * Specifies whether the detail table is explicitly published by the platform as a shared default training detail table. The resolution first checks the default of the current workspace, and then falls back to the public default published by official presets. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as public defaults. Inheritance still requires RAM permissions for the current operating workspace.
+   * Specifies whether the training child table is explicitly published by the platform as a shared default. The parsing process first checks the default of the current workspace, and then falls back to the public default published by official presets. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as public defaults. Inheritance still requires RAM permissions for the current workspace.
    * 
    * @example
    * false
@@ -67,7 +67,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   isDefaultDetail?: boolean;
   /**
    * @remarks
-   * The name of the model to which the detail table belongs.
+   * The name of the model to which the child table belongs.
    * 
    * @example
    * qwen
@@ -75,7 +75,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The configuration renderer. Valid values: hydra.
+   * The configuration renderer. Valid value: hydra.
    * 
    * @example
    * hydra
@@ -83,7 +83,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   renderer?: string;
   /**
    * @remarks
-   * The estimated runtime in minutes. A value of 0 indicates that the template does not specify a duration, and the job does not have a runtime limit.
+   * The estimated runtime in minutes. A value of 0 indicates that the template does not specify a runtime, and no upper limit is set for the job runtime.
    * 
    * @example
    * 120
@@ -99,7 +99,7 @@ export class RecipeTrainDetailView extends $dara.Model {
   saveIntervalStepsDefault?: number;
   /**
    * @remarks
-   * The resolved training-side resource pool.
+   * The parsed training-side resource pool.
    */
   trainResource?: RecipeResourceView;
   /**

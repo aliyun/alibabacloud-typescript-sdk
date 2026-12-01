@@ -14,7 +14,7 @@ import { StatusTransitionItem } from "./StatusTransitionItem";
 export class JobItemCodeSource extends $dara.Model {
   /**
    * @remarks
-   * The code repository branch.
+   * The branch of the code repository.
    * 
    * @example
    * master
@@ -22,7 +22,7 @@ export class JobItemCodeSource extends $dara.Model {
   branch?: string;
   /**
    * @remarks
-   * The code source configuration ID.
+   * The ID of the code source configuration.
    * 
    * @example
    * code-20210111103721-********
@@ -30,7 +30,7 @@ export class JobItemCodeSource extends $dara.Model {
   codeSourceId?: string;
   /**
    * @remarks
-   * The commit ID of the code repository used by this job.
+   * The commit ID of the code repository used by the job.
    * 
    * @example
    * 44da109b59f8596152987eaa8f3b2487bb******
@@ -74,7 +74,7 @@ export class JobItemCodeSource extends $dara.Model {
 export class JobItemDataSources extends $dara.Model {
   /**
    * @remarks
-   * The datasource config ID.
+   * The ID of the datasource config.
    * 
    * @example
    * data-20210114104214-********
@@ -202,7 +202,7 @@ export class JobItem extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The code source configuration used by this job.
+   * The code source configuration used by the job.
    */
   codeSource?: JobItemCodeSource;
   /**
@@ -212,7 +212,7 @@ export class JobItem extends $dara.Model {
   credentialConfig?: CredentialConfig;
   /**
    * @remarks
-   * The list of all datasource configs used by this job.
+   * The list of all datasource configs used by the job.
    */
   dataSources?: JobItemDataSources[];
   /**
@@ -225,7 +225,7 @@ export class JobItem extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The job duration in seconds.
+   * The runtime of the job, in seconds.
    * 
    * @example
    * 243
@@ -233,12 +233,12 @@ export class JobItem extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The elastic job parameters.
+   * The parameters for the elastic job.
    */
   elasticSpec?: JobElasticSpec;
   /**
    * @remarks
-   * Specifies whether the preemptible job is enabled.
+   * Specifies whether the preemptible job feature is enabled.
    * 
    * @example
    * false
@@ -254,7 +254,7 @@ export class JobItem extends $dara.Model {
   enabledDebugger?: boolean;
   /**
    * @remarks
-   * The environment variables injected during job execution.
+   * The environment variables injected when the job runs.
    * 
    * @example
    * {"ENABLE_DEBUG_MODE":"true"}
@@ -262,7 +262,7 @@ export class JobItem extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * The job creation time in UTC format.
+   * The time when the job was created, in UTC format.
    * 
    * @example
    * 2025-04-16T07:25:34Z
@@ -270,7 +270,7 @@ export class JobItem extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The job failure time in UTC.
+   * The time when the job failed (UTC).
    * 
    * @example
    * null
@@ -278,7 +278,7 @@ export class JobItem extends $dara.Model {
   gmtFailedTime?: string;
   /**
    * @remarks
-   * The job end time in UTC.
+   * The time when the job was completed (UTC).
    * 
    * @example
    * 2025-04-16T07:28:20Z
@@ -286,7 +286,7 @@ export class JobItem extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The job modification time in UTC.
+   * The time when the job was modified (UTC).
    * 
    * @example
    * 2025-04-16T07:28:22Z
@@ -294,7 +294,7 @@ export class JobItem extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * The job start time in UTC.
+   * The time when the job started running, in UTC format.
    * 
    * @example
    * 2025-04-16T07:26:41Z
@@ -302,7 +302,7 @@ export class JobItem extends $dara.Model {
   gmtRunningTime?: string;
   /**
    * @remarks
-   * The job stop time in UTC.
+   * The time when the job was stopped (UTC).
    * 
    * @example
    * null
@@ -310,7 +310,7 @@ export class JobItem extends $dara.Model {
   gmtStoppedTime?: string;
   /**
    * @remarks
-   * The job submission time in UTC.
+   * The time when the job was submitted, in UTC format.
    * 
    * @example
    * 2025-04-16T07:26:14Z
@@ -318,7 +318,7 @@ export class JobItem extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The job success time in UTC.
+   * The time when the job was successfully completed, in UTC format.
    * 
    * @example
    * 2025-04-16T07:28:20Z
@@ -342,7 +342,7 @@ export class JobItem extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The maximum job running time.
+   * The maximum runtime of the job.
    * 
    * @example
    * 0
@@ -350,12 +350,12 @@ export class JobItem extends $dara.Model {
   jobMaxRunningTimeMinutes?: number;
   /**
    * @remarks
-   * The list of replica running statuses for each task role.
+   * The running statuses of replicas for each job role.
    */
   jobReplicaStatuses?: JobReplicaStatus[];
   /**
    * @remarks
-   * The node configuration during job execution.
+   * The node configurations when the job runs.
    */
   jobSpecs?: JobSpec[];
   /**
@@ -394,7 +394,7 @@ export class JobItem extends $dara.Model {
   pods?: PodItem[];
   /**
    * @remarks
-   * The job priority.
+   * The priority of the job.
    * 
    * @example
    * 1
@@ -402,7 +402,7 @@ export class JobItem extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The reason code for the current job status. Valid values:
+   * The reason code for the current status of the job. Valid values:
    * - InvalidParameter
    * - JobSucceeded
    * - JobStoppedByUser
@@ -413,7 +413,7 @@ export class JobItem extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The detailed description of the reason for the current job status.
+   * The detailed description of the reason for the current status of the job.
    * 
    * @example
    * Job is stopped by user.
@@ -469,7 +469,7 @@ export class JobItem extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The name of the resource.
+   * The name of the resource quota.
    * 
    * @example
    * test
@@ -477,7 +477,7 @@ export class JobItem extends $dara.Model {
   resourceQuotaName?: string;
   /**
    * @remarks
-   * The resource type, such as ECS, Lingjun, or ACS.
+   * The type of the resource. Valid values include ECS, Lingjun, and ACS.
    * 
    * @example
    * ECS
@@ -485,7 +485,7 @@ export class JobItem extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The number of times the job is restarted.
+   * The number of times the job has been restarted.
    * 
    * @example
    * 1
@@ -493,7 +493,7 @@ export class JobItem extends $dara.Model {
   restartTimes?: string;
   /**
    * @remarks
-   * The number of retries configured for the node.
+   * The configured number of retries for the job.
    * 
    * @example
    * 0
@@ -501,7 +501,7 @@ export class JobItem extends $dara.Model {
   retryCount?: number;
   /**
    * @remarks
-   * The scheduling strategy of the node.
+   * The scheduling strategy of the job.
    * 
    * @example
    * Auto
@@ -529,7 +529,7 @@ export class JobItem extends $dara.Model {
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The substatus of the job, such as the preemptible retry status.
+   * The substatus of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting
@@ -537,7 +537,7 @@ export class JobItem extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The system environment variable configuration.
+   * The system environment variables.
    * 
    * @example
    * {"ENABLE_DEBUG_MODE":"true"}
@@ -545,7 +545,7 @@ export class JobItem extends $dara.Model {
   systemEnvs?: { [key: string]: string };
   /**
    * @remarks
-   * The ID of the node template used to create the node.
+   * The ID of the job template used to create the job.
    * 
    * @example
    * tplmceolmf2****
@@ -553,7 +553,7 @@ export class JobItem extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The name of the node template used to create the node.
+   * The name of the job template used to create the job.
    * 
    * @example
    * job-template-example-1778047****
@@ -569,7 +569,7 @@ export class JobItem extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The directory where the third-party library file requirements.txt is located.
+   * The directory where the requirements.txt file for third-party libraries is located.
    * 
    * @example
    * /root/code/
@@ -582,7 +582,7 @@ export class JobItem extends $dara.Model {
   thirdpartyLibs?: string[];
   /**
    * @remarks
-   * Specifies whether the job uses idle resources.
+   * Specifies whether the job uses oversold resources.
    * 
    * @example
    * false
@@ -617,7 +617,7 @@ export class JobItem extends $dara.Model {
    * The user VPC.
    * 
    * @example
-   * vpc-1
+   * {"VpcId":"vpc-2zed***","SwitchId":"vsw-2ze6***","SecurityGroupId":"sg-2zeef***","DefaultRoute":"eth0"}
    */
   userVpc?: JobItemUserVpc;
   /**

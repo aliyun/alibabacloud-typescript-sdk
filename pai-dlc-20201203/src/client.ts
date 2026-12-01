@@ -437,7 +437,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a TensorBoard by using a node or a specified datasource config.
+   * Creates a TensorBoard instance by using a node or a specified datasource config.
    * 
    * @param request - CreateTensorboardRequest
    * @param headers - map
@@ -546,7 +546,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a TensorBoard by using a node or a specified datasource config.
+   * Creates a TensorBoard instance by using a node or a specified datasource config.
    * 
    * @param request - CreateTensorboardRequest
    * @returns CreateTensorboardResponse
@@ -727,7 +727,7 @@ export default class Client extends OpenApi {
    * Retrieves the dashboard URL of a DLC job if it exists.
    * 
    * @remarks
-   * Before you call this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
    * 
    * @param request - GetDashboardRequest
    * @param headers - map
@@ -767,7 +767,7 @@ export default class Client extends OpenApi {
    * Retrieves the dashboard URL of a DLC job if it exists.
    * 
    * @remarks
-   * Before you call this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
    * 
    * @param request - GetDashboardRequest
    * @returns GetDashboardResponse
@@ -824,7 +824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves system events for a job.
+   * Retrieves the system events of a job.
    * 
    * @param request - GetJobEventsRequest
    * @param headers - map
@@ -865,7 +865,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves system events for a job.
+   * Retrieves the system events of a job.
    * 
    * @param request - GetJobEventsRequest
    * @returns GetJobEventsResponse
@@ -940,7 +940,173 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of a specific computing power health check for a DLC job.
+   * Retrieves the paginated system events of a task.
+   * 
+   * @param request - GetJobPagedEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobPagedEventsResponse
+   */
+  async getJobPagedEventsWithOptions(JobId: string, request: $_model.GetJobPagedEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobPagedEventsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.keyWords)) {
+      query["KeyWords"] = request.keyWords;
+    }
+
+    if (!$dara.isNull(request.maxLines)) {
+      query["MaxLines"] = request.maxLines;
+    }
+
+    if (!$dara.isNull(request.offset)) {
+      query["Offset"] = request.offset;
+    }
+
+    if (!$dara.isNull(request.pods)) {
+      query["Pods"] = request.pods;
+    }
+
+    if (!$dara.isNull(request.reverse)) {
+      query["Reverse"] = request.reverse;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobPagedEvents",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pagedevents`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobPagedEventsResponse>(await this.callApi(params, req, runtime), new $_model.GetJobPagedEventsResponse({}));
+  }
+
+  /**
+   * Retrieves the paginated system events of a task.
+   * 
+   * @param request - GetJobPagedEventsRequest
+   * @returns GetJobPagedEventsResponse
+   */
+  async getJobPagedEvents(JobId: string, request: $_model.GetJobPagedEventsRequest): Promise<$_model.GetJobPagedEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobPagedEventsWithOptions(JobId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves paginated task-level aggregated logs.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * 
+   * @param request - GetJobPagedLogsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobPagedLogsResponse
+   */
+  async getJobPagedLogsWithOptions(JobId: string, request: $_model.GetJobPagedLogsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobPagedLogsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.containers)) {
+      query["Containers"] = request.containers;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.ignoreTruncate)) {
+      query["IgnoreTruncate"] = request.ignoreTruncate;
+    }
+
+    if (!$dara.isNull(request.keyWords)) {
+      query["KeyWords"] = request.keyWords;
+    }
+
+    if (!$dara.isNull(request.maxLines)) {
+      query["MaxLines"] = request.maxLines;
+    }
+
+    if (!$dara.isNull(request.offset)) {
+      query["Offset"] = request.offset;
+    }
+
+    if (!$dara.isNull(request.pods)) {
+      query["Pods"] = request.pods;
+    }
+
+    if (!$dara.isNull(request.reverse)) {
+      query["Reverse"] = request.reverse;
+    }
+
+    if (!$dara.isNull(request.source)) {
+      query["Source"] = request.source;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobPagedLogs",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pagedlogs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobPagedLogsResponse>(await this.callApi(params, req, runtime), new $_model.GetJobPagedLogsResponse({}));
+  }
+
+  /**
+   * Retrieves paginated task-level aggregated logs.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * 
+   * @param request - GetJobPagedLogsRequest
+   * @returns GetJobPagedLogsResponse
+   */
+  async getJobPagedLogs(JobId: string, request: $_model.GetJobPagedLogsRequest): Promise<$_model.GetJobPagedLogsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobPagedLogsWithOptions(JobId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves a specific computing power health check result for a DLC job.
    * 
    * @param request - GetJobSanityCheckResultRequest
    * @param headers - map
@@ -981,7 +1147,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of a specific computing power health check for a DLC job.
+   * Retrieves a specific computing power health check result for a DLC job.
    * 
    * @param request - GetJobSanityCheckResultRequest
    * @returns GetJobSanityCheckResultResponse
@@ -1137,7 +1303,125 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+   * Retrieves the context of an event.
+   * 
+   * @param request - GetPodContextEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPodContextEventsResponse
+   */
+  async getPodContextEventsWithOptions(JobId: string, PodId: string, request: $_model.GetPodContextEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetPodContextEventsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backLines)) {
+      query["BackLines"] = request.backLines;
+    }
+
+    if (!$dara.isNull(request.forwardLines)) {
+      query["ForwardLines"] = request.forwardLines;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPodContextEvents",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pods/${$dara.URL.percentEncode(PodId)}/contextevents`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPodContextEventsResponse>(await this.callApi(params, req, runtime), new $_model.GetPodContextEventsResponse({}));
+  }
+
+  /**
+   * Retrieves the context of an event.
+   * 
+   * @param request - GetPodContextEventsRequest
+   * @returns GetPodContextEventsResponse
+   */
+  async getPodContextEvents(JobId: string, PodId: string, request: $_model.GetPodContextEventsRequest): Promise<$_model.GetPodContextEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getPodContextEventsWithOptions(JobId, PodId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the context logs of a specific log entry.
+   * 
+   * @param request - GetPodContextLogsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPodContextLogsResponse
+   */
+  async getPodContextLogsWithOptions(JobId: string, PodId: string, request: $_model.GetPodContextLogsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetPodContextLogsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backLines)) {
+      query["BackLines"] = request.backLines;
+    }
+
+    if (!$dara.isNull(request.forwardLines)) {
+      query["ForwardLines"] = request.forwardLines;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["Id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.ignoreTruncate)) {
+      query["IgnoreTruncate"] = request.ignoreTruncate;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPodContextLogs",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pods/${$dara.URL.percentEncode(PodId)}/contextlogs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPodContextLogsResponse>(await this.callApi(params, req, runtime), new $_model.GetPodContextLogsResponse({}));
+  }
+
+  /**
+   * Queries the context logs of a specific log entry.
+   * 
+   * @param request - GetPodContextLogsRequest
+   * @returns GetPodContextLogsResponse
+   */
+  async getPodContextLogs(JobId: string, PodId: string, request: $_model.GetPodContextLogsRequest): Promise<$_model.GetPodContextLogsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getPodContextLogsWithOptions(JobId, PodId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves system events of a specific node in a job to locate and troubleshoot issues.
    * 
    * @param request - GetPodEventsRequest
    * @param headers - map
@@ -1182,7 +1466,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+   * Retrieves system events of a specific node in a job to locate and troubleshoot issues.
    * 
    * @param request - GetPodEventsRequest
    * @returns GetPodEventsResponse
@@ -1194,7 +1478,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+   * Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
    * 
    * @param request - GetPodLogsRequest
    * @param headers - map
@@ -1247,7 +1531,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+   * Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
    * 
    * @param request - GetPodLogsRequest
    * @returns GetPodLogsResponse
@@ -1256,6 +1540,164 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getPodLogsWithOptions(JobId, PodId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the paginated system events for a node in a job.
+   * 
+   * @param request - GetPodPagedEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPodPagedEventsResponse
+   */
+  async getPodPagedEventsWithOptions(JobId: string, PodId: string, request: $_model.GetPodPagedEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetPodPagedEventsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.keyWords)) {
+      query["KeyWords"] = request.keyWords;
+    }
+
+    if (!$dara.isNull(request.maxLines)) {
+      query["MaxLines"] = request.maxLines;
+    }
+
+    if (!$dara.isNull(request.offset)) {
+      query["Offset"] = request.offset;
+    }
+
+    if (!$dara.isNull(request.podUids)) {
+      query["PodUids"] = request.podUids;
+    }
+
+    if (!$dara.isNull(request.reverse)) {
+      query["Reverse"] = request.reverse;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPodPagedEvents",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pods/${$dara.URL.percentEncode(PodId)}/pagedevents`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPodPagedEventsResponse>(await this.callApi(params, req, runtime), new $_model.GetPodPagedEventsResponse({}));
+  }
+
+  /**
+   * Retrieves the paginated system events for a node in a job.
+   * 
+   * @param request - GetPodPagedEventsRequest
+   * @returns GetPodPagedEventsResponse
+   */
+  async getPodPagedEvents(JobId: string, PodId: string, request: $_model.GetPodPagedEventsRequest): Promise<$_model.GetPodPagedEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getPodPagedEventsWithOptions(JobId, PodId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves a specific segment of logs for a specified pod in a paginated manner.
+   * 
+   * @param request - GetPodPagedLogsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPodPagedLogsResponse
+   */
+  async getPodPagedLogsWithOptions(JobId: string, PodId: string, request: $_model.GetPodPagedLogsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetPodPagedLogsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.containers)) {
+      query["Containers"] = request.containers;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.ignoreTruncate)) {
+      query["IgnoreTruncate"] = request.ignoreTruncate;
+    }
+
+    if (!$dara.isNull(request.keyWords)) {
+      query["KeyWords"] = request.keyWords;
+    }
+
+    if (!$dara.isNull(request.maxLines)) {
+      query["MaxLines"] = request.maxLines;
+    }
+
+    if (!$dara.isNull(request.offset)) {
+      query["Offset"] = request.offset;
+    }
+
+    if (!$dara.isNull(request.podUids)) {
+      query["PodUids"] = request.podUids;
+    }
+
+    if (!$dara.isNull(request.reverse)) {
+      query["Reverse"] = request.reverse;
+    }
+
+    if (!$dara.isNull(request.source)) {
+      query["Source"] = request.source;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["Token"] = request.token;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPodPagedLogs",
+      version: "2020-12-03",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(JobId)}/pods/${$dara.URL.percentEncode(PodId)}/pagedlogs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPodPagedLogsResponse>(await this.callApi(params, req, runtime), new $_model.GetPodPagedLogsResponse({}));
+  }
+
+  /**
+   * Retrieves a specific segment of logs for a specified pod in a paginated manner.
+   * 
+   * @param request - GetPodPagedLogsRequest
+   * @returns GetPodPagedLogsResponse
+   */
+  async getPodPagedLogs(JobId: string, PodId: string, request: $_model.GetPodPagedLogsRequest): Promise<$_model.GetPodPagedLogsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getPodPagedLogsWithOptions(JobId, PodId, request, headers, runtime);
   }
 
   /**
@@ -1984,7 +2426,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all computing power health check results for a DLC job.
+   * Retrieves all computing power health check results for a specific DLC job.
    * 
    * @param request - ListJobSanityCheckResultsRequest
    * @param headers - map
@@ -2017,7 +2459,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all computing power health check results for a DLC job.
+   * Retrieves all computing power health check results for a specific DLC job.
    * 
    * @param request - ListJobSanityCheckResultsRequest
    * @returns ListJobSanityCheckResultsResponse
@@ -2106,7 +2548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
    * 
    * @param tmpReq - ListJobsRequest
    * @param headers - map
@@ -2289,7 +2731,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
    * 
    * @param request - ListJobsRequest
    * @returns ListJobsResponse
@@ -2619,7 +3061,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of created TensorBoard instances.
+   * Queries a list of created Tensorboards.
    * 
    * @param request - ListTensorboardsRequest
    * @param headers - map
@@ -2728,7 +3170,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of created TensorBoard instances.
+   * Queries a list of created Tensorboards.
    * 
    * @param request - ListTensorboardsRequest
    * @returns ListTensorboardsResponse
@@ -3004,10 +3446,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates and attaches tags to specified resources.
+   * Adds tags to resources.
    * 
    * @remarks
-   * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+   * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
    * 
    * @param request - TagResourcesRequest
    * @param headers - map
@@ -3052,10 +3494,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates and attaches tags to specified resources.
+   * Adds tags to resources.
    * 
    * @remarks
-   * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+   * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
    * 
    * @param request - TagResourcesRequest
    * @returns TagResourcesResponse

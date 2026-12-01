@@ -6,8 +6,8 @@ export class ListJobSanityCheckResultsRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Valid values:
-   * - desc: Descending order.
-   * - asc: Ascending order.
+   * - desc: descending order
+   * - asc: ascending order
    * 
    * @example
    * desc

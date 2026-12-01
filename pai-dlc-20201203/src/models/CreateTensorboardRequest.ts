@@ -9,8 +9,8 @@ export class CreateTensorboardRequest extends $dara.Model {
   /**
    * @remarks
    * The visibility of the job. Valid values:
-   * - PUBLIC: The job is visible to all users in the workspace.
-   * - PRIVATE: The job is visible only to you and administrators in the workspace.
+   * - PUBLIC: visible to all users in the workspace.
+   * - PRIVATE: visible only to you and administrators in the workspace.
    * 
    * @example
    * PRIVATE
@@ -65,7 +65,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The maximum running duration. Unit: minutes.
+   * The maximum running duration in minutes.
    * 
    * @example
    * 240
@@ -73,7 +73,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   maxRunningTimeMinutes?: number;
   /**
    * @remarks
-   * The memory size. Unit: GB.
+   * The memory size in GB.
    * 
    * @example
    * 1000
@@ -81,7 +81,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   memory?: number;
   /**
    * @remarks
-   * The extended fields of custom dataset in JSON format. Currently, MountPath is supported, which specifies the custom mount path of custom dataset.
+   * The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
    * 
    * @example
    * {"mountpath":"/root/data/"}
@@ -89,7 +89,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
+   * The priority of the job. Valid values: 1 to 9. Default value: 1.
    * - 1: the lowest priority.
    * - 9: the highest priority.
    * 
@@ -146,7 +146,7 @@ export class CreateTensorboardRequest extends $dara.Model {
   tensorboardDataSources?: TensorboardDataSourceSpec[];
   /**
    * @remarks
-   * The pay-as-you-go configuration information of the TensorBoard instance, which is used to create a TensorBoard job that uses pay-as-you-go resources.
+   * The pay-as-you-go configuration for TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.
    */
   tensorboardSpec?: TensorboardSpec;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPodLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters logs by specified containers. Separate multiple container names with commas (,).
+   * Filters the logs of specified containers. Separate multiple container names with commas (,).
    * 
    * @example
    * pytorch,aimaster-worker
@@ -14,8 +14,9 @@ export class GetPodLogsRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to download the log file. Valid values:
-   * - false (default): The log file is not downloaded.
-   * - true: The log file is downloaded.
+   * - false: does not download the log file.
+   * - true: downloads the log file.
+   * Default value: false.
    * 
    * @example
    * true
@@ -23,7 +24,7 @@ export class GetPodLogsRequest extends $dara.Model {
   downloadToFile?: boolean;
   /**
    * @remarks
-   * The end time of the query. Default value: current time.
+   * The end time of the query. Default value: the current time.
    * 
    * @example
    * 2020-11-08T17:00:00Z
@@ -39,7 +40,7 @@ export class GetPodLogsRequest extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The node UID. To obtain the node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
+   * The node UID. For more information about how to obtain a node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
    * 
    * @example
    * fe846462-af2c-4521-bd6f-96787a57****

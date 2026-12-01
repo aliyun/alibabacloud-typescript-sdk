@@ -14,12 +14,12 @@ export class ListTensorboardsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list and details of TensorBoard instances.
+   * The Tensorboard list and details.
    */
   tensorboards?: Tensorboard[];
   /**
    * @remarks
-   * The total number of data sources that meet the filter conditions.
+   * The total number of data sources that meet the conditions.
    * 
    * @example
    * 100

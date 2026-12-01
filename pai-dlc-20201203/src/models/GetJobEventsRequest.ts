@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetJobEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time (UTC) of the event query interval. Default value: current time.
+   * The end time of the time range to query events in UTC. Default value: the current time.
    * 
    * @example
    * 2020-11-08T18:00:00Z
@@ -21,7 +21,7 @@ export class GetJobEventsRequest extends $dara.Model {
   maxEventsNum?: number;
   /**
    * @remarks
-   * The start time (UTC) of the event query interval. Default value: 7 days ago.
+   * The start time of the time range to query events in UTC. Default value: 7 days ago.
    * 
    * @example
    * 2020-11-08T16:00:00Z

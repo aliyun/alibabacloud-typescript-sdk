@@ -16,11 +16,11 @@ export class GetJobSanityCheckResultRequest extends $dara.Model {
   /**
    * @remarks
    * The phase of the computing power health check. Valid values:
-   * - CheckInit: environment preparation
-   * - DeviceCheck: single-device computing power check
-   * - SingleNodeCommCheck: intra-node communication check
-   * - TwoNodeCommCheck: inter-node communication check between two nodes
-   * - AllNodeCommCheck: all-node communication check
+   * - CheckInit: Environment preparation.
+   * - DeviceCheck: Single-device computing power check.
+   * - SingleNodeCommCheck: Intra-node communication check.
+   * - TwoNodeCommCheck: Inter-node communication check between two nodes.
+   * - AllNodeCommCheck: All-node communication check.
    * 
    * @example
    * DeviceCheck

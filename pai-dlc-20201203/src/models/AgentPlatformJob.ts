@@ -6,7 +6,7 @@ import { AgentSandboxInfo } from "./AgentSandboxInfo";
 export class AgentPlatformJob extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AP task.
+   * The AP task ID.
    * 
    * @example
    * agent-job-example
@@ -14,7 +14,7 @@ export class AgentPlatformJob extends $dara.Model {
   agentJobId?: string;
   /**
    * @remarks
-   * The attempt number of the current task.
+   * The current task attempt number.
    * 
    * @example
    * 0
@@ -30,7 +30,7 @@ export class AgentPlatformJob extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and execution duration are valid. Otherwise, null is returned.
+   * The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.
    * 
    * @example
    * 1250
@@ -41,7 +41,7 @@ export class AgentPlatformJob extends $dara.Model {
   durationMs?: number;
   /**
    * @remarks
-   * The completion time in UTC RFC3339 format. Returns null if the task is not in a terminal state or the completion time is invalid.
+   * The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.
    * 
    * @example
    * 2026-10-30T06:00:01.250Z
@@ -52,7 +52,7 @@ export class AgentPlatformJob extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The ID of the AP task instance.
+   * The AP task instance ID.
    * 
    * @example
    * sample-001
@@ -68,7 +68,7 @@ export class AgentPlatformJob extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The sandbox ID of the current attempt. Returns null if no matching information is found.
+   * The sandbox ID of the current attempt. Null if no matching information is available.
    * 
    * @example
    * sandbox-example
@@ -79,7 +79,7 @@ export class AgentPlatformJob extends $dara.Model {
   sandboxId?: string;
   /**
    * @remarks
-   * The sandbox resource summary of the current attempt. Returns null if no matching information is found.
+   * The sandbox resource summary of the current attempt. Null if no matching information is available.
    * 
    * **if can be null:**
    * true
@@ -87,7 +87,7 @@ export class AgentPlatformJob extends $dara.Model {
   sandboxInfo?: AgentSandboxInfo;
   /**
    * @remarks
-   * The status of the AP task.
+   * The AP task status.
    * 
    * @example
    * Succeeded
@@ -95,7 +95,7 @@ export class AgentPlatformJob extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The AP task tags, returned in the original content and order. Returns [] if the value is missing, null, or an empty array.
+   * The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.
    * 
    * @example
    * ["scenario:swe"]
@@ -103,7 +103,7 @@ export class AgentPlatformJob extends $dara.Model {
   tags?: string[];
   /**
    * @remarks
-   * The name of the AP template.
+   * The AP template name.
    * 
    * @example
    * swe-bench

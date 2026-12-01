@@ -6,8 +6,8 @@ export class ListJobsRequest extends $dara.Model {
   /**
    * @remarks
    * The visibility of the job. Valid values:
-   * - PUBLIC: The job is visible to all users in the workspace.
-   * - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
+   * - PUBLIC: visible to all users in the workspace
+   * - PRIVATE: visible only to you and administrators in the workspace (default value)
    * 
    * @example
    * PRIVATE
@@ -39,9 +39,7 @@ export class ListJobsRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The job name. Fuzzy search is supported. The search is case-insensitive and does not support wildcards.
-   * For example, if you enter test, it can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1.
-   * If this parameter is left empty, all job names are matched.
+   * The display name of the job. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.
    * 
    * @example
    * tf-mnist-test
@@ -57,7 +55,7 @@ export class ListJobsRequest extends $dara.Model {
   displayNameSearchMode?: string;
   /**
    * @remarks
-   * Specifies whether to filter jobs that are configured to run on specific nodes.
+   * Specifies whether to filter jobs that run on specified nodes.
    * 
    * @example
    * true
@@ -65,7 +63,7 @@ export class ListJobsRequest extends $dara.Model {
   enableAssignNode?: string;
   /**
    * @remarks
-   * The end time of the query interval. Jobs are filtered based on their creation time. The default value is the current time.
+   * The end time of the query interval. Jobs are filtered based on their creation time. Default value: the current time.
    * 
    * @example
    * 2025-04-16T07:26:41Z
@@ -73,7 +71,7 @@ export class ListJobsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Specifies whether to retrieve the job list across workspaces. This parameter must be used together with the `ShowOwn=true` parameter to query the jobs recently submitted by the current user.
+   * Specifies whether to retrieve the job list across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.
    * 
    * @example
    * false
@@ -81,7 +79,7 @@ export class ListJobsRequest extends $dara.Model {
   fromAllWorkspaces?: boolean;
   /**
    * @remarks
-   * Retrieves data by using the full-text index in the image (images) field. Chinese and English tokenization is supported.
+   * Retrieves data by using a full-text index in the image (images) field. Chinese and English tokenization is supported.
    * 
    * @example
    * pytorch
@@ -89,8 +87,7 @@ export class ListJobsRequest extends $dara.Model {
   imageSearch?: string;
   /**
    * @remarks
-   * The job ID. Fuzzy search is not supported. The search is case-insensitive and does not support wildcards.
-   * If this parameter is left empty, all job IDs are matched.
+   * The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates any job ID.
    * 
    * @example
    * dlc********
@@ -106,7 +103,7 @@ export class ListJobsRequest extends $dara.Model {
   jobIds?: string;
   /**
    * @remarks
-   * The job type. If this parameter is left empty, all job types are queried. Valid values:
+   * The job type. Default value: empty, which indicates all types. Valid values:
    * - TFJob
    * - PyTorchJob
    * - XGBoostJob
@@ -119,7 +116,7 @@ export class ListJobsRequest extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
+   * The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
    * 
    * @example
    * RequestGPU
@@ -153,11 +150,11 @@ export class ListJobsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The oversold resource information. Valid values:
+   * The off-peak resource information. Valid values:
    * - ForbiddenQuotaOverSold
    * - ForceQuotaOverSold
-   * - AcceptQuotaOverSold-true: The value true indicates that the job actually used oversold resources.
-   * - AcceptQuotaOverSold-false: The value false indicates that the job actually used guaranteed resources.
+   * - AcceptQuotaOverSold-true: True indicates that the job actually used off-peak resources.
+   * - AcceptQuotaOverSold-false: False indicates that the job actually used guaranteed resources.
    * 
    * @example
    * ForbiddenQuotaOverSold
@@ -165,7 +162,7 @@ export class ListJobsRequest extends $dara.Model {
   oversoldInfo?: string;
   /**
    * @remarks
-   * The page number for the paged query. Specify the page number to return for paging. The starting value is 1. Default value: 1.
+   * The page number for paging in a paged query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -192,7 +189,7 @@ export class ListJobsRequest extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The ID of the pipeline used to filter jobs.
+   * Filters jobs created by a specified pipeline ID.
    * 
    * @example
    * flow-*******
@@ -200,7 +197,7 @@ export class ListJobsRequest extends $dara.Model {
   pipelineId?: string;
   /**
    * @remarks
-   * Retrieves data by using the full-text index in the node failed reason (reason) field. Chinese and English tokenization is supported.
+   * Retrieves data by using a full-text index in the node failed reason (reason) field. Chinese and English tokenization is supported.
    * 
    * @example
    * OOM
@@ -216,7 +213,7 @@ export class ListJobsRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The list of resource IDs used to filter jobs.
+   * Filters jobs by a list of resource IDs.
    * 
    * @example
    * r1,r2
@@ -224,7 +221,7 @@ export class ListJobsRequest extends $dara.Model {
   resourceIds?: string;
   /**
    * @remarks
-   * The name of the resource quota used to filter the job list. Fuzzy match is supported, but wildcards are not supported. If this parameter is left empty, jobs are not filtered by resource quota.
+   * Filters the job list by the resource quota name. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
    * 
    * @example
    * quota***
@@ -240,7 +237,7 @@ export class ListJobsRequest extends $dara.Model {
   showOwn?: boolean;
   /**
    * @remarks
-   * The field by which to sort the results. Valid values:
+   * The field used for sorting. Valid values:
    * - DisplayName
    * - JobType
    * - Status
@@ -253,7 +250,7 @@ export class ListJobsRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The start time of the query interval. Jobs are filtered based on their creation time. The default value is the current time minus 7 days. If neither StartTime nor EndTime is specified, the jobs created in the last 7 days are queried by default.
+   * The start time of the query interval. Jobs are filtered based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the jobs created in the last 7 days are queried by default.
    * 
    * @example
    * 2025-04-16T07:25:34Z
@@ -264,7 +261,7 @@ export class ListJobsRequest extends $dara.Model {
    * The running status of the job. Valid values:
    * - Creating
    * - Queuing
-   * - Bidding (currently applicable only to Lingjun spot jobs)
+   * - Bidding (currently limited to Lingjun spot jobs)
    * - EnvPreparing
    * - SanityChecking
    * - Running
@@ -290,7 +287,7 @@ export class ListJobsRequest extends $dara.Model {
   tags?: { [key: string]: string };
   /**
    * @remarks
-   * The template ID used to filter jobs created by a specified template.
+   * The template ID. Used to filter jobs created by a specified template.
    * 
    * @example
    * tmlabc123
@@ -298,7 +295,7 @@ export class ListJobsRequest extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The time field used for StartTime and EndTime filtering. If this parameter is left empty, the creation time is used by default.
+   * Specifies the time field used for StartTime and EndTime filtering. Default value: creation time.
    * 
    * @example
    * GmtFinishTime
@@ -306,7 +303,7 @@ export class ListJobsRequest extends $dara.Model {
   timeRangeField?: string;
   /**
    * @remarks
-   * Retrieves data by using the full-text index in the user command (user_command) field. Chinese and English tokenization is supported.
+   * Retrieves data by using a full-text index in the user command (user_command) field. Chinese and English tokenization is supported.
    * 
    * @example
    * python train.py
@@ -314,7 +311,7 @@ export class ListJobsRequest extends $dara.Model {
   userCommandSearch?: string;
   /**
    * @remarks
-   * The user ID of the job submitter used to filter the job list.
+   * Filters the job list by the user ID of the job submitter.
    * 
    * @example
    * 20**************
@@ -322,7 +319,7 @@ export class ListJobsRequest extends $dara.Model {
   userIdForFilter?: string;
   /**
    * @remarks
-   * The username of the job submitter used to filter the job list. Fuzzy search is supported, but wildcards are not supported. If this parameter is left empty, jobs are not filtered by username.
+   * Filters the job list by the username of the job submitter. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
    * 
    * @example
    * test***

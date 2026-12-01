@@ -20,7 +20,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   branch?: string;
   /**
    * @remarks
-   * The code source ID.
+   * The ID of the code source.
    * 
    * @example
    * code******
@@ -28,7 +28,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   codeSourceId?: string;
   /**
    * @remarks
-   * The code commit ID.
+   * The commit ID of the code.
    * 
    * @example
    * 44da109b59f8596152987eaa8f3b2487xxxxxx
@@ -122,7 +122,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
 export class GetJobResponseBodyDataSources extends $dara.Model {
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * d*******
@@ -130,7 +130,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
+   * The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
    * 
    * @example
    * /mnt/data/
@@ -138,7 +138,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The URI of the data source.
+   * The path of the data source.
    * 
    * @example
    * oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/
@@ -257,7 +257,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-status of the pod, such as the preemption status. Valid values:
+   * The substatus of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -430,7 +430,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-status of the pod, such as the preemption status. Valid values:
+   * The substatus of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -531,6 +531,9 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   /**
    * @remarks
    * The error code.
+   * 
+   * @example
+   * 499
    */
   errorCode?: string;
   /**
@@ -544,6 +547,9 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   /**
    * @remarks
    * The error source.
+   * 
+   * @example
+   * AIMaster
    */
   errorSource?: string;
   /**
@@ -620,7 +626,10 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   jobRestartCount?: number;
   /**
    * @remarks
-   * The phase where the event occurred.
+   * The phase in which the event occurred.
+   * 
+   * @example
+   * Running
    */
   occurPhase?: string;
   /**
@@ -657,12 +666,18 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartFailReason?: string;
   /**
    * @remarks
-   * The restart level, such as pod-level restart or job-level restart.
+   * The restart level (Pod-level restart or job-level restart).
+   * 
+   * @example
+   * JobLevel
    */
   restartLevelType?: string;
   /**
    * @remarks
    * The restart status.
+   * 
+   * @example
+   * Succeeded
    */
   restartStatus?: string;
   /**
@@ -729,7 +744,7 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
   defaultRoute?: string;
   /**
    * @remarks
-   * The extended CIDR block. Example: 192.168.0.1/24.
+   * The extended CIDR blocks. Example: 192.168.0.1/24.
    */
   extendedCidrs?: string[];
   /**
@@ -793,7 +808,7 @@ export class GetJobResponseBody extends $dara.Model {
    * @remarks
    * The visibility of the job. Valid values:
    * - PUBLIC: Visible to all users in this workspace.
-   * - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
+   * - PRIVATE (default): Visible only to you and administrators in this workspace.
    * 
    * @example
    * PRIVATE
@@ -837,7 +852,7 @@ export class GetJobResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The display name of the job.
+   * The job name.
    * 
    * @example
    * tf-mnist-test
@@ -853,7 +868,7 @@ export class GetJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The parameters for the elastic job.
+   * The elastic job parameters.
    */
   elasticSpec?: JobElasticSpec;
   /**
@@ -938,7 +953,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The job replica statuses.
+   * The job replica status.
    */
   jobReplicaStatuses?: JobReplicaStatus[];
   /**
@@ -956,7 +971,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * All pods running in the job.
+   * All pods that are running the job.
    */
   pods?: GetJobResponseBodyPods[];
   /**
@@ -969,7 +984,7 @@ export class GetJobResponseBody extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The status detail code, which categorizes the sub-status under the current status.
+   * The reason code, which categorizes the sub-status under the current status.
    * 
    * @example
    * JobStoppedByUser
@@ -977,7 +992,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The detailed description of the job status.
+   * The detailed description of the status.
    * 
    * @example
    * Job is stopped by user.
@@ -1041,12 +1056,12 @@ export class GetJobResponseBody extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The job restart records.
+   * The job restart record.
    */
   restartRecord?: GetJobResponseBodyRestartRecord[];
   /**
    * @remarks
-   * The number of retries used and the maximum number of retries allowed for the job.
+   * The number of retries used and the maximum number of retries for the job.
    * 
    * @example
    * 0/10
@@ -1096,12 +1111,12 @@ export class GetJobResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The historical statuses of the job.
+   * The historical statuses.
    */
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The sub-status of the job, such as the preemption retry status.
+   * The substatus of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting

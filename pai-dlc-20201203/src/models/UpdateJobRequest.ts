@@ -6,7 +6,7 @@ import { JobSpec } from "./JobSpec";
 export class UpdateJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the job can only be increased, not decreased. Valid values:
+   * The visibility of the job. The visibility can only be expanded, not reduced. Valid values:
    * - PUBLIC: The job is visible to all users in the workspace.
    * 
    * @example

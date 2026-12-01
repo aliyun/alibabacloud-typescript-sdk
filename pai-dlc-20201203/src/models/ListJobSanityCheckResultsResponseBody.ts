@@ -6,7 +6,7 @@ import { SanityCheckResultItem } from "./SanityCheckResultItem";
 export class ListJobSanityCheckResultsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1AC9xxx-3xxx-5xxx2-xxxx-FA5
@@ -14,7 +14,7 @@ export class ListJobSanityCheckResultsResponseBody extends $dara.Model {
   requestID?: string;
   /**
    * @remarks
-   * All computing power health check results.
+   * The computing power health check results.
    */
   sanityCheckResults?: SanityCheckResultItem[][];
   /**

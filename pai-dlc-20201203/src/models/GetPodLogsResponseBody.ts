@@ -6,12 +6,12 @@ import { ContainerInfo } from "./ContainerInfo";
 export class GetPodLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The container information that may be associated with the node.
+   * The information about the containers that may be associated with the node.
    */
   containerInfo?: ContainerInfo;
   /**
    * @remarks
-   * The containers used to filter logs. Separate multiple container names with commas (,).
+   * The containers whose logs are filtered. Separate multiple container names with commas (,).
    * 
    * @example
    * pytorch,aimaster-worker
@@ -27,7 +27,7 @@ export class GetPodLogsResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The log list.
+   * The list of logs.
    */
   logs?: string[];
   /**
@@ -48,7 +48,7 @@ export class GetPodLogsResponseBody extends $dara.Model {
   podUid?: string;
   /**
    * @remarks
-   * The request ID of this call, used for diagnostics and troubleshooting.
+   * The ID of the request. You can use this ID for troubleshooting and diagnostics.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

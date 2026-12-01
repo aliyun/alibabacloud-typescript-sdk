@@ -36,7 +36,7 @@ export class GetPodEventsResponseBody extends $dara.Model {
   podUid?: string;
   /**
    * @remarks
-   * The request ID, which is used for diagnostics and troubleshooting.
+   * The request ID used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

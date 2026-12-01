@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEcsSpecsRequest extends $dara.Model {
   /**
    * @remarks
-   * The accelerator type. Valid values:
+   * Filters by accelerator type. Valid values:
    * - CPU
    * - GPU
    * 
@@ -15,7 +15,7 @@ export class ListEcsSpecsRequest extends $dara.Model {
   acceleratorType?: string;
   /**
    * @remarks
-   * The instance types to query. Separate multiple instance types with commas (,).
+   * The list of instance types to query. Separate multiple instance types with commas (,).
    * 
    * @example
    * ecs.g6.large,ecs.g6.xlarge
@@ -33,7 +33,7 @@ export class ListEcsSpecsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number. Minimum value: 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -41,7 +41,7 @@ export class ListEcsSpecsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page in a paging query.
+   * The number of entries to return on each page during paging in a paged query.
    * 
    * @example
    * 10
@@ -59,7 +59,7 @@ export class ListEcsSpecsRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The field by which to sort the returned results. Valid values:
+   * Sorts the results by the specified response field. Valid values:
    * - CPU
    * - GPU
    * - Memory
