@@ -40,12 +40,12 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
    * The customer classification.
    * 
    * @example
-   * Type C
+   * Class C
    */
   customerClassification?: string;
   /**
    * @remarks
-   * The customer UID.
+   * The UID of the customer.
    * 
    * @example
    * 123456
@@ -53,7 +53,7 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
   customerUid?: number;
   /**
    * @remarks
-   * The coupon amount.
+   * The voucher amount.
    * 
    * @example
    * 0
@@ -77,10 +77,7 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The order status. Valid values:
-   * - 1: unpaid
-   * - 2: paid
-   * - 3: canceled.
+   * The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.
    * 
    * @example
    * 3
@@ -88,7 +85,7 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
   orderStatus?: number;
   /**
    * @remarks
-   * The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.
+   * The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.
    * 
    * @example
    * BUY
@@ -104,9 +101,9 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
   paidAt?: string;
   /**
    * @remarks
-   * The payment type. Valid values:
-   * - 1: non-delegated payment
-   * - 2: delegated payment.
+   * The payment method. Valid values:
+   * - 1: Self-paid.
+   * - 2: Paid on behalf.
    * 
    * @example
    * 1
@@ -146,10 +143,13 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The employee who follows up with the customer.
+   * The RAM account of the customer manager.
    */
   ramAccountForCustomerManagers?: string[];
   /**
+   * @remarks
+   * The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.
+   * 
    * @example
    * 1
    */
@@ -217,7 +217,7 @@ export class GetCustomerOrderListResponseBodyData extends $dara.Model {
 export class GetCustomerOrderListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denial details.
    * 
    * @example
    * None
@@ -262,7 +262,7 @@ export class GetCustomerOrderListResponseBody extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -278,7 +278,7 @@ export class GetCustomerOrderListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

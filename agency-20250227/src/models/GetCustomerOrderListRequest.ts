@@ -13,7 +13,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   customerAccount?: string;
   /**
    * @remarks
-   * The customer UID.
+   * The UID of the customer.
    * 
    * @example
    * 123456
@@ -21,7 +21,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   customerUid?: number;
   /**
    * @remarks
-   * The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+   * The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
    * 
    * @example
    * 1727789348000
@@ -29,7 +29,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   orderCreateAfter?: number;
   /**
    * @remarks
-   * The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+   * The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
    * 
    * @example
    * 1741008566000
@@ -45,7 +45,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+   * The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
    * 
    * @example
    * 1727789348000
@@ -53,7 +53,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   orderPayAfter?: number;
   /**
    * @remarks
-   * The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+   * The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
    * 
    * @example
    * 1741008566000
@@ -62,9 +62,9 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   /**
    * @remarks
    * The order status. Valid values:
-   * - 1: unpaid
-   * - 2: canceled
-   * - 3: paid.
+   * - 1: Unpaid.
+   * - 2: Canceled.
+   * - 3: Paid.
    * 
    * @example
    * 3
@@ -87,7 +87,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * This parameter is required.
    * 
@@ -113,9 +113,9 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   payAmountBefore?: number;
   /**
    * @remarks
-   * The payment type. Valid values:
-   * - 1: non-delegated payment
-   * - 2: delegated payment.
+   * The payment method. Valid values:
+   * - 1: Self-paid.
+   * - 2: Paid on behalf.
    * 
    * @example
    * 1
@@ -134,7 +134,7 @@ export class GetCustomerOrderListRequest extends $dara.Model {
    * The product name.
    * 
    * @example
-   * Elastic computing
+   * Elastic Compute
    */
   productName?: string;
   /**
@@ -147,13 +147,16 @@ export class GetCustomerOrderListRequest extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The employee who follows up with the customer.
+   * The RAM account of the customer manager.
    * 
    * @example
    * 1234532
    */
   ramAccountForCustomerManager?: string;
   /**
+   * @remarks
+   * The transaction mode.
+   * 
    * @example
    * 1
    */
