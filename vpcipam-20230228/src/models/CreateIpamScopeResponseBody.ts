@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIpamScopeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the IPAM scope.
+   * The instance ID of the IPAM scope.
    * 
    * @example
    * ipam-scope-glfmcyldpm8lsy****
@@ -13,7 +13,7 @@ export class CreateIpamScopeResponseBody extends $dara.Model {
   ipamScopeId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * E897D16A-50EB-543F-B002-C5A26AB818FF

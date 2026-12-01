@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpamPoolsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can specify up to 20 tag keys. The key cannot be an empty string.
+   * The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,9 +15,9 @@ export class ListIpamPoolsRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. You can specify up to 20 tag values. The value can be an empty string.
+   * The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
-   * The value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+   * A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -51,9 +51,9 @@ export class ListIpamPoolsRequest extends $dara.Model {
    * @remarks
    * The IP version. Valid values:
    * 
-   * - **IPv4**
+   * - **IPv4**: IPv4.
    * 
-   * - **IPv6**
+   * - **IPv6**: IPv6.
    * 
    * @example
    * IPv4
@@ -61,7 +61,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   ipVersion?: string;
   /**
    * @remarks
-   * A list of IPAM pool IDs. You can specify up to 100 IDs.
+   * The instance IDs of the IPAM pools. Valid values of N: 1 to 100. You can query up to 100 IPAM pools at a time.
    */
   ipamPoolIds?: string[];
   /**
@@ -76,7 +76,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   ipamPoolName?: string;
   /**
    * @remarks
-   * The ID of the IPAM scope.
+   * The instance ID of the IPAM scope.
    * 
    * @example
    * ipam-scope-glfmcyldpm8lsy****
@@ -84,17 +84,14 @@ export class ListIpamPoolsRequest extends $dara.Model {
   ipamScopeId?: string;
   /**
    * @remarks
-   * The line type of the IPv6 CIDR block. This parameter is valid only for public IPv6 address pools. Valid values:
+   * The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
    * 
    * - **BGP** (default): Alibaba Cloud BGP IPv6.
+   * - **ChinaMobile**: China Mobile (single ISP).
+   * - **ChinaUnicom**: China Unicom (single ISP).
+   * - **ChinaTelecom**: China Telecom (single ISP).
    * 
-   * - **ChinaMobile**
-   * 
-   * - **ChinaUnicom**
-   * 
-   * - **ChinaTelecom**
-   * 
-   * > If your account is whitelisted for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+   * > If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
    * 
    * @example
    * BGP
@@ -102,7 +99,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   ipv6Isp?: string;
   /**
    * @remarks
-   * Specifies whether the address pool is a shared pool.
+   * Specifies whether the IPAM pool is shared.
    * 
    * @example
    * true
@@ -110,7 +107,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   isShared?: boolean;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -118,11 +115,9 @@ export class ListIpamPoolsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. Valid values:
-   * 
-   * - You do not need to specify this parameter for the first call.
-   * 
-   * - Set this parameter to the value of NextToken that was returned in the previous call.
+   * The pagination token for the next query. Valid values:
+   * - If this is the first query or no next query is required, leave this parameter empty.
+   * - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -132,7 +127,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region where the IPAM pool is available.
+   * The region where the IPAM pool takes effect.
    * 
    * @example
    * cn-hangzhou
@@ -140,7 +135,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   poolRegionId?: string;
   /**
    * @remarks
-   * The ID of the managed region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+   * The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -160,7 +155,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the source IPAM pool.
+   * The instance ID of the source IPAM pool.
    * 
    * @example
    * ipam-pool-lfnwi4jok1ss0g****

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIpamPoolAllocationRequest extends $dara.Model {
   /**
    * @remarks
-   * The CIDR block to allocate from the IPAM pool.
+   * The CIDR block used to create a custom reserved CIDR block from the IPAM pool.
    * 
-   * > You must specify either the **Cidr** or **CidrMask** parameter.
+   * > You must specify at least one of the **Cidr** and **CidrMask** parameters.
    * 
    * @example
    * 192.168.1.0/24
@@ -15,9 +15,9 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
   cidr?: string;
   /**
    * @remarks
-   * The mask of the CIDR block to allocate from the IPAM pool.
+   * The CIDR mask used to create a custom reserved CIDR block from the IPAM pool.
    * 
-   * > You must specify either the **Cidr** or **CidrMask** parameter.
+   * > You must specify at least one of the **Cidr** and **CidrMask** parameters.
    * 
    * @example
    * 24
@@ -25,9 +25,9 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
   cidrMask?: number;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Generate a value on your client to make sure that the value is unique among different requests. The token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId may be different for each request.
+   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -35,11 +35,10 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run. Valid values:
+   * Specifies whether to only precheck the request. Valid values:
    * 
-   * - **true**: Sends a check request. The custom reserved CIDR block is not created. The system checks for required parameters, request format, and service limits. If the check fails, an error is returned. If the check passes, the DryRunOperation error code is returned.
-   * 
-   * - **false** (default): Sends a normal request. After the request passes the check, a 2xx HTTP status code is returned and the custom reserved CIDR block is created.
+   * - **true**: prechecks the request without creating the custom reserved CIDR block. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, an error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+   * - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the custom reserved CIDR block is created.
    * 
    * @example
    * false
@@ -49,7 +48,7 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
    * @remarks
    * The description of the custom reserved CIDR block.
    * 
-   * The description must be 1 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. The default value is an empty string.
+   * The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, it is empty by default.
    * 
    * @example
    * test description
@@ -67,7 +66,7 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
   ipamPoolAllocationName?: string;
   /**
    * @remarks
-   * The ID of the IPAM pool.
+   * The instance ID of the IPAM pool.
    * 
    * This parameter is required.
    * 
@@ -77,9 +76,9 @@ export class CreateIpamPoolAllocationRequest extends $dara.Model {
   ipamPoolId?: string;
   /**
    * @remarks
-   * The ID of the region where you want to create the custom reserved CIDR block.
+   * The region ID of the custom reserved CIDR block to be created.
    * 
-   * You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 

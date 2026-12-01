@@ -13,7 +13,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   cidr?: string;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The time when the instance was created. The time follows the ISO 8601 standard in the UTC time zone.
    * 
    * @example
    * 2023-05-19T08:59:18Z
@@ -21,7 +21,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   creationTime?: string;
   /**
    * @remarks
-   * The description of the IPAM pool CIDR block allocation.
+   * The description of the CIDR allocation of the IPAM pool.
    * 
    * @example
    * test description
@@ -29,7 +29,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   ipamPoolAllocationDescription?: string;
   /**
    * @remarks
-   * The instance ID of the IPAM pool CIDR block allocation.
+   * The instance ID of the CIDR block that you allocate from the IPAM pool.
    * 
    * @example
    * ipam-pool-alloc-112za33e4****
@@ -37,7 +37,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   ipamPoolAllocationId?: string;
   /**
    * @remarks
-   * The name of the IPAM pool CIDR block allocation.
+   * The name of the CIDR allocation of the IPAM pool.
    * 
    * @example
    * test name
@@ -53,9 +53,9 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   ipamPoolId?: string;
   /**
    * @remarks
-   * The region of the IPAM pool that contains the CIDR block allocation.
+   * The region of the IPAM pool to which the CIDR allocation belongs.
    * 
-   * > If the IPAM pool has a specific region, this parameter specifies that region. If the IPAM pool does not have a specific region, this parameter specifies the managed region of IPAM.
+   * > If the IPAM pool to which the CIDR allocation belongs has a region attribute, this value is the region of the IPAM pool. If the IPAM pool does not have a region attribute, this value is the hosted region of the IPAM.
    * 
    * @example
    * cn-hangzhou
@@ -71,7 +71,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   resourceId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the resource belongs.
+   * The ID of the Alibaba Cloud account that has resource ownership.
    * 
    * @example
    * 132193271328****
@@ -79,7 +79,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the region where the resource is deployed.
+   * The ID of the region where the resource takes effect.
    * 
    * @example
    * cn-hangzhou
@@ -90,9 +90,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
    * The type of the resource to which the CIDR block is allocated. Valid values:
    * 
    * - **VPC**: The resource is a VPC.
-   * 
-   * - **IpamPool**: The resource is a child IPAM pool.
-   * 
+   * - **IpamPool**: The resource is a subpool.
    * - **Custom**: The resource is a custom reserved CIDR block.
    * 
    * @example
@@ -112,7 +110,6 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
    * The status of the instance. Valid values:
    * 
    * - **Created**: The instance is created.
-   * 
    * - **Deleted**: The instance is deleted.
    * 
    * @example
@@ -167,7 +164,7 @@ export class ListIpamPoolAllocationsResponseBodyIpamPoolAllocations extends $dar
 export class ListIpamPoolAllocationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned for the current query.
+   * The number of entries returned for the paginated query.
    * 
    * @example
    * 10
@@ -175,12 +172,12 @@ export class ListIpamPoolAllocationsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of IPAM pool CIDR block allocations.
+   * The list of CIDR allocations of the IPAM pool.
    */
   ipamPoolAllocations?: ListIpamPoolAllocationsResponseBodyIpamPoolAllocations[];
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -188,11 +185,9 @@ export class ListIpamPoolAllocationsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no next page exists.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** has a return value, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -208,7 +203,7 @@ export class ListIpamPoolAllocationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of entries that meet the request conditions.
    * 
    * @example
    * 1000

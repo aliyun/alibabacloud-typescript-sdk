@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpamsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+   * The tag key. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,9 +15,9 @@ export class ListIpamsRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
+   * The tag value. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+   * A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -49,7 +49,7 @@ export class ListIpamsRequestTags extends $dara.Model {
 export class ListIpamsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the IPAMs. You can specify up to 100 IPAM IDs.
+   * The list of IPAM instance IDs. Valid values of N: 1 to 100. You can query up to 100 IPAM instances at a time.
    */
   ipamIds?: string[];
   /**
@@ -64,7 +64,7 @@ export class ListIpamsRequest extends $dara.Model {
   ipamName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -72,11 +72,9 @@ export class ListIpamsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - You do not need to specify this parameter for the first request or when no next page exists.
-   * 
-   * - If a next page exists, set the value to the NextToken value returned in the last API call.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
+   * - If a next query is to be sent, set the value to the NextToken value returned from the last API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -86,7 +84,7 @@ export class ListIpamsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the hosted region of the IPAM. You can call [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) to get the region ID.
+   * The ID of the hosted region for the IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -106,7 +104,7 @@ export class ListIpamsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tags?: ListIpamsRequestTags[];
   static names(): { [key: string]: string } {

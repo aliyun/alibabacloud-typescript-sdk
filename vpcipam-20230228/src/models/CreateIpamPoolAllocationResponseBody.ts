@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIpamPoolAllocationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The allocated CIDR block.
+   * The created custom reserved CIDR block.
    * 
    * @example
    * 192.168.1.0/24
@@ -13,7 +13,7 @@ export class CreateIpamPoolAllocationResponseBody extends $dara.Model {
   cidr?: string;
   /**
    * @remarks
-   * The ID of the custom reserved CIDR block.
+   * The instance ID of the created custom reserved CIDR block.
    * 
    * @example
    * ipam-pool-alloc-112za33e4****

@@ -6,16 +6,25 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCoun
   /**
    * @remarks
    * The number of available IP addresses.
+   * 
+   * @example
+   * 252
    */
   freeIpCount?: string;
   /**
    * @remarks
    * The total number of IP addresses.
+   * 
+   * @example
+   * 256
    */
   totalIpCount?: string;
   /**
    * @remarks
-   * The number of allocated IP addresses.
+   * The number of assigned IP addresses.
+   * 
+   * @example
+   * 4
    */
   usedIpCount?: string;
   static names(): { [key: string]: string } {
@@ -46,7 +55,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCoun
 export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID.
+   * The ID of the Alibaba Cloud account.
    * 
    * @example
    * 132193271328****
@@ -62,7 +71,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   cidr?: string;
   /**
    * @remarks
-   * The time when the resource was discovered.
+   * The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * > If the resource has not been modified since it was created, the discovery time remains unchanged.
    * 
@@ -72,12 +81,12 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   discoveryTime?: string;
   /**
    * @remarks
-   * The details of the resource IP address count.
+   * The details about the IP address count of the resource.
    */
   ipCountDetail?: ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail;
   /**
    * @remarks
-   * The IP utilization rate, in decimal format.
+   * The IP address utilization, in decimal format.
    * 
    * @example
    * 0
@@ -85,7 +94,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   ipUsage?: string;
   /**
    * @remarks
-   * The resource discovery instance ID.
+   * The instance ID of the resource discovery.
    * 
    * @example
    * ipam-res-disco-jt5f2af2u6nk2z321****
@@ -93,7 +102,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   ipamResourceDiscoveryId?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * vpc-uf611fp465c7dyb4z****
@@ -101,12 +110,15 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   resourceId?: string;
   /**
    * @remarks
-   * The resource name.
+   * The name of the resource.
+   * 
+   * @example
+   * Vpc-1
    */
   resourceName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the resource ownership.
+   * The Alibaba Cloud account ID for resource ownership.
    * 
    * @example
    * 132193271328****
@@ -114,7 +126,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The region ID of the resource ownership.
+   * The region ID for resource ownership.
    * 
    * @example
    * cn-hangzhou
@@ -124,9 +136,9 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
    * @remarks
    * The resource type. Valid values:
    * 
-   * - **VPC**: VPC.
+   * - **VPC**: VPC
    * 
-   * - **VSwitch**: vSwitch.
+   * - **VSwitch**: vSwitch
    * 
    * @example
    * VPC
@@ -199,7 +211,7 @@ export class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources exten
 export class ListIpamDiscoveredResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries returned in the current response.
    * 
    * @example
    * 10
@@ -207,12 +219,12 @@ export class ListIpamDiscoveredResourceResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The resources.
+   * The list of resources.
    */
   ipamDiscoveredResources?: ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources[];
   /**
    * @remarks
-   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -220,9 +232,9 @@ export class ListIpamDiscoveredResourceResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
-   * - If **NextToken** is empty, no subsequent query exists.
-   * - If **NextToken** has a return value, the value indicates the token for the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is required.
+   * - If **NextToken** is returned, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -230,7 +242,7 @@ export class ListIpamDiscoveredResourceResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 3748DEFF-68BE-5EED-9937-7C1D0C21BAB4
@@ -238,7 +250,7 @@ export class ListIpamDiscoveredResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that match the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 1000

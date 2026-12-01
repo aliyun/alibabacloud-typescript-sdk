@@ -7,7 +7,7 @@ export class CreateIpamScopeRequestTag extends $dara.Model {
    * @remarks
    * The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -49,9 +49,9 @@ export class CreateIpamScopeRequestTag extends $dara.Model {
 export class CreateIpamScopeRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each API request may be different.
+   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -61,9 +61,9 @@ export class CreateIpamScopeRequest extends $dara.Model {
    * @remarks
    * Specifies whether to perform a dry run. Valid values:
    * 
-   * - **true**: Sends a check request but does not create the IPAM scope. The request is checked for valid AccessKeys, RAM user permissions, and required parameters. If the check fails, a corresponding error is returned. If the check passes, the `DryRunOperation` error code is returned.
+   * - **true**: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
    * 
-   * - **false** (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the IPAM scope is created.
+   * - **false** (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.
    * 
    * @example
    * false
@@ -71,7 +71,7 @@ export class CreateIpamScopeRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The ID of the IPAM instance.
+   * The instance ID of the IPAM.
    * 
    * This parameter is required.
    * 
@@ -83,7 +83,7 @@ export class CreateIpamScopeRequest extends $dara.Model {
    * @remarks
    * The description of the IPAM scope.
    * 
-   * The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. The default value is an empty string.
+   * The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
    * 
    * @example
    * test description
@@ -101,9 +101,11 @@ export class CreateIpamScopeRequest extends $dara.Model {
   ipamScopeName?: string;
   /**
    * @remarks
-   * The type of the IPAM scope: **private**.
+   * The type of the IPAM scope. Valid value:
    * 
-   * > Currently, you can create only private scopes.
+   * **private**.
+   * 
+   * > Only private scopes can be created.
    * 
    * @example
    * private
@@ -113,7 +115,7 @@ export class CreateIpamScopeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region where the IPAM instance is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+   * The ID of the region where the IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -136,6 +138,14 @@ export class CreateIpamScopeRequest extends $dara.Model {
    * The tags.
    */
   tag?: CreateIpamScopeRequestTag[];
+  /**
+   * @remarks
+   * Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+   * 
+   * @example
+   * false
+   */
+  vSwitchConflictDetection?: boolean;
   static names(): { [key: string]: string } {
     return {
       clientToken: 'ClientToken',
@@ -151,6 +161,7 @@ export class CreateIpamScopeRequest extends $dara.Model {
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
       tag: 'Tag',
+      vSwitchConflictDetection: 'VSwitchConflictDetection',
     };
   }
 
@@ -169,6 +180,7 @@ export class CreateIpamScopeRequest extends $dara.Model {
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',
       tag: { 'type': 'array', 'itemType': CreateIpamScopeRequestTag },
+      vSwitchConflictDetection: 'boolean',
     };
   }
 

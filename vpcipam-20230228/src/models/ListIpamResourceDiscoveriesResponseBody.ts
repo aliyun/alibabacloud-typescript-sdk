@@ -45,7 +45,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveriesTags 
 export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries extends $dara.Model {
   /**
    * @remarks
-   * The time when the resource discovery was created.
+   * The time when the resource discovery was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
    * 
    * @example
    * 2022-07-01T02:05:23Z
@@ -61,7 +61,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   ipamResourceDiscoveryDescription?: string;
   /**
    * @remarks
-   * The ID of the resource discovery instance.
+   * The instance ID of the resource discovery.
    * 
    * @example
    * ipam-res-disco-jt5f2af2u6nk2z321****
@@ -78,15 +78,10 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   /**
    * @remarks
    * The status of the resource discovery instance. Valid values:
-   * 
    * - **Creating**: The instance is being created.
-   * 
    * - **Created**: The instance is created.
-   * 
    * - **Modifying**: The instance is being modified.
-   * 
    * - **Deleting**: The instance is being deleted.
-   * 
    * - **Deleted**: The instance is deleted.
    * 
    * @example
@@ -95,12 +90,12 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   ipamResourceDiscoveryStatus?: string;
   /**
    * @remarks
-   * The list of operating regions of the resource discovery.
+   * The operating regions of the resource discovery.
    */
   operatingRegionList?: string[];
   /**
    * @remarks
-   * The Alibaba Cloud account of the owner of the resource discovery instance.
+   * The Alibaba Cloud account ID of the owner of the resource discovery instance.
    * 
    * @example
    * 1210123456******
@@ -108,7 +103,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region where the resource discovery instance is located.
+   * The region ID of the queried resource discovery instance.
    * 
    * @example
    * cn-hangzhou
@@ -116,7 +111,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the resource discovery belongs.
+   * The resource group ID of the resource discovery.
    * 
    * @example
    * rg-aek2sermdd6****
@@ -124,13 +119,13 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   resourceGroupId?: string;
   /**
    * @remarks
-   * The sharing status of the resource.
+   * The sharing status of the resource discovery.
    * 
-   * - If this parameter is empty, the resource discovery is a regular instance.
+   * - If the value is empty, the resource discovery is a regular instance.
    * 
-   * - If this parameter is set to Shared, the resource discovery is a shared resource.
+   * - If the value is Shared, the resource discovery is obtained through sharing.
    * 
-   * - If this parameter is set to Sharing, the resource discovery is being shared.
+   * - If the value is Sharing, the resource discovery is being shared.
    * 
    * @example
    * Shared
@@ -138,7 +133,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
   shareType?: string;
   /**
    * @remarks
-   * The list of tags.
+   * The tags.
    */
   tags?: ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveriesTags[];
   /**
@@ -201,7 +196,7 @@ export class ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries exte
 export class ListIpamResourceDiscoveriesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned for the current request.
    * 
    * @example
    * 1
@@ -209,12 +204,12 @@ export class ListIpamResourceDiscoveriesResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of resource discovery instances.
+   * The resource discovery instances.
    */
   ipamResourceDiscoveries?: ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries[];
   /**
    * @remarks
-   * The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -222,11 +217,9 @@ export class ListIpamResourceDiscoveriesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no more results are available.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** returns a value, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -242,7 +235,7 @@ export class ListIpamResourceDiscoveriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that match the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 1

@@ -55,7 +55,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrsIpCountDetail ext
 export class ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail extends $dara.Model {
   /**
    * @remarks
-   * The CIDR block of the resource that overlaps with the current resource.
+   * The CIDR block information of the resource that overlaps with the current resource.
    * 
    * @example
    * 192.168.1.0/24
@@ -63,7 +63,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail ext
   overlapResourceCidr?: string;
   /**
    * @remarks
-   * The instance ID of the resource that overlaps with the current resource.
+   * The instance ID that overlaps with the current resource.
    * 
    * @example
    * vpc-aq3fjgnig5av6jb8d****
@@ -71,7 +71,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail ext
   overlapResourceId?: string;
   /**
    * @remarks
-   * The region of the instance that overlaps with the current resource.
+   * The region information of the instance that overlaps with the current resource.
    * 
    * @example
    * cn-hangzhou
@@ -105,7 +105,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail ext
 export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID.
+   * The ID of the Alibaba Cloud account.
    * 
    * @example
    * 132193271328****
@@ -121,12 +121,12 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   cidr?: string;
   /**
    * @remarks
-   * The compliance status of the resource.
+   * The compliance status of the resource. Valid values:
    * 
    * - **Compliant**: The CIDR block of the managed resource complies with the allocation rules of the IPAM pool.
    * - **Noncompliant**: The CIDR block of the managed resource does not comply with one or more allocation rules of the IPAM pool.
-   * - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
-   * - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlap.
+   * - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
+   * - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlaps.
    * 
    * @example
    * Compliant
@@ -134,12 +134,12 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   complianceStatus?: string;
   /**
    * @remarks
-   * The details of the resource IP address count.
+   * The details of the IP address count for the resource.
    */
   ipCountDetail?: ListIpamResourceCidrsResponseBodyIpamResourceCidrsIpCountDetail;
   /**
    * @remarks
-   * The IP utilization rate, expressed as a decimal.
+   * The IP address utilization rate, in decimal format.
    * 
    * @example
    * 0
@@ -147,7 +147,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   ipUsage?: string;
   /**
    * @remarks
-   * The instance ID of the IPAM pool CIDR allocation.
+   * The instance ID used to allocate the IPAM pool CIDR.
    * 
    * @example
    * ipam-pool-alloc-112za33e4****
@@ -179,11 +179,11 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   ipamScopeId?: string;
   /**
    * @remarks
-   * The management status of the resource.
+   * The management status of the resource. Valid values:
    * 
-   * - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlap and compliance with pool allocation rules.
-   * - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDRs that comply with pool allocation rules and monitors CIDRs for overlap.
-   * - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance. When a resource is ignored, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if an automatic import allocation rule is configured for the pool).
+   * - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlaps and compliance with pool allocation rules.
+   * - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR blocks that comply with pool allocation rules and checks for CIDR overlaps.
+   * - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance. When you ignore a resource, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if automatic import allocation rules are configured for the pool).
    * 
    * @example
    * Managed
@@ -196,11 +196,11 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   overlapDetail?: ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail[];
   /**
    * @remarks
-   * The overlap status of the resource.
+   * The overlap status of the resource. Valid values:
    * 
    * - **Nonoverlapping**: The CIDR block of the resource does not overlap with other CIDR blocks within the same scope.
    * - **Overlapping**: The CIDR block of the resource overlaps with another CIDR block within the same scope.
-   * - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
+   * - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
    * 
    * @example
    * Nonoverlapping
@@ -208,7 +208,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   overlapStatus?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * vpc-bp16qjewdsunr41m1****
@@ -216,12 +216,15 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   resourceId?: string;
   /**
    * @remarks
-   * The resource name.
+   * The name of the resource.
+   * 
+   * @example
+   * Vpc-1
    */
   resourceName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the resource ownership.
+   * The ID of the Alibaba Cloud account that holds the resource ownership.
    * 
    * @example
    * 132193271328****
@@ -229,7 +232,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the region where the resource takes effect.
+   * The ID of the region where the resource is effective.
    * 
    * @example
    * cn-hangzhou
@@ -237,10 +240,10 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
   resourceRegionId?: string;
   /**
    * @remarks
-   * The resource type. Valid values:
+   * The type of the resource. Valid values:
    * 
-   * - **VPC**: The resource type is VPC.
-   * - **VSwitch**: The resource type is vSwitch.
+   * - **VPC**: VPC.
+   * - **VSwitch**: vSwitch.
    * 
    * @example
    * VPC
@@ -258,8 +261,8 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
    * @remarks
    * The status of the resource in the IPAM pool. Valid values:
    * 
-   * - **Created**: created.
-   * - **Deleted**: deleted.
+   * - **Created**: The resource is created.
+   * - **Deleted**: The resource is deleted.
    * 
    * @example
    * Created
@@ -341,7 +344,7 @@ export class ListIpamResourceCidrsResponseBodyIpamResourceCidrs extends $dara.Mo
 export class ListIpamResourceCidrsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries returned for the paginated query.
    * 
    * @example
    * 10
@@ -354,7 +357,7 @@ export class ListIpamResourceCidrsResponseBody extends $dara.Model {
   ipamResourceCidrs?: ListIpamResourceCidrsResponseBodyIpamResourceCidrs[];
   /**
    * @remarks
-   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -362,9 +365,9 @@ export class ListIpamResourceCidrsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
-   * - If **NextToken** is empty, no more results exist.
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is required.
+   * - If **NextToken** has a return value, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -372,7 +375,7 @@ export class ListIpamResourceCidrsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 49A9DE56-B68C-5FFC-BC06-509D086F287C
@@ -380,7 +383,7 @@ export class ListIpamResourceCidrsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned under the current query conditions.
+   * The total number of entries that meet the request conditions.
    * 
    * @example
    * 1000

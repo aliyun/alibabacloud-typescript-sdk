@@ -45,7 +45,7 @@ export class ListIpamPoolsResponseBodyIpamPoolsTags extends $dara.Model {
 export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   /**
    * @remarks
-   * The default subnet mask for the IPAM pool.
+   * The default network mask to allocate from the IPAM pool.
    * 
    * @example
    * 28
@@ -53,7 +53,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationDefaultCidrMask?: number;
   /**
    * @remarks
-   * The maximum subnet mask for the IPAM pool.
+   * The maximum network mask to allocate from the IPAM pool.
    * 
    * @example
    * 32
@@ -61,7 +61,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationMaxCidrMask?: number;
   /**
    * @remarks
-   * The minimum subnet mask for the IPAM pool.
+   * The minimum network mask to allocate from the IPAM pool.
    * 
    * @example
    * 8
@@ -69,7 +69,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationMinCidrMask?: number;
   /**
    * @remarks
-   * Indicates whether auto import is enabled for the address pool.
+   * Indicates whether the automatic import feature is enabled for the IPAM pool.
    * 
    * @example
    * true
@@ -77,12 +77,12 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   autoImport?: boolean;
   /**
    * @remarks
-   * The CIDR blocks that are provisioned for the address pool.
+   * The preset CIDR blocks of the IPAM pool.
    */
   cidrs?: string[];
   /**
    * @remarks
-   * The time when the IPAM pool was created.
+   * The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
    * 
    * @example
    * 2023-04-19T16:49:01Z
@@ -90,11 +90,9 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates whether the IPAM pool has sub-pools. Valid values:
-   * 
-   * - **true**
-   * 
-   * - **false**
+   * Indicates whether the IPAM pool has subpools. Valid values:
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -110,7 +108,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipVersion?: string;
   /**
    * @remarks
-   * The ID of the IPAM instance.
+   * The instance ID of the IPAM.
    * 
    * @example
    * ipam-b5mtlx3q7xcnyr****
@@ -126,7 +124,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipamPoolDescription?: string;
   /**
    * @remarks
-   * The ID of the IPAM pool.
+   * The instance ID of the IPAM pool.
    * 
    * @example
    * ipam-pool-6rcq3tobayc20t****
@@ -142,7 +140,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipamPoolName?: string;
   /**
    * @remarks
-   * The managed region of the IPAM instance to which the IPAM pool belongs.
+   * The hosted region of the IPAM instance to which the queried IPAM pool belongs.
    * 
    * @example
    * cn-hangzhou
@@ -150,7 +148,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipamRegionId?: string;
   /**
    * @remarks
-   * The ID of the IPAM scope.
+   * The instance ID of the IPAM scope.
    * 
    * @example
    * ipam-scope-glfmcyldpm8lsy****
@@ -158,11 +156,10 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipamScopeId?: string;
   /**
    * @remarks
-   * The type of the IPAM scope. Valid values:
+   * The scope type of the IPAM scope. Valid values:
    * 
-   * - **public**: the public network.
-   * 
-   * - **private**: the private network.
+   * - **public**: public network.
+   * - **private**: private network.
    * 
    * @example
    * private
@@ -170,7 +167,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipamScopeType?: string;
   /**
    * @remarks
-   * The line type of the IPv6 CIDR block.
+   * The ISP type of the IPv6 CIDR block.
    * 
    * @example
    * BGP
@@ -178,7 +175,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipv6Isp?: string;
   /**
    * @remarks
-   * Indicates whether the address pool is a shared pool.
+   * Specifies whether the IPAM pool is shared.
    * 
    * @example
    * true
@@ -194,7 +191,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The depth of the IPAM pool. Valid values: 0 to **10**.
+   * The depth of the IPAM pool. Valid values: **0** to **10**.
    * 
    * @example
    * 2
@@ -202,7 +199,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   poolDepth?: number;
   /**
    * @remarks
-   * The ID of the region where the IPAM pool is available.
+   * The ID of the region where the queried IPAM pool takes effect.
    * 
    * @example
    * cn-hangzhou
@@ -210,7 +207,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   poolRegionId?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The ID of the current region for the query request.
    * 
    * @example
    * cn-hangzhou
@@ -226,7 +223,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the source IPAM pool.
+   * The instance ID of the source IPAM pool.
    * 
    * @example
    * ipam-pool-lfnwi4jok1ss0g****
@@ -236,15 +233,11 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
    * @remarks
    * The status of the IPAM pool. Valid values:
    * 
-   * - **Creating**
-   * 
-   * - **Created**
-   * 
-   * - **Modifying**
-   * 
-   * - **Deleting**
-   * 
-   * - **Deleted**
+   * - **Creating**: The IPAM pool is being created.
+   * - **Created**: The IPAM pool is created.
+   * - **Modifying**: The IPAM pool is being modified.
+   * - **Deleting**: The IPAM pool is being deleted.
+   * - **Deleted**: The IPAM pool is deleted.
    * 
    * @example
    * Created
@@ -333,7 +326,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
 export class ListIpamPoolsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned for the paginated query.
    * 
    * @example
    * 10
@@ -341,12 +334,12 @@ export class ListIpamPoolsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of IPAM pools.
+   * The IPAM pools.
    */
   ipamPools?: ListIpamPoolsResponseBodyIpamPools[];
   /**
    * @remarks
-   * The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -354,11 +347,9 @@ export class ListIpamPoolsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no next page exists.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is required.
+   * - If **NextToken** returns a value, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -374,7 +365,7 @@ export class ListIpamPoolsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of queried entries.
    * 
    * @example
    * 1000

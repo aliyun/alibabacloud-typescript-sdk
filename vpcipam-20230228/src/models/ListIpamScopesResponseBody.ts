@@ -45,7 +45,7 @@ export class ListIpamScopesResponseBodyIpamScopesTags extends $dara.Model {
 export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   /**
    * @remarks
-   * The time when the IPAM scope was created.
+   * The time when the IPAM scope was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
    * 
    * @example
    * 2022-04-18T03:12:37Z
@@ -85,11 +85,10 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   ipamScopeName?: string;
   /**
    * @remarks
-   * The type of the IPAM scope. Valid values:
+   * The scope type of the IPAM scope. Valid values:
    * 
-   * - **public**: the public scope.
-   * 
-   * - **private**: the private scope.
+   * - **public**: Indicates the public network type.
+   * - **private**: Indicates the private network type.
    * 
    * @example
    * private
@@ -97,11 +96,10 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   ipamScopeType?: string;
   /**
    * @remarks
-   * Indicates whether the scope is the default scope. Valid values:
-   * 
-   * - **true**: The scope is the default scope.
-   * 
-   * - **false**: The scope is not the default scope.
+   * Indicates whether the IPAM scope is the default scope. Valid values:
+   *  
+   * - **true**: The IPAM scope is the default scope.
+   * - **false**: The IPAM scope is not the default scope.
    * 
    * @example
    * true
@@ -109,7 +107,7 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the IPAM scope belongs.
+   * The Alibaba Cloud account of the resource owner of the IPAM scope.
    * 
    * @example
    * 1210123456******
@@ -125,7 +123,7 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   poolCount?: number;
   /**
    * @remarks
-   * The region ID of the IPAM scope.
+   * The region ID of the queried IPAM scope.
    * 
    * @example
    * cn-hangzhou
@@ -144,11 +142,8 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
    * The status of the IPAM scope. Valid values:
    * 
    * - **Creating**: The IPAM scope is being created.
-   * 
    * - **Created**: The IPAM scope is created.
-   * 
    * - **Deleting**: The IPAM scope is being deleted.
-   * 
    * - **Deleted**: The IPAM scope is deleted.
    * 
    * @example
@@ -157,9 +152,17 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tags?: ListIpamScopesResponseBodyIpamScopesTags[];
+  /**
+   * @remarks
+   * Indicates whether the vSwitch CIDR conflict detection feature is enabled in the custom scope.
+   * 
+   * @example
+   * false
+   */
+  vSwitchConflictDetection?: boolean;
   static names(): { [key: string]: string } {
     return {
       createTime: 'CreateTime',
@@ -175,6 +178,7 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
       resourceGroupId: 'ResourceGroupId',
       status: 'Status',
       tags: 'Tags',
+      vSwitchConflictDetection: 'VSwitchConflictDetection',
     };
   }
 
@@ -193,6 +197,7 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
       resourceGroupId: 'string',
       status: 'string',
       tags: { 'type': 'array', 'itemType': ListIpamScopesResponseBodyIpamScopesTags },
+      vSwitchConflictDetection: 'boolean',
     };
   }
 
@@ -211,7 +216,7 @@ export class ListIpamScopesResponseBodyIpamScopes extends $dara.Model {
 export class ListIpamScopesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned for the paginated query.
    * 
    * @example
    * 10
@@ -219,12 +224,12 @@ export class ListIpamScopesResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of IPAM scopes.
+   * The list of IPAM scopes.
    */
   ipamScopes?: ListIpamScopesResponseBodyIpamScopes[];
   /**
    * @remarks
-   * The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -232,11 +237,9 @@ export class ListIpamScopesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used for the next page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no next page exists.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is required.
+   * - If **NextToken** has a return value, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -252,7 +255,7 @@ export class ListIpamScopesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of queried entries.
    * 
    * @example
    * 1000

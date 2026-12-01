@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetVpcIpamServiceStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the IPAM service is enabled.
+   * Indicates whether IPAM is activated.
    * 
-   * - **true**: The service is enabled.
-   * 
-   * - **false**: The service is not enabled.
+   * - **true**: Activated.
+   * - **false**: Not activated.
    * 
    * @example
    * true

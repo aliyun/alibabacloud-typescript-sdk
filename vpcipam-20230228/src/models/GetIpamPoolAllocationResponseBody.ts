@@ -13,7 +13,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   cidr?: string;
   /**
    * @remarks
-   * The time when the allocation was created.
+   * The time when the instance was created.
    * 
    * @example
    * 2024-10-15T10:24:19+08:00
@@ -21,9 +21,9 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The description of the IPAM pool allocation.
+   * The description of the IPAM pool CIDR allocation.
    * 
-   * The description must be 1 to 256 characters long. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
+   * The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. Default value: empty.
    * 
    * @example
    * ipam pool allocation description
@@ -31,7 +31,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   ipamPoolAllocationDescription?: string;
   /**
    * @remarks
-   * The ID of the IPAM pool allocation.
+   * The instance ID used to allocate the IPAM pool CIDR.
    * 
    * @example
    * ipam-pool-alloc-112za33e4****
@@ -39,9 +39,9 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   ipamPoolAllocationId?: string;
   /**
    * @remarks
-   * The name of the IPAM pool allocation.
+   * The name of the IPAM pool CIDR allocation.
    * 
-   * The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+   * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * ipam pool allocation name
@@ -49,7 +49,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   ipamPoolAllocationName?: string;
   /**
    * @remarks
-   * The ID of the IPAM pool.
+   * The instance ID of the IPAM pool.
    * 
    * @example
    * ipam-pool-6rcq3tobayc20t****
@@ -57,9 +57,9 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   ipamPoolId?: string;
   /**
    * @remarks
-   * The region of the IPAM pool to which the CIDR block allocation belongs.
+   * The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.
    * 
-   * > If the IPAM pool has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the managed region of IPAM.
+   * > If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.
    * 
    * @example
    * cn-hangzhou
@@ -83,7 +83,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the resource belongs.
+   * The ID of the Alibaba Cloud account with resource ownership.
    * 
    * @example
    * 1616080591216318
@@ -91,7 +91,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the region where the resource is deployed.
+   * The ID of the region where the resource takes effect.
    * 
    * @example
    * cn-hangzhou
@@ -102,9 +102,7 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
    * The type of the resource to which the CIDR block is allocated. Valid values:
    * 
    * - **VPC**: The resource is a VPC.
-   * 
-   * - **IpamPool**: The resource is a sub-pool.
-   * 
+   * - **IpamPool**: The resource is a subpool.
    * - **Custom**: The resource is a custom reserved CIDR block.
    * 
    * @example
@@ -121,11 +119,10 @@ export class GetIpamPoolAllocationResponseBody extends $dara.Model {
   sourceCidr?: string;
   /**
    * @remarks
-   * The status of the allocation. Valid values:
+   * The status of the instance. Valid values:
    * 
-   * - **Created**
-   * 
-   * - **Deleted**
+   * - **Created**: The instance is created.
+   * - **Deleted**: The instance is deleted.
    * 
    * @example
    * Created

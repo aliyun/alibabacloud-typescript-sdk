@@ -7,7 +7,7 @@ export class ListIpamScopesRequestTags extends $dara.Model {
    * @remarks
    * The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -17,7 +17,7 @@ export class ListIpamScopesRequestTags extends $dara.Model {
    * @remarks
    * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length. It cannot contain `http://` or `https://`.
+   * A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -57,7 +57,7 @@ export class ListIpamScopesRequest extends $dara.Model {
   ipamId?: string;
   /**
    * @remarks
-   * The instance IDs of the IPAM scopes.
+   * The list of instance IDs of IPAM scopes.
    */
   ipamScopeIds?: string[];
   /**
@@ -72,11 +72,10 @@ export class ListIpamScopesRequest extends $dara.Model {
   ipamScopeName?: string;
   /**
    * @remarks
-   * The type of the IPAM scope. Valid values:
+   * The scope type of the IPAM scope. Valid values:
    * 
-   * - **public**: the public scope.
-   * 
-   * - **private**: the private scope.
+   * - **public**: Indicates the public network type.
+   * - **private**: Indicates the private network type.
    * 
    * @example
    * private
@@ -84,7 +83,7 @@ export class ListIpamScopesRequest extends $dara.Model {
   ipamScopeType?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -92,11 +91,9 @@ export class ListIpamScopesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used for the next query. Valid values:
-   * 
-   * - You do not need to specify this parameter for the first query.
-   * 
-   * - For a subsequent query, set this parameter to the NextToken value returned from the last query.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is required, you do not need to specify this parameter.
+   * - If a next query is required, the value is the NextToken value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -106,7 +103,7 @@ export class ListIpamScopesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region where the IPAM instance is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -126,7 +123,7 @@ export class ListIpamScopesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tags?: ListIpamScopesRequestTags[];
   static names(): { [key: string]: string } {

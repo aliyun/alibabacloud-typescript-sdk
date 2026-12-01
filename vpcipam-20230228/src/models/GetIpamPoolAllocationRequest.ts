@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIpamPoolAllocationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the IPAM pool allocation.
+   * The instance ID used to allocate the IPAM pool CIDR.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class GetIpamPoolAllocationRequest extends $dara.Model {
   ipamPoolAllocationId?: string;
   /**
    * @remarks
-   * The region of the IPAM pool to which the CIDR block allocation belongs.
+   * The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.
    * 
-   * > If the IPAM pool has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the managed region of IPAM.
+   * > If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.
    * 
    * This parameter is required.
    * 

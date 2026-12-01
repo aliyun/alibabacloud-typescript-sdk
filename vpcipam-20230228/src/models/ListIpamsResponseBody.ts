@@ -45,7 +45,7 @@ export class ListIpamsResponseBodyIpamsTags extends $dara.Model {
 export class ListIpamsResponseBodyIpams extends $dara.Model {
   /**
    * @remarks
-   * The time when the IPAM was created.
+   * The time when the IPAM was created. The time follows the ISO 8601 standard and is in the UTC time zone.
    * 
    * @example
    * 2022-07-01T02:05:23Z
@@ -61,7 +61,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   defaultResourceDiscoveryAssociationId?: string;
   /**
    * @remarks
-   * The ID of the default resource discovery.
+   * The instance ID of the default resource discovery.
    * 
    * @example
    * ipam-res-disco-jt5f2af2u6nk2z321****
@@ -77,7 +77,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   ipamDescription?: string;
   /**
    * @remarks
-   * The ID of the IPAM.
+   * The instance ID of the IPAM.
    * 
    * @example
    * ipam-ccxbnsbhew0d6t****
@@ -93,15 +93,12 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   ipamName?: string;
   /**
    * @remarks
-   * The status of the IPAM. Valid values:
+   * The status of the IPAM instance. Valid values:
    * 
-   * - **Creating**: The IPAM is being created.
-   * 
-   * - **Created**: The IPAM is created.
-   * 
-   * - **Deleting**: The IPAM is being deleted.
-   * 
-   * - **Deleted**: The IPAM is deleted.
+   * - **Creating**: The instance is being created.
+   * - **Created**: The instance is created.
+   * - **Deleting**: The instance is being deleted.
+   * - **Deleted**: The instance is deleted.
    * 
    * @example
    * Created
@@ -109,12 +106,12 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   ipamStatus?: string;
   /**
    * @remarks
-   * The list of operating regions of the IPAM.
+   * The list of effective regions for the IPAM.
    */
   operatingRegionList?: string[];
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the IPAM belongs.
+   * The Alibaba Cloud account of the resource owner of the IPAM instance.
    * 
    * @example
    * 1210123456******
@@ -122,7 +119,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the default private scope that is automatically created when you create the IPAM.
+   * The ID of the default private IPAM scope created by the system after the IPAM is created.
    * 
    * @example
    * ipam-scope-okoerbco6unqfr****
@@ -130,7 +127,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   privateDefaultScopeId?: string;
   /**
    * @remarks
-   * The ID of the default public scope that is automatically created when you create the IPAM.
+   * The ID of the default public IPAM scope created by the system after the IPAM is created.
    * 
    * @example
    * ipam-scope-ovb76p1g1m19dr****
@@ -138,7 +135,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   publicDefaultScopeId?: string;
   /**
    * @remarks
-   * The ID of the region where the IPAM is created.
+   * The region ID of the queried IPAM instance.
    * 
    * @example
    * cn-hangzhou
@@ -146,7 +143,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The number of resource discovery associations.
+   * The number of resource discovery.
    * 
    * @example
    * 1
@@ -162,7 +159,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of scopes in the IPAM. Valid values: 2 to **5**.
+   * The number of IPAM scopes. Valid values: **2 to 5**.
    * 
    * @example
    * 2
@@ -170,7 +167,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
   scopeCount?: number;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tags?: ListIpamsResponseBodyIpamsTags[];
   static names(): { [key: string]: string } {
@@ -233,7 +230,7 @@ export class ListIpamsResponseBodyIpams extends $dara.Model {
 export class ListIpamsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned for the paginated query.
    * 
    * @example
    * 10
@@ -241,12 +238,12 @@ export class ListIpamsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of IPAM instances.
+   * The list of IPAM instances.
    */
   ipams?: ListIpamsResponseBodyIpams[];
   /**
    * @remarks
-   * The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 20
@@ -254,11 +251,9 @@ export class ListIpamsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no next page exists.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is to be sent.
+   * - If **NextToken** has a return value, the value indicates the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

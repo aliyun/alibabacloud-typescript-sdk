@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,42 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "VpcIpam";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'us-west-1': "vpcipam.us-west-1.aliyuncs.com",
-      'us-east-1': "vpcipam.us-east-1.aliyuncs.com",
-      'me-east-1': "vpcipam.me-east-1.aliyuncs.com",
-      'me-central-1': "vpcipam.me-central-1.aliyuncs.com",
-      'eu-west-1': "vpcipam.eu-west-1.aliyuncs.com",
-      'eu-central-1': "vpcipam.eu-central-1.aliyuncs.com",
-      'cn-zhangjiakou': "vpcipam.cn-zhangjiakou.aliyuncs.com",
-      'cn-wulanchabu': "vpcipam.cn-wulanchabu.aliyuncs.com",
-      'cn-wuhan-lr': "vpcipam.cn-wuhan-lr.aliyuncs.com",
-      'cn-shenzhen-finance-1': "vpcipam.cn-shenzhen-finance-1.aliyuncs.com",
-      'cn-shenzhen': "vpcipam.cn-shenzhen.aliyuncs.com",
-      'cn-shanghai-finance-1': "vpcipam.cn-shanghai-finance-1.aliyuncs.com",
-      'cn-shanghai': "vpcipam.cn-shanghai.aliyuncs.com",
-      'cn-qingdao': "vpcipam.cn-qingdao.aliyuncs.com",
-      'cn-nanjing': "vpcipam.cn-nanjing.aliyuncs.com",
-      'cn-huhehaote': "vpcipam.cn-huhehaote.aliyuncs.com",
-      'cn-hongkong': "vpcipam.cn-hongkong.aliyuncs.com",
-      'cn-heyuan': "vpcipam.cn-heyuan.aliyuncs.com",
-      'cn-hangzhou-finance': "vpcipam.cn-hangzhou-finance.aliyuncs.com",
-      'cn-hangzhou': "vpcipam.cn-hangzhou.aliyuncs.com",
-      'cn-guangzhou': "vpcipam.cn-guangzhou.aliyuncs.com",
-      'cn-fuzhou': "vpcipam.cn-fuzhou.aliyuncs.com",
-      'cn-chengdu': "vpcipam.cn-chengdu.aliyuncs.com",
-      'cn-beijing-finance-1': "vpcipam.cn-beijing-finance-1.aliyuncs.com",
-      'cn-beijing': "vpcipam.cn-beijing.aliyuncs.com",
-      'ap-southeast-7': "vpcipam.ap-southeast-7.aliyuncs.com",
-      'ap-southeast-6': "vpcipam.ap-southeast-6.aliyuncs.com",
-      'ap-southeast-5': "vpcipam.ap-southeast-5.aliyuncs.com",
-      'ap-southeast-3': "vpcipam.ap-southeast-3.aliyuncs.com",
-      'ap-southeast-2': "vpcipam.ap-southeast-2.aliyuncs.com",
-      'ap-southeast-1': "vpcipam.ap-southeast-1.aliyuncs.com",
-      'ap-northeast-2': "vpcipam.ap-northeast-2.aliyuncs.com",
-      'ap-northeast-1': "vpcipam.ap-northeast-1.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("vpcipam", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -65,19 +34,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds members to an IP Address Manager (IPAM).
+   * Adds members to be managed by the IPAM trusted service.
    * 
    * @remarks
-   * - Only the delegated administrator of an IPAM instance in a resource directory can perform multi-account management.
-   * - An IPAM delegated administrator can use an IPAM instance in only one region for multi-account management. A maximum of 1,000 member accounts can be added.
-   *   >Notice: 
-   *   If you add a folder as a member, the system counts all member accounts of the resource directory that are in the folder.
-   *   
-   * - Members can be of the Folder or Account type.
-   *   - Folder: The delegated IPAM administrator can view IP usage in the IPAM effective region for all resource directory member accounts in the folder.
-   *   - Account: The delegated IPAM administrator can view IP usage in the IPAM effective region for the specified resource directory member account.
-   * - A managed member cannot share its resource discovery with the IPAM delegated administrator. The IPAM delegated administrator cannot add a member if that member has already shared its resource discovery.
-   * - Adding the first member enables the IPAM trusted service for the resource directory.
+   * - Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.
+   * - The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+   * <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice>
+   * - The types of managed members include Folder and Account:
+   *   - Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.
+   *   - Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.
+   * - Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.
+   * - After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.
    * 
    * @param request - AddIpamMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -136,19 +103,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds members to an IP Address Manager (IPAM).
+   * Adds members to be managed by the IPAM trusted service.
    * 
    * @remarks
-   * - Only the delegated administrator of an IPAM instance in a resource directory can perform multi-account management.
-   * - An IPAM delegated administrator can use an IPAM instance in only one region for multi-account management. A maximum of 1,000 member accounts can be added.
-   *   >Notice: 
-   *   If you add a folder as a member, the system counts all member accounts of the resource directory that are in the folder.
-   *   
-   * - Members can be of the Folder or Account type.
-   *   - Folder: The delegated IPAM administrator can view IP usage in the IPAM effective region for all resource directory member accounts in the folder.
-   *   - Account: The delegated IPAM administrator can view IP usage in the IPAM effective region for the specified resource directory member account.
-   * - A managed member cannot share its resource discovery with the IPAM delegated administrator. The IPAM delegated administrator cannot add a member if that member has already shared its resource discovery.
-   * - Adding the first member enables the IPAM trusted service for the resource directory.
+   * - Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.
+   * - The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
+   * <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice>
+   * - The types of managed members include Folder and Account:
+   *   - Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.
+   *   - Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.
+   * - Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.
+   * - After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.
    * 
    * @param request - AddIpamMembersRequest
    * @returns AddIpamMembersResponse
@@ -162,13 +127,13 @@ export default class Client extends OpenApi {
    * Provisions a CIDR block for an IPAM pool.
    * 
    * @remarks
-   * - Before provisioning a CIDR block, make sure that you have created an IPAM pool. You can call **CreateIpamPool** to create an IPAM pool.
-   * - If the parent pool does not have a provisioned CIDR block, the subpool does not support CIDR block provisioning.
-   * - If the parent pool has a provisioned CIDR block, the subpool can have a provisioned CIDR block, and the provisioned CIDR block must be a subset of the parent pool\\"s provisioned CIDR block.
-   * - If the parent pool has a provisioned CIDR block and also has CIDR allocations, the CIDR block provisioned for the subpool must not conflict with the existing CIDR allocations.
-   * - The request to provision a CIDR block for an IPAM pool must be initiated from the IPAM hosted region.
-   * - The CIDR block provisioned for an IPAM pool must not conflict with CIDR blocks provisioned for other pools within the same scope.
-   * - The number of CIDR blocks that can be provisioned for a pool is limited. The default maximum for a public IPv6 top-level pool is 1. The default maximum for other types of pools is 50.
+   * - Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call **CreateIpamPool** to create a pool.
+   * - If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.
+   * - If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.
+   * - If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.
+   * - Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.
+   * - The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.
+   * - The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.
    * 
    * @param request - AddIpamPoolCidrRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -222,13 +187,13 @@ export default class Client extends OpenApi {
    * Provisions a CIDR block for an IPAM pool.
    * 
    * @remarks
-   * - Before provisioning a CIDR block, make sure that you have created an IPAM pool. You can call **CreateIpamPool** to create an IPAM pool.
-   * - If the parent pool does not have a provisioned CIDR block, the subpool does not support CIDR block provisioning.
-   * - If the parent pool has a provisioned CIDR block, the subpool can have a provisioned CIDR block, and the provisioned CIDR block must be a subset of the parent pool\\"s provisioned CIDR block.
-   * - If the parent pool has a provisioned CIDR block and also has CIDR allocations, the CIDR block provisioned for the subpool must not conflict with the existing CIDR allocations.
-   * - The request to provision a CIDR block for an IPAM pool must be initiated from the IPAM hosted region.
-   * - The CIDR block provisioned for an IPAM pool must not conflict with CIDR blocks provisioned for other pools within the same scope.
-   * - The number of CIDR blocks that can be provisioned for a pool is limited. The default maximum for a public IPv6 top-level pool is 1. The default maximum for other types of pools is 50.
+   * - Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call **CreateIpamPool** to create a pool.
+   * - If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.
+   * - If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.
+   * - If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.
+   * - Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.
+   * - The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.
+   * - The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.
    * 
    * @param request - AddIpamPoolCidrRequest
    * @returns AddIpamPoolCidrResponse
@@ -239,10 +204,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates a resource discovery with an IPAM instance.
+   * Associates resource discovery with an IPAM instance.
    * 
    * @remarks
-   * - You can associate a resource discovery instance with an IPAM instance only once.
+   * - A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.
    * 
    * @param request - AssociateIpamResourceDiscoveryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -305,10 +270,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates a resource discovery with an IPAM instance.
+   * Associates resource discovery with an IPAM instance.
    * 
    * @remarks
-   * - You can associate a resource discovery instance with an IPAM instance only once.
+   * - A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.
    * 
    * @param request - AssociateIpamResourceDiscoveryRequest
    * @returns AssociateIpamResourceDiscoveryResponse
@@ -319,7 +284,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group of an IPAM resource.
+   * Modifies the resource group to which an IPAM resource belongs.
    * 
    * @param request - ChangeResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -378,7 +343,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group of an IPAM resource.
+   * Modifies the resource group to which an IPAM resource belongs.
    * 
    * @param request - ChangeResourceGroupRequest
    * @returns ChangeResourceGroupResponse
@@ -389,14 +354,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an IP Address Manager (IPAM).
+   * Creates an IPAM instance.
    * 
    * @remarks
-   * - You can create only one IPAM with each Alibaba Cloud account in each region.
-   * - Only IPv4 IP addresses can be allocated.
+   * ## Operation description
+   * - Each Alibaba Cloud account can create only one IPAM instance in each region.
+   * - Currently, IPAM supports only the allocation of IPv4 addresses.
    * - When you create an IPAM instance:
-   *     - If there is no custom resource discovery in the region, the system creates a default resource discovery associated with the IPAM instance.
-   *     - If there is a custom resource discovery in the region, the system converts it to a default resource discovery and associates it with the IPAM instance.
+   *     - If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.
+   *     - If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.
    * 
    * @param request - CreateIpamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -471,14 +437,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an IP Address Manager (IPAM).
+   * Creates an IPAM instance.
    * 
    * @remarks
-   * - You can create only one IPAM with each Alibaba Cloud account in each region.
-   * - Only IPv4 IP addresses can be allocated.
+   * ## Operation description
+   * - Each Alibaba Cloud account can create only one IPAM instance in each region.
+   * - Currently, IPAM supports only the allocation of IPv4 addresses.
    * - When you create an IPAM instance:
-   *     - If there is no custom resource discovery in the region, the system creates a default resource discovery associated with the IPAM instance.
-   *     - If there is a custom resource discovery in the region, the system converts it to a default resource discovery and associates it with the IPAM instance.
+   *     - If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.
+   *     - If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.
    * 
    * @param request - CreateIpamRequest
    * @returns CreateIpamResponse
@@ -489,10 +456,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an IPAM address pool.
+   * Creates an IPAM pool.
    * 
    * @remarks
-   * - The default maximum number of public IPv6 top-level pools per ISP type per region is 1.
+   * - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
    * 
    * @param request - CreateIpamPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -599,10 +566,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an IPAM address pool.
+   * Creates an IPAM pool.
    * 
    * @remarks
-   * - The default maximum number of public IPv6 top-level pools per ISP type per region is 1.
+   * - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
    * 
    * @param request - CreateIpamPoolRequest
    * @returns CreateIpamPoolResponse
@@ -616,10 +583,10 @@ export default class Client extends OpenApi {
    * Creates a custom reserved CIDR block from an IPAM pool.
    * 
    * @remarks
-   * - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to it. You can call the **CreateIpamPool** operation to create an IPAM pool and the **AddIpamPoolCidr** operation to add a CIDR block to the pool.
-   * - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the mask must be within the range specified for the IPAM pool.
-   * - If an IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool is located.
-   * - The custom reserved CIDR block must not conflict with existing CIDR block allocations in the IPAM pool.
+   * - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the **CreateIpamPool** and **AddIpamPoolCidr** operations to create an IPAM pool and add a CIDR block to the pool, respectively.
+   * - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.
+   * - If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.
+   * - The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.
    * 
    * @param request - CreateIpamPoolAllocationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -681,10 +648,10 @@ export default class Client extends OpenApi {
    * Creates a custom reserved CIDR block from an IPAM pool.
    * 
    * @remarks
-   * - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to it. You can call the **CreateIpamPool** operation to create an IPAM pool and the **AddIpamPoolCidr** operation to add a CIDR block to the pool.
-   * - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the mask must be within the range specified for the IPAM pool.
-   * - If an IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool is located.
-   * - The custom reserved CIDR block must not conflict with existing CIDR block allocations in the IPAM pool.
+   * - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the **CreateIpamPool** and **AddIpamPoolCidr** operations to create an IPAM pool and add a CIDR block to the pool, respectively.
+   * - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.
+   * - If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.
+   * - The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.
    * 
    * @param request - CreateIpamPoolAllocationRequest
    * @returns CreateIpamPoolAllocationResponse
@@ -695,11 +662,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource discovery instance of a custom type.
+   * Creates a custom resource discovery instance.
    * 
    * @remarks
-   * - Each Alibaba Cloud account can have only one resource discovery instance in each region.
-   * - This operation creates only resource discovery instances of a custom type.
+   * - Each Alibaba Cloud account supports only one resource discovery instance per region.
+   * - This API operation only supports creating custom resource discovery instances.
    * 
    * @param request - CreateIpamResourceDiscoveryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -774,11 +741,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource discovery instance of a custom type.
+   * Creates a custom resource discovery instance.
    * 
    * @remarks
-   * - Each Alibaba Cloud account can have only one resource discovery instance in each region.
-   * - This operation creates only resource discovery instances of a custom type.
+   * - Each Alibaba Cloud account supports only one resource discovery instance per region.
+   * - This API operation only supports creating custom resource discovery instances.
    * 
    * @param request - CreateIpamResourceDiscoveryRequest
    * @returns CreateIpamResourceDiscoveryResponse
@@ -789,7 +756,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates scopes for IPAM to manage private and public IP addresses.
+   * Creates private and public IPAM scopes to manage private and public IP addresses, respectively.
    * 
    * @param request - CreateIpamScopeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -850,6 +817,10 @@ export default class Client extends OpenApi {
       query["Tag"] = request.tag;
     }
 
+    if (!$dara.isNull(request.vSwitchConflictDetection)) {
+      query["VSwitchConflictDetection"] = request.vSwitchConflictDetection;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -868,7 +839,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates scopes for IPAM to manage private and public IP addresses.
+   * Creates private and public IPAM scopes to manage private and public IP addresses, respectively.
    * 
    * @param request - CreateIpamScopeRequest
    * @returns CreateIpamScopeResponse
@@ -882,11 +853,11 @@ export default class Client extends OpenApi {
    * Deletes an IPAM instance.
    * 
    * @remarks
-   * ## Prerequisites
-   * - Before you delete an IPAM instance, ensure that all IPAM pools in the instance are deleted. You can call the **DeleteIpamPool** operation to delete the IPAM pools.
-   * - Before you delete an IPAM instance, ensure that all custom IPAM scopes in the instance are deleted. You can call the **DeleteIpamScope** operation to delete the IPAM scopes.
-   * - Before you delete an IPAM instance, ensure that the default resource discovery instance is not shared.
-   * - Before you delete an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
+   * ## Before you begin
+   * - Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the **DeleteIpamPool** operation to delete IPAM pools.
+   * - Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the **DeleteIpamScope** operation to delete IPAM scopes.
+   * - Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.
+   * - Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
    * 
    * @param request - DeleteIpamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -948,11 +919,11 @@ export default class Client extends OpenApi {
    * Deletes an IPAM instance.
    * 
    * @remarks
-   * ## Prerequisites
-   * - Before you delete an IPAM instance, ensure that all IPAM pools in the instance are deleted. You can call the **DeleteIpamPool** operation to delete the IPAM pools.
-   * - Before you delete an IPAM instance, ensure that all custom IPAM scopes in the instance are deleted. You can call the **DeleteIpamScope** operation to delete the IPAM scopes.
-   * - Before you delete an IPAM instance, ensure that the default resource discovery instance is not shared.
-   * - Before you delete an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
+   * ## Before you begin
+   * - Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the **DeleteIpamPool** operation to delete IPAM pools.
+   * - Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the **DeleteIpamScope** operation to delete IPAM scopes.
+   * - Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.
+   * - Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
    * 
    * @param request - DeleteIpamRequest
    * @returns DeleteIpamResponse
@@ -967,10 +938,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Usage notes
-   * - Before deleting a parent pool, make sure that all subpools under the parent pool have been deleted.
-   * - When a parent pool has an effective region configured and has addresses that have already been allocated, the parent pool cannot be deleted.
-   * - When a subpool has an effective region configured and has addresses that have already been allocated, the subpool cannot be deleted.
-   * - When a pool has a sharing relationship, the pool cannot be deleted.
+   * - Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.
+   * - You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.
+   * - You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.
+   * - You cannot delete a pool if the pool is shared.
    * 
    * @param request - DeleteIpamPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1033,10 +1004,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Usage notes
-   * - Before deleting a parent pool, make sure that all subpools under the parent pool have been deleted.
-   * - When a parent pool has an effective region configured and has addresses that have already been allocated, the parent pool cannot be deleted.
-   * - When a subpool has an effective region configured and has addresses that have already been allocated, the subpool cannot be deleted.
-   * - When a pool has a sharing relationship, the pool cannot be deleted.
+   * - Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.
+   * - You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.
+   * - You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.
+   * - You cannot delete a pool if the pool is shared.
    * 
    * @param request - DeleteIpamPoolRequest
    * @returns DeleteIpamPoolResponse
@@ -1101,13 +1072,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a provisioned CIDR block from an IP Address Manager (IPAM) pool.
+   * Deletes a preset CIDR block from an IPAM pool.
    * 
    * @remarks
-   * - If CIDR blocks are provisioned in both a parent pool and its sub-pools, delete the CIDR blocks from the sub-pools before you delete the CIDR block from the parent pool.
-   * - If a CIDR block is provisioned only in a parent pool, you can delete the CIDR block directly from the parent pool.
-   * - If allocations exist from the provisioned CIDR block, delete the allocations before you delete the CIDR block.
-   * - Requests to delete a provisioned CIDR block from an IPAM pool must be sent from the region where the IPAM is deployed.
+   * - If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.
+   * - If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.
+   * - If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.
+   * - Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.
    * 
    * @param request - DeleteIpamPoolCidrRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1154,13 +1125,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a provisioned CIDR block from an IP Address Manager (IPAM) pool.
+   * Deletes a preset CIDR block from an IPAM pool.
    * 
    * @remarks
-   * - If CIDR blocks are provisioned in both a parent pool and its sub-pools, delete the CIDR blocks from the sub-pools before you delete the CIDR block from the parent pool.
-   * - If a CIDR block is provisioned only in a parent pool, you can delete the CIDR block directly from the parent pool.
-   * - If allocations exist from the provisioned CIDR block, delete the allocations before you delete the CIDR block.
-   * - Requests to delete a provisioned CIDR block from an IPAM pool must be sent from the region where the IPAM is deployed.
+   * - If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.
+   * - If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.
+   * - If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.
+   * - Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.
    * 
    * @param request - DeleteIpamPoolCidrRequest
    * @returns DeleteIpamPoolCidrResponse
@@ -1171,10 +1142,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a resource discovery instance.
+   * Deletes a custom resource discovery instance.
    * 
    * @remarks
-   * - A resource discovery instance cannot be deleted if it is shared.
+   * - You cannot delete a resource discovery instance that is shared.
    * 
    * @param request - DeleteIpamResourceDiscoveryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1233,10 +1204,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a resource discovery instance.
+   * Deletes a custom resource discovery instance.
    * 
    * @remarks
-   * - A resource discovery instance cannot be deleted if it is shared.
+   * - You cannot delete a resource discovery instance that is shared.
    * 
    * @param request - DeleteIpamResourceDiscoveryRequest
    * @returns DeleteIpamResourceDiscoveryResponse
@@ -1251,8 +1222,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Usage notes
-   * - You cannot delete the two default IPAM scopes that the system automatically creates.
-   * - Before you delete a custom IPAM scope, ensure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool** operation to delete an IPAM pool.
+   * - You cannot delete the two default IPAM scopes created by the system.
+   * - Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool** operation to delete IPAM pools.
    * 
    * @param request - DeleteIpamScopeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1315,8 +1286,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Usage notes
-   * - You cannot delete the two default IPAM scopes that the system automatically creates.
-   * - Before you delete a custom IPAM scope, ensure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool** operation to delete an IPAM pool.
+   * - You cannot delete the two default IPAM scopes created by the system.
+   * - Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool** operation to delete IPAM pools.
    * 
    * @param request - DeleteIpamScopeRequest
    * @returns DeleteIpamScopeResponse
@@ -1401,7 +1372,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a specified CIDR block allocation in an IPAM pool.
+   * Queries the details of a specified IPAM pool CIDR allocation.
    * 
    * @param request - GetIpamPoolAllocationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1428,7 +1399,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a specified CIDR block allocation in an IPAM pool.
+   * Queries the details of a specified IPAM pool CIDR allocation.
    * 
    * @param request - GetIpamPoolAllocationRequest
    * @returns GetIpamPoolAllocationResponse
@@ -1477,7 +1448,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the status of the IPAM service.
+   * Queries the activation status of the IPAM feature.
    * 
    * @param request - GetVpcIpamServiceStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1528,7 +1499,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the status of the IPAM service.
+   * Queries the activation status of the IPAM feature.
    * 
    * @param request - GetVpcIpamServiceStatusRequest
    * @returns GetVpcIpamServiceStatusResponse
@@ -1627,7 +1598,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries resource information under a resource discovery.
+   * Queries the information about resources in resource discovery.
    * 
    * @param request - ListIpamDiscoveredResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1678,7 +1649,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries resource information under a resource discovery.
+   * Queries the information about resources in resource discovery.
    * 
    * @param request - ListIpamDiscoveredResourceRequest
    * @returns ListIpamDiscoveredResourceResponse
@@ -1689,7 +1660,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the members managed by the IPAM trusted service.
+   * Queries the members managed by the IPAM trusted service.
    * 
    * @param request - ListIpamMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1748,7 +1719,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the members managed by the IPAM trusted service.
+   * Queries the members managed by the IPAM trusted service.
    * 
    * @param request - ListIpamMembersRequest
    * @returns ListIpamMembersResponse
@@ -1759,7 +1730,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries CIDR block allocations in an IPAM pool.
+   * Queries the CIDR allocations of an IPAM pool.
    * 
    * @param request - ListIpamPoolAllocationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1814,7 +1785,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries CIDR block allocations in an IPAM pool.
+   * Queries the CIDR allocations of an IPAM pool.
    * 
    * @param request - ListIpamPoolAllocationsRequest
    * @returns ListIpamPoolAllocationsResponse
@@ -1883,7 +1854,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries IPAM pools.
+   * Queries IPAM pool information.
    * 
    * @param request - ListIpamPoolsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1978,7 +1949,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries IPAM pools.
+   * Queries IPAM pool information.
    * 
    * @param request - ListIpamPoolsRequest
    * @returns ListIpamPoolsResponse
@@ -2063,7 +2034,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of IPAM resource discovery instances.
+   * Queries IPAM resource discovery instances.
    * 
    * @param request - ListIpamResourceDiscoveriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2142,7 +2113,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of IPAM resource discovery instances.
+   * Queries IPAM resource discovery instances.
    * 
    * @param request - ListIpamResourceDiscoveriesRequest
    * @returns ListIpamResourceDiscoveriesResponse
@@ -2227,7 +2198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries IPAM scopes.
+   * Queries the details of IPAM scopes.
    * 
    * @param request - ListIpamScopesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2306,7 +2277,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries IPAM scopes.
+   * Queries the details of IPAM scopes.
    * 
    * @param request - ListIpamScopesRequest
    * @returns ListIpamScopesResponse
@@ -2317,7 +2288,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries one or more IPAMs.
+   * Queries IPAM instances.
    * 
    * @param request - ListIpamsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2388,7 +2359,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries one or more IPAMs.
+   * Queries IPAM instances.
    * 
    * @param request - ListIpamsRequest
    * @returns ListIpamsResponse
@@ -2553,10 +2524,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes members from the IPAM trusted service.
+   * Removes members managed by the IPAM trusted service.
    * 
    * @remarks
-   * - If the delegated IPAM administrator removes the last member, the IPAM trusted service is disabled for the resource directory.
+   * - After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.
    * 
    * @param request - RemoveIpamMembersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2615,10 +2586,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes members from the IPAM trusted service.
+   * Removes members managed by the IPAM trusted service.
    * 
    * @remarks
-   * - If the delegated IPAM administrator removes the last member, the IPAM trusted service is disabled for the resource directory.
+   * - After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.
    * 
    * @param request - RemoveIpamMembersRequest
    * @returns RemoveIpamMembersResponse
@@ -3180,6 +3151,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.resourceOwnerId)) {
       query["ResourceOwnerId"] = request.resourceOwnerId;
+    }
+
+    if (!$dara.isNull(request.vSwitchConflictDetection)) {
+      query["VSwitchConflictDetection"] = request.vSwitchConflictDetection;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

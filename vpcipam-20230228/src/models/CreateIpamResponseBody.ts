@@ -13,7 +13,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   defaultResourceDiscoveryAssociationId?: string;
   /**
    * @remarks
-   * The ID of the default resource discovery instance.
+   * The instance ID of the default resource discovery.
    * 
    * @example
    * ipam-res-disco-jt5f2af2u6nk2z321****
@@ -21,7 +21,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   defaultResourceDiscoveryId?: string;
   /**
    * @remarks
-   * The ID of the IPAM.
+   * The instance ID of the IPAM.
    * 
    * @example
    * ipam-ccxbnsbhew0d6t****
@@ -29,7 +29,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   ipamId?: string;
   /**
    * @remarks
-   * The default private scope created by the system after the IPAM is created.
+   * The ID of the default private IPAM scope created by the system after the IPAM instance is created.
    * 
    * @example
    * ipam-scope-8wiontzmiy6cg0****
@@ -37,7 +37,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   privateDefaultScopeId?: string;
   /**
    * @remarks
-   * The default public scope created by the system after the IPAM is created.
+   * The ID of the default public IPAM scope created by the system after the IPAM instance is created.
    * 
    * @example
    * ipam-scope-r5c5c7bmym1brc****
@@ -45,7 +45,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   publicDefaultScopeId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0ED8D006-F706-4D23-88ED-E11ED39DCAC0
@@ -53,7 +53,7 @@ export class CreateIpamResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of discovered resources.
+   * The number of resource discovery associations.
    * 
    * @example
    * 1

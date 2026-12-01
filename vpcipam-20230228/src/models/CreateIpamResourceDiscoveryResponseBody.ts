@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateIpamResourceDiscoveryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the resource discovery instance.
+   * The instance ID of the resource discovery.
    * 
    * @example
    * ipam-res-disco-jt5f2af2u6nk2z321****
@@ -13,7 +13,7 @@ export class CreateIpamResourceDiscoveryResponseBody extends $dara.Model {
   ipamResourceDiscoveryId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * BB2C39DE-CEB8-595A-981A-F2EFCBE7324E

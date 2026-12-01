@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpamDiscoveredResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource discovery instance ID.
+   * The instance ID of the resource discovery.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListIpamDiscoveredResourceRequest extends $dara.Model {
   ipamResourceDiscoveryId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -23,10 +23,10 @@ export class ListIpamDiscoveredResourceRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - If this is the first query or no subsequent query exists, leave this parameter empty.
-   * - If a subsequent query exists, set this parameter to the **NextToken** value returned in the previous API call.
+   * - You do not need to specify this parameter for the first query or when no subsequent queries are required.
+   * - If a subsequent query is required, set this parameter to the **NextToken** value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -36,7 +36,7 @@ export class ListIpamDiscoveredResourceRequest extends $dara.Model {
    * @remarks
    * The hosted region ID of the resource discovery instance.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -46,7 +46,7 @@ export class ListIpamDiscoveredResourceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The operating region of the resource discovery.
+   * The operation region for resource discovery.
    * 
    * This parameter is required.
    * 
@@ -58,9 +58,9 @@ export class ListIpamDiscoveredResourceRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - **VPC**: VPC.
+   * - **VPC**: VPC
    * 
-   * - **VSwitch**: vSwitch.
+   * - **VSwitch**: vSwitch
    * 
    * @example
    * VPC

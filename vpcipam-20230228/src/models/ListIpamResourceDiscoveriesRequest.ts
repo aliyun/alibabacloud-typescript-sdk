@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpamResourceDiscoveriesRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can specify up to 20 tag keys. The key cannot be an empty string.
+   * The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). The key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,7 +15,7 @@ export class ListIpamResourceDiscoveriesRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. You can specify up to 20 tag values. The value can be an empty string.
+   * The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
    * A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
@@ -49,14 +49,14 @@ export class ListIpamResourceDiscoveriesRequestTags extends $dara.Model {
 export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the resource discovery instances. You can query up to 100 instances at a time.
+   * The instance IDs of the resource discoveries. Valid values of N: 1 to 100. You can query up to 100 resource discovery instances at a time.
    */
   ipamResourceDiscoveryIds?: string[];
   /**
    * @remarks
    * The name of the resource discovery.
    * 
-   * The name must be 1 to 128 characters in length and cannot start with http\\:// or https\\://.
+   * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * test
@@ -72,7 +72,7 @@ export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   isShared?: boolean;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -80,11 +80,9 @@ export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of results. Valid values:
-   * 
-   * - If **NextToken** is empty, no more results are available.
-   * 
-   * - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** returns a value, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -94,7 +92,7 @@ export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+   * The region ID of the resource discovery to query. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 
@@ -104,7 +102,7 @@ export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the resource discovery belongs.
+   * The resource group ID of the resource discovery.
    * 
    * @example
    * rg-aek2sermdd6****
@@ -114,18 +112,16 @@ export class ListIpamResourceDiscoveriesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The list of tags.
+   * The tags.
    */
   tags?: ListIpamResourceDiscoveriesRequestTags[];
   /**
    * @remarks
    * The type of the resource discovery.
    * 
-   * > The following types are supported:
-   * >
-   * > - system: a default resource discovery created by the system.
-   * >
-   * > - custom: a custom resource discovery created by a user.
+   * > Supported types:
+   * > - system: the default resource discovery created by the system.
+   * > - custom: the custom resource discovery created by a user.
    * 
    * @example
    * system
