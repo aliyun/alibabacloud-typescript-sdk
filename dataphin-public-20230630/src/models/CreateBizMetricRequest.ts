@@ -146,7 +146,7 @@ export class CreateBizMetricRequestCreateBizMetricCommand extends $dara.Model {
   associatedTechMetricFullNames?: string[];
   /**
    * @remarks
-   * The name of the business owner. Enter the username of the owner\\"s account.
+   * The name of the business owner. Enter the username of the owner\"s account.
    * 
    * @example
    * SuperAdmin
@@ -212,7 +212,7 @@ export class CreateBizMetricRequestCreateBizMetricCommand extends $dara.Model {
   metricRelationDiagramSwitchOpen?: boolean;
   /**
    * @remarks
-   * The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\\·#$^&*()%+=) are supported. Maximum length: 256 characters.
+   * The name of the business metric. The name must be unique within the tenant. Only English letters, digits, and specific special characters (-_/\·#$^&*()%+=) are supported. Maximum length: 256 characters.
    * 
    * This parameter is required.
    * 

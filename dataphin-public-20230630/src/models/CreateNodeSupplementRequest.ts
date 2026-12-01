@@ -54,12 +54,12 @@ export class CreateNodeSupplementRequestCreateCommandFilterList extends $dara.Mo
   /**
    * @remarks
    * The filter key. Valid values:
-   * - PROJECT: project
-   * - NODE_OUTPUT_NAME: node output name
-   * - NODE_NAME: node name
-   * - NODE_ID: node ID
-   * - TARGETS: specified destination
-   * - SOURCES: specified source
+   * - PROJECT: Project.
+   * - NODE_OUTPUT_NAME: Node output name.
+   * - NODE_NAME: Node name.
+   * - NODE_ID: Node ID.
+   * - TARGETS: Specified destination.
+   * - SOURCES: Specified source.
    * 
    * @example
    * NODE_OUTPUT_NAME
@@ -141,7 +141,7 @@ export class CreateNodeSupplementRequestCreateCommandGlobalParamList extends $da
 export class CreateNodeSupplementRequestCreateCommandNodeIdList extends $dara.Model {
   /**
    * @remarks
-   * The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
+   * The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
    */
   fieldIdList?: string[];
   /**
@@ -286,7 +286,7 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
   endBizDate?: string;
   /**
    * @remarks
-   * The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.
+   * The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.
    * 
    * @example
    * NORMAL
@@ -294,7 +294,7 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
   executeStatusOfIdleNode?: string;
   /**
    * @remarks
-   * The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.
+   * The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.
    * 
    * @example
    * NORMAL
@@ -307,12 +307,12 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
   filterList?: CreateNodeSupplementRequestCreateCommandFilterList[];
   /**
    * @remarks
-   * The global parameters at runtime.
+   * The runtime global parameters.
    */
   globalParamList?: CreateNodeSupplementRequestCreateCommandGlobalParamList[];
   /**
    * @remarks
-   * The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+   * The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
    * 
    * @example
    * 20:59
@@ -320,7 +320,7 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
   maxDueTime?: string;
   /**
    * @remarks
-   * The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+   * The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
    * 
    * @example
    * 00:00
@@ -331,19 +331,19 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
    * The name of the data backfill task. If you do not specify this parameter, the system generates a name.
    * 
    * @example
-   * xx test
+   * xx_test
    */
   name?: string;
   /**
    * @remarks
-   * The IDs of the root nodes for data backfill. Multiple root nodes are supported.
+   * The root nodes for the data backfill task. Multiple root nodes are supported.
    * 
    * This parameter is required.
    */
   nodeIdList?: CreateNodeSupplementRequestCreateCommandNodeIdList[];
   /**
    * @remarks
-   * The custom parameters at runtime, configured by node.
+   * The custom parameters for runtime, configured by node.
    */
   nodeParamsList?: CreateNodeSupplementRequestCreateCommandNodeParamsList[];
   /**
@@ -366,9 +366,9 @@ export class CreateNodeSupplementRequestCreateCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:
-   * - true: ignores the scheduled run time of instances and runs all instances immediately.
-   * - false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+   * Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:
+   * - true: ignores the scheduled run time of the instances and runs all instances immediately.
+   * - false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
    * Default value: true.
    */
   runImmediately?: boolean;
@@ -469,8 +469,8 @@ export class CreateNodeSupplementRequest extends $dara.Model {
   /**
    * @remarks
    * The environment identifier. Valid values:
-   * - DEV: development environment 
-   * - PROD: production environment (default)
+   * - DEV: development environment. 
+   * - PROD: production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -488,7 +488,7 @@ export class CreateNodeSupplementRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator user ID.
    * 
    * @example
    * 30001011

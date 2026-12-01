@@ -8,9 +8,6 @@ export class ListAuthorizedDataServiceApiDetailsShrinkRequest extends $dara.Mode
    * The query request.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 30001011
    */
   listQueryShrink?: string;
   /**

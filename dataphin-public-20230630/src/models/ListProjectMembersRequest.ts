@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProjectMembersRequestListQuery extends $dara.Model {
   /**
    * @remarks
-   * The project environment.
+   * The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListProjectMembersRequestListQuery extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -72,7 +72,7 @@ export class ListProjectMembersRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 1030111021
+   * {"Env":"DEV","PageNo":1,"PageSize":20}
    */
   listQuery?: ListProjectMembersRequestListQuery;
   /**

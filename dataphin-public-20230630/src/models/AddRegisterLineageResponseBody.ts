@@ -21,7 +21,7 @@ export class AddRegisterLineageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend response exception details.
+   * The backend response error details.
    * 
    * @example
    * internal error

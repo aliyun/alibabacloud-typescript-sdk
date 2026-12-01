@@ -24,15 +24,15 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The display name of the user.
    * 
    * @example
-   * xx
+   * Sample user
    */
   displayName?: string;
   /**
    * @remarks
-   * The display name of the user without the status.
+   * The display name of the user, excluding the status.
    * 
    * @example
-   * xx
+   * Sample user
    */
   displayNameWithoutStatus?: string;
   /**
@@ -48,7 +48,7 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The Lark bot.
    * 
    * @example
-   * xx
+   * https://example.com/webhook/feishu
    */
   feiShuRobot?: string;
   /**
@@ -61,7 +61,7 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
   gmtCreate?: number;
   /**
    * @remarks
-   * The time when the user was modified.
+   * The modification time.
    * 
    * @example
    * 1717343597000
@@ -96,7 +96,7 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The username.
    * 
    * @example
-   * xx
+   * example-user
    */
   name?: string;
   /**
@@ -104,12 +104,12 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The nickname of the user.
    * 
    * @example
-   * xx
+   * Sample nickname
    */
   nickName?: string;
   /**
    * @remarks
-   * The ID of the parent Alibaba Cloud account to which the user belongs.
+   * The ID of the primary account to which the user belongs.
    * 
    * @example
    * 231313
@@ -120,12 +120,12 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The real name of the user.
    * 
    * @example
-   * xx
+   * John Doe
    */
   realName?: string;
   /**
    * @remarks
-   * The ID of the user source.
+   * The source ID of the user.
    * 
    * @example
    * 123@xx.com
@@ -144,15 +144,15 @@ export class ListAddableUsersResponseBodyPageResultUserList extends $dara.Model 
    * The WeCom bot.
    * 
    * @example
-   * xx
+   * https://example.com/webhook/wecom
    */
   weChatRobot?: string;
   /**
    * @remarks
-   * The IP address whitelist.
+   * The IP whitelist.
    * 
    * @example
-   * *
+   * 192.168.0.1
    */
   whiteIp?: string;
   static names(): { [key: string]: string } {

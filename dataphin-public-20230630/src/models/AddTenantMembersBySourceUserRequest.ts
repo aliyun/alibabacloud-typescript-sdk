@@ -13,7 +13,7 @@ export class AddTenantMembersBySourceUserRequestAddCommandSourceUserList extends
   accountName?: string;
   /**
    * @remarks
-   * The DingTalk number.
+   * The DingTalk ID.
    * 
    * @example
    * 123@dingding
@@ -24,7 +24,7 @@ export class AddTenantMembersBySourceUserRequestAddCommandSourceUserList extends
    * The display name.
    * 
    * @example
-   * xxTest
+   * xx test
    */
   displayName?: string;
   /**
@@ -51,6 +51,13 @@ export class AddTenantMembersBySourceUserRequestAddCommandSourceUserList extends
    * 2323131
    */
   sourceId?: string;
+  /**
+   * @remarks
+   * The source type.
+   * 
+   * @example
+   * aliyun
+   */
   sourceType?: string;
   static names(): { [key: string]: string } {
     return {

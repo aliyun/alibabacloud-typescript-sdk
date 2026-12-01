@@ -22,7 +22,7 @@ export class DeleteRegisterLineageShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator ID.
    * 
    * @example
    * 30001011

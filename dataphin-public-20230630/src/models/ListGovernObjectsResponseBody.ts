@@ -13,7 +13,7 @@ export class ListGovernObjectsResponseBodyPageResultDataOwners extends $dara.Mod
   displayName?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 123456
@@ -45,7 +45,7 @@ export class ListGovernObjectsResponseBodyPageResultDataOwners extends $dara.Mod
 export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Model {
   /**
    * @remarks
-   * The object ID.
+   * The ID of the object.
    * 
    * @example
    * 9223058119411358258
@@ -61,7 +61,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   parentObjectId?: string;
   /**
    * @remarks
-   * The contact email for governance issues.
+   * The contact email for the governance issue.
    * 
    * @example
    * 126983612986391@gamail.com
@@ -69,7 +69,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemContactMail?: string;
   /**
    * @remarks
-   * Other contact information for the governance problem.
+   * The other contact information for the governance issue.
    * 
    * @example
    * Li Si
@@ -77,7 +77,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemContactOther?: string;
   /**
    * @remarks
-   * The contact phone number for the governance problem.
+   * The contact phone number for the governance issue.
    * 
    * @example
    * 16278902467
@@ -85,15 +85,15 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemContactPhone?: string;
   /**
    * @remarks
-   * The description of the governance problem.
+   * The description of the governance issue.
    * 
    * @example
-   * Governance problem description
+   * Governance issue description
    */
   problemDesc?: string;
   /**
    * @remarks
-   * The submission method of the problem.
+   * The method used to submit the issue.
    * 
    * @example
    * SYSTEM
@@ -101,7 +101,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemSubmitType?: string;
   /**
    * @remarks
-   * The user who submitted the problem.
+   * The user who submitted the issue.
    * 
    * @example
    * 123456
@@ -109,7 +109,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemSubmitter?: string;
   /**
    * @remarks
-   * The username of the user who submitted the problem.
+   * The username of the user who submitted the issue.
    * 
    * @example
    * Zhang San
@@ -117,7 +117,7 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
   problemSubmitterUserName?: string;
   /**
    * @remarks
-   * The type of the governance problem.
+   * The type of the governance issue.
    */
   problemTypes?: string[];
   static names(): { [key: string]: string } {
@@ -165,10 +165,10 @@ export class ListGovernObjectsResponseBodyPageResultDataProblem extends $dara.Mo
 export class ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge extends $dara.Model {
   /**
    * @remarks
-   * The cause of the problem.
+   * The cause of the issue.
    * 
    * @example
-   * Host exception, lossy instance migration
+   * Host exception, instance migrated with data loss
    */
   cause?: string;
   /**
@@ -176,12 +176,12 @@ export class ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge extends
    * The description.
    * 
    * @example
-   * Canary release list for the scheduled startup and shutdown business domain of stores\\n
+   * Store scheduled power-on and power-off business domain grayscale list\n
    */
   desc?: string;
   /**
    * @remarks
-   * The knowledge ID.
+   * The ID of the knowledge.
    * 
    * @example
    * -341426256859
@@ -197,7 +197,7 @@ export class ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge extends
   owner?: string;
   /**
    * @remarks
-   * The owner name.
+   * The name of the owner.
    * 
    * @example
    * buc_459782
@@ -255,7 +255,7 @@ export class ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge extends
 export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   /**
    * @remarks
-   * The submission time.
+   * The time when the report was submitted.
    * 
    * @example
    * 2026-08-31 10:10:59
@@ -263,7 +263,7 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   commitTime?: string;
   /**
    * @remarks
-   * The governance object ID.
+   * The ID of the governance object.
    * 
    * @example
    * 139487419630
@@ -271,7 +271,7 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   governItemId?: number;
   /**
    * @remarks
-   * The governance object ID.
+   * The ID of the governance object.
    * 
    * @example
    * -643545112181
@@ -289,7 +289,7 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   owners?: ListGovernObjectsResponseBodyPageResultDataOwners[];
   /**
    * @remarks
-   * The governance problem object.
+   * The governance issue object.
    */
   problem?: ListGovernObjectsResponseBodyPageResultDataProblem;
   /**
@@ -297,102 +297,12 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
    * The property values.
    * 
    * @example
-   * {
-   *                     "gmt_create": "2026-08-31 06:00:22.296",
-   *                     "index_compute_type": "",
-   *                     "table_env": "PROD",
-   *                     "table_datasource_id": "1",
-   *                     "owner_id": "300006218",
-   *                     "index_catalog": "",
-   *                     "qd_feature_owner": "",
-   *                     "rule_task_start_time": "2026-08-31 06:00:00",
-   *                     "table_id": "odps.300023201.fashion_ads.api2mysql_demo",
-   *                     "rule_strength": "WEAK",
-   *                     "table_biz_unit_name": "LD_Fashion",
-   *                     "table_name": "fashion_ads.api2mysql_demo",
-   *                     "index_type": "",
-   *                     "table_datasource_from": "META_DATA",
-   *                     "datasource_type": "MaxCompute",
-   *                     "datasource_scope": "OFFLINE",
-   *                     "template_zh_tw_name": "欄位空值校正",
-   *                     "problem_submit_type": "SYSTEM",
-   *                     "template_type": "FIELD_NULL_VALUE_VALIDATE",
-   *                     "index_name_cn": "",
-   *                     "datasource_name": "Dataphin",
-   *                     "id": "918363",
-   *                     "index_id": "",
-   *                     "validate_partition": "ds=\\"20260831\\"",
-   *                     "index_owner_id": "",
-   *                     "datasource_owner": "300006218",
-   *                     "rule_name": "date_odps_test_2025-09-22 20:32:07",
-   *                     "watch_type": "TABLE",
-   *                     "validate_status": "NOT_PASS",
-   *                     "qd_feature_id": "",
-   *                     "table_desc": "api2mysql_demo",
-   *                     "is_ignore": "false",
-   *                     "rule_desc": "",
-   *                     "table_partitioned": "true",
-   *                     "template_owner": "300006218",
-   *                     "index_biz_unit_id": "",
-   *                     "table_biz_unit_id": "6865277495315392",
-   *                     "index_biz_unit_name": "",
-   *                     "watch_env": "PROD",
-   *                     "problem_contact_other": "",
-   *                     "status": "NEW",
-   *                     "datasource_from": "META_DATA",
-   *                     "table_project_name": "fashion_ads",
-   *                     "tenant_id": "300023201",
-   *                     "datasource_env": "PROD",
-   *                     "template_en_name": "Verify Field Null Values",
-   *                     "commit_time": "2026-08-31 06:00:21.135",
-   *                     "gmt_modified": "2026-08-31 06:00:22.296",
-   *                     "qd_feature_name": "",
-   *                     "table_catalog": "fashion_ads",
-   *                     "rule_status": "ENABLE",
-   *                     "problem_contact_mail": "",
-   *                     "rule_task_status": "SUCCESS",
-   *                     "rule_validate_object_type": "COLUMN",
-   *                     "watch_status": "ENABLE",
-   *                     "index_guid": "",
-   *                     "system_template": "true",
-   *                     "quality_owners": "300006218",
-   *                     "index_name": "",
-   *                     "problem_contact_phone": "",
-   *                     "watch_task_id": "8325922",
-   *                     "rule_task_id": "8328383",
-   *                     "index_desc": "",
-   *                     "table_type": "PHYSICAL_TABLE",
-   *                     "table_project_id": "6865331520706176",
-   *                     "trace_id": "time:4326023",
-   *                     "datasource_id": "1",
-   *                     "qd_feature_code": "",
-   *                     "rule_validate_object_name": "date_odps",
-   *                     "problem_desc": "date_odps_test_2025-09-22 20:32:07",
-   *                     "table_owner": "300006218",
-   *                     "quality_owner_groups": "",
-   *                     "govern_item_id": "100",
-   *                     "rule_catalogs": "COMPLETENESS",
-   *                     "table_datasource_type": "MAX_COMPUTE",
-   *                     "template_zh_cn_name": "字段空值校验",
-   *                     "rule_task_biz_date": "20260831 06:00:00",
-   *                     "problem_types": "[{\\"value\\":\\"COMPLETENESS\\"}]",
-   *                     "rule_id": "4322944",
-   *                     "problem_attachment_file_ids": "null",
-   *                     "watch_name": "",
-   *                     "template_name": "",
-   *                     "schedule_params": "",
-   *                     "is_rectify": "false",
-   *                     "rule_task_end_time": "",
-   *                     "watch_id": "3841908",
-   *                     "validate_result": "false",
-   *                     "qd_feature_guid": "",
-   *                     "govern_object_id": "913836",
-   *                     "template_id": "100"
+   * {"status":"NEW","govern_object_id":"913836"}
    */
   properties?: { [key: string]: any };
   /**
    * @remarks
-   * The rectification ID.
+   * The ID of the rectification.
    * 
    * @example
    * -787032739353
@@ -400,7 +310,7 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   rectifyId?: number;
   /**
    * @remarks
-   * The rectification name.
+   * The name of the rectification.
    * 
    * @example
    * Test rectification
@@ -408,7 +318,7 @@ export class ListGovernObjectsResponseBodyPageResultData extends $dara.Model {
   rectifyName?: string;
   /**
    * @remarks
-   * The rectification status.
+   * The remediation status.
    * 
    * @example
    * NEW
@@ -541,7 +451,7 @@ export class ListGovernObjectsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend response exception details.
+   * The details of the backend response exception.
    * 
    * @example
    * internal error

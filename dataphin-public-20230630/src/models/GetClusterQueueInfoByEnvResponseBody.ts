@@ -112,7 +112,7 @@ export class GetClusterQueueInfoByEnvResponseBodyData extends $dara.Model {
    * The resource specification.
    * 
    * @example
-   * {\\n  \\"kind\\" : \\"kubernetes\\",\\n  \\"kubernetes\\{"namespace" : "n1730341728989z7",    "clusterName" : "a51578bdcce145"  },  "state" : "ONLINE"}
+   * {\n  \"kind\" : \"kubernetes\",\n  \"kubernetes\{"namespace" : "n1730341728989z7",    "clusterName" : "a51578bdcce145"  },  "state" : "ONLINE"}
    */
   spec?: string;
   /**

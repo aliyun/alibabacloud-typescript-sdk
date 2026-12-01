@@ -8,7 +8,7 @@ export class CreateDatasetRequestCreateCommandApiInfoRequestParamList extends $d
    * The default value.
    * 
    * @example
-   * test
+   * default
    */
   defaultValue?: string;
   /**
@@ -16,7 +16,7 @@ export class CreateDatasetRequestCreateCommandApiInfoRequestParamList extends $d
    * The description.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
@@ -27,22 +27,25 @@ export class CreateDatasetRequestCreateCommandApiInfoRequestParamList extends $d
   /**
    * @remarks
    * Specifies whether the parameter is required.
+   * 
+   * @example
+   * false
    */
   must?: boolean;
   /**
    * @remarks
-   * The name of the parameter.
+   * The parameter name.
    * 
    * @example
-   * col01
+   * test
    */
   paramName?: string;
   /**
    * @remarks
-   * The type of the parameter.
+   * The parameter type.
    * 
    * @example
-   * int
+   * string
    */
   paramType?: string;
   /**
@@ -92,28 +95,31 @@ export class CreateDatasetRequestCreateCommandApiInfoResponseParamList extends $
    * The description.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
    * @remarks
    * Specifies whether the parameter is a URL parameter.
+   * 
+   * @example
+   * false
    */
   isUrl?: boolean;
   /**
    * @remarks
-   * The name of the parameter.
+   * The parameter name.
    * 
    * @example
-   * col01
+   * test
    */
   paramName?: string;
   /**
    * @remarks
-   * The type of the parameter.
+   * The parameter type.
    * 
    * @example
-   * int
+   * string
    */
   paramType?: string;
   /**
@@ -156,7 +162,7 @@ export class CreateDatasetRequestCreateCommandApiInfoResponseParamList extends $
 export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
   /**
    * @remarks
-   * The execution timeout period in seconds.
+   * The execution timeout in seconds.
    * 
    * @example
    * 60
@@ -167,7 +173,7 @@ export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
    * The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
    * 
    * @example
-   * 1
+   * 2
    */
   executeMode?: number;
   /**
@@ -175,7 +181,7 @@ export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
    * The data service API group.
    * 
    * @example
-   * 1011
+   * 217
    */
   osApiGroup?: number;
   /**
@@ -183,7 +189,7 @@ export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
    * The data service project.
    * 
    * @example
-   * 1022
+   * 61
    */
   osProject?: number;
   /**
@@ -191,7 +197,7 @@ export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
    * The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
    * 
    * @example
-   * 1
+   * 2
    */
   protocol?: number;
   /**
@@ -204,17 +210,17 @@ export class CreateDatasetRequestCreateCommandApiInfo extends $dara.Model {
   requestMethod?: number;
   /**
    * @remarks
-   * The list of request parameters.
+   * The request parameter list.
    */
   requestParamList?: CreateDatasetRequestCreateCommandApiInfoRequestParamList[];
   /**
    * @remarks
-   * The list of response parameters.
+   * The response parameter list.
    */
   responseParamList?: CreateDatasetRequestCreateCommandApiInfoResponseParamList[];
   /**
    * @remarks
-   * The timeout period in seconds.
+   * The timeout in seconds.
    * 
    * @example
    * 60
@@ -347,7 +353,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
    * This parameter is required.
    * 
    * @example
-   * instance:mongodb
+   * 1024
    */
   dimension?: number;
   /**
@@ -365,12 +371,12 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
    * The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
    * 
    * @example
-   * {M:30, efConstruction:360}
+   * {"M":30,"efConstruction":360}
    */
   indexParams?: { [key: string]: any };
   /**
    * @remarks
-   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
    * 
    * This parameter is required.
    * 
@@ -380,7 +386,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
   indexType?: string;
   /**
    * @remarks
-   * The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+   * The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
    * 
    * This parameter is required.
    * 
@@ -483,7 +489,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
   url?: boolean;
   /**
    * @remarks
-   * The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
+   * The vector index configuration.
    */
   vectorIndexConfig?: CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSchemaColumnsVectorIndexConfig;
   static names(): { [key: string]: string } {
@@ -557,7 +563,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
 export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig extends $dara.Model {
   /**
    * @remarks
-   * The data source ID. The data source must match the metadata storage type.
+   * The data source ID.
    * 
    * This parameter is required.
    * 
@@ -611,7 +617,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig
   prodSchema?: string;
   /**
    * @remarks
-   * The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.
+   * The table name.
    * 
    * This parameter is required.
    * 
@@ -670,7 +676,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConf
    * This parameter is required.
    * 
    * @example
-   * instance:MySQL.monitor
+   * 1024
    */
   dimension?: number;
   /**
@@ -688,12 +694,12 @@ export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConf
    * The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
    * 
    * @example
-   * {M:30, efConstruction:360}
+   * {"M":30,"efConstruction":360}
    */
   indexParams?: { [key: string]: any };
   /**
    * @remarks
-   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
    * 
    * This parameter is required.
    * 
@@ -703,7 +709,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConf
   indexType?: string;
   /**
    * @remarks
-   * The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+   * The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
    * 
    * This parameter is required.
    * 
@@ -880,7 +886,7 @@ export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConf
 export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig extends $dara.Model {
   /**
    * @remarks
-   * The data source type of the meta table. Only KAFKA is supported in the current phase.
+   * The data source type of the metadata table. Only KAFKA is supported in the current phase.
    * 
    * This parameter is required.
    * 
@@ -890,17 +896,17 @@ export class CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConf
   datasourceType?: string;
   /**
    * @remarks
-   * The name of the meta table.
+   * The name of the metadata table.
    * 
    * This parameter is required.
    * 
    * @example
-   * Test meta table
+   * Test metadata table
    */
   metaTableName?: string;
   /**
    * @remarks
-   * The ID of the project to which the meta table belongs. Cross-project access is supported.
+   * The ID of the project to which the metadata table belongs. Cross-project access is supported.
    * 
    * This parameter is required.
    * 
@@ -956,7 +962,7 @@ export class CreateDatasetRequestCreateCommandVersionConfig extends $dara.Model 
   metadataStorageConfig?: CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig;
   /**
    * @remarks
-   * The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+   * The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
    */
   realtimeMetaTableConfig?: CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig;
   /**
@@ -1006,12 +1012,12 @@ export class CreateDatasetRequestCreateCommandVersionConfig extends $dara.Model 
 export class CreateDatasetRequestCreateCommand extends $dara.Model {
   /**
    * @remarks
-   * The API information for the online dataset.
+   * The API information for online datasets.
    */
   apiInfo?: CreateDatasetRequestCreateCommandApiInfo;
   /**
    * @remarks
-   * The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
+   * The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
    * 
    * This parameter is required.
    * 
@@ -1037,7 +1043,7 @@ export class CreateDatasetRequestCreateCommand extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * **The directory (obtained from the file service by using the file ID).**
+   * **The directory, which is obtained from the file service by using the file ID.**
    * 
    * This parameter is required.
    * 
@@ -1063,12 +1069,12 @@ export class CreateDatasetRequestCreateCommand extends $dara.Model {
   metadataStorageType?: string;
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * This parameter is required.
    * 
    * @example
-   * xx test
+   * xx_test
    */
   name?: string;
   /**
@@ -1081,7 +1087,7 @@ export class CreateDatasetRequestCreateCommand extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+   * The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
    * 
    * This parameter is required.
    * 
@@ -1099,7 +1105,7 @@ export class CreateDatasetRequestCreateCommand extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The type of the dataset. Valid values: FILE, TABLE, and HYBRID.
+   * The dataset type. Valid values: FILE, TABLE, and HYBRID.
    * 
    * This parameter is required.
    * 

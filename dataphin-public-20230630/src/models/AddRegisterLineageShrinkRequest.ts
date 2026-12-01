@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRegisterLineageShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The command to register data lineage.
+   * The command for registering lineage.
    * 
    * This parameter is required.
    */
@@ -22,7 +22,7 @@ export class AddRegisterLineageShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The operator user ID.
    * 
    * @example
    * 30001011

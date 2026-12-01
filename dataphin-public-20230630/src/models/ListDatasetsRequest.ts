@@ -50,7 +50,7 @@ export class ListDatasetsRequestDatasetQuery extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -92,7 +92,7 @@ export class ListDatasetsRequestDatasetQuery extends $dara.Model {
   tenantId?: number;
   /**
    * @remarks
-   * The dataset type. If this parameter is left empty, all types are queried.
+   * The dataset types. If this parameter is left empty, all types are queried.
    */
   typeList?: string[];
   static names(): { [key: string]: string } {
@@ -159,7 +159,7 @@ export class ListDatasetsRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator user ID.
+   * The operator ID.
    * 
    * @example
    * 30001011

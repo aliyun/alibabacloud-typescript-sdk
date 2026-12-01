@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishObjectListRequestPublishCommand extends $dara.Model {
   /**
    * @remarks
-   * The publish comment. The maximum length is 1,024 characters.
+   * The publish message. The maximum string length is 1,024 characters.
    * 
    * This parameter is required.
    * 
@@ -13,6 +13,14 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
    * Publish
    */
   comment?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable publish approval. Default value: false.
+   * 
+   * @example
+   * true/false
+   */
+  openPublishApprove?: boolean;
   /**
    * @remarks
    * The project ID.
@@ -25,7 +33,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.
+   * The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.
    * 
    * This parameter is required.
    */
@@ -33,6 +41,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       comment: 'Comment',
+      openPublishApprove: 'OpenPublishApprove',
       projectId: 'ProjectId',
       submitIdList: 'SubmitIdList',
     };
@@ -41,6 +50,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       comment: 'string',
+      openPublishApprove: 'boolean',
       projectId: 'number',
       submitIdList: { 'type': 'array', 'itemType': 'number' },
     };
@@ -71,7 +81,7 @@ export class PublishObjectListRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The ID of the operator.
    * 
    * @example
    * 30001011

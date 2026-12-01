@@ -220,7 +220,7 @@ export class ListBatchTemplatesResponseBodyPageResultTemplateList extends $dara.
    * 
    * @example
    * #!/bin/bash
-   * echo \\"hello world\\"
+   * echo \"hello world\"
    */
   content?: string;
   /**

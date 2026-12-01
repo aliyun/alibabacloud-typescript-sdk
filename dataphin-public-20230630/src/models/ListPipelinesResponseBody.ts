@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPipelinesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The list of user IDs of the development owners.
+   * The list of user IDs of the developers.
    */
   developOwners?: string[];
   /**
@@ -13,7 +13,7 @@ export class ListPipelinesResponseBodyDataList extends $dara.Model {
    * The directory.
    * 
    * @example
-   * /dwd/Financial domain/
+   * /dwd/Finance domain/
    */
   directory?: string;
   /**
@@ -147,7 +147,7 @@ export class ListPipelinesResponseBodyDataList extends $dara.Model {
 export class ListPipelinesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of task information on the current page.
+   * The list of tasks on the current page.
    */
   list?: ListPipelinesResponseBodyDataList[];
   /**
@@ -176,7 +176,7 @@ export class ListPipelinesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records that meet the query conditions.
+   * The total number of records that meet the conditions.
    * 
    * @example
    * 105
@@ -217,7 +217,7 @@ export class ListPipelinesResponseBodyData extends $dara.Model {
 export class ListPipelinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The request error code. OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -238,7 +238,7 @@ export class ListPipelinesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message.
+   * The error message of the request.
    * 
    * @example
    * successful

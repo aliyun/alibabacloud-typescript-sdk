@@ -13,8 +13,8 @@ export class CreateNodeSupplementShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The environment identifier. Valid values:
-   * - DEV: development environment 
-   * - PROD: production environment (default)
+   * - DEV: development environment. 
+   * - PROD: production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -32,7 +32,7 @@ export class CreateNodeSupplementShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator user ID.
    * 
    * @example
    * 30001011

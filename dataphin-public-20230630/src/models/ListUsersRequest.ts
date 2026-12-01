@@ -59,7 +59,7 @@ export class ListUsersRequestListQuery extends $dara.Model {
 export class ListUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The paged query for paging.
+   * The paging query.
    * 
    * This parameter is required.
    */

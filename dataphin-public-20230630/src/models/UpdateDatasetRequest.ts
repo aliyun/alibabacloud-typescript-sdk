@@ -8,7 +8,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList extends $d
    * The default value.
    * 
    * @example
-   * 1
+   * default
    */
   defaultValue?: string;
   /**
@@ -16,7 +16,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList extends $d
    * The description.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
@@ -27,6 +27,9 @@ export class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList extends $d
   /**
    * @remarks
    * Specifies whether the parameter is required.
+   * 
+   * @example
+   * false
    */
   must?: boolean;
   /**
@@ -34,7 +37,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList extends $d
    * The name of the parameter.
    * 
    * @example
-   * col01
+   * test
    */
   paramName?: string;
   /**
@@ -42,15 +45,15 @@ export class UpdateDatasetRequestUpdateCommandApiInfoRequestParamList extends $d
    * The type of the parameter.
    * 
    * @example
-   * int
+   * STRING
    */
   paramType?: string;
   /**
    * @remarks
-   * The example value.
+   * The sample value.
    * 
    * @example
-   * 1
+   * test
    */
   sample?: string;
   static names(): { [key: string]: string } {
@@ -92,12 +95,15 @@ export class UpdateDatasetRequestUpdateCommandApiInfoResponseParamList extends $
    * The description.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
    * @remarks
    * Specifies whether the parameter is a URL parameter.
+   * 
+   * @example
+   * false
    */
   isUrl?: boolean;
   /**
@@ -105,7 +111,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfoResponseParamList extends $
    * The name of the parameter.
    * 
    * @example
-   * col01
+   * test
    */
   paramName?: string;
   /**
@@ -113,15 +119,15 @@ export class UpdateDatasetRequestUpdateCommandApiInfoResponseParamList extends $
    * The type of the parameter.
    * 
    * @example
-   * int
+   * STRING
    */
   paramType?: string;
   /**
    * @remarks
-   * The example value.
+   * The sample value.
    * 
    * @example
-   * 1
+   * test
    */
   sample?: string;
   static names(): { [key: string]: string } {
@@ -164,7 +170,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfo extends $dara.Model {
   execTimeout?: number;
   /**
    * @remarks
-   * The execution mode. Valid values: 1: synchronous, 2: asynchronous.
+   * The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
    * 
    * @example
    * 1
@@ -175,7 +181,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfo extends $dara.Model {
    * The data service API group.
    * 
    * @example
-   * 1011
+   * 216
    */
   osApiGroup?: number;
   /**
@@ -183,7 +189,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfo extends $dara.Model {
    * The data service project.
    * 
    * @example
-   * 1012
+   * 61
    */
   osProject?: number;
   /**
@@ -199,7 +205,7 @@ export class UpdateDatasetRequestUpdateCommandApiInfo extends $dara.Model {
    * The request method. Valid values: 1: GET, 2: LIST.
    * 
    * @example
-   * 1
+   * 2
    */
   requestMethod?: number;
   /**
@@ -347,7 +353,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
    * This parameter is required.
    * 
    * @example
-   * instance:mongodb
+   * 0
    */
   dimension?: number;
   /**
@@ -365,7 +371,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
    * The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
    * 
    * @example
-   * {M:30, efConstruction:360}
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
@@ -431,7 +437,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
   comment?: string;
   /**
    * @remarks
-   * **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+   * **The array element subtype. This parameter is valid only when the type is ARRAY.**
    * 
    * @example
    * INT64
@@ -439,7 +445,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
   elementType?: string;
   /**
    * @remarks
-   * The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.
+   * The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
    * 
    * @example
    * 250
@@ -527,7 +533,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
 export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchema extends $dara.Model {
   /**
    * @remarks
-   * The list of columns.
+   * The column list.
    */
   columns?: UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchemaColumns[];
   static names(): { [key: string]: string } {
@@ -583,7 +589,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig
   devSchema?: string;
   /**
    * @remarks
-   * Specifies whether to store the metadata in a new table or an existing table.
+   * The metadata storage mode.
    * 
    * This parameter is required.
    * 
@@ -670,7 +676,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
    * This parameter is required.
    * 
    * @example
-   * instance
+   * 0
    */
   dimension?: number;
   /**
@@ -688,7 +694,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
    * The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
    * 
    * @example
-   * {M:30, efConstruction:360}
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
@@ -754,7 +760,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
   comment?: string;
   /**
    * @remarks
-   * **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+   * **The array element subtype. This parameter is valid only when the type is ARRAY.**
    * 
    * @example
    * INT64
@@ -806,7 +812,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
   url?: boolean;
   /**
    * @remarks
-   * The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.
+   * The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
    */
   vectorIndexConfig?: UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig;
   static names(): { [key: string]: string } {
@@ -850,7 +856,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
 export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchema extends $dara.Model {
   /**
    * @remarks
-   * **The list of columns.**
+   * **The column list.**
    */
   columns?: UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumns[];
   static names(): { [key: string]: string } {
@@ -880,7 +886,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
 export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig extends $dara.Model {
   /**
    * @remarks
-   * The data source type of the metadata table. Only KAFKA is supported in the current version.
+   * The data source type of the meta table. Only KAFKA is supported in the current phase.
    * 
    * This parameter is required.
    * 
@@ -890,17 +896,17 @@ export class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConf
   datasourceType?: string;
   /**
    * @remarks
-   * The name of the metadata table.
+   * The meta table name.
    * 
    * This parameter is required.
    * 
    * @example
-   * Test metadata table
+   * Test meta table
    */
   metaTableName?: string;
   /**
    * @remarks
-   * The ID of the project to which the metadata table belongs. Cross-project access is supported.
+   * The ID of the project to which the meta table belongs. Cross-project access is supported.
    * 
    * This parameter is required.
    * 
@@ -956,7 +962,7 @@ export class UpdateDatasetRequestUpdateCommandVersionConfig extends $dara.Model 
   metadataStorageConfig?: UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig;
   /**
    * @remarks
-   * The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+   * The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
    */
   realtimeMetaTableConfig?: UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig;
   /**
@@ -1011,7 +1017,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   apiInfo?: UpdateDatasetRequestUpdateCommandApiInfo;
   /**
    * @remarks
-   * The **content type**.
+   * The content type.
    * 
    * @example
    * GENERAL
@@ -1027,7 +1033,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   dataCellId?: string;
   /**
    * @remarks
-   * The **description**.
+   * The description.
    * 
    * @example
    * Test dataset
@@ -1035,7 +1041,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The file ID, which is the file ID used during creation.
+   * The file ID used during creation.
    * 
    * This parameter is required.
    * 
@@ -1055,7 +1061,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The **metastore type**.
+   * The metastore type.
    * 
    * @example
    * POSTGRESQL
@@ -1079,7 +1085,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * **Dataset Scenarios:** `OFFLINE` (offline, default) / `REALTIME` (real-time).
+   * The dataset scenarios. Valid values: `OFFLINE` (offline, default) and `REALTIME` (real-time).
    * 
    * @example
    * OFFLINE
@@ -1087,7 +1093,7 @@ export class UpdateDatasetRequestUpdateCommand extends $dara.Model {
   scenario?: string;
   /**
    * @remarks
-   * The **storage type**.
+   * The storage type.
    * 
    * @example
    * OSS

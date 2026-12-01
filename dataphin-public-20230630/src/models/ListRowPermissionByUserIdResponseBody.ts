@@ -161,7 +161,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultDataRules extends $d
    * Indicates whether the rule is deleted.
    * 
    * @example
-   * 0
+   * false
    */
   isDelete?: boolean;
   /**
@@ -235,7 +235,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultDataRules extends $d
 export class ListRowPermissionByUserIdResponseBodyPageResultDataTables extends $dara.Model {
   /**
    * @remarks
-   * The field of the table.
+   * The table column.
    * 
    * @example
    * business_id
@@ -375,7 +375,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResultData extends $dara.M
 export class ListRowPermissionByUserIdResponseBodyPageResult extends $dara.Model {
   /**
    * @remarks
-   * The query result.
+   * The query results.
    */
   data?: ListRowPermissionByUserIdResponseBodyPageResultData[];
   /**
@@ -415,7 +415,7 @@ export class ListRowPermissionByUserIdResponseBodyPageResult extends $dara.Model
 export class ListRowPermissionByUserIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request is successful.
+   * The error code. OK indicates that the request is successful.
    * 
    * @example
    * OK

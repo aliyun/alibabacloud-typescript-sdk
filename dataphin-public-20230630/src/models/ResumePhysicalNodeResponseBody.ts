@@ -8,7 +8,7 @@ export class ResumePhysicalNodeResponseBodyNodeOperateResultList extends $dara.M
    * The error message returned when the operation fails.
    * 
    * @example
-   * xx
+   * Failed to resume node scheduling
    */
   errorMessage?: string;
   /**
@@ -55,7 +55,7 @@ export class ResumePhysicalNodeResponseBodyNodeOperateResultList extends $dara.M
 export class ResumePhysicalNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request is normal.
+   * The error code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -63,7 +63,7 @@ export class ResumePhysicalNodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code returned by the backend.
+   * The HTTP status code of the backend response.
    * 
    * @example
    * 200

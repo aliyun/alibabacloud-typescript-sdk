@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRowPermissionRequestCreateRowPermissionCommandMappingColumns extends $dara.Model {
   /**
    * @remarks
-   * The description of the mapping column.
+   * The description of the mapped column.
    * 
    * @example
    * Control the business ID field
@@ -13,7 +13,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandMappingColumns 
   columnDesc?: string;
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandMappingColumns 
   columnName?: string;
   /**
    * @remarks
-   * The type of the mapping column.
+   * The type of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandMappingColumns 
 export class CreateRowPermissionRequestCreateRowPermissionCommandRulesExpressions extends $dara.Model {
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandRulesExpression
   type?: string;
   /**
    * @remarks
-   * The operation values of the expression.
+   * The operand values of the expression.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -182,9 +182,6 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandRulesUserMappin
    * The accounts bound to the rule.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * PERSONAL
    */
   accounts?: CreateRowPermissionRequestCreateRowPermissionCommandRulesUserMappingListAccounts[];
   static names(): { [key: string]: string } {
@@ -223,10 +220,10 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandRules extends $
   expressions?: CreateRowPermissionRequestCreateRowPermissionCommandRulesExpressions[];
   /**
    * @remarks
-   * Specifies whether to delete the rule.
+   * Specifies whether the rule is deleted.
    * 
    * @example
-   * 1
+   * true
    */
   isDelete?: boolean;
   /**
@@ -302,7 +299,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandRules extends $
 export class CreateRowPermissionRequestCreateRowPermissionCommandTables extends $dara.Model {
   /**
    * @remarks
-   * The table column.
+   * The column of the table.
    * 
    * This parameter is required.
    * 
@@ -312,7 +309,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandTables extends 
   columnName?: string;
   /**
    * @remarks
-   * The name of the mapping column.
+   * The name of the mapped column.
    * 
    * This parameter is required.
    * 
@@ -358,7 +355,7 @@ export class CreateRowPermissionRequestCreateRowPermissionCommandTables extends 
 export class CreateRowPermissionRequestCreateRowPermissionCommand extends $dara.Model {
   /**
    * @remarks
-   * The mapping columns.
+   * The mapped columns.
    * 
    * This parameter is required.
    */

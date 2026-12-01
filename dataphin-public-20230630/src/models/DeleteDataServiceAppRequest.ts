@@ -10,7 +10,7 @@ export class DeleteDataServiceAppRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * -535093682933
+   * 12345
    */
   appId?: number;
   /**

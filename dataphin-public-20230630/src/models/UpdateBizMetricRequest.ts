@@ -146,7 +146,7 @@ export class UpdateBizMetricRequestUpdateBizMetricCommand extends $dara.Model {
   associatedTechMetricFullNames?: string[];
   /**
    * @remarks
-   * The business owner. Enter the username of the owner\\"s account.
+   * The business owner. Enter the username of the owner\"s account.
    * 
    * @example
    * SuperAdmin

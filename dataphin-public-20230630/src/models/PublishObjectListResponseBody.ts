@@ -35,7 +35,7 @@ export class PublishObjectListResponseBodyPublishResult extends $dara.Model {
 export class PublishObjectListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request is normal.
+   * The error code. OK indicates that the request is normal.
    * 
    * @example
    * OK

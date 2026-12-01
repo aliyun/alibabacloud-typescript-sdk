@@ -20,7 +20,7 @@ export class ListProjectMembersShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 1030111021
+   * {"Env":"DEV","PageNo":1,"PageSize":20}
    */
   listQueryShrink?: string;
   /**

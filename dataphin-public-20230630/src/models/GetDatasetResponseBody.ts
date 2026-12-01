@@ -48,7 +48,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The date format.
    * 
    * @example
-   * yyyyMMdd
+   * yyyy-mm-dd
    */
   dateFormat?: string;
   /**
@@ -56,20 +56,23 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The default value.
    * 
    * @example
-   * 1
+   * text
    */
   defaultValue?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the dataset.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
    * @remarks
    * Specifies whether the parameter is a URL parameter.
+   * 
+   * @example
+   * false
    */
   isUrl?: boolean;
   /**
@@ -77,12 +80,15 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The mapping column.
    * 
    * @example
-   * col01
+   * mapping-col
    */
   mappingColumn?: string;
   /**
    * @remarks
    * Specifies whether the parameter is required.
+   * 
+   * @example
+   * false
    */
   must?: boolean;
   /**
@@ -90,12 +96,15 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The operator.
    * 
    * @example
-   * =
+   * equal
    */
   operator?: string;
   /**
    * @remarks
    * Specifies whether the parameter is optional.
+   * 
+   * @example
+   * false
    */
   optional?: boolean;
   /**
@@ -111,7 +120,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The parameter name.
    * 
    * @example
-   * col01
+   * text
    */
   paramName?: string;
   /**
@@ -119,7 +128,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The parameter type.
    * 
    * @example
-   * int
+   * STRING
    */
   paramType?: string;
   /**
@@ -127,7 +136,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList 
    * The sample value.
    * 
    * @example
-   * 1
+   * text
    */
   sample?: string;
   /**
@@ -189,20 +198,23 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The date format.
    * 
    * @example
-   * yyyyMMdd
+   * yyyy-mm-dd
    */
   dateFormat?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the dataset.
    * 
    * @example
-   * test
+   * test value
    */
   descr?: string;
   /**
    * @remarks
    * Specifies whether the parameter is a URL parameter.
+   * 
+   * @example
+   * false
    */
   isUrl?: boolean;
   /**
@@ -210,7 +222,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The mapping column.
    * 
    * @example
-   * col01
+   * map-col
    */
   mappingColumn?: string;
   /**
@@ -218,7 +230,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The original column name.
    * 
    * @example
-   * col01
+   * original-col
    */
   originalColumn?: string;
   /**
@@ -226,7 +238,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The parameter name.
    * 
    * @example
-   * col01
+   * text
    */
   paramName?: string;
   /**
@@ -234,7 +246,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The parameter type.
    * 
    * @example
-   * int
+   * string
    */
   paramType?: string;
   /**
@@ -242,7 +254,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList
    * The sample value.
    * 
    * @example
-   * 1
+   * text
    */
   sample?: string;
   /**
@@ -296,7 +308,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
    * The business ID.
    * 
    * @example
-   * 1011
+   * 17234352
    */
   apiNo?: number;
   /**
@@ -311,7 +323,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
   execTimeout?: number;
   /**
    * @remarks
-   * The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
+   * The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
    * 
    * This parameter is required.
    * 
@@ -326,7 +338,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
    * This parameter is required.
    * 
    * @example
-   * 1011
+   * 216
    */
   osApiGroup?: number;
   /**
@@ -334,7 +346,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
    * The name of the data service API group.
    * 
    * @example
-   * test
+   * default-group
    */
   osApiGroupName?: string;
   /**
@@ -344,7 +356,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
    * This parameter is required.
    * 
    * @example
-   * 1060
+   * 67
    */
   osProject?: number;
   /**
@@ -352,12 +364,12 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
    * The name of the data service project.
    * 
    * @example
-   * 1012
+   * wm-project
    */
   osProjectName?: string;
   /**
    * @remarks
-   * The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
+   * The protocol type. Valid values: 1: HTTPS, 2: HTTP, 3: HTTP and HTTPS.
    * 
    * This parameter is required.
    * 
@@ -367,7 +379,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
   protocol?: number;
   /**
    * @remarks
-   * The request method. Valid values: 1: GET. 2: LIST.
+   * The request method. Valid values: 1: GET, 2: LIST.
    * 
    * This parameter is required.
    * 
@@ -377,14 +389,14 @@ export class GetDatasetResponseBodyDatasetDTOVersionListApiInfo extends $dara.Mo
   requestMethod?: number;
   /**
    * @remarks
-   * The list of request parameters.
+   * The request parameter list.
    * 
    * This parameter is required.
    */
   requestParamList?: GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList[];
   /**
    * @remarks
-   * The list of response parameters.
+   * The response parameter list.
    */
   responseParamList?: GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList[];
   /**
@@ -525,12 +537,12 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigFileSto
 export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumnsVectorIndexConfig extends $dara.Model {
   /**
    * @remarks
-   * The vector dimension.
+   * The embedding dimension.
    * 
    * This parameter is required.
    * 
    * @example
-   * instance:mongodb
+   * 0
    */
   dimension?: number;
   /**
@@ -545,15 +557,15 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadat
   embeddingModel?: string;
   /**
    * @remarks
-   * The index build parameters. Specify different parameters based on the index type. For example, HNSW requires {M:30, efConstruction:360}, and IVF_FLAT requires {nlist:128}.
+   * The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
    * 
    * @example
-   * {M:30, efConstruction:360}
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
    * @remarks
-   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all types.
+   * The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
    * 
    * This parameter is required.
    * 
@@ -614,7 +626,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadat
   comment?: string;
   /**
    * @remarks
-   * The subtype of the array element. Valid only when the type is ARRAY.
+   * The subtype of the array element. This parameter is valid only when the type is ARRAY.
    * 
    * @example
    * INT64
@@ -622,7 +634,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadat
   elementType?: string;
   /**
    * @remarks
-   * The maximum capacity of the array. Valid only when the type is ARRAY. Default value: 4096.
+   * The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
    * 
    * @example
    * 35
@@ -768,7 +780,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadat
   devSchema?: string;
   /**
    * @remarks
-   * The storage destination (new table or existing table).
+   * The storage destination, which can be a new table or an existing table.
    * 
    * This parameter is required.
    * 
@@ -850,12 +862,12 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadat
 export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig extends $dara.Model {
   /**
    * @remarks
-   * The vector dimension.
+   * The embedding dimension.
    * 
    * This parameter is required.
    * 
    * @example
-   * instance
+   * 0
    */
   dimension?: number;
   /**
@@ -870,7 +882,10 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtim
   embeddingModel?: string;
   /**
    * @remarks
-   * The index construction parameters.
+   * The index building parameters.
+   * 
+   * @example
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
@@ -1064,7 +1079,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtim
 export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig extends $dara.Model {
   /**
    * @remarks
-   * The data source type of the metadata table. Only KAFKA is available in the current phase.
+   * The data source type of the meta table. Only KAFKA is supported in the current phase.
    * 
    * This parameter is required.
    * 
@@ -1074,17 +1089,17 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtim
   datasourceType?: string;
   /**
    * @remarks
-   * The metadata table name.
+   * The meta table name.
    * 
    * This parameter is required.
    * 
    * @example
-   * Test metadata table
+   * Test meta table
    */
   metaTableName?: string;
   /**
    * @remarks
-   * The ID of the project to which the metadata table belongs. Cross-project access is supported.
+   * The ID of the project to which the meta table belongs. Cross-project access is supported.
    * 
    * This parameter is required.
    * 
@@ -1094,7 +1109,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtim
   projectId?: number;
   /**
    * @remarks
-   * The table schema configuration. Reuses MetadataStorageConfigDTO.TableSchemaDTO.
+   * The table schema configuration. This configuration reuses MetadataStorageConfigDTO.TableSchemaDTO.
    */
   tableSchema?: GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema;
   static names(): { [key: string]: string } {
@@ -1140,7 +1155,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfig extend
   metadataStorageConfig?: GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfig;
   /**
    * @remarks
-   * The real-time metadata table configuration. Valid only when metadataStorageType is REALTIME_META_TABLE.
+   * The real-time meta table configuration. This configuration takes effect only when the metadataStorageType is REALTIME_META_TABLE.
    */
   realtimeMetaTableConfig?: GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig;
   /**
@@ -1190,7 +1205,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfig extend
 export class GetDatasetResponseBodyDatasetDTOVersionList extends $dara.Model {
   /**
    * @remarks
-   * The API information of the online dataset.
+   * The API information for the online dataset.
    */
   apiInfo?: GetDatasetResponseBodyDatasetDTOVersionListApiInfo;
   /**
@@ -1198,7 +1213,7 @@ export class GetDatasetResponseBodyDatasetDTOVersionList extends $dara.Model {
    * The ID of the creator.
    * 
    * @example
-   * ***
+   * 300001391
    */
   creator?: string;
   /**
@@ -1314,7 +1329,7 @@ export class GetDatasetResponseBodyDatasetDTO extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The subject area ID.
+   * The data domain ID.
    * 
    * @example
    * 78201
@@ -1322,15 +1337,15 @@ export class GetDatasetResponseBodyDatasetDTO extends $dara.Model {
   dataCellId?: string;
   /**
    * @remarks
-   * The subject area name.
+   * The data domain name.
    * 
    * @example
-   * Offline data subject area
+   * Offline data domain
    */
   dataCellName?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the dataset.
    * 
    * @example
    * Test dataset
@@ -1431,7 +1446,7 @@ export class GetDatasetResponseBodyDatasetDTO extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The scenarios of the dataset. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+   * The scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
    * 
    * @example
    * OFFLINE

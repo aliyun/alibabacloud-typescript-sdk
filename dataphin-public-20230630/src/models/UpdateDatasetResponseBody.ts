@@ -21,7 +21,7 @@ export class UpdateDatasetResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The details of the backend error.
+   * The details of the backend exception.
    * 
    * @example
    * internal error

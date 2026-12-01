@@ -8,7 +8,7 @@ export class PausePhysicalNodeResponseBodyNodeOperateResultList extends $dara.Mo
    * The error message returned when the operation fails.
    * 
    * @example
-   * xx
+   * Failed to pause node scheduling
    */
   errorMessage?: string;
   /**
@@ -55,7 +55,7 @@ export class PausePhysicalNodeResponseBodyNodeOperateResultList extends $dara.Mo
 export class PausePhysicalNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code of the request. A value of OK indicates that the request is normal.
+   * The error code. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -63,7 +63,7 @@ export class PausePhysicalNodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code of the backend response.
+   * The HTTP status code returned by the backend.
    * 
    * @example
    * 200
@@ -71,7 +71,7 @@ export class PausePhysicalNodeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message of the request.
+   * The error message.
    * 
    * @example
    * successful
@@ -79,7 +79,7 @@ export class PausePhysicalNodeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The results of pausing node scheduling.
+   * The results of the node scheduling pause operations.
    */
   nodeOperateResultList?: PausePhysicalNodeResponseBodyNodeOperateResultList[];
   /**

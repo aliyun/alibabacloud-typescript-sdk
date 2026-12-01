@@ -50,8 +50,8 @@ export class ResumePhysicalNodeRequest extends $dara.Model {
   /**
    * @remarks
    * The environment identifier. Valid values:
-   * - DEV: development environment 
-   * - PROD: production environment. This is the default value.
+   * - DEV: Development environment. 
+   * - PROD: Production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -77,7 +77,7 @@ export class ResumePhysicalNodeRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The request to resume scheduling.
+   * The resume scheduling request.
    * 
    * This parameter is required.
    */

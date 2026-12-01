@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRowPermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The error code. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -16,7 +16,7 @@ export class CreateRowPermissionResponseBody extends $dara.Model {
    * The creation result.
    * 
    * @example
-   * true
+   * 482706153
    */
   data?: number;
   /**

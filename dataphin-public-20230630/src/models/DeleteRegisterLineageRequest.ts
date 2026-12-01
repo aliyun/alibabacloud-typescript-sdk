@@ -22,6 +22,9 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -34,7 +37,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   guid?: string;
   /**
    * @remarks
-   * The asset type. Specify this parameter as needed.
+   * The asset type. Specify this parameter based on the actual scenario.
    * 
    * @example
    * COLUMN
@@ -50,7 +53,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   name?: string;
   /**
    * @remarks
-   * The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+   * The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
    * 
    * @example
    * odps.300000001.project1.table1
@@ -132,6 +135,9 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -144,7 +150,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   guid?: string;
   /**
    * @remarks
-   * The asset type. Specify this parameter as needed.
+   * The asset type. Specify this parameter based on the actual scenario.
    * 
    * @example
    * COLUMN
@@ -160,7 +166,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLin
   name?: string;
   /**
    * @remarks
-   * The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+   * The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
    * 
    * @example
    * odps.300000001.project1.table1
@@ -293,6 +299,9 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandSource exte
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -407,6 +416,9 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommandTarget exte
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -509,7 +521,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommand extends $d
   cascadeDeleteLineage?: boolean;
   /**
    * @remarks
-   * The detailed lineage. For tables, the detailed lineage refers to field lineage.
+   * The detailed lineages. For tables, detailed lineages refer to column lineages.
    */
   detailedLineages?: DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineages[];
   /**
@@ -536,7 +548,7 @@ export class DeleteRegisterLineageRequestDeleteRegisterLineageCommand extends $d
   tenantId?: number;
   /**
    * @remarks
-   * The ID of the current user.
+   * The current user ID.
    * 
    * @example
    * 300004567
@@ -602,7 +614,7 @@ export class DeleteRegisterLineageRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator ID.
    * 
    * @example
    * 30001011

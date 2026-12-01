@@ -38,8 +38,8 @@ export class CreateNodeSupplementResponseBody extends $dara.Model {
   /**
    * @remarks
    * The submit ID.
-   * - Normal mode: The flow ID is returned.
-   * - Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.
+   * - Normal mode: the flow ID.
+   * - Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.
    * 
    * @example
    * f_2264518792396800000_20210223_2329354897145659392
@@ -50,7 +50,7 @@ export class CreateNodeSupplementResponseBody extends $dara.Model {
    * Indicates whether the request is successful.
    * 
    * @example
-   * true/false
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

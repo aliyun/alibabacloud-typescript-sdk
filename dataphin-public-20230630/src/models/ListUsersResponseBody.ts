@@ -186,7 +186,7 @@ export class ListUsersResponseBodyPageResultUserList extends $dara.Model {
   mobilePhone?: string;
   /**
    * @remarks
-   * The user name.
+   * The username.
    * 
    * @example
    * example-user
@@ -363,7 +363,7 @@ export class ListUsersResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code of the backend response.
+   * The HTTP status code returned by the backend.
    * 
    * @example
    * 200

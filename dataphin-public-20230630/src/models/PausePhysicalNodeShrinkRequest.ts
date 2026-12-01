@@ -6,8 +6,8 @@ export class PausePhysicalNodeShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The environment identifier. Valid values:
-   * - DEV: Development environment. 
-   * - PROD: Production environment. This is the default value.
+   * - DEV: development environment. 
+   * - PROD: production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -25,7 +25,7 @@ export class PausePhysicalNodeShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator user ID.
+   * The ID of the operator.
    * 
    * @example
    * 30001011

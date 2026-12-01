@@ -214,7 +214,7 @@ export class GetBatchTemplateVersionsResponseBodyDataTemplateVersionList extends
    * 
    * @example
    * #!/bin/bash
-   * echo \\"hello world\\"
+   * echo \"hello world\"
    */
   content?: string;
   /**

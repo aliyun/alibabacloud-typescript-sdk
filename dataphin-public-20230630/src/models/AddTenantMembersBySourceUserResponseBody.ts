@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddTenantMembersBySourceUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request was successful.
+   * The error code. OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class AddTenantMembersBySourceUserResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of the add operation.
+   * The addition result.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class AddTenantMembersBySourceUserResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * successful
@@ -45,7 +45,7 @@ export class AddTenantMembersBySourceUserResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

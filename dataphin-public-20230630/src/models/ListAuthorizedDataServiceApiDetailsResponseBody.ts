@@ -21,7 +21,21 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   isAuthorized?: number;
   /**
    * @remarks
-   * The data type of the parameter.
+   * The data type of the parameter. Valid values:
+   * - 3: long integer
+   * - 0: string
+   * - 4: single-precision floating-point number
+   * - 11: array
+   * - 8: binary data
+   * - 2: short integer
+   * - 10: date and time (yyyy-MM-dd HH:mm:ss)
+   * - 1: integer
+   * - 12: integer array
+   * - 9: high-precision decimal number
+   * - 6: byte
+   * - 5: double-precision floating-point number
+   * - 13: string array
+   * - 7: boolean value
    * 
    * @example
    * 0
@@ -29,7 +43,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   parameterDataType?: number;
   /**
    * @remarks
-   * The description of the parameter.
+   * The description.
    * 
    * @example
    * description1
@@ -91,7 +105,21 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   isAuthorized?: number;
   /**
    * @remarks
-   * The data type of the parameter.
+   * The data type of the parameter. Valid values:
+   * - 3: long integer
+   * - 0: string
+   * - 4: single-precision floating-point number
+   * - 11: array
+   * - 8: binary data
+   * - 2: short integer
+   * - 10: date and time (yyyy-MM-dd HH:mm:ss)
+   * - 1: integer
+   * - 12: integer array
+   * - 9: high-precision decimal number
+   * - 6: byte
+   * - 5: double-precision floating-point number
+   * - 13: string array
+   * - 7: boolean value
    * 
    * @example
    * 0
@@ -99,7 +127,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorized
   parameterDataType?: number;
   /**
    * @remarks
-   * The description of the parameter.
+   * The description.
    * 
    * @example
    * description1
@@ -195,7 +223,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultData extends $
   description?: string;
   /**
    * @remarks
-   * The validity period of API permissions in the development environment.
+   * The validity period of the API permission in the development environment.
    * 
    * @example
    * 2035-12-31
@@ -203,7 +231,7 @@ export class ListAuthorizedDataServiceApiDetailsResponseBodyResultData extends $
   devAuthPeriod?: string;
   /**
    * @remarks
-   * The validity period of API permissions in the production environment.
+   * The validity period of the API permission in the production environment.
    * 
    * @example
    * 2035-12-31

@@ -6,7 +6,7 @@ export class ListAuthorizedDataServiceApiDetailsRequestListQuery extends $dara.M
   /**
    * @remarks
    * The application key.
-   * >Notice: Deprecated. Use AppKeyStr.</notice>
+   * >Notice: Deprecated. Use AppKeyStr instead.
    * 
    * @example
    * 200000000
@@ -75,9 +75,6 @@ export class ListAuthorizedDataServiceApiDetailsRequest extends $dara.Model {
    * The query request.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 30001011
    */
   listQuery?: ListAuthorizedDataServiceApiDetailsRequestListQuery;
   /**

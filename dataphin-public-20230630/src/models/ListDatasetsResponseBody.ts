@@ -311,7 +311,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo exte
   execTimeout?: number;
   /**
    * @remarks
-   * The execution mode: 1-synchronous, 2-asynchronous.
+   * The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
    * 
    * This parameter is required.
    * 
@@ -357,7 +357,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo exte
   osProjectName?: string;
   /**
    * @remarks
-   * The protocol type: 1. HTTPS, 2. HTTP, 3. HTTP and HTTPS.
+   * The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
    * 
    * This parameter is required.
    * 
@@ -367,7 +367,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo exte
   protocol?: number;
   /**
    * @remarks
-   * The request method: 1-GET, 2-LIST.
+   * The request method. Valid values: 1: GET. 2: LIST.
    * 
    * This parameter is required.
    * 
@@ -530,7 +530,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
    * This parameter is required.
    * 
    * @example
-   * instance:mongodb
+   * 0
    */
   dimension?: number;
   /**
@@ -546,6 +546,9 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   /**
    * @remarks
    * The index build parameters.
+   * 
+   * @example
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
@@ -611,7 +614,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   comment?: string;
   /**
    * @remarks
-   * The subtype of array elements. Valid only when type=ARRAY.
+   * The subtype of the array element. This parameter is valid only when the type is ARRAY.
    * 
    * @example
    * INT64
@@ -619,7 +622,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   elementType?: string;
   /**
    * @remarks
-   * The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.
+   * The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
    * 
    * @example
    * 20
@@ -637,7 +640,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   name?: string;
   /**
    * @remarks
-   * Indicates whether the column is a primary key.
+   * Specifies whether the column is a primary key.
    * 
    * This parameter is required.
    * 
@@ -657,7 +660,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   type?: string;
   /**
    * @remarks
-   * Indicates whether the column is a URL.
+   * Specifies whether the column is a URL.
    * 
    * @example
    * false
@@ -709,7 +712,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
 export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchema extends $dara.Model {
   /**
    * @remarks
-   * The column list.
+   * The list of columns.
    */
   columns?: ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumns[];
   static names(): { [key: string]: string } {
@@ -757,7 +760,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   dataSourceName?: string;
   /**
    * @remarks
-   * The development database/schema.
+   * The development database or schema.
    * 
    * @example
    * HTML content extraction/test423/
@@ -765,7 +768,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   devSchema?: string;
   /**
    * @remarks
-   * The storage destination (new table or existing table).
+   * The storage destination, such as a new table or an existing table.
    * 
    * This parameter is required.
    * 
@@ -783,7 +786,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   metadataStorageType?: string;
   /**
    * @remarks
-   * The production database/schema.
+   * The production database or schema.
    * 
    * This parameter is required.
    * 
@@ -852,7 +855,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
    * This parameter is required.
    * 
    * @example
-   * instance
+   * 0
    */
   dimension?: number;
   /**
@@ -868,6 +871,9 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   /**
    * @remarks
    * The index build parameters.
+   * 
+   * @example
+   * {"test":"test","test2":1}
    */
   indexParams?: { [key: string]: any };
   /**
@@ -925,7 +931,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
 export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns extends $dara.Model {
   /**
    * @remarks
-   * **Field description**
+   * **The field description.**
    * 
    * @example
    * Entry time
@@ -933,7 +939,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   comment?: string;
   /**
    * @remarks
-   * **The subtype of array elements. Valid only when type=ARRAY.**
+   * **The subtype of the array element. This parameter is valid only when the type is ARRAY.**
    * 
    * @example
    * INT64
@@ -941,7 +947,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   elementType?: string;
   /**
    * @remarks
-   * **The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.**
+   * **The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.**
    * 
    * @example
    * 35
@@ -959,7 +965,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   name?: string;
   /**
    * @remarks
-   * Indicates whether the column is a primary key.
+   * Specifies whether the column is a primary key.
    * 
    * This parameter is required.
    * 
@@ -979,7 +985,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   type?: string;
   /**
    * @remarks
-   * Indicates whether the column is a URL.
+   * Specifies whether the column is a URL.
    * 
    * @example
    * false
@@ -1031,7 +1037,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
 export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema extends $dara.Model {
   /**
    * @remarks
-   * The column list.
+   * The list of columns.
    */
   columns?: ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns[];
   static names(): { [key: string]: string } {
@@ -1061,7 +1067,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
 export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig extends $dara.Model {
   /**
    * @remarks
-   * The data source type of the metatable. Only KAFKA is currently supported.
+   * The data source type of the metatable. Only KAFKA is supported in the current phase.
    * 
    * This parameter is required.
    * 
@@ -1081,7 +1087,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   metaTableName?: string;
   /**
    * @remarks
-   * The project ID of the metatable. Cross-project access is supported.
+   * The ID of the project to which the metatable belongs. Cross-project access is supported.
    * 
    * This parameter is required.
    * 
@@ -1091,7 +1097,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   projectId?: number;
   /**
    * @remarks
-   * The table schema configuration. Reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
+   * The table schema configuration. This configuration reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
    */
   tableSchema?: ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema;
   static names(): { [key: string]: string } {
@@ -1137,7 +1143,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
   metadataStorageConfig?: ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfig;
   /**
    * @remarks
-   * The real-time metatable configuration. Effective only when `metadataStorageType=REALTIME_META_TABLE`.
+   * The real-time metatable configuration. This configuration takes effect only when `metadataStorageType` is set to `REALTIME_META_TABLE`.
    */
   realtimeMetaTableConfig?: ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig;
   /**
@@ -1187,7 +1193,7 @@ export class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionC
 export class ListDatasetsResponseBodyPageResultResultDataVersionList extends $dara.Model {
   /**
    * @remarks
-   * The API information for the online dataset.
+   * The API information of the online dataset.
    */
   apiInfo?: ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo;
   /**
@@ -1311,7 +1317,7 @@ export class ListDatasetsResponseBodyPageResultResultData extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The subject area ID.
+   * The data domain ID.
    * 
    * @example
    * 74280
@@ -1319,10 +1325,10 @@ export class ListDatasetsResponseBodyPageResultResultData extends $dara.Model {
   dataCellId?: string;
   /**
    * @remarks
-   * **The subject area name.**
+   * **The data domain name.**
    * 
    * @example
-   * Offline data subject area
+   * Offline data domain
    */
   dataCellName?: string;
   /**
@@ -1383,7 +1389,7 @@ export class ListDatasetsResponseBodyPageResultResultData extends $dara.Model {
   lockOwner?: string;
   /**
    * @remarks
-   * The name of the development owner (Displayed Fields on the interface).
+   * The name of the development owner (Displayed Fields in the interface).
    * 
    * @example
    * Zhang San
@@ -1428,7 +1434,7 @@ export class ListDatasetsResponseBodyPageResultResultData extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+   * The dataset scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
    * 
    * @example
    * OFFLINE
@@ -1545,7 +1551,7 @@ export class ListDatasetsResponseBodyPageResult extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The objects.
+   * The object.
    */
   resultData?: ListDatasetsResponseBodyPageResultResultData[];
   static names(): { [key: string]: string } {

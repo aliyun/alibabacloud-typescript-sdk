@@ -24,7 +24,7 @@ export class ListAddableUsersRequestListQuery extends $dara.Model {
    * The search keyword.
    * 
    * @example
-   * xx
+   * Sample user
    */
   searchText?: string;
   static names(): { [key: string]: string } {

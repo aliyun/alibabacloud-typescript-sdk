@@ -8,7 +8,7 @@ export class GetUserGroupResponseBodyUserGroupInfoAdminList extends $dara.Model 
    * The user account name.
    * 
    * @example
-   * xx
+   * example-user
    */
   accountName?: string;
   /**
@@ -68,10 +68,10 @@ export class GetUserGroupResponseBodyUserGroupInfo extends $dara.Model {
   adminList?: GetUserGroupResponseBodyUserGroupInfoAdminList[];
   /**
    * @remarks
-   * The user group description.
+   * The description of the user group.
    * 
    * @example
-   * xx
+   * Sample user group description
    */
   description?: string;
   /**
@@ -87,12 +87,12 @@ export class GetUserGroupResponseBodyUserGroupInfo extends $dara.Model {
    * The role of the current user in the user group.
    * 
    * @example
-   * xx
+   * SECURITY_ADMIN
    */
   myRole?: string;
   /**
    * @remarks
-   * The user group name.
+   * The name of the user group.
    * 
    * @example
    * xx test
@@ -135,7 +135,7 @@ export class GetUserGroupResponseBodyUserGroupInfo extends $dara.Model {
 export class GetUserGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is normal.
+   * The error code. OK indicates that the request is successful.
    * 
    * @example
    * OK

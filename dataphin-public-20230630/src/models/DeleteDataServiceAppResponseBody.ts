@@ -21,7 +21,7 @@ export class DeleteDataServiceAppResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend response error details.
+   * The backend response exception details.
    * 
    * @example
    * internal error

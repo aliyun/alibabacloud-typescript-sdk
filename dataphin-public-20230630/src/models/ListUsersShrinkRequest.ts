@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUsersShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The paged query for paging.
+   * The paging query.
    * 
    * This parameter is required.
    */

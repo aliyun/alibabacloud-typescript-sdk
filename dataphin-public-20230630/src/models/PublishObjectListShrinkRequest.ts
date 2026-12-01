@@ -15,7 +15,7 @@ export class PublishObjectListShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The ID of the operator.
    * 
    * @example
    * 30001011

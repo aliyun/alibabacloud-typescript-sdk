@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource extends $dara.Model {
   /**
    * @remarks
-   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * dataphin
@@ -22,6 +22,9 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -34,7 +37,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
   guid?: string;
   /**
    * @remarks
-   * The asset type. Specify this parameter based on the actual scenario.
+   * The asset type. Specify this parameter based on the actual situation.
    * 
    * @example
    * COLUMN
@@ -50,7 +53,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
   name?: string;
   /**
    * @remarks
-   * The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+   * The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
    * 
    * @example
    * odps.300000001.project1.table1
@@ -58,7 +61,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
   parentGuid?: string;
   /**
    * @remarks
-   * The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+   * The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
    * 
    * @example
    * BY_GUID, BY_PROPERTY
@@ -66,7 +69,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
   referenceType?: string;
   /**
    * @remarks
-   * The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * project1, bizUnit1
@@ -115,7 +118,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesS
 export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget extends $dara.Model {
   /**
    * @remarks
-   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * dataphin
@@ -132,6 +135,9 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesT
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -144,7 +150,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesT
   guid?: string;
   /**
    * @remarks
-   * The asset type. Specify this parameter based on the actual scenario.
+   * The asset type. Specify this parameter based on the actual situation.
    * 
    * @example
    * COLUMN
@@ -160,7 +166,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesT
   name?: string;
   /**
    * @remarks
-   * The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+   * The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
    * 
    * @example
    * odps.300000001.project1.table1
@@ -168,7 +174,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesT
   parentGuid?: string;
   /**
    * @remarks
-   * The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+   * The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
    * 
    * @example
    * BY_GUID, BY_PROPERTY
@@ -176,7 +182,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesT
   referenceType?: string;
   /**
    * @remarks
-   * The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * project1, bizUnit1
@@ -276,7 +282,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineages 
 export class AddRegisterLineageRequestAddRegisterLineageCommandSource extends $dara.Model {
   /**
    * @remarks
-   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * dataphin
@@ -293,6 +299,9 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandSource extends $d
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -313,7 +322,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandSource extends $d
   metadataSubType?: string;
   /**
    * @remarks
-   * The Asset Type. Specify this parameter as needed.
+   * The Asset Type. Specify this parameter based on actual conditions.
    * 
    * This parameter is required.
    * 
@@ -341,7 +350,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandSource extends $d
   referenceType?: string;
   /**
    * @remarks
-   * The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * project1, bizUnit1
@@ -390,7 +399,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandSource extends $d
 export class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends $dara.Model {
   /**
    * @remarks
-   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * dataphin
@@ -407,6 +416,9 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends $d
   /**
    * @remarks
    * The extended properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   extProperties?: { [key: string]: any };
   /**
@@ -427,7 +439,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends $d
   metadataSubType?: string;
   /**
    * @remarks
-   * The Asset Type. Specify this parameter as needed.
+   * The Asset Type. Specify this parameter based on actual conditions.
    * 
    * This parameter is required.
    * 
@@ -455,7 +467,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends $d
   referenceType?: string;
   /**
    * @remarks
-   * The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+   * The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
    * 
    * @example
    * project1, bizUnit1
@@ -504,17 +516,20 @@ export class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends $d
 export class AddRegisterLineageRequestAddRegisterLineageCommand extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to check the existence of the asset itself. Default value: false.
+   * Specifies whether to verify the existence of the asset. By default, the existence is not verified.
    */
   checkAssetExist?: boolean;
   /**
    * @remarks
-   * The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.
+   * The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.
    */
   detailedLineages?: AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineages[];
   /**
    * @remarks
    * The lineage relationship properties.
+   * 
+   * @example
+   * {"key":"value"}
    */
   relationProperties?: { [key: string]: any };
   /**
@@ -595,7 +610,7 @@ export class AddRegisterLineageRequestAddRegisterLineageCommand extends $dara.Mo
 export class AddRegisterLineageRequest extends $dara.Model {
   /**
    * @remarks
-   * The command to register data lineage.
+   * The command for registering lineage.
    * 
    * This parameter is required.
    */
@@ -612,7 +627,7 @@ export class AddRegisterLineageRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The operator user ID.
    * 
    * @example
    * 30001011
