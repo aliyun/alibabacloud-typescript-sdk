@@ -12,7 +12,7 @@ import { Taint } from "./Taint";
 export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto mode is enabled.
+   * Specifies whether to enable intelligent hosting.
    * 
    * @example
    * true
@@ -39,10 +39,70 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode extends $dara
   }
 }
 
+export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-gpu-utilization-threshold setting.
+   * 
+   * @example
+   * 0.3
+   */
+  gpuUtilizationThreshold?: string;
+  /**
+   * @remarks
+   * Specifies whether to allow scale-down for this node pool. If not specified, it inherits the global --scale-down-enabled setting.
+   * 
+   * @example
+   * true
+   */
+  scaleDownEnabled?: boolean;
+  /**
+   * @remarks
+   * The duration of continuous low utilization before a node can be scaled down. Uses Go duration syntax, such as 10m or 1h. If not specified, it inherits the global --scale-down-unneeded-time setting.
+   * 
+   * @example
+   * 10m
+   */
+  unneededDuration?: string;
+  /**
+   * @remarks
+   * The low utilization threshold for standard nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-utilization-threshold setting.
+   * 
+   * @example
+   * 0.5
+   */
+  utilizationThreshold?: string;
+  static names(): { [key: string]: string } {
+    return {
+      gpuUtilizationThreshold: 'gpu_utilization_threshold',
+      scaleDownEnabled: 'scale_down_enabled',
+      unneededDuration: 'unneeded_duration',
+      utilizationThreshold: 'utilization_threshold',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      gpuUtilizationThreshold: 'string',
+      scaleDownEnabled: 'boolean',
+      unneededDuration: 'string',
+      utilizationThreshold: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $dara.Model {
   /**
    * @remarks
-   * The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.
+   * The peak bandwidth of the EIP. Valid values: [1,100]. Unit: Mbit/s.
    * 
    * @example
    * 5
@@ -51,8 +111,8 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
   /**
    * @remarks
    * The billing method of the EIP. Valid values:
-   * - PayByBandwidth: pay-by-bandwidth
-   * - PayByTraffic: pay-by-data-transfer
+   * - `PayByBandwidth`: pay-by-bandwidth
+   * - `PayByTraffic`: pay-by-data-transfer
    * 
    * @example
    * PayByBandwidth
@@ -60,10 +120,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
   eipInternetChargeType?: string;
   /**
    * @remarks
-   * Specifies whether auto scaling is enabled. Valid values:
-   * - true: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see [Node scaling](https://help.aliyun.com/document_detail/2746785.html).
-   * - false: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected number.
-   * When this parameter is set to false, other configuration parameters in auto_scaling do not take effect.
+   * Specifies whether to enable auto scaling. Valid values:
+   * - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see [Node scaling](https://help.aliyun.com/document_detail/2746785.html).
+   * - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected value.
+   * When this parameter is set to false, other configuration parameters in `auto_scaling` do not take effect.
    * 
    * @example
    * true
@@ -72,8 +132,8 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
   /**
    * @remarks
    * Specifies whether to bind an EIP. Valid values:
-   * - true: binds an EIP.
-   * - false: does not bind an EIP.
+   * - `true`: binds an EIP.
+   * - `false`: does not bind an EIP.
    * 
    * @example
    * true
@@ -97,11 +157,32 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
   minInstances?: number;
   /**
    * @remarks
-   * The auto scaling type, which is categorized by the auto scaling instance type. Valid values:
-   * - cpu: regular instance.
-   * - gpu: GPU-accelerated instance.
-   * - gpushare: shared GPU instance.
-   * - spot: spot instance.
+   * The priority policy for scale-out within the pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher rank indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher rank indicates a higher priority), and none (no priority sorting, the auto scaling component selects instances on demand). An empty value or none indicates no priority sorting, and the auto scaling component selects instances on demand.
+   * 
+   * @example
+   * byInstanceType
+   */
+  priorityPolicy?: string;
+  /**
+   * @remarks
+   * The node pool-level scale-down configuration. This configuration takes effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configuration of the auto scaling component.
+   */
+  scalingConfig?: DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig;
+  /**
+   * @remarks
+   * Specifies whether to enable the node pool-level scaling configuration. This parameter only applies to scaling_config.
+   * 
+   * @example
+   * true
+   */
+  scalingConfigEnabled?: boolean;
+  /**
+   * @remarks
+   * The auto scaling type, which is classified by the auto scaling instance type. Valid values:
+   * - `cpu`: standard instance
+   * - `gpu`: GPU-accelerated instance
+   * - `gpushare`: shared GPU instance
+   * - `spot`: spot instance
    * 
    * @example
    * cpu
@@ -115,6 +196,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
       isBondEip: 'is_bond_eip',
       maxInstances: 'max_instances',
       minInstances: 'min_instances',
+      priorityPolicy: 'priority_policy',
+      scalingConfig: 'scaling_config',
+      scalingConfigEnabled: 'scaling_config_enabled',
       type: 'type',
     };
   }
@@ -127,11 +211,17 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
       isBondEip: 'boolean',
       maxInstances: 'number',
       minInstances: 'number',
+      priorityPolicy: 'string',
+      scalingConfig: DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig,
+      scalingConfigEnabled: 'boolean',
       type: 'string',
     };
   }
 
   validate() {
+    if(this.scalingConfig && typeof (this.scalingConfig as any).validate === 'function') {
+      (this.scalingConfig as any).validate();
+    }
     super.validate();
   }
 
@@ -143,7 +233,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends $d
 export class DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable auto-attach for the Lingjun node pool. This parameter does not take effect.
+   * Specifies whether to enable automatic attachment for the Lingjun node pool. This parameter does not take effect.
    */
   autoAttachEnabled?: boolean;
   /**
@@ -164,7 +254,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup extends 
   groupId?: string;
   /**
    * @remarks
-   * The name of the worker RAM role used by the Lingjun node pool.
+   * The worker RAM role used by the Lingjun node pool.
    * 
    * @example
    * KubernetesWorkerRole-c000a00a00aa000a00a00a00a000a0000-Role
@@ -200,7 +290,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup extends 
 export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** The network bandwidth of the edge-optimized node pool. Unit: Mbit/s.
+   * **[Deprecated]** The network bandwidth of the edge-enhanced node pool. Unit: Mbps.
    * 
    * @example
    * 10
@@ -208,7 +298,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig ext
   bandwidth?: number;
   /**
    * @remarks
-   * **[Deprecated]** The Cloud Connect Network (CCN) instance ID attached to the edge-optimized node pool.
+   * **[Deprecated]** The Cloud Connect Network (CCN) instance ID attached to the edge-enhanced node pool.
    * 
    * @example
    * ccn-qm5i0i0q9yi*******
@@ -216,7 +306,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig ext
   ccnId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The region of the CCN instance bound to the edge-optimized node pool.
+   * **[Deprecated]** The region of the CCN instance bound to the edge-enhanced node pool.
    * 
    * @example
    * cn-shanghai
@@ -224,7 +314,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig ext
   ccnRegionId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The Cloud Enterprise Network (CEN) instance ID attached to the edge-optimized node pool.
+   * **[Deprecated]** The Cloud Enterprise Network (CEN) instance ID attached to the edge-enhanced node pool.
    * 
    * @example
    * cen-ey9k9nfhz0f*******
@@ -232,7 +322,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig ext
   cenId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The subscription duration of the edge-optimized node pool. Unit: months.
+   * **[Deprecated]** The subscription duration of the edge-enhanced node pool. Unit: months.
    * 
    * @example
    * 1
@@ -270,9 +360,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig ext
 export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enable this feature. Valid values:
-   * - true: installs CloudMonitor on ECS nodes.
-   * - false: does not install CloudMonitor on ECS nodes.
+   * Specifies whether to install CloudMonitor on ECS nodes. After CloudMonitor is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enabling this feature is recommended. Valid values:
+   * 
+   * - true: CloudMonitor is installed on ECS nodes.
+   * - false: CloudMonitor is not installed on ECS nodes.
    * 
    * @example
    * true
@@ -280,9 +371,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   cmsEnabled?: boolean;
   /**
    * @remarks
-   * The CPU management policy for nodes. When the cluster version is 1.12.6 or later, the following two policies are supported:
-   * - static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.
-   * - none: enables the existing default CPU affinity scheme.
+   * The CPU management policy of the node. The following two policies are supported when the cluster version is 1.12.6 or later:
+   * - static: Allows pods with specific resource characteristics on the node to have enhanced CPU affinity and exclusivity.
+   * - none: Uses the existing default CPU affinity scheme.
    * 
    * @example
    * none
@@ -290,15 +381,15 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   cpuPolicy?: string;
   /**
    * @remarks
-   * The node labels.
+   * The tag of the node.
    */
   labels?: Tag[];
   /**
    * @remarks
    * The custom node name.
-   * A node name consists of three parts: prefix + node IP address substring + suffix:
-   * - The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or digit.
-   * - The IP address substring length refers to the number of digits intercepted from the end of the node IP address. Valid values: 5 to 12.
+   * The node name consists of three parts: prefix + node IP address substring + suffix:
+   * - The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.
+   * - The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
    * For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.
    * 
    * @example
@@ -307,7 +398,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   nodeNameMode?: string;
   /**
    * @remarks
-   * The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
+   * The pre-custom data of the node pool, which is the script that runs before the node is initialized. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
    * 
    * @example
    * IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD
@@ -316,9 +407,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   /**
    * @remarks
    * The name of the container runtime. ACK supports the following three container runtimes:
-   * - containerd: recommended. Supports all cluster versions.
-   * - Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supports clusters of version 1.31 and earlier.
-   * - docker: deprecated. Supports clusters of version 1.22 and earlier.
+   * - containerd: Recommended. Supported by all cluster versions.
+   * - Sandboxed-Container.runv: Sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.
+   * - docker: No longer maintained. Supported by clusters of version 1.22 and earlier.
    * 
    * @example
    * containerd
@@ -334,14 +425,14 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   runtimeVersion?: string;
   /**
    * @remarks
-   * The node taint information. Taints and tolerations work together to prevent pods from being scheduled to inappropriate nodes. For more information, see [Taints and Tolerations](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/).
+   * The taint information of the node. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see [Taints and tolerations](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/).
    */
   taints?: Taint[];
   /**
    * @remarks
-   * Specifies whether the nodes are unschedulable after scale-out. Valid values:
-   * - true: unschedulable.
-   * - false: schedulable.
+   * Specifies whether the nodes added by scale-out are unschedulable. Valid values:
+   * - true: Unschedulable.
+   * - false: Schedulable.
    * 
    * @example
    * true
@@ -349,7 +440,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig exten
   unschedulable?: boolean;
   /**
    * @remarks
-   * The custom data of the node pool, which is the script that runs after node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
+   * The custom data of the node pool, which is the script that runs after the node is initialized. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
    * 
    * @example
    * IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD****
@@ -427,7 +518,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoRepairPo
   maxParallelRepairingNodes?: string;
   /**
    * @remarks
-   * The auto-healing circuit breaker condition. When the number or percentage of faulty nodes exceeds this threshold, auto-healing enters the circuit breaker state and stops initiating new auto-healing repair actions.
+   * The circuit breaker threshold for auto-repair. When the number or percentage of faulty nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new auto-repair actions.
    * 
    * @example
    * 10%
@@ -435,7 +526,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoRepairPo
   maxUnhealthyNodesThreshold?: string;
   /**
    * @remarks
-   * Specifies whether to allow node restarts. This parameter takes effect only when `auto_repair=true`. Valid values:
+   * Specifies whether node restarts are allowed. This parameter takes effect only when `auto_repair` is set to `true`. Valid values:
    * - `true`: Node restarts are allowed.
    * - `false`: Node restarts are not allowed.
    * 
@@ -475,7 +566,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoRepairPo
 export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when `auto_upgrade=true`. Valid values:
+   * Specifies whether automatic kubelet upgrades are allowed. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
    * - `true`: Automatic kubelet upgrades are allowed.
    * - `false`: Automatic kubelet upgrades are not allowed.
    * 
@@ -507,7 +598,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradeP
 export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy extends $dara.Model {
   /**
    * @remarks
-   * The packages to exclude during the vulnerability fix process.
+   * The packages to be excluded during vulnerability repair.
    * 
    * @example
    * kernel
@@ -515,7 +606,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPo
   excludePackages?: string;
   /**
    * @remarks
-   * Specifies whether to allow node restarts. This parameter takes effect only when `auto_vul_fix=true`. Valid values:
+   * Specifies whether node restarts are allowed. This parameter takes effect only when `auto_vul_fix` is set to `true`. Valid values:
    * - `true`: Node restarts are allowed.
    * - `false`: Node restarts are not allowed.
    * 
@@ -525,10 +616,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPo
   restartNode?: boolean;
   /**
    * @remarks
-   * The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:
-   * - `asap`: high
-   * - `later`: medium
-   * - `nntf`: low
+   * The vulnerability levels that are allowed for automatic repair, separated by commas. Valid values:
+   * - `asap`: High.
+   * - `later`: Medium.
+   * - `nntf`: Low.
    * 
    * @example
    * asap,nntf
@@ -562,9 +653,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPo
 export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable auto-upgrade. Valid values:
-   * - `true`: Auto-upgrade is enabled.
-   * - `false`: Auto-upgrade is disabled.
+   * Specifies whether to enable automatic upgrades. Valid values:
+   * - `true`: Automatic upgrades are enabled.
+   * - `false`: Automatic upgrades are disabled.
    * 
    * @example
    * true
@@ -580,7 +671,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfi
   maxUnavailable?: number;
   /**
    * @remarks
-   * The number of surge nodes. This parameter and `surge_percentage` are mutually exclusive.
+   * The number of extra nodes. This parameter and `surge_percentage` are mutually exclusive.
    * 
    * @example
    * 5
@@ -588,7 +679,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfi
   surge?: number;
   /**
    * @remarks
-   * The percentage of surge nodes. This parameter and `surge` are mutually exclusive. The number of surge nodes is calculated by multiplying the percentage by the total number of nodes. For example, if the percentage is set to 50% and the total number of nodes is 6, the number of surge nodes is 50% × 6, which results in 3 surge nodes.
+   * The percentage of extra nodes. This parameter and `surge` are mutually exclusive. The number of extra nodes is calculated by multiplying the percentage of extra nodes by the total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
    * 
    * @example
    * 50
@@ -624,14 +715,14 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfi
 export class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable ECS fault detection for node self-healing.
+   * Specifies whether to enable ECS fault detection for node auto-repair.
    */
   autoFaultDiagnosis?: boolean;
   /**
    * @remarks
-   * The auto repair feature. This feature takes effect only when enable is set to true. Valid values:
-   * - true: enables auto repair.
-   * - false: disables auto repair.
+   * Specifies whether to enable auto repair. This parameter takes effect only when `enable` is set to true. Valid values:
+   * - `true`: enables auto repair.
+   * - `false`: disables auto repair.
    * 
    * @example
    * true
@@ -644,9 +735,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends $da
   autoRepairPolicy?: DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoRepairPolicy;
   /**
    * @remarks
-   * Specifies whether to automatically upgrade nodes. This parameter takes effect only when `enable=true`. Valid values:
-   * - `true`: Auto-upgrade is enabled.
-   * - `false`: Auto-upgrade is disabled.
+   * Specifies whether to automatically upgrade nodes. This parameter takes effect only when `enable` is set to `true`. Valid values:
+   * - `true`: Automatic upgrade is enabled.
+   * - `false`: Automatic upgrade is disabled.
    * 
    * @example
    * true
@@ -654,14 +745,14 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends $da
   autoUpgrade?: boolean;
   /**
    * @remarks
-   * The auto-upgrade policy.
+   * The automatic upgrade policy.
    */
   autoUpgradePolicy?: DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy;
   /**
    * @remarks
-   * Specifies whether to automatically fix CVEs. This parameter takes effect only when `enable=true`. Valid values:
-   * - `true`: Automatic CVE fixes are allowed.
-   * - `false`: Automatic CVE fixes are not allowed.
+   * Specifies whether to automatically repair CVE vulnerabilities. This parameter takes effect only when `enable` is set to `true`. Valid values:
+   * - `true`: Automatic CVE repair is allowed.
+   * - `false`: Automatic CVE repair is not allowed.
    * 
    * @example
    * true
@@ -669,19 +760,19 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends $da
   autoVulFix?: boolean;
   /**
    * @remarks
-   * The automatic CVE fix policy.
+   * The automatic CVE repair policy.
    */
   autoVulFixPolicy?: DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy;
   /**
    * @remarks
-   * Specifies whether to enable the node rotation capability. This capability is supported only by smart managed node pools and is enabled by default. Standard node pools do not support this capability.
+   * Specifies whether to enable node rotation. This feature is supported only by intelligent managed node pools and is enabled by default. It is not supported by regular node pools.
    */
   driftEnabled?: boolean;
   /**
    * @remarks
    * Specifies whether to enable the managed node pool. Valid values:
-   * - `true`: The managed node pool is enabled.
-   * - `false`: The managed node pool is disabled. Other related configurations take effect only when `enable=true`.
+   * - `true`: enables the managed node pool.
+   * - `false`: disables the managed node pool. Other related configurations take effect only when this parameter is set to true.
    * 
    * @example
    * true
@@ -689,7 +780,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends $da
   enable?: boolean;
   /**
    * @remarks
-   * The auto-upgrade configuration. This configuration takes effect only when `enable=true`.
+   * The automatic upgrade configuration. This parameter takes effect only when `enable` is set to `true`.
    */
   upgradeConfig?: DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig;
   static names(): { [key: string]: string } {
@@ -834,7 +925,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsNodeComponents extends
   config?: DescribeClusterNodePoolsResponseBodyNodepoolsNodeComponentsConfig;
   /**
    * @remarks
-   * The version number of the custom configuration for the node component.
+   * The version number of the custom configuration of the node component.
    * 
    * @example
    * 1
@@ -995,7 +1086,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsNodepoolInfo extends $
   name?: string;
   /**
    * @remarks
-   * The node pool ID.
+   * The ID of the node pool.
    * 
    * @example
    * np615c0e0966124216a0412e10afe0****
@@ -1011,7 +1102,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsNodepoolInfo extends $
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmyvw3wjm****
@@ -1019,10 +1110,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsNodepoolInfo extends $
   resourceGroupId?: string;
   /**
    * @remarks
-   * The node pool type. Valid values:
-   * - `ess`: standard node pool (includes managed features and elastic scaling features).
-   * - `edge`: edge node pool.
-   * - `lingjun`: Lingjun node pool.
+   * The type of the node pool. Valid values:
+   * - `ess`: standard node pool (includes managed and elastic scaling features)
+   * - `edge`: edge node pool
+   * - `lingjun`: Lingjun node pool
    * 
    * @example
    * ess
@@ -1106,7 +1197,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupCpuOptions
 export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions extends $dara.Model {
   /**
    * @remarks
-   * The private pool ID, which is the ID of the elasticity assurance or capacity reservation.
+   * The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.
    * 
    * @example
    * eap-bp67acfmxazb4****
@@ -1114,10 +1205,13 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoo
   id?: string;
   /**
    * @remarks
-   * The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:
-   * - `Open`: Open mode. The system automatically matches the private pool capacity of the open type. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
-   * - `Target`: Specified mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.
-   * - `None`: No private pool mode. The system does not use private pool capacity to start the instance.
+   * The type of the private node pool and the private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:
+   * 
+   * - `Open`: Open mode. The system automatically matches the open private pool capacity. If no eligible private pool capacity is available, the system uses public pool resources to start the instance.
+   * 
+   * - `Target`: Target mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start.
+   * 
+   * - `None`: None mode. The system does not use private pool capacity to start the instance.
    * 
    * @example
    * Open
@@ -1154,10 +1248,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupResourcePo
   privatePoolIds?: string[];
   /**
    * @remarks
-   * The resource pool strategy used when creating instances. Valid values:
-   * - PrivatePoolFirst: Private pools take priority.
-   * - PrivatePoolOnly: Only private pools are used.
-   * - None: No resource pool strategy is used.
+   * The resource pool strategy used to create instances. Valid values:
+   * - PrivatePoolFirst: Prioritizes private pools.
+   * - PrivatePoolOnly: Uses only private pools.
+   * - None: Does not use a resource pool strategy.
    * 
    * @example
    * PrivatePoolFirst
@@ -1200,7 +1294,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupSpotPriceL
   instanceType?: string;
   /**
    * @remarks
-   * The market price range for a single instance.
+   * The market price range per instance.
    * 
    * <props="china">Unit: CNY/hour.
    * 
@@ -1236,9 +1330,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupSpotPriceL
 export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when instance_charge_type is set to PrePaid. Valid values:
-   * - `true`: Enables auto-renewal.
-   * - `false`: Disables auto-renewal.
+   * Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when `instance_charge_type` is set to `PrePaid`. Valid values:
+   * - `true`: Auto-renewal is enabled.
+   * - `false`: Auto-renewal is disabled.
    * 
    * @example
    * false
@@ -1246,9 +1340,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   autoRenew?: boolean;
   /**
    * @remarks
-   * The auto-renewal duration. Valid values:
-   * - If PeriodUnit is set to Week: 1, 2, and 3.
-   * - If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+   * The auto-renewal period. Valid values:
+   * - When PeriodUnit is set to Week, valid values are 1, 2, and 3.
+   * - When PeriodUnit is set to Month, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.
    * 
    * @example
    * 0
@@ -1256,7 +1350,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * **[Deprecated]** Use the security_hardening_os parameter instead.
+   * **[Deprecated]**
+   * 
+   * Use the `security_hardening_os` parameter instead.
    * 
    * @example
    * false
@@ -1266,7 +1362,8 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   cisEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the multi_az_policy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory issues. Valid values:
+   * Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if sufficient spot instances cannot be created due to price, inventory, or other reasons when `multi_az_policy` is set to `COST_OPTIMIZED`. Valid values:
+   * 
    * - `true`: Allows the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.
    * - `false`: Does not allow the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.
    * 
@@ -1276,17 +1373,17 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   compensateWithOnDemand?: boolean;
   /**
    * @remarks
-   * The CPU options.
+   * The CPU-related configuration options.
    */
   cpuOptions?: DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupCpuOptions;
   /**
    * @remarks
-   * The configurations of the data disks for nodes, such as the disk category and size.
+   * The combination of configurations such as the type and size of the data cloud disks for the node.
    */
   dataDisks?: DataDisk[];
   /**
    * @remarks
-   * The deployment set ID.
+   * The ID of the deployment set.
    * 
    * @example
    * ds-bp1d19mmbsv3jf6xxxxx
@@ -1307,7 +1404,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   diskInit?: DiskInit[];
   /**
    * @remarks
-   * Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
+   * Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. When enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
    * 
    * @example
    * false
@@ -1315,7 +1412,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   enableHighDensityMode?: boolean;
   /**
    * @remarks
-   * The custom image ID. You can call the DescribeKubernetesVersionMetadata operation to query the images supported by the system.
+   * The ID of the custom image. You can call the `DescribeKubernetesVersionMetadata` operation to query the images supported by the system.
    * 
    * @example
    * aliyun_3_x64_20G_alibase_20241218.vhd
@@ -1323,7 +1420,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   imageId?: string;
   /**
    * @remarks
-   * The operating system image type. Valid values:
+   * The type of the operating system image. Valid values:
    * - `AliyunLinux`: Alinux2 image.
    * - `AliyunLinuxSecurity`: Alinux2 UEFI image.
    * - `AliyunLinux3`: Alinux3 image.
@@ -1332,7 +1429,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
    * - `CentOS`: CentOS image.
    * - `Windows`: Windows image.
    * - `WindowsCore`: Windows Core image.
-   * - `ContainerOS`: container-optimized image.
+   * - `ContainerOS`: Container-optimized image.
    * - `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.
    * 
    * @example
@@ -1341,7 +1438,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   imageType?: string;
   /**
    * @remarks
-   * The billing method of nodes in the node pool. Valid values:
+   * The billing method of the nodes in the node pool. Valid values:
    * - `PrePaid`: Subscription.
    * - `PostPaid`: Pay-as-you-go.
    * 
@@ -1351,22 +1448,20 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   instanceChargeType?: string;
   /**
    * @remarks
-   * The instance property configurations.
+   * The instance attribute configurations.
    */
   instancePatterns?: InstancePatterns[];
   /**
    * @remarks
-   * The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase an instance of the first instance type in the list. If the purchase fails, the system tries the next instance type until the node is created. The actual instance type purchased may vary based on inventory.
-   * 
-   * @example
-   * ecs.n4.large
+   * The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase the first instance type in the list and proceeds to the next until the creation succeeds. The final purchased instance type may vary depending on inventory.
    */
   instanceTypes?: string[];
   /**
    * @remarks
-   * The billing method of the public IP address for nodes. Valid values:
+   * The billing method for the public IP address of the node. Valid values:
+   * 
    * - PayByBandwidth: Pay-by-bandwidth.
-   * - PayByTraffic: Pay-by-traffic.
+   * - PayByTraffic: Pay-by-data-transfer.
    * 
    * @example
    * PayByBandwidth
@@ -1374,7 +1469,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   internetChargeType?: string;
   /**
    * @remarks
-   * The maximum outbound public bandwidth of the node. Unit: Mbit/s. Valid values: 1 to 100.
+   * The maximum outbound bandwidth for the public IP address of the node. Unit: Mbit/s. Valid values: 1 to 100.
    * 
    * @example
    * 10
@@ -1382,8 +1477,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   internetMaxBandwidthOut?: number;
   /**
    * @remarks
-   * The name of the key pair. You must specify this parameter or the login_password parameter.
-   * If the node pool is a managed node pool, only key_pair is supported.
+   * The name of the key pair. You must specify either this parameter or `login_password`.
+   * 
+   * If the node pool is a managed node pool, only `key_pair` is supported.
    * 
    * @example
    * pro-nodepool
@@ -1392,7 +1488,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   /**
    * @remarks
    * Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
+   * 
    * - true: Logs on as a non-root user (ecs-user).
+   * 
    * - false: Logs on as the root user.
    * 
    * @example
@@ -1401,8 +1499,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   loginAsNonRoot?: boolean;
   /**
    * @remarks
-   * The SSH logon password. You must specify this parameter or the key_pair parameter. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-   * For security reasons, the password is encrypted in the query result.
+   * The SSH logon password. You must specify either this parameter or `key_pair`. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
+   * 
+   * For security reasons, the password in the query result is encrypted.
    * 
    * @example
    * ******
@@ -1410,15 +1509,15 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   loginPassword?: string;
   /**
    * @remarks
-   * The elastic scaling policy for ECS instances in a multi-zone scaling group. Valid values:
+   * The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
    * 
-   * - `PRIORITY`: Scales ECS instances based on the vSwitches specified by VSwitchIds.N. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+   * - `PRIORITY`: Scales ECS instances based on the priorities of the vSwitches that you specify in VSwitchIds.N. If ECS instances cannot be created in the active zone of the highest-priority vSwitch, the system automatically uses the next highest-priority vSwitch to create ECS instances.
    * 
-   * - `COST_OPTIMIZED`: Creates ECS instances based on the vCPU unit price in ascending order. When the scaling configuration settings specify multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to inventory issues.
+   * - `COST_OPTIMIZED`: Creates ECS instances based on the unit prices of vCPUs in ascending order. If the scaling configuration specifies multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically create pay-as-you-go instances if spot instances cannot be created due to insufficient inventory or other reasons.
    * 
-   *   > The `COST_OPTIMIZED` value is active only when the scaling configuration settings specify multiple instance types or use spot instances.
+   *   > `COST_OPTIMIZED` takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
    * 
-   * - `BALANCE`: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to inventory shortages, you can call the `RebalanceInstances` operation to balance the resources. For more information, see [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html).
+   * - `BALANCE`: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to insufficient inventory or other reasons, you can call the `RebalanceInstances` operation to balance the resources. For more information, see [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html).
    * 
    * @example
    * COST_OPTIMIZED
@@ -1426,7 +1525,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   multiAzPolicy?: string;
   /**
    * @remarks
-   * The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
+   * The minimum number of pay-as-you-go instances required in the scaling group. Valid values: [0,1000]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
    * 
    * @example
    * 0
@@ -1434,7 +1533,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   onDemandBaseCapacity?: number;
   /**
    * @remarks
-   * The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances specified by on_demand_base_capacity. Valid values: 0 to 100.
+   * The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (`on_demand_base_capacity`) in the scaling group. Valid values: [0,100].
    * 
    * @example
    * 20
@@ -1442,9 +1541,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   onDemandPercentageAboveBaseCapacity?: number;
   /**
    * @remarks
-   * The subscription duration of the node. This parameter takes effect and is required only when instance_charge_type is set to PrePaid. Valid values:
-   * - If period_unit is set to Week: 1, 2, 3, and 4.
-   * - If period_unit is set to Month: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+   * The subscription duration of the nodes. This parameter is required and takes effect only when `instance_charge_type` is set to `PrePaid`. Valid values:
+   * - When `period_unit` is set to `Week`, valid values are 1, 2, 3, and 4.
+   * - When `period_unit` is set to `Month`, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
    * 
    * @example
    * 1
@@ -1452,9 +1551,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   period?: number;
   /**
    * @remarks
-   * The billing cycle of the node. This parameter is required when `instance_charge_type` is set to `PrePaid`. Valid values:
-   * - `Month`: Month.
-   * - `Week`: Week.
+   * The billing cycle of the nodes. This parameter is required when `instance_charge_type` is set to `PrePaid`. Valid values:
+   * - `Month`: Month is used as the billing cycle unit.
+   * - `Week`: Week is used as the billing cycle unit.
    * 
    * @example
    * Month
@@ -1462,7 +1561,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   periodUnit?: string;
   /**
    * @remarks
-   * **[Deprecated]** The operating system distribution. Valid values:
+   * **[Deprecated]**
+   * 
+   * The operating system distribution. Valid values:
+   * 
    * - `CentOS`
    * - `AliyunLinux`
    * - `Windows`
@@ -1479,7 +1581,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   privatePoolOptions?: DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions;
   /**
    * @remarks
-   * **[Deprecated]** Use the ram_role_name parameter instead.
+   * **[Deprecated]** Use `ram_role_name` instead.
    * 
    * @example
    * KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****
@@ -1487,7 +1589,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   ramPolicy?: string;
   /**
    * @remarks
-   * The name of the Resource Access Management (RAM) role for worker nodes.
+   * The name of the RAM role for worker nodes.
    * 
    * @example
    * KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****
@@ -1495,17 +1597,17 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   ramRoleName?: string;
   /**
    * @remarks
-   * The list of ApsaraDB RDS instances. If this list is specified, the ECS instances of the cluster nodes are automatically added to the RDS access whitelist.
+   * If ApsaraDB RDS instances are specified, the ECS instances in the cluster nodes are automatically added to the whitelists of the ApsaraDB RDS instances.
    */
   rdsInstances?: string[];
   /**
    * @remarks
-   * The resource pool and resource pool policy used when creating instances.
+   * The resource pool and resource pool policy used to create instances.
    */
   resourcePoolOptions?: DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupResourcePoolOptions;
   /**
    * @remarks
-   * The scaling group ID.
+   * The ID of the scaling group.
    * 
    * @example
    * asg-2ze8n5qw4atggut8****
@@ -1513,9 +1615,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   scalingGroupId?: string;
   /**
    * @remarks
-   * The scaling group mode. Valid values:
-   * - `release`: Standard mode. Scales by creating and releasing ECS instances based on the requested resource usage.
-   * - `recycle`: Swift mode. Scales by creating, stopping, and starting instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.
+   * The scaling pattern of the scaling group. Valid values:
+   * 
+   * - `release`: Standard pattern. The scaling group scales instances by creating and releasing ECS instances based on the requested resource usage.
+   * - `recycle`: Swift pattern. The scaling group scales instances by creating, stopping, and starting ECS instances to accelerate subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources. This does not apply to instances with local disks.
    * 
    * @example
    * release
@@ -1525,7 +1628,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
    * @remarks
    * **[Deprecated]**
    * 
-   * The security group ID of the node pool. If the node pool is associated with multiple security groups, this value is the first ID in `security_group_ids`.
+   * The ID of the security group for the node pool. If the node pool is associated with multiple security groups, this value is the first value in `security_group_ids`.
    * 
    * @example
    * sg-2ze1iuk12m2sb4c4****
@@ -1539,8 +1642,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   /**
    * @remarks
    * Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
+   * 
    * - `true`: Enables Alibaba Cloud OS security hardening.
    * - `false`: Disables Alibaba Cloud OS security hardening.
+   * 
    * Default value: `false`.
    * 
    * @example
@@ -1549,7 +1654,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   securityHardeningOs?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.
+   * Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
    * 
    * @example
    * false
@@ -1557,7 +1662,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   socEnabled?: boolean;
   /**
    * @remarks
-   * The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest costs. Valid values: [1,10].
+   * The number of available instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: [1,10].
    * 
    * @example
    * 5
@@ -1565,7 +1670,8 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   spotInstancePools?: number;
   /**
    * @remarks
-   * Specifies whether to enable spot instance replenishment. After this feature is enabled, when the scaling group receives a system message that a spot instance will be reclaimed, it attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
+   * Specifies whether to enable spot instance replenishment. When enabled, if the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
+   * 
    * - `true`: Enables spot instance replenishment.
    * - `false`: Disables spot instance replenishment.
    * 
@@ -1580,11 +1686,10 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   spotPriceLimit?: DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupSpotPriceLimit[];
   /**
    * @remarks
-   * The spot instance type. Valid values:
+   * The bidding strategy for spot instances. Valid values:
    * - NoSpot: Non-spot instance.
    * - SpotWithPriceLimit: Sets a maximum price for the spot instance.
-   * - SpotAsPriceGo: The system automatically places bids based on the current market price.
-   * 
+   * - SpotAsPriceGo: The system automatically bids based on the current market price.
    * For more information, see [Spot instances](https://help.aliyun.com/document_detail/157759.html).
    * 
    * @example
@@ -1593,9 +1698,9 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   spotStrategy?: string;
   /**
    * @remarks
-   * Specifies whether to enable the burst mode (performance burst) for the system cloud disk of the node. Valid values:
-   * - true: Enables the burst mode. When a volatile workload faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual workload conditions until the workload returns to a steady state.
-   * - false: Disables the burst mode.
+   * Specifies whether to enable performance burst for the system cloud disk of the node. Valid values:
+   * - true: Enables performance burst. When enabled, if a fluctuating workload faces sudden data read/write pressure, the cloud disk temporarily boosts its performance based on the actual workload until the workload returns to a steady state.
+   * - false: Disables performance burst.
    * 
    * This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
    * 
@@ -1605,12 +1710,12 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskBurstingEnabled?: boolean;
   /**
    * @remarks
-   * The categories of the system cloud disk. If a disk category with a higher priority is unavailable, the system automatically attempts to use the next priority disk category to create the system cloud disk.
+   * The multiple types of system cloud disks. If a high-priority disk type is unavailable, the system automatically attempts to use the next priority disk type to create the system cloud disk.
    */
   systemDiskCategories?: string[];
   /**
    * @remarks
-   * The category of the system cloud disk. Valid values:
+   * The type of the system cloud disk. Valid values:
    * - `cloud_efficiency`: Ultra disk.
    * - `cloud_ssd`: Standard SSD.
    * - `cloud_essd`: ESSD.
@@ -1623,7 +1728,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskCategory?: string;
   /**
    * @remarks
-   * The encryption algorithm used for the system cloud disk. Valid values: aes-256.
+   * The encryption algorithm used for the system cloud disk. Valid value: aes-256.
    * 
    * @example
    * aes-256
@@ -1632,6 +1737,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   /**
    * @remarks
    * Specifies whether to encrypt the system cloud disk. Valid values:
+   * 
    * - true: Encrypts the system cloud disk.
    * - false: Does not encrypt the system cloud disk.
    * 
@@ -1641,7 +1747,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskEncrypted?: boolean;
   /**
    * @remarks
-   * The ID of the KMS key used for the system cloud disk.
+   * The ID of the Key Management Service (KMS) key used for the system cloud disk.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -1649,11 +1755,11 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskKmsKeyId?: string;
   /**
    * @remarks
-   * The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSD standard SSD](https://help.aliyun.com/document_detail/122389.html). Valid values:
+   * The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSD standard SSD](https://help.aliyun.com/document_detail/122389.html). Valid values:
    * - PL0: Medium concurrent I/O performance and relatively stable read/write latency.
    * - PL1: Medium concurrent I/O performance and relatively stable read/write latency.
    * - PL2: High concurrent I/O performance and stable read/write latency.
-   * - PL3: Extremely high concurrent I/O performance and highly stable read/write latency.
+   * - PL3: Ultra-high concurrent I/O performance and extremely stable read/write latency.
    * 
    * @example
    * PL1
@@ -1661,7 +1767,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskPerformanceLevel?: string;
   /**
    * @remarks
-   * The provisioned read/write IOPS for the system cloud disk. This parameter is configured when the disk category is `cloud_auto`.
+   * The provisioned read/write IOPS for the system cloud disk of the node. This parameter is configured when the disk type is cloud_auto.
    * 
    * @example
    * 1000
@@ -1669,9 +1775,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends $
   systemDiskProvisionedIops?: number;
   /**
    * @remarks
-   * The size of the system cloud disk. Unit: GiB.
-   * 
-   * Valid values: [20,2048].
+   * The size of the system cloud disk for the node. Unit: GiB. Valid values: [20,2048].
    * 
    * @example
    * 120
@@ -1878,7 +1982,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsStatus extends $dara.M
   healthyNodes?: number;
   /**
    * @remarks
-   * The number of nodes being created.
+   * The number of nodes that are being created.
    * 
    * @example
    * 0
@@ -1894,7 +1998,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsStatus extends $dara.M
   offlineNodes?: number;
   /**
    * @remarks
-   * The number of nodes being removed.
+   * The number of nodes that are being removed.
    * 
    * @example
    * 0
@@ -1902,7 +2006,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsStatus extends $dara.M
   removingNodes?: number;
   /**
    * @remarks
-   * The number of nodes in the serving state.
+   * The number of working nodes.
    * 
    * @example
    * 3
@@ -1911,12 +2015,11 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsStatus extends $dara.M
   /**
    * @remarks
    * The state of the node pool. Valid values:
-   * 
-   * - `active`: Activated.
-   * - `scaling`: Scaling.
-   * - `removing`: Removing nodes.
-   * - `deleting`: Deleting.
-   * - `updating`: Updating.
+   * - `active`: active
+   * - `scaling`: scaling
+   * - `removing`: removing
+   * - `deleting`: deleting
+   * - `updating`: updating
    * 
    * @example
    * active
@@ -1924,7 +2027,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsStatus extends $dara.M
   state?: string;
   /**
    * @remarks
-   * The number of nodes in the node pool.
+   * The total number of nodes in the node pool.
    * 
    * @example
    * 3
@@ -1969,9 +2072,8 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsTeeConfig extends $dar
   /**
    * @remarks
    * Specifies whether to enable the confidential computing cluster. Valid values:
-   * 
-   * - `true`: Enabled.
-   * - `false`: Disabled.
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * false
@@ -2001,7 +2103,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepoolsTeeConfig extends $dar
 export class DescribeClusterNodePoolsResponseBodyNodepools extends $dara.Model {
   /**
    * @remarks
-   * The auto mode configuration.
+   * The intelligent hosting configuration.
    */
   autoMode?: DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode;
   /**
@@ -2011,19 +2113,19 @@ export class DescribeClusterNodePoolsResponseBodyNodepools extends $dara.Model {
   autoScaling?: DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling;
   /**
    * @remarks
-   * The Lingjun node group information.
+   * The information about the Lingjun node group.
    */
   efloNodeGroup?: DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup;
   /**
    * @remarks
-   * **[Deprecated]** The network configuration of the edge node pool. This parameter is valid only for node pools of the edge type.
+   * **[Deprecated]** The network-related configuration of the edge node pool. This value is valid only for node pools of the edge type.
    */
   interconnectConfig?: DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig;
   /**
    * @remarks
-   * The network type of the edge node pool. This parameter takes effect only when type is set to edge. Valid values:
-   * - basic: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
-   * - private: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, which provides higher cloud-edge communication quality and more effective security assurance.
+   * The network type of the edge node pool. This parameter takes effect only for node pools whose type is edge. Valid values:
+   * - basic: Public network. Nodes in cloud node pool interact with cloud nodes over the public network. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
+   * - private: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security assurance.
    * 
    * @example
    * basic
@@ -2031,7 +2133,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepools extends $dara.Model {
   interconnectMode?: string;
   /**
    * @remarks
-   * The cluster-related configurations.
+   * The cluster-related configuration.
    */
   kubernetesConfig?: DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig;
   /**
@@ -2041,7 +2143,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepools extends $dara.Model {
   management?: DescribeClusterNodePoolsResponseBodyNodepoolsManagement;
   /**
    * @remarks
-   * The maximum number of nodes that the node pool can accommodate. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the node pool is only limited by the maximum number of nodes that the entire cluster can accommodate. For edge node pools, this value is typically greater than 0. For ESS node pools and default edge node pools, this value is 0.
+   * The maximum number of nodes allowed in the edge node pool. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the limit is only subject to the maximum number of nodes the entire cluster can accommodate. For edge node pools, this value is usually greater than 0. For node pools of the ess type and default edge type, this value is 0.
    * 
    * @example
    * 10
@@ -2064,7 +2166,7 @@ export class DescribeClusterNodePoolsResponseBodyNodepools extends $dara.Model {
   nodepoolInfo?: DescribeClusterNodePoolsResponseBodyNodepoolsNodepoolInfo;
   /**
    * @remarks
-   * The scaling group configurations of the node pool.
+   * The scaling group configuration of the node pool.
    */
   scalingGroup?: DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup;
   /**

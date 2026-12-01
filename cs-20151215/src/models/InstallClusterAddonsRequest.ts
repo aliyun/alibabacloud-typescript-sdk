@@ -8,7 +8,7 @@ export class InstallClusterAddonsRequestBody extends $dara.Model {
    * The custom parameters of the component, encoded as a JSON string.
    * 
    * @example
-   * {\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your_sls_project_name\\"}
+   * {\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your_sls_project_name\"}
    */
   config?: string;
   /**

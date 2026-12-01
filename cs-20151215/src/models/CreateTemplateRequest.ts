@@ -36,7 +36,7 @@ export class CreateTemplateRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * apiVersion: v1\\nkind: ServiceAccount\\nmetadata:\\n  name: test-sa
+   * apiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: test-sa
    */
   template?: string;
   /**

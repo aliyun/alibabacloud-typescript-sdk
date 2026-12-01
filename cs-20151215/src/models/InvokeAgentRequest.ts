@@ -411,7 +411,7 @@ export class InvokeAgentRequestTools extends $dara.Model {
    * The optional JSON Schema for tool parameters. This parameter cannot be null. The internal structure is defined by the tool.
    * 
    * @example
-   * {\\"region\\": \\"cn-shanghai\\", \\"vpcId\\": \\"vpc-uf6bnhlxne8enjurxxjv4\\", \\"functionName\\": \\"filemgr-cn-shanghai-334a349cd2\\", \\"mountPointsServerAddr\\": \\"334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\\"}
+   * {\"region\": \"cn-shanghai\", \"vpcId\": \"vpc-uf6bnhlxne8enjurxxjv4\", \"functionName\": \"filemgr-cn-shanghai-334a349cd2\", \"mountPointsServerAddr\": \"334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\"}
    */
   parameters?: any;
   static names(): { [key: string]: string } {

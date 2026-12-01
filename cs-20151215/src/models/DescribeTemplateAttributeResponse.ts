@@ -36,7 +36,7 @@ export class DescribeTemplateAttributeResponseBody extends $dara.Model {
    * The YAML content of the orchestration template.
    * 
    * @example
-   * apiVersion: V1\\n***
+   * apiVersion: V1\n***
    */
   template?: string;
   /**

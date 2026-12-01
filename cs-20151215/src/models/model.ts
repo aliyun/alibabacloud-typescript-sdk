@@ -41,6 +41,7 @@ export { CreateClusterRequestOperationPolicy } from './CreateClusterRequest';
 export { CreateClusterRequestRrsaConfig } from './CreateClusterRequest';
 export { CreateClusterRequestWorkerDataDisks } from './CreateClusterRequest';
 export { CreateClusterNodePoolRequestAutoMode } from './CreateClusterNodePoolRequest';
+export { CreateClusterNodePoolRequestAutoScalingScalingConfig } from './CreateClusterNodePoolRequest';
 export { CreateClusterNodePoolRequestAutoScaling } from './CreateClusterNodePoolRequest';
 export { CreateClusterNodePoolRequestEfloNodeGroup } from './CreateClusterNodePoolRequest';
 export { CreateClusterNodePoolRequestInterconnectConfig } from './CreateClusterNodePoolRequest';
@@ -93,6 +94,7 @@ export { DescribeClusterEventsResponseBodyEvents } from './DescribeClusterEvents
 export { DescribeClusterEventsResponseBodyPageInfo } from './DescribeClusterEventsResponseBody';
 export { DescribeClusterLogsResponseBody } from './DescribeClusterLogsResponse';
 export { DescribeClusterNodePoolDetailResponseBodyAutoMode } from './DescribeClusterNodePoolDetailResponseBody';
+export { DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig } from './DescribeClusterNodePoolDetailResponseBody';
 export { DescribeClusterNodePoolDetailResponseBodyAutoScaling } from './DescribeClusterNodePoolDetailResponseBody';
 export { DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup } from './DescribeClusterNodePoolDetailResponseBody';
 export { DescribeClusterNodePoolDetailResponseBodyInterconnectConfig } from './DescribeClusterNodePoolDetailResponseBody';
@@ -117,6 +119,7 @@ export { DescribeClusterNodePoolDetailResponseBodyStatusConditions } from './Des
 export { DescribeClusterNodePoolDetailResponseBodyStatus } from './DescribeClusterNodePoolDetailResponseBody';
 export { DescribeClusterNodePoolDetailResponseBodyTeeConfig } from './DescribeClusterNodePoolDetailResponseBody';
 export { DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode } from './DescribeClusterNodePoolsResponseBody';
+export { DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig } from './DescribeClusterNodePoolsResponseBody';
 export { DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling } from './DescribeClusterNodePoolsResponseBody';
 export { DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup } from './DescribeClusterNodePoolsResponseBody';
 export { DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig } from './DescribeClusterNodePoolsResponseBody';
@@ -261,6 +264,7 @@ export { ModifyClusterRequestControlPlaneEndpointsConfig } from './ModifyCluster
 export { ModifyClusterRequestOperationPolicyClusterAutoUpgrade } from './ModifyClusterRequest';
 export { ModifyClusterRequestOperationPolicy } from './ModifyClusterRequest';
 export { ModifyClusterRequestSystemEventsLogging } from './ModifyClusterRequest';
+export { ModifyClusterNodePoolRequestAutoScalingScalingConfig } from './ModifyClusterNodePoolRequest';
 export { ModifyClusterNodePoolRequestAutoScaling } from './ModifyClusterNodePoolRequest';
 export { ModifyClusterNodePoolRequestEfloNodeGroup } from './ModifyClusterNodePoolRequest';
 export { ModifyClusterNodePoolRequestKubernetesConfig } from './ModifyClusterNodePoolRequest';

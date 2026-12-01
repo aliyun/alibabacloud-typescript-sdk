@@ -13,7 +13,7 @@ import { Taint } from "./Taint";
 export class DescribeClusterNodePoolDetailResponseBodyAutoMode extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto mode is enabled.
+   * インテリジェント管理が有効かどうかを示します。
    * 
    * @example
    * false
@@ -40,10 +40,70 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoMode extends $dara.Mod
   }
 }
 
+export class DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig extends $dara.Model {
+  /**
+   * @remarks
+   * GPU ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-gpu-utilization-threshold 値が継承されます。
+   * 
+   * @example
+   * 0.3
+   */
+  gpuUtilizationThreshold?: string;
+  /**
+   * @remarks
+   * このノードプールのスケールダウンを有効にするかどうかを指定します。指定されていない場合、グローバルの --scale-down-enabled 値が継承されます。
+   * 
+   * @example
+   * true
+   */
+  scaleDownEnabled?: boolean;
+  /**
+   * @remarks
+   * ノードがスケールダウンされるまでに継続的に低使用率である持続時間。10m や 1h などの Go の duration 構文を使用します。指定されていない場合、グローバルの --scale-down-unneeded-time 値が継承されます。
+   * 
+   * @example
+   * 10m
+   */
+  unneededDuration?: string;
+  /**
+   * @remarks
+   * 標準ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-utilization-threshold 値が継承されます。
+   * 
+   * @example
+   * 0.5
+   */
+  utilizationThreshold?: string;
+  static names(): { [key: string]: string } {
+    return {
+      gpuUtilizationThreshold: 'gpu_utilization_threshold',
+      scaleDownEnabled: 'scale_down_enabled',
+      unneededDuration: 'unneeded_duration',
+      utilizationThreshold: 'utilization_threshold',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      gpuUtilizationThreshold: 'string',
+      scaleDownEnabled: 'boolean',
+      unneededDuration: 'string',
+      utilizationThreshold: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.Model {
   /**
    * @remarks
-   * The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.
+   * Elastic IP (EIP) のピーク帯域幅。有効な値: 1～100。単位: Mbit/s。
    * 
    * @example
    * 5
@@ -51,10 +111,9 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   eipBandwidth?: number;
   /**
    * @remarks
-   * The billing method of the EIP. Valid values:
-   * 
-   * - `PayByBandwidth`: pay-by-bandwidth
-   * - `PayByTraffic`: pay-by-data-transfer
+   * EIP の課金方法。有効な値:
+   * - `PayByBandwidth`: 帯域幅課金。
+   * - `PayByTraffic`: データ転送量課金。
    * 
    * @example
    * PayByBandwidth
@@ -62,13 +121,10 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   eipInternetChargeType?: string;
   /**
    * @remarks
-   * Specifies whether auto scaling is enabled. Valid values:
-   * 
-   * - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum numbers of instances. For clusters of Kubernetes 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than Kubernetes 1.24, node auto scaling is enabled by default. For more information, see [Node scaling](https://help.aliyun.com/document_detail/2746785.html).
-   * 
-   * - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes and always maintains the number of nodes at the expected value.
-   * 
-   * If this parameter is set to false, other configuration parameters in `auto_scaling` do not take effect.
+   * auto scaling を有効にするかどうかを指定します。有効な値:
+   * - `true`: ノードプールの auto scaling を有効にします。クラスターの容量計画がアプリケーション Pod のスケジューリング要件を満たせない場合、ACK は設定されたインスタンスの最小値と最大値に基づいてノードリソースを自動的にスケーリングします。Kubernetes 1.24 以降のクラスターでは、ジャストインタイム弾力性がデフォルトで有効になります。Kubernetes 1.24 より前のクラスターでは、auto scaling がデフォルトで有効になります。詳細については、「[ノードの auto scaling](https://help.aliyun.com/document_detail/2746785.html)」を参照してください。
+   * - `false`: auto scaling を無効にします。ACK は、設定された期待ノード数に基づいてノードプール内のノード数を調整し、常にノード数を期待値に維持します。
+   * このパラメーターが false にセットされている場合、`auto_scaling` 内の他の構成パラメーターは効果を発揮しません。
    * 
    * @example
    * true
@@ -76,10 +132,9 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   enable?: boolean;
   /**
    * @remarks
-   * Specifies whether to associate an EIP. Valid values:
-   * 
-   * - `true`: associates an EIP.
-   * - `false`: does not associate an EIP.
+   * EIP をバインドするかどうかを指定します。有効な値:
+   * - `true`: EIP をバインドします。
+   * - `false`: EIP をバインドしません。
    * 
    * @example
    * true
@@ -87,7 +142,7 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   isBondEip?: boolean;
   /**
    * @remarks
-   * The maximum number of scalable instances in the node pool, excluding existing instances.
+   * 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最大値。
    * 
    * @example
    * 10
@@ -95,7 +150,7 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   maxInstances?: number;
   /**
    * @remarks
-   * The minimum number of scalable instances in the node pool, excluding existing instances.
+   * 既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最小値。
    * 
    * @example
    * 1
@@ -103,12 +158,32 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
   minInstances?: number;
   /**
    * @remarks
-   * The auto scaling type, which is classified by the type of auto scaling instances. Valid values:
+   * ノードプール内でのスケールアウトの優先ポリシー。有効な値: byInstanceType (ノードプールに渡されたインスタンスタイプの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、byInstanceTypeFamily (ノードプールに渡されたインスタンスファミリーの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、および none (優先ソートは実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択します)。空の値または none は、優先ソートが実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択することを示します。
    * 
-   * - `cpu`: regular instance
-   * - `gpu`: GPU-accelerated instance
-   * - `gpushare`: shared GPU-accelerated instance
-   * - `spot`: spot instance
+   * @example
+   * byInstanceType
+   */
+  priorityPolicy?: string;
+  /**
+   * @remarks
+   * ノードプールレベルのスケールダウン構成。この構成は scaling_config_enabled が true にセットされている場合にのみ効果を発揮します。指定されていないサブフィールドは、auto scaling コンポーネントのグローバル構成を継承します。
+   */
+  scalingConfig?: DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig;
+  /**
+   * @remarks
+   * ノードプールレベルのスケーリング構成を有効にするかどうかを指定します。このパラメーターは scaling_config にのみ適用されます。
+   * 
+   * @example
+   * true
+   */
+  scalingConfigEnabled?: boolean;
+  /**
+   * @remarks
+   * auto scaling タイプ。auto scaling インスタンスタイプによって分類されます。有効な値:
+   * - `cpu`: スタンダードインスタンス。
+   * - `gpu`: GPU アクセラレーションインスタンス。
+   * - `gpushare`: 共有 GPU インスタンス。
+   * - `spot`: スポットインスタンス。
    * 
    * @example
    * cpu
@@ -122,6 +197,9 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
       isBondEip: 'is_bond_eip',
       maxInstances: 'max_instances',
       minInstances: 'min_instances',
+      priorityPolicy: 'priority_policy',
+      scalingConfig: 'scaling_config',
+      scalingConfigEnabled: 'scaling_config_enabled',
       type: 'type',
     };
   }
@@ -134,11 +212,17 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
       isBondEip: 'boolean',
       maxInstances: 'number',
       minInstances: 'number',
+      priorityPolicy: 'string',
+      scalingConfig: DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig,
+      scalingConfigEnabled: 'boolean',
       type: 'string',
     };
   }
 
   validate() {
+    if(this.scalingConfig && typeof (this.scalingConfig as any).validate === 'function') {
+      (this.scalingConfig as any).validate();
+    }
     super.validate();
   }
 
@@ -150,12 +234,12 @@ export class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends $dara.
 export class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable automatic addition to the Lingjun node pool.
+   * Lingjun ノードプールで自動追加が有効かどうかを示します。
    */
   autoAttachEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the Lingjun cluster.
+   * Lingjun クラスターの ID。
    * 
    * @example
    * i113790071760688002461
@@ -163,7 +247,7 @@ export class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup extends $dar
   clusterId?: string;
   /**
    * @remarks
-   * The ID of the Lingjun group.
+   * Lingjun グループの ID。
    * 
    * @example
    * i128147721760688002463
@@ -171,7 +255,7 @@ export class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup extends $dar
   groupId?: string;
   /**
    * @remarks
-   * The name of the worker RAM role used by the Lingjun node pool.
+   * Lingjun ノードプールで使用される作業 RAM ロール。
    */
   workerRamRoleName?: string;
   static names(): { [key: string]: string } {
@@ -204,7 +288,9 @@ export class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup extends $dar
 export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** The network bandwidth of the edge-enhanced node pool. Unit: Mbit/s.
+   * **[非推奨]**
+   * 
+   * エッジ最適化ノードプールのネットワーク帯域幅 (Mbit/s)。
    * 
    * @example
    * 10
@@ -212,7 +298,9 @@ export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends
   bandwidth?: number;
   /**
    * @remarks
-   * **[Deprecated]** The instance ID of the Cloud Connect Network (CCN) attached to the edge-enhanced node pool.
+   * **[非推奨]**
+   * 
+   * エッジ最適化ノードプールにアタッチされた Cloud Connect Network (CCN) のインスタンス ID。
    * 
    * @example
    * ccn-qm5i0i0q9yi*******
@@ -220,7 +308,9 @@ export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends
   ccnId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The region of the CCN instance associated with the edge-enhanced node pool.
+   * **[非推奨]**
+   * 
+   * エッジ最適化ノードプールにバインドされた CCN インスタンスのリージョン。
    * 
    * @example
    * cn-shanghai
@@ -228,7 +318,9 @@ export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends
   ccnRegionId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The instance ID of the Cloud Enterprise Network (CEN) attached to the edge-enhanced node pool.
+   * **[非推奨]**
+   * 
+   * エッジ最適化ノードプールにアタッチされた Cloud Enterprise Network (CEN) のインスタンス ID。
    * 
    * @example
    * cen-ey9k9nfhz0f*******
@@ -236,7 +328,9 @@ export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends
   cenId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The subscription duration of the edge-enhanced node pool. Unit: months.
+   * **[非推奨]**
+   * 
+   * エッジ最適化ノードプールのサブスクリプション期間 (月)。
    * 
    * @example
    * 1
@@ -274,10 +368,10 @@ export class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends
 export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to install the CloudMonitor agent on ECS nodes. After the agent is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Valid values:
+   * ECS ノードに CloudMonitor をインストールするかどうかを指定します。インストール後、CloudMonitor コンソールで作成された ECS インスタンスのモニタリング情報のビューを確認できます。推奨。有効な値:
    * 
-   * - `true`: installs the CloudMonitor agent on ECS nodes.
-   * - `false`: does not install the CloudMonitor agent on ECS nodes.
+   * - true: ECS ノードに CloudMonitor をインストールします。
+   * - false: ECS ノードに CloudMonitor をインストールしません。
    * 
    * @example
    * true
@@ -285,10 +379,10 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   cmsEnabled?: boolean;
   /**
    * @remarks
-   * The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
+   * ノードの CPU 管理ポリシー。クラスターバージョンが 1.12.6 以降の場合、次の 2 つのポリシーがサポートされています。
    * 
-   * - `static`: allows you to enhance the CPU affinity and exclusivity for pods with specific resource characteristics on the node.
-   * - `none`: indicates that the existing default CPU affinity scheme is used.
+   * - static: 静的ポリシー。ノード上の特定のリソース特性を持つ Pod の CPU アフィニティと排他性を強化できます。
+   * - none: 既存のデフォルト CPU アフィニティスキームが有効であることを示します。
    * 
    * @example
    * none
@@ -296,19 +390,19 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   cpuPolicy?: string;
   /**
    * @remarks
-   * The node labels.
+   * ノードのタグ。
    */
   labels?: Tag[];
   /**
    * @remarks
-   * The custom node name.
+   * カスタムノード名。
    * 
-   * A node name consists of three parts: prefix + node IP address substring + suffix:
+   * ノード名は、プレフィックス + ノード IP アドレスの部分文字列 + サフィックスの 3 つの部分で構成されます。
    *  
-   * - The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.
-   * - The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
+   * - プレフィックスとサフィックスは、ドット (.) で区切られた 1 つ以上の部分で構成できます。各部分には、小文字、数字、ハイフン (-) を含めることができます。ノード名は、小文字または数字で始まり、小文字または数字で終わる必要があります。
+   * - IP アドレスの部分文字列の長さは、ノード IP アドレスの末尾から切り捨てられる桁数を指します。有効な値: 5 ～ 12。
    *  
-   * For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.
+   * たとえば、ノード IP アドレスが 192.168.0.55 で、指定されたプレフィックスが aliyun.com、IP アドレスの部分文字列の長さが 5、サフィックスが test の場合、ノード名は aliyun.com00055test になります。
    * 
    * @example
    * aliyun.com192.XX.YY.55test
@@ -316,7 +410,7 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   nodeNameMode?: string;
   /**
    * @remarks
-   * The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
+   * ノードプールの事前カスタムデータ。ノードの初期化前に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
    * 
    * @example
    * dGhpcyBpcyBhIGV4YW1wbGU
@@ -324,11 +418,11 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   preUserData?: string;
   /**
    * @remarks
-   * The name of the container runtime. ACK supports the following three container runtimes:
+   * コンテナランタイムの名前。ACK は次の 3 つのコンテナランタイムをサポートしています。
    * 
-   * - containerd: recommended. Supported by all cluster versions.
-   * - Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.
-   * - docker: no longer maintained. Supported by clusters of version 1.22 and earlier.
+   * - containerd: 推奨。すべてのクラスターバージョンでサポートされています。
+   * - Sandboxed-Container.runv: より高い隔離を提供するサンドボックスコンテナ。バージョン 1.31 以前のクラスターでサポートされています。
+   * - docker: 保守終了。バージョン 1.22 以前のクラスターでサポートされています。
    * 
    * @example
    * containerd
@@ -336,7 +430,7 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   runtime?: string;
   /**
    * @remarks
-   * The container runtime version.
+   * コンテナランタイムのバージョン。
    * 
    * @example
    * 1.6.38
@@ -344,16 +438,16 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   runtimeVersion?: string;
   /**
    * @remarks
-   * The node taint information. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see [taint-and-toleration](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/).
+   * ノードの Taint 情報。Taint と Toleration は連携して機能し、Pod が不適切なノードにスケジューリングされたりエビクションされたりするのを防ぎます。詳細については、「[Taint と Toleration](https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/)」を参照してください。
    */
   taints?: Taint[];
   /**
    * @remarks
-   * Specifies whether nodes are unschedulable after a scale-out. Valid values:
+   * スケールアウト後にノードがスケジュール不可になるかどうかを指定します。
    * 
-   * - true: The nodes are unschedulable.
+   * - true: スケジュール不可。
    * 
-   * - false: The nodes are schedulable.
+   * - false: スケジュール可能。
    * 
    * @example
    * true
@@ -361,7 +455,7 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
   unschedulable?: boolean;
   /**
    * @remarks
-   * The custom data of the node pool, which is the script that runs after node initialization. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
+   * ノードプールのカスタムデータ。ノードの初期化後に実行されるスクリプトを指します。詳細については、「[インスタンスユーザーデータの生成](https://help.aliyun.com/document_detail/49121.html)」を参照してください。
    * 
    * @example
    * IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFDSyEi
@@ -415,7 +509,7 @@ export class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends $
 export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether manual approval is required for node repair.
+   * ノードの修復に手動での承認が必要かどうかを指定します。
    * 
    * @example
    * false
@@ -423,7 +517,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy
   approvalRequired?: boolean;
   /**
    * @remarks
-   * The ID of the auto-repair policy.
+   * 自動修復ポリシーの ID。
    * 
    * @example
    * r-xxxxxxxxxx
@@ -431,7 +525,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy
   autoRepairPolicyId?: string;
   /**
    * @remarks
-   * The maximum number or percentage of nodes that can be repaired simultaneously when a large number of abnormal nodes exist in the node pool.
+   * ノードプール内に多数の異常なノードが存在する場合に同時に修復できるノードの最大数または割合。
    * 
    * @example
    * 1
@@ -439,7 +533,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy
   maxParallelRepairingNodes?: string;
   /**
    * @remarks
-   * The circuit breaker threshold for auto-repair. When the number or percentage of failed nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new repair actions.
+   * 自動修復のサーキットブレーカーしきい値。失敗したノードの数または割合がこのしきい値を超えると、自動修復プロセスはサーキットブレーカー状態に入り、新しい自動修復アクションの開始を停止します。
    * 
    * @example
    * 10%
@@ -447,9 +541,10 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy
   maxUnhealthyNodesThreshold?: string;
   /**
    * @remarks
-   * Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:
-   * - true: Node restarts are allowed.
-   * - false: Node restarts are not allowed.
+   * ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_repair が true に設定されている場合にのみ効果を発揮します。有効な値:
+   * 
+   * - true: ノードの再起動を許可します。
+   * - false: ノードの再起動を許可しません。
    * 
    * @example
    * true
@@ -487,9 +582,9 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy
 export class DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
-   * - true: Automatic kubelet upgrades are allowed.
-   * - false: Automatic kubelet upgrades are not allowed.
+   * kubelet の自動スペックアップを許可するかどうかを指定します。このパラメーターは、auto_upgrade が true に設定されている場合にのみ効果を発揮します。有効な値:
+   * - true: kubelet の自動スペックアップを許可します。
+   * - false: kubelet の自動スペックアップを許可しません。
    * 
    * @example
    * true
@@ -519,7 +614,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolic
 export class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy extends $dara.Model {
   /**
    * @remarks
-   * The packages to be excluded during vulnerability fixes.
+   * 脆弱性修復中に除外するパッケージ。
    * 
    * @example
    * kernel
@@ -527,9 +622,9 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy
   excludePackages?: string;
   /**
    * @remarks
-   * Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:
-   * - true: Node restarts are allowed.
-   * - false: Node restarts are not allowed.
+   * ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_vul_fix が true に設定されている場合にのみ効果を発揮します。有効な値:
+   * - true: ノードの再起動を許可します。
+   * - false: ノードの再起動を許可しません。
    * 
    * @example
    * true
@@ -537,10 +632,11 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy
   restartNode?: boolean;
   /**
    * @remarks
-   * The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:
-   * - asap: high
-   * - later: medium
-   * - nntf: low
+   * 自動修復が許可される脆弱性レベル。カンマで区切ります。有効な値:
+   * 
+   * - asap: 高
+   * - later: 中間
+   * - nntf: 低
    * 
    * @example
    * asap,nntf
@@ -574,9 +670,10 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy
 export class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable auto-upgrade. Valid values:
-   * - true: Auto-upgrade is enabled.
-   * - false: Auto-upgrade is disabled.
+   * 自動スペックアップを有効にするかどうかを指定します。有効な値:
+   * 
+   * - true: 自動スペックアップを有効にします。
+   * - false: 自動スペックアップを無効にします。
    * 
    * @example
    * true
@@ -584,9 +681,9 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig ex
   autoUpgrade?: boolean;
   /**
    * @remarks
-   * The maximum number of unavailable nodes. Valid values: 1 to 1000.
+   * 使用不可ノードの最大数。有効な値: 1～1000。
    * 
-   * Default value: 1.
+   * デフォルト値: 1。
    * 
    * @example
    * 1
@@ -594,7 +691,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig ex
   maxUnavailable?: number;
   /**
    * @remarks
-   * The number of surge nodes. This parameter and surge_percentage are mutually exclusive.
+   * 追加ノードの数。このパラメーターまたは surge_percentage のいずれかを指定する必要があります。
    * 
    * @example
    * 5
@@ -602,9 +699,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig ex
   surge?: number;
   /**
    * @remarks
-   * The percentage of surge nodes. This parameter and surge are mutually exclusive.
-   * 
-   * The number of surge nodes is calculated by multiplying the surge node percentage by the total number of nodes. For example, if the surge node percentage is set to 50% and the total number of nodes is 6, the number of surge nodes generated is 50% × 6 = 3.
+   * 追加ノードの割合。このパラメーターまたは surge のいずれかを指定する必要があります。追加ノードの数は、追加ノードの割合にノードの総数を乗じて計算されます。たとえば、追加ノードの割合が 50% に設定され、ノードの総数が 6 の場合、生成される追加ノードの数は 3 (50% × 6) になります。
    * 
    * @example
    * 50
@@ -640,15 +735,15 @@ export class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig ex
 export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable ECS fault detection for node self-healing.
+   * ノードの自動修復のために Elastic Compute Service (ECS) の障害検出を有効にするかどうかを指定します。
    */
   autoFaultDiagnosis?: boolean;
   /**
    * @remarks
-   * The auto repair feature. This feature takes effect only when `enable` is set to `true`. Valid values:
+   * 自動修復を有効にするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
    * 
-   * - `true`: enables auto repair.
-   * - `false`: disables auto repair.
+   * - true: 自動修復を有効にします。
+   * - false: 自動修復を無効にします。
    * 
    * @example
    * true
@@ -656,14 +751,14 @@ export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.M
   autoRepair?: boolean;
   /**
    * @remarks
-   * The auto-repair policy for nodes.
+   * ノードの自動修復ポリシー。
    */
   autoRepairPolicy?: DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy;
   /**
    * @remarks
-   * Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:
-   * - true: Auto-upgrade is enabled.
-   * - false: Auto-upgrade is disabled.
+   * ノードを自動的にスペックアップするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+   * - true: 自動スペックアップを有効にします。
+   * - false: 自動スペックアップを無効にします。
    * 
    * @example
    * true
@@ -671,14 +766,15 @@ export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.M
   autoUpgrade?: boolean;
   /**
    * @remarks
-   * The auto-upgrade policy.
+   * 自動スペックアップポリシー。
    */
   autoUpgradePolicy?: DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy;
   /**
    * @remarks
-   * Specifies whether to automatically fix CVEs. This parameter takes effect only when enable is set to true. Valid values:
-   * - true: Automatic CVE fixes are allowed.
-   * - false: Automatic CVE fixes are not allowed.
+   * Common Vulnerabilities and Exposures (CVE) を自動的に修復するかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:
+   * 
+   * - true: CVE を自動的に修復します。
+   * - false: CVE を自動的に修復しません。
    * 
    * @example
    * true
@@ -686,19 +782,20 @@ export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.M
   autoVulFix?: boolean;
   /**
    * @remarks
-   * The automatic CVE fix policy.
+   * CVE を自動的に修復するためのポリシー。
    */
   autoVulFixPolicy?: DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy;
   /**
    * @remarks
-   * Specifies whether to enable the node rotation capability. This feature is supported only by intelligent managed node pools and is enabled by default. Common node pools do not support this feature.
+   * ノードローテーションを有効にするかどうかを指定します。この特徴はインテリジェントマネージドノードプールでのみサポートされており、デフォルトで有効になっています。通常のノードプールではサポートされていません。
    */
   driftEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the managed node pool. Valid values:
-   * - true: The managed node pool is enabled.
-   * - false: The managed node pool is disabled. Other related configurations take effect only when enable is set to true.
+   * マネージドノードプールを有効にするかどうかを指定します。有効な値:
+   * 
+   * - true: マネージドノードプールを有効にします。
+   * - false: マネージドノードプールを有効にしません。その他の関連構成は、enable が true に設定されている場合にのみ効果を発揮します。
    * 
    * @example
    * true
@@ -706,7 +803,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.M
   enable?: boolean;
   /**
    * @remarks
-   * The auto-upgrade configuration. This parameter takes effect only when enable is set to true.
+   * 自動スペックアップの構成。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。
    */
   upgradeConfig?: DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig;
   static names(): { [key: string]: string } {
@@ -763,7 +860,7 @@ export class DescribeClusterNodePoolDetailResponseBodyManagement extends $dara.M
 export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs extends $dara.Model {
   /**
    * @remarks
-   * The name of the environment variable.
+   * 環境変数の名前。
    * 
    * @example
    * LOG_LEVEL
@@ -771,7 +868,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs e
   name?: string;
   /**
    * @remarks
-   * The value of the environment variable.
+   * 環境変数の値。
    * 
    * @example
    * info
@@ -803,7 +900,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs e
 export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig extends $dara.Model {
   /**
    * @remarks
-   * The custom configuration of the node component.
+   * ノードコンポーネントのカスタム構成。
    * 
    * @example
    * {"cpuManagerPolicy":"static"}
@@ -811,7 +908,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig exten
   customConfig?: { [key: string]: any };
   /**
    * @remarks
-   * The environment variables of the node component.
+   * ノードコンポーネントの環境変数。
    */
   envs?: DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs[];
   static names(): { [key: string]: string } {
@@ -846,12 +943,12 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig exten
 export class DescribeClusterNodePoolDetailResponseBodyNodeComponents extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the node component.
+   * ノードコンポーネントの構成。
    */
   config?: DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig;
   /**
    * @remarks
-   * The version number of the custom configuration for the node component.
+   * ノードコンポーネントのカスタム構成のバージョン番号。
    * 
    * @example
    * 1
@@ -859,7 +956,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponents extends $da
   configRevision?: string;
   /**
    * @remarks
-   * The name of the node component.
+   * ノードコンポーネントの名前。
    * 
    * @example
    * kubelet
@@ -867,7 +964,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponents extends $da
   name?: string;
   /**
    * @remarks
-   * The version of the node component.
+   * ノードコンポーネントのバージョン。
    * 
    * @example
    * 1.33.3-aliyun.1
@@ -906,12 +1003,12 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeComponents extends $da
 export class DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig extends $dara.Model {
   /**
    * @remarks
-   * The huge page configuration.
+   * Hugepage 構成。
    */
   hugepage?: Hugepage;
   /**
    * @remarks
-   * The sysctl kernel parameter settings.
+   * sysctl カーネルパラメーター設定。
    */
   sysctl?: { [key: string]: any };
   static names(): { [key: string]: string } {
@@ -946,12 +1043,12 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig ext
 export class DescribeClusterNodePoolDetailResponseBodyNodeConfig extends $dara.Model {
   /**
    * @remarks
-   * The kubelet parameter settings.
+   * Kubelet のパラメータ設定。
    */
   kubeletConfiguration?: KubeletConfig;
   /**
    * @remarks
-   * The node operating system configuration.
+   * ノードのオペレーティングシステム構成。
    */
   nodeOsConfig?: DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig;
   static names(): { [key: string]: string } {
@@ -986,7 +1083,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodeConfig extends $dara.M
 export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara.Model {
   /**
    * @remarks
-   * The time when the node pool was created.
+   * ノードプールが作成された時間。
    * 
    * @example
    * 2025-04-10T14:25:37.285530433+08:00
@@ -994,9 +1091,9 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   created?: string;
   /**
    * @remarks
-   * Specifies whether the node pool is the default node pool. Typically, a cluster has only one default node pool. Valid values:
-   * - true: The node pool is the default node pool.
-   * - false: The node pool is not the default node pool.
+   * ノードプールがデフォルトノードプールであるかどうかを示します。通常、クラスターにはデフォルトノードプールが 1 つだけ存在します。有効な値:
+   * - `true`: ノードプールはデフォルトノードプールです。
+   * - `false`: ノードプールはデフォルトノードプールではありません。
    * 
    * @example
    * true
@@ -1004,7 +1101,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   isDefault?: boolean;
   /**
    * @remarks
-   * The name of the node pool.
+   * ノードプールの名前。
    * 
    * @example
    * default-nodepool
@@ -1012,7 +1109,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   name?: string;
   /**
    * @remarks
-   * The node pool ID.
+   * ノードプールの ID。
    * 
    * @example
    * np615c0e0966124216a0412e10afe0****
@@ -1020,7 +1117,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   nodepoolId?: string;
   /**
    * @remarks
-   * The region ID.
+   * リージョン ID。
    * 
    * @example
    * cn-beijing
@@ -1028,7 +1125,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * リソースグループの ID。
    * 
    * @example
    * rg-acfmyvw3wjmb****
@@ -1036,10 +1133,10 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   resourceGroupId?: string;
   /**
    * @remarks
-   * The node pool type. Valid values:
-   * - `ess`: standard node pool (includes managed and automatic scaling features).
-   * - `edge`: edge node pool.
-   * - `lingjun`: Lingjun node pool.
+   * ノードプールのタイプ。有効な値:
+   * - `ess`: 標準ノードプール。マネージドおよび弾力的スケーリングの特徴が含まれます。
+   * - `edge`: エッジノードプール。
+   * - `lingjun`: Lingjun ノードプール。
    * 
    * @example
    * ess
@@ -1047,7 +1144,7 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
   type?: string;
   /**
    * @remarks
-   * The time when the node pool was updated.
+   * ノードプールが更新された時間。
    * 
    * @example
    * 2025-04-15T15:39:45.41+08:00
@@ -1091,9 +1188,9 @@ export class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends $dara
 export class DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable nested virtualization. Valid values:
-   * - disabled: disables nested virtualization.
-   * - enabled: enables nested virtualization.
+   * 入れ子になった仮想化を有効にするかどうかを指定します。有効な値:
+   * - disabled: 入れ子になった仮想化を無効にします。
+   * - enabled: 入れ子になった仮想化を有効にします。
    * 
    * @example
    * enabled
@@ -1123,7 +1220,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions ext
 export class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions extends $dara.Model {
   /**
    * @remarks
-   * The private node pool ID.
+   * ノードプールの非公開プールの ID。
    * 
    * @example
    * eap-bp67acfmxazb4****
@@ -1131,10 +1228,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOpt
   id?: string;
   /**
    * @remarks
-   * The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:
-   * - `Open`: open mode. The system automatically matches the capacity of an open private pool. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
-   * - `Target`: specified mode. The system uses the capacity of the specified private pool to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.
-   * - `None`: no private pool mode. The system does not use private pool capacity to start the instance.
+   * ノードプールの非公開プールのタイプ。このパラメーターは、インスタンス起動時の非公開プール容量の一致条件を指定します。エラスティシティ保証または容量予約が効果を発揮すると、インスタンスを起動するための非公開プールが生成されます。有効な値:
+   * - Open: オープンモード。システムは自動的にオープンの非公開プールの容量に一致させます。条件を満たす非公開プール容量がない場合、システムはパブリックプールリソースを使用してインスタンスを起動します。このモードでは、PrivatePoolOptions.Id パラメーターを指定する必要はありません。
+   * - Target: 指定モード。システムは指定された非公開プールの容量を使用してインスタンスを起動します。指定された非公開プール容量が利用できない場合、インスタンスの起動は失敗します。このモードでは、非公開プール ID を指定する必要があるため、PrivatePoolOptions.Id パラメーターが必須です。
+   * - None: 非公開プールなし。システムは非公開プール容量を使用してインスタンスを起動しません。
    * 
    * @example
    * Open
@@ -1166,15 +1263,15 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOpt
 export class DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions extends $dara.Model {
   /**
    * @remarks
-   * The list of private pool IDs.
+   * 非公開プール ID のリスト。
    */
   privatePoolIds?: string[];
   /**
    * @remarks
-   * The resource pool strategy used to create instances. Valid values:
-   * PrivatePoolFirst: Private pools are prioritized.
-   * PrivatePoolOnly: Only private pools are used.
-   * None: No resource pool strategy is used.
+   * インスタンス作成時に使用されるリソースプール戦略。有効な値:
+   * - PrivatePoolFirst: 非公開プールが優先されます。
+   * - PrivatePoolOnly: 非公開プールのみが使用されます。
+   * - None: リソースプール戦略は使用されません。
    * 
    * @example
    * PrivatePoolFirst
@@ -1209,7 +1306,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOp
 export class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit extends $dara.Model {
   /**
    * @remarks
-   * The instance type of the spot instance.
+   * スポットインスタンスのインスタンスタイプ。
    * 
    * @example
    * ecs.c6.large
@@ -1217,14 +1314,14 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit
   instanceType?: string;
   /**
    * @remarks
-   * The market price of a single instance.
+   * インスタンスあたりの市場価格。
    * 
-   * <props="china">Unit: CNY/hour.
-   * 
-   * 
+   * <props="china">単位: CNY/時間。
    * 
    * 
-   * <props="intl">Unit: USD/hour.
+   * 
+   * 
+   * <props="intl">単位: USD/時間。
    * 
    * @example
    * 0.39
@@ -1256,9 +1353,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit
 export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether auto-renewal is enabled for nodes. This parameter takes effect only when `instance_charge_type` is set to `PrePaid`. Valid values:
-   * - `true`: enables auto-renewal.
-   * - `false`: disables auto-renewal.
+   * ノードの自動更新を有効にするかどうかを指定します。このパラメーターは、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+   * 
+   * - true: 自動更新を有効にします。
+   * - false: 自動更新を無効にします。
    * 
    * @example
    * false
@@ -1266,9 +1364,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   autoRenew?: boolean;
   /**
    * @remarks
-   * The auto-renewal duration for a single renewal. Valid values:
-   * - When PeriodUnit is set to Week: 1, 2, and 3.
-   * - When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+   * 自動更新期間。有効な値:
+   * - PeriodUnit が Week に設定されている場合、有効な値は 1、2、3 です。
+   * - PeriodUnit が Month に設定されている場合、有効な値は 1、2、3、6、12、24、36、48、60 です。
    * 
    * @example
    * 1
@@ -1276,7 +1374,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * **[Deprecated]** Use the security_hardening_os parameter instead.
+   * **[非推奨]** 代わりに security_hardening_os パラメーターを使用してください。
    * 
    * @example
    * false
@@ -1286,9 +1384,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   cisEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when `multi_az_policy` is set to `COST_OPTIMIZED` and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
-   * - `true`: automatically creates pay-as-you-go instances to meet the required number of ECS instances.
-   * - `false`: does not automatically create pay-as-you-go instances.
+   * multi_az_policy が COST_OPTIMIZED にセットされている場合に、価格または在庫の制約により十分なスポットインスタンスを作成できない場合、必須の ECS インスタンス数を満たすために従量課金インスタンスを自動的に作成するかどうかを指定します。有効な値:
+   * - true: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可します。
+   * - false: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可しません。
    * 
    * @example
    * true
@@ -1296,17 +1394,17 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   compensateWithOnDemand?: boolean;
   /**
    * @remarks
-   * The CPU options.
+   * CPU 関連の構成オプション。
    */
   cpuOptions?: DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions;
   /**
    * @remarks
-   * The combination of configurations such as the type and size of data cloud disks for nodes.
+   * ノードのデータディスクのカテゴリやサイズなどの構成の組み合わせ。
    */
   dataDisks?: DataDisk[];
   /**
    * @remarks
-   * The deployment set ID.
+   * デプロイメントセットの ID。
    * 
    * @example
    * ds-bp1d19mmbsv3jf6xxxxx
@@ -1314,7 +1412,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   deploymentsetId?: string;
   /**
    * @remarks
-   * The expected number of nodes in the node pool.
+   * ノードプール内の予想ノード数。
    * 
    * @example
    * 2
@@ -1322,12 +1420,12 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   desiredSize?: number;
   /**
    * @remarks
-   * The block device initialization configurations.
+   * ブロックデバイスの初期化構成。
    */
   diskInit?: DiskInit[];
   /**
    * @remarks
-   * Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
+   * 高密度クラウドディスクモードを有効にするかどうかを指定します。このモードは、ノードプールが特定のインスタンスタイプを使用している場合にのみサポートされます。このモードを有効にすると、システムディスクとデータディスクの合計数は、インスタンスタイプでサポートされる高密度クラウドディスクの最大値を超えません。
    * 
    * @example
    * false
@@ -1335,7 +1433,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   enableHighDensityMode?: boolean;
   /**
    * @remarks
-   * The custom image ID.
+   * カスタムイメージの ID。
    * 
    * @example
    * aliyun_3_x64_20G_alibase_20241218.vhd
@@ -1343,17 +1441,18 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   imageId?: string;
   /**
    * @remarks
-   * The operating system image type. We recommend that you use this field to specify the node operating system. Valid values:
-   * - `AliyunLinux`: Alinux2 image.
-   * - `AliyunLinuxSecurity`: Alinux2 UEFI image.
-   * - `AliyunLinux3`: Alinux3 image.
-   * - `AliyunLinux3Arm64`: Alinux3 ARM image.
-   * - `AliyunLinux3Security`: Alinux3 UEFI image.
-   * - `CentOS`: CentOS image.
-   * - `Windows`: Windows image.
-   * - `WindowsCore`: Windows Core image.
-   * - `ContainerOS`: container-optimized image.
-   * - `AliyunLinux3ContainerOptimized`: Alinux3 container-optimized image.
+   * オペレーティングシステムイメージのタイプ。このフィールドを使用してノードのオペレーティングシステムを指定することを推奨します。有効な値:
+   * 
+   * - AliyunLinux: Alinux2 イメージ
+   * - AliyunLinuxSecurity: Alinux2 UEFI イメージ
+   * - AliyunLinux3: Alinux3 イメージ
+   * - AliyunLinux3Arm64: Alinux3 ARM イメージ
+   * - AliyunLinux3Security: Alinux3 UEFI イメージ
+   * - CentOS: CentOS イメージ
+   * - Windows: Windows イメージ
+   * - WindowsCore: Windows Core イメージ
+   * - ContainerOS: コンテナ最適化イメージ
+   * - AliyunLinux3ContainerOptimized: Alinux3 コンテナ最適化イメージ
    * 
    * @example
    * AliyunLinux3
@@ -1361,9 +1460,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   imageType?: string;
   /**
    * @remarks
-   * The billing method of nodes in the node pool. Valid values:
-   * - `PrePaid`: subscription.
-   * - `PostPaid`: pay-as-you-go.
+   * ノードプール内のノードの課金方法。有効な値:
+   * 
+   * - PrePaid: サブスクリプション
+   * - PostPaid: 従量課金
    * 
    * @example
    * PostPaid
@@ -1371,24 +1471,24 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   instanceChargeType?: string;
   /**
    * @remarks
-   * The metadata access configurations for ECS instances.
+   * Elastic Compute Service (ECS) インスタンスのメタデータアクセス構成。
    */
   instanceMetadataOptions?: InstanceMetadataOptions;
   /**
    * @remarks
-   * The instance property configurations.
+   * インスタンスプロパティの構成。
    */
   instancePatterns?: InstancePatterns[];
   /**
    * @remarks
-   * The list of instance types for nodes.
+   * ノードのインスタンスタイプのリスト。
    */
   instanceTypes?: string[];
   /**
    * @remarks
-   * The billing method for public IP addresses of nodes. Valid values:
-   * - PayByBandwidth: pay-by-bandwidth.
-   * - PayByTraffic: pay-by-traffic.
+   * ノードのパブリック IP アドレスの課金方法。有効な値:
+   * - PayByBandwidth: 帯域幅課金。
+   * - PayByTraffic: データ転送量課金。
    * 
    * @example
    * PayByBandwidth
@@ -1396,7 +1496,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   internetChargeType?: string;
   /**
    * @remarks
-   * The maximum outbound bandwidth for public IP addresses of nodes. Unit: Mbit/s. Valid values: 1 to 100.
+   * パブリック IP アドレスのアウトバウンド帯域幅の最大値。単位: Mbit/s。有効な値: 1 ~ 100。
    * 
    * @example
    * 10
@@ -1404,7 +1504,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   internetMaxBandwidthOut?: number;
   /**
    * @remarks
-   * The key pair name. You must specify either this parameter or `login_password`. If the node pool is a managed node pool, only `key_pair` is supported.
+   * キーペアの名前。このパラメーターまたは login_password のいずれかを指定する必要があります。ノードプールがマネージドノードプールである場合、key_pair のみがサポートされます。
    * 
    * @example
    * pro-nodepool
@@ -1412,9 +1512,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   keyPair?: string;
   /**
    * @remarks
-   * Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
-   * - true: logs on as a non-root user (ecs-user).
-   * - false: logs on as the root user.
+   * 作成された ECS インスタンスに非ルートユーザーとしてログインするかどうかを指定します。有効な値:
+   * - true: 非ルートユーザー (ecs-user) としてログインします。
+   * - false: ルートユーザーとしてログインします。
    * 
    * @example
    * true
@@ -1422,8 +1522,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   loginAsNonRoot?: boolean;
   /**
    * @remarks
-   * The SSH logon password. You must specify either this parameter or `key_pair`. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-   * For security reasons, the password is encrypted in the query result.
+   * SSH ログインパスワード。このパラメーターまたは key_pair のいずれかを指定する必要があります。パスワードは 8 ~ 30 文字の長さで、大文字、小文字、数字、特殊文字のうち少なくとも 3 種類を含む必要があります。セキュリティ上の理由から、クエリ結果ではパスワードを暗号化します。
    * 
    * @example
    * ********
@@ -1431,12 +1530,17 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   loginPassword?: string;
   /**
    * @remarks
-   * The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
-   * - `PRIORITY`: scales ECS instances based on the vSwitches (VSwitchIds.N) that you specify. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
-   * - `COST_OPTIMIZED`: creates ECS instances based on the unit price of vCPUs in ascending order. If the scaling configuration settings specify multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory.
-   *   > `COST_OPTIMIZED` takes effect only when the scaling configuration settings specify multiple instance types or use spot instances.
-   * - `BALANCE`: evenly allocates ECS instances across the zones specified in the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstances operation to balance the resources. For more information, see [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html).
-   * Default value: `PRIORITY`.
+   * マルチゾーンスケーリンググループ内の ECS インスタンスのスケーリングポリシー。有効な値:
+   * 
+   * - PRIORITY: 指定した vSwitch (VSwitchIds.N) に基づいて ECS インスタンスをスケーリングします。最も優先度の高い vSwitch が存在するアクティブなゾーンで ECS インスタンスを作成できない場合、システムは自動的に次に優先度の高い vSwitch を使用して ECS インスタンスを作成します。
+   * 
+   * - COST_OPTIMIZED: vCPU の単位価格の昇順で ECS インスタンスを作成します。スケーリング設定で複数のインスタンスタイプが指定されており、課金方法にスポットインスタンスが含まれている場合、システムは優先的にスポットインスタンスを作成します。CompensateWithOnDemand パラメーターを使用して、在庫不足によりスポットインスタンスを作成できない場合に、従量課金インスタンスを自動的に作成するかどうかを指定できます。
+   * 
+   *   > COST_OPTIMIZED は、スケーリング設定で複数のインスタンスタイプが指定されているか、スポットインスタンスが使用されている場合にのみ効果を発揮します。
+   * 
+   * - BALANCE: システムは、スケーリンググループで指定されたゾーン全体に ECS インスタンスを均等に割り当てるよう構成されます。在庫不足によりインスタンスがゾーン間に不均等に分散されている場合は、RebalanceInstances 操作を呼び出してリソースのバランスを調整できます。詳細については、「[RebalanceInstances](https://help.aliyun.com/document_detail/71516.html)」を参照してください。
+   * 
+   * デフォルト値: PRIORITY。
    * 
    * @example
    * BALANCE
@@ -1444,7 +1548,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   multiAzPolicy?: string;
   /**
    * @remarks
-   * The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
+   * スケーリンググループで必須の従量課金インスタンスの最小値。有効な値: 0 ~ 1000。従量課金インスタンスの数がこの値未満の場合、システムは優先的に従量課金インスタンスを作成します。
    * 
    * @example
    * 0
@@ -1452,7 +1556,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   onDemandBaseCapacity?: number;
   /**
    * @remarks
-   * The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (`on_demand_base_capacity`) required by the scaling group. Valid values: [0,100\\].
+   * スケーリンググループが従量課金インスタンスの最小値 (on_demand_base_capacity) を満たした後の超過インスタンスにおける従量課金インスタンスの割合。有効な値: 0 ~ 100。
    * 
    * @example
    * 20
@@ -1460,9 +1564,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   onDemandPercentageAboveBaseCapacity?: number;
   /**
    * @remarks
-   * The subscription duration of nodes. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`. Valid values:
-   * - When `period_unit` is set to `Week`: 1, 2, 3, and 4.
-   * - When `period_unit` is set to `Month`: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+   * ノードのサブスクリプション期間。このパラメーターは必須であり、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:
+   * 
+   * - period_unit が Week に設定されている場合、有効な値は 1、2、3、4 です。
+   * - period_unit が Month に設定されている場合、有効な値は 1、2、3、4、5、6、7、8、9、12、24、36、48、60 です。
    * 
    * @example
    * 0
@@ -1470,9 +1575,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   period?: number;
   /**
    * @remarks
-   * The subscription epoch of nodes. This parameter is required when `instance_charge_type` is set to `PrePaid`. Valid values:
-   * - `Month`: uses month as the compute unit (CU).
-   * - `Week`: uses week as the compute unit (CU).
+   * ノードの課金エポック。instance_charge_type が PrePaid に設定されている場合は、エポックを指定する必要があります。有効な値:
+   * 
+   * - Month: 月。
+   * - Week: 計算ユニット (CU) としての週。
    * 
    * @example
    * Month
@@ -1480,11 +1586,11 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   periodUnit?: string;
   /**
    * @remarks
-   * The operating system distribution. Valid values:
-   * - `CentOS`
-   * - `AliyunLinux`
-   * - `Windows`
-   * - `WindowsCore`
+   * オペレーティングシステムのディストリビューション。有効な値:
+   * - CentOS
+   * - AliyunLinux
+   * - Windows
+   * - WindowsCore
    * 
    * @example
    * AliyunLinux
@@ -1492,12 +1598,12 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   platform?: string;
   /**
    * @remarks
-   * The private node pool configurations.
+   * ノードプールの非公開プール構成。
    */
   privatePoolOptions?: DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions;
   /**
    * @remarks
-   * **[Deprecated]** Use the ram_role_name parameter instead.
+   * **[非推奨]** 代わりに RAM ロール名 (ram_role_name) を使用します。
    * 
    * @example
    * KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****
@@ -1505,7 +1611,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   ramPolicy?: string;
   /**
    * @remarks
-   * The name of the RAM role for worker nodes.
+   * ワーカー RAM ロールの名前。
    * 
    * @example
    * KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****
@@ -1513,17 +1619,17 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   ramRoleName?: string;
   /**
    * @remarks
-   * If ApsaraDB RDS instances are specified, the ECS instances in the cluster are automatically added to the whitelist of the RDS instances.
+   * ApsaraDB RDS インスタンスを指定すると、クラスター内の ECS インスタンスが自動的に ApsaraDB RDS インスタンスのホワイトリストに追加されます。
    */
   rdsInstances?: string[];
   /**
    * @remarks
-   * The resource pool and resource pool policy used when creating instances.
+   * インスタンス作成時に使用されるリソースプールおよびリソースプールポリシー。
    */
   resourcePoolOptions?: DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions;
   /**
    * @remarks
-   * The scaling group ID.
+   * スケーリンググループの ID。
    * 
    * @example
    * asg-2zeieod8giqmov7z****
@@ -1531,10 +1637,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   scalingGroupId?: string;
   /**
    * @remarks
-   * The scaling group pattern. Valid values:
-   * 
-   * - `release`: standard pattern. Scales by creating and releasing ECS instances based on the requested resource usage.
-   * - `recycle`: extreme pattern. Scales by creating, stopping, and starting instances to improve scaling speed. When an instance is stopped, compute resources are not billed, but storage resources are billed, except for instances with local disks.
+   * スケーリンググループのスケーリングモード。有効な値:
+   * - release: 標準モード。スケーリンググループは、リクエストされたリソースに基づいて ECS インスタンスを作成およびリリースすることでインスタンスをスケーリングします。
+   * - recycle: 高速モード。スケーリンググループは、ECS インスタンスの作成、停止、起動を行うことでインスタンスをスケーリングし、後続のスケーリング操作を高速化します。インスタンスが停止されている場合、コンピューティングリソースに対しては課金されませんが、ローカルディスクを持つインスタンスを除き、ストレージリソースに対しては引き続き課金されます。
    * 
    * @example
    * release
@@ -1542,7 +1647,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   scalingPolicy?: string;
   /**
    * @remarks
-   * The security group ID of the node pool. If multiple security groups are bound to the node pool, this is the first value in `security_group_ids`.
+   * ノードプールのセキュリティグループ ID。ノードプールが複数のセキュリティグループに関連付けられている場合、この値は security_group_ids の最初の ID です。
    * 
    * @example
    * sg-2ze60ockeekspl3d****
@@ -1550,17 +1655,15 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   securityGroupId?: string;
   /**
    * @remarks
-   * The list of security group IDs for the node pool.
+   * ノードプールのセキュリティグループ ID のリスト。
    */
   securityGroupIds?: string[];
   /**
    * @remarks
-   * Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
-   * 
-   * - `true`: enables Alibaba Cloud OS security hardening.
-   * - `false`: does not enable Alibaba Cloud OS security hardening.
-   * 
-   * Default value: `false`.
+   * Alibaba Cloud OS セキュリティ強化を有効にするかどうかを指定します。有効な値:
+   * - true: Alibaba Cloud OS セキュリティ強化を有効にします。
+   * - false: Alibaba Cloud OS セキュリティ強化を無効にします。
+   * デフォルト値: false。
    * 
    * @example
    * false
@@ -1568,7 +1671,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   securityHardeningOs?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.
+   * MLPS 2.0 セキュリティ強化を有効にするかどうかを指定します。この特徴は、システムイメージが Alibaba Cloud Linux 2 または Alibaba Cloud Linux 3 の場合にのみノードに対して有効にできます。Alibaba Cloud は、MLPS 2.0 Level 3 エディションの Alibaba Cloud Linux 2 および Alibaba Cloud Linux 3 イメージに対して、等級保護コンプライアンスベースラインチェック標準およびスキャンプログラムを提供しています。
    * 
    * @example
    * false
@@ -1576,7 +1679,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   socEnabled?: boolean;
   /**
    * @remarks
-   * The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: [1, 10].
+   * 使用可能なインスタンスタイプの数。スケーリンググループは、最も費用対効果の高いインスタンスタイプに基づいてスポットインスタンスを均等に作成します。有効な値: 1 ~ 10。
    * 
    * @example
    * 5
@@ -1584,10 +1687,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   spotInstancePools?: number;
   /**
    * @remarks
-   * Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
-   * 
-   * - `true`: enables spot instance replenishment.
-   * - `false`: disables spot instance replenishment.
+   * スポットインスタンスの補充を有効にするかどうかを指定します。この特徴を有効にすると、スポットインスタンスが回収されるというシステムメッセージをスケーリンググループが受信した際に、回収されるスポットインスタンスを置き換える新しいインスタンスの作成を試みます。有効な値:
+   * - true: スポットインスタンスの補充を有効にします。
+   * - false: スポットインスタンスの補充を無効にします。
    * 
    * @example
    * false
@@ -1595,17 +1697,17 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   spotInstanceRemedy?: boolean;
   /**
    * @remarks
-   * The market price range configuration for spot instances.
+   * スポットインスタンスの市場価格範囲の構成。
    */
   spotPriceLimit?: DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit[];
   /**
    * @remarks
-   * The spot instance strategy. Valid values:
-   * - NoSpot: non-spot instance.
-   * - SpotWithPriceLimit: sets a maximum price for spot instances.
-   * - SpotAsPriceGo: uses automatic system bidding, which follows the actual market price.
+   * スポットインスタンスの入札戦略。有効な値:
+   * - NoSpot: 非スポットインスタンス
+   * - SpotWithPriceLimit: スポットインスタンスの最大値価格を設定します
+   * - SpotAsPriceGo: 実際の市場価格に従うシステムの自動入札戦略を使用します
    * 
-   * For more information, see [Spot instances](https://help.aliyun.com/document_detail/157759.html).
+   * 詳細については、「[スポットインスタンス](https://help.aliyun.com/document_detail/157759.html)」を参照してください。
    * 
    * @example
    * NoSpot
@@ -1613,11 +1715,10 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   spotStrategy?: string;
   /**
    * @remarks
-   * Specifies whether to enable the burst mode (performance burst) for the system disk of the node. Valid values:
-   * - true: enables the burst mode. After this feature is enabled, when a volatile business faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual business conditions until the business returns to a stable state.
-   * - false: disables the burst mode.
-   * 
-   * This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
+   * システムディスクのバースト機能を有効にするかどうかを指定します。有効な値:
+   * - true: バースト機能を有効にします。この特徴を有効にすると、ワークロードでデータの読み取りおよび書き込みリクエストが急増した場合、クラウドディスクはワークロードが安定するまで、実際のワークロード条件に基づいて一時的にパフォーマンスを向上させます。
+   * - false: バースト機能を無効にします。
+   * このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
    * 
    * @example
    * true
@@ -1625,17 +1726,17 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskBurstingEnabled?: boolean;
   /**
    * @remarks
-   * The categories of the system disk. If a high-priority disk category is unavailable, the system automatically attempts to use the next priority disk category to create the system disk.
+   * システムディスクのカテゴリ。優先度の高いディスクカテゴリが利用できない場合、システムは自動的に優先度リスト内の次のディスクカテゴリを使用してシステムディスクを作成します。
    */
   systemDiskCategories?: string[];
   /**
    * @remarks
-   * The category of the node system disk. Valid values:
-   * - `cloud_efficiency`: ultra disk.
-   * - `cloud_ssd`: standard SSD.
-   * - `cloud_essd`: ESSD.
-   * - `cloud_auto`: ESSD AutoPL cloud disk.
-   * - `cloud_essd_entry`: ESSD Entry cloud disk.
+   * ノードのシステムディスクカテゴリ。有効な値:
+   * - cloud_efficiency: Ultra ディスク。
+   * - cloud_ssd: 標準 SSD。
+   * - cloud_essd: ESSD。
+   * - cloud_auto: ESSD AutoPL。
+   * - cloud_essd_entry: ESSD Entry。
    * 
    * @example
    * cloud_efficiency
@@ -1643,7 +1744,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskCategory?: string;
   /**
    * @remarks
-   * The encryption algorithm used for the system disk. Valid value: aes-256.
+   * システムディスクに使用される暗号化アルゴリズム。有効な値: aes-256。
    * 
    * @example
    * aes-256
@@ -1651,9 +1752,9 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskEncryptAlgorithm?: string;
   /**
    * @remarks
-   * Specifies whether to encrypt the system disk. Valid values:
-   * - `true`: encrypts the system disk.
-   * - `false`: does not encrypt the system disk.
+   * システムディスクを暗号化するかどうかを指定します。有効な値:
+   * - true: システムディスクを暗号化します。
+   * - false: システムディスクを暗号化しません。
    * 
    * @example
    * false
@@ -1661,7 +1762,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskEncrypted?: boolean;
   /**
    * @remarks
-   * The ID of the KMS key used for the system disk.
+   * システムディスクに使用されるキー管理サービス (KMS) キーの ID。
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -1669,11 +1770,11 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskKmsKeyId?: string;
   /**
    * @remarks
-   * The performance level of the node system disk. This parameter takes effect only for ESSD. The performance level is related to the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
-   * - PL0: provides medium concurrent I/O performance and relatively stable read/write latency.
-   * - PL1: provides medium concurrent I/O performance and relatively stable read/write latency.
-   * - PL2: provides high concurrent I/O performance and stable read/write latency.
-   * - PL3: provides extremely high concurrent I/O performance and highly stable read/write latency.
+   * システムディスクのパフォーマンスレベル。このパラメーターは ESSD に対してのみ効果を発揮します。パフォーマンスレベルはディスクサイズに関連しています。詳細については、「[ESSD](https://help.aliyun.com/document_detail/122389.html)」を参照してください。有効な値:
+   * - PL0: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
+   * - PL1: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。
+   * - PL2: 高い同時 I/O パフォーマンスと、安定した読み取り/書き込み待機時間。
+   * - PL3: 非常に高い同時 I/O パフォーマンスと、非常に安定した読み取り/書き込み待機時間。
    * 
    * @example
    * PL1
@@ -1681,11 +1782,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskPerformanceLevel?: string;
   /**
    * @remarks
-   * The provisioned read/write IOPS for the node system disk.
-   * 
-   * Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.
-   * 
-   * This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
+   * システムディスクのプロビジョニング済み読み取りおよび書き込み IOPS。有効な値: 0 ~ min(50,000, 1000 × Capacity - Baseline performance)。Baseline performance = min(1,800 + 50 × Capacity, 50,000)。このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「[ESSD AutoPL ディスク](https://help.aliyun.com/document_detail/368372.html)」を参照してください。
    * 
    * @example
    * 1000
@@ -1693,9 +1790,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskProvisionedIops?: number;
   /**
    * @remarks
-   * The size of the node system disk. Unit: GiB.
-   * 
-   * Valid values: [20, 2048].
+   * システムディスクのサイズ。単位: GiB。有効な値: 20 ~ 2048。
    * 
    * @example
    * 120
@@ -1703,7 +1798,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskSize?: number;
   /**
    * @remarks
-   * The snapshot policy for the system disk.
+   * システムクラウドディスクのスナップショットポリシー。
    * 
    * @example
    * sp-bp11g8z59rawcud9****
@@ -1711,12 +1806,12 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
   systemDiskSnapshotPolicyId?: string;
   /**
    * @remarks
-   * The ECS instance labels.
+   * ECS インスタンスのタグ。
    */
   tags?: Tag[];
   /**
    * @remarks
-   * The list of vSwitch IDs.
+   * vSwitch ID のリスト。
    */
   vswitchIds?: string[];
   static names(): { [key: string]: string } {
@@ -1891,7 +1986,7 @@ export class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends $dara
 export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $dara.Model {
   /**
    * @remarks
-   * The time of the last status transition, in ISO 8601 format with time zone information.
+   * 最後のステータストランジションの時間。ISO 8601 フォーマットで、タイムゾーン情報を含みます。
    * 
    * @example
    * 20**-**-30T10:39:00+08:00
@@ -1899,7 +1994,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $
   lastTransitionTime?: string;
   /**
    * @remarks
-   * The detailed information.
+   * 条件の詳細情報。
    * 
    * @example
    * AutoUpgradeDisabled
@@ -1907,7 +2002,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $
   message?: string;
   /**
    * @remarks
-   * The reason.
+   * 条件の理由。
    * 
    * @example
    * UpgradeDisabled
@@ -1915,7 +2010,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $
   reason?: string;
   /**
    * @remarks
-   * The status.
+   * 条件のステータス。
    * 
    * @example
    * True
@@ -1923,7 +2018,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $
   status?: string;
   /**
    * @remarks
-   * The type.
+   * 条件のタイプ。
    * 
    * @example
    * ImageUpgradeReady
@@ -1961,12 +2056,12 @@ export class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends $
 export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model {
   /**
    * @remarks
-   * The current conditions of the node pool, which indicate the status information of the node pool in different dimensions.
+   * ノードプールの現在の条件。ノードプールのさまざまな次元におけるステータス情報を表します。
    */
   conditions?: DescribeClusterNodePoolDetailResponseBodyStatusConditions[];
   /**
    * @remarks
-   * The number of failed nodes.
+   * 失敗したノードの数。
    * 
    * @example
    * 0
@@ -1974,7 +2069,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   failedNodes?: number;
   /**
    * @remarks
-   * The number of healthy nodes.
+   * 正常なノードの数。
    * 
    * @example
    * 3
@@ -1982,7 +2077,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   healthyNodes?: number;
   /**
    * @remarks
-   * The number of nodes being created.
+   * 作成中のノードの数。
    * 
    * @example
    * 0
@@ -1990,7 +2085,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   initialNodes?: number;
   /**
    * @remarks
-   * The number of offline nodes.
+   * オフラインノードの数。
    * 
    * @example
    * 0
@@ -1998,7 +2093,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   offlineNodes?: number;
   /**
    * @remarks
-   * The number of nodes being removed.
+   * 削除中のノードの数。
    * 
    * @example
    * 0
@@ -2006,7 +2101,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   removingNodes?: number;
   /**
    * @remarks
-   * The number of serving nodes.
+   * 作業中のノードの数。
    * 
    * @example
    * 3
@@ -2014,13 +2109,12 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   servingNodes?: number;
   /**
    * @remarks
-   * The state of the node pool. Valid values:
-   * 
-   * - `active`: Activated.
-   * - `scaling`: Scaling.
-   * - `removing`: Removing nodes.
-   * - `deleting`: Deleting.
-   * - `updating`: Updating.
+   * ノードプールの状態。有効な値:
+   * - `active`: ノードプールはアクティブな状態です。
+   * - `scaling`: ノードプールはスケーリング中です。
+   * - `removing`: ノードプールからノードが削除されています。
+   * - `deleting`: ノードプールは削除中です。
+   * - `updating`: ノードプールは更新中です。
    * 
    * @example
    * active
@@ -2028,7 +2122,7 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
   state?: string;
   /**
    * @remarks
-   * The total number of nodes in the node pool.
+   * ノードプール内のノードの総数。
    * 
    * @example
    * 3
@@ -2077,10 +2171,10 @@ export class DescribeClusterNodePoolDetailResponseBodyStatus extends $dara.Model
 export class DescribeClusterNodePoolDetailResponseBodyTeeConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the TEE cluster. Valid values:
+   * 機密コンピューティングクラスターを有効にするかどうかを指定します。有効な値:
    * 
-   * - `true`: Enabled.
-   * - `false`: Disabled.
+   * - true: 有効。
+   * - false: 無効。
    * 
    * @example
    * false
@@ -2110,24 +2204,24 @@ export class DescribeClusterNodePoolDetailResponseBodyTeeConfig extends $dara.Mo
 export class DescribeClusterNodePoolDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The auto mode configuration.
+   * インテリジェント管理構成。
    */
   autoMode?: DescribeClusterNodePoolDetailResponseBodyAutoMode;
   /**
    * @remarks
-   * The auto scaling configuration of the node pool.
+   * ノードプールの auto scaling 構成。
    */
   autoScaling?: DescribeClusterNodePoolDetailResponseBodyAutoScaling;
   /**
    * @remarks
-   * The Lingjun node group information.
+   * Lingjun ノードグループ情報 (フォーマット)。
    */
   efloNodeGroup?: DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup;
   /**
    * @remarks
-   * Specifies whether pods in the node pool use the host network mode. Valid values:
-   * - `true`: host network. Pods directly use the network stack of the host and share the IP address and ports with the host.
-   * - `false`: container network. Pods have independent network stacks and do not occupy host network ports.
+   * Pod ネットワークモードでホストネットワークモードを使用するかどうかを指定します。
+   * - true: ホストネットワーク。Pod はホストのネットワークスタックを直接使用し、ホストと IP アドレスおよびポートを共有します。
+   * - false: コンテナネットワーク。Pod は独立したネットワークスタックを持ち、ホストのネットワークポートを占有しません。
    * 
    * @example
    * true
@@ -2135,15 +2229,17 @@ export class DescribeClusterNodePoolDetailResponseBody extends $dara.Model {
   hostNetwork?: boolean;
   /**
    * @remarks
-   * **[Deprecated]** The network configuration related to the edge node pool. This parameter is valid only for node pools whose type is edge.
+   * **[非推奨]**
+   * 
+   * エッジノードプールのネットワーク関連の構成。この値は、タイプが edge のノードプールに対してのみ意味を持ちます。
    */
   interconnectConfig?: DescribeClusterNodePoolDetailResponseBodyInterconnectConfig;
   /**
    * @remarks
-   * The network type of the edge node pool. This parameter takes effect only when `type` is set to `edge`. Valid values:
+   * エッジノードプールのネットワークタイプ。このパラメーターは、タイプが edge のノードプールに対してのみ有効です。有効な値:
    * 
-   * - `basic`: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.
-   * - `private`: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security protection.
+   * - basic: パブリックネットワーク。クラウドノードプール内のノードは、パブリックネットワーク経由でクラウドノードと対話します。クラウドノードプール内のアプリケーションは、クラウド VPC の内部ネットワークに直接アクセスできません。
+   * - private: 非公開ネットワーク。クラウドノードプール内のノードは、Express Connect 回線、VPN、または CEN を介してクラウドとオンプレミスネットワークを接続します。これにより、クラウドエッジ間の通信品質が向上し、より効果的なセキュリティ保証が提供されます。
    * 
    * @example
    * basic
@@ -2151,9 +2247,9 @@ export class DescribeClusterNodePoolDetailResponseBody extends $dara.Model {
   interconnectMode?: string;
   /**
    * @remarks
-   * Specifies whether Layer 3 network connectivity is enabled among nodes in the edge node pool. Valid values:
-   * - `true`: enabled. Layer 3 network connectivity is enabled among all nodes in the node pool.
-   * - `false`: disabled. Layer 3 network connectivity is disabled among all hosts in the node pool.
+   * エッジノードプール内のノードがレイヤー 3 ネットワーク経由で相互に通信する作業ができるかどうかを示します。
+   * - true: 接続済み。ノードプール内のすべてのノードがレイヤー 3 ネットワーク経由で相互に通信できます。
+   * - false: 切断済み。ノードプール内のすべてのノードはレイヤー 3 ネットワーク経由で相互に通信できません。
    * 
    * @example
    * true
@@ -2161,17 +2257,19 @@ export class DescribeClusterNodePoolDetailResponseBody extends $dara.Model {
   intranet?: boolean;
   /**
    * @remarks
-   * The cluster-related configurations.
+   * クラスター関連の構成。
    */
   kubernetesConfig?: DescribeClusterNodePoolDetailResponseBodyKubernetesConfig;
   /**
    * @remarks
-   * The managed node pool configuration.
+   * マネージドノードプールの構成。
    */
   management?: DescribeClusterNodePoolDetailResponseBodyManagement;
   /**
    * @remarks
-   * **[Deprecated]** The maximum number of nodes that an edge node pool can accommodate.
+   * **[非推奨]**
+   * 
+   * エッジノードプールで許可されるノードの最大値。
    * 
    * @example
    * 10
@@ -2179,32 +2277,32 @@ export class DescribeClusterNodePoolDetailResponseBody extends $dara.Model {
   maxNodes?: number;
   /**
    * @remarks
-   * The list of node components.
+   * ノードコンポーネントのリスト。
    */
   nodeComponents?: DescribeClusterNodePoolDetailResponseBodyNodeComponents[];
   /**
    * @remarks
-   * The node configuration.
+   * ノード構成。
    */
   nodeConfig?: DescribeClusterNodePoolDetailResponseBodyNodeConfig;
   /**
    * @remarks
-   * The node pool configuration.
+   * ノードプールの構成。
    */
   nodepoolInfo?: DescribeClusterNodePoolDetailResponseBodyNodepoolInfo;
   /**
    * @remarks
-   * The scaling group configurations of the node pool.
+   * ノードプールのスケーリンググループ構成。
    */
   scalingGroup?: DescribeClusterNodePoolDetailResponseBodyScalingGroup;
   /**
    * @remarks
-   * The status of the node pool.
+   * ノードプールのステータス。
    */
   status?: DescribeClusterNodePoolDetailResponseBodyStatus;
   /**
    * @remarks
-   * The TEE cluster configuration.
+   * 機密コンピューティングクラスターの構成。
    */
   teeConfig?: DescribeClusterNodePoolDetailResponseBodyTeeConfig;
   static names(): { [key: string]: string } {

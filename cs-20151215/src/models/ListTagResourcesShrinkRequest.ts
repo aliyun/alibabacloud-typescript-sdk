@@ -49,7 +49,7 @@ export class ListTagResourcesShrinkRequest extends $dara.Model {
    * The list of tags to query. You can specify a maximum of 20 tags.
    * 
    * @example
-   * [{\\"key\\":\\"env\\",\\"value\\",\\"dev\\"},{\\"key\\":\\"dev\\", \\"value\\":\\"IT\\"}]
+   * [{\"key\":\"env\",\"value\",\"dev\"},{\"key\":\"dev\", \"value\":\"IT\"}]
    */
   tagsShrink?: string;
   static names(): { [key: string]: string } {

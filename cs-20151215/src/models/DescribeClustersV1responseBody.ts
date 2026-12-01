@@ -195,7 +195,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
    * The access addresses of the cluster API server, including the internal network access address and the public network access address.
    * 
    * @example
-   * {\\"api_server_endpoint\\":\\"\\",\\"intranet_api_server_endpoint\\":\\"https://192.168.xx.xx:6443\\"}
+   * {\"api_server_endpoint\":\"\",\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"}
    */
   masterUrl?: string;
   /**
@@ -203,7 +203,7 @@ export class DescribeClustersV1ResponseBodyClusters extends $dara.Model {
    * The metadata information of the cluster.
    * 
    * @example
-   * {\\"Addons\\":[{\\"config\\":***}}
+   * {\"Addons\":[{\"config\":***}}
    */
   metaData?: string;
   /**

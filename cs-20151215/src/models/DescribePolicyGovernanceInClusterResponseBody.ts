@@ -386,7 +386,7 @@ export class DescribePolicyGovernanceInClusterResponseBodyAdmitLogLogs extends $
    * The detailed information about the policy action.
    * 
    * @example
-   * Admission webhook \\"validation.gatekeeper.sh\\" denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.
+   * Admission webhook \"validation.gatekeeper.sh\" denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.
    */
   eventMsg?: string;
   /**

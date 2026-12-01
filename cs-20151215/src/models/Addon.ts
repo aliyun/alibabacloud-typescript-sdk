@@ -8,7 +8,7 @@ export class Addon extends $dara.Model {
    * The component configuration.
    * 
    * @example
-   * {\\"IngressSlbNetworkType\\":\\"internet\\"}
+   * {\"IngressSlbNetworkType\":\"internet\"}
    */
   config?: string;
   /**
