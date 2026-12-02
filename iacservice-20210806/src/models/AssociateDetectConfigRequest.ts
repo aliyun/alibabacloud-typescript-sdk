@@ -15,7 +15,7 @@ export class AssociateDetectConfigRequest extends $dara.Model {
   detectConfigId?: string;
   /**
    * @remarks
-   * The ID of the association target. The value is a stack ID or a task ID.
+   * The ID of the association target. The value can be a stack ID or a task ID.
    * 
    * This parameter is required.
    * 

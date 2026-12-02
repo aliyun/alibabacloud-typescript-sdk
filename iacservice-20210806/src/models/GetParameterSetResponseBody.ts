@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Model {
   /**
    * @remarks
-   * The name of the parameter.
+   * The parameter description.
+   * 
+   * @example
+   * Auto created by CAP deployment.
+   */
+  description?: string;
+  /**
+   * @remarks
+   * The parameter name.
    * 
    * @example
    * region
@@ -13,14 +21,18 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+   * Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.
+   * 
+   * @example
+   * true
    */
   secret?: boolean;
   /**
    * @remarks
-   * The parameter set status. Valid values:
+   * The parameter status. Valid values:
    * 
    * - HAS_VALUE (default): A specific value is defined.
+   * 
    * - EXPLICIT_NULL: Explicitly set to null.
    * 
    * @example
@@ -29,7 +41,7 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
   status?: string;
   /**
    * @remarks
-   * The type of the parameter (string/number/bool/map(string)/list(string)).
+   * The parameter type, such as string, number, bool, map(string), or list(string).
    * 
    * @example
    * string
@@ -37,7 +49,7 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The value of the parameter.
+   * The parameter value.
    * 
    * @example
    * cn-hangzhou
@@ -45,6 +57,7 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
   value?: any;
   static names(): { [key: string]: string } {
     return {
+      description: 'description',
       name: 'name',
       secret: 'secret',
       status: 'status',
@@ -55,6 +68,7 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      description: 'string',
       name: 'string',
       secret: 'boolean',
       status: 'string',
@@ -75,7 +89,7 @@ export class GetParameterSetResponseBodyParameterSetParameters extends $dara.Mod
 export class GetParameterSetResponseBodyParameterSetRelationList extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-04-24T22:58:50Z
@@ -83,7 +97,7 @@ export class GetParameterSetResponseBodyParameterSetRelationList extends $dara.M
   createTime?: string;
   /**
    * @remarks
-   * The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+   * The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.
    * 
    * @example
    * mod-433aead756057101546eb5d50c1
@@ -93,9 +107,9 @@ export class GetParameterSetResponseBodyParameterSetRelationList extends $dara.M
    * @remarks
    * The resource type. Valid values:
    * 
-   * - Module: template.
-   * - ModuleVersion: template version.
-   * - Task: task.
+   * - Module: Template.
+   * - ModuleVersion: Template version.
+   * - Task: Node.
    * 
    * @example
    * Module
@@ -129,7 +143,7 @@ export class GetParameterSetResponseBodyParameterSetRelationList extends $dara.M
 export class GetParameterSetResponseBodyParameterSet extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-01-30T02:14:16Z
@@ -137,7 +151,7 @@ export class GetParameterSetResponseBodyParameterSet extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the parameter set.
+   * The parameter set description.
    * 
    * @example
    * This is parameterSet
@@ -145,7 +159,7 @@ export class GetParameterSetResponseBodyParameterSet extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the parameter set.
+   * The parameter set name.
    * 
    * @example
    * demo
@@ -161,12 +175,18 @@ export class GetParameterSetResponseBodyParameterSet extends $dara.Model {
   parameterSetId?: string;
   /**
    * @remarks
-   * The parameters in the parameter set.
+   * The parameter set content.
+   * 
+   * @example
+   * []
    */
   parameters?: GetParameterSetResponseBodyParameterSetParameters[];
   /**
    * @remarks
    * The association relationships.
+   * 
+   * @example
+   * []
    */
   relationList?: GetParameterSetResponseBodyParameterSetRelationList[];
   static names(): { [key: string]: string } {
@@ -210,6 +230,9 @@ export class GetParameterSetResponseBody extends $dara.Model {
   /**
    * @remarks
    * The parameter set details.
+   * 
+   * @example
+   * {\"relationList\": [], \"parameters\": [{\"type\": \"string\", \"name\": \"name\", \"value\": \"name2\"}], \"createTime\": \"2025-12-12T02:01:36Z\", \"parameterSetId\": \"pts-al121ol89j10unjl18d0ajt\", \"name\": \"FPbXlolxz\"}
    */
   parameterSet?: GetParameterSetResponseBodyParameterSet;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStackConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return for the current query. Default value: 20. Maximum value: 200.
+   * The maximum number of records to return in a single request. Default value: 20. Maximum value: 200.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListStackConfigsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
+   * The token that specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning.
    * 
    * @example
    * s8UVlnE23gZvjCvCwkoZ7Z4dD+2BRJj42DLT6GrZysw=
@@ -33,7 +33,7 @@ export class ListStackConfigsRequest extends $dara.Model {
    * | Deleting | Deleting |
    * | Deleted | Deleted |
    * | DeleteFailed | Deletion failed |
-   * | DetectTriggered | Drift detection triggered successfully |
+   * | DetectTriggered | Drift detection triggered |
    * 
    * @example
    * Deployed
@@ -41,7 +41,7 @@ export class ListStackConfigsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+   * The version number of the stack configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
    * 
    * @example
    * v4

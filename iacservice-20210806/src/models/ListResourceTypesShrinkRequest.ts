@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResourceTypesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language in which results are returned. Valid values:
    * - zh-CN: Chinese.
    * - en-US: English.
    * 
@@ -17,7 +17,7 @@ export class ListResourceTypesShrinkRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The keyword for searching resource code or name. Fuzzy match is supported.
+   * The keyword used to search for resource codes or names. Fuzzy match is supported.
    * 
    * @example
    * vpc
@@ -50,8 +50,8 @@ export class ListResourceTypesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The order in which resource types are returned. Valid values:
-   * - Normal (default): returned in normal order.
-   * - Top: returned in order of popular access.
+   * - Normal: Returns resource types in the default order.
+   * - Top: Returns resource types sorted by access popularity.
    * 
    * @example
    * Normal
@@ -59,9 +59,9 @@ export class ListResourceTypesShrinkRequest extends $dara.Model {
   sort?: string;
   /**
    * @remarks
-   * The status list for filtering. Valid values:
-   * - Available
-   * - Deprecated
+   * The list of statuses used to filter resources. Valid values:
+   * - Available: Available.
+   * - Deprecated: Deprecated.
    * 
    * @example
    * Available,Deprecated
@@ -69,7 +69,7 @@ export class ListResourceTypesShrinkRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The product subcategory in Terraform.
+   * The subcategory of the product in Terraform.
    * 
    * @example
    * compute

@@ -84,7 +84,7 @@ export class GetTerraformStateDetectionResponseBodyJobChangedResources extends $
   resourceId?: string;
   /**
    * @remarks
-   * The identifier of the resource in the Terraform template. The format is <$componetName>:<$resourceName> for stack tasks and <$resourceName> for tasks.
+   * The identifier of the resource in the Terraform template. For stack jobs, the format is <$componetName>:<$resourceName>. For task jobs, the format is <$resourceName>.
    * 
    * @example
    * vpc:alicloud_vpc.default
@@ -196,7 +196,7 @@ export class GetTerraformStateDetectionResponseBodyJobDriftedResources extends $
   resourceId?: string;
   /**
    * @remarks
-   * The identifier of the resource in the Terraform template. The format is <$componetName>:<$resourceName> for stack tasks and <$resourceName> for tasks.
+   * The identifier of the resource in the Terraform template. For stack jobs, the format is <$componetName>:<$resourceName>. For task jobs, the format is <$resourceName>.
    * 
    * @example
    * vpc:alicloud_vpc.default2
@@ -253,7 +253,7 @@ export class GetTerraformStateDetectionResponseBodyJob extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The job identifier. The format is <$stackId>:<$deploymentName> for stack tasks and <$TaskId> for tasks.
+   * The job identifier. For stack jobs, the format is <$stackId>:<$deploymentName>. For task jobs, the format is <$TaskId>.
    * 
    * @example
    * stack-as181axxxxxx:development_xxxx
@@ -263,11 +263,11 @@ export class GetTerraformStateDetectionResponseBodyJob extends $dara.Model {
    * @remarks
    * The job status. Valid values:
    * - Pending: The initial state after the job is created.
-   * - PlanQueued: The job is queued and waiting because no containers are available after creation.
+   * - PlanQueued: The state in which the job is queued and waiting because no containers are available after the job is created.
    * - Planning: The resource job is in the plan execution phase.
-   * - Planned: The resource job has completed plan execution.
-   * - PlannedAndFinished: The job is in the final state because no differences are found after plan execution.
-   * - Errored: The job has entered the final state due to an execution error.
+   * - Planned: The resource job has completed the plan execution.
+   * - PlannedAndFinished: The final state of the job when no differences are found after the plan is executed.
+   * - Errored: The final state of the job when an error occurs during execution.
    * 
    * @example
    * Errored

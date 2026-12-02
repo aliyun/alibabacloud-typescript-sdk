@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.Model {
   /**
    * @remarks
+   * The description of the parameter.
+   * 
+   * @example
+   * Managed By AgentLoop AgentSpace joychou-agent-space
+   */
+  description?: string;
+  /**
+   * @remarks
    * The name of the parameter.
    * 
    * @example
@@ -13,16 +21,16 @@ export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+   * Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and the console, and are encrypted for storage.
    */
   secret?: boolean;
   /**
    * @remarks
-   * The parameter set status. Valid values:
+   * The status of the parameter. Valid values:
    * 
-   * - HAS_VALUE (default): A specific value is defined.
+   * - HAS_VALUE: A specific value is defined. This is the default value.
    * 
-   * - EXPLICIT_NULL: Explicitly set to null.
+   * - EXPLICIT_NULL: The value is explicitly set to null.
    * 
    * @example
    * HAS_VALUE
@@ -30,7 +38,7 @@ export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.
   status?: string;
   /**
    * @remarks
-   * The parameter type (string/number/bool/map(string)/list(string)).
+   * The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
    * 
    * @example
    * string
@@ -46,6 +54,7 @@ export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.
   value?: any;
   static names(): { [key: string]: string } {
     return {
+      description: 'description',
       name: 'name',
       secret: 'secret',
       status: 'status',
@@ -56,6 +65,7 @@ export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.
 
   static types(): { [key: string]: any } {
     return {
+      description: 'string',
       name: 'string',
       secret: 'boolean',
       status: 'string',
@@ -76,7 +86,7 @@ export class ListParameterSetsResponseBodyParameterSetsParameters extends $dara.
 export class ListParameterSetsResponseBodyParameterSetsRelationList extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The creation time. The time is displayed in UTC in the ISO 8601 format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2022-06-09T03:46:18Z
@@ -84,7 +94,7 @@ export class ListParameterSetsResponseBodyParameterSetsRelationList extends $dar
   createTime?: string;
   /**
    * @remarks
-   * The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+   * The ID of the resource. If the resource type is ModuleVersion, the ID is concatenated in the <moduleId>-<moduleversion> format, such as mod-34535345df123fr-v3.
    * 
    * @example
    * task-433aead756057ffdf5326bf1e12ed
@@ -92,11 +102,11 @@ export class ListParameterSetsResponseBodyParameterSetsRelationList extends $dar
   resourceId?: string;
   /**
    * @remarks
-   * The resource type. Valid values:
+   * The type of the resource. Valid values:
    * 
-   * - Module: template.
-   * - ModuleVersion: template version.
-   * - Task: task.
+   * - Module: template
+   * - ModuleVersion: template version
+   * - Task: node
    * 
    * @example
    * Module
@@ -130,7 +140,7 @@ export class ListParameterSetsResponseBodyParameterSetsRelationList extends $dar
 export class ListParameterSetsResponseBodyParameterSets extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The creation time. The time is displayed in UTC in the ISO 8601 format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2022-05-14T10:05:19Z
@@ -138,7 +148,7 @@ export class ListParameterSetsResponseBodyParameterSets extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled.
+   * Specifies whether deletion protection is enabled.
    * 
    * @example
    * false
@@ -170,12 +180,15 @@ export class ListParameterSetsResponseBodyParameterSets extends $dara.Model {
   parameterSetId?: string;
   /**
    * @remarks
-   * The parameters in the parameter set.
+   * The content of the parameter set.
    */
   parameters?: ListParameterSetsResponseBodyParameterSetsParameters[];
   /**
    * @remarks
-   * The associated resources.
+   * The association relationships.
+   * 
+   * @example
+   * []
    */
   relationList?: ListParameterSetsResponseBodyParameterSetsRelationList[];
   static names(): { [key: string]: string } {
@@ -228,7 +241,7 @@ export class ListParameterSetsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+   * The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.
    * 
    * @example
    * 20

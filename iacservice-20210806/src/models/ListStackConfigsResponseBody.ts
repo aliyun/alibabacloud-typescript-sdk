@@ -119,7 +119,7 @@ export class ListStackConfigsResponseBodyConfigsComponentConfigVariable extends 
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:
+   * Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
    * - true: The parameter is sensitive.
    * - false: The parameter is not sensitive.
    */
@@ -263,7 +263,7 @@ export class ListStackConfigsResponseBodyConfigsDeploymentConfigPublishOutput ex
   name?: string;
   /**
    * @remarks
-   * The actual output value after the stack is deployed.
+   * The actual output value after the stack deployment is completed.
    * 
    * @example
    * log-test
@@ -279,7 +279,7 @@ export class ListStackConfigsResponseBodyConfigsDeploymentConfigPublishOutput ex
   type?: string;
   /**
    * @remarks
-   * The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
+   * The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
    * 
    * @example
    * deployment.production.project_name
@@ -415,7 +415,7 @@ export class ListStackConfigsResponseBodyConfigs extends $dara.Model {
    * The content of the component configuration.
    * 
    * @example
-   * format_version: IaCService/2021-08-06\\ndescription: create ALB \\nvariable:\\n  - name: region\\n    type: string\\n ...
+   * format_version: IaCService/2021-08-06\ndescription: create ALB \nvariable:\n  - name: region\n    type: string\n ...
    */
   componentContent?: string;
   /**
@@ -436,12 +436,15 @@ export class ListStackConfigsResponseBodyConfigs extends $dara.Model {
    * The content of the deployment configuration.
    * 
    * @example
-   * format_version: IaCService/2021-08-06\\ndescription: create ALB\\nupstream_input:\\n  - name: stack_network\\n ...
+   * format_version: IaCService/2021-08-06\ndescription: create ALB\nupstream_input:\n  - name: stack_network\n ...
    */
   deploymentContent?: string;
   /**
    * @remarks
    * The error message indicating that the configuration processing failed.
+   * 
+   * @example
+   * The upstream stack xxxx that this stack want to consume does not exist.
    */
   failedReason?: string;
   /**
@@ -458,7 +461,7 @@ export class ListStackConfigsResponseBodyConfigs extends $dara.Model {
    * | Deleting | Deleting |
    * | Deleted | Deleted |
    * | DeleteFailed | Deletion failed |
-   * | DetectTriggered | Drift detection triggered successfully |
+   * | DetectTriggered | Drift detection triggered |
    * 
    * @example
    * Deployed
@@ -466,7 +469,7 @@ export class ListStackConfigsResponseBodyConfigs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+   * The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
    * 
    * @example
    * v1
@@ -521,7 +524,7 @@ export class ListStackConfigsResponseBody extends $dara.Model {
   configs?: ListStackConfigsResponseBodyConfigs[];
   /**
    * @remarks
-   * The maximum number of records returned for the current request.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 24
@@ -529,7 +532,7 @@ export class ListStackConfigsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.
+   * The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.
    * 
    * This parameter is required.
    * 

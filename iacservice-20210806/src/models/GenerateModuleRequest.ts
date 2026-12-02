@@ -18,6 +18,9 @@ export class GenerateModuleRequest extends $dara.Model {
   /**
    * @remarks
    * The parameter set. Pass parameters in the key:value format, such as {"vpc_name":"vpc-test"}.
+   * 
+   * @example
+   * {"vpc_name":"vpc-test"}
    */
   parameters?: { [key: string]: any };
   /**
@@ -30,8 +33,8 @@ export class GenerateModuleRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The syntax. Valid values:
-   * - hcl: Default value.
+   * The syntax.
+   * - hcl (default)
    * 
    * @example
    * hcl

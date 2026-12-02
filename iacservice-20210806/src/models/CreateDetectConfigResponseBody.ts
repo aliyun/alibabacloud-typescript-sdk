@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDetectConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Drift detection configuration ID
+   * The ID of the drift detection configuration.
    * 
    * @example
    * dc-xxxx
@@ -13,7 +13,7 @@ export class CreateDetectConfigResponseBody extends $dara.Model {
   detectConfigId?: string;
   /**
    * @remarks
-   * request ID
+   * The request ID.
    * 
    * @example
    * String

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterSetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for exact match search. The search is case-insensitive.
+   * The keyword. The search is case-insensitive and performs an exact match.
    * 
    * @example
    * vpc
@@ -29,7 +29,7 @@ export class ListParameterSetsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+   * The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.
    * 
    * @example
    * 20

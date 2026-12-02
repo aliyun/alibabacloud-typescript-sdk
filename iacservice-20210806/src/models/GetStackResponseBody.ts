@@ -8,7 +8,7 @@ export class GetStackResponseBodyStackConfig extends $dara.Model {
    * The component configuration.
    * 
    * @example
-   * format_version: IaCService/2021-08-06\\ndescription: create ALB\\nupstream_input:\\n  - name: stack_network\\n ...
+   * format_version: IaCService/2021-08-06\ndescription: create ALB\nupstream_input:\n  - name: stack_network\n ...
    */
   componentContent?: string;
   /**
@@ -16,7 +16,7 @@ export class GetStackResponseBodyStackConfig extends $dara.Model {
    * The deployment configuration.
    * 
    * @example
-   * format_version: IaCService/2021-08-06\\ndescription: create ALB \\nvariable:\\n  - name: region\\n    type: string\\n ...
+   * format_version: IaCService/2021-08-06\ndescription: create ALB \nvariable:\n  - name: region\n    type: string\n ...
    */
   deploymentContent?: string;
   static names(): { [key: string]: string } {
@@ -58,7 +58,7 @@ export class GetStackResponseBodyStack extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The current configuration version number, such as v1. The initial value is v1. The version number is incremented each time the stack is updated or refreshed and the configuration is changed.
+   * The current configuration version number, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
    * 
    * @example
    * v1
@@ -90,14 +90,14 @@ export class GetStackResponseBodyStack extends $dara.Model {
   ramRole?: string;
   /**
    * @remarks
-   * Indicates whether to skip property constraint validation. Default value: false.
+   * Specifies whether to skip property constraint validation. Default value: false.
    */
   skipPropertyValidation?: boolean;
   /**
    * @remarks
    * The configuration source of the stack. Valid values:
-   * - OSS: templates from OSS.
-   * - IAC_SERVICE_MODULE: templates created in the IaC service module.
+   * - OSS: templates stored in Object Storage Service (OSS).
+   * - IAC_SERVICE_MODULE: templates created in the IaC service console.
    * 
    * @example
    * OSS
@@ -105,8 +105,8 @@ export class GetStackResponseBodyStack extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The path value of the configuration source, which can be up to 1,000 characters in length.
-   * - If the source is OSS, the value is in the oss::<file URL> format and must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+   * The path of the configuration source. The value can be up to 1,000 characters in length.
+   * - If the source is OSS, the value is in the format of oss::<file URL>. The file must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
    * - If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.
    * 
    * @example
@@ -115,7 +115,7 @@ export class GetStackResponseBodyStack extends $dara.Model {
   sourcePath?: string;
   /**
    * @remarks
-   * The unique identifier of the stack after creation.
+   * The unique identifier of the stack.
    * 
    * @example
    * stack-as1d4vld898ppnqxxxxxx
@@ -125,17 +125,17 @@ export class GetStackResponseBodyStack extends $dara.Model {
    * @remarks
    * The status of the stack.
    * | Name | Description |
-   * |---|---|
-   * | Creating | Creating |
-   * | Created | Created |
-   * | Waiting | Waiting for deployment |
-   * | Deploying | Deploying |
-   * | Deployed | Deployed |
-   * | Errored | Deployment failed |
-   * | Deleting | Deleting |
-   * | Deleted | Deleted |
-   * | DeleteFailed | Deletion failed |
-   * | DetectTriggered | Drift detection triggered successfully |
+   * |------|-------------|
+   * | Creating | The stack is being created. |
+   * | Created | The stack is created. |
+   * | Waiting | The stack is waiting for deployment. |
+   * | Deploying | The stack is being deployed. |
+   * | Deployed | The stack is deployed. |
+   * | Errored | The stack deployment failed. |
+   * | Deleting | The stack is being deleted. |
+   * | Deleted | The stack is deleted. |
+   * | DeleteFailed | The stack deletion failed. |
+   * | DetectTriggered | Drift detection is triggered. |
    * 
    * @example
    * Deployed
@@ -143,7 +143,7 @@ export class GetStackResponseBodyStack extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The trigger method for stack deployment. This field is not available to the public. Valid values:
+   * The trigger strategy for stack deployment. This field is not publicly available. Valid values:
    * - SetUpdated: triggered by file changes.
    * 
    * @example
@@ -152,7 +152,7 @@ export class GetStackResponseBodyStack extends $dara.Model {
   triggerStrategy?: string;
   /**
    * @remarks
-   * The directory where the deployment and component configuration files of the stack are located. The value is / for the root directory.
+   * The directory where the deployment and component configuration files of the stack are located. Set to / for the root directory.
    * 
    * @example
    * /
@@ -209,7 +209,7 @@ export class GetStackResponseBodyStack extends $dara.Model {
 export class GetStackResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C7070EC3-DF66-58BA-A1DD-A8574FF53143

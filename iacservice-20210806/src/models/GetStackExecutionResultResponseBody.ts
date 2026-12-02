@@ -71,6 +71,9 @@ export class GetStackExecutionResultResponseBodyStackResults extends $dara.Model
   /**
    * @remarks
    * The error code for the stack execution.
+   * 
+   * @example
+   * InvalidOperation.StackStatus
    */
   errorCode?: string;
   /**
@@ -83,7 +86,7 @@ export class GetStackExecutionResultResponseBodyStackResults extends $dara.Model
   message?: string;
   /**
    * @remarks
-   * The unique ID of the stack.
+   * The unique identifier of the stack.
    * 
    * @example
    * stack-al181av2bloah5s53hacbp4
@@ -163,7 +166,10 @@ export class GetStackExecutionResultResponseBody extends $dara.Model {
   triggerId?: string;
   /**
    * @remarks
-   * The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).
+   * The overall execution status of the current trigger task. Valid values:
+   * - Waiting: Processing.
+   * - Success: Processed successfully.
+   * - Errored: Processing failed.
    * 
    * @example
    * Success

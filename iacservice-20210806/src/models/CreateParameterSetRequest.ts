@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CreateParameterSetRequestParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The description of the parameter.
+   * 
+   * @example
+   * preprod OpenPI Paimon training; CPU head + A10 worker; official workerType CPU with gpuSpec
+   */
+  description?: string;
+  /**
+   * @remarks
+   * The name of the parameter.
    * 
    * @example
    * region
@@ -13,16 +21,16 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and on the console, and are stored with encryption.
+   * Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and the console, and are encrypted for storage.
    */
   secret?: boolean;
   /**
    * @remarks
-   * The parameter status. Valid values:
+   * The status of the parameter. Valid values:
    * 
-   * HAS_VALUE (default): Defines a specific value.
+   * HAS_VALUE: A specific value is defined. This is the default value.
    * 
-   * EXPLICIT_NULL: Explicitly sets the value to null.
+   * EXPLICIT_NULL: The value is explicitly set to null.
    * 
    * @example
    * HAS_VALUE
@@ -30,7 +38,7 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The parameter type (string/number/bool/map(string)/list(string)).
+   * The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
    * 
    * @example
    * string
@@ -38,7 +46,7 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The parameter value. Use JSON for complex types.
+   * The value of the parameter. For nested lists or maps, submit the value as a JSON string.
    * 
    * @example
    * cn-hangzhou
@@ -46,6 +54,7 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
   value?: string;
   static names(): { [key: string]: string } {
     return {
+      description: 'description',
       name: 'name',
       secret: 'secret',
       status: 'status',
@@ -56,6 +65,7 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      description: 'string',
       name: 'string',
       secret: 'boolean',
       status: 'string',
@@ -76,7 +86,7 @@ export class CreateParameterSetRequestParameters extends $dara.Model {
 export class CreateParameterSetRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
+   * The client token used to ensure request idempotence. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
    * 
    * This parameter is required.
    * 
@@ -86,7 +96,7 @@ export class CreateParameterSetRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The description of the parameter set. Maximum length: 1,024 characters.
+   * The description of the parameter set. The description can be up to 1,024 characters in length.
    * 
    * @example
    * This is parameterSet
@@ -94,7 +104,7 @@ export class CreateParameterSetRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the parameter set. Maximum length: 128 characters.
+   * The name of the parameter set. The name can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_). The name cannot start with aliyun, acs, alibaba, alicloud, or oos.
    * 
    * This parameter is required.
    * 

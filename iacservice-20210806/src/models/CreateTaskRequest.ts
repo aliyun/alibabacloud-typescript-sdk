@@ -282,7 +282,7 @@ export class CreateTaskRequest extends $dara.Model {
    * - Manual: Manual trigger (default).
    * - NewVersion: Triggered when a new template version is published.
    * - ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.
-   * - Auto: Automatically triggered when the task\\"s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).
+   * - Auto: Automatically triggered when the task\"s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).
    * 
    * The **ramRole** parameter is required when the trigger method is not manual.
    * 

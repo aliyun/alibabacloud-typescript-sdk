@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDetectConfigRelationsRequest extends $dara.Model {
   /**
    * @remarks
-   * Drift detection configuration ID
+   * The ID of the drift detection configuration.
    * 
    * @example
    * dc-xxxx
@@ -13,7 +13,7 @@ export class ListDetectConfigRelationsRequest extends $dara.Model {
   detectConfigId?: string;
   /**
    * @remarks
-   * Target ID to associate. StackId or TaskId
+   * The ID of the associated target. The value is a stack ID or a task ID.
    * 
    * @example
    * stack-xxxxx
@@ -21,9 +21,8 @@ export class ListDetectConfigRelationsRequest extends $dara.Model {
   targetId?: string;
   /**
    * @remarks
-   * Type of the association target
-   * 
-   * - Task: orchestration Job  
+   * The type of the associated target. Valid values:
+   * - Task: orchestration task
    * - Stack: resource stack
    * 
    * @example

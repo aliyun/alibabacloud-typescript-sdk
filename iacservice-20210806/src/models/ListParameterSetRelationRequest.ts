@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterSetRelationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the resource. For ModuleVersion, concatenate <moduleId>-<versionId>.
+   * The ID of the other resource. For ModuleVersion, the ID is concatenated in the format of <moduleId>-<versionId>.
    * 
    * This parameter is required.
    * 
@@ -15,12 +15,12 @@ export class ListParameterSetRelationRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The type of the other resource. Valid values:
    * - Module
    * - ModuleVersion
    * - Task
    * - SceneTestingTask
-   * - Stack.
+   * - Stack
    * 
    * This parameter is required.
    * 

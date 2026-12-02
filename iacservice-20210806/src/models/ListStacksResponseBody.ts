@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStacksResponseBodyStacks extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2025-05-07T02:21:28Z
@@ -13,7 +13,7 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the stack.
+   * The stack description.
    * 
    * @example
    * description of stack
@@ -30,8 +30,8 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   /**
    * @remarks
    * The creation source. Valid values:
-   * - OSS: a template stored in Object Storage Service (OSS).
-   * - IAC_SERVICE_MODULE: a template created in the automation service console.
+   * - OSS: Templates from OSS.
+   * - IAC_SERVICE_MODULE: Templates created in the automation service desk.
    * 
    * @example
    * OSS
@@ -39,9 +39,9 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The path value of the configuration source. The value cannot exceed 1000 characters.
-   * - If the source is OSS, the value is in the format oss::<file link> and must be a zip file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip
-   * - If the source is IAC_SERVICE_MODULE, the value is a template ID. Example: mod-xxxxx
+   * The path value of the configuration source, which cannot exceed 1,000 characters.
+   * - If the source is OSS, the value is oss::<file URL>. The file must be a ZIP file, such as oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+   * - If the source is IAC_SERVICE_MODULE, the value is <template ID>, such as mod-xxxxx.
    * 
    * @example
    * oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip
@@ -49,7 +49,7 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   sourcePath?: string;
   /**
    * @remarks
-   * The description of the stack.
+   * The stack description.
    * 
    * @example
    * description of stack
@@ -57,7 +57,7 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   stackDescription?: string;
   /**
    * @remarks
-   * The stack ID, which is the unique identifier generated after the stack is created.
+   * The unique identifier of the stack after it is created.
    * 
    * @example
    * stack-as1d4vld898ppnqxxxxxx
@@ -65,7 +65,7 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
   stackId?: string;
   /**
    * @remarks
-   * The stack name (deprecated). Use name instead.
+   * **[Deprecated]** The stack name. Use name instead.
    * 
    * @example
    * stack-test
@@ -76,15 +76,15 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
    * The stack status.
    * | Name | Description |
    * |------|------|
-   * | Creating | Being created. |
-   * | Created | Created. |
-   * | Waiting | Waiting for deployment. |
-   * | Deploying | Being deployed. |
-   * | Deployed | Deployed. |
-   * | Errored | Deployment failed. |
-   * | Deleting | Being deleted. |
-   * | Deleted | Deleted. |
-   * | DeleteFailed | Deletion failed. |
+   * | Creating | Creating |
+   * | Created | Created |
+   * | Waiting | Waiting for deployment |
+   * | Deploying | Deploying |
+   * | Deployed | Deployed |
+   * | Errored | Deployment failed |
+   * | Deleting | Deleting |
+   * | Deleted | Deleted |
+   * | DeleteFailed | Deletion failed |
    * 
    * @example
    * Deployed
@@ -130,7 +130,7 @@ export class ListStacksResponseBodyStacks extends $dara.Model {
 export class ListStacksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results returned.
+   * The maximum number of results to return.
    * 
    * @example
    * 20
@@ -138,7 +138,7 @@ export class ListStacksResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. This parameter is empty if no more pages are available.
+   * The pagination token. This value is empty if there is no next page.
    * 
    * @example
    * LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=

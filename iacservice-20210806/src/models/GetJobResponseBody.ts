@@ -14,7 +14,7 @@ export class GetJobResponseBodyJobAllParameters extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.
+   * Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.
    * 
    * @example
    * false
@@ -132,7 +132,7 @@ export class GetJobResponseBodyJobConfig extends $dara.Model {
   autoApply?: boolean;
   /**
    * @remarks
-   * Specifies whether this job performs a compliance pre-check.
+   * Specifies whether this job performs a compliance precheck.
    * 
    * @example
    * true
@@ -143,7 +143,7 @@ export class GetJobResponseBodyJobConfig extends $dara.Model {
    * Specifies whether to destroy resources.
    * 
    * @example
-   * fales
+   * false
    */
   isDestroy?: boolean;
   /**
@@ -204,12 +204,12 @@ export class GetJobResponseBodyJobConfig extends $dara.Model {
 export class GetJobResponseBodyJob extends $dara.Model {
   /**
    * @remarks
-   * The full set of job parameters, including sensitive and non-sensitive parameters.
+   * All job parameters, including sensitive and non-sensitive parameters.
    */
   allParameters?: GetJobResponseBodyJobAllParameters[];
   /**
    * @remarks
-   * The list of assertion checks, applicable to scenario-based testing tasks.
+   * The list of assertion checks, which applies to scenario-based testing tasks.
    */
   assertCheckDetail?: GetJobResponseBodyJobAssertCheckDetail[];
   /**
@@ -219,7 +219,7 @@ export class GetJobResponseBodyJob extends $dara.Model {
   config?: GetJobResponseBodyJobConfig;
   /**
    * @remarks
-   * The job creation time.
+   * The time when the job was created.
    * 
    * @example
    * 2022-08-31T03:38:40Z
@@ -238,7 +238,7 @@ export class GetJobResponseBodyJob extends $dara.Model {
    * The download URL.
    * 
    * @example
-   * url
+   * {"tf-plan.run.log":"https://example.com/task/job/tf-plan.run.log"}
    */
   downloadUrl?: { [key: string]: any };
   /**
@@ -246,7 +246,7 @@ export class GetJobResponseBodyJob extends $dara.Model {
    * The execution duration.
    * 
    * @example
-   * 3s
+   * 3000
    */
   elapsedTime?: number;
   /**
@@ -285,12 +285,20 @@ export class GetJobResponseBodyJob extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:
+   * The runtime logs. The following log content (that is, the values of the key) can be returned:
+   * 
    * - tf-init.run.error.log
+   *  
    * - tf-init.plan.log
+   * 
    * - tf-plan.run.log
+   * 
    * - tf-apply.run.log
+   *  
    * - tf-init.apply.log
+   * 
+   * @example
+   * {"tf-plan.run.log":"Plan: 1 to add, 0 to change, 0 to destroy."}
    */
   logFile?: { [key: string]: any };
   /**
@@ -303,7 +311,7 @@ export class GetJobResponseBodyJob extends $dara.Model {
   output?: string;
   /**
    * @remarks
-   * The change details of the Plan phase.
+   * The change details in the Plan phase.
    * 
    * @example
    * {
@@ -340,7 +348,7 @@ export class GetJobResponseBodyJob extends $dara.Model {
   outputJsonPlan?: any;
   /**
    * @remarks
-   * The parameter collection.
+   * **[Deprecated]** The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.
    */
   parameters?: { [key: string]: string };
   /**
@@ -349,18 +357,18 @@ export class GetJobResponseBodyJob extends $dara.Model {
    * - Pending: The initial state after the job is created.
    * - PlanQueued: The state where the job is queued and waiting because no workflow is available after creation.
    * - Planning: The state where the job is in the Plan phase.
-   * - ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
-   * - ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+   * - ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.
+   * - ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.
    * - Planned: The state where the job has completed the Plan phase.
    * - PlannedAndFinished: The final state where no differences are found after the Plan phase is completed.
    * - Confirmed: The state where the job is waiting for confirmation after the Plan phase is completed.
    * - ApplyQueued: The state where the job is queued and waiting because no workflow is available during execution.
    * - Applying: The state where the job is in the Apply phase.
    * - Applied: The final state where the job has completed the Apply phase.
-   * - Errored: The final state where an error occurs during job execution.
+   * - Errored: The final state where an error occurred during job execution.
    * - Canceled: The final state where the job execution is canceled.
    * - Discarded: The final state where the plan of the job is discarded.
-   * - ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
+   * - ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.
    * 
    * @example
    * Errored
@@ -369,6 +377,9 @@ export class GetJobResponseBodyJob extends $dara.Model {
   /**
    * @remarks
    * The job status details.
+   * 
+   * @example
+   * {"Planned":{"jobResult":"Plan: 1 to add, 0 to change, 0 to destroy.","timeStamps":"2022-06-13 17:11:34"}}
    */
   statusDetail?: { [key: string]: JobStatusDetailValue };
   /**

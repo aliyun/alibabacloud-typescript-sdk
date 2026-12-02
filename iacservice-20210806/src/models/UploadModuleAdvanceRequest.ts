@@ -7,6 +7,9 @@ export class UploadModuleAdvanceRequest extends $dara.Model {
   /**
    * @remarks
    * The template content.
+   * 
+   * @example
+   * {"main.tf":"variable \"vpc_name\" {\n  type = string\n  default = \"terraform-vpc\"\n}\n"}
    */
   code?: { [key: string]: string };
   /**
@@ -35,7 +38,7 @@ export class UploadModuleAdvanceRequest extends $dara.Model {
   namespaceName?: string;
   /**
    * @remarks
-   * The local zip file to upload. The file size cannot exceed 10 MB.
+   * The local ZIP file to upload. The file size cannot exceed 10 MB.
    * 
    * @example
    * url

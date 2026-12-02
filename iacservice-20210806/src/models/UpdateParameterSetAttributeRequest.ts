@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
   /**
    * @remarks
-   * The parameter name.
+   * The description of the parameter.
+   * 
+   * @example
+   * workspace api monitor update test
+   */
+  description?: string;
+  /**
+   * @remarks
+   * The name of the parameter.
    * 
    * @example
    * region
@@ -13,16 +21,14 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+   * Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted manner.
    */
   secret?: boolean;
   /**
    * @remarks
-   * The parameter set status. Valid values: 
-   * 
-   * HAS_VALUE (default): Defines a specific value. 
-   * 
-   * EXPLICIT_NULL: Explicitly set to null.
+   * The status of the parameter. Valid values:
+   * - HAS_VALUE: A specific value is defined. This is the default value.
+   * - EXPLICIT_NULL: The value is explicitly set to null.
    * 
    * @example
    * HAS_VALUE
@@ -30,7 +36,7 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The parameter type (string/number/bool/map(string)/list(string)).
+   * The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
    * 
    * @example
    * string
@@ -38,7 +44,7 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The parameter value. Use JSON for complex types.
+   * The value of the parameter. For complex types, use a JSON string.
    * 
    * @example
    * cn-zhangjiakou
@@ -46,6 +52,7 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
   value?: string;
   static names(): { [key: string]: string } {
     return {
+      description: 'description',
       name: 'name',
       secret: 'secret',
       status: 'status',
@@ -56,6 +63,7 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      description: 'string',
       name: 'string',
       secret: 'boolean',
       status: 'string',
@@ -76,7 +84,7 @@ export class UpdateParameterSetAttributeRequestParameters extends $dara.Model {
 export class UpdateParameterSetAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the parameter set. Maximum length: 1024 characters.
+   * The description of the parameter set. The maximum length is 1,024 characters.
    * 
    * @example
    * This is parameterSet
@@ -84,7 +92,7 @@ export class UpdateParameterSetAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the parameter set. Maximum length: 128 characters.
+   * The name of the parameter set. The maximum length is 128 characters.
    * 
    * This parameter is required.
    * 
@@ -94,7 +102,10 @@ export class UpdateParameterSetAttributeRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The parameter list.
+   * The list of parameters.
+   * 
+   * @example
+   * {"region":"cn-hangzhou","vpcId":"vpc-bp145sc90s26q0qbkfb6i","functionName":"filemgr-cn-hangzhou-063fd4aead","mountPointsServerAddr":"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com"}
    */
   parameters?: UpdateParameterSetAttributeRequestParameters[];
   static names(): { [key: string]: string } {

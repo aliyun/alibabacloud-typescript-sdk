@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DissociateParameterSetRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of parameter set IDs to be associated with the resource. Maximum length: 5.
+   * The list of parameter set IDs to associate with the resource. Maximum length: 5.
    * 
    * This parameter is required.
    */
@@ -24,10 +24,10 @@ export class DissociateParameterSetRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - Module: template
-   * - ModuleVersion: template version
-   * - Task: task
-   * - Stack: stack
+   * - Module: template.
+   * - ModuleVersion: template version.
+   * - Task: task.
+   * - Stack: stack.
    * 
    * This parameter is required.
    * 

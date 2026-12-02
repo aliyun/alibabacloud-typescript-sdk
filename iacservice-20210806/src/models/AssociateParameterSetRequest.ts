@@ -12,7 +12,7 @@ export class AssociateParameterSetRequest extends $dara.Model {
   parameterSetIds?: string[];
   /**
    * @remarks
-   * The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the <moduleId>-<moduleversion> format, such as mod-34535345df123fr-v3.
+   * The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the format of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
    * 
    * This parameter is required.
    * 
@@ -23,11 +23,10 @@ export class AssociateParameterSetRequest extends $dara.Model {
   /**
    * @remarks
    * The resource type. Valid values:
-   * 
-   * - Module: template
-   * - ModuleVersion: template version
-   * - Task: task
-   * - Stack: resource stack
+   * - Module: template.
+   * - ModuleVersion: template version.
+   * - Task: task.
+   * - Stack: stack.
    * 
    * This parameter is required.
    * 

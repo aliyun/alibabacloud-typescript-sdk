@@ -13,7 +13,7 @@ export class GetStackDeploymentsRequest extends $dara.Model {
   configVersion?: string;
   /**
    * @remarks
-   * The name of the deployment.
+   * The deployment name.
    * 
    * @example
    * production
@@ -45,32 +45,32 @@ export class GetStackDeploymentsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The deployment status. Valid values:
+   * The deployment status.
    * | Name | Description |
    * |------|------|
-   * | Pending | The initial status after the deployment is created. |
-   * | PriorityQueued | The deployment is queued with priority. |
-   * | PlanQueued | The deployment is queued and waiting for an available workflow after it is created. |
-   * | ApplyQueued | The deployment is queued and waiting for an available workflow during execution. |
-   * | Planning | The deployment is in the plan phase. |
-   * | Planned | The deployment has completed the plan phase. |
-   * | ConfigProactiveInProgress | The compliance precheck is in progress. |
-   * | ConfigProactiveSuccess | The compliance precheck is successful. |
+   * | Pending | The initial state after the deployment is created. |
+   * | PriorityQueued | Queued with priority. |
+   * | PlanQueued | The deployment is queued and waiting because no workflow is available after creation. |
+   * | ApplyQueued | The deployment is queued and waiting because no workflow is available during execution. |
+   * | Planning | The deployment is in the Plan phase. |
+   * | Planned | The deployment has completed the Plan phase. |
+   * | ConfigProactiveInProgress | The compliance pre-check is in progress. |
+   * | ConfigProactiveSuccess | The compliance pre-check succeeded. |
    * | DetectInProgress | Drift detection is in progress. |
-   * | ImportQueued | The deployment is queued and waiting for an available workflow during the import phase. |
-   * | Importing | The deployment is in the import phase. |
-   * | Imported | The deployment has completed the import phase. |
-   * | StateQueued | The deployment is queued and waiting for an available workflow during the state command execution. |
+   * | ImportQueued | The deployment is queued and waiting because no workflow is available during import. |
+   * | Importing | The deployment is in the Import phase. |
+   * | Imported | The deployment has completed the Import phase. |
+   * | StateQueued | The deployment is queued and waiting because no workflow is available during state command execution. |
    * | Stating | The deployment is executing the state command. |
    * | Stated | The deployment has completed the execution of the state command. |
-   * | Confirmed | The deployment is confirmed after the plan phase. |
-   * | PlannedAndFinished | The deployment is in the final state because no differences are found after the plan phase. |
-   * | Applying | The deployment is in the apply phase. |
-   * | Applied | The deployment has completed the apply phase. |
+   * | Confirmed | The deployment is confirmed after the Plan phase. |
+   * | PlannedAndFinished | The deployment reaches the final state after the Plan phase because no differences are found. |
+   * | Applying | The deployment is in the Apply phase. |
+   * | Applied | The deployment has completed the Apply phase. |
    * | Discarded | The deployment is discarded and enters the final state. |
-   * | Errored | An error occurred during the deployment execution, and the deployment enters the final state. |
-   * | ConfigProactiveFailure | The compliance precheck failed. |
-   * | Canceled | The deployment execution is canceled, and the deployment enters the final state. |
+   * | Errored | An error occurred during the execution of the deployment, and it enters the final state. |
+   * | ConfigProactiveFailure | The compliance pre-check failed. |
+   * | Canceled | The execution of the deployment is canceled, and it enters the final state. |
    * 
    * @example
    * Applied

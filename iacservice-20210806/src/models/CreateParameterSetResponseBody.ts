@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateParameterSetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The parameter set ID.
+   * The ID of the parameter set.
    * 
    * @example
    * pts-3b6cb9fa4751afff89a4b73779e0d

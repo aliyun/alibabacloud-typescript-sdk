@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStackDeploymentsResponseBodyDeploymentsConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically execute the task. Default value: **false**. Valid values: **false**: no. **true**: yes.
+   * Specifies whether to automatically execute the task. Default value: false. Valid values: - **false**: No. - **true**: Yes.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class GetStackDeploymentsResponseBodyDeploymentsConfig extends $dara.Mode
   autoApply?: boolean;
   /**
    * @remarks
-   * Specifies whether the job is a destroy job.
+   * Specifies whether the job is a destruction job.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class GetStackDeploymentsResponseBodyDeploymentsOutputs extends $dara.Mod
   description?: string;
   /**
    * @remarks
-   * The expression. You can reference component outputs in the format of component.{Component name}.{Component output name}.
+   * The expression. You can reference component outputs in the format of component.{component name}.{component output name}.
    * 
    * @example
    * component.sls.project_name
@@ -139,9 +139,12 @@ export class GetStackDeploymentsResponseBodyDeploymentsParameters extends $dara.
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is a sensitive parameter. The values of sensitive parameters are invisible in both the console and API responses. Valid values:
-   * - true: The parameter is a sensitive parameter.
-   * - false: The parameter is not a sensitive parameter.
+   * Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
+   * - true: Sensitive value.
+   * - false: Non-sensitive value.
+   * 
+   * @example
+   * true
    */
   sensitive?: boolean;
   /**
@@ -247,12 +250,15 @@ export class GetStackDeploymentsResponseBodyDeploymentsPlanOutputsResourceChange
    * The difference information of the resource change.
    * 
    * @example
-   * ~ resource \\"alicloud_log_store\\" \\"default\\" {\\n        id                    = \\"alb-log-project-v1-ph-xxxxx:alb-log-store-ph\\"\\n      ~ max_split_shard_count = 64 -> 32\\n        name                  = \\"alb-log-store-ph\\"\\n\\n        # (13 unchanged attributes hidden)\\n    }
+   * ~ resource \"alicloud_log_store\" \"default\" {\n        id                    = \"alb-log-project-v1-ph-xxxxx:alb-log-store-ph\"\n      ~ max_split_shard_count = 64 -> 32\n        name                  = \"alb-log-store-ph\"\n\n        # (13 unchanged attributes hidden)\n    }
    */
   change?: string;
   /**
    * @remarks
    * The types of specific resource change actions included in this resource change.
+   * 
+   * @example
+   * update
    */
   resourceActions?: string[];
   /**
@@ -298,7 +304,7 @@ export class GetStackDeploymentsResponseBodyDeploymentsPlanOutputs extends $dara
    * - create: All resource changes in the component are creations.
    * - delete: All resource changes in the component are deletions.
    * - read: All resource changes in the component are reads.
-   * - update: The resource changes in the component include two or more change types, such as creations, deletions, or reads.
+   * - update: The resource changes in the component include two or more change types among creation, deletion, and read.
    * 
    * @example
    * update
@@ -307,11 +313,17 @@ export class GetStackDeploymentsResponseBodyDeploymentsPlanOutputs extends $dara
   /**
    * @remarks
    * The number of resources to be created, updated, and destroyed in this deployment.
+   * 
+   * @example
+   * {}
    */
   moduleActionDetail?: GetStackDeploymentsResponseBodyDeploymentsPlanOutputsModuleActionDetail;
   /**
    * @remarks
    * The resource change information.
+   * 
+   * @example
+   * []
    */
   resourceChanges?: GetStackDeploymentsResponseBodyDeploymentsPlanOutputsResourceChanges[];
   /**
@@ -358,7 +370,34 @@ export class GetStackDeploymentsResponseBodyDeploymentsPlanOutputs extends $dara
 export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   /**
    * @remarks
+   * The code source.
+   * 
+   * @example
+   * IAC_MODULE
+   */
+  codeSource?: string;
+  /**
+   * @remarks
+   * The code source path.
+   * 
+   * @example
+   * iacservice:mod-xx
+   */
+  codeSourcePath?: string;
+  /**
+   * @remarks
+   * The code version.
+   * 
+   * @example
+   * v1
+   */
+  codeVersion?: string;
+  /**
+   * @remarks
    * The configuration items.
+   * 
+   * @example
+   * {}
    */
   config?: GetStackDeploymentsResponseBodyDeploymentsConfig;
   /**
@@ -379,7 +418,7 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The name of the deployment.
+   * The deployment name.
    * 
    * @example
    * production
@@ -412,8 +451,10 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   /**
    * @remarks
    * The execution type. Valid values:
-   * - Manual: manual execution. This is the default value.
-   * - Auto: automatic execution.
+   * 
+   * - Manual: Manual execution. This is the default value.
+   * 
+   * - Auto: Automatic execution.
    * 
    * @example
    * Manual
@@ -421,10 +462,10 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   executeType?: string;
   /**
    * @remarks
-   * The cause of the failure.
+   * The cause of failure.
    * 
    * @example
-   * \\n Error: Invalid value for input variable\\n \\n   on main.tf line 17, in module \\"alb\\":\\n   17:   log_project           = var.log_project.project_name\\n \\n The given value is not suitable for module.alb.var.log_project declared at\\n modules/alb/main.tf:34,1-23: string required.\\n╵\\n
+   * \n Error: Invalid value for input variable\n \n   on main.tf line 17, in module \"alb\":\n   17:   log_project           = var.log_project.project_name\n \n The given value is not suitable for module.alb.var.log_project declared at\n modules/alb/main.tf:34,1-23: string required.\n╵\n
    */
   failedReason?: string;
   /**
@@ -446,46 +487,55 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   /**
    * @remarks
    * The outputs.
+   * 
+   * @example
+   * []
    */
   outputs?: GetStackDeploymentsResponseBodyDeploymentsOutputs[];
   /**
    * @remarks
    * The content of the parameter set.
+   * 
+   * @example
+   * {\"region\": \"cn-hangzhou\", \"vpcId\": \"vpc-bp1loh2jw0gplg8li2ezn\", \"functionName\": \"filemgr-cn-hangzhou-080564b131\", \"mountPointsServerAddr\": \"080564b131-jkc81.cn-hangzhou.nas.aliyuncs.com\"}
    */
   parameters?: GetStackDeploymentsResponseBodyDeploymentsParameters[];
   /**
    * @remarks
    * The output results of the state file.
+   * 
+   * @example
+   * []
    */
   planOutputs?: GetStackDeploymentsResponseBodyDeploymentsPlanOutputs[];
   /**
    * @remarks
-   * The deployment status. Valid values:
+   * The deployment status.
    * | Name | Description |
    * |------|------|
-   * | Pending | The initial status after the deployment is created. |
-   * | PriorityQueued | The deployment is queued with priority. |
-   * | PlanQueued | The deployment is queued and waiting for an available workflow after it is created. |
-   * | ApplyQueued | The deployment is queued and waiting for an available workflow during execution. |
-   * | Planning | The deployment is in the plan phase. |
-   * | Planned | The deployment has completed the plan phase. |
-   * | ConfigProactiveInProgress | The compliance precheck is in progress. |
-   * | ConfigProactiveSuccess | The compliance precheck is successful. |
+   * | Pending | The initial state after the deployment is created. |
+   * | PriorityQueued | Queued with priority. |
+   * | PlanQueued | The deployment is queued and waiting because no workflow is available after creation. |
+   * | ApplyQueued | The deployment is queued and waiting because no workflow is available during execution. |
+   * | Planning | The deployment is in the Plan phase. |
+   * | Planned | The deployment has completed the Plan phase. |
+   * | ConfigProactiveInProgress | The compliance pre-check is in progress. |
+   * | ConfigProactiveSuccess | The compliance pre-check succeeded. |
    * | DetectInProgress | Drift detection is in progress. |
-   * | ImportQueued | The deployment is queued and waiting for an available workflow during the import phase. |
-   * | Importing | The deployment is in the import phase. |
-   * | Imported | The deployment has completed the import phase. |
-   * | StateQueued | The deployment is queued and waiting for an available workflow during the state command execution. |
+   * | ImportQueued | The deployment is queued and waiting because no workflow is available during import. |
+   * | Importing | The deployment is in the Import phase. |
+   * | Imported | The deployment has completed the Import phase. |
+   * | StateQueued | The deployment is queued and waiting because no workflow is available during state command execution. |
    * | Stating | The deployment is executing the state command. |
    * | Stated | The deployment has completed the execution of the state command. |
-   * | Confirmed | The deployment is confirmed after the plan phase. |
-   * | PlannedAndFinished | The deployment is in the final state because no differences are found after the plan phase. |
-   * | Applying | The deployment is in the apply phase. |
-   * | Applied | The deployment has completed the apply phase. |
+   * | Confirmed | The deployment is confirmed after the Plan phase. |
+   * | PlannedAndFinished | The deployment reaches the final state after the Plan phase because no differences are found. |
+   * | Applying | The deployment is in the Apply phase. |
+   * | Applied | The deployment has completed the Apply phase. |
    * | Discarded | The deployment is discarded and enters the final state. |
-   * | Errored | An error occurred during the deployment execution, and the deployment enters the final state. |
-   * | ConfigProactiveFailure | The compliance precheck failed. |
-   * | Canceled | The deployment execution is canceled, and the deployment enters the final state. |
+   * | Errored | An error occurred during the execution of the deployment, and it enters the final state. |
+   * | ConfigProactiveFailure | The compliance pre-check failed. |
+   * | Canceled | The execution of the deployment is canceled, and it enters the final state. |
    * 
    * @example
    * Pending
@@ -501,6 +551,9 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
   taskId?: string;
   static names(): { [key: string]: string } {
     return {
+      codeSource: 'codeSource',
+      codeSourcePath: 'codeSourcePath',
+      codeVersion: 'codeVersion',
       config: 'config',
       configVersion: 'configVersion',
       createTime: 'createTime',
@@ -522,6 +575,9 @@ export class GetStackDeploymentsResponseBodyDeployments extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      codeSource: 'string',
+      codeSourcePath: 'string',
+      codeVersion: 'string',
       config: GetStackDeploymentsResponseBodyDeploymentsConfig,
       configVersion: 'string',
       createTime: 'string',
@@ -566,6 +622,9 @@ export class GetStackDeploymentsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The deployment results of the stack.
+   * 
+   * @example
+   * []
    */
   deployments?: GetStackDeploymentsResponseBodyDeployments[];
   /**
@@ -578,7 +637,7 @@ export class GetStackDeploymentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 10

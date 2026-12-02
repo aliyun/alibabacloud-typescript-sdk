@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStacksRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword used to perform a fuzzy search by stack name.
+   * The keyword used for fuzzy search by stack name.
    * 
    * @example
    * key
@@ -13,7 +13,7 @@ export class ListStacksRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The key ID.
+   * The KMS key ID.
    * 
    * @example
    * 21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f
@@ -29,7 +29,7 @@ export class ListStacksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. This parameter is empty if no more pages are available.
+   * The pagination token. This value is empty if there is no next page.
    * 
    * @example
    * LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=
@@ -45,7 +45,7 @@ export class ListStacksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+   * The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
    * 
    * @example
    * 20
@@ -56,16 +56,16 @@ export class ListStacksRequest extends $dara.Model {
    * The stack status.
    * | Name | Description |
    * |------|------|
-   * | Creating | Being created. |
-   * | Created | Created. |
-   * | Waiting | Waiting for deployment. |
-   * | Deploying | Being deployed. |
-   * | Deployed | Deployed. |
-   * | Errored | Deployment failed. |
-   * | Deleting | Being deleted. |
-   * | Deleted | Deleted. |
-   * | DeleteFailed | Deletion failed. |
-   * | DetectTriggered | Drift detection triggered. |
+   * | Creating | Creating |
+   * | Created | Created |
+   * | Waiting | Waiting for deployment |
+   * | Deploying | Deploying |
+   * | Deployed | Deployed |
+   * | Errored | Deployment failed |
+   * | Deleting | Deleting |
+   * | Deleted | Deleted |
+   * | DeleteFailed | Deletion failed |
+   * | DetectTriggered | Drift detection triggered successfully |
    * 
    * @example
    * Deployed

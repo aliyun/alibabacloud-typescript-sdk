@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs extends $dara.Model {
   /**
    * @remarks
-   * Alerting address.
+   * The alert address.
    * 
    * @example
    * https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
@@ -13,7 +13,7 @@ export class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs extends $dar
   address?: string;
   /**
    * @remarks
-   * Alerting method. Currently only `cms` is supported.
+   * The alert channel. Only `cms` is supported.
    * 
    * @example
    * cms
@@ -45,12 +45,12 @@ export class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs extends $dar
 export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   /**
    * @remarks
-   * List of alerting addresses
+   * The list of alert addresses.
    */
   alarmConfigs?: ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs[];
   /**
    * @remarks
-   * Creation Time.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2026-04-10T02:30:04Z
@@ -58,7 +58,7 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Cron expression (UTC+8). Required when the trigger type is Cron.
+   * The cron expression in UTC+8. This parameter is required when the trigger type is Cron.
    * 
    * @example
    * 0 0 0 ? * 1
@@ -66,7 +66,7 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * Description.
+   * The description.
    * 
    * @example
    * this is a description
@@ -74,7 +74,7 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Drift detection configuration ID
+   * The ID of the drift detection configuration.
    * 
    * @example
    * dc-xxxx
@@ -82,7 +82,7 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   detectConfigId?: string;
   /**
    * @remarks
-   * Name of the drift detection configuration.
+   * The name of the drift detection configuration.
    * 
    * @example
    * test
@@ -90,7 +90,7 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   detectConfigName?: string;
   /**
    * @remarks
-   * Whether drift detection is enabled.
+   * Specifies whether scheduled detection is enabled.
    * 
    * @example
    * true
@@ -98,10 +98,10 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * Trigger type  
+   * The trigger type. Valid values:
    * 
-   * - Manual: Execute manually  
-   * - Cron: Trigger on schedule
+   * - Manual: manual execution.
+   * - Cron: scheduled trigger.
    * 
    * @example
    * Cron
@@ -148,12 +148,12 @@ export class ListDetectConfigsResponseBodyDetectConfigs extends $dara.Model {
 export class ListDetectConfigsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of drift detection configurations
+   * The list of drift detection configurations.
    */
   detectConfigs?: ListDetectConfigsResponseBodyDetectConfigs[];
   /**
    * @remarks
-   * Maximum number of records to retrieve in a single request.
+   * The maximum number of records to return at a time.
    * 
    * @example
    * 20
@@ -161,7 +161,7 @@ export class ListDetectConfigsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Paging nextToken.
+   * The pagination token.
    * 
    * @example
    * 30BaZ9ekYWXJdqshYecA++coNg7qT1Zbm3RfLyFIZeY=
@@ -169,7 +169,7 @@ export class ListDetectConfigsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * ID of the request.
+   * Id of the request
    * 
    * @example
    * 79284133-D4BA-56B3-954C-D538256F7EAA
@@ -177,7 +177,7 @@ export class ListDetectConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 82

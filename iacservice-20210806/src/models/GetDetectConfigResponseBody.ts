@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDetectConfigResponseBodyDetectConfigAlarmConfigs extends $dara.Model {
   /**
    * @remarks
-   * Alerting address.
+   * The alert address.
    * 
    * @example
    * https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
@@ -13,7 +13,7 @@ export class GetDetectConfigResponseBodyDetectConfigAlarmConfigs extends $dara.M
   address?: string;
   /**
    * @remarks
-   * Alerting method. Currently, only `cms` is supported.
+   * The alert channel. Only `cms` is supported.
    * 
    * @example
    * cms
@@ -45,12 +45,12 @@ export class GetDetectConfigResponseBodyDetectConfigAlarmConfigs extends $dara.M
 export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   /**
    * @remarks
-   * List of alerting addresses
+   * The list of alert addresses.
    */
   alarmConfigs?: GetDetectConfigResponseBodyDetectConfigAlarmConfigs[];
   /**
    * @remarks
-   * Creation Time.
+   * The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2026-04-10T02:30:04Z
@@ -58,7 +58,7 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Cron expression (UTC+8). Required when the trigger type is Cron.
+   * The cron expression in UTC+8. This parameter is required when the trigger type is set to Cron.
    * 
    * @example
    * 0 0 0 ? * 1
@@ -66,7 +66,7 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * Description.
+   * The description.
    * 
    * @example
    * this is a description
@@ -74,7 +74,7 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Drift detection configuration ID
+   * The ID of the drift detection configuration.
    * 
    * @example
    * dc-xxxx
@@ -82,7 +82,7 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   detectConfigId?: string;
   /**
    * @remarks
-   * Drift detection configuration name
+   * The name of the drift detection configuration.
    * 
    * @example
    * test
@@ -90,7 +90,7 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   detectConfigName?: string;
   /**
    * @remarks
-   * Is scheduled detection enabled
+   * Indicates whether scheduled detection is enabled.
    * 
    * @example
    * true
@@ -98,10 +98,9 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * Trigger type  
-   * 
-   * - Manual: Execute manually  
-   * - Cron: Trigger on schedule
+   * The trigger type. Valid values:
+   * - Manual: manual execution.
+   * - Cron: scheduled execution.
    * 
    * @example
    * Cron
@@ -148,12 +147,12 @@ export class GetDetectConfigResponseBodyDetectConfig extends $dara.Model {
 export class GetDetectConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Drift detection configuration information
+   * The drift detection configuration information.
    */
   detectConfig?: GetDetectConfigResponseBodyDetectConfig;
   /**
    * @remarks
-   * ID of the request
+   * Id of the request
    * 
    * @example
    * BF72A6FB-B071-5F2E-A036-9D62545B962C

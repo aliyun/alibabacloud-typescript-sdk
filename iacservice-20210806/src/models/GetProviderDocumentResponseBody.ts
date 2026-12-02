@@ -5,7 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetProviderDocumentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Terraform provider resource document.
+   * The Terraform provider resource documentation.
+   * 
+   * @example
+   * # alicloud_route_table
+   * 
+   * Terraform resource documentation.
    */
   document?: string;
   /**

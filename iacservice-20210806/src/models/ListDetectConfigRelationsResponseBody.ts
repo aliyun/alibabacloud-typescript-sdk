@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends $dara.Model {
   /**
    * @remarks
-   * Association time
+   * The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.
    * 
    * @example
    * 2026-04-08T08:53:07.000+00:00
@@ -13,7 +13,7 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
   attachDate?: string;
   /**
    * @remarks
-   * Drift detection configuration ID
+   * The ID of the drift detection configuration.
    * 
    * @example
    * dc-xxxx
@@ -21,7 +21,7 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
   detectConfigId?: string;
   /**
    * @remarks
-   * Whether enabled
+   * Indicates whether the association is enabled.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
   enabled?: string;
   /**
    * @remarks
-   * Target ID. StackId or TaskId
+   * The ID of the associated target. The value is a stack ID or a task ID.
    * 
    * @example
    * stack-xxxx
@@ -37,7 +37,7 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
   targetId?: string;
   /**
    * @remarks
-   * Target name
+   * The name of the associated target.
    * 
    * @example
    * stack-name-xxx
@@ -45,9 +45,8 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
   targetName?: string;
   /**
    * @remarks
-   * Target type  
-   * 
-   * - Task: orchestration job  
+   * The type of the associated target. Valid values:
+   * - Task: orchestration task
    * - Stack: resource stack
    * 
    * @example
@@ -88,12 +87,12 @@ export class ListDetectConfigRelationsResponseBodyDetectConfigRelations extends 
 export class ListDetectConfigRelationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of associations
+   * The list of associations.
    */
   detectConfigRelations?: ListDetectConfigRelationsResponseBodyDetectConfigRelations[];
   /**
    * @remarks
-   * ID of the request
+   * Id of the request
    * 
    * @example
    * 0D797DC3-FF04-5C21-81EB-XXXXXXXXX
@@ -101,7 +100,7 @@ export class ListDetectConfigRelationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 5

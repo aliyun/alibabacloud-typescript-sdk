@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDetectConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * Name of the drift detection configuration (fuzzy match).
+   * The name of the drift detection configuration. Fuzzy match is supported.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ListDetectConfigsRequest extends $dara.Model {
   detectConfigName?: string;
   /**
    * @remarks
-   * Maximum number of records to retrieve in a single request. Valid range: 1–200. Default value: 100.
+   * The maximum number of records to return at a time. Valid values: 1 to 200. Default value: 100.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListDetectConfigsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Query credential (Token). Set this parameter to the NextToken value returned by the previous API call.
+   * The pagination token. Set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * 30BaZ9ekYWXJdqshYecA++coNg7qT1Zbm3RfLyFIZeY=

@@ -8,7 +8,7 @@ export class ListResourceTypesResponseBodyResourceTypes extends $dara.Model {
    * The description.
    * 
    * @example
-   * Route Table
+   * Route table
    */
   description?: string;
   /**
@@ -24,7 +24,7 @@ export class ListResourceTypesResponseBodyResourceTypes extends $dara.Model {
    * The product name.
    * 
    * @example
-   * 专有网络VPC
+   * VPC
    */
   productName?: string;
   /**
@@ -45,7 +45,7 @@ export class ListResourceTypesResponseBodyResourceTypes extends $dara.Model {
   resourceListPageUrl?: string;
   /**
    * @remarks
-   * The Alibaba Cloud resource type in the format of ALIYUN::\\<cloud service>::\\<resource type>.
+   * The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.
    * 
    * @example
    * ALIYUN::VPC::VPC
@@ -69,7 +69,7 @@ export class ListResourceTypesResponseBodyResourceTypes extends $dara.Model {
   statusStartVersion?: string;
   /**
    * @remarks
-   * The product subcategory in Terraform.
+   * The subcategory of the product in Terraform.
    * 
    * @example
    * VPC
@@ -104,7 +104,7 @@ export class ListResourceTypesResponseBodyResourceTypes extends $dara.Model {
    * The title.
    * 
    * @example
-   * Route Table
+   * Route table
    */
   title?: string;
   static names(): { [key: string]: string } {

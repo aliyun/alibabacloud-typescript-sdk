@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDetectConfigRequestAlarmConfigs extends $dara.Model {
   /**
    * @remarks
-   * Alerting address.
+   * The alert address.
    * 
    * @example
    * https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
@@ -15,7 +15,7 @@ export class CreateDetectConfigRequestAlarmConfigs extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * Alerting method. Currently only `cms` is supported.
+   * The alert channel. Only cms is supported.
    * 
    * @example
    * cms
@@ -47,12 +47,12 @@ export class CreateDetectConfigRequestAlarmConfigs extends $dara.Model {
 export class CreateDetectConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * List of alerting addresses
+   * The list of alert addresses.
    */
   alarmConfigs?: CreateDetectConfigRequestAlarmConfigs[];
   /**
    * @remarks
-   * Idempotence token, format: `[0-9a-zA-Z-]{1,64}`. It is recommended to use a UUID.
+   * The idempotency token. Format: `[0-9a-zA-Z-]{1,64}`. Use a UUID.
    * 
    * This parameter is required.
    * 
@@ -62,7 +62,7 @@ export class CreateDetectConfigRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Cron expression (UTC+8). Required when trigger type is `Cron`.
+   * The cron expression (UTC+8). Required when the trigger type is Cron.
    * 
    * @example
    * 0 0 0 ? * 1
@@ -70,7 +70,7 @@ export class CreateDetectConfigRequest extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * Description, up to 256 characters in length.
+   * The description. The value cannot exceed 256 characters in length.
    * 
    * @example
    * example
@@ -78,7 +78,7 @@ export class CreateDetectConfigRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Detection configuration Name
+   * The name of the detection configuration.
    * 
    * This parameter is required.
    * 
@@ -88,14 +88,14 @@ export class CreateDetectConfigRequest extends $dara.Model {
   detectConfigName?: string;
   /**
    * @remarks
-   * Whether the Detection feature is Enabled. The default value is `true`.
+   * Specifies whether to enable the detection feature. Default value: true.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * Trigger type  
-   * - Manual: Execute manually  
-   * - Cron: Trigger on a schedule
+   * The trigger type. Valid values:
+   * - Manual: manual execution
+   * - Cron: scheduled trigger
    * 
    * @example
    * Manual

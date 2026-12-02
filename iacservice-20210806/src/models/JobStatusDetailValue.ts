@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class JobStatusDetailValue extends $dara.Model {
   /**
    * @remarks
-   * The remarks.
+   * The comment.
    * 
    * @example
-   * Remarks
+   * Comment
    */
   comment?: string;
   /**

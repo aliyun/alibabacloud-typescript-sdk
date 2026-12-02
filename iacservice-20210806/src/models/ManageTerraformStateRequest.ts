@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManageTerraformStateRequest extends $dara.Model {
   /**
    * @remarks
-   * The modification action for the state file. Valid values:
+   * The action to modify the state file. Valid values:
    * - Import
    * - StateRemove
    * 
@@ -27,7 +27,7 @@ export class ManageTerraformStateRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The task identifier. For stack tasks, the format is <$stackId>:<$deploymentName>. For regular tasks, the format is <$TaskId>.
+   * The task identifier. For Stack tasks, the value is <$stackId>:<$deploymentName>. For Task tasks, the value is <$TaskId>.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class ManageTerraformStateRequest extends $dara.Model {
   importResourceId?: string;
   /**
    * @remarks
-   * The identifier of the resource in the Terraform template. For stack tasks, the format is <$componetName>:<$resourceName>. For regular tasks, the format is <$resourceName>.
+   * The identifier of the resource in the Terraform template. For Stack tasks, the value is <$componetName>:<$resourceName>. For Task tasks, the value is <$resourceName>.
    * 
    * This parameter is required.
    * 

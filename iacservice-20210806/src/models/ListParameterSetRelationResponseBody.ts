@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListParameterSetRelationResponseBodyParameterSets extends $dara.Model {
   /**
    * @remarks
-   * The time when the parameter set was created.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-05-14T10:05:19Z
@@ -38,6 +38,9 @@ export class ListParameterSetRelationResponseBodyParameterSets extends $dara.Mod
   /**
    * @remarks
    * The content of the parameter set.
+   * 
+   * @example
+   * {"vpc_name":"vpc-test"}
    */
   parameters?: { [key: string]: string };
   static names(): { [key: string]: string } {
@@ -80,7 +83,7 @@ export class ListParameterSetRelationResponseBody extends $dara.Model {
   parameterSets?: ListParameterSetRelationResponseBodyParameterSets[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 2F24E990-E8D3-5C18-ABEA-C7A3F1831C57

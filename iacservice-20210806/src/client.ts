@@ -294,8 +294,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-   * - Module: template
-   * - ModuleVersion: template version
+   * - Module: template.
+   * - ModuleVersion: template version.
    * - Task: task.
    * 
    * @param request - AssociateParameterSetRequest
@@ -341,8 +341,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-   * - Module: template
-   * - ModuleVersion: template version
+   * - Module: template.
+   * - ModuleVersion: template version.
    * - Task: task.
    * 
    * @param request - AssociateParameterSetRequest
@@ -409,11 +409,11 @@ export default class Client extends OpenApi {
    * Creates a drift detection configuration that supports manual or scheduled triggering.
    * 
    * @remarks
-   * ## Request Description  
-   * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
-   * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
-   * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
-   * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+   * ## Request notes
+   * - If triggerType is set to Cron, a valid cronExpression must be provided.
+   * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+   * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+   * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
    * 
    * @param request - CreateDetectConfigRequest
    * @param headers - map
@@ -473,11 +473,11 @@ export default class Client extends OpenApi {
    * Creates a drift detection configuration that supports manual or scheduled triggering.
    * 
    * @remarks
-   * ## Request Description  
-   * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.  
-   * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.  
-   * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.  
-   * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+   * ## Request notes
+   * - If triggerType is set to Cron, a valid cronExpression must be provided.
+   * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+   * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+   * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
    * 
    * @param request - CreateDetectConfigRequest
    * @returns CreateDetectConfigResponse
@@ -799,14 +799,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a new parameter set. You can set the name, description, and parameter list.
+   * Creates a parameter set.
    * 
    * @remarks
    * ## Operation description
-   * - This operation creates a new parameter set.
+   * - This operation creates a parameter set.
    * - The `name` field is required and can be up to 128 characters in length.
    * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-   * - Use the `clientToken` field to ensure idempotence of the request.
+   * - You can use the `clientToken` field to ensure the idempotence of the request.
    * - The request header must contain authentication information to ensure secure access.
    * 
    * @param request - CreateParameterSetRequest
@@ -852,14 +852,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a new parameter set. You can set the name, description, and parameter list.
+   * Creates a parameter set.
    * 
    * @remarks
    * ## Operation description
-   * - This operation creates a new parameter set.
+   * - This operation creates a parameter set.
    * - The `name` field is required and can be up to 128 characters in length.
    * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-   * - Use the `clientToken` field to ensure idempotence of the request.
+   * - You can use the `clientToken` field to ensure the idempotence of the request.
    * - The request header must contain authentication information to ensure secure access.
    * 
    * @param request - CreateParameterSetRequest
@@ -1538,7 +1538,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified parameter set by its ID.
+   * Deletes a specified parameter set by parameter set ID.
    * 
    * @remarks
    * Deletes a parameter set.
@@ -1568,7 +1568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified parameter set by its ID.
+   * Deletes a specified parameter set by parameter set ID.
    * 
    * @remarks
    * Deletes a parameter set.
@@ -2121,7 +2121,7 @@ export default class Client extends OpenApi {
    * Executes an official Alibaba Cloud Terraform module.
    * 
    * @remarks
-   * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+   * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
    * 
    * @param request - ExecuteRegistryModuleRequest
    * @param headers - map
@@ -2161,7 +2161,7 @@ export default class Client extends OpenApi {
    * Executes an official Alibaba Cloud Terraform module.
    * 
    * @remarks
-   * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+   * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
    * 
    * @param request - ExecuteRegistryModuleRequest
    * @returns ExecuteRegistryModuleResponse
@@ -2470,7 +2470,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve drift detection configuration
+   * Retrieves the drift detection configuration.
    * 
    * @param request - GetDetectConfigRequest
    * @param headers - map
@@ -2497,7 +2497,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve drift detection configuration
+   * Retrieves the drift detection configuration.
    * 
    * @param request - GetDetectConfigRequest
    * @returns GetDetectConfigResponse
@@ -2635,7 +2635,7 @@ export default class Client extends OpenApi {
    * Retrieves job information.
    * 
    * @remarks
-   * Rate limit per user: 100 calls per second.
+   * The rate limit per user is 100 calls per second.
    * 
    * @param request - GetJobRequest
    * @param headers - map
@@ -2671,7 +2671,7 @@ export default class Client extends OpenApi {
    * Retrieves job information.
    * 
    * @remarks
-   * Rate limit per user: 100 calls per second.
+   * The rate limit per user is 100 calls per second.
    * 
    * @param request - GetJobRequest
    * @returns GetJobResponse
@@ -2734,7 +2734,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+   * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
    * 
    * @param request - GetModuleVersionRequest
    * @param headers - map
@@ -2765,7 +2765,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+   * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
    * 
    * @param request - GetModuleVersionRequest
    * @returns GetModuleVersionResponse
@@ -2777,11 +2777,50 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a parameter set by parameter set ID.
+   * Queries the download URL for the code of a template version.
+   * 
+   * @param request - GetModuleVersionCodeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetModuleVersionCodeResponse
+   */
+  async getModuleVersionCodeWithOptions(moduleId: string, moduleVersion: string, request: $_model.GetModuleVersionCodeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetModuleVersionCodeResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetModuleVersionCode",
+      version: "2021-08-06",
+      protocol: "HTTPS",
+      pathname: `/modules/${$dara.URL.percentEncode(moduleId)}/versions/${$dara.URL.percentEncode(moduleVersion)}/code`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetModuleVersionCodeResponse>(await this.callApi(params, req, runtime), new $_model.GetModuleVersionCodeResponse({}));
+  }
+
+  /**
+   * Queries the download URL for the code of a template version.
+   * 
+   * @param request - GetModuleVersionCodeRequest
+   * @returns GetModuleVersionCodeResponse
+   */
+  async getModuleVersionCode(moduleId: string, moduleVersion: string, request: $_model.GetModuleVersionCodeRequest): Promise<$_model.GetModuleVersionCodeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getModuleVersionCodeWithOptions(moduleId, moduleVersion, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the details of a single parameter set based on the parameter set ID.
    * 
    * @remarks
    * ## Request description
-   * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+   * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
    * - Authentication is required to access this operation.
    * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
    * 
@@ -2810,11 +2849,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a parameter set by parameter set ID.
+   * Retrieves the details of a single parameter set based on the parameter set ID.
    * 
    * @remarks
    * ## Request description
-   * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+   * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
    * - Authentication is required to access this operation.
    * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
    * 
@@ -2867,7 +2906,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the Terraform provider resource document.
+   * Retrieves the Terraform provider resource documentation.
    * 
    * @param request - GetProviderDocumentRequest
    * @param headers - map
@@ -2904,7 +2943,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the Terraform provider resource document.
+   * Retrieves the Terraform provider resource documentation.
    * 
    * @param request - GetProviderDocumentRequest
    * @returns GetProviderDocumentResponse
@@ -3271,7 +3310,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the stack trigger results.
+   * Retrieves the trigger results of a stack.
    * 
    * @param request - GetStackExecutionResultRequest
    * @param headers - map
@@ -3298,7 +3337,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the stack trigger results.
+   * Retrieves the trigger results of a stack.
    * 
    * @param request - GetStackExecutionResultRequest
    * @returns GetStackExecutionResultResponse
@@ -3355,10 +3394,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the state file detection results.
+   * Retrieves the detection results of state files.
    * 
    * @remarks
-   * Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+   * This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
    * 
    * @param request - GetTerraformStateDetectionRequest
    * @param headers - map
@@ -3385,10 +3424,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the state file detection results.
+   * Retrieves the detection results of state files.
    * 
    * @remarks
-   * Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+   * This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
    * 
    * @param request - GetTerraformStateDetectionRequest
    * @returns GetTerraformStateDetectionResponse
@@ -3400,7 +3439,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List drift detection associations
+   * Lists the associations for drift detection.
    * 
    * @param request - ListDetectConfigRelationsRequest
    * @param headers - map
@@ -3441,7 +3480,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List drift detection associations
+   * Lists the associations for drift detection.
    * 
    * @param request - ListDetectConfigRelationsRequest
    * @returns ListDetectConfigRelationsResponse
@@ -3453,7 +3492,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List drift detection configurations
+   * Lists drift detection configurations.
    * 
    * @param request - ListDetectConfigsRequest
    * @param headers - map
@@ -3494,7 +3533,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List drift detection configurations
+   * Lists drift detection configurations.
    * 
    * @param request - ListDetectConfigsRequest
    * @returns ListDetectConfigsResponse
@@ -3832,10 +3871,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs.
+   * Queries the list of jobs.
    * 
    * @remarks
-   * Single-user call frequency: 100 calls per second.
+   * The rate limit per user is 100 calls per second.
    * 
    * @param request - ListJobsRequest
    * @param headers - map
@@ -3884,10 +3923,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs.
+   * Queries the list of jobs.
    * 
    * @remarks
-   * Single-user call frequency: 100 calls per second.
+   * The rate limit per user is 100 calls per second.
    * 
    * @param request - ListJobsRequest
    * @returns ListJobsResponse
@@ -4053,7 +4092,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the parameter sets associated with a resource.
+   * Queries the parameter sets associated with a resource.
    * 
    * @param request - ListParameterSetRelationRequest
    * @param headers - map
@@ -4090,7 +4129,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the parameter sets associated with a resource.
+   * Queries the parameter sets associated with a resource.
    * 
    * @param request - ListParameterSetRelationRequest
    * @returns ListParameterSetRelationResponse
@@ -4102,14 +4141,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries and retrieves a paginated list of parameter sets with keyword search support.
+   * Queries a paginated list of parameter sets and supports keyword search.
    * 
    * @remarks
-   * ## Operation description
-   * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-   * ### Notes
+   * ## Request description
+   * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+   * ### Special notes
    * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-   * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+   * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
    * 
    * @param request - ListParameterSetsRequest
    * @param headers - map
@@ -4154,14 +4193,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries and retrieves a paginated list of parameter sets with keyword search support.
+   * Queries a paginated list of parameter sets and supports keyword search.
    * 
    * @remarks
-   * ## Operation description
-   * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-   * ### Notes
+   * ## Request description
+   * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+   * ### Special notes
    * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-   * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+   * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
    * 
    * @param request - ListParameterSetsRequest
    * @returns ListParameterSetsResponse
@@ -4646,11 +4685,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of resource types by filter conditions with pagination support.
+   * Retrieves a paginated list of resource types based on specified filter conditions.
    * 
    * @remarks
-   * ## Operation description
-   * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+   * ## Request description
+   * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
    * 
    * @param tmpReq - ListResourceTypesRequest
    * @param headers - map
@@ -4729,11 +4768,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of resource types by filter conditions with pagination support.
+   * Retrieves a paginated list of resource types based on specified filter conditions.
    * 
    * @remarks
-   * ## Operation description
-   * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+   * ## Request description
+   * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
    * 
    * @param request - ListResourceTypesRequest
    * @returns ListResourceTypesResponse
@@ -4806,7 +4845,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries stack configurations.
+   * Queries the stack configurations.
    * 
    * @param request - ListStackConfigsRequest
    * @param headers - map
@@ -4851,7 +4890,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries stack configurations.
+   * Queries the stack configurations.
    * 
    * @param request - ListStackConfigsRequest
    * @returns ListStackConfigsResponse
@@ -5085,8 +5124,8 @@ export default class Client extends OpenApi {
    * Imports and removes resources from state files.
    * 
    * @remarks
-   * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-   * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+   * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+   * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
    * 
    * @param request - ManageTerraformStateRequest
    * @param headers - map
@@ -5142,8 +5181,8 @@ export default class Client extends OpenApi {
    * Imports and removes resources from state files.
    * 
    * @remarks
-   * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-   * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+   * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+   * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
    * 
    * @param request - ManageTerraformStateRequest
    * @returns ManageTerraformStateResponse
@@ -5787,10 +5826,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Operation description
    * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-   * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-   * - The `clientToken` field can be used to ensure the idempotence of the request.
+   * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+   * - You can use the `clientToken` field to ensure the idempotence of the request.
    * - The update operation requires a valid `parameterSetId` as a path parameter.
-   * - The request must include authentication information to pass identity verification.
+   * - The request must carry authentication information to pass identity verification.
    * 
    * @param request - UpdateParameterSetAttributeRequest
    * @param headers - map
@@ -5836,10 +5875,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Operation description
    * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-   * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-   * - The `clientToken` field can be used to ensure the idempotence of the request.
+   * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+   * - You can use the `clientToken` field to ensure the idempotence of the request.
    * - The update operation requires a valid `parameterSetId` as a path parameter.
-   * - The request must include authentication information to pass identity verification.
+   * - The request must carry authentication information to pass identity verification.
    * 
    * @param request - UpdateParameterSetAttributeRequest
    * @returns UpdateParameterSetAttributeResponse
@@ -6109,7 +6148,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a stack and triggers stack deployment when configuration changes occur.
+   * Updates a stack and triggers stack deployment when configurations change.
    * 
    * @param request - UpdateStackRequest
    * @param headers - map
@@ -6166,7 +6205,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a stack and triggers stack deployment when configuration changes occur.
+   * Updates a stack and triggers stack deployment when configurations change.
    * 
    * @param request - UpdateStackRequest
    * @returns UpdateStackResponse
@@ -6421,7 +6460,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -6429,7 +6468,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       uploadModuleReq.url = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -6568,6 +6607,16 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.validateModuleWithOptions(request, headers, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

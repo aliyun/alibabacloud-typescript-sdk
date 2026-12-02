@@ -15,10 +15,10 @@ export class ExecuteRegistryModuleRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The set of parameters used by the template.
+   * The parameter set used by the template.
    * 
    * @example
-   * {\\"region\\": \\"cn-hangzhou\\", \\"vpcId\\": \\"vpc-bp145sc90s26q0qbkfb6i\\", \\"functionName\\": \\"filemgr-cn-hangzhou-063fd4aead\\", \\"mountPointsServerAddr\\": \\"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com\\"}
+   * {"region":"cn-hangzhou","vpcId":"vpc-bp145sc90s26q0qbkfb6i","functionName":"filemgr-cn-hangzhou-063fd4aead","mountPointsServerAddr":"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com"}
    */
   parameters?: { [key: string]: any };
   static names(): { [key: string]: string } {

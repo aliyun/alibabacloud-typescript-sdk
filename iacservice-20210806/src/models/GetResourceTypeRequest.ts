@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetResourceTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
-   * 
+   * The language in which the response is returned. Valid values:
    * - zh-CN: Chinese.
    * - en-US: English.
    * 

@@ -13,7 +13,7 @@ export class ListResourcesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+   * The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
    * 
    * @example
    * 20
@@ -25,7 +25,7 @@ export class ListResourcesRequest extends $dara.Model {
    * 
    * - ExportTaskId: The resource export ID.
    * 
-   * - TaskId: The ID of the module execution task.
+   * - TaskId: The module execution task ID.
    * 
    * - StatePath: The OSS address where the resource state is stored.
    * 

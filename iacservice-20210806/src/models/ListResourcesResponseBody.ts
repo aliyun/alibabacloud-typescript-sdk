@@ -98,7 +98,7 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ARN of the resource.
+   * The resource ARN.
    * 
    * @example
    * acs:vpc:cn-hangzhou:12345:test
@@ -264,7 +264,7 @@ export class ListResourcesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+   * The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
    * 
    * @example
    * 20

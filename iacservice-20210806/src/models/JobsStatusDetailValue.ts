@@ -21,7 +21,7 @@ export class JobsStatusDetailValue extends $dara.Model {
   jobResult?: string;
   /**
    * @remarks
-   * The time when the status was reached, in the format of YYYY-MM-DD HH:mm:ss. The returned value does not include a time zone identifier.
+   * The time when the status was reached. The time is in the YYYY-MM-DD HH:mm:ss format and does not include a time zone identifier.
    * 
    * @example
    * 2022-06-13 17:11:34

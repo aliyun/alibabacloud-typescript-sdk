@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteStackRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to synchronously clean up the resources managed by the stack. Default value: false.
+   * Specifies whether to clean up the resources managed by the stack. Default value: false.
    * 
    * @example
    * true

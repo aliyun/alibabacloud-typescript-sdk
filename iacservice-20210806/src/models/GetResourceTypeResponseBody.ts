@@ -21,7 +21,7 @@ export class GetResourceTypeResponseBodyResourceTypeOperations extends $dara.Mod
   apiVersion?: string;
   /**
    * @remarks
-   * The operation type. Valid values: Write, Read.
+   * The operation type. Valid values: Write and Read.
    * 
    * @example
    * Write
@@ -89,7 +89,7 @@ export class GetResourceTypeResponseBodyResourceType extends $dara.Model {
    * The product name.
    * 
    * @example
-   * 专有网络VPC
+   * Virtual Private Cloud (VPC)
    */
   productName?: string;
   /**
@@ -126,7 +126,7 @@ export class GetResourceTypeResponseBodyResourceType extends $dara.Model {
   resourceListPageUrl?: string;
   /**
    * @remarks
-   * The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.
+   * The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.
    * 
    * @example
    * ALIYUN::VPC::VPC
@@ -158,7 +158,7 @@ export class GetResourceTypeResponseBodyResourceType extends $dara.Model {
   subcategory?: string;
   /**
    * @remarks
-   * Indicates whether export is supported.
+   * Specifies whether export is supported.
    * 
    * @example
    * true
@@ -185,7 +185,7 @@ export class GetResourceTypeResponseBodyResourceType extends $dara.Model {
    * The title.
    * 
    * @example
-   * 路由表
+   * Route table
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -256,7 +256,7 @@ export class GetResourceTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The detailed information about the resource type.
+   * The detailed information of the resource type.
    */
   resourceType?: GetResourceTypeResponseBodyResourceType;
   static names(): { [key: string]: string } {

@@ -15,7 +15,7 @@ export class DetectTerraformStateRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The task identifier. For stack tasks, the format is <$stackId>:<$deploymentName>. For tasks, the format is <$TaskId>.
+   * The task identifier. For a Stack task, the value is <$stackId>:<$deploymentName>. For a Task task, the value is <$TaskId>.
    * 
    * This parameter is required.
    * 
