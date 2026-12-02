@@ -202,6 +202,35 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.
+   * 
+   * @example
+   * {
+   *     "default": [
+   *         "Arial",
+   *         "Calibri",
+   *         "Times New Roman"
+   *     ],
+   *     "ja": [
+   *         "MS Mincho",
+   *         "Yu Mincho",
+   *         "Meiryo"
+   *     ],
+   *     "en": [
+   *         "Times New Roman",
+   *         "Calibri",
+   *         "Arial"
+   *     ],
+   *     "id": [
+   *         "Arial",
+   *         "Calibri",
+   *         "Times New Roman"
+   *     ],
+   *     "fr": [
+   *         "Calibri",
+   *         "Arial",
+   *         "Marianne"
+   *     ]
+   * }
    */
   fonts?: { [key: string]: string[] };
   /**
