@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReplicationJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the migration job.
+   * The ID of the migration task.
    * 
    * @example
    * j-bp17bclvg344jlyt****

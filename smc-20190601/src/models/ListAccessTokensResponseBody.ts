@@ -3,75 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListAccessTokensResponseBodyAccessTokensAccessToken extends $dara.Model {
-  /**
-   * @remarks
-   * The ID of the activation code.
-   * 
-   * @example
-   * at-bp1akz2zp67r0k6r****
-   */
   accessTokenId?: string;
-  /**
-   * @remarks
-   * The maximum number of times that the activation code can be used. Valid values: 1 to 1000.
-   * 
-   * Default value: 100.
-   * 
-   * @example
-   * 100
-   */
   count?: string;
-  /**
-   * @remarks
-   * The time when the activation code was created. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * @example
-   * 2022-09-09T02:35:44Z
-   */
   creationTime?: string;
-  /**
-   * @remarks
-   * The description of the activation code.
-   * 
-   * @example
-   * This is an activation code
-   */
   description?: string;
-  /**
-   * @remarks
-   * The name of the activation code.
-   * 
-   * @example
-   * test_name
-   */
   name?: string;
-  /**
-   * @remarks
-   * The number of migration sources whose information has been imported to Server Migration Center (SMC) by using the activation code.
-   * 
-   * @example
-   * 5
-   */
   registeredCount?: string;
-  /**
-   * @remarks
-   * The status of the activation code. Valid values:
-   * 
-   * *   activated
-   * *   unactivated
-   * *   expired
-   * 
-   * @example
-   * activated
-   */
   status?: string;
-  /**
-   * @remarks
-   * The validity period of the activation code. Unit: day. Valid values: 1 to 90. Default value: 30.
-   * 
-   * @example
-   * 30
-   */
   timeToLiveInDays?: string;
   static names(): { [key: string]: string } {
     return {
@@ -135,18 +73,14 @@ export class ListAccessTokensResponseBodyAccessTokens extends $dara.Model {
 }
 
 export class ListAccessTokensResponseBody extends $dara.Model {
-  /**
-   * @remarks
-   * The activation codes returned.
-   */
   accessTokens?: ListAccessTokensResponseBodyAccessTokens;
   /**
    * @remarks
    * The number of entries per page. Valid values:
    * 
-   * *   10
-   * *   20
-   * *   50
+   * - 10
+   * - 20
+   * - 50
    * 
    * Default value: 20.
    * 
@@ -156,7 +90,7 @@ export class ListAccessTokensResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -172,7 +106,7 @@ export class ListAccessTokensResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of migration sources returned.
+   * The total number of migration sources.
    * 
    * @example
    * 2

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableAccessTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 686BB8A6-BBA5-47E5-8A75-D2ADE433****

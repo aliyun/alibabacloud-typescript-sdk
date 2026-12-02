@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSourceServerRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to forcibly delete the migration source. Valid values:
-   * 
-   * *   true: forcibly deletes the migration source and the migration job created for the migration source, and releases the intermediate resources of the migration job.
-   * *   false: does not delete the migration source if a migration job is created for the migration source.
+   * Specifies whether to force delete the migration source. Valid values:
+   * - true: Force deletes the migration source, the associated migration tasks, and the intermediate resources of the tasks.
+   * - false: The migration source cannot be deleted if it is associated with a migration task.
    * 
    * @example
    * true
@@ -18,7 +17,7 @@ export class DeleteSourceServerRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The migration source ID.
+   * The ID of the migration source.
    * 
    * This parameter is required.
    * 

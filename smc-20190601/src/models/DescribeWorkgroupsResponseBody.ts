@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTagsTag extends $dara.Model {
-  /**
-   * @remarks
-   * The tag key of the workgroup.
-   * 
-   * @example
-   * TestKey
-   */
   key?: string;
-  /**
-   * @remarks
-   * The tag value of the workgroup.
-   * 
-   * @example
-   * TestValue
-   */
   value?: string;
   static names(): { [key: string]: string } {
     return {
@@ -95,22 +81,7 @@ export class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSou
 }
 
 export class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning extends $dara.Model {
-  /**
-   * @remarks
-   * The migration sources for which alerts are generated.
-   */
   sourceIds?: DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSourceIds;
-  /**
-   * @remarks
-   * The type of the alert. Valid values:
-   * 
-   * *   InError: A migration job failed.
-   * *   UnRelated: No migration job is created for a migration source.
-   * *   NotPassed: A migration job failed to pass the migration test.
-   * 
-   * @example
-   * InError
-   */
   warningType?: string;
   static names(): { [key: string]: string } {
     return {
@@ -165,52 +136,11 @@ export class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings extends $
 }
 
 export class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup extends $dara.Model {
-  /**
-   * @remarks
-   * The description of the workgroup.
-   * 
-   * @example
-   * test
-   */
   description?: string;
-  /**
-   * @remarks
-   * The name of the workgroup.
-   * 
-   * @example
-   * testWorkgroupName
-   */
   name?: string;
-  /**
-   * @remarks
-   * The state of the workgroup. Valid values:
-   * 
-   * *   NotStarted
-   * *   InProgress
-   * *   Cutover
-   * *   Completed
-   * 
-   * @example
-   * InProgress
-   */
   status?: string;
-  /**
-   * @remarks
-   * The tag information of the workgroup.
-   */
   tags?: DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags;
-  /**
-   * @remarks
-   * The alert information of the workgroup, which can contain multiple types of alerts.
-   */
   warnings?: DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings;
-  /**
-   * @remarks
-   * The ID of the workgroup.
-   * 
-   * @example
-   * w-***
-   */
   workgroupId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -278,7 +208,7 @@ export class DescribeWorkgroupsResponseBodyWorkgroups extends $dara.Model {
 export class DescribeWorkgroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the workgroup list.
    * 
    * @example
    * 1
@@ -286,7 +216,7 @@ export class DescribeWorkgroupsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 50. Default value: 10.
+   * The number of entries per page for a paged query. Maximum value: 50. Default value: 10.
    * 
    * @example
    * 10
@@ -308,10 +238,6 @@ export class DescribeWorkgroupsResponseBody extends $dara.Model {
    * 1
    */
   totalCount?: number;
-  /**
-   * @remarks
-   * The details of the workgroup.
-   */
   workgroups?: DescribeWorkgroupsResponseBodyWorkgroups;
   static names(): { [key: string]: string } {
     return {

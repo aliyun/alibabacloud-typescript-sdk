@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkgroupRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the workgroup. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag key of the workgroup. The tag key can be up to 128 characters in length. If you specify this parameter, it cannot be an empty string. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * TestKey
@@ -13,7 +13,7 @@ export class CreateWorkgroupRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the workgroup. The tag value can be up to 128 characters in length, cannot be an empty string, and cannot contain `http://` or `https://`.
+   * The tag value of the workgroup. The tag value can be up to 128 characters in length. If you specify this parameter, it can be an empty string but cannot contain `http://` or `https://`.
    * 
    * @example
    * TestValue
@@ -45,7 +45,7 @@ export class CreateWorkgroupRequestTag extends $dara.Model {
 export class CreateWorkgroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * Ensures the idempotence of the request. You can generate a value of up to 64 ASCII characters on the client and assign the value to ClientToken to ensure the idempotence of retried requests. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -63,8 +63,8 @@ export class CreateWorkgroupRequest extends $dara.Model {
    * @remarks
    * The name of the workgroup. The name must meet the following requirements:
    * 
-   * *   The name must be unique.
-   * *   The name must be 2 to 64 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain digits, colons (:), periods (.), underscores (_), and hyphens (-).
+   * - The workgroup name must be unique.
+   * - The name must be 2 to 64 characters in length, and can contain letters, digits, half-width colons (:), periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with `http://` or `https://`.
    * 
    * @example
    * testWorkgroupName
@@ -74,7 +74,7 @@ export class CreateWorkgroupRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The tags of the reserved instance. You can specify up to 20 tags. If you specify multiple tags, the tag keys cannot be duplicated.
+   * The tags. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
    */
   tag?: CreateWorkgroupRequestTag[];
   static names(): { [key: string]: string } {

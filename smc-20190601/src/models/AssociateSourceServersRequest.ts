@@ -7,19 +7,19 @@ export class AssociateSourceServersRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The ID of the migration source. A workgroup can be associated with a maximum of 50 migration sources.
+   * The migration source ID. A workgroup can be associated with up to 50 migration sources.
    * 
    * This parameter is required.
    */
   sourceId?: string[];
   /**
    * @remarks
-   * The ID of the workgroup.
+   * The workgroup ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * w-***
+   * w-bp10geepnj916e3d****
    */
   workgroupId?: string;
   static names(): { [key: string]: string } {

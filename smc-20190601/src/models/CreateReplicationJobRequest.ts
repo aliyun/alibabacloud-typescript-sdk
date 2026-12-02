@@ -5,12 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReplicationJobRequestDataDiskPart extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable block replication for partition N in the destination data disk. Valid values:
+   * Specifies whether to enable block replication for partition N on data cloud disk N. Valid values:
+   * - true
+   * - false
    * 
-   * *   true
-   * *   false
-   * 
-   * Default value: true
+   * Default value: true.
    * 
    * @example
    * true
@@ -18,9 +17,8 @@ export class CreateReplicationJobRequestDataDiskPart extends $dara.Model {
   block?: boolean;
   /**
    * @remarks
-   * The device ID of partition N in the destination data disk. The partitions in the destination data disk are arranged in the same sequential order as those in the source data disk.
-   * 
-   * >  You must set both the DataDisk.N.Part.N.Device and `DataDisk.N.Part.N.SizeBytes` parameters or leave both parameters empty.
+   * The device identifier of partition N on destination data cloud disk N. For the actual value of N, refer to the partition device identifier of the migration source.
+   * > When DataDisk.N.Part.N.SizeBytes is not empty, this parameter cannot be empty.
    * 
    * @example
    * 0_1
@@ -28,13 +26,9 @@ export class CreateReplicationJobRequestDataDiskPart extends $dara.Model {
   device?: string;
   /**
    * @remarks
-   * The size of partition N in the destination data disk. Unit: bytes. The default value is equal to the corresponding partition size of the source data disk.
-   * 
-   * > 
-   * 
-   * *   The total size of all partitions in a destination data disk cannot exceed the size of the destination data disk.
-   * 
-   * *   You must set both the `DataDisk.N.Part.N.Device` and DataDisk.N.Part.N.SizeBytes parameters or leave both parameters empty.
+   * The size of partition N on destination data cloud disk N. Unit: bytes. Default value: the size of the source data cloud disk partition.
+   * > - The size of a partition cannot exceed the size of the data cloud disk, and the sum of the sizes of all partitions on the same data cloud disk cannot exceed the size of the data cloud disk.
+   * - When DataDisk.N.Part.N.Device is not empty, this parameter cannot be empty.
    * 
    * @example
    * 254803968
@@ -68,9 +62,9 @@ export class CreateReplicationJobRequestDataDiskPart extends $dara.Model {
 export class CreateReplicationJobRequestDataDisk extends $dara.Model {
   /**
    * @remarks
-   * The index of data disk N on the destination ECS instance. Data disks on a destination ECS instance are arranged in a sequential order that starts from 1. Valid values: 1 to 16.
+   * The sequence number of the data cloud disk of the target ECS server. The initial value is 1. Valid values: 1 to 16.
    * 
-   * >  To create a destination data disk for a source server, make sure that the source server has data disks.
+   * > You can only create target data cloud disks for the data cloud disks that exist on the migration source.
    * 
    * @example
    * 1
@@ -78,14 +72,13 @@ export class CreateReplicationJobRequestDataDisk extends $dara.Model {
   index?: number;
   /**
    * @remarks
-   * The data disk partitions.
+   * The list of partitions.
    */
   part?: CreateReplicationJobRequestDataDiskPart[];
   /**
    * @remarks
-   * The size of the data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.
-   * 
-   * >  The size of a destination data disk must be larger than the size of data in the source data disk. For example, if the size of the source data disk is 500 GiB and the used space is 100 GiB, you must set this parameter to a value greater than 100.
+   * The size of the data cloud disk of the target ECS server. Unit: GiB. Valid values: 20 to 32768.
+   * > The value of this parameter must be greater than the actual used space of the data cloud disk on the migration source. For example, if the size of the source data cloud disk is 500 GiB and the actual used space is 100 GiB, the value of this parameter must be greater than 100 GiB.
    * 
    * @example
    * 100
@@ -122,10 +115,10 @@ export class CreateReplicationJobRequestDataDisk extends $dara.Model {
 export class CreateReplicationJobRequestDisksDataPart extends $dara.Model {
   /**
    * @remarks
-   * Whether block replication is enabled for the data disk partition. Valid values:
+   * Specifies whether to enable block replication for the data cloud disk partition. Valid values:
    * 
-   * *   true: Block replication is enabled for the data disk partition.
-   * *   false: Block replication is disabled for the data disk partition.
+   * - true: enables block replication for the data cloud disk partition.
+   * - false: disables block replication for the data cloud disk partition.
    * 
    * @example
    * true
@@ -133,7 +126,7 @@ export class CreateReplicationJobRequestDisksDataPart extends $dara.Model {
   block?: boolean;
   /**
    * @remarks
-   * The path of the data disk partition.
+   * The path of the data cloud disk partition.
    * 
    * @example
    * /home/date
@@ -141,7 +134,7 @@ export class CreateReplicationJobRequestDisksDataPart extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The size of the data disk partition. Unit: bytes.
+   * The size of the data cloud disk partition. Unit: bytes.
    * 
    * @example
    * 21474836480
@@ -175,7 +168,7 @@ export class CreateReplicationJobRequestDisksDataPart extends $dara.Model {
 export class CreateReplicationJobRequestDisksData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data disk.
+   * The ID of the data cloud disk.
    * 
    * @example
    * d-2ze8hyowhdgd6ou2m5z6
@@ -183,20 +176,21 @@ export class CreateReplicationJobRequestDisksData extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * Specifies whether the data disk uses LVM. Valid values:
+   * Specifies whether to use LVM for the data cloud disk. Valid values:
    * 
-   * *   true: Use LVM.
-   * *   false: Not use LVM.
+   * - true: uses LVM.
+   * 
+   * - false: does not use LVM.
    */
   LVM?: boolean;
   /**
    * @remarks
-   * The information about the data disk partition.
+   * The partition information of the data cloud disk.
    */
   part?: CreateReplicationJobRequestDisksDataPart[];
   /**
    * @remarks
-   * The size of the data disk of the migration source. Unit: GiB.
+   * The size of the data cloud disk on the migration source. Unit: GiB.
    * 
    * @example
    * 80
@@ -235,7 +229,7 @@ export class CreateReplicationJobRequestDisksData extends $dara.Model {
 export class CreateReplicationJobRequestDisksSystemPart extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether block replication is enabled for the system disk partition.
+   * Specifies whether to enable block replication for the system cloud disk partition.
    * 
    * @example
    * true
@@ -243,7 +237,7 @@ export class CreateReplicationJobRequestDisksSystemPart extends $dara.Model {
   block?: boolean;
   /**
    * @remarks
-   * The path of the system disk partition.
+   * The path of the system cloud disk partition.
    * 
    * @example
    * /boot
@@ -251,7 +245,7 @@ export class CreateReplicationJobRequestDisksSystemPart extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The size of the system disk partition. Unit: bytes.
+   * The size of the system cloud disk partition. Unit: bytes.
    * 
    * @example
    * 254803968
@@ -285,20 +279,21 @@ export class CreateReplicationJobRequestDisksSystemPart extends $dara.Model {
 export class CreateReplicationJobRequestDisksSystem extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to use LVM. Valid values:
+   * Specifies whether to use Logical Volume Manager (LVM). Valid values:
    * 
-   * *   true: Use LVM.
-   * *   false: Not use LVM.
+   * - true: uses LVM.
    * 
-   * LVM is not supported:
+   * - false: does not use LVM.
    * 
-   * *   If your source server runs Windows, LVM is not supported.
-   * *   The system disk does not have a boot partition, and LVM is not supported.
+   * LVM is not supported in the following scenarios:
+   *   - The migration source runs a Windows operating system.
+   *   - The system cloud disk does not have a boot partition.
    * 
-   * After LVM is enabled, this feature does not take effect in the following scenarios:
+   * If LVM is enabled, this feature does not take effect in the following scenarios:
    * 
-   * *   LVM2 is not supported on your source server and the software package is not installed.
-   * *   Your source server runs Debian with a kernel version of 3.x or earlier and XFS file systems are mounted.
+   *   - The migration source does not support lvm2 or the lvm2 package is not installed.
+   * 
+   *   - The migration source runs a Debian operating system with a kernel version of 3.x or earlier, and a disk mounted with the XFS file system.
    * 
    * @example
    * true
@@ -306,14 +301,14 @@ export class CreateReplicationJobRequestDisksSystem extends $dara.Model {
   LVM?: boolean;
   /**
    * @remarks
-   * The information about the system disk partition.
+   * The partition information of the system cloud disk.
    */
   part?: CreateReplicationJobRequestDisksSystemPart[];
   /**
    * @remarks
-   * The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.
+   * The size of the system cloud disk on the migration source. Unit: GiB. Valid values: 20 to 32768.
    * 
-   * >  The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
+   * > The value of this parameter must be greater than the actual used space of the system cloud disk on the source server. For example, if the size of the source system cloud disk is 500 GiB and the actual used space is 100 GiB, the value of this parameter must be greater than 100 GiB.
    * 
    * @example
    * 100
@@ -350,12 +345,12 @@ export class CreateReplicationJobRequestDisksSystem extends $dara.Model {
 export class CreateReplicationJobRequestDisks extends $dara.Model {
   /**
    * @remarks
-   * The information about the data disk partition.
+   * The partition information of the data cloud disk.
    */
   data?: CreateReplicationJobRequestDisksData[];
   /**
    * @remarks
-   * The information about the system disk.
+   * The system cloud disk information.
    */
   system?: CreateReplicationJobRequestDisksSystem;
   static names(): { [key: string]: string } {
@@ -390,12 +385,11 @@ export class CreateReplicationJobRequestDisks extends $dara.Model {
 export class CreateReplicationJobRequestSystemDiskPart extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable block replication for partition N in the destination system disk. Valid values:
+   * Specifies whether to enable block replication for system cloud disk partition N. Valid values:
+   * - true
+   * - false
    * 
-   * *   true
-   * *   false
-   * 
-   * Default value: true
+   * Default value: true.
    * 
    * @example
    * true
@@ -403,9 +397,8 @@ export class CreateReplicationJobRequestSystemDiskPart extends $dara.Model {
   block?: boolean;
   /**
    * @remarks
-   * The ID of partition N in the destination system disk. The partitions in the destination system disk are arranged in the same sequential order as those in the source system disk.
-   * 
-   * >  You must set both the SystemDiskPart.N.Device and `SystemDiskPart.N.SizeBytes` parameters or leave both parameters empty.
+   * The device identifier of destination system cloud disk partition N. For the actual value of N, refer to the partition device identifier of the migration source.
+   * > When SystemDiskPart.N.SizeBytes is not empty, this parameter cannot be empty.
    * 
    * @example
    * 0_1
@@ -413,13 +406,9 @@ export class CreateReplicationJobRequestSystemDiskPart extends $dara.Model {
   device?: string;
   /**
    * @remarks
-   * The size of the partition N in the destination system disk. Unit: bytes. The default value is equal to the partition size of the source system disk.
-   * 
-   * > 
-   * 
-   * *   The total size of all partitions in the destination system disk cannot exceed the size of the destination system disk.
-   * 
-   * *   You must set both the `SystemDiskPart.N.Device` and SystemDiskPart.N.SizeBytes parameters or leave both parameters empty.
+   * The size of system cloud disk partition N. Unit: bytes. Default value: the size of the source system cloud disk partition.
+   * > - The size of a partition cannot exceed the size of the system cloud disk, and the sum of the sizes of all partitions on the system cloud disk cannot exceed the size of the system cloud disk.
+   * - When SystemDiskPart.N.Device is not empty, this parameter cannot be empty.
    * 
    * @example
    * 254803968
@@ -453,9 +442,9 @@ export class CreateReplicationJobRequestSystemDiskPart extends $dara.Model {
 export class CreateReplicationJobRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag for the migration job. Valid values of N: 1 to 20.
+   * The tag key of the migration task. Valid values of N: 1 to 20.
    * 
-   * The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+   * Once specified, this value cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
    * 
    * @example
    * TestKey
@@ -463,9 +452,9 @@ export class CreateReplicationJobRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag for the migration job. Valid values of N: 1 to 20.
+   * The tag value of the migration task. Valid values of N: 1 to 20.
    * 
-   * The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+   * Once specified, this value can be an empty string. It can be up to 128 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
    * 
    * @example
    * TestValue
@@ -497,7 +486,7 @@ export class CreateReplicationJobRequestTag extends $dara.Model {
 export class CreateReplicationJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * Ensures the idempotence of the request. You can generate a parameter value of up to 64 ASCII characters from the client and assign the value to ClientToken to ensure the idempotence of retried requests. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -505,7 +494,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The namespace of the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+   * The namespace of Docker. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
    * 
    * @example
    * testNamespace
@@ -513,7 +502,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   containerNamespace?: string;
   /**
    * @remarks
-   * The repository that stores the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+   * The image repository of Docker. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
    * 
    * @example
    * testRepository
@@ -521,7 +510,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   containerRepository?: string;
   /**
    * @remarks
-   * The tag of the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+   * The image tag of Docker. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
    * 
    * @example
    * CentOS:v1
@@ -529,14 +518,14 @@ export class CreateReplicationJobRequest extends $dara.Model {
   containerTag?: string;
   /**
    * @remarks
-   * The data disks.
+   * The list of data cloud disk information.
    */
   dataDisk?: CreateReplicationJobRequestDataDisk[];
   /**
    * @remarks
-   * The description of the migration job.
+   * The description of the migration task.
    * 
-   * The description must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). The description must start with a letter, but cannot start with `http://` or `https://`.
+   * The description must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
    * @example
    * This_is_a_migration_task
@@ -544,16 +533,16 @@ export class CreateReplicationJobRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The information about the disk.
+   * The disk information.
    */
   disks?: CreateReplicationJobRequestDisks;
   /**
    * @remarks
-   * The interval at which SMC synchronizes incremental data to Alibaba Cloud. Unit: hour. Valid values: 1 to 168.
+   * The time interval at which the incremental migration task runs. Unit: hours. Valid values: 1 to 168.
    * 
-   * This parameter is required if you set the `RunOnce` parameter to false.
+   * This parameter is required when the RunOnce parameter is set to false.
    * 
-   * By default, this parameter is empty.
+   * Default value: none.
    * 
    * @example
    * 12
@@ -561,12 +550,12 @@ export class CreateReplicationJobRequest extends $dara.Model {
   frequency?: number;
   /**
    * @remarks
-   * The name of the destination image. The name must meet the following requirements:
+   * The name of the destination Alibaba Cloud image delivered by the migration task. The name of the destination image must meet the following requirements:
    * 
-   * *   The name must be unique within an Alibaba Cloud region.
-   * *   The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). The name must start with a letter, but cannot start with `http://` or `https://`.
+   * - The image name must be unique within the same Alibaba Cloud region.
+   * - The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
-   * >  If you specify an image name that already exists in the destination region, the migration job ID is appended to the image name as a suffix. Example: ImageName_j-2zexxxxxxxxxxxxx.
+   * > During the execution of the migration task, if an image with the same name already exists in the current region, the system automatically appends the migration task ID (JobId) to the image name as a suffix. Example: ImageName_j-2zexxxxxxxxxxxxx.
    * 
    * @example
    * testAliCloudImageName
@@ -574,7 +563,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The ID of the destination ECS instance.
+   * The ID of the target instance.
    * 
    * @example
    * i-bp1f1dvfto1sigz5****
@@ -582,7 +571,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the Resource Access Management (RAM) role that is assigned to the instance.
+   * The name of the instance RAM role.
    * 
    * @example
    * SMCAdmin
@@ -590,12 +579,12 @@ export class CreateReplicationJobRequest extends $dara.Model {
   instanceRamRole?: string;
   /**
    * @remarks
-   * The type of the intermediate instance.
+   * The instance type of the intermediate instance.
    * 
-   * You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the ECS instance types.
+   * You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the instance types provided by ECS servers.
    * 
-   * *   If you specify this parameter, SMC creates an intermediate instance of the specified instance type. If the specified instance type is unavailable, you cannot create the migration job.
-   * *   If you do not specify this parameter, SMC selects an available instance type in a specific order to create an intermediate instance. For more information, see [SMC FAQ](https://help.aliyun.com/document_detail/121707.html).
+   * - If you specify this parameter, the system uses this instance type to create the intermediate instance. If the inventory of this instance type is insufficient, the creation of the migration task fails.
+   * - If you do not specify this parameter, the system selects an instance type in a specific order to create the intermediate instance by default. For more information, see [What are the instance types of intermediate instances?](https://help.aliyun.com/document_detail/121707.html) in the SMC FAQ.
    * 
    * @example
    * ecs.c6.large
@@ -603,12 +592,13 @@ export class CreateReplicationJobRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The type of the migration job. Valid values:
+   * The type of the migration task. Valid values:
    * 
-   * *   0: server migration.
-   * *   1: operating system migration.
-   * *   2: cross-zone migration.
-   * *   3: agentless migration for a VMware VM.
+   * - 0: server migration.
+   * - 1: operating system migration.
+   * - 2: cross-zone migration.
+   * - 3: VMware agentless migration.
+   * - 8: scale-in migration.
    * 
    * @example
    * 0
@@ -616,7 +606,15 @@ export class CreateReplicationJobRequest extends $dara.Model {
   jobType?: number;
   /**
    * @remarks
-   * The ID of the launch template.
+   * The launch parameters. This parameter is required when TargetType is set to NewInstance.
+   * 
+   * @example
+   * Sample parameter configuration: {     "regionId": "cn-hangzhou",     "zoneId": "cn-hangzhou-i",     "instanceType": "ecs.c5.large",     "diskCategory": "cloud_essd",     "diskPerformanceLevel": "PL0",     "diskEncrypted": true,     "vpcId": "vpc-xxx",     "vSwitchId": "vsw-xxx",     "securityGroupId": "sg-xxx",     "internetMaxBandwidthOut": 10,     "ipStrategy":"auto",     "autoStart": true }
+   */
+  launchParameters?: string;
+  /**
+   * @remarks
+   * The ID of the instance launch template.
    * 
    * @example
    * lt-bp16jovvln1cgaaq****
@@ -624,7 +622,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   launchTemplateId?: string;
   /**
    * @remarks
-   * The version number of the launch template.
+   * The version of the instance launch template.
    * 
    * @example
    * 1
@@ -634,8 +632,8 @@ export class CreateReplicationJobRequest extends $dara.Model {
    * @remarks
    * The license type. Valid values:
    * 
-   * *   An empty value specifies no license.
-   * *   A value of BYOL specifies Bring Your Own License (BYOL).
+   * - Empty value: no license.
+   * - BYOL: Bring Your Own License.
    * 
    * For more information, see [SMC FAQ](https://help.aliyun.com/document_detail/121707.html).
    * 
@@ -645,11 +643,11 @@ export class CreateReplicationJobRequest extends $dara.Model {
   licenseType?: string;
   /**
    * @remarks
-   * The maximum number of images retained for the incremental migration job. Valid values: 1 to 10.
+   * The maximum number of images retained by default for the incremental migration task. Valid values: 1 to 10.
    * 
-   * This parameter is required if you set the `RunOnce` parameter to false.
+   * This parameter is required when the RunOnce parameter is set to false.
    * 
-   * By default, this parameter is empty.
+   * Default value: none.
    * 
    * @example
    * 10
@@ -657,10 +655,10 @@ export class CreateReplicationJobRequest extends $dara.Model {
   maxNumberOfImageToKeep?: number;
   /**
    * @remarks
-   * The name of the migration job. The name must meet the following requirements:
+   * The name of the migration task. The name must meet the following requirements:
    * 
-   * *   The name must be unique.
-   * *   The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). The name must start with a letter, but cannot start with `http://` or `https://`.
+   * - The task name must be unique.
+   * - The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
    * @example
    * testMigrationTaskName
@@ -670,10 +668,10 @@ export class CreateReplicationJobRequest extends $dara.Model {
    * @remarks
    * The network mode for data transmission. Valid values:
    * 
-   * *   0: Data is transmitted over the Internet. Make sure that the source server can access the Internet.
-   * *   2: Data is transmitted over a VPC. If you specify this value, you must specify the VSwitchId parameter. You do not need to specify the VpcId parameter because the value of the VpcId parameter can be retrieved based on the value of the VSwitchId parameter.
+   * - 0: Internet transmission mode. In this mode, your source server must be able to access the Internet, and the migration data is transmitted over the Internet.
+   * - 2: Internal network transmission mode. If you select this mode, you must set the VSwitchId parameter. The VpcId parameter is optional because the service can query it internally through an API operation.
    * 
-   * Default value: 0
+   * Default value: 0.
    * 
    * @example
    * 0
@@ -682,9 +680,9 @@ export class CreateReplicationJobRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud region to which you want to migrate the source server.
+   * The ID of the destination Alibaba Cloud region to which the migration source is migrated.
    * 
-   * For example, if you want to migrate the source server to the China (Hangzhou) region, set this parameter to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest regions.
+   * For example, if you want to migrate the source server to Hangzhou, the corresponding Alibaba Cloud region ID is `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest list of Alibaba Cloud regions.
    * 
    * This parameter is required.
    * 
@@ -694,15 +692,14 @@ export class CreateReplicationJobRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The parameters of the replication driver. The parameters must be specified as key-value pairs in the JSON format. The keys are fixed for each type of replication driver. The JSON string can be up to 2,048 characters in length.
+   * The parameter information of the replication driver. The parameter information is in the JSON format and consists of fixed key-value pairs. Maximum length: 2,048 characters.
    * 
-   * A replication driver is a tool that is used to migrate a source server to an intermediate instance. The parameters vary based on the replication driver type. If you use a Server Migration Tool (SMT) driver, you can specify the following parameters:
+   * A replication driver is a tool used to replicate data from the source server to the intermediate instance. Different replication drivers may support different parameters. The SMT replication driver currently supports the following parameters:
+   * - bandwidth_limit: the bandwidth limit for the transmission speed.
+   * - compress_level: the compression ratio for the transmission.
+   * - checksum: specifies whether to enable checksum verification.
    * 
-   * *   bandwidth_limit: the maximum bandwidth for data transmission.
-   * *   compress_level: the compression ratio of data to be transmitted.
-   * *   checksum: specifies whether to enable checksum verification.
-   * 
-   * For more information about replication drivers, see the response parameter `SourceServers.ReplicationDriver` of the [DescribeSourceServers](https://help.aliyun.com/document_detail/121818.html) operation.
+   * For the valid values of the replication driver, see the SourceServers.ReplicationDriver response parameter in [DescribeSourceServers](https://help.aliyun.com/document_detail/121818.html).
    * 
    * @example
    * {"bandwidth_limit":0,"compress_level":1,"checksum":true}
@@ -719,12 +716,13 @@ export class CreateReplicationJobRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * Specifies whether to disable incremental migration for the source server. Valid values:
+   * Specifies whether to create a one-time migration task or an incremental migration task. Valid values:
    * 
-   * *   true: creates a migration job that runs only once. This is the default value. Incremental data of the source server is not synchronized.
-   * *   false: creates an incremental migration job. In this case, you must specify the `Frequency` parameter. SMC synchronizes incremental data of the source server to Alibaba Cloud at the specified frequency. You can use an incremental migration job to synchronize incremental data from the source server to Alibaba Cloud without the need to interrupt your business. A full data image is generated for the source server when the job is running.
+   * - true: one-time migration task. After the task is created, it is executed only once. This is the default value.
    * 
-   * >  You can specify this parameter only when you create a migration job. The parameter value cannot be changed after the migration job is created.
+   * - false: incremental migration task. After the task is created, it is automatically executed on a periodic basis based on the value of the Frequency parameter. You can use an incremental migration task to synchronize incremental data from the source server to Alibaba Cloud without interrupting your business, and generate a full data image of the source server at the time the task runs.
+   * 
+   * > You can specify this parameter only when you create a migration task. After the parameter is specified, it cannot be changed.
    * 
    * @example
    * true
@@ -732,12 +730,12 @@ export class CreateReplicationJobRequest extends $dara.Model {
   runOnce?: boolean;
   /**
    * @remarks
-   * The time when you want to run the migration job. The time must meet the following requirements:
+   * The execution time of the migration task. The value of this parameter must meet the following requirements:
    * 
-   * *   The time must be specified in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. For example, 2018-01-01T12:00:00Z specifies 20:00:00 on January 1, 2018 (UTC+8).
-   * *   The value must be within 30 days after the current time.
+   * - The time must follow the ISO 8601 standard and use the UTC+0 time zone. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-01-01T12:00:00Z specifies 20:00:00 on January 1, 2018 (UTC+8).
+   * - The time must be later than the current time and within 30 days.
    * 
-   * >  If you do not specify this parameter, you must manually start the migration job after the job is created. You can call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the migration job.
+   * > If this parameter is left empty, SMC does not start the migration task. You must call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the task.
    * 
    * @example
    * 2019-06-04T13:35:00Z
@@ -745,7 +743,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   scheduledStartTime?: string;
   /**
    * @remarks
-   * The ID of the source server.
+   * The ID of the migration source.
    * 
    * This parameter is required.
    * 
@@ -755,14 +753,14 @@ export class CreateReplicationJobRequest extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The information about system disk partitions.
+   * The partition information of the system cloud disk.
    */
   systemDiskPart?: CreateReplicationJobRequestSystemDiskPart[];
   /**
    * @remarks
-   * The system disk size of the destination ECS instance. Unit: GiB. Valid values: 20 to 2048.
+   * The size of the system cloud disk of the target ECS server. Unit: GiB. Valid values: 20 to 2048.
    * 
-   * >  The value must be greater than the used space of the system disk on the source server. For example, if the total size of the source disk is 500 GiB and the used space is 100 GiB, the value of this parameter must be greater than 100 GiB.
+   * > The value of this parameter must be greater than the actual used space of the system cloud disk on the migration source. For example, if the size of the source system cloud disk is 500 GiB and the actual used space is 100 GiB, the value of this parameter must be greater than 100 GiB.
    * 
    * @example
    * 80
@@ -770,16 +768,15 @@ export class CreateReplicationJobRequest extends $dara.Model {
   systemDiskSize?: number;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: CreateReplicationJobRequestTag[];
   /**
    * @remarks
-   * The type of destination to which you want to migrate the source server. Valid values:
-   * 
-   * *   Image: After the migration job is complete, SMC generates an Elastic Compute Service (ECS) image for the source server.
-   * *   ContainerImage: After the migration job is complete, SMC generates a Docker container image for the source server.
-   * *   TargetInstance: After the migration job is completed, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the `InstanceId` parameter.
+   * The type of the migration target delivered by the migration task. Valid values:
+   * - Image: After the migration succeeds, Server Migration Center (SMC) generates an Alibaba Cloud image for your migration source.
+   * - ContainerImage: After the migration succeeds, SMC generates a Docker container image for your migration source.
+   * - TargetInstance: After the migration succeeds, SMC migrates your migration source directly to the target instance. When you specify the value for this parameter, you must also specify the InstanceId parameter.
    * 
    * @example
    * Image
@@ -789,7 +786,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
    * @remarks
    * The ID of the vSwitch in the specified VPC.
    * 
-   * You must set this parameter if you use a VPC to migrate data.
+   * This parameter is required when you migrate data over a VPC internal network.
    * 
    * @example
    * vsw-bp1ddbrxdlrcbim46****
@@ -797,13 +794,13 @@ export class CreateReplicationJobRequest extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The time when the migration job expires. You can schedule the migration job to expire 7 to 90 days after the job is created.
+   * The expiration time of the migration task. Valid values: 7 days to 90 days after the migration task is created.
    * 
-   * *   The time must be specified in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. For example, 2018-01-01T12:00:00Z specifies 20:00:00 on January 1, 2018 (UTC+8).
-   * *   If you do not specify this parameter, the migration job does not expire.
-   * *   After a migration job expires, the job state changes to Expired. SMC retains the migration job for seven days after the job expires. After the job is retained for seven days, SMC deletes the migration job.
+   * - The expiration time must follow the ISO 8601 standard and use the UTC+0 time zone. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-01-01T12:00:00Z specifies 20:00:00 on January 1, 2018 (UTC+8).
+   * - If the expiration time is left empty, the task is valid indefinitely.
+   * - After a task expires, it is marked as Expired and retained for 7 days. The system automatically cleans up the task after 7 days.
    * 
-   * By default, a migration job is valid for 30 days after it is created.
+   * Default value: 30 days after the migration task is created. This indicates that the default validity period of the migration task is 30 days after creation.
    * 
    * @example
    * 2019-06-04T13:35:00Z
@@ -811,7 +808,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
   validTime?: string;
   /**
    * @remarks
-   * The ID of a VPC for which you have configured an Express Connect circuit or a VPN gateway.
+   * The ID of the virtual private cloud (VPC) that is configured with Express Connect or a VPN gateway.
    * 
    * @example
    * vpc-bp1vwnn14rqpyiczj****
@@ -832,6 +829,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
       instanceRamRole: 'InstanceRamRole',
       instanceType: 'InstanceType',
       jobType: 'JobType',
+      launchParameters: 'LaunchParameters',
       launchTemplateId: 'LaunchTemplateId',
       launchTemplateVersion: 'LaunchTemplateVersion',
       licenseType: 'LicenseType',
@@ -871,6 +869,7 @@ export class CreateReplicationJobRequest extends $dara.Model {
       instanceRamRole: 'string',
       instanceType: 'string',
       jobType: 'number',
+      launchParameters: 'string',
       launchTemplateId: 'string',
       launchTemplateVersion: 'string',
       licenseType: 'string',

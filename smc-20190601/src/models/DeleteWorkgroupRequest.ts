@@ -12,7 +12,7 @@ export class DeleteWorkgroupRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * w-***
+   * w-bp10geepnj916e3d****
    */
   workgroupId?: string;
   static names(): { [key: string]: string } {

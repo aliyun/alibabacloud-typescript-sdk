@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCrossZoneMigrationJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the migration job.
+   * The migration job ID.
    * 
    * @example
    * j-bp17bclvg344jlyt****

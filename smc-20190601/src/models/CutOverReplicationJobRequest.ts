@@ -17,10 +17,11 @@ export class CutOverReplicationJobRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * Specifies whether to migrate full data for the last time. Valid Values:
+   * Specifies whether to perform a final full data migration. Valid values:
    * 
-   * *   true: migrates full data for the last time.
-   * *   false: does not migrate full data for the last time.
+   * - true: Performs a final full data migration.
+   * 
+   * - false: Does not perform a final full data migration.
    * 
    * Default value: false.
    * 

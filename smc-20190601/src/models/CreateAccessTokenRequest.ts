@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAccessTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of times that the activation code can be used to import the information of migration sources. Valid values: 1 to 1000.
+   * The maximum number of times that the activation code can be used to register migration sources. Valid values: 1 to 1000.
    * 
    * Default value: 100.
    * 
@@ -18,12 +18,12 @@ export class CreateAccessTokenRequest extends $dara.Model {
    * The description of the activation code.
    * 
    * @example
-   * The description of the activation code.
+   * 这是导入迁移源激活码
    */
   description?: string;
   /**
    * @remarks
-   * The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+   * The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http\:// or https\://. The name can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
    * @example
    * test_name
@@ -33,7 +33,7 @@ export class CreateAccessTokenRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The validity period of the activation code. The activation code can no longer be used to import the information of migration sources after the code expires. Unit: day. Valid values: 1 to 90.
+   * The validity period of the activation code, in days. The activation code cannot be used to register new instances after it expires. Valid values: 1 to 90.
    * 
    * Default value: 30.
    * 

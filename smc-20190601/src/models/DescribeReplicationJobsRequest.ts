@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeReplicationJobsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.
+   * The key of the tag that is added to an SMC resource. Valid values of N: 1 to 20.
    * 
-   * The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.
+   * The tag key can be an empty string. The tag key can be up to 64 characters in length and cannot contain http:// or https://.
    * 
    * @example
    * TestKey
@@ -15,9 +15,9 @@ export class DescribeReplicationJobsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.
+   * The value of the tag that is added to an SMC resource. Valid values of N: 1 to 20.
    * 
-   * The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
+   * The tag value can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.
    * 
    * @example
    * TestValue
@@ -49,12 +49,12 @@ export class DescribeReplicationJobsRequestTag extends $dara.Model {
 export class DescribeReplicationJobsRequest extends $dara.Model {
   /**
    * @remarks
-   * The business status of the migration job. Valid values:
+   * The business status of the migration task. Valid values:
    * 
-   * *   Preparing: The migration is being prepared.
-   * *   Syncing: Data is being synchronized.
-   * *   Processing: The migration is in progress.
-   * *   Cleaning: Intermediate resources are being released.
+   * - Preparing: Preparing.
+   * - Syncing: Synchronizing.
+   * - Processing: Processing.
+   * - Cleaning: Cleaning.
    * 
    * @example
    * Preparing
@@ -62,25 +62,25 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The IDs of the destination Elastic Compute Service (ECS) instances.
+   * The instance IDs.
    */
   instanceId?: string[];
   /**
    * @remarks
-   * The IDs of the migration jobs. You can specify a maximum of 50 IDs.
+   * The IDs of the migration tasks. Maximum value of N: 50.
    * 
    * @example
-   * j-bp19vlwm0tyigbmj****
+   * ["j-bp19vlwm0tyigbmj****"]
    */
   jobId?: string[];
   /**
    * @remarks
-   * The type of the migration job. Valid values:
+   * The type of the migration task. Valid values:
    * 
-   * *   0: server migration.
-   * *   1: operating system migration.
-   * *   2: cross-zone migration.
-   * *   3: agentless migration for a VMware VM.
+   * - 0: Server migration.
+   * - 1: Operating system migration.
+   * - 2: Cross-zone migration.
+   * - 3: VMware agentless migration.
    * 
    * @example
    * 0
@@ -88,7 +88,7 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   jobType?: number;
   /**
    * @remarks
-   * The name of the migration job.
+   * The name of the migration task.
    * 
    * @example
    * testMigrationTaskName
@@ -97,7 +97,7 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Minimum value: 1.
+   * The page number of the migration task list in the returned result. Pages start from 1.
    * 
    * Default value: 1.
    * 
@@ -107,7 +107,7 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 50.
+   * The paging settings for the number of entries per page in a paged query. Maximum value: 50.
    * 
    * Default value: 10.
    * 
@@ -117,9 +117,9 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud region to which you want to migrate the source server.
+   * The ID of the destination Alibaba Cloud region to which the migration source is migrated.
    * 
-   * For example, if you want to migrate a source server to the China (Hangzhou) region, set this parameter to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest regions.
+   * For example, if you want to migrate a source server to the China (Hangzhou) region, set RegionId to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * @example
    * cn-hangzhou
@@ -136,24 +136,24 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The IDs of the source servers. You can specify a maximum of 50 IDs.
+   * The IDs of the migration sources. Maximum value of N: 50.
    * 
    * @example
-   * s-bp1e2fsl57knvuug****
+   * ["s-bp1e2fsl57knvuug****"]
    */
   sourceId?: string[];
   /**
    * @remarks
-   * The status of the migration job. Valid values:
+   * The main status of the migration task. Valid values:
    * 
-   * *   Ready: The migration job is not started.
-   * *   Running: The migration job is running.
-   * *   Stopped: The migration job is paused.
-   * *   InError: An error occurs in the migration job.
-   * *   Finished: The migration job is complete.
-   * *   Waiting: The migration job is waiting to run.
-   * *   Expired: The migration job has expired.
-   * *   Deleting: The migration job is being deleted.
+   * - Ready: Not started.
+   * - Running: Running.
+   * - Stopped: Paused.
+   * - InError: Error.
+   * - Finished: Completed.
+   * - Waiting: Waiting.
+   * - Expired: Expired.
+   * - Deleting: Deleting.
    * 
    * @example
    * Ready
@@ -161,7 +161,7 @@ export class DescribeReplicationJobsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The information about tags that are attached to the SMC resource.
+   * The tags that are added to Server Migration Center (SMC) resources.
    */
   tag?: DescribeReplicationJobsRequestTag[];
   static names(): { [key: string]: string } {

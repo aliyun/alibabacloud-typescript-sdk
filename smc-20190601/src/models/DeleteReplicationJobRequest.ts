@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteReplicationJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The migration job ID.
+   * The ID of the migration task.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAccessTokensRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about activation codes.
+   * The collection of activation code information.
    */
   accessTokenId?: string[];
   /**
@@ -22,9 +22,10 @@ export class ListAccessTokensRequest extends $dara.Model {
    * @remarks
    * The status of the activation code. Valid values:
    * 
-   * *   activated
-   * *   unactivated
-   * *   expired
+   * - activated: Activated.
+   * 
+   * - unactivated: Unactivated.
+   * - expired: Expired.
    * 
    * @example
    * activated

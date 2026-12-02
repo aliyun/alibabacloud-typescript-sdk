@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to remove all tags that are added to the specified SMC resource. This parameter is valid only if you do not set `TagKey.N`. Valid values:
+   * Specifies whether to delete all tags attached to the SMC resources. This parameter takes effect only when `TagKey.N` is not specified in the request. Valid values:
    * 
-   * *   true: removes all tags that are added to the specified SMC resource. If no tags are added to the specified SMC resource, no operation is performed.
-   * *   false: does not remove tags that are added to the specified SMC resource.
+   * - true: Deletes all tags attached to the specified SMC resources. If no tags are attached to the specified SMC resources, no action is performed.
+   * - false: Does not delete any tags attached to the specified SMC resources.
    * 
    * Default value: false.
    * 
@@ -19,7 +19,7 @@ export class UntagResourcesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.
+   * The IDs of the SMC resources. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.
    * 
    * This parameter is required.
    * 
@@ -30,10 +30,11 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The type of the SMC resource. Valid values:
+   * The SMC resource type. Valid values:
    * 
-   * *   sourceserver: migration source.
-   * *   replicationjob: migration job.
+   * - sourceserver: migration source
+   * 
+   * - replicationjob: migration task
    * 
    * This parameter is required.
    * 
@@ -43,7 +44,7 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The key of tag N that is added to the SMC resource. Tag keys are case-sensitive. Valid values of N: 1 to 20.
+   * The tag keys of the SMC resources. Tag keys are case-sensitive. Valid values of N: 1 to 20.
    * 
    * @example
    * TestKey

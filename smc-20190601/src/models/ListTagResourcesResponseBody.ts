@@ -3,37 +3,9 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListTagResourcesResponseBodyTagResourcesTagResource extends $dara.Model {
-  /**
-   * @remarks
-   * The resource ID.
-   * 
-   * @example
-   * s-bp1e2fsl57knvuug****
-   */
   resourceId?: string;
-  /**
-   * @remarks
-   * The type of the resource.
-   * 
-   * @example
-   * ALIYUN::SMC::SOURCESERVER
-   */
   resourceType?: string;
-  /**
-   * @remarks
-   * The key of the tag that is attached to the resource.
-   * 
-   * @example
-   * TestKey
-   */
   tagKey?: string;
-  /**
-   * @remarks
-   * The value of the tag that is attached to the resource.
-   * 
-   * @example
-   * TestValue
-   */
   tagValue?: string;
   static names(): { [key: string]: string } {
     return {
@@ -91,9 +63,9 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results.
+   * The token for the next query.
    * 
-   * If NextToken is empty, no next page exists.
+   * If NextToken is empty, all results have been returned.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -107,10 +79,6 @@ export class ListTagResourcesResponseBody extends $dara.Model {
    * 17743161-66F3-4E7F-B8AE-845FB28B928F
    */
   requestId?: string;
-  /**
-   * @remarks
-   * The information about SMC resources and tags, such as the IDs, types, and tag key-value pairs of the resources.
-   */
   tagResources?: ListTagResourcesResponseBodyTagResources;
   static names(): { [key: string]: string } {
     return {

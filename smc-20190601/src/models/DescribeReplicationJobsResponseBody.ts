@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskPartsPart extends $dara.Model {
-  /**
-   * @remarks
-   * Indicates whether block replication is enabled for the data disk partition.
-   * 
-   * @example
-   * true
-   */
   block?: boolean;
-  /**
-   * @remarks
-   * The device ID of the data disk partition.
-   * 
-   * @example
-   * 0_1
-   */
   device?: string;
-  /**
-   * @remarks
-   * The size of the data disk partition. Unit: bytes.
-   * 
-   * @example
-   * 21474836480
-   */
   sizeBytes?: number;
   static names(): { [key: string]: string } {
     return {
@@ -79,26 +58,8 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDat
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDisk extends $dara.Model {
-  /**
-   * @remarks
-   * The index number of the data disk.
-   * 
-   * @example
-   * 1
-   */
   index?: number;
-  /**
-   * @remarks
-   * The data disk partitions.
-   */
   parts?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskParts;
-  /**
-   * @remarks
-   * The size of the data disk. Unit: GiB.
-   * 
-   * @example
-   * 40
-   */
   size?: number;
   static names(): { [key: string]: string } {
     return {
@@ -155,32 +116,8 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDat
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataPartsPart extends $dara.Model {
-  /**
-   * @remarks
-   * Whether block replication is enabled for the data disk partition. Valid values:
-   * 
-   * *   true: Block replication is enabled for the data disk partition.
-   * *   false: Block replication is disabled for the data disk partition.
-   * 
-   * @example
-   * false
-   */
   block?: boolean;
-  /**
-   * @remarks
-   * The path of the data disk partition.
-   * 
-   * @example
-   * /home/data
-   */
   path?: string;
-  /**
-   * @remarks
-   * The size of the data disk partition. Unit: bytes.
-   * 
-   * @example
-   * 21474836480
-   */
   sizeBytes?: number;
   static names(): { [key: string]: string } {
     return {
@@ -234,39 +171,9 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDis
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataData extends $dara.Model {
-  /**
-   * @remarks
-   * The ID of the data disk.
-   * 
-   * @example
-   * d-2zeh4twm100qskw7z41z
-   */
   diskId?: string;
-  /**
-   * @remarks
-   * Specifies whether to use LVM. Valid values:
-   * 
-   * *   true: Use LVM.
-   * *   false: Not use LVM.
-   * 
-   * @example
-   * false
-   */
   LVM?: boolean;
-  /**
-   * @remarks
-   * The information about the data disk partition.
-   */
   parts?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts;
-  /**
-   * @remarks
-   * The size of a data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.
-   * 
-   * >  The size of a destination data disk must be larger than the size of data in the corresponding source data disk. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
-   * 
-   * @example
-   * 22548578304
-   */
   size?: number;
   static names(): { [key: string]: string } {
     return {
@@ -325,32 +232,8 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDis
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemPartsPart extends $dara.Model {
-  /**
-   * @remarks
-   * Specifies whether block replication is enabled for the system disk partition. Valid values:
-   * 
-   * *   true: Block replication is enabled for the system disk partition.
-   * *   false: Block replication is disabled for the system disk partition.
-   * 
-   * @example
-   * true
-   */
   block?: boolean;
-  /**
-   * @remarks
-   * The path of the system disk partition.
-   * 
-   * @example
-   * /boot
-   */
   path?: string;
-  /**
-   * @remarks
-   * The size of the system disk partition. Unit: bytes.
-   * 
-   * @example
-   * 21474836480
-   */
   sizeBytes?: number;
   static names(): { [key: string]: string } {
     return {
@@ -404,39 +287,9 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDis
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem extends $dara.Model {
-  /**
-   * @remarks
-   * The ID of the system disk.
-   * 
-   * @example
-   * d-2zeh4twm100qskw7z41z
-   */
   diskId?: string;
-  /**
-   * @remarks
-   * Specifies whether to use LVM. Valid values:
-   * 
-   * *   true: Use LVM.
-   * *   false: Not use LVM.
-   * 
-   * @example
-   * false
-   */
   LVM?: boolean;
-  /**
-   * @remarks
-   * The information about the system disk partition.
-   */
   parts?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts;
-  /**
-   * @remarks
-   * The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.
-   * 
-   * >  The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
-   * 
-   * @example
-   * 100
-   */
   size?: number;
   static names(): { [key: string]: string } {
     return {
@@ -469,15 +322,7 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDis
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks extends $dara.Model {
-  /**
-   * @remarks
-   * The information about the data disk.
-   */
   data?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData;
-  /**
-   * @remarks
-   * The information about the system disk.
-   */
   system?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem;
   static names(): { [key: string]: string } {
     return {
@@ -508,45 +353,84 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDis
   }
 }
 
+export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance extends $dara.Model {
+  /**
+   * @example
+   * i-xxxxxx14hsjdf
+   */
+  checkInstanceId?: string;
+  /**
+   * @example
+   * Running
+   */
+  checkStatus?: string;
+  /**
+   * @example
+   * 2026-09-01T00:00:01Z
+   */
+  checkTime?: string;
+  /**
+   * @example
+   * {"error_code":"InternalError"}
+   */
+  errorInfo?: string;
+  static names(): { [key: string]: string } {
+    return {
+      checkInstanceId: 'CheckInstanceId',
+      checkStatus: 'CheckStatus',
+      checkTime: 'CheckTime',
+      errorInfo: 'ErrorInfo',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      checkInstanceId: 'string',
+      checkStatus: 'string',
+      checkTime: 'string',
+      errorInfo: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances extends $dara.Model {
+  launchCheckInstance?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance[];
+  static names(): { [key: string]: string } {
+    return {
+      launchCheckInstance: 'LaunchCheckInstance',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      launchCheckInstance: { 'type': 'array', 'itemType': DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.launchCheckInstance)) {
+      $dara.Model.validateArray(this.launchCheckInstance);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun extends $dara.Model {
-  /**
-   * @remarks
-   * The time when the migration job ended. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * >  The time displayed in the SMC console is in the format of UTC+8.
-   * 
-   * @example
-   * 2019-10-04T13:35:00Z
-   */
   endTime?: string;
-  /**
-   * @remarks
-   * The ID of the destination image.
-   * 
-   * @example
-   * m-o6w3gy99qf89rkga****
-   */
   imageId?: string;
-  /**
-   * @remarks
-   * The time when the migration job was started. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * >  The time displayed in the SMC console is in the format of UTC+8.
-   * 
-   * @example
-   * 2019-10-01T13:35:00Z
-   */
   startTime?: string;
-  /**
-   * @remarks
-   * The method used to run the migration job. Valid values:
-   * 
-   * *   Manual: The migration job was manually started.
-   * *   Schedule: The migration job was started at a scheduled time or at a specific interval.
-   * 
-   * @example
-   * Schedule
-   */
   type?: string;
   static names(): { [key: string]: string } {
     return {
@@ -602,29 +486,8 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobRep
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskPartsSystemDiskPart extends $dara.Model {
-  /**
-   * @remarks
-   * Indicates whether block replication is enabled for the system disk partition.
-   * 
-   * @example
-   * true
-   */
   block?: boolean;
-  /**
-   * @remarks
-   * The device ID of the system disk partition.
-   * 
-   * @example
-   * 0_1
-   */
   device?: string;
-  /**
-   * @remarks
-   * The size of the system disk partition. Unit: bytes.
-   * 
-   * @example
-   * 254803968
-   */
   sizeBytes?: number;
   static names(): { [key: string]: string } {
     return {
@@ -678,25 +541,7 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSys
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTagsTag extends $dara.Model {
-  /**
-   * @remarks
-   * The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.
-   * 
-   * The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
-   * 
-   * @example
-   * TestKey
-   */
   key?: string;
-  /**
-   * @remarks
-   * The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.
-   * 
-   * The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
-   * 
-   * @example
-   * TestValue
-   */
   value?: string;
   static names(): { [key: string]: string } {
     return {
@@ -748,372 +593,49 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTag
 }
 
 export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob extends $dara.Model {
-  /**
-   * @remarks
-   * The business status of the migration job. Valid values:
-   * 
-   * *   Preparing: The migration is being prepared.
-   * *   Syncing: Data is being synchronized.
-   * *   Processing: The migration is in progress.
-   * *   Cleaning: Intermediate resources are being released.
-   * 
-   * @example
-   * Preparing
-   */
   businessStatus?: string;
-  /**
-   * @remarks
-   * The namespace of the destination Docker container image.
-   * 
-   * @example
-   * testNamespace
-   */
   containerNamespace?: string;
-  /**
-   * @remarks
-   * The repository that stores the destination Docker container image.
-   * 
-   * @example
-   * testRepository
-   */
   containerRepository?: string;
-  /**
-   * @remarks
-   * The tag of the destination Docker container image.
-   * 
-   * @example
-   * CentOS:v1
-   */
   containerTag?: string;
-  /**
-   * @remarks
-   * The time when the migration job was created.
-   * 
-   * @example
-   * 2014-07-24T13:00:52Z
-   */
   creationTime?: string;
-  /**
-   * @remarks
-   * The data disks on the destination ECS instance.
-   */
   dataDisks?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks;
-  /**
-   * @remarks
-   * The description of the migration job.
-   * 
-   * @example
-   * This is my migration task.
-   */
   description?: string;
-  /**
-   * @remarks
-   * The information about the disk.
-   */
   disks?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks;
-  /**
-   * @remarks
-   * The time when the migration job was complete. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * >  The time displayed in the SMC console is in the format of UTC+8.
-   * 
-   * @example
-   * 2019-06-04T16:00:52Z
-   */
   endTime?: string;
-  /**
-   * @remarks
-   * The error code returned if an error occurred in the migration job.
-   * 
-   * @example
-   * InternalError
-   */
   errorCode?: string;
-  /**
-   * @remarks
-   * The interval at which the incremental migration job runs. Unit: hour. Valid values: 1 to 168.
-   * 
-   * @example
-   * 15
-   */
   frequency?: number;
-  /**
-   * @remarks
-   * The ID of the destination image.
-   * 
-   * @example
-   * m-o6w3gy99qf89rkga****
-   */
   imageId?: string;
-  /**
-   * @remarks
-   * The name of the destination image.
-   * 
-   * @example
-   * testAliCloudImageName
-   */
   imageName?: string;
-  /**
-   * @remarks
-   * The ID of the destination ECS instance.
-   * 
-   * @example
-   * i-bp1ff25rzvnul6kr****
-   */
   instanceId?: string;
-  /**
-   * @remarks
-   * The name of the Resource Access Management (RAM) role that is assigned to the instance.
-   * 
-   * @example
-   * SMCAdmin
-   */
   instanceRamRole?: string;
-  /**
-   * @remarks
-   * The instance type of the intermediate instance.
-   * 
-   * @example
-   * ecs.sn1ne.large
-   */
   instanceType?: string;
-  /**
-   * @remarks
-   * The ID of the migration job.
-   * 
-   * @example
-   * j-bp19vlwm0tyigbmj****
-   */
   jobId?: string;
-  /**
-   * @remarks
-   * The type of the migration job. Valid values:
-   * 
-   * *   0: server migration.
-   * *   1: operating system migration.
-   * *   2: cross-zone migration.
-   * *   3: agentless migration for a VMware VM.
-   * 
-   * @example
-   * 0
-   */
   jobType?: number;
-  /**
-   * @remarks
-   * The ID of the launch template.
-   * 
-   * @example
-   * lt-launchtemplateid
-   */
+  launchCheckInstances?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances;
   launchTemplateId?: string;
-  /**
-   * @remarks
-   * The versions of the launch template.
-   * 
-   * @example
-   * 1
-   */
   launchTemplateVersion?: string;
-  /**
-   * @remarks
-   * The type of license for the migration job. Valid values:
-   * 
-   * *   An empty value indicates no license.
-   * *   A value of BYOL indicates Bring Your Own License (BYOL).
-   * 
-   * @example
-   * BYOL
-   */
   licenseType?: string;
-  /**
-   * @remarks
-   * The maximum number of images retained for the incremental migration job. Valid values: 1 to 10.
-   * 
-   * @example
-   * 8
-   */
   maxNumberOfImageToKeep?: number;
-  /**
-   * @remarks
-   * The name of the migration job.
-   * 
-   * @example
-   * testMigrationTaskName
-   */
   name?: string;
-  /**
-   * @remarks
-   * The type of network used for the migration.
-   * 
-   * @example
-   * 0
-   */
   netMode?: number;
-  /**
-   * @remarks
-   * The progress of the migration job.
-   * 
-   * @example
-   * 100
-   */
   progress?: number;
-  /**
-   * @remarks
-   * The ID of the Alibaba Cloud region to which the source server is migrated.
-   * 
-   * @example
-   * cn-hangzhou
-   */
   regionId?: string;
-  /**
-   * @remarks
-   * The execution records of the migration job.
-   */
   replicationJobRuns?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns;
-  /**
-   * @remarks
-   * The string of key-value pairs configured for the replication driver.
-   * 
-   * @example
-   * BandWidthLimit:0
-   */
   replicationParameters?: string;
-  /**
-   * @remarks
-   * The ID of the resource group.
-   * 
-   * @example
-   * rg-acfmw3ty5y7****
-   */
   resourceGroupId?: string;
-  /**
-   * @remarks
-   * Indicates whether incremental migration is disabled for the source server. Valid values:
-   * 
-   * *   true: Incremental migration is disabled. A migration job runs only once after the job is created.
-   * *   false: Incremental migration is enabled. For an incremental migration job, SMC synchronizes incremental data to Alibaba Cloud at the interval specified by the `Frequency` parameter.
-   * 
-   * @example
-   * true
-   */
   runOnce?: boolean;
-  /**
-   * @remarks
-   * The time when the migration job is scheduled to run. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. The time must meet the following requirements:
-   * 
-   * *   The value must be within 30 days after the current time.
-   * *   If you do not specify this parameter, you must manually start the migration job after the migration job is created. You can call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the migration job.
-   * 
-   * @example
-   * 2019-06-04T13:35:00Z
-   */
   scheduledStartTime?: string;
-  /**
-   * @remarks
-   * The ID of the source server.
-   * 
-   * @example
-   * s-bp1e2fsl57knvuug****
-   */
   sourceId?: string;
-  /**
-   * @remarks
-   * The time when the migration job was started. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * >  The time displayed in the SMC console is in the format of UTC+8.
-   * 
-   * @example
-   * 2019-06-04T14:40:52Z
-   */
   startTime?: string;
-  /**
-   * @remarks
-   * The status of the migration job. Valid values:
-   * 
-   * *   Ready: The migration job is not started.
-   * *   Running: The migration job is running.
-   * *   Stopped: The migration job is paused.
-   * *   InError: An error occurs in the migration job.
-   * *   Finished: The migration job is complete.
-   * *   Waiting: The migration job is waiting to run.
-   * *   Expired: The migration job has expired.
-   * *   Deleting: The migration job is being deleted.
-   * 
-   * @example
-   * Running
-   */
   status?: string;
-  /**
-   * @remarks
-   * The status information about the migration job.
-   * 
-   * @example
-   * statusinfo
-   */
   statusInfo?: string;
-  /**
-   * @remarks
-   * The system disk partitions.
-   */
   systemDiskParts?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskParts;
-  /**
-   * @remarks
-   * The size of the system disk of the destination ECS instance.
-   * 
-   * @example
-   * 40
-   */
   systemDiskSize?: number;
-  /**
-   * @remarks
-   * The information about tags that are attached to the SMC resource.
-   */
   tags?: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags;
-  /**
-   * @remarks
-   * The type of destination to which the source server is migrated. Valid values:
-   * 
-   * *   Image: After the migration job is complete, SMC generates an ECS image for the source server.
-   * *   ContainerImage: After the migration job is complete, SMC generates a Docker container image for the source server.
-   * *   TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the InstanceId parameter.
-   * 
-   * @example
-   * Image
-   */
   targetType?: string;
-  /**
-   * @remarks
-   * The ID of the intermediate instance.
-   * 
-   * @example
-   * i-bp1ff25rzvnul6kr****
-   */
   transitionInstanceId?: string;
-  /**
-   * @remarks
-   * The ID of the vSwitch in the specified VPC.
-   * 
-   * @example
-   * vsw-bp1ddbrxdlrcbim46****
-   */
   vSwitchId?: string;
-  /**
-   * @remarks
-   * The time when the migration job expired. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-   * 
-   * >  The time displayed in the SMC console is in the format of UTC+8.
-   * 
-   * @example
-   * 2019-06-08T14:40:52Z
-   */
   validTime?: string;
-  /**
-   * @remarks
-   * The ID of a virtual private cloud (VPC) for which you have configured an Express Connect circuit or a VPN gateway.
-   * 
-   * @example
-   * vpc-bp1vwnn14rqpyiczj****
-   */
   vpcId?: string;
   workgroupId?: string;
   static names(): { [key: string]: string } {
@@ -1136,6 +658,7 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob ex
       instanceType: 'InstanceType',
       jobId: 'JobId',
       jobType: 'JobType',
+      launchCheckInstances: 'LaunchCheckInstances',
       launchTemplateId: 'LaunchTemplateId',
       launchTemplateVersion: 'LaunchTemplateVersion',
       licenseType: 'LicenseType',
@@ -1185,6 +708,7 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob ex
       instanceType: 'string',
       jobId: 'string',
       jobType: 'number',
+      launchCheckInstances: DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances,
       launchTemplateId: 'string',
       launchTemplateVersion: 'string',
       licenseType: 'string',
@@ -1220,6 +744,9 @@ export class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob ex
     }
     if(this.disks && typeof (this.disks as any).validate === 'function') {
       (this.disks as any).validate();
+    }
+    if(this.launchCheckInstances && typeof (this.launchCheckInstances as any).validate === 'function') {
+      (this.launchCheckInstances as any).validate();
     }
     if(this.replicationJobRuns && typeof (this.replicationJobRuns as any).validate === 'function') {
       (this.replicationJobRuns as any).validate();
@@ -1267,7 +794,7 @@ export class DescribeReplicationJobsResponseBodyReplicationJobs extends $dara.Mo
 export class DescribeReplicationJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the migration task list.
    * 
    * @example
    * 1
@@ -1275,16 +802,12 @@ export class DescribeReplicationJobsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
-  /**
-   * @remarks
-   * The details of migration jobs.
-   */
   replicationJobs?: DescribeReplicationJobsResponseBodyReplicationJobs;
   /**
    * @remarks
@@ -1296,7 +819,7 @@ export class DescribeReplicationJobsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of migration jobs returned.
+   * The total number of migration jobs.
    * 
    * @example
    * 5

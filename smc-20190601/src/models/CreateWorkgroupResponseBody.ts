@@ -13,10 +13,10 @@ export class CreateWorkgroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the workgroup.
+   * The workgroup ID.
    * 
    * @example
-   * w-***
+   * w-bp10geepnj916e3d****
    */
   workgroupId?: string;
   static names(): { [key: string]: string } {

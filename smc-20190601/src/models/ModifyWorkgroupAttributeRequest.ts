@@ -13,10 +13,10 @@ export class ModifyWorkgroupAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the workgroup. The name must meet the following requirements:
+   * The workgroup name. The name must meet the following requirements:
    * 
-   * *   The name must be unique.
-   * *   The name must be 2 to 64 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain digits, colons (:), periods (.), underscores (_), and hyphens (-).
+   * - The name must be unique.
+   * - The name must be 2 to 64 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, half-width colons (:), periods (.), underscores (_), and hyphens (-).
    * 
    * @example
    * testMigrationTaskName
@@ -26,12 +26,12 @@ export class ModifyWorkgroupAttributeRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The ID of the workgroup.
+   * The workgroup ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * w-***
+   * w-bp10geepnj916e3d****
    */
   workgroupId?: string;
   static names(): { [key: string]: string } {

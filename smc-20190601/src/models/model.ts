@@ -22,6 +22,8 @@ export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSy
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts } from './DescribeReplicationJobsResponseBody';
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem } from './DescribeReplicationJobsResponseBody';
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks } from './DescribeReplicationJobsResponseBody';
+export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance } from './DescribeReplicationJobsResponseBody';
+export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances } from './DescribeReplicationJobsResponseBody';
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun } from './DescribeReplicationJobsResponseBody';
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns } from './DescribeReplicationJobsResponseBody';
 export { DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskPartsSystemDiskPart } from './DescribeReplicationJobsResponseBody';

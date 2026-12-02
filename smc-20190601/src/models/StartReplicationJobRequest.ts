@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartReplicationJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The migration job ID.
+   * The ID of the migration task.
    * 
    * This parameter is required.
    * 
