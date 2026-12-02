@@ -6,16 +6,25 @@ import * as $dara from '@darabonba/typescript';
  */
 export class DescribeAttacksResponseBodyAttacksInputParamItemList extends $dara.Model {
   /**
+   * @remarks
+   * The processed key.
+   * 
    * @example
    * 4E7772EA-1AD0-5583-BA55-A4****
    */
   processedKey?: string;
   /**
+   * @remarks
+   * The original key.
+   * 
    * @example
    * 4E7772EA-1AD0-5583-BA55-A4****
    */
   rawKey?: string;
   /**
+   * @remarks
+   * The value.
+   * 
    * @example
    * 10.101.9.189
    */
@@ -47,214 +56,367 @@ export class DescribeAttacksResponseBodyAttacksInputParamItemList extends $dara.
 
 export class DescribeAttacksResponseBodyAttacks extends $dara.Model {
   /**
+   * @remarks
+   * The application directory.
+   * 
    * @example
    * /app
    */
   appDir?: string;
   /**
+   * @remarks
+   * The application ID.
+   * 
    * @example
    * 661dece60bb1
    */
   appId?: string;
   /**
+   * @remarks
+   * The application name.
+   * 
    * @example
    * zhxy
    */
   appName?: string;
   /**
+   * @remarks
+   * The virtual device.
+   * 
    * @example
    * null
    */
   avd?: string;
   /**
+   * @remarks
+   * The process command line.
+   * 
    * @example
    * jar
    */
   cmdline?: string;
   /**
+   * @remarks
+   * The confidence level.
+   * 
    * @example
    * high
    */
   confidence?: string;
   /**
+   * @remarks
+   * The detected content.
+   * 
    * @example
-   * {\\"Exist\\": \\"false\\"}
+   * {\"Exist\": \"false\"}
    */
   content?: string;
   /**
+   * @remarks
+   * The content length.
+   * 
    * @example
    * 1024
    */
   contentLength?: number;
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 1
    */
   count?: number;
   /**
+   * @remarks
+   * The returned data.
+   * 
    * @example
-   * {\\"All\\": 12, \\"Online\\": 9}
+   * {\"All\": 12, \"Online\": 9}
    */
   data?: string;
   /**
+   * @remarks
+   * The alert handling status.
+   * 
    * @example
    * 0
    */
   handleStatus?: number;
   /**
+   * @remarks
+   * The alert handling time.
+   * 
    * @example
    * 1758607200
    */
   handleTimestamp?: number;
   /**
+   * @remarks
+   * The header name.
+   * 
    * @example
-   * {\\"X-Total-Count\\": 1}
+   * {\"X-Total-Count\": 1}
    */
   headers?: string;
   /**
+   * @remarks
+   * The host ID.
+   * 
    * @example
    * 100.116.60.78
    */
   hostId?: string;
   /**
+   * @remarks
+   * The hostname.
+   * 
    * @example
    * hostnames
    */
   hostname?: string;
+  /**
+   * @remarks
+   * The list of input parameter items.
+   */
   inputParamItemList?: DescribeAttacksResponseBodyAttacksInputParamItemList[];
+  /**
+   * @remarks
+   * The installation method. Valid values:
+   * 
+   * - 1: Static installation.
+   * - 2: Dynamic installation.
+   * - 3: ACK installation.
+   * 
+   * @example
+   * 1
+   */
   installType?: number;
   /**
+   * @remarks
+   * The IP address information.
+   * 
    * @example
    * 47.92.92.85
    */
   ip?: string;
   /**
+   * @remarks
+   * The JDK version.
+   * 
    * @example
    * 1.8.0_342
    */
   jdk?: string;
   /**
+   * @remarks
+   * The language.
+   * 
    * @example
    * cn
    */
   language?: string;
   /**
+   * @remarks
+   * The language version of the application descriptor.
+   * 
    * @example
    * 1.0
    */
   languageVersion?: string;
+  /**
+   * @remarks
+   * Indicates whether the attack involves large language model assets.
+   */
   llmAsset?: boolean;
   /**
+   * @remarks
+   * The timestamp of the earliest message currently stored in the topic.
+   * 
    * @example
    * 1727281449756
    */
   maxTimestamp?: number;
+  /**
+   * @remarks
+   * The attack information.
+   * 
+   * @example
+   * Reads sensitive files through a dangerous stack
+   */
   message?: string;
   /**
+   * @remarks
+   * The request method.
+   * 
    * @example
    * POST
    */
   method?: string;
   /**
+   * @remarks
+   * The middleware instance ID.
+   * 
    * @example
    * null
    */
   middlewareInstanceId?: string;
   /**
+   * @remarks
+   * The timestamp of the latest message currently stored in the topic.
+   * 
    * @example
    * 1727281449756
    */
   minTimestamp?: number;
   /**
+   * @remarks
+   * The operating system type of the server.
+   * 
    * @example
    * linux
    */
   os?: string;
   /**
+   * @remarks
+   * The system architecture.
+   * 
    * @example
    * linux
    */
   osArch?: string;
   /**
+   * @remarks
+   * The model name.
+   * 
    * @example
    * aliyun_V3_5.1
    */
   osVersion?: string;
   /**
+   * @remarks
+   * The database information.
+   * 
    * @example
    * PUBLIC_CLOUD
    */
   param?: string;
   /**
+   * @remarks
+   * The response body.
+   * 
    * @example
    * 245256
    */
   payload?: string;
   /**
+   * @remarks
+   * The minimum packet length.
+   * 
    * @example
    * 100
    */
   payloadLength?: number;
   /**
+   * @remarks
+   * The process.
+   * 
    * @example
    * 29719
    */
   pid?: string;
   /**
+   * @remarks
+   * The RASP version.
+   * 
    * @example
    * php
    */
   raspVersion?: string;
   /**
+   * @remarks
+   * The geographical information.
+   * 
    * @example
    * cn-shanghai
    */
   region?: string;
   /**
+   * @remarks
+   * The IP address of the attacker.
+   * 
    * @example
    * 192.168.1.1
    */
   remote?: string;
   /**
+   * @remarks
+   * The subject alternative name of the certificate.
+   * 
    * @example
-   * [{\\"TagKey\\": \\"acs:rm:rgId\\", \\"TagValue\\": \\"rg-aek25bwhtt22cjq\\"}]
+   * [{\"TagKey\": \"acs:rm:rgId\", \"TagValue\": \"rg-aek25bwhtt22cjq\"}]
    */
   result?: string;
   /**
+   * @remarks
+   * The defense status.
+   * 
    * @example
    * 2
    */
   ruleResult?: string;
   /**
+   * @remarks
+   * The severity level of the attack. Valid values:
+   * - low: Low.
+   * - medium: Medium.
+   * - high: High.
+   * 
    * @example
    * low
    */
   severity?: string;
+  /**
+   * @remarks
+   * The list of stack traces.
+   */
   stacktrace?: string[];
   /**
+   * @remarks
+   * The latest occurrence time. The value is a UNIX timestamp in seconds.
+   * 
    * @example
    * 1724033134746
    */
   time?: string;
   /**
+   * @remarks
+   * The timestamp.
+   * 
    * @example
    * 1712284140
    */
   timestamp?: number;
   /**
+   * @remarks
+   * The attack type.
+   * 
    * @example
    * exact
    */
   type?: string;
   /**
    * @remarks
-   * unionId。
+   * The union ID.
    * 
    * @example
    * 23yaet4dg6ek3s7aj
    */
   unionId?: string;
   /**
+   * @remarks
+   * The request URL.
+   * 
    * @example
    * https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg
    */
@@ -377,13 +539,23 @@ export class DescribeAttacksResponseBodyAttacks extends $dara.Model {
 }
 
 export class DescribeAttacksResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of attack data.
+   */
   attacks?: DescribeAttacksResponseBodyAttacks[];
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 4E7772EA-1AD0-5583-BA55-A4E7B65F****
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 289
    */

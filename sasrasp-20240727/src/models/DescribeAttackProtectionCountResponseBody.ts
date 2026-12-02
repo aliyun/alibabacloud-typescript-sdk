@@ -4,41 +4,65 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeAttackProtectionCountResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The number of blocked high-risk alerts.
+   * 
    * @example
    * 0
    */
   blockHighCount?: number;
   /**
+   * @remarks
+   * The number of blocked low-risk alerts.
+   * 
    * @example
    * 0
    */
   blockLowCount?: number;
   /**
+   * @remarks
+   * The number of blocked medium-risk alerts.
+   * 
    * @example
    * 0
    */
   blockMediumCount?: number;
   /**
+   * @remarks
+   * The number of monitored high-risk events.
+   * 
    * @example
    * 0
    */
   monitorHighCount?: number;
   /**
+   * @remarks
+   * The number of monitored low-risk events.
+   * 
    * @example
    * 0
    */
   monitorLowCount?: number;
   /**
+   * @remarks
+   * The number of monitored medium-risk events.
+   * 
    * @example
    * 0
    */
   monitorMediumCount?: number;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 400E8C8C-ADD3-5F25-9038-BDC057841D20
    */
   requestId?: string;
   /**
+   * @remarks
+   * The total number of requests.
+   * 
    * @example
    * 61134279
    */

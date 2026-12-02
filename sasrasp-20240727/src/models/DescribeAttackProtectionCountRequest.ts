@@ -4,12 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeAttackProtectionCountRequest extends $dara.Model {
   /**
+   * @remarks
+   * The type of agent to query.
+   * 
    * @example
    * sas
    */
   agentType?: string;
   /**
    * @remarks
+   * The end time, in milliseconds (UNIX timestamp).
+   * 
    * This parameter is required.
    * 
    * @example
@@ -18,6 +23,8 @@ export class DescribeAttackProtectionCountRequest extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
+   * The start time, in milliseconds (UNIX timestamp).
+   * 
    * This parameter is required.
    * 
    * @example
