@@ -21,7 +21,7 @@ export class ListResourcesResponseBodyResourcesEncryption extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The encryption key.
+   * The encryption master key.
    * 
    * @example
    * DEFAULT
@@ -55,7 +55,7 @@ export class ListResourcesResponseBodyResourcesEncryption extends $dara.Model {
 export class ListResourcesResponseBodyResourcesExecutor extends $dara.Model {
   /**
    * @remarks
-   * **Deprecated.** This parameter is no longer used.
+   * **[Deprecated]** This field is invalid and has been deprecated.
    * 
    * @example
    * 110973******7793
@@ -133,7 +133,7 @@ export class ListResourcesResponseBodyResourcesQuotasSpecs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The specification value.
+   * The specification description.
    * 
    * @example
    * 11500
@@ -166,10 +166,8 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   /**
    * @remarks
    * The card type. Valid values:
-   * 
-   * - `CPU`
-   * 
-   * - `GPU`
+   * - CPU
+   * - GPU
    * 
    * @example
    * CPU
@@ -177,15 +175,15 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   cardType?: string;
   /**
    * @remarks
-   * The display name of the quota.
+   * The alias of the resource quota.
    * 
    * @example
-   * 默认后付费Quota
+   * Default pay-as-you-go quota
    */
   displayName?: string;
   /**
    * @remarks
-   * The quota ID.
+   * The resource quota ID.
    * 
    * @example
    * 123
@@ -193,11 +191,9 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The billing method. Valid values:
-   * 
-   * - `isolate`: subscription
-   * 
-   * - `share`: pay-as-you-go
+   * The billing mode. Valid values:
+   * - isolate: subscription
+   * - share: pay-as-you-go
    * 
    * @example
    * isolate
@@ -213,21 +209,14 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The product code. Valid values:
-   * 
-   * - `PAI_isolate`: PAI subscription resource group (PAI CPU)
-   * 
-   * - `PAI_share`: PAI pay-as-you-go resource group (PAI GPU)
-   * 
-   * - `MaxCompute_share`: MaxCompute pay-as-you-go resource group
-   * 
-   * - `MaxCompute_isolate`: MaxCompute subscription resource group
-   * 
-   * - `DataWorks_isolate`: DataWorks subscription resource group
-   * 
-   * - `DataWorks_share`: DataWorks pay-as-you-go resource group
-   * 
-   * - `DLC_share`: DLC pay-as-you-go resource group
+   * The product name. Valid values:
+   * - PAI_isolate: subscription resource group for PAI (PAI CPU)
+   * - PAI_share: pay-as-you-go resource group for PAI (PAI GPU)
+   * - MaxCompute_share: pay-as-you-go resource group for MaxCompute
+   * - MaxCompute_isolate: subscription resource group for MaxCompute
+   * - DataWorks_isolate: subscription resource group for DataWorks
+   * - DataWorks_share: pay-as-you-go resource group for DataWorks
+   * - DLC_share: pay-as-you-go resource group for DLC
    * 
    * @example
    * MaxCompute_isolate
@@ -235,13 +224,10 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The quota type. Valid values:
-   * 
-   * - `PAI`
-   * 
-   * - `MaxCompute`
-   * 
-   * - `DLC`
+   * The resource quota type. Valid values:
+   * - PAI
+   * - MaxCompute
+   * - DLC
    * 
    * @example
    * MaxCompute
@@ -249,10 +235,10 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
   quotaType?: string;
   /**
    * @remarks
-   * The list of specifications.
+   * The list of specification descriptions.
    * 
    * @example
-   * {\\"cu\\":\\"11500\\",\\"minCu\\":\\"2300\\",\\"parentId\\":\\"0\\"}
+   * {\"cu\":\"11500\",\"minCu\":\"2300\",\"parentId\":\"0\"}
    */
   specs?: ListResourcesResponseBodyResourcesQuotasSpecs[];
   static names(): { [key: string]: string } {
@@ -296,16 +282,14 @@ export class ListResourcesResponseBodyResourcesQuotas extends $dara.Model {
 export class ListResourcesResponseBodyResources extends $dara.Model {
   /**
    * @remarks
-   * The encryption details. This parameter is valid only for MaxCompute resources.
+   * The encryption information. This field is valid only for MaxCompute resources.
    */
   encryption?: ListResourcesResponseBodyResourcesEncryption;
   /**
    * @remarks
    * The environment type. Valid values:
-   * 
-   * - `dev`: development environment
-   * 
-   * - `prod`: production environment
+   * - dev: development environment
+   * - prod: production environment
    * 
    * @example
    * prod
@@ -313,12 +297,12 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   envType?: string;
   /**
    * @remarks
-   * **Deprecated.** This parameter is no longer used.
+   * **[Deprecated]** This field is invalid and has been deprecated.
    */
   executor?: ListResourcesResponseBodyResourcesExecutor;
   /**
    * @remarks
-   * The time when the resource was created. The time is displayed in UTC and is formatted in ISO 8601.
+   * The creation time in UTC. The time format is ISO 8601.
    * 
    * @example
    * 2021-01-21T17:12:35.232Z
@@ -326,7 +310,7 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The name of the resource group. The name must be unique within an Alibaba Cloud account.
+   * The resource group name, which is unique within the Alibaba Cloud account.
    * 
    * @example
    * groupName
@@ -342,11 +326,9 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the resource is the default resource of its type. Each resource type has only one default resource. Valid values:
-   * 
-   * - `true`: The resource is the default resource.
-   * 
-   * - `false`: The resource is not the default resource.
+   * Indicates whether the resource is the default resource. Each resource type has a default resource. Valid values:
+   * - true: The resource is the default resource.
+   * - false: The resource is not the default resource.
    * 
    * @example
    * true
@@ -354,7 +336,7 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The list of labels.
+   * The set of labels.
    */
   labels?: ListResourcesResponseBodyResourcesLabels[];
   /**
@@ -367,7 +349,7 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * **Deprecated.** This parameter is deprecated and will be removed in a future release. Use the `ResourceType` parameter instead.
+   * **[Deprecated]** This field is deprecated and will be removed. Use the ResourceType field instead.
    * 
    * @example
    * MaxCompute
@@ -375,28 +357,20 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The list of quotas.
+   * The quotas.
    */
   quotas?: ListResourcesResponseBodyResourcesQuotas[];
   /**
    * @remarks
-   * The type of the resource. Valid values:
-   * 
-   * - `MaxCompute`: MaxCompute resources
-   * 
-   * - `ECS`: ECS resources
-   * 
-   * - `Lingjun`: Lingjun intelligent computing resources
-   * 
-   * - `ACS`: ACS computing resources
-   * 
-   * - `Flink`: Flink resources
-   * 
-   * - `SelfManagedAckPro`: self-managed cluster resources for AckPro
-   * 
-   * - `SelfManagedAckLingjun`: self-managed cluster resources for AckLingjun
-   * 
-   * - `SelfManagedASI`: self-managed cluster resources for ASI (third-party cloud)
+   * The resource type. Valid values:
+   * - MaxCompute: big data computing EPS resource
+   * - ECS: general-purpose compute resource
+   * - Lingjun: Lingjun AI computing resource
+   * - ACS: ACS compute resource
+   * - FLINK: Flink resource
+   * - SelfManagedAckPro: ACK Pro unified management cluster resource
+   * - SelfManagedAckLingjun: ACK Lingjun unified management cluster resource
+   * - SelfManagedASI: ASI unified management cluster resource (third-party cloud)
    * 
    * @example
    * MaxCompute
@@ -404,7 +378,9 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The resource specifications.
+   * The specification description.
+   * 
+   * This example applies to MaxCompute.
    * 
    * @example
    * {"Endpoint":"odps.alibaba-inc.com","Project":"mignshi"}
@@ -412,7 +388,7 @@ export class ListResourcesResponseBodyResources extends $dara.Model {
   spec?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the workspace to which the resource belongs.
+   * The ID of the workspace.
    * 
    * @example
    * 123
@@ -491,12 +467,12 @@ export class ListResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of resources.
+   * The resources.
    */
   resources?: ListResourcesResponseBodyResources[];
   /**
    * @remarks
-   * The total number of entries that match the filter criteria.
+   * The number of resources that meet the filter conditions.
    * 
    * @example
    * 2

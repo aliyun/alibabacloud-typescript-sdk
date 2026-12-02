@@ -84,7 +84,7 @@ export class DatasetJob extends $dara.Model {
    * The job details.
    * 
    * @example
-   * {\\"modelId\\":\\"xxx\\"}
+   * {\"modelId\":\"xxx\"}
    */
   jobSpec?: string;
   /**

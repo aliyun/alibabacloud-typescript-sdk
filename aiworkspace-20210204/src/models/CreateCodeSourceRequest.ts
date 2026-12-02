@@ -14,8 +14,8 @@ export class CreateCodeSourceRequest extends $dara.Model {
   /**
    * @remarks
    * The clone mode. Valid values:
-   * - 0 (default): creates a new subdirectory.
-   * - 1: tiles to the current directory.
+   * - 0: Create a subdirectory. This is the default value.
+   * - 1: Tile to the current directory.
    * 
    * @example
    * 0
@@ -31,7 +31,7 @@ export class CreateCodeSourceRequest extends $dara.Model {
   codeBranch?: string;
   /**
    * @remarks
-   * The CommitID of the code. CodeCommit takes priority over CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
+   * The commit ID of the code. CodeCommit has a higher priority than CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
    * 
    * @example
    * 171de********a9d900d
@@ -47,15 +47,15 @@ export class CreateCodeSourceRequest extends $dara.Model {
   codeRepo?: string;
   /**
    * @remarks
-   * The access token of the code repository.
+   * The access token for the code repository.
    * 
    * @example
-   * ***
+   * RAT01*********
    */
   codeRepoAccessToken?: string;
   /**
    * @remarks
-   * The username of the code repository.
+   * The username for the code repository.
    * 
    * @example
    * use***
@@ -63,7 +63,7 @@ export class CreateCodeSourceRequest extends $dara.Model {
   codeRepoUserName?: string;
   /**
    * @remarks
-   * The description of the code configuration, which helps distinguish different code configurations.
+   * The description of the code configuration. This helps you distinguish between different code configurations.
    * 
    * @example
    * code source of dlc examples
@@ -89,7 +89,7 @@ export class CreateCodeSourceRequest extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The workspace ID. For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+   * The workspace ID. For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
    * 
    * This parameter is required.
    * 

@@ -262,7 +262,7 @@ export class ModelVersion extends $dara.Model {
    * 
    * The version number consists of a major version number, a minor version number, and a stage version number, separated by `.`. The major and minor version numbers are numeric. The stage version number starts with a digit, followed by `_` and letters. Examples: 1.1.0 or 2.3.4_beta.
    * 
-   * Regular expression reference: `"^\\d+\\.\\d+\\.\\d+(_\\w+)?$"`
+   * Regular expression reference: `"^\d+\.\d+\.\d+(_\w+)?$"`
    * 
    * @example
    * 0.1.0

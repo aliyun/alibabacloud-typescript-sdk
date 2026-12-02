@@ -60,7 +60,7 @@ export class CreateDatasetJobRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"modelId\\":\\"xxx\\"}
+   * {\"modelId\":\"xxx\"}
    */
   jobSpec?: string;
   /**

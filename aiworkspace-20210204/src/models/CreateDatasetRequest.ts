@@ -8,9 +8,9 @@ export class CreateDatasetRequest extends $dara.Model {
   /**
    * @remarks
    * The workspace visibility. Valid values:
-   * - PRIVATE: Visible only to the creator and administrators in the workspace. This is the default value.
+   * - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
    * - PUBLIC: Visible to all users in the workspace.
-   * - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility regardless of the specified roles.
+   * - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility under this condition.
    * 
    * @example
    * PRIVATE
@@ -18,7 +18,7 @@ export class CreateDatasetRequest extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * Takes effect only when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
+   * Takes effect when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
    */
   accessibleRoleIdList?: string[];
   /**
@@ -40,13 +40,13 @@ export class CreateDatasetRequest extends $dara.Model {
   /**
    * @remarks
    * The data source type. Valid values:
-   * - OSS: Alibaba Cloud Object Storage Service (OSS).
-   * - NAS: Alibaba Cloud File Storage NAS (General-purpose).
-   * - EXTREMENAS: Alibaba Cloud File Storage NAS (Extreme).
-   * - CPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (General-purpose).
-   * - BMCPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (AI-optimized). 
-   * - MAXCOMPUTE: Alibaba Cloud MaxCompute.
-   * - URL: A public HTTP or HTTPS URL.
+   * - OSS: Object Storage Service (OSS).
+   * - NAS: File Storage NAS (General-purpose).
+   * - EXTREMENAS: File Storage NAS (Extreme).
+   * - CPFS: Cloud Paralleled File System (CPFS) (General-purpose).
+   * - BMCPFS: Cloud Paralleled File System (CPFS) (AI-optimized). 
+   * - MAXCOMPUTE: MaxCompute.
+   * - URL: Public HTTP or HTTPS URL.
    * 
    * This parameter is required.
    * 
@@ -57,11 +57,11 @@ export class CreateDatasetRequest extends $dara.Model {
   /**
    * @remarks
    * The data type of the dataset. Default value: COMMON. Valid values:
-   * - COMMON: Common data.
-   * - PIC: Image data.
-   * - TEXT: Text data.
-   * - VIDEO: Video data.
-   * - AUDIO: Audio data.
+   * - COMMON: Common.
+   * - PIC: Image.
+   * - TEXT: Text.
+   * - VIDEO: Video.
+   * - AUDIO: Audio.
    * 
    * @example
    * COMMON
@@ -77,7 +77,7 @@ export class CreateDatasetRequest extends $dara.Model {
   datasetTaskRamRole?: string;
   /**
    * @remarks
-   * The custom description of the dataset, which is used to distinguish it from other datasets.
+   * The custom description of the dataset to distinguish it from other datasets.
    * 
    * @example
    * This is a description of the dataset.
@@ -85,15 +85,18 @@ export class CreateDatasetRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run without actually creating the dataset.
+   * Specifies whether to perform a dry run without actually creating the dataset.
+   * 
+   * @example
+   * true
    */
   dryRun?: boolean;
   /**
    * @remarks
    * The dataset edition. Default value: BASIC. Valid values:
    * - BASIC: Basic edition. Does not support file metadata management for the dataset.
-   * - ADVANCED: Advanced edition. Only OSS datasets are supported. Each version supports metadata management for up to 1 million files.
-   * - LOGICAL: Logical edition. Only OSS datasets are supported. Each version supports metadata management for up to 3 million files.
+   * - ADVANCED: Advanced edition. Only supported for OSS datasets. Supports file metadata management for up to 1 million files per version.
+   * - LOGICAL: Logical edition. Only supported for OSS datasets. Supports file metadata management for up to 3 million files per version.
    * 
    * @example
    * ADVANCED
@@ -182,7 +185,7 @@ export class CreateDatasetRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The extended fields in JSON string format. When DLC uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
+   * The extended field in JSON string format. When Deep Learning Containers (DLC) uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
    * 
    * @example
    * {
@@ -222,7 +225,7 @@ export class CreateDatasetRequest extends $dara.Model {
   providerType?: string;
   /**
    * @remarks
-   * The ID of the source dataset from which the labeled dataset is generated.
+   * The ID of the source dataset for the labeled dataset.
    * 
    * @example
    * d-bvfasdfxxxxj8o411
@@ -230,7 +233,7 @@ export class CreateDatasetRequest extends $dara.Model {
   sourceDatasetId?: string;
   /**
    * @remarks
-   * The version of the source dataset from which the labeled dataset is generated.
+   * The version of the source dataset for the labeled dataset.
    * 
    * @example
    * v2
@@ -240,8 +243,8 @@ export class CreateDatasetRequest extends $dara.Model {
    * @remarks
    * The ID of the data source.
    * - When SourceType is set to USER, SourceId can be customized.
-   * - When SourceType is set to ITAG, which indicates that the dataset is generated from the labeling results of the iTAG module, SourceId is the iTAG task ID.
-   * - When SourceType is set to PAI_PUBLIC_DATASET, which indicates that the dataset is created from a PAI public dataset, SourceId is empty by default.
+   * - When SourceType is set to ITAG, which indicates a dataset generated from iTAG labeling results, SourceId is the iTAG task ID.
+   * - When SourceType is set to PAI_PUBLIC_DATASET, which indicates a dataset created from a PAI public dataset, SourceId is empty by default.
    * 
    * @example
    * jdnhf***fnrimv

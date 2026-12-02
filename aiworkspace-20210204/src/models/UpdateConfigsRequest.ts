@@ -76,7 +76,7 @@ export class UpdateConfigsRequestConfigs extends $dara.Model {
    * @remarks
    * The configuration value.
    * 
-   * - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\\"Products\\":\\"DLC,DSW,EAS\\",\\"Values\\":\\"value1,value2,value3\\"}"}]. Products specifies which products use the preset tags.
+   * - If ConfigKey is set to predefinedTags, the ConfigValue format is [{"Type":"Tag","Key":"Key1","Value":"{\"Products\":\"DLC,DSW,EAS\",\"Values\":\"value1,value2,value3\"}"}]. Products specifies which products use the preset tags.
    * 
    * @example
    * oss://test/s/

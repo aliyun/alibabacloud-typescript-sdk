@@ -75,7 +75,7 @@ export class UpdateDatasetRequest extends $dara.Model {
    * 
    * - To specify roles: ["PAI.AlgoOperator", "role-hiuwpd01ncrokkgp21"]
    * 
-   * - To specify all roles: ["\\*"]
+   * - To specify all roles: ["\*"]
    * 
    * - To specify only the dataset creator: []
    */

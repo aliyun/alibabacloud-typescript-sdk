@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCodeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the code source configuration.
+   * The visibility of the code configuration.
    * 
    * @example
    * PRIVATE
@@ -14,8 +14,8 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The clone mode. Valid values:
-   * - 0: Create a new subdirectory.
-   * - 1: Tile to the current directory.
+   * - 0: Creates a subdirectory.
+   * - 1: Tiles to the current directory.
    * 
    * @example
    * 0
@@ -23,7 +23,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   cloneType?: number;
   /**
    * @remarks
-   * The code repository branch.
+   * The branch of the code repository.
    * 
    * @example
    * master
@@ -31,7 +31,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   codeBranch?: string;
   /**
    * @remarks
-   * The code commit ID.
+   * The commit ID of the code.
    * 
    * @example
    * 44da10***********
@@ -39,7 +39,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   codeCommit?: string;
   /**
    * @remarks
-   * The code repository URL.
+   * The URL of the code repository.
    * 
    * @example
    * https://code.aliyun.com/pai-dlc/examples.git
@@ -47,15 +47,15 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   codeRepo?: string;
   /**
    * @remarks
-   * The access code repository token.
+   * The access code for the code repository.
    * 
    * @example
-   * xxxx
+   * RAT01*********
    */
   codeRepoAccessToken?: string;
   /**
    * @remarks
-   * The username of the code repository.
+   * The username for the code repository.
    * 
    * @example
    * user1
@@ -63,7 +63,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   codeRepoUserName?: string;
   /**
    * @remarks
-   * The code source configuration ID.
+   * The ID of the code source configuration.
    * 
    * @example
    * code-202**********
@@ -71,7 +71,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   codeSourceId?: string;
   /**
    * @remarks
-   * The detailed description of the code source configuration.
+   * The detailed description of the code configuration.
    * 
    * @example
    * This is my data source 1.
@@ -79,7 +79,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The code source configuration name.
+   * The name of the code source configuration.
    * 
    * @example
    * MyCodeSource1
@@ -87,7 +87,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The creation time of the code source configuration. The time is in ISO 8601 format.
+   * The time when the code configuration was created. The time is in the ISO 8601 format.
    * 
    * @example
    * 2021-01-12T23:36:01.123Z
@@ -95,7 +95,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The modification time of the code source configuration. The time is in ISO 8601 format.
+   * The time when the code configuration was updated. The time is in the ISO 8601 format.
    * 
    * @example
    * 2021-01-12T23:36:01.123Z
@@ -111,7 +111,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 5A14FA81-DD4E-******-6343FE44B941
@@ -119,7 +119,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The creator ID of the code source configuration.
+   * The ID of the user who created the code source configuration.
    * 
    * @example
    * 1722********
@@ -127,7 +127,7 @@ export class GetCodeSourceResponseBody extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * 1234

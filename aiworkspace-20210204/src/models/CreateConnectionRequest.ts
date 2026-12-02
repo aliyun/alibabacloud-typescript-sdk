@@ -45,7 +45,7 @@ export class CreateConnectionRequestModels extends $dara.Model {
   supportReasoning?: boolean;
   /**
    * @remarks
-   * Specifies whether the model supports structured output in the OpenAI API\\"s JSON Schema format.
+   * Specifies whether the model supports structured output in the OpenAI API\"s JSON Schema format.
    * 
    * @example
    * true

@@ -17,7 +17,7 @@ export class GetPermissionResponseBodyPermissionRules extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * The entity access type.
+   * The access type.
    * If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
    * If Accessibility is set to PRIVATE, EntityAccessType supports the following values:
    * - CREATOR: Only the creator can perform operations.
@@ -53,7 +53,7 @@ export class GetPermissionResponseBodyPermissionRules extends $dara.Model {
 export class GetPermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the permission. The name is unique within a region. For more information about permissions, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html).
+   * The name of the permission. The name is unique within the same region. For more information about permissions, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html).
    * 
    * @example
    * PaiDLC:ListJobs

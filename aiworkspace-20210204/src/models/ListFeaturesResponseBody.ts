@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFeaturesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of features.
+   * The list of attributes.
    */
   features?: string[];
   /**
@@ -18,7 +18,7 @@ export class ListFeaturesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of features.
+   * The total number of attributes.
    * 
    * @example
    * 2

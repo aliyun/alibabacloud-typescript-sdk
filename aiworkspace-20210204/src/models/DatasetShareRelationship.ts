@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DatasetShareRelationship extends $dara.Model {
   /**
    * @remarks
-   * The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is \\`["RO"]\\`.
+   * The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is \`["RO"]\`.
    * 
    * - RO: Read-only permission. The recipient can only read the dataset.
    * 

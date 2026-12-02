@@ -9,27 +9,27 @@ export class AddImageLabelsRequestLabels extends $dara.Model {
    * 
    * - system.chipType
    * 
-   * - system.dsw\\.cudaVersion
+   * - system.dsw\.cudaVersion
    * 
-   * - system.dsw\\.fromImageId
+   * - system.dsw\.fromImageId
    * 
-   * - system.dsw\\.fromInstanceId
+   * - system.dsw\.fromInstanceId
    * 
-   * - system.dsw\\.id
+   * - system.dsw\.id
    * 
-   * - system.dsw\\.os
+   * - system.dsw\.os
    * 
-   * - system.dsw\\.osVersion
+   * - system.dsw\.osVersion
    * 
-   * - system.dsw\\.resourceType
+   * - system.dsw\.resourceType
    * 
-   * - system.dsw\\.rootImageId
+   * - system.dsw\.rootImageId
    * 
-   * - system.dsw\\.stage
+   * - system.dsw\.stage
    * 
-   * - system.dsw\\.tag
+   * - system.dsw\.tag
    * 
-   * - system.dsw\\.type
+   * - system.dsw\.type
    * 
    * - system.framework
    * 

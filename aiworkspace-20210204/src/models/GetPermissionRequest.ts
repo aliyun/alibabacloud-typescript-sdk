@@ -14,9 +14,37 @@ export class GetPermissionRequest extends $dara.Model {
    * PUBLIC
    */
   accessibility?: string;
+  /**
+   * @remarks
+   * The AccessKey ID of the caller.
+   * 
+   * @example
+   * STS.7kSgAcasuEWQ5FsaoxZXiO0****gSLCA7kSgAcA6UEWQJFsAOX7xIO
+   */
   callerAccessKeyId?: string;
+  /**
+   * @remarks
+   * The security token of the caller.
+   * 
+   * @example
+   * BN******=
+   */
   callerSecurityToken?: string;
+  /**
+   * @remarks
+   * The type of the caller.
+   * 
+   * @example
+   * sub
+   */
   callerType?: string;
+  /**
+   * @remarks
+   * The user ID of the caller.
+   * 
+   * @example
+   * 175820559832225071
+   */
   callerUid?: string;
   /**
    * @remarks
@@ -29,13 +57,16 @@ export class GetPermissionRequest extends $dara.Model {
   /**
    * @remarks
    * The labels.
+   * 
+   * @example
+   * {"Key": "system.chipType","Value": "GPU"}
    */
   labels?: { [key: string]: any };
   /**
    * @remarks
    * The optional configurations. Separate multiple configurations with commas (,). Valid values:
-   * - ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.
-   * - DisableRam: Disables RAM checks.
+   * - ResourceEmpty: The resource is empty. If Resource is not set, it is empty.
+   * - DisableRam: RAM checks are not performed.
    * 
    * @example
    * ResourceEmpty,DisableRam

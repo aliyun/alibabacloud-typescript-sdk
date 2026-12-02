@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFeaturesRequest extends $dara.Model {
   /**
    * @remarks
-   * Feature names, separated by commas.
+   * The attribute names, separated by commas.
    * 
    * @example
    * PaiConsole:IntegrateWithWorkspace

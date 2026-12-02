@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the resource group. To get the resource group name, see [ListResources](https://help.aliyun.com/document_detail/449143.html).
+   * The name of the resource group. For more information about how to obtain the name of a resource group, see [ListResources](https://help.aliyun.com/document_detail/449143.html).
    * 
    * @example
    * group
@@ -13,9 +13,9 @@ export class ListResourcesRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * A comma-separated list of labels. This operation returns only the resources that have all the specified labels.
+   * The collection of label filter conditions, separated by commas. Only resources that meet all these label conditions are returned.
    * 
-   * This parameter is available only for resources whose `ResourceTypes` is set to `ACS`.
+   * Currently, only resources whose ProductType is set to ACS support filtering by this parameter.
    * 
    * @example
    * system.supported.dsw=true,system.supported.dlc=true
@@ -23,11 +23,10 @@ export class ListResourcesRequest extends $dara.Model {
   labels?: string;
   /**
    * @remarks
-   * The option to query resources. Valid values:
+   * The option. Valid values:
    * 
-   * - `ListResourceByWorkspace` (Default): lists the resources in a workspace.
-   * 
-   * - `ListResource`: lists the resources of the current user.
+   * - ListResourceByWorkspace (default): Retrieves the list of resources in a workspace.
+   * - ListResource: Retrieves the list of resources of a user.
    * 
    * @example
    * ListResourceByWorkspace
@@ -35,7 +34,7 @@ export class ListResourcesRequest extends $dara.Model {
   option?: string;
   /**
    * @remarks
-   * The page number. The value must be greater than or equal to 1. Default value: 1.
+   * The page number of the resources. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -43,7 +42,7 @@ export class ListResourcesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20.
+   * The number of entries to return on each page in a paged query. Default value: 20.
    * 
    * @example
    * 20
@@ -51,7 +50,7 @@ export class ListResourcesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * **Deprecated.** This parameter is deprecated. Use the `ResourceType` parameter instead.
+   * **[Deprecated]** This field is deprecated and will be removed. Use the ResourceType field instead.
    * 
    * @example
    * MaxCompute
@@ -59,9 +58,11 @@ export class ListResourcesRequest extends $dara.Model {
   productTypes?: string;
   /**
    * @remarks
-   * A comma-separated list of quota IDs. This operation returns only the resources that are associated with all the specified quota IDs.
+   * The collection of quota IDs, separated by commas. Only resources that have all these quota IDs are returned.
    * 
-   * > This parameter is available only for resources whose `ResourceTypes` is set to `ACS`.
+   * 
+   * > Currently, only resources whose ResourceTypes is set to ACS support filtering by this parameter.
+   * >
    * 
    * @example
    * quota-k******da,quota-cd******w
@@ -69,11 +70,9 @@ export class ListResourcesRequest extends $dara.Model {
   quotaIds?: string;
   /**
    * @remarks
-   * The resource name. The name must meet the following requirements:
-   * 
+   * The name of the resource. The name must meet the following requirements:
    * - The name must be 3 to 28 characters in length.
-   * 
-   * - The name must be unique within a region.
+   * - The name must be unique within the same region.
    * 
    * @example
    * resource
@@ -81,23 +80,17 @@ export class ListResourcesRequest extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The resource types. Valid values:
+   * The list of resource types. Valid values:
    * 
-   * - `MaxCompute`: MaxCompute resources.
+   * - MaxCompute: MaxCompute resources
+   * - ECS: general computing resources
+   * - Lingjun: Lingjun AI computing resources
+   * - ACS: ACS compute resources
+   * - FLINK: Flink resources
+   * - SelfManagedAckPro: ACK Pro unified management cluster resources
+   * - SelfManagedAckLingjun: ACK Lingjun unified management cluster resources
    * 
-   * - `ECS`: ECS resources.
-   * 
-   * - `Lingjun`: Lingjun computing resources.
-   * 
-   * - `ACS`: ACS computing resources.
-   * 
-   * - `Flink`: Flink resources.
-   * 
-   * - `SelfManagedAckPro`: self-managed AckPro cluster resources.
-   * 
-   * - `SelfManagedAckLingjun`: self-managed AckLingjun cluster resources.
-   * 
-   * - `SelfManagedASI`: self-managed ASI cluster resources from a third-party cloud.
+   * - SelfManagedASI: ASI unified management cluster resources (third-party cloud)
    * 
    * @example
    * MaxCompute
@@ -105,11 +98,9 @@ export class ListResourcesRequest extends $dara.Model {
   resourceTypes?: string;
   /**
    * @remarks
-   * Specifies whether to return detailed information. The detailed information includes the `Quotas` field. Valid values:
-   * 
-   * - `true` (Default): returns detailed information.
-   * 
-   * - `false`: does not return detailed information.
+   * Specifies whether to display detailed information. Currently, the detailed information includes the Quotas field. Valid values:
+   * - true (default): Displays detailed information.
+   * - false: Does not display detailed information.
    * 
    * @example
    * true
@@ -117,13 +108,10 @@ export class ListResourcesRequest extends $dara.Model {
   verbose?: boolean;
   /**
    * @remarks
-   * A comma-separated list of fields that you want to return. Valid values:
-   * 
-   * - `Quota`
-   * 
-   * - `Label`
-   * 
-   * - `IsDefault`
+   * The collection of fields to return, separated by commas. Valid values:
+   * - Quota
+   * - Label
+   * - IsDefault
    * 
    * @example
    * Quota,IsDefault
@@ -131,11 +119,9 @@ export class ListResourcesRequest extends $dara.Model {
   verboseFields?: string;
   /**
    * @remarks
-   * The ID of the workspace. To get the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
-   * 
-   * - This parameter is required if `Option` is set to `ListResourceByWorkspace`.
-   * 
-   * - This parameter is not required if `Option` is set to `ListResource`.
+   * The workspace ID. For more information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+   * - If the Option parameter is set to ListResourceByWorkspace, this parameter is required.
+   * - If the Option parameter is set to ListResource, you do not need to specify this parameter.
    * 
    * @example
    * 123

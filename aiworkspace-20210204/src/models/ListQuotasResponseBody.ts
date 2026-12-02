@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListQuotasResponseBodyQuotasSpecs extends $dara.Model {
   /**
    * @remarks
-   * The specification name.
+   * The name of the specification.
    * 
    * @example
    * cu
@@ -13,7 +13,7 @@ export class ListQuotasResponseBodyQuotasSpecs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type. This parameter can be empty.
+   * The type. This field can be empty.
    * 
    * @example
    * string
@@ -21,7 +21,7 @@ export class ListQuotasResponseBodyQuotasSpecs extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The specification value.
+   * The value of the specification.
    * 
    * @example
    * 11500
@@ -58,12 +58,12 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
    * The alias of the resource quota.
    * 
    * @example
-   * 默认Quota。
+   * Default quota
    */
   displayName?: string;
   /**
    * @remarks
-   * The quota ID.
+   * The ID of the quota.
    * 
    * @example
    * 1828233
@@ -71,10 +71,8 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The billing method. Valid values:
-   * 
+   * The billing mode. Valid values:
    * - isolate: subscription.
-   * 
    * - share: pay-as-you-go.
    * 
    * @example
@@ -83,7 +81,7 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The quota name.
+   * The name of the quota.
    * 
    * @example
    * quota-name
@@ -92,10 +90,8 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
   /**
    * @remarks
    * The product name. Valid values:
-   * 
-   * - PAI_isolate: a subscription PAI resource group (PAI CPU).
-   * 
-   * - PAI_share: a pay-as-you-go PAI resource group (PAI GPU).
+   * - PAI_isolate: PAI subscription resource group (PAI CPU).
+   * - PAI_share: PAI pay-as-you-go resource group (PAI GPU).
    * 
    * @example
    * PAI_share
@@ -103,9 +99,8 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The type of the resource quota. Valid value:
-   * 
-   * PAI: a GPU resource group cluster of MaxCompute.
+   * The type of the resource quota. Valid values:
+   * - PAI: MaxCompute GPU resource group clusters.
    * 
    * @example
    * PAI
@@ -116,7 +111,7 @@ export class ListQuotasResponseBodyQuotas extends $dara.Model {
    * The list of specification descriptions.
    * 
    * @example
-   * {\\"cu\\":\\"11500\\",\\"minCu\\":\\"2300\\",\\"parentId\\":\\"0\\"}
+   * {\"cu\":\"11500\",\"minCu\":\"2300\",\"parentId\":\"0\"}
    */
   specs?: ListQuotasResponseBodyQuotasSpecs[];
   static names(): { [key: string]: string } {
@@ -163,7 +158,7 @@ export class ListQuotasResponseBody extends $dara.Model {
   quotas?: ListQuotasResponseBodyQuotas[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -171,7 +166,7 @@ export class ListQuotasResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of resource quotas that meet the filter condition.
+   * The number of resource quotas that meet the filter conditions.
    * 
    * @example
    * 1

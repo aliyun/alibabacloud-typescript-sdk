@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProductsResponseBodyProducts extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the user has permission to purchase the product.
+   * Whether user has permission to purchase
    */
   hasPermissionToPurchase?: boolean;
   /**
@@ -18,12 +18,19 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   isPurchased?: boolean;
   /**
    * @remarks
-   * The product code.
+   * The commodity code.
    * 
    * @example
    * DataWorks_isolate
    */
   productCode?: string;
+  /**
+   * @remarks
+   * The product ID.
+   * 
+   * @example
+   * PAI_share
+   */
   productId?: string;
   /**
    * @remarks
@@ -74,6 +81,9 @@ export class ListProductsResponseBodyServices extends $dara.Model {
   /**
    * @remarks
    * The activation URL.
+   * 
+   * @example
+   * https://common-buy.aliyun.com/?commodityCode=oss
    */
   openUrl?: string;
   /**

@@ -45,14 +45,13 @@ export class GetConfigResponseBodyLabels extends $dara.Model {
 export class GetConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The category of the configuration item. The following categories are supported:
-   * 
-   * - CommonResourceConfig: common resource configuration
-   * - DLCAutoRecycle: DLC automatic reclamation
+   * The categorization of the configuration item. Valid values:
+   * - CommonResourceConfig: general resource configuration
+   * - DLCAutoRecycle: automatic DLC revoke
    * - DLCPriorityConfig: DLC priority settings
    * - DSWPriorityConfig: DSW priority settings
-   * - QuotaMaximumDuration: maximum runtime duration configuration for DLC jobs in a quota
-   * - CommonTagConfig: tag settings
+   * - QuotaMaximumDuration: maximum runtime of DLC nodes for a quota
+   * - CommonTagConfig: label settings
    * 
    * @example
    * CommonResourceConfig
@@ -60,13 +59,12 @@ export class GetConfigResponseBody extends $dara.Model {
   categoryName?: string;
   /**
    * @remarks
-   * The key of the configuration item. The following keys are supported:
-   * 
-   * - tempStoragePath: the temporary storage path. This key is valid only when CategoryName is set to CommonResourceConfig.
-   * - isAutoRecycle: the automatic reclamation configuration. This key is valid only when CategoryName is set to DLCAutoRecycle.
-   * - priorityConfig: the priority configuration. This key is valid only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig.
-   * - quotaMaximumDuration: the maximum runtime duration configuration for DLC jobs in a quota. This key is valid only when CategoryName is set to QuotaMaximumDuration.
-   * - predefinedTags: the preset tags for the workspace. Resources created in the workspace must include these tags.
+   * The key of the configuration item. Valid values:
+   * - tempStoragePath: temporary storage path, which can be used only when CategoryName is set to CommonResourceConfig
+   * - isAutoRecycle: automatic revoke configuration, which can be used only when CategoryName is set to DLCAutoRecycle
+   * - priorityConfig: priority configuration, which can be used only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig
+   * - quotaMaximumDuration: maximum runtime of DLC nodes for a quota, which can be used only when CategoryName is set to QuotaMaximumDuration
+   * - predefinedTags: preset labels for the workspace, which must be added to created resources
    * 
    * @example
    * tempStoragePath
@@ -82,7 +80,7 @@ export class GetConfigResponseBody extends $dara.Model {
   configValue?: string;
   /**
    * @remarks
-   * The time when the configuration item was created, in UTC.
+   * The UTC time when the configuration item was created.
    * 
    * @example
    * 2026-07-17T06:53:04.000Z
@@ -90,7 +88,7 @@ export class GetConfigResponseBody extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the configuration item was last modified, in UTC.
+   * The UTC time when the configuration item was modified.
    * 
    * @example
    * 2026-07-17T06:55:04.000Z

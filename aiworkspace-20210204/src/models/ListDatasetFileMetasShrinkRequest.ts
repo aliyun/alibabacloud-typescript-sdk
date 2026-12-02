@@ -89,7 +89,7 @@ export class ListDatasetFileMetasShrinkRequest extends $dara.Model {
    * <notice>To avoid conflicts, do not mix this query statement with other query parameters.</notice>
    * 
    * @example
-   * (FileUpdateTime > \\"2025-02-28T00:00:00Z\\" AND FileUpdateTime < \\"2025-05-30T09:27:29Z\\") AND FileDir:\\"blue_car\\" AND NOT FileName="toyota.jpg" AND (( Tags.all=\\"lane line\\" AND Tags.all=\\"barrier gate\\") OR NOT Tags.user=\\"rainy days\\" ) AND HAS SemanticIndexJobId AND Content:\\"a fallen water horse\\" AND TopK=100 AND SignMode=\\"PUBLIC\\"
+   * (FileUpdateTime > \"2025-02-28T00:00:00Z\" AND FileUpdateTime < \"2025-05-30T09:27:29Z\") AND FileDir:\"blue_car\" AND NOT FileName="toyota.jpg" AND (( Tags.all=\"lane line\" AND Tags.all=\"barrier gate\") OR NOT Tags.user=\"rainy days\" ) AND HAS SemanticIndexJobId AND Content:\"a fallen water horse\" AND TopK=100 AND SignMode=\"PUBLIC\"
    */
   queryExpression?: string;
   /**

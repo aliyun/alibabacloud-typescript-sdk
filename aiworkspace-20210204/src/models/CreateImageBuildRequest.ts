@@ -37,7 +37,7 @@ export class CreateImageBuildRequestBuildConfigDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
+   * The custom mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
    * 
    * @example
    * {"fs.oss.download.thread.concurrency":"10"}
@@ -45,7 +45,7 @@ export class CreateImageBuildRequestBuildConfigDataSources extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
+   * The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
    * 
    * @example
    * oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/
@@ -119,7 +119,7 @@ export class CreateImageBuildRequestBuildConfig extends $dara.Model {
   dockerfilePath?: string;
   /**
    * @remarks
-   * The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
+   * The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
    * 
    * @example
    * {
@@ -220,7 +220,7 @@ export class CreateImageBuildRequestImage extends $dara.Model {
   labels?: CreateImageBuildRequestImageLabels[];
   /**
    * @remarks
-   * The image name. The naming rules are as follows:
+   * The naming rules are as follows:
    * * The name must be 1 to 50 characters in length.
    * * The name can contain lowercase letters, digits, and hyphens (-), and must start with a letter.
    * * The name must be unique within the same workspace.
@@ -314,7 +314,7 @@ export class CreateImageBuildRequestResourceResourceConfig extends $dara.Model {
 export class CreateImageBuildRequestResource extends $dara.Model {
   /**
    * @remarks
-   * The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.
+   * The pay-as-you-go resource specification. This parameter is required when you use a public resource group.
    * 
    * @example
    * ecs.c6.large
@@ -327,7 +327,7 @@ export class CreateImageBuildRequestResource extends $dara.Model {
   resourceConfig?: CreateImageBuildRequestResourceResourceConfig;
   /**
    * @remarks
-   * The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.
+   * The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.
    * 
    * @example
    * quotaadzoqup693z
@@ -374,7 +374,7 @@ export class CreateImageBuildRequestResource extends $dara.Model {
 export class CreateImageBuildRequestTargetRegistry extends $dara.Model {
   /**
    * @remarks
-   * The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.
+   * The image service instance ID. This parameter is required when you use ACR as the image service.
    * 
    * @example
    * cri-**abcd
@@ -382,7 +382,7 @@ export class CreateImageBuildRequestTargetRegistry extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The registry type. Only Container Registry Enterprise Edition is supported as the target registry.
+   * Only ACR Enterprise Edition is supported as the target image service.
    * 
    * This parameter is required.
    * 
@@ -416,8 +416,8 @@ export class CreateImageBuildRequestTargetRegistry extends $dara.Model {
 export class CreateImageBuildRequestUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The default routing of the network interface controller (NIC). Valid values:
-   * * eth1: Uses the user\\"s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
+   * The default routing.
+   * * eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
    * 
    * @example
    * eth1
@@ -448,7 +448,7 @@ export class CreateImageBuildRequestUserVpc extends $dara.Model {
   switchId?: string;
   /**
    * @remarks
-   * The VPC ID. When the build task accesses a user\\"s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.
+   * The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.
    * 
    * @example
    * vpc-abcdef**
@@ -497,7 +497,7 @@ export class CreateImageBuildRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The visibility. Valid values:
+   * The visibility.
    * - **PUBLIC**: Public.
    * - **PRIVATE**: Private.
    * 
@@ -507,7 +507,7 @@ export class CreateImageBuildRequest extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * **The build configuration, which specifies the content of the Dockerfile to be built.**
+   * **The build configuration. Specifies the content of the Dockerfile to be built.**
    * 
    * This parameter is required.
    */
@@ -521,7 +521,7 @@ export class CreateImageBuildRequest extends $dara.Model {
   image?: CreateImageBuildRequestImage;
   /**
    * @remarks
-   * The name of the image build task.
+   * The name of the image build job.
    * 
    * @example
    * build-my-image
@@ -529,7 +529,15 @@ export class CreateImageBuildRequest extends $dara.Model {
   imageBuildJobName?: string;
   /**
    * @remarks
-   * Specifies whether to overwrite the existing image version in the image repository.
+   * The custom tags for the image build job.
+   * 
+   * @example
+   * {"labelKey":"labelValue"}
+   */
+  imageBuildJobTags?: { [key: string]: any };
+  /**
+   * @remarks
+   * Specifies whether to overwrite an existing image version in the image repository.
    */
   overwriteImageTag?: boolean;
   /**
@@ -542,14 +550,14 @@ export class CreateImageBuildRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resources used to run the task.
+   * The runtime resources for the task.
    * 
    * This parameter is required.
    */
   resource?: CreateImageBuildRequestResource;
   /**
    * @remarks
-   * **The target registry configuration.**
+   * **The target image service configuration.**
    * 
    * This parameter is required.
    */
@@ -576,6 +584,7 @@ export class CreateImageBuildRequest extends $dara.Model {
       buildConfig: 'BuildConfig',
       image: 'Image',
       imageBuildJobName: 'ImageBuildJobName',
+      imageBuildJobTags: 'ImageBuildJobTags',
       overwriteImageTag: 'OverwriteImageTag',
       regionId: 'RegionId',
       resource: 'Resource',
@@ -592,6 +601,7 @@ export class CreateImageBuildRequest extends $dara.Model {
       buildConfig: CreateImageBuildRequestBuildConfig,
       image: CreateImageBuildRequestImage,
       imageBuildJobName: 'string',
+      imageBuildJobTags: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       overwriteImageTag: 'boolean',
       regionId: 'string',
       resource: CreateImageBuildRequestResource,
@@ -607,6 +617,9 @@ export class CreateImageBuildRequest extends $dara.Model {
     }
     if(this.image && typeof (this.image as any).validate === 'function') {
       (this.image as any).validate();
+    }
+    if(this.imageBuildJobTags) {
+      $dara.Model.validateMap(this.imageBuildJobTags);
     }
     if(this.resource && typeof (this.resource as any).validate === 'function') {
       (this.resource as any).validate();

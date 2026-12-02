@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDatasetJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the dataset version.
+   * The dataset version name.
    * 
    * @example
    * v1
@@ -13,7 +13,7 @@ export class UpdateDatasetJobRequest extends $dara.Model {
   datasetVersion?: string;
   /**
    * @remarks
-   * The description of the dataset job.
+   * The description of the dataset task.
    * 
    * @example
    * This is a job description of a dataset.
@@ -21,7 +21,7 @@ export class UpdateDatasetJobRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the workspace. For more information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+   * The workspace ID. You can obtain the workspace ID by calling the [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) operation.
    * 
    * @example
    * 478**

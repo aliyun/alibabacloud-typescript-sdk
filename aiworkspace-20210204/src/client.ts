@@ -362,7 +362,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+   * Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
    * 
    * @param request - CreateCodeSourceRequest
    * @param headers - map
@@ -435,7 +435,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+   * Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
    * 
    * @param request - CreateCodeSourceRequest
    * @returns CreateCodeSourceResponse
@@ -1116,7 +1116,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+   * Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
    * 
    * @remarks
    * ## Request description.
@@ -1148,6 +1148,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.imageBuildJobName)) {
       body["ImageBuildJobName"] = request.imageBuildJobName;
+    }
+
+    if (!$dara.isNull(request.imageBuildJobTags)) {
+      body["ImageBuildJobTags"] = request.imageBuildJobTags;
     }
 
     if (!$dara.isNull(request.overwriteImageTag)) {
@@ -1194,7 +1198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+   * Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
    * 
    * @remarks
    * ## Request description.
@@ -2121,7 +2125,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a dataset Job.
+   * Deletes a dataset task.
    * 
    * @param request - DeleteDatasetJobRequest
    * @param headers - map
@@ -2148,7 +2152,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a dataset Job.
+   * Deletes a dataset task.
    * 
    * @param request - DeleteDatasetJobRequest
    * @returns DeleteDatasetJobResponse
@@ -2956,7 +2960,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a code source configuration.
+   * Retrieves the details of a code configuration.
    * 
    * @param request - GetCodeSourceRequest
    * @param headers - map
@@ -2983,7 +2987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a code source configuration.
+   * Retrieves the details of a code configuration.
    * 
    * @param request - GetCodeSourceRequest
    * @returns GetCodeSourceResponse
@@ -2995,7 +2999,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the workspace configuration.
+   * Retrieves workspace configurations.
    * 
    * @param request - GetConfigRequest
    * @param headers - map
@@ -3036,7 +3040,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the workspace configuration.
+   * Retrieves workspace configurations.
    * 
    * @param request - GetConfigRequest
    * @returns GetConfigResponse
@@ -3509,6 +3513,45 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getImageWithOptions(ImageId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the details of an image build.
+   * 
+   * @param request - GetImageBuildRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetImageBuildResponse
+   */
+  async getImageBuildWithOptions(ImageBuildId: string, request: $_model.GetImageBuildRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetImageBuildResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetImageBuild",
+      version: "2021-02-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/imagebuilds/${$dara.URL.percentEncode(ImageBuildId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetImageBuildResponse>(await this.callApi(params, req, runtime), new $_model.GetImageBuildResponse({}));
+  }
+
+  /**
+   * Retrieves the details of an image build.
+   * 
+   * @param request - GetImageBuildRequest
+   * @returns GetImageBuildResponse
+   */
+  async getImageBuild(ImageBuildId: string, request: $_model.GetImageBuildRequest): Promise<$_model.GetImageBuildResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getImageBuildWithOptions(ImageBuildId, request, headers, runtime);
   }
 
   /**
@@ -4790,7 +4833,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of features.
+   * Lists attributes.
    * 
    * @param request - ListFeaturesRequest
    * @param headers - map
@@ -4823,7 +4866,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of features.
+   * Lists attributes.
    * 
    * @param request - ListFeaturesRequest
    * @returns ListFeaturesResponse
@@ -4835,7 +4878,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of image labels.
+   * Retrieves a list of image labels.
    * 
    * @param request - ListImageLabelsRequest
    * @param headers - map
@@ -4884,7 +4927,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of image labels.
+   * Retrieves a list of image labels.
    * 
    * @param request - ListImageLabelsRequest
    * @returns ListImageLabelsResponse
@@ -5246,7 +5289,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of user permissions in a workspace.
+   * Queries the permissions of a user in a workspace.
    * 
    * @param request - ListPermissionsRequest
    * @param headers - map
@@ -5273,7 +5316,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of user permissions in a workspace.
+   * Queries the permissions of a user in a workspace.
    * 
    * @param request - ListPermissionsRequest
    * @returns ListPermissionsResponse
@@ -5448,7 +5491,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists resources associated with a workspace.
+   * Lists the resources associated with a workspace.
    * 
    * @param request - ListResourcesRequest
    * @param headers - map
@@ -5525,7 +5568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists resources associated with a workspace.
+   * Lists the resources associated with a workspace.
    * 
    * @param request - ListResourcesRequest
    * @returns ListResourcesResponse
@@ -6403,7 +6446,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the code configuration.
+   * Updates a code configuration.
    * 
    * @param request - UpdateCodeSourceRequest
    * @param headers - map
@@ -6468,7 +6511,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the code configuration.
+   * Updates a code configuration.
    * 
    * @param request - UpdateCodeSourceRequest
    * @returns UpdateCodeSourceResponse
@@ -6769,7 +6812,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a dataset job.
+   * Updates a dataset task.
    * 
    * @param request - UpdateDatasetJobRequest
    * @param headers - map
@@ -6810,7 +6853,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a dataset job.
+   * Updates a dataset task.
    * 
    * @param request - UpdateDatasetJobRequest
    * @returns UpdateDatasetJobResponse

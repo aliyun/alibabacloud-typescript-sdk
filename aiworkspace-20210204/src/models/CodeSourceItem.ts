@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CodeSourceItem extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the code configuration.
+   * The visibility of the code source configuration.
    * 
    * @example
    * PUBLIC
@@ -14,8 +14,8 @@ export class CodeSourceItem extends $dara.Model {
   /**
    * @remarks
    * The clone mode. Valid values:
-   * - 0: Create a subdirectory.
-   * - 1: Tile to the current directory.
+   * - 0: Creates a subdirectory.
+   * - 1: Tiles to the current directory.
    * 
    * @example
    * 0
@@ -39,7 +39,7 @@ export class CodeSourceItem extends $dara.Model {
   codeCommit?: string;
   /**
    * @remarks
-   * The address of the code repository.
+   * The URL of the code repository.
    * 
    * @example
    * https://code.aliyun.com/****
@@ -50,7 +50,7 @@ export class CodeSourceItem extends $dara.Model {
    * The token used to access code in the repository.
    * 
    * @example
-   * xxxx
+   * RAT01F**********
    */
   codeRepoAccessToken?: string;
   /**
@@ -63,7 +63,7 @@ export class CodeSourceItem extends $dara.Model {
   codeRepoUserName?: string;
   /**
    * @remarks
-   * The code configuration ID.
+   * The code source configuration ID.
    * 
    * @example
    * code-202**********
@@ -95,7 +95,7 @@ export class CodeSourceItem extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
    * @example
    * 2021-01-18T12:52:15Z

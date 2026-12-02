@@ -30,6 +30,9 @@ export class CreateProductOrdersResponseBody extends $dara.Model {
   /**
    * @remarks
    * The list of IDs of the successfully purchased products.
+   * 
+   * @example
+   * ["PAI_share"]
    */
   productIds?: string[];
   /**

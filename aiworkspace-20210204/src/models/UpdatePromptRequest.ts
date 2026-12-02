@@ -19,8 +19,8 @@ export class UpdatePromptRequest extends $dara.Model {
    * {
    *   "context":"You are an experienced driver with ten years of driving experience. Please analyze and judge the image scenario below.",
    *   "inputData":"{
-   *     \\"Reflective tape\\": \\"Usually yellow or yellow-and-black striped, affixed to permanent protruding obstacles such as wall corners to alert drivers.\\",
-   *     \\"Parking lock\\": \\"Also known as a parking space lock. When raised, it prevents the parking space from being occupied. If a parking lock is present, be sure to indicate whether it is in the raised or lowered state.\\",
+   *     \"Reflective tape\": \"Usually yellow or yellow-and-black striped, affixed to permanent protruding obstacles such as wall corners to alert drivers.\",
+   *     \"Parking lock\": \"Also known as a parking space lock. When raised, it prevents the parking space from being occupied. If a parking lock is present, be sure to indicate whether it is in the raised or lowered state.\",
    *   }"
    * }
    */

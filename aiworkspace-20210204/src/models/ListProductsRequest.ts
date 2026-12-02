@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProductsRequest extends $dara.Model {
   /**
    * @remarks
-   * The product codes, separated by commas.
+   * The comma-separated commodity codes.
    * 
    * @example
    * PAI_isolate
@@ -13,12 +13,19 @@ export class ListProductsRequest extends $dara.Model {
   productCodes?: string;
   /**
    * @remarks
-   * The service codes, separated by commas.
+   * The comma-separated service codes.
    * 
    * @example
    * oss
    */
   serviceCodes?: string;
+  /**
+   * @remarks
+   * Specifies whether to return detailed information. Default value: false.
+   * 
+   * @example
+   * false
+   */
   verbose?: boolean;
   static names(): { [key: string]: string } {
     return {

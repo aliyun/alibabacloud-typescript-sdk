@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetMemberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.
+   * The account type of the member. Valid values:
+   * - 1: Alibaba Cloud account.
+   * - 5: RAM user.
+   * - 6: RAM role.
    * 
    * @example
    * 5
@@ -21,7 +24,7 @@ export class GetMemberResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The creation time in UTC, in ISO 8601 format.
+   * The creation time in UTC. The time is in ISO 8601 format.
    * 
    * @example
    * 2021-01-21T17:12:35.232Z
@@ -53,7 +56,7 @@ export class GetMemberResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of roles.
+   * The roles.
    */
   roles?: string[];
   /**

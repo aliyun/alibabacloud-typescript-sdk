@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConnectionModels extends $dara.Model {
   /**
    * @remarks
-   * The model\\"s display name.
+   * The model\"s display name.
    * 
    * @example
    * BGE model deploy.

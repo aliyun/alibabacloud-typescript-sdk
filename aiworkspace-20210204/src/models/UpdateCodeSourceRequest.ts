@@ -6,8 +6,8 @@ export class UpdateCodeSourceRequest extends $dara.Model {
   /**
    * @remarks
    * The clone mode. Valid values:
-   * - 0 (default): Create a subdirectory.
-   * - 1: Tile to the current directory.
+   * - 0 (default): Creates a subdirectory.
+   * - 1: Tiles to the current directory.
    * 
    * @example
    * 0
@@ -31,7 +31,7 @@ export class UpdateCodeSourceRequest extends $dara.Model {
   codeCommit?: string;
   /**
    * @remarks
-   * The URL of the code repository.
+   * The address of the code repository.
    * 
    * @example
    * https://code.aliyun.com/******
@@ -42,7 +42,7 @@ export class UpdateCodeSourceRequest extends $dara.Model {
    * The access token corresponding to the username.
    * 
    * @example
-   * ***
+   * RAT01********
    */
   codeRepoAccessToken?: string;
   /**

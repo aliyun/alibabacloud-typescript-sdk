@@ -38,8 +38,8 @@ export class GetPromptResponseBody extends $dara.Model {
    * {
    *   "context":"You are an experienced driver with ten years of driving experience. Please analyze and judge the following image scenario.",
    *   "inputData":"{
-   *     \\"Reflective tape\\": \\"Usually yellow or yellow-and-black striped, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them. It is strip-shaped, not a traffic cone, not a parking lock, and not a water barrier!\\",
-   *     \\"Parking lock\\": \\"Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, make sure to output whether it is in the raised or lowered state. It is in the raised state if the lifting frame is up; otherwise, it is in the lowered state.\\"
+   *     \"Reflective tape\": \"Usually yellow or yellow-and-black striped, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them. It is strip-shaped, not a traffic cone, not a parking lock, and not a water barrier!\",
+   *     \"Parking lock\": \"Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, make sure to output whether it is in the raised or lowered state. It is in the raised state if the lifting frame is up; otherwise, it is in the lowered state.\"
    *   }"
    * }
    */
