@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi, * as $OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,10 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "DtsAI";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'cn-beijing': "dtsai.cn-beijing.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("dtsai", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -117,7 +118,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.
+   * Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
    * 
    * @param request - AuthorizeFileUploadRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -160,7 +161,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.
+   * Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
    * 
    * @param request - AuthorizeFileUploadRequest
    * @returns AuthorizeFileUploadResponse
@@ -174,15 +175,21 @@ export default class Client extends OpenApi {
    * Creates a document parsing task.
    * 
    * @remarks
-   * - Region: Only China (Beijing) is supported.
-   * - Fees: The service is free of charge during the public preview period.
+   * - Region: Only the China (Beijing) region is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
    * 
-   * @param request - CreateDocParserJobRequest
+   * @param tmpReq - CreateDocParserJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateDocParserJobResponse
    */
-  async createDocParserJobWithOptions(request: $_model.CreateDocParserJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDocParserJobResponse> {
-    request.validate();
+  async createDocParserJobWithOptions(tmpReq: $_model.CreateDocParserJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDocParserJobResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateDocParserJobShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.reserved)) {
+      request.reservedShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.agentName)) {
       query["AgentName"] = request.agentName;
@@ -202,6 +209,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.chunkSummary)) {
       query["ChunkSummary"] = request.chunkSummary;
+    }
+
+    if (!$dara.isNull(request.documentStructure)) {
+      query["DocumentStructure"] = request.documentStructure;
     }
 
     if (!$dara.isNull(request.fileFormat)) {
@@ -268,6 +279,10 @@ export default class Client extends OpenApi {
       query["RegionId"] = request.regionId;
     }
 
+    if (!$dara.isNull(request.reservedShrink)) {
+      query["Reserved"] = request.reservedShrink;
+    }
+
     if (!$dara.isNull(request.responseMode)) {
       query["ResponseMode"] = request.responseMode;
     }
@@ -301,8 +316,8 @@ export default class Client extends OpenApi {
    * Creates a document parsing task.
    * 
    * @remarks
-   * - Region: Only China (Beijing) is supported.
-   * - Fees: The service is free of charge during the public preview period.
+   * - Region: Only the China (Beijing) region is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
    * 
    * @param request - CreateDocParserJobRequest
    * @returns CreateDocParserJobResponse
@@ -382,7 +397,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -390,7 +405,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       createDocParserJobReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -402,9 +417,9 @@ export default class Client extends OpenApi {
    * Retrieves the result of a document parsing task.
    * 
    * @remarks
-   * - Region: Only China (Beijing) is supported.
-   * - Fees: Free of charge during the public preview period.
-   * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+   * - Region: Only the China (Beijing) region is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
+   * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
    * 
    * @param request - DescribeDocParserJobResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -450,9 +465,9 @@ export default class Client extends OpenApi {
    * Retrieves the result of a document parsing task.
    * 
    * @remarks
-   * - Region: Only China (Beijing) is supported.
-   * - Fees: Free of charge during the public preview period.
-   * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+   * - Region: Only the China (Beijing) region is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
+   * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
    * 
    * @param request - DescribeDocParserJobResultRequest
    * @returns DescribeDocParserJobResultResponse
@@ -467,7 +482,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Region: Only China (Beijing) is supported.
-   * - Fees: The service is free of charge during the public preview period.
+   * - Billing: Free of charge during the public preview.
    * 
    * @param request - DescribeDocParserJobStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -510,7 +525,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Region: Only China (Beijing) is supported.
-   * - Fees: The service is free of charge during the public preview period.
+   * - Billing: Free of charge during the public preview.
    * 
    * @param request - DescribeDocParserJobStatusRequest
    * @returns DescribeDocParserJobStatusResponse
@@ -521,18 +536,30 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the content of a web page.
+   * Retrieves web page content.
    * 
    * @remarks
-   * - Region: Only China (Beijing) and Singapore regions are supported.
-   * - Fees: Free of charge during the public preview period.
+   * - Region: Only China North 2 (Beijing) is supported.
+   * - Billing: Free during the public preview. No fees are charged.
+   * General notes:
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+   * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+   * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
    * 
-   * @param request - WebFetchRequest
+   * @param tmpReq - WebFetchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns WebFetchResponse
    */
-  async webFetchWithOptions(request: $_model.WebFetchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.WebFetchResponse> {
-    request.validate();
+  async webFetchWithOptions(tmpReq: $_model.WebFetchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.WebFetchResponse> {
+    tmpReq.validate();
+    let request = new $_model.WebFetchShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.reserved)) {
+      request.reservedShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.agentName)) {
       query["AgentName"] = request.agentName;
@@ -544,6 +571,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.reservedShrink)) {
+      query["Reserved"] = request.reservedShrink;
     }
 
     if (!$dara.isNull(request.url)) {
@@ -568,11 +599,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the content of a web page.
+   * Retrieves web page content.
    * 
    * @remarks
-   * - Region: Only China (Beijing) and Singapore regions are supported.
-   * - Fees: Free of charge during the public preview period.
+   * - Region: Only China North 2 (Beijing) is supported.
+   * - Billing: Free during the public preview. No fees are charged.
+   * General notes:
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+   * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+   * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
    * 
    * @param request - WebFetchRequest
    * @returns WebFetchResponse
@@ -583,18 +620,31 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a web search.
+   * Searches the web.
    * 
    * @remarks
-   * - Region: Only China (Beijing) and Singapore regions are supported.
-   * - Fees: Free during the public preview period. No fees are charged.
+   * - Region: Only China North 2 (Beijing) is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
+   * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+   * General notes:
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+   * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. 
+   * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
    * 
-   * @param request - WebSearchRequest
+   * @param tmpReq - WebSearchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns WebSearchResponse
    */
-  async webSearchWithOptions(request: $_model.WebSearchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.WebSearchResponse> {
-    request.validate();
+  async webSearchWithOptions(tmpReq: $_model.WebSearchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.WebSearchResponse> {
+    tmpReq.validate();
+    let request = new $_model.WebSearchShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.reserved)) {
+      request.reservedShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.agentName)) {
       query["AgentName"] = request.agentName;
@@ -610,6 +660,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.reservedShrink)) {
+      query["Reserved"] = request.reservedShrink;
     }
 
     if (!$dara.isNull(request.urlScopeDomains)) {
@@ -638,11 +692,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a web search.
+   * Searches the web.
    * 
    * @remarks
-   * - Region: Only China (Beijing) and Singapore regions are supported.
-   * - Fees: Free during the public preview period. No fees are charged.
+   * - Region: Only China North 2 (Beijing) is supported.
+   * - Billing: Free to use during the public preview. No fees are charged.
+   * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+   * General notes:
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+   * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. 
+   * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
    * 
    * @param request - WebSearchRequest
    * @returns WebSearchResponse
@@ -650,6 +711,16 @@ export default class Client extends OpenApi {
   async webSearch(request: $_model.WebSearchRequest): Promise<$_model.WebSearchResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.webSearchWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

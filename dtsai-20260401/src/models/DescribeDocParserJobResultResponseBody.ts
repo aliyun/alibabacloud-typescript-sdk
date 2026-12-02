@@ -46,16 +46,22 @@ export class DescribeDocParserJobResultResponseBody extends $dara.Model {
   /**
    * @remarks
    * The result format.
+   * 
+   * @example
+   * content
    */
   resultType?: string;
   /**
    * @remarks
    * oss url
+   * 
+   * @example
+   * http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&OSSAccessKeyId=****&Signature=****
    */
   resultUrl?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

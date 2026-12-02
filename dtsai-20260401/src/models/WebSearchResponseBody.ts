@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WebSearchResponseBodySearchResult extends $dara.Model {
   /**
    * @remarks
-   * The snippet of the web page content.
+   * The summary of the web page content.
    * 
    * @example
    * Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications.
@@ -100,7 +100,7 @@ export class WebSearchResponseBody extends $dara.Model {
   searchResult?: WebSearchResponseBodySearchResult[];
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -108,7 +108,7 @@ export class WebSearchResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of results returned.
+   * The actual total number of returned results.
    * 
    * @example
    * 10

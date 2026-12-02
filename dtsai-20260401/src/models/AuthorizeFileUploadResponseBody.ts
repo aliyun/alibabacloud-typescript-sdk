@@ -5,8 +5,29 @@ import * as $dara from '@darabonba/typescript';
 /**
  */
 export class AuthorizeFileUploadResponseBodyAuthorizations extends $dara.Model {
+  /**
+   * @remarks
+   * The Base64-encoded PostObject policy, which includes the object key and file size limit.
+   * 
+   * @example
+   * eyJleHBpcmF0aW9uIjo...
+   */
   encodedPolicy?: string;
+  /**
+   * @remarks
+   * The object key that must be used as-is for the upload.
+   * 
+   * @example
+   * 0a1b_123456_0123456789abcdef0123456789abcdef
+   */
   objectKey?: string;
+  /**
+   * @remarks
+   * The policy signature.
+   * 
+   * @example
+   * masked-signature
+   */
   signature?: string;
   static names(): { [key: string]: string } {
     return {
@@ -42,6 +63,10 @@ export class AuthorizeFileUploadResponseBody extends $dara.Model {
    * STS.NV5xxx
    */
   accessKeyId?: string;
+  /**
+   * @remarks
+   * The list of OSS PostObject direct upload authorizations returned in batch.
+   */
   authorizations?: AuthorizeFileUploadResponseBodyAuthorizations[];
   /**
    * @remarks
@@ -53,7 +78,7 @@ export class AuthorizeFileUploadResponseBody extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The Base64-encoded PostObject policy, which includes the ObjectKey and file size limits.
+   * The Base64-encoded PostObject policy, which includes the object key and file size limit.
    * 
    * @example
    * eyJleHBpcmF0aW9uIjo...
@@ -83,10 +108,17 @@ export class AuthorizeFileUploadResponseBody extends $dara.Model {
    * The parameter [Query] is not valid.
    */
   errorMessage?: string;
+  /**
+   * @remarks
+   * The expiration time of the OSS PostObject direct upload authorization.
+   * 
+   * @example
+   * 0
+   */
   expireTime?: number;
   /**
    * @remarks
-   * The business-level HTTP status code.
+   * The business semantic status code.
    * 
    * @example
    * 200
@@ -110,7 +142,7 @@ export class AuthorizeFileUploadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The Security Token Service (STS) temporary security token.
+   * The temporary Security Token Service (STS) token.
    * 
    * @example
    * CAISxxx
@@ -126,7 +158,7 @@ export class AuthorizeFileUploadResponseBody extends $dara.Model {
   signature?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

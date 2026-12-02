@@ -6,11 +6,14 @@ export class DescribeDocParserJobResultRequest extends $dara.Model {
   /**
    * @remarks
    * The agent name.
+   * 
+   * @example
+   * codex
    */
   agentName?: string;
   /**
    * @remarks
-   * The document parsing task ID, obtained by calling CreateDocParserJob.
+   * The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
    * 
    * This parameter is required.
    * 
@@ -31,6 +34,9 @@ export class DescribeDocParserJobResultRequest extends $dara.Model {
   /**
    * @remarks
    * The result type.
+   * 
+   * @example
+   * content
    */
   resultType?: string;
   static names(): { [key: string]: string } {

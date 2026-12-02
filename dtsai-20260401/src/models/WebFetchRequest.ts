@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class WebFetchRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent name.
+   * The name of the agent.
+   * 
+   * @example
+   * codex
    */
   agentName?: string;
   /**
@@ -34,7 +37,15 @@ export class WebFetchRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The URL of the target web page to crawl.
+   * Reserved for system use. You do not need to specify this parameter.
+   * 
+   * @example
+   * {}
+   */
+  reserved?: { [key: string]: any };
+  /**
+   * @remarks
+   * The URL of the target web page to fetch.
    * 
    * This parameter is required.
    * 
@@ -47,6 +58,7 @@ export class WebFetchRequest extends $dara.Model {
       agentName: 'AgentName',
       outputFormat: 'OutputFormat',
       regionId: 'RegionId',
+      reserved: 'Reserved',
       url: 'Url',
     };
   }
@@ -56,11 +68,15 @@ export class WebFetchRequest extends $dara.Model {
       agentName: 'string',
       outputFormat: 'string',
       regionId: 'string',
+      reserved: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       url: 'string',
     };
   }
 
   validate() {
+    if(this.reserved) {
+      $dara.Model.validateMap(this.reserved);
+    }
     super.validate();
   }
 

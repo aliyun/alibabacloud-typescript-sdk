@@ -5,6 +5,7 @@ export { AuthorizeFileUploadResponseBody } from './AuthorizeFileUploadResponseBo
 export { AuthorizeFileUploadResponse } from './AuthorizeFileUploadResponse';
 export { CreateDocParserJobRequest } from './CreateDocParserJobRequest';
 export { CreateDocParserJobAdvanceRequest } from './CreateDocParserJobAdvanceRequest';
+export { CreateDocParserJobShrinkRequest } from './CreateDocParserJobShrinkRequest';
 export { CreateDocParserJobResponseBody } from './CreateDocParserJobResponseBody';
 export { CreateDocParserJobResponse } from './CreateDocParserJobResponse';
 export { DescribeDocParserJobResultRequest } from './DescribeDocParserJobResultRequest';
@@ -14,8 +15,10 @@ export { DescribeDocParserJobStatusRequest } from './DescribeDocParserJobStatusR
 export { DescribeDocParserJobStatusResponseBody } from './DescribeDocParserJobStatusResponseBody';
 export { DescribeDocParserJobStatusResponse } from './DescribeDocParserJobStatusResponse';
 export { WebFetchRequest } from './WebFetchRequest';
+export { WebFetchShrinkRequest } from './WebFetchShrinkRequest';
 export { WebFetchResponseBody } from './WebFetchResponseBody';
 export { WebFetchResponse } from './WebFetchResponse';
 export { WebSearchRequest } from './WebSearchRequest';
+export { WebSearchShrinkRequest } from './WebSearchShrinkRequest';
 export { WebSearchResponseBody } from './WebSearchResponseBody';
 export { WebSearchResponse } from './WebSearchResponse';

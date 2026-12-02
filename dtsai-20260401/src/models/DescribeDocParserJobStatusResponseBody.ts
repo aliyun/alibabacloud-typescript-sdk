@@ -21,7 +21,7 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The failure reason. This parameter has a value only when Status is failed.
+   * The cause of the failure. This parameter is returned only when Status is set to failed.
    * 
    * @example
    * Failed Message
@@ -47,17 +47,17 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
    * @remarks
    * The task status. Valid values:
    * 
-   * - **init**: Created and being prepared.
+   * - **init**: The task is created and being prepared.
    * 
-   * - **pending**: Queued and waiting to be scheduled.
+   * - **pending**: The task is queued and waiting to be scheduled.
    * 
-   * - **running**: Being processed and parsed.
+   * - **running**: The task is being processed and parsed.
    * 
-   * - **success**: Completed. You can call DescribeDocParserJobResult to obtain the result.
+   * - **success**: The task is completed. You can call the DescribeDocParserJobResult operation to obtain the result.
    * 
-   * - **failed**: Failed. The reason is provided in FailureMessage.
+   * - **failed**: The task failed. The cause is provided in the FailureMessage parameter.
    * 
-   * - **cancelled**: Cancelled.
+   * - **cancelled**: The task is canceled.
    * 
    * @example
    * running
@@ -65,7 +65,7 @@ export class DescribeDocParserJobStatusResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

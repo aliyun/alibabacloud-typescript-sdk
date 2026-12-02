@@ -59,7 +59,7 @@ export class WebFetchResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
@@ -84,12 +84,12 @@ export class WebFetchResponseBody extends $dara.Model {
   /**
    * @remarks
    * The URL classification result. Valid values:
-   * - **static_html**: A static HTML page.
-   * - **dynamic_js**: A single-page application (SPA) page that requires JavaScript rendering.
-   * - **audio**: An audio file.
-   * - **video**: A video file.
-   * - **document**: A document file (PDF, Word, PPT, or Excel).
-   * - **unknown**: Unrecognizable.
+   * - **static_html**: Static HTML pages.
+   * - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
+   * - **audio**: Audio files.
+   * - **video**: Video files.
+   * - **document**: Document files, such as PDF, Word, PPT, and Excel.
+   * - **unknown**: Unrecognized.
    * 
    * @example
    * static_html

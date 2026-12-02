@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class WebSearchRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent name.
+   * The name of the agent.
+   * 
+   * @example
+   * codex
    */
   agentName?: string;
   /**
@@ -38,12 +41,26 @@ export class WebSearchRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of domain names.
+   * This parameter is reserved and does not need to be specified.
+   * 
+   * @example
+   * {}
+   */
+  reserved?: { [key: string]: any };
+  /**
+   * @remarks
+   * A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
+   * 
+   * @example
+   * spring.io,docs.spring.io
    */
   urlScopeDomains?: string;
   /**
    * @remarks
-   * The URL scope mode.
+   * The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+   * 
+   * @example
+   * allowOnly
    */
   urlScopeMode?: string;
   static names(): { [key: string]: string } {
@@ -52,6 +69,7 @@ export class WebSearchRequest extends $dara.Model {
       maxResults: 'MaxResults',
       query: 'Query',
       regionId: 'RegionId',
+      reserved: 'Reserved',
       urlScopeDomains: 'UrlScopeDomains',
       urlScopeMode: 'UrlScopeMode',
     };
@@ -63,12 +81,16 @@ export class WebSearchRequest extends $dara.Model {
       maxResults: 'number',
       query: 'string',
       regionId: 'string',
+      reserved: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       urlScopeDomains: 'string',
       urlScopeMode: 'string',
     };
   }
 
   validate() {
+    if(this.reserved) {
+      $dara.Model.validateMap(this.reserved);
+    }
     super.validate();
   }
 

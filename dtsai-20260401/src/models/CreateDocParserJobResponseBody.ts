@@ -29,7 +29,7 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The document parsing task ID.
+   * The ID of the document parsing task.
    * 
    * @example
    * job_abc123
@@ -46,26 +46,38 @@ export class CreateDocParserJobResponseBody extends $dara.Model {
   /**
    * @remarks
    * The result data.
+   * 
+   * @example
+   * # Document Title
    */
   result?: string;
   /**
    * @remarks
    * The result type.
+   * 
+   * @example
+   * content
    */
   resultType?: string;
   /**
    * @remarks
-   * The result URL.
+   * The URL of the result.
+   * 
+   * @example
+   * http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&OSSAccessKeyId=****&Signature=****
    */
   resultUrl?: string;
   /**
    * @remarks
    * The status information.
+   * 
+   * @example
+   * running
    */
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

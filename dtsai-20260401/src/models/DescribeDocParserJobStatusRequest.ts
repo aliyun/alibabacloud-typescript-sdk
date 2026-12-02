@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDocParserJobStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent name.
+   * The name of the agent.
+   * 
+   * @example
+   * codex
    */
   agentName?: string;
   /**
    * @remarks
-   * The ID of the document parsing task. You can obtain this ID by calling CreateDocParserJob.
+   * The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
    * 
    * This parameter is required.
    * 
