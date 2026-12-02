@@ -68,10 +68,10 @@ export class CreateScriptVersionRequestInteractionConfigEndConversationConfigTri
   keywords?: string[];
   /**
    * @remarks
-   * The trigger type. Valid values:\\
-   * - TurnLimit: Maximum interaction turns.\\
-   * - IntelligentVoiceAssistant: Intelligent voice assistant.\\
-   * - InteractiveVoiceResponse: Extension transfer.\\
+   * The trigger type. Valid values:\
+   * - TurnLimit: Maximum interaction turns.\
+   * - IntelligentVoiceAssistant: Intelligent voice assistant.\
+   * - InteractiveVoiceResponse: Extension transfer.\
    * - KeyWords: Custom interception.
    * 
    * @example
@@ -221,8 +221,8 @@ export class CreateScriptVersionRequestInteractionConfigSilenceDetectionConfig e
   prompt?: string;
   /**
    * @remarks
-   * The silence timeout in milliseconds.\\
-   * If the user remains silent beyond this value, the silence timeout prompt is played.\\
+   * The silence timeout in milliseconds.\
+   * If the user remains silent beyond this value, the silence timeout prompt is played.\
    * Valid values: 2000 to 10000.
    * 
    * @example
@@ -265,7 +265,7 @@ export class CreateScriptVersionRequestInteractionConfigTransitionConfig extends
    * The prompt for AI-generated transition phrases.
    * 
    * @example
-   * Based on the user\\"s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:
+   * Based on the user\"s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:
    * 1. Use colloquial expressions common in customer service scenarios, keeping the tone natural, polite, and neutral..
    */
   aiPhrasePrompt?: string;
@@ -276,8 +276,8 @@ export class CreateScriptVersionRequestInteractionConfigTransitionConfig extends
   fixedPhraseList?: string[];
   /**
    * @remarks
-   * The method for generating transition phrases. Valid values:\\
-   * - aiGenerated: AI-generated.\\
+   * The method for generating transition phrases. Valid values:\
+   * - aiGenerated: AI-generated.\
    * - fixedPhrase: Fixed phrase.
    * 
    * @example

@@ -68,10 +68,10 @@ export class UpdateScriptVersionRequestInteractionConfigEndConversationConfigTri
   keywords?: string[];
   /**
    * @remarks
-   * The trigger type. Valid values:\\
-   * TurnLimit: Maximum number of interaction turns.\\
-   * IntelligentVoiceAssistant: Intelligent voice assistant.\\
-   * InteractiveVoiceResponse: Extension number transfer.\\
+   * The trigger type. Valid values:\
+   * TurnLimit: Maximum number of interaction turns.\
+   * IntelligentVoiceAssistant: Intelligent voice assistant.\
+   * InteractiveVoiceResponse: Extension number transfer.\
    * KeyWords: Custom interception.
    * 
    * @example
@@ -204,7 +204,7 @@ export class UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfig e
   fallbackControlParamsList?: UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfigFallbackControlParamsList[];
   /**
    * @remarks
-   * The maximum number of continuous silence rounds before hanging up.\\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
+   * The maximum number of continuous silence rounds before hanging up.\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
    * 
    * @example
    * 3
@@ -221,7 +221,7 @@ export class UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfig e
   prompt?: string;
   /**
    * @remarks
-   * The silence timeout period in milliseconds.\\ When the user remains silent beyond the specified value, the silence timeout script is played.\\ Valid values: 2000 to 10000.
+   * The silence timeout period in milliseconds.\ When the user remains silent beyond the specified value, the silence timeout script is played.\ Valid values: 2000 to 10000.
    * 
    * @example
    * 5000
@@ -263,7 +263,7 @@ export class UpdateScriptVersionRequestInteractionConfigTransitionConfig extends
    * The prompt for model generation.
    * 
    * @example
-   * Generate a short transition phrase based on the user\\"s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:
+   * Generate a short transition phrase based on the user\"s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:
    * 1. Use colloquial expressions common in customer service scenarios, and maintain a natural, polite, and neutral tone..
    */
   aiPhrasePrompt?: string;
@@ -274,7 +274,7 @@ export class UpdateScriptVersionRequestInteractionConfigTransitionConfig extends
   fixedPhraseList?: string[];
   /**
    * @remarks
-   * The method for generating transition phrases.\\ Valid values:\\ aiGenerated: model-generated.\\ fixedPhrase: fixed phrase.
+   * The method for generating transition phrases.\ Valid values:\ aiGenerated: model-generated.\ fixedPhrase: fixed phrase.
    * 
    * @example
    * aiGenerated
@@ -339,7 +339,7 @@ export class UpdateScriptVersionRequestInteractionConfig extends $dara.Model {
   endConversationConfig?: UpdateScriptVersionRequestInteractionConfigEndConversationConfig;
   /**
    * @remarks
-   * The delay before playing the initial greeting after the call is connected.\\
+   * The delay before playing the initial greeting after the call is connected.\
    * Unit: milliseconds.
    * 
    * @example
@@ -455,7 +455,7 @@ export class UpdateScriptVersionRequestScriptProfileAgentProfile extends $dara.M
    * The prompt JSON.
    * 
    * @example
-   * {\\"prompts\\":\\"I am a chatbot.\\"}
+   * {\"prompts\":\"I am a chatbot.\"}
    */
   promptsJson?: string;
   /**
@@ -492,7 +492,7 @@ export class UpdateScriptVersionRequestScriptProfileAgentProfile extends $dara.M
 export class UpdateScriptVersionRequestScriptProfileFunctionMeta extends $dara.Model {
   /**
    * @remarks
-   * The ID of the function service.\\
+   * The ID of the function service.\
    * This parameter is required when NluEngine is set to FUNCTION for the current scenario.
    * 
    * @example
@@ -501,7 +501,7 @@ export class UpdateScriptVersionRequestScriptProfileFunctionMeta extends $dara.M
   functionId?: string;
   /**
    * @remarks
-   * The function service name.\\
+   * The function service name.\
    * This parameter is required when NluEngine is set to FUNCTION for the current scenario.
    * 
    * @example
@@ -510,7 +510,7 @@ export class UpdateScriptVersionRequestScriptProfileFunctionMeta extends $dara.M
   functionName?: string;
   /**
    * @remarks
-   * The name of the function trigger.\\
+   * The name of the function trigger.\
    * This parameter is required when NluEngine is set to FUNCTION for the current scenario.
    * 
    * @example
@@ -519,7 +519,7 @@ export class UpdateScriptVersionRequestScriptProfileFunctionMeta extends $dara.M
   httpTriggerName?: string;
   /**
    * @remarks
-   * The URL of the function trigger.\\
+   * The URL of the function trigger.\
    * This parameter is required when NluEngine is set to FUNCTION for the current scenario.
    * 
    * @example
@@ -528,7 +528,7 @@ export class UpdateScriptVersionRequestScriptProfileFunctionMeta extends $dara.M
   httpTriggerUrl?: string;
   /**
    * @remarks
-   * The region where the function service resides.\\
+   * The region where the function service resides.\
    * This parameter is required when NluEngine is set to FUNCTION for the current scenario.
    * 
    * @example
@@ -597,7 +597,7 @@ export class UpdateScriptVersionRequestScriptProfileNluAccessProfile extends $da
 export class UpdateScriptVersionRequestScriptProfile extends $dara.Model {
   /**
    * @remarks
-   * The AgentKey of the chatbot.\\
+   * The AgentKey of the chatbot.\
    * This parameter is required when NluEngine is set to BEEBOT for the current scenario.
    * 
    * @example
@@ -611,7 +611,7 @@ export class UpdateScriptVersionRequestScriptProfile extends $dara.Model {
   agentProfile?: UpdateScriptVersionRequestScriptProfileAgentProfile;
   /**
    * @remarks
-   * The chatbot type.\\
+   * The chatbot type.\
    * This parameter is required when NluEngine is set to BEEBOT for the current scenario.
    * 
    * @example
@@ -620,7 +620,7 @@ export class UpdateScriptVersionRequestScriptProfile extends $dara.Model {
   builderType?: string;
   /**
    * @remarks
-   * The chatbot ID.\\
+   * The chatbot ID.\
    * This parameter is required when NluEngine is set to BEEBOT for the current scenario.
    * 
    * @example
@@ -634,7 +634,7 @@ export class UpdateScriptVersionRequestScriptProfile extends $dara.Model {
   functionMeta?: UpdateScriptVersionRequestScriptProfileFunctionMeta;
   /**
    * @remarks
-   * The dialogue model.\\
+   * The dialogue model.\
    * This parameter is required when NluEngine is set to PROMPTS for the current scenario.
    * 
    * @example
@@ -810,8 +810,8 @@ export class UpdateScriptVersionRequestSynthesizerConfig extends $dara.Model {
   nlsEngine?: string;
   /**
    * @remarks
-   * The pitch.\\
-   * Valid values: -500 to 500.\\
+   * The pitch.\
+   * Valid values: -500 to 500.\
    * Default value: 0.
    * 
    * @example
@@ -825,8 +825,8 @@ export class UpdateScriptVersionRequestSynthesizerConfig extends $dara.Model {
   pronRules?: UpdateScriptVersionRequestSynthesizerConfigPronRules[];
   /**
    * @remarks
-   * The speech rate.\\
-   * Valid values: -500 to 500.\\
+   * The speech rate.\
+   * Valid values: -500 to 500.\
    * Default value: 0.
    * 
    * @example
@@ -843,8 +843,8 @@ export class UpdateScriptVersionRequestSynthesizerConfig extends $dara.Model {
   voice?: string;
   /**
    * @remarks
-   * The volume.\\
-   * Valid values: 0 to 100.\\
+   * The volume.\
+   * Valid values: 0 to 100.\
    * Default value: 50.
    * 
    * @example

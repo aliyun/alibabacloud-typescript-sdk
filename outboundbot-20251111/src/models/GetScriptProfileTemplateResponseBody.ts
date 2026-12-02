@@ -24,7 +24,7 @@ export class GetScriptProfileTemplateResponseBodyData extends $dara.Model {
    * The label definition.
    * 
    * @example
-   * [{\\"name\\":\\"Overall Satisfaction\\",\\"description\\":\\"Collect evaluation information on overall satisfaction with the service\\",\\"candidateValues\\":[\\"Very Satisfied\\",\\"Satisfied\\",\\"Average\\",\\"Dissatisfied\\",\\"Very Dissatisfied\\"]},{\\"name\\":\\"Service Highlights\\",\\"description\\":\\"Customer description of service highlights or satisfactory aspects\\",\\"candidateValues\\":[]},{\\"name\\":\\"Improvement Suggestions\\",\\"description\\":\\"Customer description of improvement suggestions\\",\\"candidateValues\\":[]},{\\"name\\":\\"Service Efficiency\\",\\"description\\":\\"Customer feedback on service response speed and timeliness of service completion\\",\\"candidateValues\\":[]},{\\"name\\":\\"Employee Attitude\\",\\"description\\":\\"Customer evaluation of the professionalism and attitude of service personnel\\",\\"candidateValues\\":[]},{\\"name\\":\\"Willingness to Choose Again\\",\\"description\\":\\"Whether the customer is willing to choose again\\",\\"candidateValues\\":[\\"Yes\\",\\"No\\"]}]
+   * [{\"name\":\"Overall Satisfaction\",\"description\":\"Collect evaluation information on overall satisfaction with the service\",\"candidateValues\":[\"Very Satisfied\",\"Satisfied\",\"Average\",\"Dissatisfied\",\"Very Dissatisfied\"]},{\"name\":\"Service Highlights\",\"description\":\"Customer description of service highlights or satisfactory aspects\",\"candidateValues\":[]},{\"name\":\"Improvement Suggestions\",\"description\":\"Customer description of improvement suggestions\",\"candidateValues\":[]},{\"name\":\"Service Efficiency\",\"description\":\"Customer feedback on service response speed and timeliness of service completion\",\"candidateValues\":[]},{\"name\":\"Employee Attitude\",\"description\":\"Customer evaluation of the professionalism and attitude of service personnel\",\"candidateValues\":[]},{\"name\":\"Willingness to Choose Again\",\"description\":\"Whether the customer is willing to choose again\",\"candidateValues\":[\"Yes\",\"No\"]}]
    */
   labels?: string;
   /**
@@ -40,7 +40,7 @@ export class GetScriptProfileTemplateResponseBodyData extends $dara.Model {
    * The template details.
    * 
    * @example
-   * {\\"name\\":\\"Li Ming\\",\\"gender\\":\\"Male\\"}
+   * {\"name\":\"Li Ming\",\"gender\":\"Male\"}
    */
   schema?: string;
   /**
@@ -64,7 +64,7 @@ export class GetScriptProfileTemplateResponseBodyData extends $dara.Model {
    * The variable definition.
    * 
    * @example
-   * [{\\"name\\":\\"name\\",\\"description\\":\\"Customer name\\"},{\\"name\\":\\"gender\\",\\"description\\":\\"Customer gender\\"}]
+   * [{\"name\":\"name\",\"description\":\"Customer name\"},{\"name\":\"gender\",\"description\":\"Customer gender\"}]
    */
   variables?: string;
   static names(): { [key: string]: string } {

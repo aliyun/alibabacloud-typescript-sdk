@@ -2496,6 +2496,146 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the details of an instance.
+   * 
+   * @param tmpReq - ListCallDetailRecordsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCallDetailRecordsResponse
+   */
+  async listCallDetailRecordsWithOptions(tmpReq: $_model.ListCallDetailRecordsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCallDetailRecordsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListCallDetailRecordsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.dispositionCodes)) {
+      request.dispositionCodesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.dispositionCodes, "DispositionCodes", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.dispositionReasons)) {
+      request.dispositionReasonsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.dispositionReasons, "DispositionReasons", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.labelSearch)) {
+      request.labelSearchShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.labelSearch, "LabelSearch", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.sessionIds)) {
+      request.sessionIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.sessionIds, "SessionIds", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.accessChannelId)) {
+      query["AccessChannelId"] = request.accessChannelId;
+    }
+
+    if (!$dara.isNull(request.accessChannelType)) {
+      query["AccessChannelType"] = request.accessChannelType;
+    }
+
+    if (!$dara.isNull(request.callee)) {
+      query["Callee"] = request.callee;
+    }
+
+    if (!$dara.isNull(request.caller)) {
+      query["Caller"] = request.caller;
+    }
+
+    if (!$dara.isNull(request.caseId)) {
+      query["CaseId"] = request.caseId;
+    }
+
+    if (!$dara.isNull(request.dispositionCodesShrink)) {
+      query["DispositionCodes"] = request.dispositionCodesShrink;
+    }
+
+    if (!$dara.isNull(request.dispositionReasonsShrink)) {
+      query["DispositionReasons"] = request.dispositionReasonsShrink;
+    }
+
+    if (!$dara.isNull(request.draftVersion)) {
+      query["DraftVersion"] = request.draftVersion;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.includeTranscripts)) {
+      query["IncludeTranscripts"] = request.includeTranscripts;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.labelSearchShrink)) {
+      query["LabelSearch"] = request.labelSearchShrink;
+    }
+
+    if (!$dara.isNull(request.maxTalkTurns)) {
+      query["MaxTalkTurns"] = request.maxTalkTurns;
+    }
+
+    if (!$dara.isNull(request.minTalkTurns)) {
+      query["MinTalkTurns"] = request.minTalkTurns;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.productCode)) {
+      query["ProductCode"] = request.productCode;
+    }
+
+    if (!$dara.isNull(request.scriptId)) {
+      query["ScriptId"] = request.scriptId;
+    }
+
+    if (!$dara.isNull(request.sessionIdsShrink)) {
+      query["SessionIds"] = request.sessionIdsShrink;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.taskCompleted)) {
+      query["TaskCompleted"] = request.taskCompleted;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCallDetailRecords",
+      version: "2025-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCallDetailRecordsResponse>(await this.callApi(params, req, runtime), new $_model.ListCallDetailRecordsResponse({}));
+  }
+
+  /**
+   * Retrieves the details of an instance.
+   * 
+   * @param request - ListCallDetailRecordsRequest
+   * @returns ListCallDetailRecordsResponse
+   */
+  async listCallDetailRecords(request: $_model.ListCallDetailRecordsRequest): Promise<$_model.ListCallDetailRecordsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listCallDetailRecordsWithOptions(request, runtime);
+  }
+
+  /**
    * Queries a list of outbound campaigns.
    * 
    * @remarks

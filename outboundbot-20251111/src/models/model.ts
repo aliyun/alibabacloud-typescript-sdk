@@ -54,6 +54,11 @@ export { GetTrialAccessChannelResponseBodyDataChannelScripts } from './GetTrialA
 export { GetTrialAccessChannelResponseBodyData } from './GetTrialAccessChannelResponseBody';
 export { GetTrialDataChannelCredentialResponseBodyData } from './GetTrialDataChannelCredentialResponseBody';
 export { ListAsrModelsResponseBodyData } from './ListAsrModelsResponseBody';
+export { ListCallDetailRecordsResponseBodyDataListLabels } from './ListCallDetailRecordsResponseBody';
+export { ListCallDetailRecordsResponseBodyDataListSystemCallVariables } from './ListCallDetailRecordsResponseBody';
+export { ListCallDetailRecordsResponseBodyDataListTranscripts } from './ListCallDetailRecordsResponseBody';
+export { ListCallDetailRecordsResponseBodyDataList } from './ListCallDetailRecordsResponseBody';
+export { ListCallDetailRecordsResponseBodyData } from './ListCallDetailRecordsResponseBody';
 export { ListCampaignsResponseBodyDataList } from './ListCampaignsResponseBody';
 export { ListCampaignsResponseBodyData } from './ListCampaignsResponseBody';
 export { ListCasesResponseBodyDataListLabels } from './ListCasesResponseBody';
@@ -246,6 +251,10 @@ export { GetTrialDataChannelCredentialResponse } from './GetTrialDataChannelCred
 export { ListAsrModelsRequest } from './ListAsrModelsRequest';
 export { ListAsrModelsResponseBody } from './ListAsrModelsResponseBody';
 export { ListAsrModelsResponse } from './ListAsrModelsResponse';
+export { ListCallDetailRecordsRequest } from './ListCallDetailRecordsRequest';
+export { ListCallDetailRecordsShrinkRequest } from './ListCallDetailRecordsShrinkRequest';
+export { ListCallDetailRecordsResponseBody } from './ListCallDetailRecordsResponseBody';
+export { ListCallDetailRecordsResponse } from './ListCallDetailRecordsResponse';
 export { ListCampaignsRequest } from './ListCampaignsRequest';
 export { ListCampaignsResponseBody } from './ListCampaignsResponseBody';
 export { ListCampaignsResponse } from './ListCampaignsResponse';
