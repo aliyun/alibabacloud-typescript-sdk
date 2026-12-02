@@ -68,7 +68,9 @@ export class QueryMiniGameInfoByAppResponseBodyContent extends $dara.Model {
   miniProgramCode?: string;
   miniProgramId?: number;
   miniProgramName?: string;
+  monetizationType?: string;
   slogan?: string;
+  subType?: string;
   userProfileData?: QueryMiniGameInfoByAppResponseBodyContentUserProfileData;
   version?: string;
   static names(): { [key: string]: string } {
@@ -85,7 +87,9 @@ export class QueryMiniGameInfoByAppResponseBodyContent extends $dara.Model {
       miniProgramCode: 'MiniProgramCode',
       miniProgramId: 'MiniProgramId',
       miniProgramName: 'MiniProgramName',
+      monetizationType: 'MonetizationType',
       slogan: 'Slogan',
+      subType: 'SubType',
       userProfileData: 'UserProfileData',
       version: 'Version',
     };
@@ -105,7 +109,9 @@ export class QueryMiniGameInfoByAppResponseBodyContent extends $dara.Model {
       miniProgramCode: 'string',
       miniProgramId: 'number',
       miniProgramName: 'string',
+      monetizationType: 'string',
       slogan: 'string',
+      subType: 'string',
       userProfileData: QueryMiniGameInfoByAppResponseBodyContentUserProfileData,
       version: 'string',
     };
