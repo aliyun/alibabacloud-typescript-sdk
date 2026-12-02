@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyUserPolicyBasicInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The channel.
+   * The business channel.
    * 
    * @example
    * ENTERPRISE

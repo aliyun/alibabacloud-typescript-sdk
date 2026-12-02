@@ -6,6 +6,9 @@ export class WaIdPermissions extends $dara.Model {
   /**
    * @remarks
    * code
+   * 
+   * @example
+   * DESKTOP_LIST
    */
   code?: string;
   /**
@@ -16,6 +19,9 @@ export class WaIdPermissions extends $dara.Model {
   /**
    * @remarks
    * name
+   * 
+   * @example
+   * Cloud computer list
    */
   name?: string;
   /**
@@ -26,6 +32,9 @@ export class WaIdPermissions extends $dara.Model {
   /**
    * @remarks
    * type
+   * 
+   * @example
+   * ConsoleAction
    */
   type?: string;
   static names(): { [key: string]: string } {

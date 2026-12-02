@@ -23,7 +23,7 @@ export class DeleteResourceGroupRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The list of IDs of the resource groups to delete.
+   * The IDs of the resource groups to delete.
    * 
    * > If the `ResourceGroupIds` parameter is not empty, both parameters take effect.
    */

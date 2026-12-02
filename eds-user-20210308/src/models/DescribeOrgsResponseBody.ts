@@ -6,11 +6,17 @@ export class DescribeOrgsResponseBodyOrgsResourcePolicyList extends $dara.Model 
   /**
    * @remarks
    * The resource policy ID.
+   * 
+   * @example
+   * policy-example
    */
   policyId?: string;
   /**
    * @remarks
    * The Policy Name.
+   * 
+   * @example
+   * 示例资源策略
    */
   policyName?: string;
   static names(): { [key: string]: string } {

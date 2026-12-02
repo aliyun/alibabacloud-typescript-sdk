@@ -6,11 +6,17 @@ export class DescribeGroupsResponseBodyGroupsAttachedLoginPolicy extends $dara.M
   /**
    * @remarks
    * The Policy Name of the logon policy.
+   * 
+   * @example
+   * 示例登录策略
    */
   name?: string;
   /**
    * @remarks
    * The ID of the logon policy.
+   * 
+   * @example
+   * up-example123456****
    */
   policyId?: string;
   static names(): { [key: string]: string } {
@@ -45,11 +51,14 @@ export class DescribeGroupsResponseBodyGroups extends $dara.Model {
   /**
    * @remarks
    * The list of allocated resources.
+   * 
+   * @example
+   * {}
    */
   authedResources?: { [key: string]: string };
   /**
    * @remarks
-   * The creation time in the ISO 8601 standard in the UTC+08:00 time zone.
+   * The creation time in the ISO 8601 format in the UTC+08:00 time zone.
    * 
    * @example
    * 2025-08-07T13:40:40+08:00
@@ -65,7 +74,7 @@ export class DescribeGroupsResponseBodyGroups extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether approval is required for downloads.
+   * Specifies whether approval is required for downloads.
    */
   downloadNeedApproval?: boolean;
   /**
@@ -94,7 +103,7 @@ export class DescribeGroupsResponseBodyGroups extends $dara.Model {
   transferFileNeedApproval?: boolean;
   /**
    * @remarks
-   * Indicates whether approval is required for uploads.
+   * Specifies whether approval is required for uploads.
    */
   uploadNeedApproval?: boolean;
   /**
@@ -166,7 +175,7 @@ export class DescribeGroupsResponseBody extends $dara.Model {
   groups?: DescribeGroupsResponseBodyGroups[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

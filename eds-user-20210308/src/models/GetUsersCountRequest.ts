@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUsersCountRequest extends $dara.Model {
   /**
    * @remarks
-   * > This parameter is not available.
+   * > This parameter is not available for public use.
    * 
    * @example
    * ENTERPRISE
@@ -21,7 +21,7 @@ export class GetUsersCountRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * > This parameter is currently not available.
+   * > This parameter is currently not available for public use.
    * 
    * @example
    * co-0esnf80jab***

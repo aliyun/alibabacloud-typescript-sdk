@@ -21,7 +21,7 @@ export class ModifyGroupRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the user group.
+   * The user group ID.
    * 
    * This parameter is required.
    * 

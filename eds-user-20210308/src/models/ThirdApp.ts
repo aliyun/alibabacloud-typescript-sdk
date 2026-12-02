@@ -8,26 +8,41 @@ export class ThirdAppOidcSsoConfigEndpoints extends $dara.Model {
   /**
    * @remarks
    * The authorization endpoint.
+   * 
+   * @example
+   * https://eds-local.wuying.aliyuncs.com/login
    */
   authorizationEndpoint?: string;
   /**
    * @remarks
    * The discovery endpoint.
+   * 
+   * @example
+   * https://example.com/app/app-example/oidc/.well-known/openid-configuration
    */
   discoveryEndpoint?: string;
   /**
    * @remarks
    * The guest authorization endpoint.
+   * 
+   * @example
+   * https://eds-local.wuying.aliyuncs.com/authorize_native
    */
   guestAuthorizationEndpoint?: string;
   /**
    * @remarks
    * Issuer
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc
    */
   issuer?: string;
   /**
    * @remarks
    * The signature public key endpoint.
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc/jwks
    */
   jwksEndpoint?: string;
   /**
@@ -43,11 +58,17 @@ export class ThirdAppOidcSsoConfigEndpoints extends $dara.Model {
   /**
    * @remarks
    * The token endpoint.
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc/token
    */
   tokenEndpoint?: string;
   /**
    * @remarks
    * The user information endpoint.
+   * 
+   * @example
+   * https://example.com/app/login/app-example/oidc/userinfo
    */
   userinfoEndpoint?: string;
   static names(): { [key: string]: string } {
@@ -91,11 +112,17 @@ export class ThirdAppOidcSsoConfig extends $dara.Model {
   /**
    * @remarks
    * 1
+   * 
+   * @example
+   * 1200
    */
   accessTokenEffectiveTime?: number;
   /**
    * @remarks
    * 1
+   * 
+   * @example
+   * 300
    */
   codeEffectiveTime?: number;
   /**
@@ -121,11 +148,17 @@ export class ThirdAppOidcSsoConfig extends $dara.Model {
   /**
    * @remarks
    * The signature type.
+   * 
+   * @example
+   * RSA-SHA256
    */
   idTokenAlgorithmType?: string;
   /**
    * @remarks
    * 1
+   * 
+   * @example
+   * 300
    */
   idTokenEffectiveTime?: number;
   /**
@@ -136,6 +169,9 @@ export class ThirdAppOidcSsoConfig extends $dara.Model {
   /**
    * @remarks
    * 1
+   * 
+   * @example
+   * 86400
    */
   refreshTokenEffective?: number;
   static names(): { [key: string]: string } {
@@ -198,6 +234,9 @@ export class ThirdAppSecrets extends $dara.Model {
   /**
    * @remarks
    * The ciphertext.
+   * 
+   * @example
+   * A1b2C3d4E5f6G7****j0K1l2M3n4O5p6
    */
   secret?: string;
   static names(): { [key: string]: string } {
@@ -227,11 +266,17 @@ export class ThirdApp extends $dara.Model {
   /**
    * @remarks
    * The application ID.
+   * 
+   * @example
+   * app-example
    */
   appKey?: string;
   /**
    * @remarks
    * The application name.
+   * 
+   * @example
+   * 示例业务应用
    */
   name?: string;
   /**

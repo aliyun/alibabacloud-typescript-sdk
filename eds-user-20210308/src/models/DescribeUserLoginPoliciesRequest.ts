@@ -21,7 +21,7 @@ export class DescribeUserLoginPoliciesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of policy IDs. This is a filter condition for the query.
+   * The list of policy IDs used as a filter condition for the query.
    */
   policyIds?: string[];
   static names(): { [key: string]: string } {

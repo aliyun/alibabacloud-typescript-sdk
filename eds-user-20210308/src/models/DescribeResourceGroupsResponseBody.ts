@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourceGroupsResponseBodyResourceGroupAppRules extends $dara.Model {
   /**
    * @remarks
-   * The ID of the application rule.
+   * The application rule ID.
    * 
    * @example
    * ruleId1
@@ -13,7 +13,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupAppRules extends $da
   id?: string;
   /**
    * @remarks
-   * The name of the application rule.
+   * The application rule name.
    * 
    * @example
    * ruleName1
@@ -21,7 +21,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupAppRules extends $da
   name?: string;
   /**
    * @remarks
-   * The type of the application rule.
+   * The application rule type.
    * 
    * @example
    * 1
@@ -55,7 +55,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupAppRules extends $da
 export class DescribeResourceGroupsResponseBodyResourceGroupPolicies extends $dara.Model {
   /**
    * @remarks
-   * The ID of the policy.
+   * The policy ID.
    * 
    * @example
    * pl-a8jnatl8kjasb***
@@ -63,7 +63,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupPolicies extends $da
   id?: string;
   /**
    * @remarks
-   * Specifies whether the policy is the default policy.
+   * Indicates whether the policy is the default policy.
    * 
    * @example
    * False
@@ -105,7 +105,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupPolicies extends $da
 export class DescribeResourceGroupsResponseBodyResourceGroupTimers extends $dara.Model {
   /**
    * @remarks
-   * The association status between the scheduled task and the resource group.
+   * The binding status of the scheduled task and the resource group.
    * 
    * @example
    * BIND
@@ -113,7 +113,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupTimers extends $dara
   bindStatus?: string;
   /**
    * @remarks
-   * The ID of the scheduled task.
+   * The scheduled task ID.
    * 
    * @example
    * t-asdzx0mbjhg***
@@ -121,7 +121,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupTimers extends $dara
   id?: string;
   /**
    * @remarks
-   * The name of the scheduled task.
+   * The scheduled task name.
    * 
    * @example
    * Test task 123
@@ -137,7 +137,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroupTimers extends $dara
   timerStatus?: string;
   /**
    * @remarks
-   * The type of the scheduled task.
+   * The scheduled task type.
    * 
    * @example
    * TIMER
@@ -183,7 +183,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroup extends $dara.Model
   agentType?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud resource group.
+   * The Alibaba Cloud resource group ID.
    * 
    * @example
    * rg-123456
@@ -235,7 +235,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroup extends $dara.Model
   resourceGroupDescription?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-cyo0il2pzge1***
@@ -251,7 +251,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroup extends $dara.Model
   resourceGroupName?: string;
   /**
    * @remarks
-   * > The scheduled tasks associated with the resource group.
+   * > The associated scheduled tasks.
    * > - The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.
    */
   timers?: DescribeResourceGroupsResponseBodyResourceGroupTimers[];
@@ -308,7 +308,7 @@ export class DescribeResourceGroupsResponseBodyResourceGroup extends $dara.Model
 export class DescribeResourceGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 68BA1DF7-8814-5AED-B844-F8F7F7****

@@ -16,7 +16,7 @@ export class DescribeGroupUserResponseBodyGroups extends $dara.Model {
    * The name of the user group.
    * 
    * @example
-   * Development team
+   * Development group
    */
   groupName?: string;
   /**
@@ -87,7 +87,7 @@ export class DescribeGroupUserResponseBodyUsers extends $dara.Model {
   endUserId?: string;
   /**
    * @remarks
-   * The time when the user was created.
+   * The creation time.
    * 
    * @example
    * 2024-08-26T02:59:22.000+00:00
@@ -119,7 +119,7 @@ export class DescribeGroupUserResponseBodyUsers extends $dara.Model {
   nickName?: string;
   /**
    * @remarks
-   * The mobile phone number.
+   * The phone number.
    * 
    * @example
    * 138****1111
@@ -180,7 +180,7 @@ export class DescribeGroupUserResponseBody extends $dara.Model {
   groups?: DescribeGroupUserResponseBodyGroups[];
   /**
    * @remarks
-   * The token for the next query. If NextToken is empty, all results have been returned.
+   * The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.
    * 
    * @example
    * AAAAAV3MpHK****

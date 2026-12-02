@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAdUsersCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of Active Directory (AD) users.
+   * The number of Active Directory users.
    * 
    * @example
    * 1000

@@ -50,7 +50,7 @@ export class CreateResourceGroupRequest extends $dara.Model {
   resourceClassification?: string;
   /**
    * @remarks
-   * The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as-is.
+   * The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as the original value.
    * 
    * @example
    * Department A resource group

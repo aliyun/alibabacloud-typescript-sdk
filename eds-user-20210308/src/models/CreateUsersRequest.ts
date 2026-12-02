@@ -145,7 +145,7 @@ export class CreateUsersRequest extends $dara.Model {
   isLocalAdmin?: boolean;
   /**
    * @remarks
-   * The initial password. If you do not specify this parameter, a password reset email is sent to the user\\"s email address.
+   * The initial password. If you do not specify this parameter, a password reset email is sent to the user\"s email address.
    * 
    * @example
    * Test123****

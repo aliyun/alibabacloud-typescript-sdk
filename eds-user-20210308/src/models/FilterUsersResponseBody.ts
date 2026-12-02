@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FilterUsersResponseBodyUsersExternalInfo extends $dara.Model {
   /**
    * @remarks
-   * The name of the external account associated with the user.
+   * The name of the account associated with the user.
    * 
    * @example
    * account
@@ -13,7 +13,7 @@ export class FilterUsersResponseBodyUsersExternalInfo extends $dara.Model {
   externalName?: string;
   /**
    * @remarks
-   * The external account, student ID, or employee ID associated with the user.
+   * The account, student ID, or employee ID associated with the user.
    * 
    * @example
    * 030801
@@ -136,11 +136,17 @@ export class FilterUsersResponseBodyUsersResourcePolicyList extends $dara.Model 
   /**
    * @remarks
    * The resource policy ID.
+   * 
+   * @example
+   * policy-example
    */
   policyId?: string;
   /**
    * @remarks
    * The resource policy name.
+   * 
+   * @example
+   * 示例资源策略
    */
   policyName?: string;
   static names(): { [key: string]: string } {
@@ -337,7 +343,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
   autoLockTime?: string;
   /**
    * @remarks
-   * The number of cloud computers assigned to the user.
+   * The number of cloud desktops assigned to the user.
    * 
    * @example
    * 1
@@ -345,7 +351,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
   desktopCount?: number;
   /**
    * @remarks
-   * The number of cloud computer pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
+   * The number of cloud desktop pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
    * 
    * @example
    * 2
@@ -418,7 +424,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
    * @remarks
    * The password of the user account is valid permanently by default. You can use this parameter to set a password validity period of 30 to 365 days. After the password expires, the end user must change the password before logging on again.
    * 
-   * > This feature is currently in invitational preview. To use this feature, submit a ticket.
+   * > This feature is in invitational preview. To use this feature, submit a ticket to apply for activation.
    * 
    * @example
    * 30
@@ -445,12 +451,12 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
    * The user nickname.
    * 
    * @example
-   * Xiaoming
+   * John
    */
   realNickName?: string;
   /**
    * @remarks
-   * The user remarks.
+   * The remarks for the user.
    * 
    * @example
    * For testing only
@@ -471,7 +477,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The supported logon identity sources.
+   * The supported identity sources for logon.
    */
   supportLoginIdps?: FilterUsersResponseBodyUsersSupportLoginIdps[];
   /**
@@ -481,7 +487,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
   userSetPropertiesModels?: FilterUsersResponseBodyUsersUserSetPropertiesModels[];
   /**
    * @remarks
-   * 用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。
+   * The enterprise identity source type for the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.
    * 
    * @example
    * FEISHU
@@ -571,7 +577,7 @@ export class FilterUsersResponseBodyUsers extends $dara.Model {
 export class FilterUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
+   * The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue querying.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****

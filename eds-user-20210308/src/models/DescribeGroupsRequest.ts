@@ -13,7 +13,7 @@ export class DescribeGroupsRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The business channel.
+   * The channel.
    * 
    * @example
    * ENTERPRISE
@@ -21,7 +21,7 @@ export class DescribeGroupsRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * Specifies whether to exclude user groups that are associated with logon policies.
+   * Specifies whether to exclude user groups that are associated with a logon policy.
    */
   excludeAttachedLoginPolicyGroups?: boolean;
   /**
@@ -42,7 +42,7 @@ export class DescribeGroupsRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * Filters user groups by the identity provider ID.
+   * The ID of the identity provider used to filter user groups.
    * 
    * @example
    * idp-hlyexfvwert9m8****
@@ -50,12 +50,15 @@ export class DescribeGroupsRequest extends $dara.Model {
   idpId?: string;
   /**
    * @remarks
-   * Specifies the ID of the associated logon policy for filtering.
+   * The ID of the logon policy used to filter user groups.
+   * 
+   * @example
+   * up-example123456****
    */
   loginPolicyId?: string;
   /**
    * @remarks
-   * The page number for paging in the paged query.
+   * The page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -63,7 +66,7 @@ export class DescribeGroupsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.
+   * The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 10

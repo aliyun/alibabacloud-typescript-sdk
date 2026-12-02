@@ -127,6 +127,9 @@ export class DescribeUserResponseBodyUser extends $dara.Model {
   /**
    * @remarks
    * The extended information.
+   * 
+   * @example
+   * {}
    */
   extras?: { [key: string]: string };
   /**
@@ -139,7 +142,7 @@ export class DescribeUserResponseBodyUser extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The display nickname of the convenience user.
+   * The display nickname of the convenience account.
    * 
    * @example
    * Li**
@@ -157,7 +160,7 @@ export class DescribeUserResponseBodyUser extends $dara.Model {
   orgPaths?: string[];
   /**
    * @remarks
-   * The mobile phone number.
+   * The phone number.
    * 
    * @example
    * 1888888****

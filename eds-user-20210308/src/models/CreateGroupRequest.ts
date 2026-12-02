@@ -32,7 +32,7 @@ export class CreateGroupRequest extends $dara.Model {
    * The name of the user group.
    * 
    * @example
-   * Development Group
+   * Development group
    */
   groupName?: string;
   /**

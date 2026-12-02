@@ -29,7 +29,7 @@ export class InitTenantAliasResponseBodyAliasInfo extends $dara.Model {
   aliasSourceType?: string;
   /**
    * @remarks
-   * The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.
+   * The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-04-17 20:31:48

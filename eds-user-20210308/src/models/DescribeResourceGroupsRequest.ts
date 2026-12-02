@@ -13,7 +13,7 @@ export class DescribeResourceGroupsRequest extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The IDs of the cloud platform resource groups.
+   * The cloud platform resource group IDs.
    */
   aliyunResourceGroupIds?: string[];
   /**
@@ -26,7 +26,7 @@ export class DescribeResourceGroupsRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * > This parameter is not publicly available.
+   * > This parameter is not available for public use.
    * 
    * @example
    * 0
@@ -51,7 +51,7 @@ export class DescribeResourceGroupsRequest extends $dara.Model {
   /**
    * @remarks
    * > Fixed value: AliyunConsole.
-   * > - For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.
+   * > - For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.
    * 
    * @example
    * AliyunConsole
@@ -67,7 +67,7 @@ export class DescribeResourceGroupsRequest extends $dara.Model {
   resourceClassification?: string;
   /**
    * @remarks
-   * The IDs of the resource groups.
+   * The list of resource group IDs.
    */
   resourceGroupIds?: string[];
   /**
