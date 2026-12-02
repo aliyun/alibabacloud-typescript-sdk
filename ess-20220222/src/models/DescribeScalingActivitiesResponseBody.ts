@@ -111,7 +111,7 @@ export class DescribeScalingActivitiesResponseBodyScalingActivities extends $dar
    * The metadata of the scaling activity.
    * 
    * @example
-   * {\\"goatscaler.io/managed\\":\\"true\\"}
+   * {\"goatscaler.io/managed\":\"true\"}
    */
   activityMetadata?: string;
   /**
@@ -135,7 +135,7 @@ export class DescribeScalingActivitiesResponseBodyScalingActivities extends $dar
    * The cause that triggered the scaling activity.
    * 
    * @example
-   * A user requests to execute scaling rule \\"asr-bp12tcnol686y1ik****\\", changing the Total Capacity from \\"1\\" to \\"2\\".
+   * A user requests to execute scaling rule \"asr-bp12tcnol686y1ik****\", changing the Total Capacity from \"1\" to \"2\".
    */
   cause?: string;
   /**
@@ -156,7 +156,7 @@ export class DescribeScalingActivitiesResponseBodyScalingActivities extends $dar
    * The description of the scaling activity.
    * 
    * @example
-   * Add \\"1\\" ECS instance
+   * Add \"1\" ECS instance
    */
   description?: string;
   /**
@@ -296,7 +296,7 @@ export class DescribeScalingActivitiesResponseBodyScalingActivities extends $dar
    * The status message of the scaling activity.
    * 
    * @example
-   * \\"1\\" ECS instances are added
+   * \"1\" ECS instances are added
    */
   statusMessage?: string;
   /**

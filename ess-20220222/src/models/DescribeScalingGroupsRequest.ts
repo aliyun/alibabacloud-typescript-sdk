@@ -89,9 +89,9 @@ export class DescribeScalingGroupsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the scaling groups to query belong.
+   * The ID of the resource group to which the scaling groups belong.
    * 
-   * > If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.
+   * > If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.
    * 
    * @example
    * rg-123******
@@ -101,9 +101,9 @@ export class DescribeScalingGroupsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IDs of the scaling groups to query.
+   * The IDs of the scaling groups to be queried.
    * 
-   * Invalid scaling group IDs are ignored in the response and no error is returned.
+   * Invalid scaling group IDs are ignored and no error is returned.
    */
   scalingGroupIds?: string[];
   /**
@@ -116,14 +116,14 @@ export class DescribeScalingGroupsRequest extends $dara.Model {
   scalingGroupName?: string;
   /**
    * @remarks
-   * The names of the scaling groups to query.
+   * The names of the scaling groups to be queried.
    * 
-   * Invalid scaling group names are ignored in the response and no error is returned.
+   * Invalid scaling group names are ignored and no error is returned.
    */
   scalingGroupNames?: string[];
   /**
    * @remarks
-   * The tags of the scaling group.
+   * The tags of the scaling groups.
    */
   tags?: DescribeScalingGroupsRequestTags[];
   static names(): { [key: string]: string } {

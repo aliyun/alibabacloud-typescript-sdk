@@ -460,7 +460,7 @@ export class DescribeAlarmsResponseBodyAlarmList extends $dara.Model {
    * The PromQL query statement for Hybrid Cloud Monitoring.
    * 
    * @example
-   * (avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\\"cn-hangzhou\\",userId=\\"123456****\\",queue=\\"testQueue\\"}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\\"asg-bp1****\\"}[900s])) by (userId) != 0)
+   * (avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\"cn-hangzhou\",userId=\"123456****\",queue=\"testQueue\"}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\"asg-bp1****\"}[900s])) by (userId) != 0)
    */
   promQL?: string;
   /**

@@ -13,7 +13,7 @@ export class DescribeWarmPoolInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. An empty NextToken value indicates that no more results are available.
+   * The query token. Set the value to the NextToken value returned from the previous API call. You do not need to specify this parameter for the first call. An empty NextToken indicates that no more results are available.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****

@@ -875,7 +875,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels the zone fault degradation for a scaling group.
+   * Cancels zone fault degradation for a scaling group.
    * 
    * @param request - CancelScalingGroupZoneShiftRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -914,7 +914,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels the zone fault degradation for a scaling group.
+   * Cancels zone fault degradation for a scaling group.
    * 
    * @param request - CancelScalingGroupZoneShiftRequest
    * @returns CancelScalingGroupZoneShiftResponse
@@ -1977,31 +1977,31 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scaling group to automatically adjust your computing capacity by adding or removing instances based on business demands and policies.
+   * Creates a scaling group to automatically adjust the compute capacity by increasing or decreasing the number of instances of a specified type based on business requirements and policies.
    * 
    * @remarks
-   * A scaling group is a collection of ECS instances that share the same application scenarios.
-   * The number of scaling groups that you can create in a region depends on your Auto Scaling usage. Go to Quota Center to check the quota for the total number of scaling groups.
-   * A scaling group does not take effect immediately after it is created. You must invoke the [EnableScalingGroup](https://help.aliyun.com/document_detail/25939.html) operation to enable the scaling group before it can trigger scaling activities and execute scaling rules.
-   * The scaling group, the associated Classic Load Balancer (CLB) instances, and the associated ApsaraDB RDS instances must reside in the same region. For more information, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+   * A scaling group is a collection of ECS instances that share the same common scenarios.
+   * The number of scaling groups that you can create in a region depends on your Auto Scaling usage. Go to Quota Center to view the quota for the total number of scaling groups.
+   * A scaling group does not take effect immediately after it is created. You must invoke the [EnableScalingGroup](https://help.aliyun.com/document_detail/25939.html) operation to enable the scaling group before it can trigger a scaling activity and execute scaling rules.
+   * The scaling group, the associated Classic Load Balancing (CLB) instances, and the associated ApsaraDB RDS instances must reside in the same region. For more information, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
    * If you associate CLB instances with the scaling group, Auto Scaling automatically adds the ECS instances in the scaling group to the backend server groups of the CLB instances. You can specify the server groups to which the ECS instances are added. The following types of server groups are supported:
-   * - Default server group: contains ECS instances that accept frontend requests. If a listener is not configured with a virtual server group or a primary/secondary server group, requests are forwarded to the ECS instances in the default server group by default.
-   * - Virtual server group: used when you need to forward different requests to different backend servers, or forward requests based on domain names and URLs.
+   * - Default server group: the group of ECS instances that accept frontend requests. If the listener settings do not specify a virtual server group or primary/secondary server group, requests are forwarded to the ECS instances in the default server group by default.
+   * - Virtual server group: when you need to forward different requests to different backend servers, or forward requests based on domain names and URLs, you can choose to use a virtual server group.
    * > If you specify both the default server group and multiple virtual server groups, the ECS instances are added to all these server groups.
-   * After an instance is added to a backend server group of a CLB instance, the default weight of the instance is 50. The CLB instance must meet the following conditions:
-   * - The CLB instance must be in the Active state. You can call the [DescribeLoadBalancers](https://help.aliyun.com/document_detail/2401696.html) operation to check the status of the CLB instance.
+   * After an instance is added to a backend server group of a CLB instance, the default weight of the instance is 50. The CLB instance must meet the following requirements:
+   * - The CLB instance must be in the active state. You can call the [DescribeLoadBalancers](https://help.aliyun.com/document_detail/2401696.html) operation to view the status of the CLB instance.
    * - Health checks must be enabled for all listeners configured on the CLB instance. Otherwise, the scaling group fails to be created.
    * If you associate Application Load Balancer (ALB) server groups, Network Load Balancer (NLB) server groups, or Gateway Load Balancer (GWLB) server groups with the scaling group, Auto Scaling automatically adds the ECS instances in the scaling group as backend servers to the ALB, NLB, or GWLB server groups to process access requests distributed by the ALB, NLB, or GWLB instances. You can specify multiple ALB, NLB, or GWLB server groups, but the server groups must belong to the same VPC as the scaling group. For more information, see [AttachAlbServerGroups](https://help.aliyun.com/document_detail/266800.html) or [AttachServerGroups](https://help.aliyun.com/document_detail/600535.html).
-   * If you associate ApsaraDB RDS instances with the scaling group, Auto Scaling automatically adds the internal IP addresses of the ECS instances in the scaling group to the whitelists of the ApsaraDB RDS instances. The ApsaraDB RDS instances must meet the following conditions:
-   * - The ApsaraDB RDS instance must be in the Running state. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to check the status of the ApsaraDB RDS instance.
+   * If you associate ApsaraDB RDS instances with the scaling group, Auto Scaling automatically adds the internal IP addresses of the ECS instances in the scaling group to the whitelists of the ApsaraDB RDS instances. The ApsaraDB RDS instances must meet the following requirements:
+   * - The ApsaraDB RDS instance must be in the Running state. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to view the status of the ApsaraDB RDS instance.
    * - The number of IP addresses in the whitelist of the ApsaraDB RDS instance cannot exceed the upper limit. For more information, see [Configure a whitelist](https://help.aliyun.com/document_detail/43185.html) in the ApsaraDB RDS documentation.
    * If the MultiAZPolicy parameter of the scaling group is set to COST_OPTIMIZED:
-   * - If the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, and SpotInstancePools parameters are specified, the instance allocation method under the cost optimization policy is specified. This allocation method is prioritized during scale-out and scale-in.
-   * - If the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, or SpotInstancePools parameter is not specified, instances are created based on the lowest cost under the cost optimization policy. In this mode, you cannot create instances by using elasticity assurances or capacity reservations, and you cannot specify the vSwitch to which secondary elastic network interfaces (ENIs) belong.
-   * If you configure propagatable tags for the scaling group, which means `Tags.Propagate` is set to true:
-   * - Tags on the scaling group are propagated only to newly created instances, not to existing instances in the scaling group.
-   * - If you specify instance tags in the scaling configuration and choose to propagate the tags of the scaling group to the instances, all tags coexist.
-   * - If a tag in the scaling configuration and a propagatable tag in the scaling group have the same tag key, the tag value in the scaling configuration takes precedence.
+   * - If you specify the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, and SpotInstancePools parameters, which define the instance allocation method under the cost optimization policy, this allocation method is prioritized during scale-out and scale-in activities.
+   * - If you do not specify the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, or SpotInstancePools parameters, instances are created in the most cost-effective manner under the cost optimization policy. In this mode, you cannot create instances by using elasticity assurances or capacity reservations, and you cannot specify the vSwitch to which secondary elastic network interfaces (ENIs) belong.
+   * If you configure propagating tags for the scaling group, which means Tags.Propagate is set to true:
+   * - Tags on the scaling group are propagated only to newly created instances, not to existing instances running in the scaling group.
+   * - If you specify instance tags in the scaling configuration and choose to propagate the scaling group tags to the instance, all tags coexist.
+   * - If a tag in the scaling configuration and a propagating tag in the scaling group have the same tag key, the tag value in the scaling configuration takes precedence.
    * 
    * @param request - CreateScalingGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2084,6 +2084,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.instanceStartFailurePolicy)) {
+      query["InstanceStartFailurePolicy"] = request.instanceStartFailurePolicy;
     }
 
     if (!$dara.isNull(request.launchTemplateId)) {
@@ -2228,31 +2232,31 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scaling group to automatically adjust your computing capacity by adding or removing instances based on business demands and policies.
+   * Creates a scaling group to automatically adjust the compute capacity by increasing or decreasing the number of instances of a specified type based on business requirements and policies.
    * 
    * @remarks
-   * A scaling group is a collection of ECS instances that share the same application scenarios.
-   * The number of scaling groups that you can create in a region depends on your Auto Scaling usage. Go to Quota Center to check the quota for the total number of scaling groups.
-   * A scaling group does not take effect immediately after it is created. You must invoke the [EnableScalingGroup](https://help.aliyun.com/document_detail/25939.html) operation to enable the scaling group before it can trigger scaling activities and execute scaling rules.
-   * The scaling group, the associated Classic Load Balancer (CLB) instances, and the associated ApsaraDB RDS instances must reside in the same region. For more information, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+   * A scaling group is a collection of ECS instances that share the same common scenarios.
+   * The number of scaling groups that you can create in a region depends on your Auto Scaling usage. Go to Quota Center to view the quota for the total number of scaling groups.
+   * A scaling group does not take effect immediately after it is created. You must invoke the [EnableScalingGroup](https://help.aliyun.com/document_detail/25939.html) operation to enable the scaling group before it can trigger a scaling activity and execute scaling rules.
+   * The scaling group, the associated Classic Load Balancing (CLB) instances, and the associated ApsaraDB RDS instances must reside in the same region. For more information, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
    * If you associate CLB instances with the scaling group, Auto Scaling automatically adds the ECS instances in the scaling group to the backend server groups of the CLB instances. You can specify the server groups to which the ECS instances are added. The following types of server groups are supported:
-   * - Default server group: contains ECS instances that accept frontend requests. If a listener is not configured with a virtual server group or a primary/secondary server group, requests are forwarded to the ECS instances in the default server group by default.
-   * - Virtual server group: used when you need to forward different requests to different backend servers, or forward requests based on domain names and URLs.
+   * - Default server group: the group of ECS instances that accept frontend requests. If the listener settings do not specify a virtual server group or primary/secondary server group, requests are forwarded to the ECS instances in the default server group by default.
+   * - Virtual server group: when you need to forward different requests to different backend servers, or forward requests based on domain names and URLs, you can choose to use a virtual server group.
    * > If you specify both the default server group and multiple virtual server groups, the ECS instances are added to all these server groups.
-   * After an instance is added to a backend server group of a CLB instance, the default weight of the instance is 50. The CLB instance must meet the following conditions:
-   * - The CLB instance must be in the Active state. You can call the [DescribeLoadBalancers](https://help.aliyun.com/document_detail/2401696.html) operation to check the status of the CLB instance.
+   * After an instance is added to a backend server group of a CLB instance, the default weight of the instance is 50. The CLB instance must meet the following requirements:
+   * - The CLB instance must be in the active state. You can call the [DescribeLoadBalancers](https://help.aliyun.com/document_detail/2401696.html) operation to view the status of the CLB instance.
    * - Health checks must be enabled for all listeners configured on the CLB instance. Otherwise, the scaling group fails to be created.
    * If you associate Application Load Balancer (ALB) server groups, Network Load Balancer (NLB) server groups, or Gateway Load Balancer (GWLB) server groups with the scaling group, Auto Scaling automatically adds the ECS instances in the scaling group as backend servers to the ALB, NLB, or GWLB server groups to process access requests distributed by the ALB, NLB, or GWLB instances. You can specify multiple ALB, NLB, or GWLB server groups, but the server groups must belong to the same VPC as the scaling group. For more information, see [AttachAlbServerGroups](https://help.aliyun.com/document_detail/266800.html) or [AttachServerGroups](https://help.aliyun.com/document_detail/600535.html).
-   * If you associate ApsaraDB RDS instances with the scaling group, Auto Scaling automatically adds the internal IP addresses of the ECS instances in the scaling group to the whitelists of the ApsaraDB RDS instances. The ApsaraDB RDS instances must meet the following conditions:
-   * - The ApsaraDB RDS instance must be in the Running state. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to check the status of the ApsaraDB RDS instance.
+   * If you associate ApsaraDB RDS instances with the scaling group, Auto Scaling automatically adds the internal IP addresses of the ECS instances in the scaling group to the whitelists of the ApsaraDB RDS instances. The ApsaraDB RDS instances must meet the following requirements:
+   * - The ApsaraDB RDS instance must be in the Running state. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to view the status of the ApsaraDB RDS instance.
    * - The number of IP addresses in the whitelist of the ApsaraDB RDS instance cannot exceed the upper limit. For more information, see [Configure a whitelist](https://help.aliyun.com/document_detail/43185.html) in the ApsaraDB RDS documentation.
    * If the MultiAZPolicy parameter of the scaling group is set to COST_OPTIMIZED:
-   * - If the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, and SpotInstancePools parameters are specified, the instance allocation method under the cost optimization policy is specified. This allocation method is prioritized during scale-out and scale-in.
-   * - If the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, or SpotInstancePools parameter is not specified, instances are created based on the lowest cost under the cost optimization policy. In this mode, you cannot create instances by using elasticity assurances or capacity reservations, and you cannot specify the vSwitch to which secondary elastic network interfaces (ENIs) belong.
-   * If you configure propagatable tags for the scaling group, which means `Tags.Propagate` is set to true:
-   * - Tags on the scaling group are propagated only to newly created instances, not to existing instances in the scaling group.
-   * - If you specify instance tags in the scaling configuration and choose to propagate the tags of the scaling group to the instances, all tags coexist.
-   * - If a tag in the scaling configuration and a propagatable tag in the scaling group have the same tag key, the tag value in the scaling configuration takes precedence.
+   * - If you specify the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, and SpotInstancePools parameters, which define the instance allocation method under the cost optimization policy, this allocation method is prioritized during scale-out and scale-in activities.
+   * - If you do not specify the OnDemandBaseCapacity, OnDemandPercentageAboveBaseCapacity, or SpotInstancePools parameters, instances are created in the most cost-effective manner under the cost optimization policy. In this mode, you cannot create instances by using elasticity assurances or capacity reservations, and you cannot specify the vSwitch to which secondary elastic network interfaces (ENIs) belong.
+   * If you configure propagating tags for the scaling group, which means Tags.Propagate is set to true:
+   * - Tags on the scaling group are propagated only to newly created instances, not to existing instances running in the scaling group.
+   * - If you specify instance tags in the scaling configuration and choose to propagate the scaling group tags to the instance, all tags coexist.
+   * - If a tag in the scaling configuration and a propagating tag in the scaling group have the same tag key, the tag value in the scaling configuration takes precedence.
    * 
    * @param request - CreateScalingGroupRequest
    * @returns CreateScalingGroupResponse
@@ -3185,7 +3189,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.
+   * Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.
    * 
    * @param request - DeleteWarmPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3224,7 +3228,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the warmup pool of a scaling group and releases the instances in the warmup pool.
+   * Deletes the warmup pool of a scaling group. Instances in the warmup pool are also released when the pool is deleted.
    * 
    * @param request - DeleteWarmPoolRequest
    * @returns DeleteWarmPoolResponse
@@ -4611,7 +4615,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of scaling groups, including basic information, instances in the scaling groups, and scaling configurations.
+   * Queries the details of scaling groups, including basic information, instances, and scaling configurations.
    * 
    * @param request - DescribeScalingGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4690,7 +4694,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of scaling groups, including basic information, instances in the scaling groups, and scaling configurations.
+   * Queries the details of scaling groups, including basic information, instances, and scaling configurations.
    * 
    * @param request - DescribeScalingGroupsRequest
    * @returns DescribeScalingGroupsResponse
@@ -7227,20 +7231,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of a scaling group. You can configure a scaling group to automatically adjust your computing capacity by increasing or decreasing the number of instances based on business demands and policies. If the current attributes of the scaling group no longer meet your business requirements, you can call this operation to modify attributes such as the maximum number of instances, minimum number of instances, or expected number of instances. This eliminates the need to recreate the scaling group and reconfigure related attributes, saving time and resource costs.
+   * Modifies the attributes of a scaling group. You can configure a scaling group to automatically adjust your computing capacity by adding or removing instances based on your business needs and policies. If the current attributes of a scaling group no longer meet your business requirements, you can call this operation to modify attributes such as the maximum number of instances, minimum number of instances, or expected number of instances. This prevents the need to recreate the scaling group and reconfigure its attributes, which saves time and resource costs.
    * 
    * @remarks
    * - The following parameters cannot be modified:
    *      - RegionId.
    *     - LoadBalancerId.
-   *     > To modify load balancing instances, use the AttachLoadBalancers and DetachLoadBalancers operations.
+   *     > To modify the load balancing instances, use the AttachLoadBalancers and DetachLoadBalancers operations.
    *     - DBInstanceId.
-   *     > To modify ApsaraDB RDS instances, use the AttachDBInstances and DetachDBInstances operations.
+   *     > To modify the ApsaraDB RDS instances, use the AttachDBInstances and DetachDBInstances operations.
    * - You can call this operation only when the scaling group is in the Active or Inactive state.
-   * - Activating a new scaling configuration does not affect the running ECS instances or elastic container instances that were created by using earlier scaling configurations.
-   * - If you modify the MaxSize parameter and the number of ECS instances or elastic container instances in the scaling group exceeds the value of MaxSize, Auto Scaling automatically removes ECS instances or elastic container instances from the scaling group until the number of instances equals the value of MaxSize.
-   * - If you modify the MinSize parameter and the number of ECS instances or elastic container instances in the scaling group is less than the value of MinSize, Auto Scaling automatically adds ECS instances or elastic container instances to the scaling group until the number of instances equals the value of MinSize.
-   * - If the DesiredCapacity parameter is configured for the scaling group and you modify the value of DesiredCapacity, and the current number of ECS instances or elastic container instances in the scaling group is different from the value of DesiredCapacity, Auto Scaling automatically adds or removes ECS instances or elastic container instances until the number of instances equals the value of DesiredCapacity.
+   * - When you enable a new scaling configuration, it does not affect the running ECS instances or ECI instances that were created by using earlier scaling configurations.
+   * - If you modify the MaxSize parameter and the number of ECS instances or ECI instances in the scaling group exceeds the value of MaxSize, the scaling group automatically removes ECS instances or ECI instances to keep the number of instances equal to the value of MaxSize.
+   * - If you modify the MinSize parameter and the number of ECS instances or ECI instances in the scaling group is less than the value of MinSize, the scaling group automatically adds ECS instances or ECI instances to keep the number of instances equal to the value of MinSize.
+   * - If the DesiredCapacity settings are configured for the scaling group and you modify the value, and the number of ECS instances or ECI instances in the scaling group is inconsistent with the value of DesiredCapacity, the scaling group automatically adds or removes ECS instances or ECI instances to keep the number of instances equal to the value of DesiredCapacity.
    * 
    * @param request - ModifyScalingGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7303,6 +7307,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.healthCheckTypes)) {
       query["HealthCheckTypes"] = request.healthCheckTypes;
+    }
+
+    if (!$dara.isNull(request.instanceStartFailurePolicy)) {
+      query["InstanceStartFailurePolicy"] = request.instanceStartFailurePolicy;
     }
 
     if (!$dara.isNull(request.launchTemplateId)) {
@@ -7415,20 +7423,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of a scaling group. You can configure a scaling group to automatically adjust your computing capacity by increasing or decreasing the number of instances based on business demands and policies. If the current attributes of the scaling group no longer meet your business requirements, you can call this operation to modify attributes such as the maximum number of instances, minimum number of instances, or expected number of instances. This eliminates the need to recreate the scaling group and reconfigure related attributes, saving time and resource costs.
+   * Modifies the attributes of a scaling group. You can configure a scaling group to automatically adjust your computing capacity by adding or removing instances based on your business needs and policies. If the current attributes of a scaling group no longer meet your business requirements, you can call this operation to modify attributes such as the maximum number of instances, minimum number of instances, or expected number of instances. This prevents the need to recreate the scaling group and reconfigure its attributes, which saves time and resource costs.
    * 
    * @remarks
    * - The following parameters cannot be modified:
    *      - RegionId.
    *     - LoadBalancerId.
-   *     > To modify load balancing instances, use the AttachLoadBalancers and DetachLoadBalancers operations.
+   *     > To modify the load balancing instances, use the AttachLoadBalancers and DetachLoadBalancers operations.
    *     - DBInstanceId.
-   *     > To modify ApsaraDB RDS instances, use the AttachDBInstances and DetachDBInstances operations.
+   *     > To modify the ApsaraDB RDS instances, use the AttachDBInstances and DetachDBInstances operations.
    * - You can call this operation only when the scaling group is in the Active or Inactive state.
-   * - Activating a new scaling configuration does not affect the running ECS instances or elastic container instances that were created by using earlier scaling configurations.
-   * - If you modify the MaxSize parameter and the number of ECS instances or elastic container instances in the scaling group exceeds the value of MaxSize, Auto Scaling automatically removes ECS instances or elastic container instances from the scaling group until the number of instances equals the value of MaxSize.
-   * - If you modify the MinSize parameter and the number of ECS instances or elastic container instances in the scaling group is less than the value of MinSize, Auto Scaling automatically adds ECS instances or elastic container instances to the scaling group until the number of instances equals the value of MinSize.
-   * - If the DesiredCapacity parameter is configured for the scaling group and you modify the value of DesiredCapacity, and the current number of ECS instances or elastic container instances in the scaling group is different from the value of DesiredCapacity, Auto Scaling automatically adds or removes ECS instances or elastic container instances until the number of instances equals the value of DesiredCapacity.
+   * - When you enable a new scaling configuration, it does not affect the running ECS instances or ECI instances that were created by using earlier scaling configurations.
+   * - If you modify the MaxSize parameter and the number of ECS instances or ECI instances in the scaling group exceeds the value of MaxSize, the scaling group automatically removes ECS instances or ECI instances to keep the number of instances equal to the value of MaxSize.
+   * - If you modify the MinSize parameter and the number of ECS instances or ECI instances in the scaling group is less than the value of MinSize, the scaling group automatically adds ECS instances or ECI instances to keep the number of instances equal to the value of MinSize.
+   * - If the DesiredCapacity settings are configured for the scaling group and you modify the value, and the number of ECS instances or ECI instances in the scaling group is inconsistent with the value of DesiredCapacity, the scaling group automatically adds or removes ECS instances or ECI instances to keep the number of instances equal to the value of DesiredCapacity.
    * 
    * @param request - ModifyScalingGroupRequest
    * @returns ModifyScalingGroupResponse
@@ -7715,7 +7723,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation updates the configurations of the warm pool.
+   * Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.
    * 
    * @remarks
    * - Warm pools are supported only for ECS scaling groups.
@@ -7770,7 +7778,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation updates the configurations of the warm pool.
+   * Configures a warm pool for a scaling group. If the scaling group does not have a warm pool, this operation creates one. If the scaling group already has a warm pool, this operation modifies the configuration of the warm pool.
    * 
    * @remarks
    * - Warm pools are supported only for ECS scaling groups.

@@ -8,7 +8,7 @@ export class DescribeScalingActivityDetailResponseBody extends $dara.Model {
    * The details of the scaling activity. The result of a scaling activity is either successful or failed. If the scaling activity is rejected, no scaling activity details are returned.
    * 
    * @example
-   * new ECS instances \\"i-bp16t2cgmiiymeqv****\\" are created.
+   * new ECS instances \"i-bp16t2cgmiiymeqv****\" are created.
    */
   detail?: string;
   /**

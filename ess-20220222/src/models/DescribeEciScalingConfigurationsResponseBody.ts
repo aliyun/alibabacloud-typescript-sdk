@@ -1788,7 +1788,7 @@ export class DescribeEciScalingConfigurationsResponseBodyScalingConfigurations e
    * The hostname.
    * 
    * @example
-   * [\\"hehe.com\\", \\"haha.com\\"]
+   * [\"hehe.com\", \"haha.com\"]
    */
   hostName?: string;
   /**

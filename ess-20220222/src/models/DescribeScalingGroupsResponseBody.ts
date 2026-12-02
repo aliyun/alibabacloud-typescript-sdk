@@ -55,8 +55,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsAlbServerGroups exten
 export class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
-   * 
+   * Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
    * - true: Allowed.
    * - false: Not allowed.
    * 
@@ -66,7 +65,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions exten
   compensateWithOnDemand?: boolean;
   /**
    * @remarks
-   * The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+   * The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
    * 
    * @example
    * 0
@@ -74,7 +73,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions exten
   onDemandBaseCapacity?: number;
   /**
    * @remarks
-   * The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+   * The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
    * 
    * @example
    * 0
@@ -82,11 +81,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions exten
   onDemandPercentageAboveBaseCapacity?: number;
   /**
    * @remarks
-   * The price comparison mode of the cost optimization strategy for the scaling group. Valid values:
-   * - PricePerUnit: Compares prices based on the price per unit of capacity.
-   * 
-   *   The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
-   * 
+   * The price comparison mode of the cost optimization policy for the scaling group. Valid values:
+   * - PricePerUnit: Compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
    * - PricePerVCpu: Compares prices based on the price per vCPU.
    * 
    * @example
@@ -95,8 +91,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions exten
   priceComparisonMode?: string;
   /**
    * @remarks
-   * Specifies whether to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the value of OnDemandPercentageAboveBaseCapacity. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
-   * 
+   * Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
    * - true: Allowed.
    * - false: Not allowed.
    * 
@@ -149,7 +144,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsDBInstances extends $
   securityGroupIds?: string[];
   /**
    * @remarks
-   * The type of the database. Valid values:
+   * The database type. Valid values:
    * - RDS
    * - Redis
    * - MongoDB
@@ -197,7 +192,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrid
   instanceType?: string;
   /**
    * @remarks
-   * The maximum hourly price for the instance type specified in the launch template override (namely LaunchTemplateOverride.InstanceType).
+   * The maximum spot price for the instance type specified by LaunchTemplateOverride.InstanceType that overrides the launch template.
    * > This parameter takes effect only when the LaunchTemplateId parameter is specified.
    * 
    * @example
@@ -206,7 +201,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrid
   spotPriceLimit?: number;
   /**
    * @remarks
-   * The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A higher weight indicates that fewer instances of this type are required to meet the expected capacity.
+   * The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A greater weight indicates that fewer instances of this type are required to meet the expected capacity.
    * 
    * @example
    * 4
@@ -240,7 +235,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrid
 export class DescribeScalingGroupsResponseBodyScalingGroupsLoadBalancerConfigs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Classic Load Balancer (CLB) instance for load balancing.
+   * The ID of the load balancing CLB (formerly SLB) instance.
    * 
    * @example
    * lb-2zep8alpq5zq1a2xwyxxx
@@ -297,9 +292,10 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsServerGroups extends 
   /**
    * @remarks
    * The type of the server group. Valid values:
-   * - ALB: Application Load Balancer (ALB).
-   * - NLB: Network Load Balancer (NLB).
-   * - GWLB: Gateway Load Balancer (GWLB).
+   * 
+   * - ALB: Application Load Balancer (ALB), which provides load balancing.
+   * - NLB: Network Load Balancer (NLB), which provides load balancing.
+   * - GWLB: Gateway Load Balancer (GWLB), which provides load balancing.
    * 
    * @example
    * ALB
@@ -343,10 +339,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsServerGroups extends 
 export class DescribeScalingGroupsResponseBodyScalingGroupsTags extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the tag is propagated. Valid values:
-   * - true: Tags on the scaling group are propagated only to newly created instances, but not to existing instances in the scaling group.
+   * Indicates whether the tag is a propagated tag. Valid values:
+   * - true: Tags on the scaling group are propagated only to newly created instances, but not to instances that are already running in the scaling group.
    * - false: Tags on the scaling group are not propagated to instances.
-   * 
    * Default value: false.
    * 
    * @example
@@ -405,7 +400,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsVServerGroupsVServerG
   port?: number;
   /**
    * @remarks
-   * The attributes of the backend server group.
+   * The property of the backend server group.
    * 
    * @example
    * rsp-bp12bjrny****
@@ -455,7 +450,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsVServerGroups extends
   loadBalancerId?: string;
   /**
    * @remarks
-   * The attributes of the backend server group.
+   * The property of the backend server group.
    */
   VServerGroupAttributes?: DescribeScalingGroupsResponseBodyScalingGroupsVServerGroupsVServerGroupAttributes[];
   static names(): { [key: string]: string } {
@@ -487,7 +482,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsVServerGroups extends
 export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationCapacityOptions extends $dara.Model {
   /**
    * @remarks
-   * The expected number of pre-warmed instances to cover. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
+   * The expected number of instances covered by warming. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
    * 
    * @example
    * 5
@@ -495,7 +490,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration
   desiredGroupPreparedCapacity?: number;
   /**
    * @remarks
-   * The minimum number of instances in the warm pool. The system always retains no less than this number of pre-warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
+   * The minimum number of instances in the warm pool. The system always retains no less than this number of warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
    * 
    * @example
    * 0
@@ -527,7 +522,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration
 export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationInstanceReusePolicy extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether instances are returned to the warm pool when the scaling group scales in.
+   * Specifies whether to add instances back to the warm pool during scale-in.
    * 
    * @example
    * true
@@ -568,10 +563,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration
   /**
    * @remarks
    * The state of instances in the warm pool. Valid values:
-   * 
-   * - Running: The instances are in the running state. Scale-out is faster, but you are charged for the full cost of the instances.
-   * 
-   * - Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.
+   * - Running: The instances are running. This state enables faster scale-out, but you are charged for the full cost of the instances.
+   * - Stopped: The instances are in economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail due to insufficient inventory during scale-out.
    * 
    * @example
    * Running
@@ -580,10 +573,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration
   /**
    * @remarks
    * The status of the warm pool. Valid values:
-   * 
-   * - Active: Active.
-   * 
-   * - Deleting: Deleting.
+   * - Active: The warm pool is active.
+   * - Deleting: The warm pool is being deleted.
    * 
    * @example
    * Active
@@ -625,8 +616,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration
 export class DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptionsZoneShiftPolicy extends $dara.Model {
   /**
    * @remarks
-   * The health check behavior in impaired zones. Valid values: 
-   * 
+   * The health check behavior in impaired zones. Valid values:
    * - ReplaceUnhealthy: Unhealthy instances in all zones are replaced normally.
    * - IgnoreUnhealthy: Unhealthy instances in impaired zones are not replaced. Healthy zones are not affected.
    * 
@@ -636,22 +626,17 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptionsZoneS
   impairedZoneHealthCheckBehavior?: string;
   /**
    * @remarks
-   * Blocks scale-in triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values: 
-   * 
-   * - StepScalingRule: Blocks scale-in triggered by step scaling rules. 
-   * - TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules. 
-   * - None: No blocking.
-   * 
-   * @example
-   * StepScalingRule
+   * Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:
+   * - StepScalingRule: Blocks scale-in activities triggered by step scaling rules.
+   * - TargetTrackingScalingRule: Blocks scale-in activities triggered by target tracking scaling rules.
+   * - None: Does not block any scale-in activities.
    */
   scaleInBlockedRuleTypes?: string[];
   /**
    * @remarks
-   * Specifies whether scale-out creates instances only in healthy zones during the shift. Valid values: 
-   * 
-   * - true: Scale-out creates instances only in healthy zones and skips impaired zones. 
-   * - false: Scale-out is not restricted by zone and can create instances in any zone under the scaling group.
+   * Specifies whether to create instances only in healthy zones during scale-out when the shift is in effect. Valid values:
+   * - true: Instances are created only in healthy zones during scale-out. Impaired zones are skipped.
+   * - false: Zones are not restricted. Instances can be created in any zone under the scaling group during scale-out.
    * 
    * @example
    * true
@@ -697,9 +682,6 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptions exte
   /**
    * @remarks
    * The list of impaired zone IDs.
-   * 
-   * @example
-   * cn-hangzhou-g
    */
   impairedZoneIds?: string[];
   /**
@@ -741,7 +723,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptions exte
 export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of ECS instances that have been added to the scaling group and are running normally.
+   * The number of ECS instances that have been added to the scaling group and are running properly.
    * 
    * @example
    * 1
@@ -762,8 +744,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   albServerGroups?: DescribeScalingGroupsResponseBodyScalingGroupsAlbServerGroups[];
   /**
    * @remarks
-   * The capacity allocation strategy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution strategy applies to both pay-as-you-go and spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-   * 
+   * The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
    * - priority: Creates instances based on the order of the configured instance types.
    * - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
    * 
@@ -773,9 +754,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   allocationStrategy?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone balance scaling group. Valid values:
-   * - false: Automatic balancing for the scaling group is disabled.
-   * - true: Automatic balancing for the scaling group is enabled. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales in or out to rebalance the capacity across zones.
+   * Indicates whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for zone balancing. Valid values:
+   * - false: Automatic rebalancing is disabled.
+   * - true: Automatic rebalancing is enabled. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.
    * 
    * @example
    * false
@@ -783,8 +764,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   autoRebalance?: boolean;
   /**
    * @remarks
-   * Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-   * 
+   * Indicates whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
    * - true: The capacity of the scaling group is evenly distributed across multiple zones.
    * - false: The capacity of the scaling group is not evenly distributed across multiple zones.
    * 
@@ -794,11 +774,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   azBalance?: boolean;
   /**
    * @remarks
-   * The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:
-   *  
-   * - BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
-   * 
-   * - BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
+   * The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:
+   * - BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
+   * - BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
    * 
    * @example
    * BalancedBestEffort
@@ -811,7 +789,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   capacityOptions?: DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions;
   /**
    * @remarks
-   * Specifies whether to automatically create pay-as-you-go instances to meet the requirement for the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and spot instances cannot be created due to price or inventory issues. Valid values:
+   * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and the required number of spot instances cannot be created due to insufficient resources or price limits. Valid values:
+   * 
    * - true: Allowed.
    * - false: Not allowed.
    * 
@@ -837,7 +816,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   currentHostName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy in RemovalPolicies is set to CustomPolicy.
+   * The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.
    * 
    * @example
    * acs:fc:cn-zhangjiakou:16145688****:services/ess_custom_terminate_policy.LATEST/functions/ess_custom_terminate_policy_name
@@ -855,7 +834,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   DBInstances?: DescribeScalingGroupsResponseBodyScalingGroupsDBInstances[];
   /**
    * @remarks
-   * The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter takes effect only for a scaling activity triggered by [CloudMonitor](https://help.aliyun.com/document_detail/35170.html) event-triggered tasks.
+   * The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter applies only to a scaling activity triggered by CloudMonitor event-triggered tasks.
    * 
    * @example
    * 60
@@ -863,7 +842,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   defaultCooldown?: number;
   /**
    * @remarks
-   * The expected number of ECS instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
+   * The expected number of instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
    * 
    * @example
    * 5
@@ -871,9 +850,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   desiredCapacity?: number;
   /**
    * @remarks
-   * Specifies whether the expected number of instances feature is enabled. Valid values:
+   * Indicates whether the expected number of instances feature is enabled. Valid values:
    * - true: The expected number of instances feature is enabled.
-   * - false: The expected number of instances feature is disabled.
+   * - false: The expected number of instances feature is not enabled.
    * 
    * @example
    * false
@@ -881,7 +860,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   enableDesiredCapacity?: boolean;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled for the scaling group. Valid values:
+   * Specifies whether deletion protection is enabled for the scaling group. Valid values:
+   * 
    * - true: Deletion protection is enabled. The scaling group cannot be deleted.
    * - false: Deletion protection is disabled.
    * 
@@ -900,9 +880,10 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The health check mode of the scaling group. Valid values:
+   * 
    * - NONE: No health check is performed.
-   * - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
-   * - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing (CLB load balancing is not supported).
+   * - ECS: Health checks are performed on instances in the scaling group. This value applies to both ECS and ECI scaling groups.
+   * - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
    * 
    * @example
    * ECS
@@ -911,10 +892,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The health check mode of the scaling group. Valid values:
-   * 
    * - NONE: No health check is performed.
    * - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
-   * - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
+   * - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing. The CLB load balancing type is not supported.
    */
   healthCheckTypes?: string[];
   /**
@@ -925,6 +905,16 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
    * 0
    */
   initCapacity?: number;
+  /**
+   * @remarks
+   * The handling policy for an instance when it fails to start during scale-out. Valid values:
+   * - release: Releases the instance that failed to start.
+   * - retain: Retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, scale-out will not create new instances and will only attempt to start instances from the stopped state, which may cause continuous scale-out failures.
+   * 
+   * @example
+   * release
+   */
+  instanceStartFailurePolicy?: string;
   /**
    * @remarks
    * > This parameter is not available.
@@ -943,7 +933,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   launchTemplateId?: string;
   /**
    * @remarks
-   * The instance type information that extends the launch template.
+   * The extended instance type information of the launch template.
    */
   launchTemplateOverrides?: DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides[];
   /**
@@ -957,9 +947,12 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The lifecycle state of the scaling group. Valid values:
+   * 
    * - Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.
-   * - Inactive: The scaling group is inactive. Inactive scaling groups do not receive any requests to execute scaling rules.
-   * - Deleting: The scaling group is being deleted. Scaling groups in the deleting state do not receive any requests to execute scaling rules, and their parameters cannot be modified.
+   * 
+   * - Inactive: The scaling group is inactive. Inactive scaling groups do not accept any requests to execute scaling rules.
+   * 
+   * - Deleting: The scaling group is being deleted. Scaling groups in the Deleting state do not accept any requests to execute scaling rules, and their parameters cannot be modified.
    * 
    * @example
    * Active
@@ -967,7 +960,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   lifecycleState?: string;
   /**
    * @remarks
-   * The list of load balancing configurations.
+   * The load balancing configurations.
    */
   loadBalancerConfigs?: DescribeScalingGroupsResponseBodyScalingGroupsLoadBalancerConfigs[];
   /**
@@ -978,12 +971,9 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The maximum lifetime of an instance in the scaling group. Unit: seconds.
-   * 
    * Valid values: 0 or [86400, Integer.maxValue]. A value of 0 indicates that the configured value of MaxInstanceLifetime is cleared, which means MaxInstanceLifetime is not configured.
-   * 
    * Default value: null.
-   * 
-   * >This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the No Fees for Stopped Instances feature enabled.
+   * > This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the no fees for stopped instances feature enabled.
    * 
    * @example
    * 86400
@@ -1024,10 +1014,13 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The scale-out and scale-in policy for ECS instances in a multi-zone scaling group. Valid values:
-   * - PRIORITY: Scales out and scales in instances based on the vSwitches defined in VSwitchIds. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
-   * - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. When the scaling configuration specifies multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to inventory issues.
-   *     > COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
-   * - BALANCE: Evenly allocates ECS instances across the active zones specified for the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
+   *          
+   * - PRIORITY: Scales instances based on the defined vSwitches (VSwitchIds). If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+   * 
+   * - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. If the scaling configuration specifies multiple instance types that use the preemptible billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient resources.
+   *     > The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+   * 
+   * - BALANCE: Evenly allocates ECS instances across the zones specified by the scaling group. If instances are unevenly distributed across zones due to insufficient resources, you can call the RebalanceInstance operation to balance the resources.
    * 
    * @example
    * PRIORITY
@@ -1043,7 +1036,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   onDemandBaseCapacity?: number;
   /**
    * @remarks
-   * The percentage of pay-as-you-go instances to be created when the scaling group exceeds the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+   * The percentage of pay-as-you-go instances to be created when the number of instances exceeds the value of OnDemandBaseCapacity. Valid values: 0 to 100.
    * 
    * @example
    * 20
@@ -1051,7 +1044,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   onDemandPercentageAboveBaseCapacity?: number;
   /**
    * @remarks
-   * The number of ECS instances that are being added to the scaling group but have not completed the related configurations.
+   * The number of ECS instances that are being added to the scaling group but have not been configured.
    * 
    * @example
    * 0
@@ -1059,7 +1052,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   pendingCapacity?: number;
   /**
    * @remarks
-   * The number of ECS instances that are in the pending wait state in the scaling group.
+   * The number of ECS instances that are in the Pending and Wait state in the scaling group.
    * 
    * @example
    * 1
@@ -1067,7 +1060,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   pendingWaitCapacity?: number;
   /**
    * @remarks
-   * The number of ECS instances that are in the protected state in the scaling group.
+   * The number of ECS instances that are in the Protected state in the scaling group.
    * 
    * @example
    * 1
@@ -1085,8 +1078,8 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
    * @remarks
    * The collection of policies for removing ECS instances from the scaling group. Valid values:
    * - OldestInstance: Removes the ECS instance that was created earliest.
-   * - NewestInstance: Removes the ECS instance that was created latest.
-   * - OldestScalingConfiguration: Removes the ECS instance that was created earliest based on the scaling configuration.
+   * - NewestInstance: Removes the ECS instance that was created most recently.
+   * - OldestScalingConfiguration: Removes the ECS instance that was created earliest by using the scaling configuration.
    */
   removalPolicies?: string[];
   /**
@@ -1099,7 +1092,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   removingCapacity?: number;
   /**
    * @remarks
-   * The number of ECS instances that are in the removing wait state in the scaling group.
+   * The number of ECS instances that are in the Removing and Wait state in the scaling group.
    * 
    * @example
    * 1
@@ -1132,9 +1125,11 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The reclaim mode of the scaling group. Valid values:
-   * - recycle: The scaling group uses the shutdown and reclaim mode.
+   *          
+   * - recycle: The scaling group uses the shutdown reclaim mode.
    * - release: The scaling group uses the release mode.
    * - forcerelease: The scaling group uses the force release mode.
+   * 
    * For more information about the actions on removed instances, see [RemoveInstances](https://help.aliyun.com/document_detail/25955.html).
    * 
    * @example
@@ -1144,17 +1139,16 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The collection of information about load balancing server groups.
-   * > You can use this parameter to obtain the collection of information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
+   * 
+   * > You can use this parameter to obtain the information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
    * >
    */
   serverGroups?: DescribeScalingGroupsResponseBodyScalingGroupsServerGroups[];
   /**
    * @remarks
-   * The spot capacity distribution strategy. You can use this parameter to separately specify the distribution strategy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
-   * 
+   * The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
    * - priority: Creates instances based on the order of the configured instance types.
    * - lowestPrice: Creates instances based on the unit vCPU price of the instance types in ascending order.
-   * 
    * Default value: priority.
    * 
    * @example
@@ -1171,7 +1165,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   spotCapacity?: number;
   /**
    * @remarks
-   * The number of available instance types specified. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.
+   * The number of available instance types specified. The scaling group creates spot instances evenly across the specified instance types with the lowest cost. Valid values: 0 to 10.
    * 
    * @example
    * 5
@@ -1179,7 +1173,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   spotInstancePools?: number;
   /**
    * @remarks
-   * Indicates whether the spot instance replacement feature is enabled. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
+   * Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
    * 
    * @example
    * true
@@ -1187,7 +1181,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   spotInstanceRemedy?: boolean;
   /**
    * @remarks
-   * The number of instances that are in the standby state in the scaling group.
+   * The number of instances that are in the Standby state in the scaling group.
    * 
    * @example
    * 1
@@ -1212,6 +1206,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   /**
    * @remarks
    * The suspended processes. If no process is suspended, an empty value is returned. Valid values:
+   * 
    * - ScaleIn: The scale-in process.
    * - ScaleOut: The scale-out process.
    * - HealthCheck: The health check process.
@@ -1221,8 +1216,10 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   suspendedProcesses?: string[];
   /**
    * @remarks
-   * Indicates whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
-   * - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to resume the execution of the scaling activity.
+   * Specifies whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
+   * 
+   * - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to recover the execution of the scaling activity.
+   * 
    * - false: Auto Scaling executes the scaling activity in the scaling group.
    * 
    * @example
@@ -1231,7 +1228,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   systemSuspended?: boolean;
   /**
    * @remarks
-   * The tags of the scaling group.
+   * The tags of the scaling groups.
    */
   tags?: DescribeScalingGroupsResponseBodyScalingGroupsTags[];
   /**
@@ -1265,7 +1262,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
   vSwitchId?: string;
   /**
    * @remarks
-   * The collection of IDs of the vSwitches associated with the scaling group. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored.
+   * The collection of IDs of the vSwitches associated with the scaling group. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored.
    */
   vSwitchIds?: string[];
   /**
@@ -1318,6 +1315,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
       healthCheckType: 'HealthCheckType',
       healthCheckTypes: 'HealthCheckTypes',
       initCapacity: 'InitCapacity',
+      instanceStartFailurePolicy: 'InstanceStartFailurePolicy',
       isElasticStrengthInAlarm: 'IsElasticStrengthInAlarm',
       launchTemplateId: 'LaunchTemplateId',
       launchTemplateOverrides: 'LaunchTemplateOverrides',
@@ -1391,6 +1389,7 @@ export class DescribeScalingGroupsResponseBodyScalingGroups extends $dara.Model 
       healthCheckType: 'string',
       healthCheckTypes: { 'type': 'array', 'itemType': 'string' },
       initCapacity: 'number',
+      instanceStartFailurePolicy: 'string',
       isElasticStrengthInAlarm: 'boolean',
       launchTemplateId: 'string',
       launchTemplateOverrides: { 'type': 'array', 'itemType': DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides },
@@ -1524,7 +1523,7 @@ export class DescribeScalingGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scaling groups.
+   * The collection of scaling group information.
    */
   scalingGroups?: DescribeScalingGroupsResponseBodyScalingGroups[];
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutWarmPoolRequestCapacityOptions extends $dara.Model {
   /**
    * @remarks
-   * The expected number of instances to be warmed. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. Instances that exceed the current number of instances in the scaling group are scaled out into the warm pool in advance. When traffic peaks occur, instances can be quickly added from the warm pool, avoiding the wait time caused by creating instances on demand.
+   * The expected number of instances covered by the warm pool. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. The portion that exceeds the current number of instances in the scaling group is scaled out into the warm pool in advance. This allows quick scale-out from the warm pool when traffic peaks arrive, avoiding the wait time caused by creating instances on the fly.
    * 
    * Default value: the maximum number of instances in the scaling group, which is specified by `MaxSize`.
    * > The value of `DesiredGroupPreparedCapacity` must be less than or equal to the maximum number of instances in the scaling group, which is specified by `MaxSize`.
@@ -16,7 +16,7 @@ export class PutWarmPoolRequestCapacityOptions extends $dara.Model {
   desiredGroupPreparedCapacity?: number;
   /**
    * @remarks
-   * The minimum number of instances in the warm pool. The system always keeps at least this number of warmed instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.
+   * The minimum number of instances in the warm pool. The system always keeps at least this number of prepared instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.
    * 
    * Default value: 0.
    * 
@@ -95,9 +95,9 @@ export class PutWarmPoolRequest extends $dara.Model {
   capacityOptions?: PutWarmPoolRequestCapacityOptions;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.
+   * Ensures the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests.
    * 
-   * The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
+   * The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -113,7 +113,7 @@ export class PutWarmPoolRequest extends $dara.Model {
    * The state of instances in the warm pool. Valid values:
    * 
    * - Running: The instances are in the running state. This state allows faster scale-out, but you are charged for the full cost of the instances.
-   * - Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.
+   * - Stopped: The instances are in the stopped state (economical mode). You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots. However, instance startup may fail during scale-out due to insufficient inventory.
    * 
    * Default value: Stopped.
    * 
