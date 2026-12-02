@@ -3,24 +3,50 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class QueryRCSTemplateResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The request status code. OK indicates that the request was successful.
+   * 
    * @example
-   * 示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data. For more information, see the Data structure description below.
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
-   * 示例值示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call was successful.
+   * 
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
+   * 
    * @example
    * true
    */

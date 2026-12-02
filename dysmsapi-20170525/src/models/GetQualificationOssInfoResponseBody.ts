@@ -88,7 +88,7 @@ export class GetQualificationOssInfoResponseBody extends $dara.Model {
    * The details about the access denial. This parameter is returned only if the RAM check fails.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**

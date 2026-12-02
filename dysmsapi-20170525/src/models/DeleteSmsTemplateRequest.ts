@@ -8,12 +8,12 @@ export class DeleteSmsTemplateRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The SMS template code. You can delete SMS templates that are recalled, rejected, or approved. You cannot delete SMS templates that are being reviewed.
+   * The code of the SMS template. You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.
    * 
    * - You can call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to obtain the SMS template code.
    * 
-   * - You can also obtain the SMS template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page of the Short Message Service (SMS) console.
-   * >Notice: Deleted SMS templates cannot be recovered and cannot be used to send messages. Proceed with caution..
+   * - You can also obtain the SMS template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page in the SMS console.
+   * >Notice: Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.
    * 
    * This parameter is required.
    * 

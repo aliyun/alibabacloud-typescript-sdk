@@ -14,7 +14,7 @@ export class QuerySmsTemplateListRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of templates displayed per page. Valid values: **1 to 50**. Default value: **10**.
+   * The number of templates to return on each page. Valid values: **1** to **50**. Default value: **10**.
    * 
    * @example
    * 10
@@ -22,6 +22,11 @@ export class QuerySmsTemplateListRequest extends $dara.Model {
   pageSize?: number;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
+  /**
+   * @remarks
+   * The specification code of Short Message Service, which is used to filter templates.
+   */
+  skuCode?: string;
   static names(): { [key: string]: string } {
     return {
       ownerId: 'OwnerId',
@@ -29,6 +34,7 @@ export class QuerySmsTemplateListRequest extends $dara.Model {
       pageSize: 'PageSize',
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
+      skuCode: 'SkuCode',
     };
   }
 
@@ -39,6 +45,7 @@ export class QuerySmsTemplateListRequest extends $dara.Model {
       pageSize: 'number',
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',
+      skuCode: 'string',
     };
   }
 

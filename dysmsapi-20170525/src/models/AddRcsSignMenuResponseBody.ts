@@ -3,26 +3,57 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class AddRcsSignMenuResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The detailed information returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The status code of the request. A value of OK indicates that the request is successful.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data, which includes RcsMenuVersion (String).
+   * 
+   * @example
+   * {
+   *   "RcsMenuVersion": "RCS_MENU_123410123"
+   * }
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
-   * 示例值示例值示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call is successful. Valid values:
+   * 
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
+   * 
    * @example
-   * false
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

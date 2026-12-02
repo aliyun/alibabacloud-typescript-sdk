@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class SmsConversionIntlRequest extends $dara.Model {
   /**
    * @remarks
-   * The timestamp at which the message reached the recipient. Must be a Unix timestamp, expressed as a long integer in milliseconds.
+   * The timestamp when the message reached the target. The value must be a UNIX timestamp in milliseconds (long integer).
    * 
-   * - If this field is not specified: defaults to the current timestamp.
+   * - If you do not specify this field: The current timestamp is used by default.
    * 
-   * - If this field is specified: the timestamp must be greater than the send time and less than the current timestamp.
+   * - If you specify this field: The timestamp must be later than the send time and earlier than the current timestamp.
    * 
    * @example
    * 1349055900000
@@ -27,7 +27,7 @@ export class SmsConversionIntlRequest extends $dara.Model {
   delivered?: boolean;
   /**
    * @remarks
-   * Message ID.
+   * The message ID.
    * 
    * This parameter is required.
    * 

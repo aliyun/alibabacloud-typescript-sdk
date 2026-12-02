@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSmsSignResponseBodyAuditInfo extends $dara.Model {
   /**
    * @remarks
-   * 审核时间。
+   * The review time. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2024-06-03 12:02:34
@@ -13,10 +13,10 @@ export class GetSmsSignResponseBodyAuditInfo extends $dara.Model {
   auditDate?: string;
   /**
    * @remarks
-   * 审批未通过的原因。
+   * The reason for rejection.
    * 
    * @example
-   * 通过资质信息，不能判断是否可以申请此签名。
+   * The qualification information is insufficient to determine whether this signature can be applied for
    */
   rejectInfo?: string;
   static names(): { [key: string]: string } {
@@ -45,22 +45,22 @@ export class GetSmsSignResponseBodyAuditInfo extends $dara.Model {
 export class GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons extends $dara.Model {
   /**
    * @remarks
-   * 报备状态原因码。取值：
-   * - **UNBINDING_QUA**：签名未关联资质；
-   * - **BINDING_INCOMPLETE_QUA**：关联资质信息不全；
-   * - **NON_REGISTER**：未发起报备；
-   * - **REGISTERING**：签名报备中；
-   * - **DETECTING**：未发起探测或探测中；
-   * - **DETECT_SUCCESS**：报备成功；
-   * - **QUALIFICATION_ERROR**：资质原因；
-   * - **SIGNATURE_ERROR**：签名原因；
-   * - **SIGNATURE_QUALIFICATION_ERROR**：签名与资质关系不符；
-   * - **ONE_CODE_MULTIPLE_SIGN**：扩展码原因；
-   * - **OTHERS_ERROR**：其他原因；
-   * - **REGISTER_TIMEOUT**：报备超时；
-   * - **NO_SEND_RECORD**：签名超过6个月无发送记录；
-   * - **EXT_CODE_RECYCLE**：扩展码收回。
-   * - **SUBPORT_RECYCLE**：子端口被运营商治理。
+   * The reason code for the registration status. Valid values:
+   * - **UNBINDING_QUA**: The signature is not associated with a qualification.
+   * - **BINDING_INCOMPLETE_QUA**: The associated qualification information is incomplete.
+   * - **NON_REGISTER**: No registration is initiated.
+   * - **REGISTERING**: The signature is being registered.
+   * - **DETECTING**: No detection is initiated or detection is in progress.
+   * - **DETECT_SUCCESS**: Registration successful.
+   * - **QUALIFICATION_ERROR**: Qualification error.
+   * - **SIGNATURE_ERROR**: Signature error.
+   * - **SIGNATURE_QUALIFICATION_ERROR**: The signature does not match the qualification.
+   * - **ONE_CODE_MULTIPLE_SIGN**: Extension code error.
+   * - **OTHERS_ERROR**: Other errors.
+   * - **REGISTER_TIMEOUT**: Registration timed out.
+   * - **NO_SEND_RECORD**: The signature has no sending records for more than 6 months.
+   * - **EXT_CODE_RECYCLE**: The extension code is reclaimed.
+   * - **SUBPORT_RECYCLE**: The sub-port is regulated by the carrier.
    * 
    * @example
    * REGISTER_TIMEOUT
@@ -68,7 +68,7 @@ export class GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReason
   reasonCode?: string;
   /**
    * @remarks
-   * 原因说明列表。可能返回0个或者多个原因说明，返回原因码不一定会返回原因说明。
+   * The list of reason descriptions. Zero or more reason descriptions may be returned. A reason code does not necessarily have a corresponding reason description.
    */
   reasonDescList?: string[];
   static names(): { [key: string]: string } {
@@ -100,10 +100,10 @@ export class GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReason
 export class GetSmsSignResponseBodySignIspRegisterDetailList extends $dara.Model {
   /**
    * @remarks
-   * 运营商类型。取值：
-   * - **mobile**：中国移动；
-   * - **unicom**：中国联通；
-   * - **telecom**：中国电信。
+   * The carrier type. Valid values:
+   * - **mobile**: China Mobile.
+   * - **unicom**: China Unicom.
+   * - **telecom**: China Telecom.
    * 
    * @example
    * telecom
@@ -111,7 +111,7 @@ export class GetSmsSignResponseBodySignIspRegisterDetailList extends $dara.Model
   operatorCode?: string;
   /**
    * @remarks
-   * 运营商反馈时间，格式为yyyy-MM-dd HH:mm:ss。
+   * The time when the carrier provided feedback. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2025-06-13 15:55:26
@@ -119,16 +119,16 @@ export class GetSmsSignResponseBodySignIspRegisterDetailList extends $dara.Model
   operatorCompleteTime?: string;
   /**
    * @remarks
-   * 报备状态。取值：
+   * The registration status. Valid values:
    * 
-   * - **0**：报备失败，原因可能为资质信息与工信注册信息不一致或运营商侧无法支持等。建议您登录[短信服务控制台](https://dysms.console.aliyun.com/domestic/text/sign)查看具体失败原因，并依据提示进行操作；
-   * - **1**：已报备待验证，当前至少有一个子端口号运营商已返回报备通过，建议您少量多次向不同运营商手机号发送验证码、通知短信进行验证；
-   * - **2**：报备失效，签名超过 6 个月无发送记录时，报备结果失效。如您需要重新启用该签名，请在[短信服务控制台](https://dysms.console.aliyun.com/domestic/text/sign)重新发起报备；
-   * - **3**：报备成功，当前至少有一个子端口号运营商已返回报备通过，经验证短信发送成功率符合预期，建议您持续关注发送成功率；
-   * - **-1**：报备中，当前尚未收到运营商反馈的报备结果，建议您等待签名报备状态变更为“已报备待验证”后再批量发送，当前可少量多次尝试使用该签名发送，观察短信发送效果；
-   * - **-2**：未报备，原因可能为当前签名未关联实名资质或关联资质信息不全，建议您修改当前资质或编辑签名绑定其他资质以重新发起报备。
+   * - **0**: Registration failed. The reason may be that the qualification information is inconsistent with the MIIT registration information, or the carrier does not support the registration. Log on to the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign) to view the specific reason and perform operations as prompted.
+   * - **1**: Registered and pending verification. At least one sub-port carrier has returned a successful registration result. Send verification codes or notification messages to mobile phone numbers of different carriers in small batches and multiple times for verification.
+   * - **2**: Registration expired. The registration result expires if the signature has no sending records for more than 6 months. To reuse the signature, initiate a new registration in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign).
+   * - **3**: Registration successful. At least one sub-port carrier has returned a successful registration result, and the verified message delivery success rate meets expectations. Continue to monitor the delivery success rate.
+   * - **-1**: Registering. No registration result has been received from the carrier. Wait until the signature registration status changes to Registered and pending verification before sending messages in batches. You can try sending messages by using this signature in small batches and multiple times to observe the delivery effect.
+   * - **-2**: Not registered. The reason may be that the signature is not associated with a real-name qualification or the associated qualification information is incomplete. Modify the current qualification or edit the signature to bind another qualification, and then initiate a new registration.
    * 
-   * 建议您单击查看[更多签名实名制报备内容及建议操作](https://help.aliyun.com/document_detail/2873145.html)。
+   * For more information about the real-name registration of signatures and recommended operations, see [Real-name registration of signatures and recommended operations](https://help.aliyun.com/document_detail/2873145.html).
    * 
    * @example
    * 0
@@ -136,7 +136,7 @@ export class GetSmsSignResponseBodySignIspRegisterDetailList extends $dara.Model
   registerStatus?: number;
   /**
    * @remarks
-   * 报备状态原因列表。
+   * The list of reasons for the registration status.
    */
   registerStatusReasons?: GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons[];
   static names(): { [key: string]: string } {
@@ -172,7 +172,7 @@ export class GetSmsSignResponseBodySignIspRegisterDetailList extends $dara.Model
 export class GetSmsSignResponseBody extends $dara.Model {
   /**
    * @remarks
-   * APP-ICP备案实体id。
+   * The ID of the app ICP filing entity.
    * 
    * @example
    * 1000009***123
@@ -180,7 +180,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   appIcpRecordId?: number;
   /**
    * @remarks
-   * 应用场景内容。
+   * The common scenarios content.
    * 
    * @example
    * http://www.aliyun.com/
@@ -188,14 +188,14 @@ export class GetSmsSignResponseBody extends $dara.Model {
   applyScene?: string;
   /**
    * @remarks
-   * 审核信息。
+   * The review information.
    */
   auditInfo?: GetSmsSignResponseBodyAuditInfo;
   /**
    * @remarks
-   * 委托授权书审核状态。取值：
-   * - true：审核通过。
-   * - false：审核未通过（包含审核通过外的其他所有状态）。
+   * The review status of the letter of authorization. Valid values:
+   * - true: Approved.
+   * - false: Rejected. This includes all statuses other than approved.
    * 
    * @example
    * true
@@ -203,7 +203,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   authorizationLetterAuditPass?: boolean;
   /**
    * @remarks
-   * 委托授权书ID。
+   * The ID of the letter of authorization.
    * 
    * @example
    * 1000********1234
@@ -211,10 +211,10 @@ export class GetSmsSignResponseBody extends $dara.Model {
   authorizationLetterId?: number;
   /**
    * @remarks
-   * 请求状态码。取值：
+   * The status code of the request. Valid values:
    * 
-   * - OK：代表请求成功。
-   * - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+   * - OK: The request is successful.
+   * - Other error codes: For more information, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -222,7 +222,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 短信签名的创建日期和时间。
+   * The date and time when the text message signature was created. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2024-06-03 10:02:34
@@ -230,12 +230,12 @@ export class GetSmsSignResponseBody extends $dara.Model {
   createDate?: string;
   /**
    * @remarks
-   * 更多资料信息，补充上传业务证明文件或业务截图文件列表。
+   * The list of supplementary files, such as uploaded business proof files or business screenshot files.
    */
   fileUrlList?: string[];
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -243,9 +243,9 @@ export class GetSmsSignResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 工单号。
+   * The ticket ID.
    * 
-   * 审核人员查询审核时会用到此参数。您需要审核加急时需要提供此工单号。
+   * Reviewers use this parameter when querying the review. You must provide this ticket ID when you request an expedited review.
    * 
    * @example
    * 20044156924
@@ -253,7 +253,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * 资质ID。申请签名时关联的资质ID。
+   * The qualification ID. This is the ID of the qualification associated with the signature application.
    * 
    * @example
    * 2004393****
@@ -261,15 +261,15 @@ export class GetSmsSignResponseBody extends $dara.Model {
   qualificationId?: number;
   /**
    * @remarks
-   * **已废弃，请使用`SignIspRegisterDetailList`查看各运营商实名报备结果。**
+   * **[Deprecated]** Use `SignIspRegisterDetailList` to view the real-name registration results of each carrier.
    * 
-   * 签名实名制报备结果。取值：
-   * - 0：报备失败。
-   * - 1：报备成功。
-   * - 2：报备失效。
-   * - -1：无状态。
+   * The real-name registration result of the signature. Valid values:
+   * - 0: Registration failed.
+   * - 1: Registration successful.
+   * - 2: Registration expired.
+   * - -1: No status.
    * 
-   * 建议您单击查看[更多签名实名制报备内容及建议操作](https://help.aliyun.com/document_detail/2873145.html)。
+   * For more information about the real-name registration of signatures and recommended operations, see [Real-name registration of signatures and recommended operations](https://help.aliyun.com/document_detail/2873145.html).
    * 
    * @example
    * 1
@@ -277,15 +277,15 @@ export class GetSmsSignResponseBody extends $dara.Model {
   registerResult?: number;
   /**
    * @remarks
-   * 短信签名场景说明，长度不超过200个字符。
+   * The scenario description of the text message signature. The description cannot exceed 200 characters in length.
    * 
    * @example
-   * 登录场景验证码
+   * Verification code for logon scenarios
    */
   remark?: string;
   /**
    * @remarks
-   * 本次调用请求的ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8DE990
@@ -293,7 +293,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 短信签名Code。
+   * The code of the text message signature.
    * 
    * @example
    * SIGN_100000077042023_17174665*****_ZM2kG
@@ -301,25 +301,25 @@ export class GetSmsSignResponseBody extends $dara.Model {
   signCode?: string;
   /**
    * @remarks
-   * 运营商报备状态列表。获取此参数返回数据需要[更新SDK](https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc)至4.1.2版本或以上。
+   * The list of carrier registration statuses. To obtain the data returned for this parameter, you must [update the SDK](https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc) to version 4.1.2 or later.
    */
   signIspRegisterDetailList?: GetSmsSignResponseBodySignIspRegisterDetailList[];
   /**
    * @remarks
-   * 短信签名名称。
+   * The name of the text message signature.
    * 
    * @example
-   * 登录验证
+   * Logon verification
    */
   signName?: string;
   /**
    * @remarks
-   * 签名审核状态。取值：
+   * The review status of the signature. Valid values:
    * 
-   * - **0**：审核中。
-   * - **1**：审核通过。
-   * - **2**：审核失败，请在返回参数`AuditInfo.RejectInfo`中查看审核失败原因。
-   * - **10**：取消审核。
+   * - **0**: Under review.
+   * - **1**: Approved.
+   * - **2**: Rejected. Check the `AuditInfo.RejectInfo` response parameter for the reason.
+   * - **10**: Review canceled.
    * 
    * @example
    * 2
@@ -327,12 +327,12 @@ export class GetSmsSignResponseBody extends $dara.Model {
   signStatus?: number;
   /**
    * @remarks
-   * 签名标识。取值：
+   * The signature tag. Valid values:
    * 
-   * - 2：用户自定义创建签名。
-   * - 3：系统赠送签名。
-   * - 4：测试签名。
-   * - 5：试用签名。
+   * - 2: Custom signature created by the user.
+   * - 3: Signature provided by the system.
+   * - 4: Test signature.
+   * - 5: Trial signature.
    * 
    * @example
    * 2
@@ -340,19 +340,19 @@ export class GetSmsSignResponseBody extends $dara.Model {
   signTag?: string;
   /**
    * @remarks
-   * 签名使用场景。
+   * The scenarios of the signature.
    * 
    * @example
-   * 已注册商标名称。
+   * Registered trademark name
    */
   signUsage?: string;
   /**
    * @remarks
-   * 签名为自用或他用。
+   * Specifies whether the signature is used by the applicant or a third party.
    * 
-   * - false：自用（默认值）。
+   * - false: Used by the applicant. This is the default value.
    * 
-   * - true：他用。
+   * - true: Used by a third party.
    * 
    * @example
    * false
@@ -360,7 +360,7 @@ export class GetSmsSignResponseBody extends $dara.Model {
   thirdParty?: boolean;
   /**
    * @remarks
-   * 商标实体id。
+   * The ID of the trademark entity.
    * 
    * @example
    * 1000009081***

@@ -8,12 +8,12 @@ export class QuerySmsTrademarkResponseBodyData extends $dara.Model {
    * The applicant name.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   trademarkApplicantName?: string;
   /**
    * @remarks
-   * The validity period of the trademark.
+   * The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.
    * 
    * @example
    * 2025-11-01~2025-12-19
@@ -21,7 +21,7 @@ export class QuerySmsTrademarkResponseBodyData extends $dara.Model {
   trademarkEffExpDate?: string;
   /**
    * @remarks
-   * The trademark ID.
+   * The trademark material ID.
    * 
    * @example
    * 10000*******
@@ -29,15 +29,15 @@ export class QuerySmsTrademarkResponseBodyData extends $dara.Model {
   trademarkId?: number;
   /**
    * @remarks
-   * The name of the trademark.
+   * The trademark name.
    * 
    * @example
-   * 示例商标
+   * SampleTrademark
    */
   trademarkName?: string;
   /**
    * @remarks
-   * The Object Storage Service (OSS) file key for the trademark image.
+   * The image fileKey returned by OSS for the trademark screenshot.
    * 
    * @example
    * 100000*****802/afdebd46-****-46e4-899d-b4375826c898_mhk9oz0p_1762****31542.png
@@ -95,19 +95,18 @@ export class QuerySmsTrademarkResponseBodyData extends $dara.Model {
 export class QuerySmsTrademarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details about the access denial.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
-   * - `OK` indicates that the request was successful.
-   * 
-   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * * OK indicates that the request was successful.
+   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -115,7 +114,7 @@ export class QuerySmsTrademarkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * A list of trademark details.
+   * The list of trademark details.
    */
   data?: QuerySmsTrademarkResponseBodyData[];
   /**
@@ -136,11 +135,10 @@ export class QuerySmsTrademarkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * 
-   * - **false**: The request fails.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

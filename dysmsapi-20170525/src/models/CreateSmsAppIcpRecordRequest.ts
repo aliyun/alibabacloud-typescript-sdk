@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSmsAppIcpRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The ICP filing approval date.
+   * The ICP filing approval date. The format is YYYY-MM-DD.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateSmsAppIcpRecordRequest extends $dara.Model {
   appApprovalDate?: string;
   /**
    * @remarks
-   * The ICP record/license number. The number must not exceed 15 characters.
+   * The ICP filing/license number. The length cannot exceed 15 characters.
    * 
    * This parameter is required.
    * 
@@ -25,27 +25,22 @@ export class CreateSmsAppIcpRecordRequest extends $dara.Model {
   appIcpLicenseNumber?: string;
   /**
    * @remarks
-   * The fileKey for the screenshot of your app\\"s ICP filing details.
+   * The fileKey of the APP-ICP filing details screenshot.
    * 
-   * 1. To look up your ICP filing, go to the [MIIT service platform](https://beian.miit.gov.cn/#/Integrated/recordQuery), search for your filing, and open its details page.
+   * 1. ICP filing query method:
+   * Go to the [MIIT Service Platform](https://beian.miit.gov.cn/#/Integrated/recordQuery) to query the ICP filing and go to the details page.
    * 
-   * 2. The ICP filing screenshot must be uploaded to OSS and meet the following requirements:
+   * 2. ICP filing file information uploaded to OSS. File upload requirements:
    * 
-   * - The filename cannot contain Chinese characters or special characters.
+   * - The name of the file to be uploaded cannot contain Chinese characters or special characters.
+   * - Only JPG, PNG, GIF, and JPEG image formats are supported. The image size cannot exceed 5 MB.
+   * - The screenshot must contain the complete URL.
+   * - Select APP for the filing type in the search.
+   * - The name of the sponsoring unit must be exactly the same as the name of the enterprise or institution associated with the signature qualification.
+   * - The ICP filing/license number must be complete and clear.
+   * - The service name must be exactly the same as the signature name.
    * 
-   * - The file must be an image in `jpg`, `png`, `gif`, or `jpeg` format. The file size cannot exceed 5 MB.
-   * 
-   * - The screenshot must show the full URL.
-   * 
-   * - For **Record Type**, select "APP".
-   * 
-   * - The **principal unit name** must be identical to the company or institution name on the qualification documents associated with the signature.
-   * 
-   * - The screenshot must clearly show the complete ICP record/license number.
-   * 
-   * - The **service name** must be identical to the **signature name**.
-   * 
-   * 3. To obtain the fileKey, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+   * 3. How to obtain the fileKey: [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
    * 
    * This parameter is required.
    * 
@@ -55,50 +50,51 @@ export class CreateSmsAppIcpRecordRequest extends $dara.Model {
   appIcpRecordPic?: string;
   /**
    * @remarks
-   * The principal unit name from your ICP filing. The name must not exceed 50 characters.
+   * ICP filing: the name of the sponsoring unit. The length cannot exceed 50 characters.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云计算有限公司
+   * Alibaba Cloud Computing Ltd
    */
   appPrincipalUnitName?: string;
   /**
    * @remarks
-   * APP实际运行截图osskey
+   * The OSS key of the APP actual runtime screenshot.
    * 
    * @example
-   * 示例值示例值示例值
+   * Sample value sample value sample value
    */
   appRuntimePic?: string;
   /**
    * @remarks
-   * The service name from your ICP filing. The name must not exceed 15 characters.
+   * ICP filing: the service name. The length cannot exceed 15 characters.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   appServiceName?: string;
   /**
    * @remarks
-   * APP应用商店下载截图osskey
+   * The OSS key of the APP app store download screenshot.
    * 
    * @example
-   * 示例值示例值示例值
+   * Sample value sample value sample value
    */
   appStoreDownloadPic?: string;
   /**
    * @remarks
-   * The app store link.
+   * The APP app store link.
    * 
-   * > - The link must start with `http://` or `https://`.
+   * > 
+   * > - The link must start with http:// or https://.
    * 
    * This parameter is required.
    * 
    * @example
-   * https://apps.apple.com/cn/app/阿里云/id981011420
+   * https://apps.apple.com/cn/app/alibaba-cloud/id981011420
    */
   domain?: string;
   ownerId?: number;

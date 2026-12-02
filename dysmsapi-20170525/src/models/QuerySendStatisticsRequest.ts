@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySendStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end date. The format is yyyyMMdd.
+   * The end date. Format: yyyyMMdd.
    * 
    * This parameter is required.
    * 
@@ -15,11 +15,11 @@ export class QuerySendStatisticsRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The destination scope of the messages. Valid values:
+   * The scope of SMS sending. Valid values:
    * 
-   * - **1**: domestic messages.
+   * - **1**: Domestic SMS sending records.
    * 
-   * - **2**: international messages.
+   * - **2**: International/Hong Kong, Macao, and Taiwan SMS sending records.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class QuerySendStatisticsRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The page size. Valid values: **1 to 50**.
+   * The number of entries to return on each page. Valid values: **1** to **50**.
    * 
    * This parameter is required.
    * 
@@ -52,15 +52,20 @@ export class QuerySendStatisticsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The signature.
+   * The signature name.
    * 
    * @example
-   * 阿里云平台
+   * Alibaba Cloud Platform
    */
   signName?: string;
   /**
    * @remarks
-   * The start date. The format is yyyyMMdd.
+   * The specification code of Short Message Service.
+   */
+  skuCode?: string;
+  /**
+   * @remarks
+   * The start date. Format: yyyyMMdd.
    * 
    * This parameter is required.
    * 
@@ -70,17 +75,17 @@ export class QuerySendStatisticsRequest extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The template type. Valid values:
+   * The templatetype. Valid values:
    * 
-   * - **0**: verification code.
+   * - **0**: Authenticate code.
    * 
-   * - **1**: notification message.
+   * - **1**: Notification message.
    * 
-   * - **2**: promotional message. (Enterprise customers only)
+   * - **2**: Promotional message. Supported only for enterprise customers.
    * 
-   * - **3**: international message. (Enterprise customers only)
+   * - **3**: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.
    * 
-   * - **7**: digital message.
+   * - **7**: Digital message.
    * 
    * @example
    * 0
@@ -96,6 +101,7 @@ export class QuerySendStatisticsRequest extends $dara.Model {
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
       signName: 'SignName',
+      skuCode: 'SkuCode',
       startDate: 'StartDate',
       templateType: 'TemplateType',
     };
@@ -111,6 +117,7 @@ export class QuerySendStatisticsRequest extends $dara.Model {
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',
       signName: 'string',
+      skuCode: 'string',
       startDate: 'string',
       templateType: 'number',
     };

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeSignatureQualificationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the authorization letter.
+   * The authorization letter ID.
    * 
    * @example
    * 1000********1234
@@ -14,7 +14,7 @@ export class ChangeSignatureQualificationRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the qualification, which is returned when you apply for it. You can also find this ID on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the console for messages to the Chinese mainland.
+   * The qualification ID returned when you applied for the qualification. You can obtain the qualification ID of the current account on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page in the China SMS section of the console.
    * 
    * This parameter is required.
    * 
@@ -26,12 +26,12 @@ export class ChangeSignatureQualificationRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The signature.
+   * The SMS signature.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud.
    */
   signatureName?: string;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsAppIcpRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of icp record entity IDs.
+   * The list of ICP filing entity IDs.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendCardSmsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * 卡片短信发送ID。
+   * The sending ID of the card short message.
    * 
    * @example
    * 123
@@ -13,7 +13,7 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
   bizCardId?: string;
   /**
    * @remarks
-   * 数字短信发送ID。
+   * The sending ID of the digital short message.
    * 
    * @example
    * 232
@@ -21,7 +21,7 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
   bizDigitalId?: string;
   /**
    * @remarks
-   * 文本短信发送ID。
+   * The sending ID of the text short message.
    * 
    * @example
    * 524
@@ -29,11 +29,11 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
   bizSmsId?: string;
   /**
    * @remarks
-   * 卡片短信模板审核状态。取值：
-   * - **0**：审核中。
-   * - **1**：审核通过。
-   * - **2**：审核不通过。
-   * >  审核不通过的短信可通过**FallbackType**字段设置回落流程。
+   * The review status of the card short message template. Valid values:
+   * - **0**: Under review.
+   * - **1**: Approved.
+   * - **2**: Rejected.
+   * >  Short messages that fail the review can be configured with a fallback process through the **FallbackType** field.
    * 
    * @example
    * 0
@@ -41,7 +41,7 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
   cardTmpState?: number;
   /**
    * @remarks
-   * 接收卡片短信的手机号。
+   * The phone numbers that received the card short message.
    * 
    * @example
    * 1390000****
@@ -49,7 +49,7 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
   mediaMobiles?: string;
   /**
    * @remarks
-   * 回落的手机号。
+   * The phone numbers that fell back.
    * 
    * @example
    * 1390000****
@@ -89,9 +89,9 @@ export class SendCardSmsResponseBodyData extends $dara.Model {
 export class SendCardSmsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 请求状态码。
-   * * 返回OK代表请求成功。
-   * * 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+   * The request status code.
+   * * OK indicates that the request was successful.
+   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -99,12 +99,12 @@ export class SendCardSmsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 返回数据。
+   * The returned data.
    */
   data?: SendCardSmsResponseBodyData;
   /**
    * @remarks
-   * 请求ID。
+   * The request ID.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8D28D0
@@ -112,11 +112,11 @@ export class SendCardSmsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 调用接口是否成功。取值：
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**：调用成功。
+   * - **true**: The call was successful.
    * 
-   * - **false**：调用失败。
+   * - **false**: The call failed.
    * 
    * @example
    * true

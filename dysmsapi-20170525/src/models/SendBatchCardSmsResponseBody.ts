@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the card SMS sending task.
+   * The sending ID of the card message.
    * 
    * @example
    * 123
@@ -13,7 +13,7 @@ export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   bizCardId?: string;
   /**
    * @remarks
-   * The ID of the digital SMS sending task.
+   * The sending ID of the digital message.
    * 
    * @example
    * 3214
@@ -21,7 +21,7 @@ export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   bizDigitalId?: string;
   /**
    * @remarks
-   * The ID of the text SMS sending task.
+   * The sending ID of the text message.
    * 
    * @example
    * 3256
@@ -29,11 +29,11 @@ export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   bizSmsId?: string;
   /**
    * @remarks
-   * The review status of the card SMS template. Valid values:
+   * The review status of the card message template. Valid values:
    * - **0**: Under review.
    * - **1**: Approved.
    * - **2**: Rejected.
-   * > For SMS messages that are rejected, you can configure the fallback process by using the **FallbackType** parameter.
+   * > Messages with rejected templates can be configured with a fallback process by using the **FallbackType** field.
    * 
    * @example
    * 0
@@ -41,7 +41,7 @@ export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   cardTmpState?: number;
   /**
    * @remarks
-   * The mobile phone numbers that receive the card SMS messages.
+   * The phone numbers that received card messages.
    * 
    * @example
    * 1390000****
@@ -49,7 +49,7 @@ export class SendBatchCardSmsResponseBodyData extends $dara.Model {
   mediaMobiles?: string;
   /**
    * @remarks
-   * The fallback phone numbers.
+   * The phone numbers that fell back.
    * 
    * @example
    * 1390000****
@@ -90,8 +90,8 @@ export class SendBatchCardSmsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The request status code.
-   * * If **OK** is returned, the request is successful.
-   * * For information about other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
+   * * OK indicates that the request was successful.
+   * * For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -112,11 +112,11 @@ export class SendBatchCardSmsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The call is successful.
+   * - **true**: The call was successful.
    * 
-   * - **false**: The call fails.
+   * - **false**: The call failed.
    * 
    * @example
    * true

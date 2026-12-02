@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
   /**
    * @remarks
-   * The number of messages with no delivery receipts.
+   * The number of messages for which no receipts are received.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
   noRespondedCount?: number;
   /**
    * @remarks
-   * The number of messages with failed delivery receipts.
+   * The number of messages for which failed receipts are received.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
   respondedFailCount?: number;
   /**
    * @remarks
-   * The number of messages with successful delivery receipts.
+   * The number of messages for which successful receipts are received.
    * 
    * @example
    * 17
@@ -29,7 +29,7 @@ export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
   respondedSuccessCount?: number;
   /**
    * @remarks
-   * The date the messages were sent. Format: yyyyMMdd.
+   * The SMS sending date. Format: yyyyMMdd.
    * 
    * @example
    * 20201010
@@ -37,7 +37,7 @@ export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
   sendDate?: string;
   /**
    * @remarks
-   * The number of successfully sent messages (billable message count).
+   * The number of successfully sent messages (billable messages).
    * 
    * @example
    * 20
@@ -75,12 +75,12 @@ export class QuerySendStatisticsResponseBodyDataTargetList extends $dara.Model {
 export class QuerySendStatisticsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * A list of delivery statistics.
+   * The list of returned data.
    */
   targetList?: QuerySendStatisticsResponseBodyDataTargetList[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 20
@@ -115,11 +115,11 @@ export class QuerySendStatisticsResponseBodyData extends $dara.Model {
 export class QuerySendStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. Valid values:
+   * The request status code. Valid values:
    * 
-   * - OK: The request was successful.
+   * - OK: The request is successful.
    * 
-   * - For other values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -127,7 +127,7 @@ export class QuerySendStatisticsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: QuerySendStatisticsResponseBodyData;
   /**

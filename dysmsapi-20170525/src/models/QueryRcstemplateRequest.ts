@@ -5,10 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRCSTemplateRequest extends $dara.Model {
   /**
    * @remarks
+   * The template code. Obtained by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值
+   * RCS_SMS_10001052
    */
   templateCode?: string;
   static names(): { [key: string]: string } {

@@ -8,12 +8,12 @@ export class QuerySmsSignRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of an existing SMS signature in your account.
+   * The name of the signature. It must be an SMS signature applied for by using the current account.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   signName?: string;
   static names(): { [key: string]: string } {

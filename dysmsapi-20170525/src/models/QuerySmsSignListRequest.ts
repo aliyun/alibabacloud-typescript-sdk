@@ -6,7 +6,7 @@ export class QuerySmsSignListRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The current page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class QuerySmsSignListRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+   * The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
    * 
    * @example
    * 10

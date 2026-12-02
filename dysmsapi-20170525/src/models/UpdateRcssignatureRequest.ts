@@ -5,112 +5,125 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRCSSignatureRequest extends $dara.Model {
   /**
    * @remarks
-   * 背景图片ossKey
+   * The industry type code. Valid values:
+   * 
+   * - 01: Agriculture, forestry, animal husbandry, and fishery.
+   * - 02: Mining.
+   * - 03: Manufacturing.
+   * - 04: Production and supply of electricity, gas, and water.
+   * - 05: Construction.
+   * - 06: Transportation, storage, and postal services.
+   * - 07: Information transmission, software, and information technology services.
+   * - 08: Wholesale and retail.
+   * - 09: Accommodation and catering.
+   * - 10: Finance.
+   * - 11: Real estate.
+   * - 12: Leasing and business services.
+   * - 13: Scientific research and technology services.
+   * - 14: Water conservancy, environment, and public facilities management.
+   * - 15: Residential services, repairs, and other services.
+   * - 16: Education.
+   * - 17: Health, social security, and social welfare.
+   * - 18: Culture, sports, and entertainment.
+   * - 19: Public administration and social organizations.
+   * - 20: International organizations.
+   * - 21: National defense.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值示例值
-   */
-  backgroundImage?: string;
-  /**
-   * @remarks
-   * 气泡颜色
-   * 
-   * @example
-   * 示例值示例值示例值
-   */
-  bubbleColor?: string;
-  /**
-   * @remarks
-   * 行业类型
-   * 
-   * @example
-   * 24
+   * 01
    */
   category?: number;
   /**
    * @remarks
-   * 描述信息
+   * The description. English double quotation marks, backslashes, and emoji characters are not allowed.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值示例值示例值
+   * Aliyun official Chatbot
    */
   description?: string;
   /**
    * @remarks
-   * 纬度
+   * The latitude of the address location. The value must be in numeric format with up to three decimal places.
    * 
    * @example
-   * 示例值示例值
+   * 30.000
    */
   latitude?: string;
   /**
    * @remarks
-   * logo图片ossKey
+   * The fileKey of the logo image.
    * 
-   * @example
-   * 示例值示例值示例值
+   * - Call the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation to retrieve OSS configuration information. Set the BusinessType parameter to fcMediasms, upload the image to OSS, and then obtain the fileKey. For more information, see [Upload files through OSS](https://www.alibabacloud.com/help/en/sms/upload-files-through-oss).
+   * 
+   * - The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
+   * 
+   * This parameter is required.
    */
   logo?: string;
   /**
    * @remarks
-   * 经度
+   * The longitude of the address location. The value must be in numeric format with up to three decimal places.
    * 
    * @example
-   * 示例值示例值
+   * 120.000
    */
   longitude?: string;
   /**
    * @remarks
-   * 办公地址
+   * The office address. Chinese or English square brackets are not allowed.
    * 
    * @example
-   * 示例值
+   * No.XX, XX Road, Xihu District, Hangzhou
    */
   officeAddress?: string;
   /**
    * @remarks
-   * 服务邮箱
+   * The service email address. Chinese characters are not allowed.
    * 
    * @example
-   * 示例值示例值
+   * service@example.com
    */
   serviceEmail?: string;
   /**
    * @remarks
-   * 服务电话
+   * The service phone number. Chinese characters are not allowed.
    * 
    * @example
-   * 示例值示例值
+   * 400-800-****
    */
   servicePhone?: string;
   /**
    * @remarks
-   * 服务条款URL
+   * The URL of the terms of service. The value must start with http:// or https://.
    * 
    * @example
-   * 示例值示例值
+   * https://www.example.com/terms
    */
   serviceTerms?: string;
   /**
    * @remarks
-   * 服务官网URL
+   * The URL of the service website. The value must start with http:// or https://.
    * 
    * @example
-   * 示例值示例值
+   * https://www.example.com
    */
   serviceWebsite?: string;
   /**
    * @remarks
-   * 签名名称（用于定位5G签名）
+   * The signature name. The signature name cannot be modified. It is used only to locate the 5G signature to edit. The value must be an existing, active text SMS signature.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值
+   * Alibaba Cloud
    */
   signName?: string;
   static names(): { [key: string]: string } {
     return {
-      backgroundImage: 'BackgroundImage',
-      bubbleColor: 'BubbleColor',
       category: 'Category',
       description: 'Description',
       latitude: 'Latitude',
@@ -127,8 +140,6 @@ export class UpdateRCSSignatureRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      backgroundImage: 'string',
-      bubbleColor: 'string',
       category: 'number',
       description: 'string',
       latitude: 'string',

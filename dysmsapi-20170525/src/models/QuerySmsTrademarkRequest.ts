@@ -8,7 +8,7 @@ export class QuerySmsTrademarkRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * A list of trademark IDs.
+   * The list of trademark entity IDs.
    * 
    * This parameter is required.
    */

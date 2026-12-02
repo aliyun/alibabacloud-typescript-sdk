@@ -5,26 +5,32 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRCSMobileCapableRequest extends $dara.Model {
   /**
    * @remarks
+   * The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * 18868100001,18868100002,18868100003
    */
   phoneNumbers?: string;
   /**
    * @remarks
+   * The name of the text message signature.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * Alibaba Cloud 5G Message
    */
   signName?: string;
   /**
    * @remarks
+   * The template code.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * RCS_SMS_10001052
    */
   templateCode?: string;
   static names(): { [key: string]: string } {

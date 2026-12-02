@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsTemplateListResponseBodySmsTemplateListReason extends $dara.Model {
   /**
    * @remarks
-   * The time when the template was rejected. Format: yyyy-MM-dd HH:mm:ss.
+   * The time when the template was rejected. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2020-06-04 16:01:17
@@ -13,19 +13,19 @@ export class QuerySmsTemplateListResponseBodySmsTemplateListReason extends $dara
   rejectDate?: string;
   /**
    * @remarks
-   * The reason why the template was rejected.
+   * The reason for rejection.
    * 
    * @example
-   * 变量不符合规范
+   * The variable does not meet the specifications
    */
   rejectInfo?: string;
   /**
    * @remarks
-   * The detailed reason why the template was rejected.
+   * The detailed description of the rejection reason.
    * 
    * @example
-   * 变量属性选择错误。
-   * 请根据业务使用场景选择合适的变量属性。
+   * Variable attribute selection fault.
+   * Select an appropriate variable attribute based on your business Scenarios.
    */
   rejectSubInfo?: string;
   static names(): { [key: string]: string } {
@@ -56,12 +56,12 @@ export class QuerySmsTemplateListResponseBodySmsTemplateListReason extends $dara
 export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model {
   /**
    * @remarks
-   * The template approval status. Valid values:
+   * The review status of the template. Valid values:
    * 
-   * - **AUDIT_STATE_INIT**: under review.
-   * - **AUDIT_STATE_PASS**: approved.
-   * - **AUDIT_STATE_NOT_PASS**: rejected. View the rejection reason in the Reason response parameter.
-   * - **AUDIT_SATE_CANCEL**: review canceled.
+   * - **AUDIT_STATE_INIT**: under review
+   * - **AUDIT_STATE_PASS**: approved
+   * - **AUDIT_STATE_NOT_PASS**: The template is rejected. You can view the reason for rejection in the Reason response parameter.
+   * - **AUDIT_SATE_CANCEL**: review canceled
    * 
    * @example
    * AUDIT_STATE_PASS
@@ -69,7 +69,7 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
   auditStatus?: string;
   /**
    * @remarks
-   * The time when the template was created. Format: yyyy-MM-dd HH:mm:ss.
+   * The time when the template was created. The time is in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2020-06-04 11:42:17
@@ -79,7 +79,7 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
    * @remarks
    * The ticket ID.
    * 
-   * Reviewers use this parameter when querying approval information. You must provide this ticket ID when you request expedited approval.
+   * This parameter is used by reviewers when querying the review. You must provide this ticket ID when requesting an expedited review.
    * 
    * @example
    * 2004983****
@@ -87,12 +87,12 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
   orderId?: string;
   /**
    * @remarks
-   * The template type (for external use). Valid values:
+   * The templatetype for external use. Valid values:
    * 
-   * - **0**: verification code message.
-   * - **1**: notification message.
-   * - **2**: promotional message.
-   * - **3**: international or Hong Kong, Macao, and Taiwan message.
+   * - **0**: authenticate code message
+   * - **1**: notification message
+   * - **2**: promotional message
+   * - **3**: international message or message to Hong Kong, Macao, or Taiwan
    * 
    * @example
    * 0
@@ -100,20 +100,33 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
   outerTemplateType?: number;
   /**
    * @remarks
-   * The approval result.
+   * The review return value.
    */
   reason?: QuerySmsTemplateListResponseBodySmsTemplateListReason;
+  /**
+   * @remarks
+   * The specification code of Short Message Service.
+   */
+  saleSkuCode?: string;
   /**
    * @remarks
    * The name of the associated signature.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   signatureName?: string;
   /**
    * @remarks
-   * The code of the SMS template.
+   * The specification name of Short Message Service.
+   * 
+   * @example
+   * Verification code - Standard
+   */
+  skuName?: string;
+  /**
+   * @remarks
+   * The code of the text message template.
    * 
    * @example
    * SMS_1525***
@@ -121,33 +134,75 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
   templateCode?: string;
   /**
    * @remarks
-   * The template content.
+   * The content of the template.
    * 
    * @example
-   * 验证码为：${code}，您正在注册成为平台会员，感谢您的支持！
+   * Your verification code is ${code}. You are registering as a platform member. Thank you for your support!
    */
   templateContent?: string;
   /**
    * @remarks
-   * The name of the SMS template.
+   * The name of the text message template.
    * 
    * @example
-   * 验证码模板
+   * Verification code template
    */
   templateName?: string;
   /**
    * @remarks
-   * The template type. Valid values:
+   * The templatetype. Valid values:
    * 
-   * - **0**: notification message.
-   * - **1**: promotional message.
-   * - **2**: verification code message.
-   * - **6**: international or Hong Kong, Macao, and Taiwan message.
+   * - **0**: notification message
+   * - **1**: promotional message
+   * - **2**: authenticate code message
+   * - **6**: international message or message to Hong Kong, Macao, or Taiwan
    * 
    * @example
    * 2
    */
   templateType?: number;
+  /**
+   * @remarks
+   * The JSON string of the traffic redirection information list.
+   * >Notice: The data is in JSON format. Convert it to a string before passing it.
+   * 
+   * ### 1. Field descriptions:
+   * 
+   * {
+   *     "trafficDrivingType":"Traffic redirection type",
+   *     "trafficDrivingContent":"Traffic redirection content",
+   *     "variableName":"Variable name",
+   *     "companyName":Enterprise or institution name,
+   *     "organizationCode":Unified social credit code,
+   *     "icpNo":ICP filing or license number,
+   *     "icpPicOssKey":OSS key of the ICP filing screenshot,
+   *     "companyDifferentFromSignQuaReason":"Reason why the enterprise or institution name is different from the signature qualification"
+   * }
+   * 
+   * ### 2. Precautions:
+   * 
+   * - If it is not a variable, do not pass variableName.
+   * 
+   * - If the enterprise or institution name is different from the enterprise or institution name in the associated signature qualification, pass companyDifferentFromSignQuaReason.
+   * 
+   * - If trafficDrivingType is DOMAIN, pass all parameters.
+   * 
+   * - If trafficDrivingType is other values, pass trafficDrivingType, trafficDrivingContent, variableName (optional), companyName, organizationCode, and companyDifferentFromSignQuaReason (optional).
+   * 
+   * ### 3. Enum values for trafficDrivingType:
+   * 
+   * - DOMAIN: domain name link
+   * - FIXED_PHONE: landline
+   * - 400_PHONE: 400-prefixed phone number
+   * - 800_PHONE: 800-prefixed phone number
+   * - 95_PHONE: 95-prefixed phone number
+   * - 96_PHONE: 96-prefixed phone number
+   * - 1_PHONE: 1-prefixed, 3- to 5-digit phone number
+   * - OTHER_PHONE: other number
+   * 
+   * @example
+   * [{"trafficDrivingType":"DOMAIN","trafficDrivingContent":"aliyun.com","companyName":"Alibaba Cloud Computing Ltd.","organizationCode":"91330****73959654P","icpNo":"浙B2-20****01-4","icpPicOssKey":"db7784d8-cb0c-498f-****-295f1ad6d665_mf29l7nf.png","companyDifferentFromSignQuaReason":"This is a piece of descriptive text"},{"trafficDrivingType":"1_PHONE","trafficDrivingContent":"1**86","variableName":"my1Phone","companyName":"Alibaba Cloud Computing Ltd.","organizationCode":"91330****73959654P","companyDifferentFromSignQuaReason":"This is a piece of descriptive text"}]
+   */
   trafficDriving?: string;
   static names(): { [key: string]: string } {
     return {
@@ -156,7 +211,9 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
       orderId: 'OrderId',
       outerTemplateType: 'OuterTemplateType',
       reason: 'Reason',
+      saleSkuCode: 'SaleSkuCode',
       signatureName: 'SignatureName',
+      skuName: 'SkuName',
       templateCode: 'TemplateCode',
       templateContent: 'TemplateContent',
       templateName: 'TemplateName',
@@ -172,7 +229,9 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
       orderId: 'string',
       outerTemplateType: 'number',
       reason: QuerySmsTemplateListResponseBodySmsTemplateListReason,
+      saleSkuCode: 'string',
       signatureName: 'string',
+      skuName: 'string',
       templateCode: 'string',
       templateContent: 'string',
       templateName: 'string',
@@ -196,10 +255,10 @@ export class QuerySmsTemplateListResponseBodySmsTemplateList extends $dara.Model
 export class QuerySmsTemplateListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code of the request.
    * 
-   * - The value OK indicates that the request was successful.
-   * - For information about other status codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -223,7 +282,7 @@ export class QuerySmsTemplateListResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The number of templates displayed per page. Valid values: **1 to 50**.
+   * The number of templates to return on each page. Valid values: **1** to **50**.
    * 
    * @example
    * 10
@@ -231,7 +290,7 @@ export class QuerySmsTemplateListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request. The unique identifier generated by Alibaba Cloud for the request can be used to troubleshoot and locate issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 819BE656-D2E0-4858-8B21-B2E47708****
@@ -244,7 +303,7 @@ export class QuerySmsTemplateListResponseBody extends $dara.Model {
   smsTemplateList?: QuerySmsTemplateListResponseBodySmsTemplateList[];
   /**
    * @remarks
-   * The total number of templates returned.
+   * The total number of templates queried.
    * 
    * @example
    * 100

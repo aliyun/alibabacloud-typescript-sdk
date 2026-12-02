@@ -8,7 +8,7 @@ export class RequiredPhoneCodeResponseBody extends $dara.Model {
    * The details about the access denial.
    * 
    * @example
-   * 无
+   * N/A.
    */
   accessDeniedDetail?: string;
   /**
@@ -24,7 +24,7 @@ export class RequiredPhoneCodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * This field is not returned and can be ignored.
+   * No data is returned. You can ignore this parameter.
    * 
    * @example
    * -
@@ -48,11 +48,11 @@ export class RequiredPhoneCodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation call is successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The call is successful.
+   * - **true**: The call was successful.
    * 
-   * - **false**: The call fails.
+   * - **false**: The call failed.
    * 
    * @example
    * true

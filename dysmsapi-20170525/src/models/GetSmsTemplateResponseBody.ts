@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSmsTemplateResponseBodyAuditInfo extends $dara.Model {
   /**
    * @remarks
-   * 审核时间。
+   * The review time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-06-03 11:20:34
@@ -13,10 +13,10 @@ export class GetSmsTemplateResponseBodyAuditInfo extends $dara.Model {
   auditDate?: string;
   /**
    * @remarks
-   * 审核未通过的原因。
+   * The reason for the review rejection.
    * 
    * @example
-   * 模板内容中包含错别字。
+   * The template content contains typos
    */
   rejectInfo?: string;
   static names(): { [key: string]: string } {
@@ -94,6 +94,64 @@ export class GetSmsTemplateResponseBodyMoreDataFileUrlList extends $dara.Model {
   }
 }
 
+export class GetSmsTemplateResponseBodySignInfoListSignInfoList extends $dara.Model {
+  saleSkuCode?: string;
+  signName?: string;
+  skuName?: string;
+  skuStatus?: number;
+  static names(): { [key: string]: string } {
+    return {
+      saleSkuCode: 'SaleSkuCode',
+      signName: 'SignName',
+      skuName: 'SkuName',
+      skuStatus: 'SkuStatus',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      saleSkuCode: 'string',
+      signName: 'string',
+      skuName: 'string',
+      skuStatus: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSmsTemplateResponseBodySignInfoList extends $dara.Model {
+  signInfoList?: GetSmsTemplateResponseBodySignInfoListSignInfoList[];
+  static names(): { [key: string]: string } {
+    return {
+      signInfoList: 'SignInfoList',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      signInfoList: { 'type': 'array', 'itemType': GetSmsTemplateResponseBodySignInfoListSignInfoList },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.signInfoList)) {
+      $dara.Model.validateArray(this.signInfoList);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetSmsTemplateResponseBodySignList extends $dara.Model {
   signList?: string[];
   static names(): { [key: string]: string } {
@@ -123,7 +181,7 @@ export class GetSmsTemplateResponseBodySignList extends $dara.Model {
 export class GetSmsTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 应用场景内容。
+   * The Common scenarios content.
    * 
    * @example
    * http://www.aliyun.com/
@@ -131,15 +189,15 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   applyScene?: string;
   /**
    * @remarks
-   * 审核信息。
+   * The review information.
    */
   auditInfo?: GetSmsTemplateResponseBodyAuditInfo;
   /**
    * @remarks
-   * 请求状态码。取值：
+   * The status code of the request. Valid values:
    * 
-   * * OK：代表请求成功。
-   * * 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+   * * OK: The request is successful.
+   * * Other error codes: For more information, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -147,7 +205,7 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 创建短信模板的时间。
+   * The time when the message template was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-06-03 10:02:34
@@ -156,10 +214,10 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   fileUrlList?: GetSmsTemplateResponseBodyFileUrlList;
   /**
    * @remarks
-   * 国际/港澳台模板类型。当**TemplateType**参数返回值为**3**时，此参数取值：
-   * - **0**：短信通知。
-   * - **1**：推广短信。
-   * - **2**：验证码。
+   * The type of the international or Hong Kong, Macao, and Taiwan template. When the **TemplateType** parameter is set to **3**, valid values of this parameter are:
+   * - **0**: SMS notification.
+   * - **1**: Promotional message.
+   * - **2**: Verification code.
    * 
    * @example
    * 0
@@ -167,7 +225,7 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   intlType?: number;
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -176,9 +234,9 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   moreDataFileUrlList?: GetSmsTemplateResponseBodyMoreDataFileUrlList;
   /**
    * @remarks
-   * 工单号。
+   * The ticket ID.
    * 
-   * 审核人员查询审核时会用到此参数。您需要审核加急时需要提供此工单号。
+   * This parameter is used by reviewers when querying the review. You must provide this ticket ID when requesting an expedited review.
    * 
    * @example
    * 2003019****
@@ -186,32 +244,33 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * 申请模板时，关联的短信签名。
+   * The associated message signature when the template is applied for.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   relatedSignName?: string;
   /**
    * @remarks
-   * 短信模板申请说明，是模板审核的参考信息之一。
+   * The application description of the message template, which is one of the reference information for template review.
    * 
    * @example
-   * 申请验证码模板
+   * Apply for a verification code template
    */
   remark?: string;
   /**
    * @remarks
-   * 本次调用请求的ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * F655A8D5-B967-440B-8683-DAD6FF8DE990
    */
   requestId?: string;
+  signInfoList?: GetSmsTemplateResponseBodySignInfoList;
   signList?: GetSmsTemplateResponseBodySignList;
   /**
    * @remarks
-   * 短信模板Code。
+   * The code of the message template.
    * 
    * @example
    * SMS_20375****
@@ -219,28 +278,28 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   templateCode?: string;
   /**
    * @remarks
-   * 短信模板内容。
+   * The content of the message template.
    * 
    * @example
-   * 您正在申请手机注册，验证码为：${code}，5分钟内有效！
+   * You are registering with your mobile phone number. The verification code is: ${code}. It is valid for 5 minutes
    */
   templateContent?: string;
   /**
    * @remarks
-   * 短信模板名称。
+   * The name of the message template.
    * 
    * @example
-   * 验证码
+   * Verification code
    */
   templateName?: string;
   /**
    * @remarks
-   * 模板审核状态。返回值：
+   * The review status of the template. Valid values:
    * 
-   * - **0**：审核中。
-   * - **1**：通过审核。
-   * - **2**：未通过审核，会返回审核失败的原因，请参考[短信审核失败的处理建议](https://www.alibabacloud.com/help/en/sms/user-guide/causes-of-application-failures-and-suggestions)，调用[UpdateSmsTemplate](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate)接口或在[模板管理](https://dysms.console.aliyun.com/domestic/text/template)页面修改短信模板。
-   * - **10**：取消审核。
+   * - **0**: Under review.
+   * - **1**: Approved.
+   * - **2**: Rejected. The reason for the rejection is returned. Refer to [Suggestions for handling SMS review failures](https://www.alibabacloud.com/help/en/sms/user-guide/causes-of-application-failures-and-suggestions), call the [UpdateSmsTemplate](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-updatesmstemplate) operation, or modify the message template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+   * - **10**: Review canceled.
    * 
    * @example
    * 2
@@ -248,13 +307,13 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   templateStatus?: string;
   /**
    * @remarks
-   * 模板标识。取值：
+   * The template tag. Valid values:
    * 
-   * - 2：用户自定义创建模板。
+   * - 2: Custom template created by the user.
    * 
-   * - 3：系统赠送模板。
+   * - 3: Template provided by the system.
    * 
-   * - 4：测试模板。
+   * - 4: Test template.
    * 
    * @example
    * 2
@@ -262,14 +321,14 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   templateTag?: number;
   /**
    * @remarks
-   * 短信类型。取值：
+   * The message type. Valid values:
    * 
-   * - **0**：验证码。
-   * - **1**：短信通知。
-   * - **2**：推广短信。
-   * - **3**：国际/港澳台消息。
+   * - **0**: Verification code used to authenticate.
+   * - **1**: SMS notification.
+   * - **2**: Promotional message.
+   * - **3**: International or Hong Kong, Macao, and Taiwan message.
    * 
-   * > 仅支持企业认证用户申请推广短信和国际/港澳台消息。个人用户与企业用户权益区别详情请参见[使用须知](https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes)。
+   * > Only users who verify your identity - Enterprise account can apply for promotional messages and international or Hong Kong, Macao, and Taiwan messages. For details about the differences in privileges between individual and enterprise users, see [Usage notes](https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes).
    * 
    * @example
    * 0
@@ -277,9 +336,9 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   templateType?: string;
   /**
    * @remarks
-   * 模板变量规则。
+   * The template variable rules.
    * 
-   * 模板变量规则详情，请参见[示例文档](https://www.alibabacloud.com/help/en/sms/templaterule-template-variable-parameter-filling-example)。
+   * For more information about the template variable rules, see [Sample document](https://www.alibabacloud.com/help/en/sms/templaterule-template-variable-parameter-filling-example).
    * 
    * @example
    * {"code":"characterWithNumber"}
@@ -287,26 +346,26 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
   variableAttribute?: string;
   /**
    * @remarks
-   * 各运营商审核状态，仅数字短信会返回该参数。
+   * The audit status of each carrier. This parameter is returned only for digital messages.
    * 
    * 
-   * key代表运营商。取值：
+   * The key represents the carrier. Valid values:
    * 
-   * - MOBILE_VENDOR：中国移动。
+   * - MOBILE_VENDOR: China Mobile.
    * 
-   * - TELECOM_VENDOR：中国电信。
+   * - TELECOM_VENDOR: China Telecom.
    * 
-   * - UNICOM_VENDOR：中国联通。
+   * - UNICOM_VENDOR: China Unicom.
    * 
-   *  value代表审核状态。取值： 
+   * The value represents the audit status. Valid values: 
    * 
-   * - 0：审核中。
+   * - 0: Under review.
    * 
-   * - 1：通过。
+   * - 1: Approved.
    * 
-   *  - 2：不通过。
+   * - 2: Rejected.
    * 
-   *  - 15：已失效。
+   * - 15: Invalid.
    * 
    * @example
    * {
@@ -330,6 +389,7 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
       relatedSignName: 'RelatedSignName',
       remark: 'Remark',
       requestId: 'RequestId',
+      signInfoList: 'SignInfoList',
       signList: 'SignList',
       templateCode: 'TemplateCode',
       templateContent: 'TemplateContent',
@@ -356,6 +416,7 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
       relatedSignName: 'string',
       remark: 'string',
       requestId: 'string',
+      signInfoList: GetSmsTemplateResponseBodySignInfoList,
       signList: GetSmsTemplateResponseBodySignList,
       templateCode: 'string',
       templateContent: 'string',
@@ -377,6 +438,9 @@ export class GetSmsTemplateResponseBody extends $dara.Model {
     }
     if(this.moreDataFileUrlList && typeof (this.moreDataFileUrlList as any).validate === 'function') {
       (this.moreDataFileUrlList as any).validate();
+    }
+    if(this.signInfoList && typeof (this.signInfoList as any).validate === 'function') {
+      (this.signInfoList as any).validate();
     }
     if(this.signList && typeof (this.signList as any).validate === 'function') {
       (this.signList as any).validate();

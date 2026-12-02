@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The approval date.
+   * The approval date in the YYYY-MM-DD format.
    * 
    * @example
    * 2020-01-01
@@ -13,7 +13,7 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   appApprovalDate?: string;
   /**
    * @remarks
-   * The icp filing/license number.
+   * The ICP filing number or license number.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   appIcpLicenseNumber?: string;
   /**
    * @remarks
-   * The ID of the APP-ICP record material.
+   * The app ICP filing material ID.
    * 
    * @example
    * 51
@@ -29,7 +29,7 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   appIcpRecordId?: number;
   /**
    * @remarks
-   * The OSS fileKey for the APP-ICP record screenshot.
+   * The file key of the app ICP filing screenshot returned by OSS.
    * 
    * @example
    * 10000025*****02/ac181696-****-49c6-90dc-50689267aa00_mhsjd8b8_17*****662348.jpeg
@@ -37,7 +37,7 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   appIcpRecordPic?: string;
   /**
    * @remarks
-   * The URL of the APP-ICP record screenshot.
+   * The URL of the app ICP filing screenshot.
    * 
    * @example
    * https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&OSSAccessKeyId=bypFN****73PsLI&Signature=BygI9X****h7%2FXmFIo****FB2c%3D
@@ -45,26 +45,26 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
   appIcpRecordPicUrl?: string;
   /**
    * @remarks
-   * The hosting unit name.
+   * The name of the organizer.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   appPrincipalUnitName?: string;
   /**
    * @remarks
-   * APP实际运行截图Osskey
+   * The OSS key of the app runtime screenshot.
    * 
    * @example
-   * 示例值示例值
+   * Sample value
    */
   appRuntimePic?: string;
   /**
    * @remarks
-   * APP实际运行截图url地址
+   * The URL of the app runtime screenshot.
    * 
    * @example
-   * 示例值示例值示例值
+   * Sample value
    */
   appRuntimePicUrl?: string;
   /**
@@ -72,31 +72,31 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
    * The app service name.
    * 
    * @example
-   * 测试
+   * Test
    */
   appServiceName?: string;
   /**
    * @remarks
-   * APP应用商店下载截图Osskey
+   * The OSS key of the app store download screenshot.
    * 
    * @example
-   * 示例值示例值
+   * Sample value
    */
   appStoreDownloadPic?: string;
   /**
    * @remarks
-   * APP应用商店下载截图url地址
+   * The URL of the app store download screenshot.
    * 
    * @example
-   * 示例值示例值示例值
+   * Sample value
    */
   appStoreDownloadPicUrl?: string;
   /**
    * @remarks
-   * The app store link.
+   * The link to the app in the app store.
    * 
    * @example
-   * https://apps.apple.com/cn/app/阿里云/id981011420
+   * https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420
    */
   domain?: string;
   static names(): { [key: string]: string } {
@@ -145,19 +145,18 @@ export class QuerySmsAppIcpRecordResponseBodyData extends $dara.Model {
 export class QuerySmsAppIcpRecordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details.
+   * The details of the access denial.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
-   * - OK indicates a successful request.
-   * 
-   * - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/101346.htm).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.htm).
    * 
    * @example
    * OK
@@ -165,7 +164,7 @@ export class QuerySmsAppIcpRecordResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * A list of APP-ICP record entity details.
+   * The list of app ICP filing entity details.
    */
   data?: QuerySmsAppIcpRecordResponseBodyData[];
   /**
@@ -186,11 +185,11 @@ export class QuerySmsAppIcpRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the API call was successful. Valid values:
+   * Specifies whether the operation is successful. Valid values:
    * 
-   * - **true**: The call was successful.
+   * - **true**: The operation is successful.
    * 
-   * - **false**: The call failed.
+   * - **false**: The operation fails.
    * 
    * @example
    * true

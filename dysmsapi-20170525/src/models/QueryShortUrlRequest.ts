@@ -8,11 +8,8 @@ export class QueryShortUrlRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The short link to query. Obtain this URL by calling the [AddShortUrl](https://help.aliyun.com/document_detail/186774.html) API.
-   * 
-   * >Notice: 
-   * 
-   * This API is not currently supported by Short Message Service.
+   * The short URL. You can call the [AddShortUrl](https://help.aliyun.com/document_detail/186774.html) operation to obtain the short URL.
+   * >Notice: Short Message Service (SMS) does not support this operation.
    * 
    * This parameter is required.
    * 

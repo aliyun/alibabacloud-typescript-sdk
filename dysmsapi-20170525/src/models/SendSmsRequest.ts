@@ -16,11 +16,11 @@ export class SendSmsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The recipient\\"s mobile number. The format varies based on the destination region:
+   * The recipient\"s mobile number. The format varies based on the destination region:
    * 
-   * - For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000\\*\\*\\*\\*.
+   * - For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000\*\*\*\*.
    * 
-   * - For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012\\*\\*\\*\\*.
+   * - For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012\*\*\*\*.
    * 
    * - To send a test message, bind a test mobile number in the [console](https://dysms.console.aliyun.com/quickstart).
    * 
@@ -40,9 +40,9 @@ export class SendSmsRequest extends $dara.Model {
    * 
    * Call the [QuerySmsSignList](https://help.aliyun.com/document_detail/419282.html) API or view your list of signatures in the [Short Message Service console](https://dysms.console.aliyun.com/domestic/text/sign). You must use a signature that has been **approved**.
    * 
-   * > - 1\\. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.
+   * > - 1\. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.
    * >
-   * > - 2\\. The system uses the specified signature to send the message.
+   * > - 2\. The system uses the specified signature to send the message.
    * 
    * This parameter is required.
    * 

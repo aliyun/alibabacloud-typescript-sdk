@@ -21,7 +21,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   outId?: string;
   /**
    * @remarks
-   * The phone number that received the SMS.
+   * The phone number that received the SMS message.
    * 
    * @example
    * 156****9080
@@ -29,7 +29,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   phoneNumber?: string;
   /**
    * @remarks
-   * The receive time.
+   * The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-09-27 11:26:35
@@ -37,7 +37,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   receiveDate?: string;
   /**
    * @remarks
-   * The SMS receive type.
+   * The type of the received SMS message.
    * 
    * @example
    * CARD_SMS
@@ -45,7 +45,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   receiveType?: string;
   /**
    * @remarks
-   * The render time.
+   * The rendering time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-09-27 12:13:39
@@ -53,11 +53,11 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   renderDate?: string;
   /**
    * @remarks
-   * The parsing status. Valid values:
+   * The rendering status. Valid values:
    * 
-   * - 0: not parsed.
-   * - 1: parsed successfully.
-   * - 3: not parsed.
+   * - 0: not rendered.
+   * - 1: rendered.
+   * - 3: not rendered.
    * 
    * @example
    * 1
@@ -65,7 +65,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   renderStatus?: number;
   /**
    * @remarks
-   * The SMS sending time.
+   * The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-09-27 11:26:32
@@ -75,10 +75,10 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
    * @remarks
    * The sending status. Valid values:
    * 
-   * - 1: sending.
-   * - 2: sending failed.
-   * - 3: sending succeeded.
-   * - 4: addressing failed.
+   * - 1: Sending.
+   * - 2: Failed.
+   * - 3: Sent.
+   * - 4: Addressing failed.
    * 
    * @example
    * 3
@@ -86,10 +86,10 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
   sendStatus?: number;
   /**
    * @remarks
-   * The SMS content. Only text SMS has a value.
+   * The SMS content. This field has a value only for text SMS messages.
    * 
    * @example
-   * 您收到一条短信消息
+   * You have received an SMS message
    */
   smsContent?: string;
   /**
@@ -144,7 +144,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTORecords extends $dara
 export class GetCardSmsDetailsResponseBodyCardSendDetailDTO extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -152,7 +152,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTO extends $dara.Model 
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of records per page.
    * 
    * @example
    * 10
@@ -165,7 +165,7 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTO extends $dara.Model 
   records?: GetCardSmsDetailsResponseBodyCardSendDetailDTORecords[];
   /**
    * @remarks
-   * The total count.
+   * The total number of records.
    * 
    * @example
    * 10
@@ -204,10 +204,10 @@ export class GetCardSmsDetailsResponseBodyCardSendDetailDTO extends $dara.Model 
 export class GetCardSmsDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details. This parameter is returned only when the RAM check fails.
+   * The details about the access denial. This field is returned only when a RAM permission verification fails.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**

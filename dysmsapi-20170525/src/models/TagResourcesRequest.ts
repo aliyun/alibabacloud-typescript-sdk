@@ -54,7 +54,7 @@ export class TagResourcesRequest extends $dara.Model {
   prodCode?: string;
   /**
    * @remarks
-   * The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Endpoints](https://help.aliyun.com/document_detail/419270.html).
+   * The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Service registration](https://help.aliyun.com/document_detail/419270.html).
    * 
    * This parameter is required.
    * 
@@ -64,7 +64,7 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The SMS template codes. The number of codes cannot exceed 20.
+   * The SMS template code. You can specify up to 20 template codes.
    * 
    * @example
    * SMS_23423423

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetRCSSignatureRequest extends $dara.Model {
   /**
    * @remarks
-   * 签名名称
+   * The name of the 5G message signature.
    * 
    * @example
-   * 示例值示例值
+   * Chinese name example
    */
   signName?: string;
   static names(): { [key: string]: string } {

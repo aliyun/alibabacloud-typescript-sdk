@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDigitalSmsTemplateRequestTemplateContents extends $dara.Model {
   /**
    * @remarks
-   * The file content, converted to a Base64 string. The file must be UTF-8 encoded before the Base64 conversion.
+   * The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.
    * 
    * @example
-   * 字符
+   * String
    */
   fileContents?: string;
   /**
    * @remarks
-   * The file name without the extension.
+   * The name of the file. Do not include the file name extension.
    * 
    * @example
    * file-1
@@ -21,7 +21,7 @@ export class CreateDigitalSmsTemplateRequestTemplateContents extends $dara.Model
   fileName?: string;
   /**
    * @remarks
-   * The file size, in bytes.
+   * The size of the file. Unit: bytes.
    * 
    * @example
    * 1840901
@@ -29,7 +29,7 @@ export class CreateDigitalSmsTemplateRequestTemplateContents extends $dara.Model
   fileSize?: number;
   /**
    * @remarks
-   * The file suffix. Supported formats are `txt` for text; `gif`, `jpg`, and `png` for images; `mp3` for audio; and `mp4` for video. You can upload only one video file per template.
+   * The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.
    * 
    * @example
    * txt
@@ -66,12 +66,12 @@ export class CreateDigitalSmsTemplateRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The application description. Describe your business use case for the template.
+   * The application description for the SMS template. Describe your business scenarios in the description.
    * 
    * This parameter is required.
    * 
    * @example
-   * ***业务需要
+   * Required for *** business
    */
   remark?: string;
   resourceOwnerAccount?: string;
@@ -81,24 +81,24 @@ export class CreateDigitalSmsTemplateRequest extends $dara.Model {
    * The signature.
    * 
    * @example
-   * 签名
+   * Signature
    */
   signName?: string;
   /**
    * @remarks
-   * An array of objects that define the template content.
+   * The content array of the SMS template.
    * 
    * This parameter is required.
    */
   templateContents?: CreateDigitalSmsTemplateRequestTemplateContents[];
   /**
    * @remarks
-   * The template name. The name can contain up to 20 characters.
+   * The name of the template. The name cannot exceed 20 characters in length.
    * 
    * This parameter is required.
    * 
    * @example
-   * ****模板
+   * ****Template
    */
   templateName?: string;
   static names(): { [key: string]: string } {

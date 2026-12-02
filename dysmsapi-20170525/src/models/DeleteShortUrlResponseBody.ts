@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteShortUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The response code.
    * 
-   * - `OK` indicates the request was successful.
-   * 
+   * - OK indicates that the request was successful.
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
@@ -17,7 +16,7 @@ export class DeleteShortUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The description of the response code.
    * 
    * @example
    * OK

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   /**
    * @remarks
-   * 签名使用的 AccessKey ID。
+   * The AccessKey ID used for signing.
    * 
    * @example
    * bypFNbG******
@@ -13,15 +13,15 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   accessKeyId?: string;
   /**
    * @remarks
-   * bucket名称。
+   * The bucket name.
    * 
    * @example
-   * 示例值
+   * Example value.
    */
   bucket?: string;
   /**
    * @remarks
-   * 过期时间戳，单位：秒。
+   * The expiration timestamp. Unit: seconds.
    * 
    * @example
    * 1741521339
@@ -29,7 +29,7 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * Host 地址。
+   * The host address.
    * 
    * @example
    * http://***.oss-cn-zhangjiakou.aliyuncs.com
@@ -37,7 +37,7 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * 签名策略。
+   * The signature policy.
    * 
    * @example
    * eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0wOVQxMTo1NTozOS4wMDFaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0seyJidWNrZXQiOiJhbGljb20tZmMtbWVkaWEifSxbImVxIiwiJGtleSIsIjEwMDAwMDM1ODA4MjA2M1wv********
@@ -45,7 +45,7 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * 根据 AccessKey Secret 和 Policy 计算出的签名信息。调用 OSS API 时，OSS 验证该签名信息，从而确认请求的合法性。
+   * The signature information calculated based on the AccessKey Secret and Policy. When you call an OSS API operation, OSS verifies this signature to confirm the validity of the request.
    * 
    * @example
    * QvNTGC9DSLTeByP+ZWW******
@@ -53,7 +53,7 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
   signature?: string;
   /**
    * @remarks
-   * 策略路径。
+   * The policy path.
    * 
    * @example
    * 1000********001
@@ -95,7 +95,7 @@ export class GetSmsOcrOssInfoResponseBodyModel extends $dara.Model {
 export class GetSmsOcrOssInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 访问被拒绝详细信息，只有 RAM 校验失败才会返回此字段。
+   * The access denial details. This field is returned only when the RAM authentication fails.
    * 
    * @example
    * None
@@ -103,11 +103,11 @@ export class GetSmsOcrOssInfoResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * 请求状态码。
+   * The request status code.
    * 
-   * - 返回 OK 代表请求成功。
+   * - OK indicates that the request was successful.
    * 
-   * - 其他错误码，请参见 [API 错误码](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes)。
+   * - For other error codes, see [API error codes](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes).
    * 
    * @example
    * OK
@@ -115,7 +115,7 @@ export class GetSmsOcrOssInfoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -123,12 +123,12 @@ export class GetSmsOcrOssInfoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * OSS配置信息。
+   * The OSS configuration information.
    */
   model?: GetSmsOcrOssInfoResponseBodyModel;
   /**
    * @remarks
-   * 本次调用请求的 ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。
+   * The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
    * 
    * @example
    * 25D5AFDE-xxxx-132E-8909-1FDC071DA
@@ -136,11 +136,11 @@ export class GetSmsOcrOssInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 调用接口是否成功。取值：
+   * Indicates whether the API call was successful. Valid values:
    * 
-   * - true：调用成功。
+   * - true: The call was successful.
    * 
-   * - false：调用失败。
+   * - false: The call failed.
    * 
    * @example
    * true

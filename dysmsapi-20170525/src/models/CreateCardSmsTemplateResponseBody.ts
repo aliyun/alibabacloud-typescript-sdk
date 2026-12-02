@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCardSmsTemplateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The code for the card SMS template. You can view the **Template Code** on the **Card SMS** > [template management](https://dysms.console.aliyun.com/domestic/card) page in the console.
+   * The code of the card SMS template. You can view the **Template Code** on the [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the **Card SMS** section of the console.
    * 
-   * > The card SMS template must be approved before it can be used.
+   * > The template must be added and approved.
    * 
    * @example
    * CARD_SMS_2****
@@ -40,8 +40,7 @@ export class CreateCardSmsTemplateResponseBody extends $dara.Model {
    * The request status code. Valid values:
    * 
    * - OK: The request was successful.
-   * 
-   * - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -49,7 +48,7 @@ export class CreateCardSmsTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data returned by the operation.
+   * The response object.
    */
   data?: CreateCardSmsTemplateResponseBodyData;
   /**
@@ -62,10 +61,9 @@ export class CreateCardSmsTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
    * - **true**: The call was successful.
-   * 
    * - **false**: The call failed.
    * 
    * @example

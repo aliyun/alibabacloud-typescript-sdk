@@ -4,13 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class UpgradeToRCSSignatureResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The unique identifier of the chatbot.
+   * 
    * @example
-   * 示例值示例值
+   * RCS_CHATBOT_123410123
    */
   chatbotCode?: string;
   /**
+   * @remarks
+   * The unique identifier of the signature.
+   * 
    * @example
-   * 14
+   * 100000
    */
   signId?: number;
   static names(): { [key: string]: string } {
@@ -37,26 +43,52 @@ export class UpgradeToRCSSignatureResponseBodyData extends $dara.Model {
 }
 
 export class UpgradeToRCSSignatureResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The request status code. A return value of OK indicates that the request was successful.
+   * 
    * @example
-   * 示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: UpgradeToRCSSignatureResponseBodyData;
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
-   * 示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call was successful.
+   * 
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
+   * 
    * @example
-   * false
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

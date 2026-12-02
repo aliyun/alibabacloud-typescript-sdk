@@ -3,24 +3,52 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CreateRCSMobileCapableTaskResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details of the access denial.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The status code of the request. A value of OK indicates that the request is successful.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data. For more information, see the Data response structure description below.
+   * 
+   * @example
+   * {
+   *   "TaskID": "RCS_MOBILE_123***123"
+   * }
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
-   * 示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

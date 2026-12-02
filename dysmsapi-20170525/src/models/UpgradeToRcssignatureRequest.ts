@@ -5,112 +5,99 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeToRCSSignatureRequest extends $dara.Model {
   /**
    * @remarks
-   * 背景图片ossKey
+   * The industry type number.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值示例值
-   */
-  backgroundImage?: string;
-  /**
-   * @remarks
-   * 气泡颜色
-   * 
-   * @example
-   * 示例值示例值示例值
-   */
-  bubbleColor?: string;
-  /**
-   * @remarks
-   * 行业类型
-   * 
-   * @example
-   * 97
+   * 1
    */
   category?: number;
   /**
    * @remarks
-   * 描述信息
+   * The description. Must not contain double quotation marks, backslashes, or emoji.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * Aliyun official Chatbot
    */
   description?: string;
   /**
    * @remarks
-   * 纬度
+   * The latitude of the address location. Must be in numeric format with up to three decimal places.
    * 
    * @example
-   * 示例值示例值
+   * 30.000
    */
   latitude?: string;
   /**
    * @remarks
-   * logo图片ossKey
+   * The fileKey of the logo image. Obtain this value by uploading the image through the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation. The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
    * 
-   * @example
-   * 示例值示例值
+   * This parameter is required.
    */
   logo?: string;
   /**
    * @remarks
-   * 经度
+   * The longitude of the address location. Must be in numeric format with up to three decimal places.
    * 
    * @example
-   * 示例值示例值
+   * 120.000
    */
   longitude?: string;
   /**
    * @remarks
-   * 办公地址
+   * The office address. Must not contain square brackets in Chinese or English.
    * 
    * @example
-   * 示例值示例值
+   * No.XX, XX Road, Xihu District, Hangzhou
    */
   officeAddress?: string;
   /**
    * @remarks
-   * 服务邮箱
+   * The service email address. Must not contain Chinese characters.
    * 
    * @example
-   * 示例值示例值
+   * service@example.com
    */
   serviceEmail?: string;
   /**
    * @remarks
-   * 服务电话
+   * The service phone number. Must not contain Chinese characters.
    * 
    * @example
-   * 示例值示例值示例值
+   * 400-800-****
    */
   servicePhone?: string;
   /**
    * @remarks
-   * 服务条款URL
+   * The URL of the terms of service. Must start with `http://` or `https://`.
    * 
    * @example
-   * 示例值示例值
+   * https://www.example.com/terms
    */
   serviceTerms?: string;
   /**
    * @remarks
-   * 服务官网URL
+   * The URL of the service website. Must start with `http://` or `https://`.
    * 
    * @example
-   * 示例值示例值
+   * https://www.example.com
    */
   serviceWebsite?: string;
   /**
    * @remarks
-   * 签名名称
+   * The signature name. Must be an existing, available SMS signature.
+   * 
+   * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * Alibaba Cloud
    */
   signName?: string;
   static names(): { [key: string]: string } {
     return {
-      backgroundImage: 'BackgroundImage',
-      bubbleColor: 'BubbleColor',
       category: 'Category',
       description: 'Description',
       latitude: 'Latitude',
@@ -127,8 +114,6 @@ export class UpgradeToRCSSignatureRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      backgroundImage: 'string',
-      bubbleColor: 'string',
       category: 'number',
       description: 'string',
       latitude: 'string',

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsSignListResponseBodySmsSignListReason extends $dara.Model {
   /**
    * @remarks
-   * The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.
+   * The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-06-04 13:35:10
@@ -16,7 +16,7 @@ export class QuerySmsSignListResponseBodySmsSignListReason extends $dara.Model {
    * The reason for the rejection.
    * 
    * @example
-   * 文件不能证明信息真实性，请重新上传。
+   * The file cannot prove the authenticity of the information. Upload a new file.
    */
   rejectInfo?: string;
   /**
@@ -24,7 +24,7 @@ export class QuerySmsSignListResponseBodySmsSignListReason extends $dara.Model {
    * The remarks for the rejection.
    * 
    * @example
-   * 文件不能证明信息真实性，请重新上传。
+   * The file cannot prove the authenticity of the information. Upload a new file.
    */
   rejectSubInfo?: string;
   static names(): { [key: string]: string } {
@@ -55,7 +55,7 @@ export class QuerySmsSignListResponseBodySmsSignListReason extends $dara.Model {
 export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   /**
    * @remarks
-   * The APP-ICP filing entity ID.
+   * The ID of the APP-ICP filing entity.
    * 
    * @example
    * 1000001***123
@@ -63,15 +63,15 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   appIcpRecordId?: number;
   /**
    * @remarks
-   * The audit status of the signature. Valid values:
+   * The signature approval status. Valid values:
    * 
-   * - **AUDIT_STATE_INIT**: under review.
+   * - **AUDIT_STATE_INIT**: Under review.
    * 
-   * - **AUDIT_STATE_PASS**: approved.
+   * - **AUDIT_STATE_PASS**: Approved.
    * 
-   * - **AUDIT_STATE_NOT_PASS**: rejected. You can view the rejection reason in the Reason response parameter.
+   * - **AUDIT_STATE_NOT_PASS**: Rejected. Check the Reason response parameter for the rejection reason.
    * 
-   * - **AUDIT_STATE_CANCEL**: review canceled.
+   * - **AUDIT_STATE_CANCEL**: Review canceled.
    * 
    * @example
    * AUDIT_STATE_NOT_PASS
@@ -79,7 +79,7 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   auditStatus?: string;
   /**
    * @remarks
-   * The ID of the letter of authorization.
+   * The ID of the authorization letter.
    * 
    * @example
    * 1000********1234
@@ -87,19 +87,19 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   authorizationLetterId?: number;
   /**
    * @remarks
-   * The scenario type of the signature. Valid values:
+   * The signature scenario type. Valid values:
    * 
-   * - Verification code.
+   * - Verification code type.
    * 
-   * - General-purpose.
+   * - General type.
    * 
    * @example
-   * 验证码类型
+   * Verification code type.
    */
   businessType?: string;
   /**
    * @remarks
-   * The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.
+   * The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2020-06-04 11:42:17
@@ -107,9 +107,9 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   createDate?: string;
   /**
    * @remarks
-   * The order ID.
+   * The ticket number.
    * 
-   * This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.
+   * Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.
    * 
    * @example
    * 2005098****
@@ -117,11 +117,11 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The audit remarks.
+   * The review remarks.
    * 
-   * - If the audit status is **approved** or **under review**, the Reason parameter is displayed as "No audit remarks".
+   * - If the review status is **Approved** or **Under review**, the Reason parameter displays "No review remarks".
    * 
-   * - If the audit status is **rejected**, the Reason parameter displays the specific reason for the rejection.
+   * - If the review status is **Rejected**, the Reason parameter displays the specific reason for rejection.
    */
   reason?: QuerySmsSignListResponseBodySmsSignListReason;
   /**
@@ -129,12 +129,12 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
    * The signature name.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud.
    */
   signName?: string;
   /**
    * @remarks
-   * The trademark entity ID.
+   * The ID of the trademark entity.
    * 
    * @example
    * 1000009081***
@@ -142,9 +142,9 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
   trademarkId?: number;
   /**
    * @remarks
-   * The audit status of the letter of authorization. Valid values:
-   * - true: approved.
-   * - false: not approved (includes all statuses other than approved).
+   * The review status of the authorization letter. Valid values:
+   * - true: Approved.
+   * - false: Not approved (includes all statuses other than approved).
    * 
    * @example
    * true
@@ -195,7 +195,7 @@ export class QuerySmsSignListResponseBodySmsSignList extends $dara.Model {
 export class QuerySmsSignListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. Valid values:
+   * The request status code. Valid values:
    *  
    * - OK: The request was successful.
    * 
@@ -207,7 +207,7 @@ export class QuerySmsSignListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The page number. Default value: **1**.
+   * The current page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -223,7 +223,7 @@ export class QuerySmsSignListResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+   * The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
    * 
    * @example
    * 10
@@ -239,7 +239,7 @@ export class QuerySmsSignListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of returned results.
+   * The result list.
    */
   smsSignList?: QuerySmsSignListResponseBodySmsSignList[];
   /**

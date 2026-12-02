@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
-   * - OK indicates that the request was successful.
-   * 
-   * - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -17,7 +16,7 @@ export class QuerySmsTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the template was created.
+   * The time when the SMS template was created.
    * 
    * @example
    * 2024-06-03 10:02:34
@@ -33,14 +32,13 @@ export class QuerySmsTemplateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The review notes for the template.
+   * The template review remark.
    * 
-   * - If the review status is **Approved** or **Reviewing**, the message "No review remarks" is returned.
-   * 
-   * - If the review status is **Rejected**, the reason for the rejection is returned.
+   * - If the review status is **Approved** or **Under review**, Reason returns "No review remark".
+   * - If the review status is **Rejected**, Reason returns the specific cause of the rejection.
    * 
    * @example
-   * 无审批备注
+   * No review remark
    */
   reason?: string;
   /**
@@ -53,7 +51,7 @@ export class QuerySmsTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The template code.
+   * The SMS template code.
    * 
    * @example
    * SMS_1525****
@@ -61,31 +59,28 @@ export class QuerySmsTemplateResponseBody extends $dara.Model {
   templateCode?: string;
   /**
    * @remarks
-   * The template content.
+   * The SMS template content.
    * 
    * @example
-   * 亲爱的会员！阿里云短信服务祝您新年快乐！
+   * Dear member! Alibaba Cloud SMS wishes you a Happy New Year!
    */
   templateContent?: string;
   /**
    * @remarks
-   * The template name.
+   * The SMS template name.
    * 
    * @example
-   * 通知短信
+   * SMS notification
    */
   templateName?: string;
   /**
    * @remarks
-   * The review status of the template. Valid values:
+   * The template review status. Valid values:
    * 
-   * - **0**: Reviewing.
-   * 
+   * - **0**: Under review.
    * - **1**: Approved.
-   * 
-   * - **2**: Rejected. The reason for the rejection is returned in the response. For more information, see [Suggestions for handling a failed review](https://help.aliyun.com/document_detail/65990.html). You can then call the [ModifySmsTemplate](https://help.aliyun.com/document_detail/419287.html) API or modify the template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
-   * 
-   * - **10**: Canceled.
+   * - **2**: Rejected. The cause of the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [ModifySmsTemplate](https://help.aliyun.com/document_detail/419287.html) API operation, or modify the SMS template on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+   * - **10**: Review canceled.
    * 
    * @example
    * 0
@@ -93,15 +88,12 @@ export class QuerySmsTemplateResponseBody extends $dara.Model {
   templateStatus?: number;
   /**
    * @remarks
-   * The message type. Valid values:
+   * The SMS type. Valid values:
    * 
    * - **0**: Verification code.
-   * 
-   * - **1**: Message notification.
-   * 
+   * - **1**: SMS notification.
    * - **2**: Promotional message.
-   * 
-   * - **3**: International message.
+   * - **3**: International and Hong Kong, Macao, and Taiwan message.
    * 
    * @example
    * 1

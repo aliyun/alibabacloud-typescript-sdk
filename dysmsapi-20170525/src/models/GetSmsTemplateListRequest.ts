@@ -5,74 +5,74 @@ import * as $dara from '@darabonba/typescript';
 export class GetSmsTemplateListRequest extends $dara.Model {
   /**
    * @remarks
-   * 模板审核状态
+   * The template audit status.
    * 
    * @example
-   * 53
+   * 1
    */
   auditStatus?: number;
   ownerId?: number;
   /**
    * @remarks
-   * 页码, 默认1
+   * The page number. Default value: 1.
    * 
    * @example
-   * 75
+   * 1
    */
   pageIndex?: number;
   /**
    * @remarks
-   * 每页数量，默认10
+   * The number of entries per page. Default value: 10.
    * 
    * @example
-   * 72
+   * 10
    */
   pageSize?: number;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * 签名
+   * The signature name.
    * 
    * @example
-   * 示例值示例值
+   * SampleSignature
    */
   signName?: string;
   /**
    * @remarks
-   * 模板code
+   * The template code.
    * 
    * @example
-   * 示例值示例值
+   * SMS_1688168
    */
   templateCode?: string;
   /**
    * @remarks
-   * 模板名称
+   * The template name.
    * 
    * @example
-   * 示例值
+   * TemplateName
    */
   templateName?: string;
   /**
    * @remarks
-   * 模板标签
+   * The template tag.
    * 
    * @example
-   * 示例值示例值
+   * [{"TagKey":"test2","TagValue":"test modification,test22"},{"TagKey":"book","TagValue":"sanguo"}]
    */
   templateTag?: string;
   /**
    * @remarks
-   * 模板类型
+   * The templatetype.
    * 
    * @example
-   * 52
+   * 0
    */
   templateType?: number;
   /**
    * @remarks
-   * 模板状态
+   * The template status.
    */
   usableStateList?: string[];
   static names(): { [key: string]: string } {

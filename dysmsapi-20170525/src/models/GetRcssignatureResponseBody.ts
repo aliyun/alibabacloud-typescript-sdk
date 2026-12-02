@@ -4,10 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons extends $dara.Model {
   /**
+   * @remarks
+   * The reason code of the registration status.
+   * 
    * @example
-   * 示例值示例值
+   * 1001
    */
   reasonCode?: string;
+  /**
+   * @remarks
+   * The list of reason descriptions.
+   */
   reasonDescList?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -37,25 +44,45 @@ export class GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReas
 
 export class GetRCSSignatureResponseBodyDataRegisterResultList extends $dara.Model {
   /**
+   * @remarks
+   * The carrier code.
+   * 
    * @example
-   * 示例值示例值
+   * mobile
    */
   operatorCode?: string;
   /**
+   * @remarks
+   * The product type.
+   * 
    * @example
-   * 46
+   * 1
    */
   productType?: number;
   /**
+   * @remarks
+   * The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.
+   * 
    * @example
-   * 示例值示例值示例值
+   * 2026-04-01 00:00:00
    */
   registerCompleteTime?: string;
   /**
+   * @remarks
+   * The registration status. Valid values:
+   * 
+   * - **1**: Registration in progress.
+   * - **2**: Registration failed.
+   * - **3**: Registration succeeded.
+   * 
    * @example
-   * 72
+   * 3
    */
   registerStatus?: number;
+  /**
+   * @remarks
+   * The list of registration status reasons.
+   */
   registerStatusReasons?: GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons[];
   static names(): { [key: string]: string } {
     return {
@@ -91,10 +118,17 @@ export class GetRCSSignatureResponseBodyDataRegisterResultList extends $dara.Mod
 
 export class GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons extends $dara.Model {
   /**
+   * @remarks
+   * The reason code of the listing status.
+   * 
    * @example
-   * 示例值示例值示例值
+   * 1001
    */
   reasonCode?: string;
+  /**
+   * @remarks
+   * The list of reason descriptions.
+   */
   reasonDescList?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -124,20 +158,37 @@ export class GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons ex
 
 export class GetRCSSignatureResponseBodyDataShelfResultList extends $dara.Model {
   /**
+   * @remarks
+   * The carrier code.
+   * 
    * @example
-   * 示例值示例值
+   * mobile
    */
   operatorCode?: string;
   /**
+   * @remarks
+   * The product type.
+   * 
    * @example
-   * 81
+   * 1
    */
   productType?: number;
   /**
+   * @remarks
+   * The listing status. Valid values:
+   * 
+   * - **1**: Listing in progress.
+   * - **2**: Listing succeeded.
+   * - **3**: Listing failed.
+   * 
    * @example
-   * 51
+   * 2
    */
   shelfStatus?: number;
+  /**
+   * @remarks
+   * The list of listing status reasons.
+   */
   shelfStatusReasons?: GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons[];
   static names(): { [key: string]: string } {
     return {
@@ -171,91 +222,126 @@ export class GetRCSSignatureResponseBodyDataShelfResultList extends $dara.Model 
 
 export class GetRCSSignatureResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The industry type code.
+   * 
    * @example
-   * 示例值
-   */
-  backgroundImage?: string;
-  /**
-   * @example
-   * 示例值
-   */
-  bubbleColor?: string;
-  /**
-   * @example
-   * 90
+   * 9
    */
   category?: number;
   /**
+   * @remarks
+   * The unique identifier of the Chatbot.
+   * 
    * @example
-   * 示例值示例值示例值
+   * RCS_CHATBOT_123410123
    */
   chatbotCode?: string;
   /**
+   * @remarks
+   * The name of the Chatbot.
+   * 
    * @example
-   * 示例值示例值
+   * Chinese name example
    */
   chatbotName?: string;
   /**
+   * @remarks
+   * The description.
+   * 
    * @example
-   * 示例值示例值示例值
+   * Aliyun official Chatbot
    */
   description?: string;
   /**
+   * @remarks
+   * The latitude of the address. The value is in numeric format with up to 3 decimal places.
+   * 
    * @example
-   * 示例值示例值
+   * 30.000
    */
   latitude?: string;
   /**
-   * @example
-   * 示例值示例值
+   * @remarks
+   * The fileKey of the logo image.
    */
   logo?: string;
   /**
+   * @remarks
+   * The longitude of the address. The value is in numeric format with up to 3 decimal places.
+   * 
    * @example
-   * 示例值示例值示例值
+   * 120.000
    */
   longitude?: string;
   /**
+   * @remarks
+   * The office address.
+   * 
    * @example
-   * 示例值示例值示例值
+   * No.XX, XX Road, Xihu District, Hangzhou
    */
   officeAddress?: string;
+  /**
+   * @remarks
+   * The list of registration results.
+   */
   registerResultList?: GetRCSSignatureResponseBodyDataRegisterResultList[];
   /**
+   * @remarks
+   * The service email address.
+   * 
    * @example
-   * 示例值
+   * service@example.com
    */
   serviceEmail?: string;
   /**
+   * @remarks
+   * The service phone number.
+   * 
    * @example
-   * 示例值示例值示例值
+   * 400-800-****
    */
   servicePhone?: string;
   /**
+   * @remarks
+   * The URL of the terms of service.
+   * 
    * @example
-   * 示例值示例值示例值
+   * https://www.example.com/terms
    */
   serviceTerms?: string;
   /**
+   * @remarks
+   * The URL of the official service website.
+   * 
    * @example
-   * 示例值示例值
+   * https://www.example.com
    */
   serviceWebsite?: string;
+  /**
+   * @remarks
+   * The list of listing results.
+   */
   shelfResultList?: GetRCSSignatureResponseBodyDataShelfResultList[];
   /**
+   * @remarks
+   * The unique identifier of the signature.
+   * 
    * @example
-   * 32
+   * 100000
    */
   signId?: number;
   /**
+   * @remarks
+   * The signature name.
+   * 
    * @example
-   * 示例值示例值
+   * Chinese name example
    */
   signName?: string;
   static names(): { [key: string]: string } {
     return {
-      backgroundImage: 'BackgroundImage',
-      bubbleColor: 'BubbleColor',
       category: 'Category',
       chatbotCode: 'ChatbotCode',
       chatbotName: 'ChatbotName',
@@ -277,8 +363,6 @@ export class GetRCSSignatureResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      backgroundImage: 'string',
-      bubbleColor: 'string',
       category: 'number',
       chatbotCode: 'string',
       chatbotName: 'string',
@@ -314,24 +398,50 @@ export class GetRCSSignatureResponseBodyData extends $dara.Model {
 }
 
 export class GetRCSSignatureResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The request status code. OK indicates that the request was successful.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: GetRCSSignatureResponseBodyData;
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
-   * 示例值示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call was successful. Valid values:
+   * 
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
+   * 
    * @example
    * true
    */

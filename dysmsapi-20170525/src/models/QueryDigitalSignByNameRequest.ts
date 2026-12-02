@@ -8,10 +8,10 @@ export class QueryDigitalSignByNameRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the digital SMS signature. The signature must belong to your Alibaba Cloud account.
+   * Required. The name of the signature. It must be a digital SMS signature that has been applied for under the current account.
    * 
    * @example
-   * 阿里云数字商城
+   * Alibaba Cloud Digital Mall
    */
   signName?: string;
   static names(): { [key: string]: string } {

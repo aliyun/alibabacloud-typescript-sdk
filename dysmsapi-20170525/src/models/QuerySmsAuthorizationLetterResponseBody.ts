@@ -8,12 +8,12 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
    * The authorizing party.
    * 
    * @example
-   * 菜鸟网络科技有限公司
+   * Cainiao Network Technology Co., Ltd
    */
   authorization?: string;
   /**
    * @remarks
-   * The validity period of the letter of authorization. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * The validity period of the authorization letter. Format: YYYY-MM-DD~YYYY-MM-DD.
    * 
    * @example
    * 2023-01-01~2026-01-01
@@ -21,7 +21,7 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
   authorizationLetterExpDate?: string;
   /**
    * @remarks
-   * The letter of authorization ID.
+   * The authorization letter ID.
    * 
    * @example
    * 10000******
@@ -29,15 +29,15 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
   authorizationLetterId?: number;
   /**
    * @remarks
-   * The name of the letter of authorization.
+   * The name of the authorization letter.
    * 
    * @example
-   * 菜鸟公司授权书
+   * Cainiao Company Authorization Letter
    */
   authorizationLetterName?: string;
   /**
    * @remarks
-   * The URL of the letter of authorization file.
+   * The file URL of the authorization letter.
    */
   authorizationLetterPic?: string;
   /**
@@ -50,25 +50,25 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
   organizationCode?: string;
   /**
    * @remarks
-   * The authorized party.
+   * The authorized proxy.
    * 
    * @example
-   * 支付宝（中国）网络技术有限公司
+   * Alipay (China) Network Technology Co., Ltd
    */
   proxyAuthorization?: string;
   /**
    * @remarks
-   * The authorized signature scope. If multiple signatures are included, the signatures are separated by Chinese enumeration commas (、).
+   * The authorized signature scope. Multiple signatures are separated by enumeration commas (、).
    * 
    * @example
-   * 菜鸟网络、菜鸟驿站、菜鸟裹裹
+   * Cainiao Network, Cainiao Station, Cainiao Guoguo
    */
   signScope?: string;
   /**
    * @remarks
-   * The status of the letter of authorization, which is related to the review status of the signature. Valid values:
-   * - **INT**: Pending review. The letter of authorization has been created. After you submit a signature application, it enters the review process.
-   * - **PASSED**: Review passed. When a signature in the authorized signature scope of the letter of authorization passes the review, the status of the letter of authorization changes to PASSED.
+   * The status of the authorization letter, which is related to the signature review status. Valid values:
+   * - **INT**: Pending review. The authorization letter is created and enters the review process after you submit a signature application.
+   * - **PASSED**: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.
    * 
    * @example
    * PASSED
@@ -76,10 +76,10 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The availability status of the letter of authorization, which is related to the validity period of the letter of authorization. Valid values:
+   * The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:
    * 
-   * - **VALID**: Available. The letter of authorization is within the validity period.
-   * - **INVALID**: Unavailable. The letter of authorization has expired.
+   * - **VALID**: Available. The authorization letter is within its validity period.
+   * - **INVALID**: Unavailable. The authorization letter has expired.
    * 
    * @example
    * VALID
@@ -127,18 +127,18 @@ export class QuerySmsAuthorizationLetterResponseBodyData extends $dara.Model {
 export class QuerySmsAuthorizationLetterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This parameter is returned only when the RAM check fails.
+   * The detailed information about access denial. This field is returned only when RAM authentication fails.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
    * The status code of the request.
    * 
-   * - The value OK indicates that the request was successful.
-   * - For other error codes, see the error code list in this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
+   * - If OK is returned, the request is successful.
+   * - For other error codes, see the error codes in this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -146,7 +146,7 @@ export class QuerySmsAuthorizationLetterResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The information of the letters of authorization.
+   * The authorization letter information.
    */
   data?: QuerySmsAuthorizationLetterResponseBodyData[];
   /**
@@ -159,7 +159,7 @@ export class QuerySmsAuthorizationLetterResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.
    * 
    * @example
    * 25D5AFDE-8EBC-132E-8909-1FDC071D
@@ -167,10 +167,10 @@ export class QuerySmsAuthorizationLetterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the API call is successful. Valid values:
    * 
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

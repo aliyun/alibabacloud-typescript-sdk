@@ -3,26 +3,60 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class QueryRCSMobileCapableResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The detailed information returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The status code of the request. A value of OK indicates that the request is successful.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data. For more information, see the Data response data structure section below.
+   * 
+   * @example
+   * {
+   *     "Supported": ["18868100001", "18868100002"],
+   *     "NotSupported": ["18868100003"],
+   *     "Unknown": ["18868100004"],
+   *     "Invalid": ["188681000"]
+   *   }
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
-   * 示例值示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call is successful.
+   * 
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
+   * 
    * @example
-   * false
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSmsTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 请求状态码。
+   * The response code.
    * 
-   * - 返回OK代表请求成功。
-   * - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+   * - OK indicates that the request was successful.
+   * - For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -16,7 +16,7 @@ export class DeleteSmsTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -24,7 +24,7 @@ export class DeleteSmsTemplateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 请求ID。
+   * The request ID.
    * 
    * @example
    * CCA2BCFF-2BA7-427C-90EE-AC6994748607
@@ -32,7 +32,7 @@ export class DeleteSmsTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 已删除的模板Code。
+   * The code of the deleted template.
    * 
    * @example
    * SMS_152550****

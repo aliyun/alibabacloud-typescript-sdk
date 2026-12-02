@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCardSmsDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The card SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizCardId field from the response.
+   * The card SMS sending ID. You can obtain the value of the BizCardId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
    * 
    * @example
    * 123456^0
@@ -13,7 +13,7 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   bizCardId?: string;
   /**
    * @remarks
-   * The digital SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizDigitalId field from the response.
+   * The digital SMS sending ID. You can obtain the value of the BizDigitalId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
    * 
    * @example
    * 12346^0
@@ -21,7 +21,7 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   bizDigitId?: string;
   /**
    * @remarks
-   * The text SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizSmsId field from the response.
+   * The text SMS sending ID. You can obtain the value of the BizSmsId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
    * 
    * @example
    * 1234576^0
@@ -29,7 +29,7 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   bizSmsId?: string;
   /**
    * @remarks
-   * The current page number when you paginate sending records.
+   * The current page number when viewing sending records by page.
    * 
    * @example
    * 1
@@ -38,7 +38,7 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The number of card SMS records to display on each page when you paginate sending records.
+   * The number of card SMS records to display per page when viewing sending records by page.
    * 
    * Valid values: 1 to 50.
    * 
@@ -48,7 +48,7 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The domestic mobile phone number that received the SMS. Format: an 11-digit mobile phone number. For example, 1390000****.
+   * The China-based mobile phone number that received the SMS message. Format: an 11-digit phone number, such as 1390000\*\*\*\*.
    * 
    * This parameter is required.
    * 
@@ -60,9 +60,9 @@ export class GetCardSmsDetailsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The card SMS sending date. Records from the last 30 days can be queried.
+   * The date on which the card SMS message was sent. You can query records from the last 30 days.
    * 
-   * Format: yyyyMMdd. For example, 20240112.
+   * Format: yyyyMMdd. Example: 20240112.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class QuerySingleSmsQualificationResponseBodyDataBusinessLicensePics exte
   licensePic?: string;
   /**
    * @remarks
-   * The full URL of the business license file.
+   * The full path URL of the business license file.
    * 
    * @example
    * https://******.aliyuncs.com/******
@@ -21,12 +21,12 @@ export class QuerySingleSmsQualificationResponseBodyDataBusinessLicensePics exte
   picUrl?: string;
   /**
    * @remarks
-   * The type of business license. Valid values:
+   * The type of the business license. Valid values:
    * 
-   * - socialCreditLicense: Unified social credit code certificate.
+   * - socialCreditLicense: Social credit code certificate.
    * - businessLicense: Business license.
-   * - signLegalLicense: Legal person certificate of a public institution.
-   * - otherLicense: Other types of license certificates.
+   * - signLegalLicense: Legal representative certificate of a public institution.
+   * - otherLicense: Other types of licenses.
    * 
    * @example
    * businessLicense
@@ -68,7 +68,7 @@ export class QuerySingleSmsQualificationResponseBodyDataOtherFiles extends $dara
   licensePic?: string;
   /**
    * @remarks
-   * The full URL of the additional materials file.
+   * The full path URL of the additional materials file.
    * 
    * @example
    * https://******.aliyuncs.com/******
@@ -100,7 +100,7 @@ export class QuerySingleSmsQualificationResponseBodyDataOtherFiles extends $dara
 export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The validity period of the administrator\\"s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * The validity period of the administrator\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
    * 
    * @example
    * 2023-01-01~2033-01-01
@@ -108,7 +108,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   adminIDCardExpDate?: string;
   /**
    * @remarks
-   * The full URL of the photo of the front side of the administrator\\"s certificate (national emblem side of the ID card).
+   * The full path URL of the front side (the side with the national emblem) photo of the administrator\"s ID card.
    * 
    * @example
    * https://******.aliyuncs.com/******
@@ -116,7 +116,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   adminIDCardFrontFace?: string;
   /**
    * @remarks
-   * The certificate number of the administrator.
+   * The ID card number of the administrator.
    * 
    * @example
    * 511391********5123
@@ -124,7 +124,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   adminIDCardNo?: string;
   /**
    * @remarks
-   * The full URL of the photo of the back side of the administrator\\"s certificate (portrait side of the ID card).
+   * The full path URL of the back side (the side with the portrait) image of the administrator\"s ID card.
    * 
    * @example
    * https://******.aliyuncs.com/******
@@ -132,13 +132,13 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   adminIDCardPic?: string;
   /**
    * @remarks
-   * The type of the administrator\\"s certificate. Valid values:
+   * The type of the administrator\"s ID card. Valid values:
    * 
    * - identityCard: ID card.
    * - passport: Passport.
-   * - homeReturnPermit: Home return permit for Hong Kong and Macao residents.
-   * - TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.
-   * - residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.
+   * - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+   * - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+   * - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
    * - other: Other.
    * 
    * @example
@@ -150,7 +150,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * The name of the administrator.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   adminName?: string;
   /**
@@ -176,15 +176,15 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   businessType?: string;
   /**
    * @remarks
-   * The name of the enterprise.
+   * The enterprise name.
    * 
    * @example
-   * 阿里云云通信有限公司
+   * Alibaba Cloud Communications Co., Ltd
    */
   companyName?: string;
   /**
    * @remarks
-   * The type of enterprise. Valid values:
+   * The enterprise type. Valid values:
    * 
    * - COMPANY: Enterprise.
    * - NON_PROFIT_ORGANIZATION: Government agency or public institution.
@@ -203,7 +203,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   effTimeStr?: string;
   /**
    * @remarks
-   * The certificate number of the legal representative.
+   * The ID card number of the legal representative.
    * 
    * @example
    * 511391********5123
@@ -211,13 +211,13 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   legalPersonIDCardNo?: string;
   /**
    * @remarks
-   * The type of the legal representative\\"s certificate. Valid values:
+   * The type of the legal representative\"s ID card. Valid values:
    * 
    * - identityCard: ID card.
    * - passport: Passport.
-   * - homeReturnPermit: Home return permit for Hong Kong and Macao residents.
-   * - TaiwanCompatriotPermit: Mainland travel permit for Taiwan residents.
-   * - residencePermit: Residence permit for residents of Hong Kong, Macao, and Taiwan.
+   * - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+   * - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+   * - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
    * - other: Other.
    * 
    * @example
@@ -226,7 +226,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   legalPersonIDCardType?: string;
   /**
    * @remarks
-   * The validity period of the legal representative\\"s certificate. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * The validity period of the legal representative\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
    * 
    * @example
    * 2023-01-01~2033-01-01
@@ -237,7 +237,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * The name of the legal representative.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   legalPersonName?: string;
   /**
@@ -250,7 +250,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   organizationCode?: string;
   /**
    * @remarks
-   * Additional materials.
+   * The additional materials.
    */
   otherFiles?: QuerySingleSmsQualificationResponseBodyDataOtherFiles[];
   /**
@@ -266,7 +266,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * The qualification name.
    * 
    * @example
-   * 阿里云云通信有限公司资质李华
+   * Alibaba Cloud Communications Co., Ltd. qualification Li Hua
    */
   qualificationName?: string;
   /**
@@ -274,7 +274,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * The remarks.
    * 
    * @example
-   * 无
+   * None
    */
   remark?: string;
   /**
@@ -284,10 +284,10 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * - INT: Under review.
    * - FAILED: Review failed.
    * - PASSED: Review passed.
-   * - NOT_FINISH: Materials to be supplemented.
-   * - CANCELED: Cancelled.
+   * - NOT_FINISH: Information to be supplemented.
+   * - CANCELED: Withdrawn.
    * 
-   * > This API does not return review remarks. To query review remarks (`AuditRemark`), use [QuerySmsQualificationRecord](~~QuerySmsQualificationRecord~~).
+   * > This operation does not return review remarks. To query review remarks (`AuditRemark`), use [Query qualification list](~~QuerySmsQualificationRecord~~).
    * 
    * @example
    * PASSED
@@ -298,7 +298,7 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
    * The purpose of the qualification application. Valid values:
    * 
    * - **true**: For self-use.
-   * - **false**: For other use.
+   * - **false**: For use by others.
    * 
    * @example
    * false
@@ -306,9 +306,9 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
   useBySelf?: boolean;
   /**
    * @remarks
-   * Qualification authorization. Indicates whether to allow this qualification to be shared with other cloud communication products (such as Domestic Voice and Domestic Number Privacy Protection). The qualification can be shared and reused only when you apply for a **self-use qualification** and the qualification information **matches the enterprise information authenticated under the current Alibaba Cloud account**. Other cases are invalid. Valid values:
+   * Qualification authorization. Specifies whether you agree to share the qualification with other cloud communication services, such as domestic voice and domestic number privacy protection. The qualification can be shared and reused only when you apply for a **self-use qualification** and the qualification information **matches the certified enterprise information of the current Alibaba Cloud account**. It is invalid in other cases. Valid values:
    * 
-   * - true: Agree. Your qualification information can be invoked in the "qualification authentication step" of other cloud communication products, eliminating duplicate authentication steps.
+   * - true: Agree. Your qualification information can be invoked during the qualification review phase of other cloud communication services, exempting you from repeated review.
    * - false: Disagree.
    * 
    * @example
@@ -401,18 +401,18 @@ export class QuerySingleSmsQualificationResponseBodyData extends $dara.Model {
 export class QuerySingleSmsQualificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This parameter is returned only when the RAM check fails.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
    * The status code of the request.
    * 
-   * - The value OK indicates that the request was successful.
-   * - For other error codes, see the error code list in this chapter or the product [error code list](https://help.aliyun.com/document_detail/101346.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see the error code list in this topic or the product [error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -420,7 +420,7 @@ export class QuerySingleSmsQualificationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The details of a single qualification.
+   * The details of the single qualification.
    */
   data?: QuerySingleSmsQualificationResponseBodyData;
   /**
@@ -433,7 +433,7 @@ export class QuerySingleSmsQualificationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of this API call request, which is the unique identifier generated by Alibaba Cloud for this request. It can be used to troubleshoot and locate issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 25D5AFDE-8EBC-132E-8909-1FDC071DA
@@ -441,10 +441,10 @@ export class QuerySingleSmsQualificationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

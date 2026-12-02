@@ -5,18 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class AddRcsSignMenuRequest extends $dara.Model {
   /**
    * @remarks
+   * The menu content in JSON format. For more information about the menu format, see the MenuContent fixed menu syntax description below.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值
+   * {"menu":{"entries":[{"reply":{"displayText":"reply1","postback":{"data":"set_by_chatbot_reply1"}}}]}}
    */
   menuContent?: string;
   /**
    * @remarks
+   * The name of the text message signature.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值
+   * Alibaba Cloud
    */
   signName?: string;
   static names(): { [key: string]: string } {

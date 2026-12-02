@@ -4,13 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetSmsTemplateListResponseBodyDataListTemplateTag extends $dara.Model {
   /**
+   * @remarks
+   * The tag key.
+   * 
    * @example
-   * 示例值
+   * SampleValue
    */
   tagKey?: string;
   /**
+   * @remarks
+   * The tag value.
+   * 
    * @example
-   * 示例值示例值
+   * SampleValueSampleValue
    */
   tagValue?: string;
   static names(): { [key: string]: string } {
@@ -39,7 +45,7 @@ export class GetSmsTemplateListResponseBodyDataListTemplateTag extends $dara.Mod
 export class GetSmsTemplateListResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * 模板审核状态
+   * The template audit status.
    * 
    * @example
    * 88
@@ -47,52 +53,52 @@ export class GetSmsTemplateListResponseBodyDataList extends $dara.Model {
   auditStatus?: number;
   /**
    * @remarks
-   * 创建时间
+   * The creation time.
    * 
    * @example
-   * 示例值
+   * SampleValue
    */
   gmtCreate?: string;
   /**
    * @remarks
-   * 签名
+   * The signature.
    * 
    * @example
-   * 示例值示例值
+   * SampleValueSampleValue
    */
   signName?: string;
   /**
    * @remarks
-   * 模板code
+   * The template code.
    * 
    * @example
-   * 示例值示例值示例值
+   * SampleValueSampleValueSampleValue
    */
   templateCode?: string;
   /**
    * @remarks
-   * 模板内容
+   * The template content.
    * 
    * @example
-   * 示例值示例值示例值
+   * SampleValueSampleValueSampleValue
    */
   templateContent?: string;
   /**
    * @remarks
-   * 模板名称
+   * The template name.
    * 
    * @example
-   * 示例值
+   * SampleValue
    */
   templateName?: string;
   /**
    * @remarks
-   * 模板标签
+   * The template tag.
    */
   templateTag?: GetSmsTemplateListResponseBodyDataListTemplateTag[];
   /**
    * @remarks
-   * 模板类型
+   * The templatetype.
    * 
    * @example
    * 43
@@ -100,15 +106,15 @@ export class GetSmsTemplateListResponseBodyDataList extends $dara.Model {
   templateType?: number;
   /**
    * @remarks
-   * 模板可用状态
+   * The list of template usable statuses.
    */
   usableStateList?: string[];
   /**
    * @remarks
-   * 工单号
+   * The ticket ID.
    * 
    * @example
-   * 示例值示例值
+   * SampleValueSampleValue
    */
   workOrderId?: string;
   static names(): { [key: string]: string } {
@@ -157,18 +163,31 @@ export class GetSmsTemplateListResponseBodyDataList extends $dara.Model {
 }
 
 export class GetSmsTemplateListResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of data that meets the filter conditions.
+   */
   list?: GetSmsTemplateListResponseBodyDataList[];
   /**
+   * @remarks
+   * The current page number.
+   * 
    * @example
    * 97
    */
   pageNo?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 78
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 64
    */
@@ -204,24 +223,54 @@ export class GetSmsTemplateListResponseBodyData extends $dara.Model {
 }
 
 export class GetSmsTemplateListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details about the access denial. This field is returned only when a RAM permission verification fails.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The request status code. Valid values:
+   * 
+   * * OK: The request was successful.
+   * * For other error codes, refer to the **Error codes** section of this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
+   * 
    * @example
-   * 示例值示例值
+   * SampleValueSampleValue
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data.
+   */
   data?: GetSmsTemplateListResponseBodyData;
   /**
+   * @remarks
+   * The error message. This field is returned only when an error occurs.
+   * 
    * @example
-   * 示例值示例值
+   * SampleValueSampleValue
    */
   message?: string;
   /**
+   * @remarks
+   * The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+   * 
    * @example
-   * 示例值
+   * SampleValue
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the API call was successful. Valid values:
+   * 
+   * - **true**: The call was successful.
+   * 
+   * - **false**: The call failed.
+   * 
    * @example
    * true
    */

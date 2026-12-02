@@ -7,9 +7,9 @@ import * as $dara from '@darabonba/typescript';
 export class AddShortUrlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the short URL.
+   * The expiration time of the short URL service. Format: YYYY-MM-DD HH:mm:ss.
    * 
-   * > The value of **ExpireDate** is always on the hour.
+   * > The value of **ExpireDate** is a time frame.
    * 
    * @example
    * 2021-09-19 00:00:00
@@ -17,7 +17,7 @@ export class AddShortUrlResponseBodyData extends $dara.Model {
   expireDate?: string;
   /**
    * @remarks
-   * The generated short URL.
+   * The generated short URL service address.
    * 
    * @example
    * http://****.cn/6y8uy7
@@ -25,7 +25,7 @@ export class AddShortUrlResponseBodyData extends $dara.Model {
   shortUrl?: string;
   /**
    * @remarks
-   * The source URL that was shortened.
+   * The original URL.
    * 
    * @example
    * https://www.****.com/product/sms
@@ -59,11 +59,10 @@ export class AddShortUrlResponseBodyData extends $dara.Model {
 export class AddShortUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
-   * - A value of `OK` indicates that the request was successful.
-   * 
-   * - For other error codes, see [Error Code List](https://help.aliyun.com/document_detail/101346.html).
+   * - OK indicates that the request was successful.
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -71,12 +70,12 @@ export class AddShortUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The details of the short URL.
+   * The short URL details.
    */
   data?: AddShortUrlResponseBodyData;
   /**
    * @remarks
-   * The message that describes the status.
+   * The description of the status code.
    * 
    * @example
    * OK

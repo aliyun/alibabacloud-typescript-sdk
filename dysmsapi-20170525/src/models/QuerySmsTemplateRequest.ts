@@ -8,11 +8,9 @@ export class QuerySmsTemplateRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The template code.
-   * 
-   * - The template code is returned in the response of the [AddSmsTemplate](https://help.aliyun.com/document_detail/121208.html) API.
-   * 
-   * - The template code is available on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+   * The SMS template code.
+   * - Obtain the SMS template code from the response parameters of the [AddSmsTemplate](https://help.aliyun.com/document_detail/121208.html) API operation.
+   * - View the SMS template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
    * 
    * This parameter is required.
    * 

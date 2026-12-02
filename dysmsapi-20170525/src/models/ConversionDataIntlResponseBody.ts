@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ConversionDataIntlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 状态码。取值：
+   * The status code. Valid values:
    * 
-   * - OK：代表请求成功。
+   * - OK: The request was successful.
    * 
-   * - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+   * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -17,7 +17,7 @@ export class ConversionDataIntlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -25,7 +25,7 @@ export class ConversionDataIntlResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 请求ID。
+   * The request ID.
    * 
    * @example
    * 819BE656-D2E0-4858-8B21-B2E477085AAF

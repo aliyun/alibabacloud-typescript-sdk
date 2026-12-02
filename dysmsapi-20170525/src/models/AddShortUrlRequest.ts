@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddShortUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The validity period of the short URL, in days. The maximum value is 90.
+   * The validity period of the short URL service. Unit: days. The maximum validity period is 90 days.
    * 
    * This parameter is required.
    * 
@@ -18,21 +18,18 @@ export class AddShortUrlRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the short URL. Maximum length: 13 characters.
+   * Service name of the short URL service. Service name can be up to 13 characters in length.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里短链测试
+   * Short URL test
    */
   shortUrlName?: string;
   /**
    * @remarks
-   * The URL that you want to shorten. Maximum length: 1,000 characters.
-   * 
-   * >Notice: 
-   * 
-   * Short Message Service does not currently support this API operation.
+   * The original URL. The URL can be up to 1,000 characters in length.
+   * >Notice: Short Message Service (SMS) does not currently support this operation.
    * 
    * This parameter is required.
    * 

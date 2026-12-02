@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * 审核备注。
+   * The review remark.
    * 
    * @example
-   * 无
+   * None
    */
   auditRemark?: string;
   /**
    * @remarks
-   * 审核时间。
+   * The review time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-26 17:29:04
@@ -21,15 +21,15 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
   auditTime?: string;
   /**
    * @remarks
-   * 企业名称。
+   * The enterprise name.
    * 
    * @example
-   * 阿里云云通信有限公司
+   * Alibaba Cloud Communication Co., Ltd
    */
   companyName?: string;
   /**
    * @remarks
-   * 资质创建时间。
+   * The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-02-20 11:59:30
@@ -37,7 +37,7 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
   createDate?: string;
   /**
    * @remarks
-   * 资质ID。
+   * The qualification ID.
    * 
    * @example
    * 10000****
@@ -45,29 +45,29 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
   groupId?: number;
   /**
    * @remarks
-   * 法人姓名。
+   * The name of the legal representative.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   legalPersonName?: string;
   /**
    * @remarks
-   * 资质名称。
+   * The qualification name.
    * 
    * @example
-   * 阿里云云通信有限公司李华
+   * Alibaba Cloud Communication Co., Ltd. Li Hua
    */
   qualificationGroupName?: string;
   /**
    * @remarks
-   * 审核状态。取值：
+   * The review status. Valid values:
    * 
-   * - INIT：审核中。
-   * - NOT_PASS：审核不通过。 
-   * - PASS：审核通过。
-   * - NOT_FINISH：资料待补充。
-   * - CANCEL：已撤回。
+   * - INIT: Under review.
+   * - NOT_PASS: Review failed. 
+   * - PASS: Review passed.
+   * - NOT_FINISH: Information to be supplemented.
+   * - CANCEL: Withdrawn.
    * 
    * @example
    * INIT
@@ -75,10 +75,10 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
   stateName?: string;
   /**
    * @remarks
-   * 资质申请用途，取值：
+   * The purpose of the qualification application. Valid values:
    * 
-   * - **true**：自用。
-   * - **false**：他用。
+   * - **true**: Self-use.
+   * - **false**: Use by others.
    * 
    * @example
    * true
@@ -86,7 +86,7 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
   useBySelf?: string;
   /**
    * @remarks
-   * 审核工单ID。
+   * The review ticket ID.
    * 
    * @example
    * 2001****
@@ -134,12 +134,12 @@ export class QuerySmsQualificationRecordResponseBodyDataList extends $dara.Model
 export class QuerySmsQualificationRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * 满足过滤条件的数据列表。
+   * The list of data that meets the filter conditions.
    */
   list?: QuerySmsQualificationRecordResponseBodyDataList[];
   /**
    * @remarks
-   * 当前页码。
+   * The current page number.
    * 
    * @example
    * 1
@@ -147,7 +147,7 @@ export class QuerySmsQualificationRecordResponseBodyData extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * 每页数据条数。
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -155,7 +155,7 @@ export class QuerySmsQualificationRecordResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * 总条数。
+   * The total number of entries.
    * 
    * @example
    * 25
@@ -194,18 +194,18 @@ export class QuerySmsQualificationRecordResponseBodyData extends $dara.Model {
 export class QuerySmsQualificationRecordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 访问被拒绝详细信息。
+   * The details of the access denial.
    * 
    * @example
-   * 无
+   * None
    */
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * 请求状态码。
+   * The request status code.
    * 
-   * * 返回OK代表请求成功。
-   * * 其他错误码，请参见本章节的错误码列表或产品[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+   * * A return value of OK indicates that the request is successful.
+   * * For other error codes, see the error code list in this topic or the [API error codes](https://help.aliyun.com/document_detail/101346.html) of the service.
    * 
    * @example
    * OK
@@ -213,12 +213,12 @@ export class QuerySmsQualificationRecordResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 资质审核列表
+   * The qualification verification list.
    */
   data?: QuerySmsQualificationRecordResponseBodyData;
   /**
    * @remarks
-   * 状态码的描述。
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -226,7 +226,7 @@ export class QuerySmsQualificationRecordResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 请求ID。
+   * The request ID.
    * 
    * @example
    * 25D5AFDE-8EBC-132E-8909-1FDC071DA
@@ -234,10 +234,10 @@ export class QuerySmsQualificationRecordResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 调用接口是否成功。取值：
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - **true**：调用成功。
-   * - **false**：调用失败。
+   * - **true**: The operation was successful.
+   * - **false**: The operation failed.
    * 
    * @example
    * true

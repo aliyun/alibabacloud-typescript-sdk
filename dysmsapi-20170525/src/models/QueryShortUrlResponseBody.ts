@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryShortUrlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation date and time of the short link.
+   * The time when the short URL was created in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2019-01-08 16:44:13
@@ -13,7 +13,7 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   createDate?: string;
   /**
    * @remarks
-   * The expiration date and time of the short link.
+   * The expiration time of the short URL in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2019-01-22 11:21:11
@@ -21,7 +21,7 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   expireDate?: string;
   /**
    * @remarks
-   * The page view (PV) count for the short link.
+   * The page view (PV) data of the short URL.
    * 
    * @example
    * 300
@@ -29,7 +29,7 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   pageViewCount?: string;
   /**
    * @remarks
-   * The generated short link.
+   * The short URL.
    * 
    * @example
    * http://****.cn/6y8uy7
@@ -37,23 +37,20 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   shortUrl?: string;
   /**
    * @remarks
-   * The name of the service that generated the short link.
+   * The service name of the short URL.
    * 
    * @example
-   * 阿里短链测试
+   * Alibaba short URL test
    */
   shortUrlName?: string;
   /**
    * @remarks
-   * The short link status. Valid values:
+   * The status of the short URL. Valid values:
    * 
-   * - **expired**: The short link has expired.
-   * 
-   * - **effective**: The short link is active.
-   * 
-   * - **audit**: The short link is under review.
-   * 
-   * - **reject**: The short link was rejected.
+   * - **expired**: Expired.
+   * - **effective**: Active.
+   * - **audit**: Under review.
+   * - **reject**: Rejected.
    * 
    * @example
    * expired
@@ -61,7 +58,7 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   shortUrlStatus?: string;
   /**
    * @remarks
-   * The source URL.
+   * The original URL.
    * 
    * @example
    * https://www.****.com/product/sms
@@ -69,7 +66,7 @@ export class QueryShortUrlResponseBodyData extends $dara.Model {
   sourceUrl?: string;
   /**
    * @remarks
-   * The unique visitor (UV) count for the short link.
+   * The unique visitor (UV) data of the short URL.
    * 
    * @example
    * 23
@@ -115,8 +112,7 @@ export class QueryShortUrlResponseBody extends $dara.Model {
    * @remarks
    * The request status code.
    * 
-   * - A successful request returns `OK`.
-   * 
+   * - OK indicates that the request was successful.
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
@@ -125,7 +121,7 @@ export class QueryShortUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The details of the short link.
+   * The details of the short URL.
    */
   data?: QueryShortUrlResponseBodyData;
   /**

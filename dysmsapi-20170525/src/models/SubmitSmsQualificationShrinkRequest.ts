@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The administrator\\"s ID card validity period. Format: YYYY-MM-DD~YYYY-MM-DD.
-   * > If the ID card has a long-term validity period, set the end date to 2099-12-31.
+   * The validity period of the administrator\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * > If the ID card has a long-term validity period, you can enter 2099-12-31 as the end date.
    * 
    * This parameter is required.
    * 
@@ -16,12 +16,10 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminIDCardExpDate?: string;
   /**
    * @remarks
-   * The front photo of the administrator\\"s ID card (national emblem side). Only jpg, png, gif, and jpeg formats are supported. The image must not exceed 5 MB. Specify the file path uploaded to OSS. The file name must not contain Chinese characters or special characters. For upload instructions, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+   * The front-side photo of the administrator\"s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see [Upload objects](https://help.aliyun.com/document_detail/2833114.html).
    * 
    * >Notice: 
-   * Color originals do not require a stamp. If you upload a photocopy or black-and-white photo, stamp the photocopy with the company seal and take a photo to upload.
-   * 
-   * .
+   * The color original of the certificate does not need to be stamped. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload the photo.
    * 
    * This parameter is required.
    * 
@@ -31,7 +29,7 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminIDCardFrontFace?: string;
   /**
    * @remarks
-   * The administrator\\"s ID card number.
+   * The ID card number of the administrator.
    * 
    * This parameter is required.
    * 
@@ -41,12 +39,10 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminIDCardNo?: string;
   /**
    * @remarks
-   * The back photo of the administrator\\"s ID card (portrait side). Only jpg, png, gif, and jpeg formats are supported. The image must not exceed 5 MB. Specify the file path uploaded to OSS. The file name must not contain Chinese characters or special characters. For upload instructions, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+   * The back-side photo of the administrator\"s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see [Upload objects](https://help.aliyun.com/document_detail/2833114.html).
    * 
    * >Notice: 
-   * Color originals do not require a stamp. If you upload a photocopy or black-and-white photo, stamp the photocopy with the company seal and take a photo to upload.
-   * 
-   * .
+   * The color original of the certificate does not need to be stamped. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload the photo.
    * 
    * This parameter is required.
    * 
@@ -56,14 +52,14 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminIDCardPic?: string;
   /**
    * @remarks
-   * The administrator\\"s ID card type. Valid values:
+   * The type of the administrator\"s ID card. Valid values:
    * 
-   * - identityCard: ID card.
-   * - passport: passport.
-   * - homeReturnPermit: Hong Kong/Macao resident travel permit to mainland.
-   * - TaiwanCompatriotPermit: Taiwan resident travel permit to mainland.
-   * - residencePermit: Hong Kong/Macao/Taiwan resident residence permit.
-   * - other: other.
+   * - identityCard: Resident identity card.
+   * - passport: Passport.
+   * - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+   * - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+   * - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
+   * - other: Other.
    * 
    * This parameter is required.
    * 
@@ -73,19 +69,19 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminIDCardType?: string;
   /**
    * @remarks
-   * The administrator\\"s name. Maximum length: 50 characters. **Under the current [SMS signature real-name requirements](https://help.aliyun.com/document_detail/2873145.html), if the same administrator applies for qualifications for multiple different enterprises, carrier registration will fail. Ensure one administrator per enterprise to improve the registration success rate.**
+   * The name of the administrator. The length cannot exceed 50 characters. **Under the current [real-name registration requirements for SMS signatures](https://help.aliyun.com/document_detail/2873145.html), if the same administrator applies for qualifications for multiple different enterprises, the registration will fail. Ensure one administrator per enterprise to improve the registration success rate.**
    * 
-   * > The administrator (also called the handler) is the person who logs on to the Alibaba Cloud account and manages SMS services. This person typically manages qualifications, signatures, and templates under this Alibaba Cloud account and performs SMS sending operations. This person\\"s phone number must be able to receive verification codes. The administrator does not have to be the Alibaba Cloud account administrator and can be the same person as the legal representative.
+   * > The administrator (also known as the handler) refers to the person who logs on to the Alibaba Cloud account and manages the SMS business. Generally, this is the operations personnel who manages the qualifications, signatures, and templates under this Alibaba Cloud account and sends SMS messages, and whose mobile phone number can receive verification codes. The administrator is not necessarily the administrator of this Alibaba Cloud account, and the administrator can be the same person as the legal person of the enterprise.
    * 
    * This parameter is required.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   adminName?: string;
   /**
    * @remarks
-   * The administrator\\"s phone number. Format: +/+86/0086/86 or a phone number without any prefix, such as 1390000****.
+   * The mobile phone number of the administrator. Format: +, +86, 0086, 86, or a mobile phone number without any prefix, such as 1390000****.
    * 
    * This parameter is required.
    * 
@@ -95,14 +91,14 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   adminPhoneNo?: string;
   /**
    * @remarks
-   * The business license information. This parameter is required when the qualification purpose `UseBySelf` is set to `false` (third-party use).
-   * > - Based on carrier real-name registration regulatory requirements, we strongly recommend that you provide the relevant field information. Otherwise, the probability of "review rejection or carrier registration failure" increases significantly.
+   * The enterprise business license information. This parameter is required when `UseBySelf` is set to `false` (third-party use).
+   * > - According to the real-name registration and regulatory requirements of carriers, provide the relevant field information. Otherwise, the probability of review failure or carrier registration failure significantly increases.
    */
   businessLicensePicsShrink?: string;
   /**
    * @remarks
-   * The business license validity period. Format: YYYY-MM-DD~YYYY-MM-DD.
-   * > If the certificate has a long-term validity period, set the end date to 2099-12-31.
+   * The validity period of the business license. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * > If the certificate has a long-term validity period, you can enter 2099-12-31 as the end date.
    * 
    * This parameter is required.
    * 
@@ -112,7 +108,7 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   bussinessLicenseExpDate?: string;
   /**
    * @remarks
-   * The phone verification code. Call the [RequiredPhoneCode](~~RequiredPhoneCode~~) operation with the **administrator\\"s phone number**, and then enter the SMS verification code received.
+   * The mobile phone verification code. Call the [RequiredPhoneCode](~~RequiredPhoneCode~~) operation and pass in the **administrator\"s mobile phone number**, and then enter the received SMS verification code here.
    * 
    * > You can use [ValidPhoneCode](~~ValidPhoneCode~~) to verify whether the SMS verification code is correct before passing it in.
    * 
@@ -124,21 +120,21 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   certifyCode?: string;
   /**
    * @remarks
-   * The enterprise name. Only the middle dot `·`, Chinese brackets `【】（）`, English parentheses `()`, and `spaces` are supported as symbols. Other symbols or pure digits are not allowed. Maximum length: 150 characters.
+   * The enterprise name. Supported symbols include the middle dot `·`, Chinese brackets `【】` and `（）`, English parentheses `()`, and spaces. Other symbols or pure digits are not allowed. The length cannot exceed 150 characters.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云云通信有限公司
+   * Alibaba Cloud Communications Co., Ltd
    */
   companyName?: string;
   /**
    * @remarks
-   * The enterprise type. Valid values:
+   * The type of the enterprise. Valid values:
    * 
-   * - COMPANY: enterprise.
+   * - COMPANY: Enterprise.
    * 
-   * - NON_PROFIT_ORGANIZATION: government agency or public institution.
+   * - NON_PROFIT_ORGANIZATION: Government agency or public institution.
    * 
    * This parameter is required.
    * 
@@ -148,7 +144,7 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   companyType?: string;
   /**
    * @remarks
-   * The legal representative\\"s ID card number.
+   * The ID card number of the legal representative.
    * 
    * This parameter is required.
    * 
@@ -158,14 +154,14 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   legalPersonIDCardNo?: string;
   /**
    * @remarks
-   * The legal representative\\"s ID card type. Valid values:
+   * The type of the legal representative\"s ID card. Valid values:
    * 
-   * - identityCard: ID card.
-   * - passport: passport.
-   * - homeReturnPermit: Hong Kong/Macao resident travel permit to mainland.
-   * - TaiwanCompatriotPermit: Taiwan resident travel permit to mainland.
-   * - residencePermit: Hong Kong/Macao/Taiwan resident residence permit.
-   * - other: other.
+   * - identityCard: Resident identity card.
+   * - passport: Passport.
+   * - homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.
+   * - TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.
+   * - residencePermit: Residence Permit for Hong Kong, Macao, and Taiwan Residents.
+   * - other: Other.
    * 
    * This parameter is required.
    * 
@@ -175,9 +171,9 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   legalPersonIDCardType?: string;
   /**
    * @remarks
-   * The back photo of the legal representative\\"s ID card (portrait side). Only jpg, png, gif, and jpeg formats are supported. The image must not exceed 5 MB. Specify the file path uploaded to OSS. The file name must not contain Chinese characters or special characters. For upload instructions, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+   * The back-side photo of the legal representative\"s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see [Upload objects](https://help.aliyun.com/document_detail/2833114.html).
    * 
-   * > The system verifies the legal representative\\"s name and ID number you provide. If verification fails, you must upload photos of the legal representative\\"s ID card.
+   * > The system verifies the information based on the legal person\"s name and ID card number you entered. If the verification fails, you must upload the photo of the legal representative\"s ID card.
    * 
    * @example
    * 123456/111.png
@@ -185,8 +181,8 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   legalPersonIdCardBackSide?: string;
   /**
    * @remarks
-   * The legal representative\\"s ID card validity period. Format: YYYY-MM-DD~YYYY-MM-DD.
-   * > If the ID card has a long-term validity period, set the end date to 2099-12-31.
+   * The validity period of the legal representative\"s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.
+   * > If the ID card has a long-term validity period, you can enter 2099-12-31 as the end date.
    * 
    * This parameter is required.
    * 
@@ -196,10 +192,10 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   legalPersonIdCardEffTime?: string;
   /**
    * @remarks
-   * The front photo of the legal representative\\"s ID card (national emblem side). Only jpg, png, gif, and jpeg formats are supported. The image must not exceed 5 MB. Specify the file path uploaded to OSS. The file name must not contain Chinese characters or special characters. For upload instructions, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+   * The front-side photo of the legal representative\"s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Enter the file path parameter of the file uploaded to OSS. The name of the file to be uploaded cannot contain Chinese characters or special characters. For more information about the upload operation, see [Upload objects](https://help.aliyun.com/document_detail/2833114.html).
    * 
    * 
-   * > The system verifies the legal representative\\"s name and ID number you provide. If verification fails, you must upload photos of the legal representative\\"s ID card.
+   * > The system verifies the information based on the legal person\"s name and ID card number you entered. If the verification fails, you must upload the photo of the legal representative\"s ID card.
    * 
    * @example
    * 123456/111.png
@@ -207,20 +203,20 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   legalPersonIdCardFrontSide?: string;
   /**
    * @remarks
-   * The legal representative\\"s name. Maximum length: 50 characters.
+   * The name of the legal representative. The length cannot exceed 50 characters.
    * 
-   * > - If the organization certificate does not contain legal representative information but includes a person in charge or chief representative, prepare the ID card photos of the corresponding person in charge or chief representative listed on the certificate.
-   * > - If the organization certificate contains neither legal representative information nor any person in charge, prepare the name and ID card photos of the primary business contact.
+   * > - If the organization certificate does not contain information about the legal representative but contains information about the person in charge or chief representative, prepare the ID card photo of the corresponding person in charge or chief representative on the certificate.
+   * > - If the organization certificate does not contain information about the legal representative or any person in charge, prepare the name and ID card photo of the main person in charge of the business.
    * 
    * This parameter is required.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   legalPersonName?: string;
   /**
    * @remarks
-   * The unified social credit code. Maximum length: 150 characters.
+   * The unified social credit code. The length cannot exceed 150 characters.
    * 
    * This parameter is required.
    * 
@@ -230,26 +226,26 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   organizationCode?: string;
   /**
    * @remarks
-   * Additional materials. If you have other supporting documents, notes, or photos, upload them here.
+   * Additional materials. If you have other certificates, remark materials, or photos, you can upload them here.
    */
   otherFilesShrink?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The qualification name, used to manage and distinguish multiple qualifications you apply for. It does not appear in SMS content. The name must be unique among your existing qualifications. Only Chinese characters, English letters, or combinations with digits are supported. Symbols or pure digits are not supported. Maximum length: 100 characters.
+   * The name of the qualification. It is used to manage and distinguish multiple qualifications you apply for and does not appear in SMS content. The name cannot be the same as an existing qualification name. It supports only Chinese characters, English letters, or a combination of letters and digits. Symbols and pure digits are not supported. The length cannot exceed 100 characters.
    * 
    * This parameter is required.
    * 
    * @example
-   * 阿里云云通信有限公司资质李华
+   * Alibaba Cloud Communications Co., Ltd. qualification Li Hua
    */
   qualificationName?: string;
   /**
    * @remarks
-   * Remarks. If you have additional information to provide or notes for the qualification verification reviewer, add a description here.
+   * The remarks. If you have other information to explain or need to leave notes for the qualification verification personnel, you can add a description here.
    * 
    * @example
-   * 无
+   * None
    */
   remark?: string;
   resourceOwnerAccount?: string;
@@ -258,8 +254,8 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
    * @remarks
    * The purpose of the qualification application. Valid values:
    * 
-   * - **true**: **Self-use**. The entity that owns the signature is the same as the entity verified for this account.
-   * - **false**: **Third-party use**. The entity that owns the signature is different from the entity verified for this account.
+   * - **true**: **Self-use**. The entity to which the signature belongs is the same as the entity that has completed the real-name verification for this account.
+   * - **false**: **Third-party use**. The entity to which the signature belongs is different from the entity that has completed the real-name verification for this account.
    * 
    * This parameter is required.
    * 
@@ -269,9 +265,9 @@ export class SubmitSmsQualificationShrinkRequest extends $dara.Model {
   useBySelf?: boolean;
   /**
    * @remarks
-   * Qualification authorization. Specifies whether to share the qualification with other cloud communication products (such as domestic voice services and domestic number privacy protection). Sharing is available only when you apply for a **self-use qualification** and the qualification information **matches the enterprise information verified for the current Alibaba Cloud account**. Otherwise, this setting has no effect. Valid values:
+   * Qualification authorization. Specifies whether you agree to share qualifications with other Cloud Communications products (such as domestic voice and domestic number privacy protection). Qualifications can be shared and reused only when you apply for a **self-use qualification** and the qualification information **is consistent with the enterprise information verified for the current Alibaba Cloud account**. It is invalid in other cases. Valid values:
    * 
-   * - true: Agree. Your qualification information can be referenced during the qualification verification process of other cloud communication products, eliminating redundant verification.
+   * - true: Agree. Your qualification information can be invoked during the qualification verification phase of other Cloud Communications products, exempting you from repeated verification.
    * - false: Disagree.
    * 
    * This parameter is required.

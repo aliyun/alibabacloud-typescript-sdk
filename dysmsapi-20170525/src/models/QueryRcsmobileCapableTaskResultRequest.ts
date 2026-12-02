@@ -5,10 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRCSMobileCapableTaskResultRequest extends $dara.Model {
   /**
    * @remarks
+   * The task ID. It is returned when you call the [CreateRCSMobileCapableTask](~~CreateRCSMobileCapableTask~~) operation to create a task.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 示例值示例值
+   * RCS_MOBILE_123***123
    */
   taskId?: string;
   static names(): { [key: string]: string } {

@@ -16,10 +16,10 @@ export class TagResourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of adding the tags. Valid values:
+   * The execution result of adding tags. Valid values:
    * 
-   * - **true**: success.
-   * - **false**: failure.
+   * - **true**: Succeeded.
+   * - **false**: Failed.
    * 
    * @example
    * true

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSmsSignResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The response code.
    * 
-   * * The value OK indicates that the request was successful.
-   * * For information about other return values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+   * * OK indicates that the request was successful.
+   * * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
    * 
    * @example
    * OK
@@ -16,7 +16,7 @@ export class DeleteSmsSignResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The description of the response code.
    * 
    * @example
    * OK
@@ -35,7 +35,7 @@ export class DeleteSmsSignResponseBody extends $dara.Model {
    * The name of the deleted signature.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud.
    */
   signName?: string;
   static names(): { [key: string]: string } {

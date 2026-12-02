@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySmsQualificationRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The company name.
+   * The enterprise name.
    * 
    * @example
-   * 阿里云云通信有限公司
+   * Alibaba Cloud Communication Co., Ltd
    */
   companyName?: string;
   /**
@@ -16,13 +16,13 @@ export class QuerySmsQualificationRecordRequest extends $dara.Model {
    * The name of the legal representative.
    * 
    * @example
-   * 李华
+   * Li Hua
    */
   legalPersonName?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -41,7 +41,7 @@ export class QuerySmsQualificationRecordRequest extends $dara.Model {
    * The qualification name.
    * 
    * @example
-   * 阿里云云通信有限公司李华
+   * Alibaba Cloud Communication Co., Ltd. Li Hua
    */
   qualificationGroupName?: string;
   resourceOwnerAccount?: string;
@@ -51,9 +51,9 @@ export class QuerySmsQualificationRecordRequest extends $dara.Model {
    * The review status. Valid values:
    * 
    * - INIT: Under review.
-   * - NOT_PASS: Review rejected. 
-   * - PASS: Review approved.
-   * - NOT_FINISH: Additional information required.
+   * - NOT_PASS: Review failed. 
+   * - PASS: Review passed.
+   * - NOT_FINISH: Information to be supplemented.
    * - CANCEL: Withdrawn.
    * 
    * @example
@@ -64,8 +64,8 @@ export class QuerySmsQualificationRecordRequest extends $dara.Model {
    * @remarks
    * The purpose of the qualification application. Valid values:
    * 
-   * - **true**: For self-use.
-   * - **false**: For use by others.
+   * - **true**: Self-use.
+   * - **false**: Use by others.
    * 
    * @example
    * true

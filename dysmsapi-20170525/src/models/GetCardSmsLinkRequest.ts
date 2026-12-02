@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetCardSmsLinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The encoding type of the short URL for the card message. Valid values:
-   * - 1: bulk sending.
-   * - 2: personalized.
+   * The encoding type of the short link for the card message. Valid values:
+   * - 1: mass messaging
+   * - 2: personalized messaging
    * 
    * @example
    * 2
@@ -15,11 +15,11 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   cardCodeType?: number;
   /**
    * @remarks
-   * The type of the short URL for the card message. Valid values:
-   * - 1: standard short URL.
-   * - 2: custom short URL.
+   * The type of the short link for the card message. Valid values:
+   * - 1: standard generated short code
+   * - 2: custom generated short code
    * 
-   * > If **CardLinkType** is left empty, the default value is standard short URL. To generate a custom short URL, contact Alibaba Cloud operations to register in advance.
+   * > If **CardLinkType** is not specified, the default value is the standard generated short code. To generate a custom short code, contact Alibaba Cloud operations personnel for registration.
    * 
    * @example
    * 1
@@ -27,7 +27,7 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   cardLinkType?: number;
   /**
    * @remarks
-   * The code of the card message template. In the console, go to the [Card Messages > Template Management](https://dysms.console.aliyun.com/domestic/card) page and select the code of an approved card message template.
+   * The code of the card message template. Select an approved card message template code on the [Card Messages > Template Management](https://dysms.console.aliyun.com/domestic/card) page in the console.
    * 
    * This parameter is required.
    * 
@@ -37,17 +37,17 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   cardTemplateCode?: string;
   /**
    * @remarks
-   * The variables of the card message template.
+   * The dynamic parameters of the card message.
    * 
    * @example
-   * [{\\"customUrl\\":\\"https://alibaba.com\\",\\"dyncParams\\": \\"{\\\\\\"动参key\\\\\\":\\\\\\"动参value\\\\\\"}\\"},{\\"customUrl\\":\\"https://alibaba.com\\",\\"dyncParams\\": \\"{\\\\\\"动参key\\\\\\":\\\\\\"动参value\\\\\\"}\\"}]
+   * [{"customUrl":"https://alibaba.com","dyncParams": "{\"dynamicParamKey\":\"dynamicParamValue\"}"},{"customUrl":"https://alibaba.com","dyncParams": "{\"dynamicParamKey\":\"dynamicParamValue\"}"}]
    */
   cardTemplateParamJson?: string;
   /**
    * @remarks
-   * The custom short code. The value must be 4 to 8 digits or letters.
+   * The custom short code. The length must be 4 to 8 characters and can contain only digits and letters.
    * 
-   * > This parameter is required when the generation type is custom short URL.
+   * > This parameter is required when the generation type is custom generated short code.
    * 
    * @example
    * abCde
@@ -55,10 +55,10 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   customShortCodeJson?: string;
   /**
    * @remarks
-   * The short URL domain assigned to the sending account. The domain must be registered in advance.
+   * The short link domain name assigned to the sending account, which must be registered in advance.
    * 
    * > - When **CardLinkType** is set to **2**, the **Domain** parameter is required.
-   * > - If the **Domain** parameter is left empty, the system default domain is used. The value can be up to 100 characters in length.
+   * > - If the **Domain** parameter is not specified, the system default domain name is used. The length cannot exceed 100 characters.
    * 
    * @example
    * xxx.com
@@ -66,7 +66,7 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The external extension field.
+   * The extended field for the external ID.
    * 
    * @example
    * BC20220608102511660860762****
@@ -74,29 +74,29 @@ export class GetCardSmsLinkRequest extends $dara.Model {
   outId?: string;
   /**
    * @remarks
-   * The phone number, user ID, or internal system identifier.
+   * The mobile phone number, user ID, or internal system identifier.
    * 
-   * > - Supports up to 10,000 phone numbers.
-   * > - You can also specify a custom identifier of up to 60 characters.
-   * > - For OPPO templates, you can submit up to 10 requests at a time.
+   * > - A maximum of 10,000 mobile phone numbers are supported.
+   * > - You can also use a custom identifier, which cannot exceed 60 characters in length.
+   * > - For OPPO templates, you can apply for a maximum of 10 at a time.
    * 
    * @example
-   * [\\"1390000****
-   * \\",\\"1370000****
-   * \\"]
+   * [\"1390000****
+   * \",\"1370000****
+   * \"]
    */
   phoneNumberJson?: string;
   /**
    * @remarks
-   * The signature name of the SMS message.
-   * In the console, go to the [Domestic Messages > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) tab and view the name in the **Signature Name** column. You can also call the [QuerySmsSignList](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist) operation to view SMS signature names.
+   * The name of the text message signature.
+   * You can view the signature name in the **Signature Name** column on the [Domestic Messages > Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) tab in the console. You can also call the [QuerySmsSignList](https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist) operation to query the text message signature name.
    * 
-   * > The signature must be added and approved. The number of SMS signatures must match the number of phone numbers, and each signature must correspond to a phone number.
+   * > The signature must be added and approved. The number of signatures must be the same as the number of mobile phone numbers, and the signatures must correspond to the mobile phone numbers one by one.
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"阿里云\\", \\"阿里云2\\"]
+   * ["Alibaba Cloud", "Alibaba Cloud 2"]
    */
   signNameJson?: string;
   static names(): { [key: string]: string } {

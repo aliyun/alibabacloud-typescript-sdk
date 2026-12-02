@@ -8,11 +8,8 @@ export class DeleteShortUrlRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source URL. The URL must not exceed 1,000 characters.
-   * 
-   * >Notice: 
-   * 
-   * Short Message Service does not currently support this API operation.
+   * The original URL. The URL can be up to 1,000 characters in length.
+   * >Notice: Short Message Service (SMS) does not currently support this operation.
    * 
    * This parameter is required.
    * 

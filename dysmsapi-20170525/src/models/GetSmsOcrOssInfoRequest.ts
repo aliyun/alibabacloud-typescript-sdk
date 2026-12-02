@@ -9,7 +9,7 @@ export class GetSmsOcrOssInfoRequest extends $dara.Model {
   /**
    * @remarks
    * The OCR task type. Valid values:
-   * - ICP_DOMAIN: ICP filing screenshot for domain-type links.
+   * - ICP_DOMAIN: ICP filing screenshot for domain name type links.
    * 
    * @example
    * ICP_DOMAIN

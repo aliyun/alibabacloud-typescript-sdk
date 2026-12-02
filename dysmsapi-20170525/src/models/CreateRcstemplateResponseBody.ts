@@ -3,24 +3,55 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CreateRCSTemplateResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The details returned when access is denied.
+   * 
+   * @example
+   * None
+   */
   accessDeniedDetail?: string;
   /**
+   * @remarks
+   * The request status code. A value of OK indicates that the request is successful.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   code?: string;
+  /**
+   * @remarks
+   * The returned data, which includes TemplateCode (String).
+   * 
+   * @example
+   * {
+   *   "TemplateCode": "RCS_SMS_10001052"
+   * }
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The description of the status code.
+   * 
    * @example
-   * 示例值示例值
+   * OK
    */
   message?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
-   * 示例值示例值
+   * A90E4451-FED7-49D2-87C8-00700A8C4D0D
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call is successful. Valid values:
+   * 
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
+   * 
    * @example
    * true
    */

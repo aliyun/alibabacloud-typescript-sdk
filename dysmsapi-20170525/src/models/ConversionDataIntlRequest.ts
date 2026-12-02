@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConversionDataIntlRequest extends $dara.Model {
   /**
    * @remarks
-   * The conversion rate monitoring value.
+   * The conversion rate monitoring report value.
    * >This parameter is of the double type. Valid values: [0,1].
    * 
    * This parameter is required.
@@ -17,9 +17,9 @@ export class ConversionDataIntlRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The point in time when the conversion rate is observed. The value must be a Unix timestamp in milliseconds, represented as a long integer.
+   * The point in time for conversion rate observation. The value must be a UNIX timestamp in milliseconds (long integer).
    * 
-   * >If you do not specify this parameter, the current timestamp is used by default.
+   * >If this field is not specified, the current timestamp is used by default.
    * 
    * @example
    * 1349055900000
