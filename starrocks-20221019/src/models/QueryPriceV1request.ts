@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryPriceV1RequestAgentNodeGroup extends $dara.Model {
   /**
    * @remarks
-   * Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
    * 
    * @example
    * 2
@@ -35,7 +35,7 @@ export class QueryPriceV1RequestAgentNodeGroup extends $dara.Model {
 export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.
+   * The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
    * 
    * @example
    * 8
@@ -43,7 +43,7 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * Number of disks.
+   * The number of disks.
    * 
    * @example
    * 1
@@ -51,7 +51,15 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.
+   * The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.
+   * 
+   * @example
+   * essd
+   */
+  diskType?: string;
+  /**
+   * @remarks
+   * The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
    * 
    * @example
    * local_ssd_4_4xlarge
@@ -59,7 +67,15 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   localStorageInstanceType?: string;
   /**
    * @remarks
-   * Number of nodes.
+   * The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.
+   * 
+   * @example
+   * analytics
+   */
+  nodeGroupName?: string;
+  /**
+   * @remarks
+   * The number of nodes.
    * 
    * @example
    * 3
@@ -67,17 +83,12 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   residentNodeNumber?: number;
   /**
    * @remarks
-   * Compute group specification type. Supported types include the following:
-   * 
+   * The specification type of the compute group. Valid values:
    * - standard: Standard Edition.
-   * 
-   * - localSSD: Local SSD.
-   * 
-   * - bigData: Large-storage Edition.
-   * 
-   * - ramEnhanced: Memory-enhanced instance family.
-   * 
-   * - networkEnhanced: Network-enhanced instance family.
+   * - localSSD: local SSD.
+   * - bigData: large-capacity storage.
+   * - ramEnhanced: memory-enhanced instance family.
+   * - networkEnhanced: network-enhanced.
    * 
    * @example
    * standard
@@ -85,15 +96,11 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   specType?: string;
   /**
    * @remarks
-   * Disk performance level. Supported values include the following:
-   * 
-   * - pl0: Maximum random read/write IOPS per disk is 10,000.
-   * 
-   * - pl1: Maximum random read/write IOPS per disk is 50,000.
-   * 
-   * - pl2: Maximum random read/write IOPS per disk is 100,000.
-   * 
-   * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+   * The performance level (PL) of the cloud disk. Valid values:
+   * - pl0: up to 10,000 random read/write IOPS per disk.
+   * - pl1: up to 50,000 random read/write IOPS per disk.
+   * - pl2: up to 100,000 random read/write IOPS per disk.
+   * - pl3: up to 1,000,000 random read/write IOPS per disk.
    * 
    * @example
    * pl1
@@ -101,21 +108,59 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
   storagePerformanceLevel?: string;
   /**
    * @remarks
-   * Storage size in GiB.
+   * The storage size. Unit: GiB.
    * 
    * @example
    * 100
    */
   storageSize?: number;
+  /**
+   * @remarks
+   * The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+   * 
+   * @example
+   * 1
+   */
+  walDiskNumber?: number;
+  /**
+   * @remarks
+   * The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+   * 
+   * @example
+   * PL1
+   */
+  walStoragePerformanceLevel?: string;
+  /**
+   * @remarks
+   * The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+   * 
+   * @example
+   * 50
+   */
+  walStorageSize?: number;
+  /**
+   * @remarks
+   * The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.
+   * 
+   * @example
+   * KV
+   */
+  warehouseType?: string;
   static names(): { [key: string]: string } {
     return {
       cu: 'cu',
       diskNumber: 'diskNumber',
+      diskType: 'diskType',
       localStorageInstanceType: 'localStorageInstanceType',
+      nodeGroupName: 'nodeGroupName',
       residentNodeNumber: 'residentNodeNumber',
       specType: 'specType',
       storagePerformanceLevel: 'storagePerformanceLevel',
       storageSize: 'storageSize',
+      walDiskNumber: 'walDiskNumber',
+      walStoragePerformanceLevel: 'walStoragePerformanceLevel',
+      walStorageSize: 'walStorageSize',
+      warehouseType: 'warehouseType',
     };
   }
 
@@ -123,11 +168,17 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
     return {
       cu: 'string',
       diskNumber: 'number',
+      diskType: 'string',
       localStorageInstanceType: 'string',
+      nodeGroupName: 'string',
       residentNodeNumber: 'number',
       specType: 'string',
       storagePerformanceLevel: 'string',
       storageSize: 'number',
+      walDiskNumber: 'number',
+      walStoragePerformanceLevel: 'string',
+      walStorageSize: 'number',
+      warehouseType: 'string',
     };
   }
 
@@ -143,7 +194,7 @@ export class QueryPriceV1RequestBackendNodeGroups extends $dara.Model {
 export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
    * 
    * @example
    * 8
@@ -151,7 +202,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * Number of disks.
+   * The number of disks.
    * 
    * @example
    * 1
@@ -159,7 +210,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * Local SSD instance type. Do not set this field for FE compute groups.
+   * The instance type of the local SSD. You do not need to set this parameter for FE compute groups.
    * 
    * @example
    * null
@@ -167,7 +218,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   localStorageInstanceType?: string;
   /**
    * @remarks
-   * Number of nodes.
+   * The number of nodes.
    * 
    * @example
    * 3
@@ -175,7 +226,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   residentNodeNumber?: number;
   /**
    * @remarks
-   * Compute group specification type. Only standard is supported.
+   * The specification type of the compute group. Only the standard type is supported.
    * 
    * @example
    * standard
@@ -183,7 +234,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   specType?: string;
   /**
    * @remarks
-   * Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+   * The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
    * 
    * @example
    * pl1
@@ -191,7 +242,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
   storagePerformanceLevel?: string;
   /**
    * @remarks
-   * Storage size in GiB.
+   * The storage size. Unit: GiB.
    * 
    * @example
    * 100
@@ -233,7 +284,7 @@ export class QueryPriceV1RequestFrontendNodeGroups extends $dara.Model {
 export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
    * 
    * @example
    * 8
@@ -241,7 +292,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   cu?: string;
   /**
    * @remarks
-   * Number of disks.
+   * The number of disks.
    * 
    * @example
    * 1
@@ -249,7 +300,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * Local SSD instance type. Do not set this field for Observer compute groups.
+   * The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.
    * 
    * @example
    * null
@@ -257,7 +308,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   localStorageInstanceType?: string;
   /**
    * @remarks
-   * Number of nodes.
+   * The number of nodes.
    * 
    * @example
    * 3
@@ -265,7 +316,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   residentNodeNumber?: number;
   /**
    * @remarks
-   * Compute group specification type. Only standard is supported.
+   * The specification type of the compute group. Only the standard type is supported.
    * 
    * @example
    * standard
@@ -273,7 +324,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   specType?: string;
   /**
    * @remarks
-   * Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+   * The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
    * 
    * @example
    * pl1
@@ -281,7 +332,7 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
   storagePerformanceLevel?: string;
   /**
    * @remarks
-   * Storage size in GiB.
+   * The storage size. Unit: GiB.
    * 
    * @example
    * 100
@@ -323,17 +374,17 @@ export class QueryPriceV1RequestObserverNodeGroups extends $dara.Model {
 export class QueryPriceV1Request extends $dara.Model {
   /**
    * @remarks
-   * Agent compute group.
+   * The agent compute group.
    */
   agentNodeGroup?: QueryPriceV1RequestAgentNodeGroup;
   /**
    * @remarks
-   * BE or CN compute group information.
+   * The backend (BE) or compute node (CN) compute groups.
    */
   backendNodeGroups?: QueryPriceV1RequestBackendNodeGroups[];
   /**
    * @remarks
-   * Subscription duration. Valid only when PayType is prePaid.
+   * The subscription duration. This parameter is valid only when PayType is set to prePaid.
    * 
    * @example
    * 1
@@ -341,21 +392,21 @@ export class QueryPriceV1Request extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * FE node group information.
+   * The frontend (FE) node groups.
    */
   frontendNodeGroups?: QueryPriceV1RequestFrontendNodeGroups[];
   /**
    * @remarks
-   * Observer compute group information.
+   * The Observer compute groups.
    */
   observerNodeGroups?: QueryPriceV1RequestObserverNodeGroups[];
   /**
    * @remarks
-   * Instance edition:
-   * 
-   * - Trial Edition (trial).
-   * 
-   * - Standard Edition (official).
+   * The instance edition. Valid values:
+   * <ul>
+   * <li>trial: Trial Edition.</li>
+   * <li>official: Standard Edition.</li>
+   * </ul>
    * 
    * @example
    * official
@@ -363,11 +414,11 @@ export class QueryPriceV1Request extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * Payment type:
-   * 
-   * 1. Subscription (prePaid).
-   * 
-   * 2. Pay-as-you-go (postPaid).
+   * The billing method. Valid values:
+   * <ol>
+   * <li>prePaid: subscription.</li>
+   * <li>postPaid: pay-as-you-go.</li>
+   * </ol>
    * 
    * @example
    * prePaid
@@ -375,13 +426,12 @@ export class QueryPriceV1Request extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * Subscription duration unit:
-   * 
-   * - Month (Month)
-   * 
-   * - Year (Year)
-   * 
-   * Valid only when PayType is prePaid.
+   * The unit of the subscription duration. Valid values:
+   * <ul>
+   * <li>Month</li>
+   * <li>Year</li>
+   * </ul>
+   * This parameter is valid only when PayType is set to prePaid.
    * 
    * @example
    * Month
@@ -389,7 +439,7 @@ export class QueryPriceV1Request extends $dara.Model {
   pricingCycle?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The ID of the coupon.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -397,7 +447,7 @@ export class QueryPriceV1Request extends $dara.Model {
   promotionOptionNo?: string;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -405,11 +455,11 @@ export class QueryPriceV1Request extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Cluster run mode:
-   * 
-   * - Shared-nothing (shared_nothing).
-   * 
-   * - Shared-data (shared_data).
+   * The running mode of the cluster. Valid values:
+   * <ul>
+   * <li>shared_nothing: shared-nothing architecture.</li>
+   * <li>shared_data: shared-data architecture.</li>
+   * </ul>
    * 
    * @example
    * shared_data

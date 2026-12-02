@@ -55,7 +55,7 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * A list of resource IDs. The list can contain up to 50 IDs.
+   * The list of resource IDs. Up to 50 items are supported.
    * 
    * This parameter is required.
    */
@@ -72,7 +72,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * A list of tags to add. The list can contain up to 20 tags.
+   * The list of tags to add. Up to 20 items are supported.
    * 
    * This parameter is required.
    */

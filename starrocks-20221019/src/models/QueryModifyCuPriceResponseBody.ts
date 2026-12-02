@@ -21,7 +21,7 @@ export class QueryModifyCuPriceResponseBodyDataComponentPrices extends $dara.Mod
   discountAmount?: number;
   /**
    * @remarks
-   * The original price.
+   * The original amount.
    * 
    * @example
    * 7986
@@ -29,7 +29,7 @@ export class QueryModifyCuPriceResponseBodyDataComponentPrices extends $dara.Mod
   originalAmount?: number;
   /**
    * @remarks
-   * The final price, which is the original price minus the discount.
+   * The final price, which is the original amount minus the discount amount.
    * 
    * @example
    * 7986
@@ -73,7 +73,7 @@ export class QueryModifyCuPriceResponseBodyDataDepreciateInfo extends $dara.Mode
   cheapRate?: number;
   /**
    * @remarks
-   * The total official website price after the price reduction.
+   * The total official price after the price reduction.
    * 
    * @example
    * 7986
@@ -89,7 +89,7 @@ export class QueryModifyCuPriceResponseBodyDataDepreciateInfo extends $dara.Mode
   isShow?: boolean;
   /**
    * @remarks
-   * The original total official website price.
+   * The original total official price.
    * 
    * @example
    * 7986
@@ -175,7 +175,7 @@ export class QueryModifyCuPriceResponseBodyDataOptionalPromotions extends $dara.
 export class QueryModifyCuPriceResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
+   * The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
    * 
    * Default value: 1.
    * 
@@ -241,9 +241,6 @@ export class QueryModifyCuPriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The price reduction ratio.
-   * 
-   * @example
-   * 0
    */
   depreciateInfo?: QueryModifyCuPriceResponseBodyDataDepreciateInfo;
   /**
@@ -261,7 +258,7 @@ export class QueryModifyCuPriceResponseBodyData extends $dara.Model {
   optionalPromotions?: QueryModifyCuPriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price, which is calculated by multiplying the list price by the billable usage.
+   * The original amount, which is calculated by multiplying the list price by the billable usage.
    * 
    * @example
    * 7986
@@ -274,7 +271,7 @@ export class QueryModifyCuPriceResponseBodyData extends $dara.Model {
   rules?: QueryModifyCuPriceResponseBodyDataRules[];
   /**
    * @remarks
-   * The discount price based on the official website discount.
+   * The discounted price based on the official discount.
    * 
    * @example
    * 7986
@@ -282,7 +279,7 @@ export class QueryModifyCuPriceResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * The official website discount price.
+   * The official discount price.
    * 
    * @example
    * 7986
@@ -395,7 +392,7 @@ export class QueryModifyCuPriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * True

@@ -13,7 +13,7 @@ export class CreateServiceLinkedRoleResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Indicates whether the role was successfully created.
+   * Indicates whether the role is created successfully.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class CreateServiceLinkedRoleResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200

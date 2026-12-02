@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifySpecTypePreCheckResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the number of CUs can be modified.
+   * Indicates whether the number of compute units (CUs) can be modified.
    * 
    * @example
    * false

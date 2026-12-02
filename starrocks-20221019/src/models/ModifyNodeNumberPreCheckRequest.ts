@@ -15,7 +15,7 @@ export class ModifyNodeNumberPreCheckRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The warehouse ID.
+   * The compute group ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ModifyNodeNumberPreCheckRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The number of nodes to which you want to change to.
+   * The target number of nodes.
    * 
    * This parameter is required.
    * 

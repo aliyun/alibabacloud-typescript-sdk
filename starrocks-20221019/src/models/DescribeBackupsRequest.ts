@@ -53,7 +53,7 @@ export class DescribeBackupsRequest extends $dara.Model {
   statuses?: string;
   /**
    * @remarks
-   * The end time of the backup task query. The time is a UNIX timestamp in seconds.
+   * The end time of the backup task query. The time is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1747728000
@@ -61,7 +61,7 @@ export class DescribeBackupsRequest extends $dara.Model {
   timePeriodEndTime?: number;
   /**
    * @remarks
-   * The start time of the backup task query. The time is a UNIX timestamp in seconds.
+   * The start time of the backup task query. The time is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1747708000

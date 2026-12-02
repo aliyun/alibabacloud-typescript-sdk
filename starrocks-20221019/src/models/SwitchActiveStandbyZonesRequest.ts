@@ -13,7 +13,7 @@ export class SwitchActiveStandbyZonesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the target zone.
+   * The target zone ID.
    * 
    * @example
    * cn-hangzhou-k

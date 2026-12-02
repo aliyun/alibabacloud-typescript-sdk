@@ -33,7 +33,7 @@ export class QueryModifyCuPriceRequest extends $dara.Model {
   promotionOptionNo?: string;
   /**
    * @remarks
-   * The target CU count.
+   * The target number of CUs.
    * 
    * This parameter is required.
    * 

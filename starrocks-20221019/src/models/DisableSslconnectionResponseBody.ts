@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableSSLConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The version number that you can upgrade to.
+   * The upgradable version number.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class DisableSSLConnectionResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class DisableSSLConnectionResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -45,7 +45,7 @@ export class DisableSSLConnectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

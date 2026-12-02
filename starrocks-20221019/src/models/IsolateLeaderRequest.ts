@@ -13,7 +13,7 @@ export class IsolateLeaderRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.
+   * Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.
    * 
    * @example
    * true

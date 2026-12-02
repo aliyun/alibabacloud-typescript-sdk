@@ -53,7 +53,15 @@ export class DescribeNodeGroupsRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number for a paged query. Default value: 1.
+   * Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.
+   * 
+   * @example
+   * true
+   */
+  includeStorageVolumeIds?: boolean;
+  /**
+   * @remarks
+   * The page number for paging. Default value: 1.
    * 
    * @example
    * 1
@@ -61,7 +69,7 @@ export class DescribeNodeGroupsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for a paged query. Default value: 10.
+   * The number of entries per page for paging. Default value: 10.
    * 
    * @example
    * 20
@@ -123,7 +131,7 @@ export class DescribeNodeGroupsRequest extends $dara.Model {
    * - UPGRADING: Upgrading.
    * - ENABLE_PUBLIC_NETWORK: Enabling public network access.
    * - DISABLE_PUBLIC_NETWORK: Disabling public network access.
-   * - SWITCH_AZ: Switching the zone.
+   * - SWITCH_AZ: Switching zones.
    * - DISABLE: Disabled.
    * - DELETING: Deleting.
    * - DELETED: Deleted.
@@ -140,6 +148,7 @@ export class DescribeNodeGroupsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      includeStorageVolumeIds: 'IncludeStorageVolumeIds',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
       componentType: 'componentType',
@@ -154,6 +163,7 @@ export class DescribeNodeGroupsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      includeStorageVolumeIds: 'boolean',
       pageNumber: 'number',
       pageSize: 'number',
       componentType: 'string',

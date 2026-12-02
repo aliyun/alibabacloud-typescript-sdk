@@ -13,10 +13,10 @@ export class ModifyUserPasswordRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The client\\"s new password.
+   * The new password for the client.
    * 
    * @example
-   * ***
+   * 12****
    */
   password?: string;
   static names(): { [key: string]: string } {

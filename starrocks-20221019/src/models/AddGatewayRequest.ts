@@ -13,7 +13,7 @@ export class AddGatewayRequest extends $dara.Model {
   feNodeNumber?: number;
   /**
    * @remarks
-   * The alias for the private gateway.
+   * The alias of the private gateway.
    * 
    * @example
    * eas_automation_test
@@ -21,7 +21,7 @@ export class AddGatewayRequest extends $dara.Model {
   gatewayName?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * c-b25e21e24388****

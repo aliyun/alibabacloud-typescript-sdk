@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class TogglePublicSlbRequest extends $dara.Model {
   /**
    * @remarks
-   * Is Internet-facing SLB enabled?
+   * Specifies whether to enable the Internet-facing SLB. Valid values:
    * 
-   * - Enable: true
+   * - true: Enabled.
    * 
-   * - Disable: false
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -17,7 +17,7 @@ export class TogglePublicSlbRequest extends $dara.Model {
   enablePublicSlb?: boolean;
   /**
    * @remarks
-   * Private gateway ID.
+   * The private gateway ID.
    * 
    * @example
    * gw-0002xci9buu68ongixvk
@@ -25,7 +25,7 @@ export class TogglePublicSlbRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * c-b25e21e24388****

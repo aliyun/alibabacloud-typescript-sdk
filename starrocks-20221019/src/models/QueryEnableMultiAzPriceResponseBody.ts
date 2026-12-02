@@ -13,7 +13,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataComponentPrices extends $dar
   componentName?: string;
   /**
    * @remarks
-   * The discount amount for the order.
+   * The discount amount of the order.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataComponentPrices extends $dar
   discountAmount?: number;
   /**
    * @remarks
-   * The original price of the order.
+   * The original amount of the order.
    * 
    * @example
    * 7641
@@ -65,7 +65,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataComponentPrices extends $dar
 export class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo extends $dara.Model {
   /**
    * @remarks
-   * The price reduction percentage.
+   * The price reduction ratio.
    * 
    * @example
    * 0
@@ -73,7 +73,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo extends $dara
   cheapRate?: number;
   /**
    * @remarks
-   * The total official price after the price reduction.
+   * The total price on the official website after the price reduction.
    * 
    * @example
    * 7641
@@ -81,7 +81,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo extends $dara
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to show the price reduction.
+   * Indicates whether to display the price reduction margin.
    * 
    * @example
    * true
@@ -89,7 +89,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo extends $dara
   isShow?: boolean;
   /**
    * @remarks
-   * The original total official price.
+   * The original total price on the official website.
    * 
    * @example
    * 7641
@@ -125,7 +125,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo extends $dara
 export class QueryEnableMultiAzPriceResponseBodyDataModuleInstance extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the billing module.
+   * The billing module identifier.
    * 
    * @example
    * multi-zone
@@ -141,7 +141,7 @@ export class QueryEnableMultiAzPriceResponseBodyDataModuleInstance extends $dara
   moduleName?: string;
   /**
    * @remarks
-   * The discounted price.
+   * The discount price.
    * 
    * @example
    * 7641
@@ -291,12 +291,9 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The currency. Valid values:
-   * 
-   * - CNY: Chinese Yuan.
-   * 
-   * - USD: U.S. dollar.
-   * 
-   * - JPY: Japanese Yen.
+   * - CNY: Chinese yuan.
+   * - USD: US dollar.
+   * - JPY: Japanese yen.
    * 
    * @example
    * CNY
@@ -304,15 +301,12 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The total official price after the price reduction.
-   * 
-   * @example
-   * 7641
+   * The total price on the official website after the price reduction.
    */
   depreciateInfo?: QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * The discount amount. This is the original amount minus the bill\\"s payable amount, which includes coupon deductions.
+   * The discount amount, which equals the original amount minus the payable amount on the bill, including the coupon deduction amount.
    * 
    * @example
    * 0
@@ -330,7 +324,7 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   optionalPromotions?: QueryEnableMultiAzPriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price. This is the list price multiplied by the usage.
+   * The original amount, which equals the list price multiplied by the billable usage.
    * 
    * @example
    * 7641
@@ -343,7 +337,7 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   rules?: QueryEnableMultiAzPriceResponseBodyDataRules[];
   /**
    * @remarks
-   * The discounted price based on the official discount.
+   * The discount price based on the official website discount.
    * 
    * @example
    * 7641
@@ -351,7 +345,7 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * The official discounted price.
+   * The standard price on the official website.
    * 
    * @example
    * 7641
@@ -359,7 +353,7 @@ export class QueryEnableMultiAzPriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * The amount.
+   * The trade amount.
    * 
    * @example
    * 7641
@@ -469,7 +463,7 @@ export class QueryEnableMultiAzPriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

@@ -13,10 +13,10 @@ export class RestartNodesResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Instance information.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -37,7 +37,7 @@ export class RestartNodesResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class RestartNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

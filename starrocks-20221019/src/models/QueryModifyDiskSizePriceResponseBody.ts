@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyDiskSizePriceResponseBodyDataComponentPrices extends $dara.Model {
   /**
    * @remarks
-   * The component name. Defaults to the component ID.
+   * The component name. The default value is the component ID.
    * 
    * @example
    * disk_size
@@ -81,10 +81,10 @@ export class QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo extends $dar
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to display the price reduction.
+   * Indicates whether the price reduction margin is displayed.
    * 
    * @example
-   * 0
+   * false
    */
   isShow?: boolean;
   /**
@@ -231,11 +231,8 @@ export class QueryModifyDiskSizePriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The currency. Valid values:
-   * 
    * - CNY: Chinese Yuan.
-   * 
    * - USD: US Dollar.
-   * 
    * - JPY: Japanese Yen.
    * 
    * @example
@@ -244,15 +241,12 @@ export class QueryModifyDiskSizePriceResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * Indicates whether to display the price reduction.
-   * 
-   * @example
-   * true
+   * Indicates whether the price reduction margin is displayed.
    */
   depreciateInfo?: QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * The discount amount. Discount amount = original amount - billable amount (including coupon deductions).
+   * The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
    * 
    * @example
    * 0
@@ -265,7 +259,7 @@ export class QueryModifyDiskSizePriceResponseBodyData extends $dara.Model {
   optionalPromotions?: QueryModifyDiskSizePriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price. Original amount = catalog price × billing usage.
+   * The original price, which equals the list price multiplied by the billable usage.
    * 
    * @example
    * 9872
@@ -278,7 +272,7 @@ export class QueryModifyDiskSizePriceResponseBodyData extends $dara.Model {
   rules?: QueryModifyDiskSizePriceResponseBodyDataRules[];
   /**
    * @remarks
-   * The discounted price based on the official website discount.
+   * The discounted price based on official website discounts.
    * 
    * @example
    * 9872
@@ -294,7 +288,7 @@ export class QueryModifyDiskSizePriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * The amount.
+   * The transaction amount.
    * 
    * @example
    * 9872
@@ -383,7 +377,7 @@ export class QueryModifyDiskSizePriceResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -399,7 +393,7 @@ export class QueryModifyDiskSizePriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

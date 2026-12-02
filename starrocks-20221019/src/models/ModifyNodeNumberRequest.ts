@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyNodeNumberRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:
-   * - true: Automatic payment.
-   * - false: No automatic payment.
+   * Specifies whether automatic payment is enabled for all products specified in the Products parameter.
+   * - true: Enables automatic payment.
+   * - false: Disables automatic payment.
    * 
    * @example
    * true
@@ -38,7 +38,7 @@ export class ModifyNodeNumberRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.
+   * The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.
    * 
    * @example
    * 1
@@ -64,7 +64,7 @@ export class ModifyNodeNumberRequest extends $dara.Model {
   target?: number;
   /**
    * @remarks
-   * The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.
+   * The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.
    * 
    * @example
    * 60

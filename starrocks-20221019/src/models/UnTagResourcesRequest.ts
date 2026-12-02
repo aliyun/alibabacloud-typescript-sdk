@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UnTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to remove all tags from the resources. This parameter is valid only when the TagKey parameter is left empty. The default value is false.
+   * Specifies whether to remove all tags. This parameter takes effect only when no tags are specified. Default value: false.
    * 
    * @example
    * true
@@ -23,7 +23,7 @@ export class UnTagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * A list of resource IDs. The list can contain up to 50 resource IDs.
+   * The list of resource IDs. You can specify up to 50 resource IDs.
    * 
    * This parameter is required.
    */
@@ -40,7 +40,7 @@ export class UnTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * A list of tag keys to remove. The list can contain up to 20 tag keys.
+   * The list of tag keys to be removed. You can specify up to 20 tag keys.
    */
   tagKey?: string[];
   static names(): { [key: string]: string } {

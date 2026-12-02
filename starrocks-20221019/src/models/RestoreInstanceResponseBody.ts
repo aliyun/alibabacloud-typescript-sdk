@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RestoreInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * c-b25e21e243889XXX
@@ -13,7 +13,7 @@ export class RestoreInstanceResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Order ID.
+   * The order ID.
    * 
    * @example
    * 241526000650XXX
@@ -53,12 +53,12 @@ export class RestoreInstanceResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Response data.
+   * The returned data.
    */
   data?: RestoreInstanceResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -66,7 +66,7 @@ export class RestoreInstanceResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * null
@@ -74,7 +74,7 @@ export class RestoreInstanceResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -82,7 +82,7 @@ export class RestoreInstanceResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX
@@ -90,7 +90,7 @@ export class RestoreInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

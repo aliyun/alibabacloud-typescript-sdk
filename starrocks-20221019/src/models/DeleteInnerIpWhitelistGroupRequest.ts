@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteInnerIpWhitelistGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * Internal network whitelist group name.
+   * The name of the internal network whitelist group.
    * 
    * This parameter is required.
    * 
    * @example
-   * test-g1
+   * t1
    */
   innerIpWhitelistGroupId?: string;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 

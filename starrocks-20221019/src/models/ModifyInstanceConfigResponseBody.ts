@@ -13,7 +13,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Instance information.
+   * The instance information.
    * 
    * @example
    * True
@@ -21,7 +21,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -29,7 +29,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [instance not exists].
@@ -37,7 +37,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * B1DBBA4E-6CD4-54F7-81E4-12C3425AB519
@@ -53,7 +53,7 @@ export class ModifyInstanceConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

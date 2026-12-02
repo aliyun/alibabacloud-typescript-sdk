@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableZonesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The official version.
+   * The official edition.
    */
   officialAvailableZones?: string[];
   /**
    * @remarks
-   * The trial version.
+   * The trial edition.
    */
   trialAvailableZones?: string[];
   static names(): { [key: string]: string } {
@@ -74,7 +74,7 @@ export class DescribeAvailableZonesResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -90,7 +90,7 @@ export class DescribeAvailableZonesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

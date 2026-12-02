@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRenewPriceResponseBodyDataDepreciateInfo extends $dara.Model {
   /**
    * @remarks
-   * Discount rate.
+   * The price reduction rate.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class QueryRenewPriceResponseBodyDataDepreciateInfo extends $dara.Model {
   cheapRate?: number;
   /**
    * @remarks
-   * Total official price after discount.
+   * The total official price after the price reduction.
    * 
    * @example
    * 9812
@@ -21,7 +21,7 @@ export class QueryRenewPriceResponseBodyDataDepreciateInfo extends $dara.Model {
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether the discount amount is displayed.
+   * Indicates whether the price reduction margin is displayed.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class QueryRenewPriceResponseBodyDataDepreciateInfo extends $dara.Model {
   isShow?: boolean;
   /**
    * @remarks
-   * Original total official price.
+   * The original total official price.
    * 
    * @example
    * 9812
@@ -65,7 +65,7 @@ export class QueryRenewPriceResponseBodyDataDepreciateInfo extends $dara.Model {
 export class QueryRenewPriceResponseBodyDataOptionalPromotions extends $dara.Model {
   /**
    * @remarks
-   * Coupon description.
+   * The coupon description.
    * 
    * @example
    * youhuiquan_desc
@@ -73,7 +73,7 @@ export class QueryRenewPriceResponseBodyDataOptionalPromotions extends $dara.Mod
   promotionDesc?: string;
   /**
    * @remarks
-   * Coupon name.
+   * The coupon name.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank
@@ -81,7 +81,7 @@ export class QueryRenewPriceResponseBodyDataOptionalPromotions extends $dara.Mod
   promotionName?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The coupon ID.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -115,7 +115,7 @@ export class QueryRenewPriceResponseBodyDataOptionalPromotions extends $dara.Mod
 export class QueryRenewPriceResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * Resource count.
+   * The resource count.
    * 
    * @example
    * 1
@@ -123,7 +123,7 @@ export class QueryRenewPriceResponseBodyDataRules extends $dara.Model {
   amount?: number;
   /**
    * @remarks
-   * Rule name.
+   * The rule name.
    * 
    * @example
    * rule_8syh2j121ns
@@ -131,7 +131,7 @@ export class QueryRenewPriceResponseBodyDataRules extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Rule ID.
+   * The rule ID.
    * 
    * @example
    * 8su2i3hsdf128
@@ -165,7 +165,7 @@ export class QueryRenewPriceResponseBodyDataRules extends $dara.Model {
 export class QueryRenewPriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Billing instance ID. For the default compute group (FE compute group and default BE compute group), this value is the instance ID. Otherwise, it is the compute group ID.
+   * The instance ID corresponding to the bill. For the default compute groups, including the FE compute group and the default BE compute group, the value of this field is the instance ID. Otherwise, the value is the compute group ID.
    * 
    * @example
    * c-96f3bc7f04b2****
@@ -173,7 +173,7 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   billingInstanceId?: string;
   /**
    * @remarks
-   * Currency.
+   * The currency.
    * 
    * @example
    * CNY
@@ -181,15 +181,12 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * Total official price after discount.
-   * 
-   * @example
-   * 9812
+   * The total official price after the price reduction.
    */
   depreciateInfo?: QueryRenewPriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * Discount amount = original amount − billable amount (including coupon discounts).
+   * The discount amount. The discount amount equals the original amount minus the payable amount, including coupon deductions.
    * 
    * @example
    * 0
@@ -197,12 +194,12 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   discountAmount?: number;
   /**
    * @remarks
-   * Coupon ID.
+   * The coupon IDs.
    */
   optionalPromotions?: QueryRenewPriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * Original amount = catalog price × usage.
+   * The original price. The original amount equals the list price × the billable usage.
    * 
    * @example
    * 9812
@@ -210,12 +207,12 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   originalAmount?: number;
   /**
    * @remarks
-   * Data structure of the response.
+   * The returned data structure.
    */
   rules?: QueryRenewPriceResponseBodyDataRules[];
   /**
    * @remarks
-   * Discounted price based on the official discount.
+   * The discounted price based on official website discounts.
    * 
    * @example
    * 9812
@@ -223,7 +220,7 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * Official discounted price.
+   * The official discount price.
    * 
    * @example
    * 9812
@@ -231,7 +228,7 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * Amount.
+   * The amount.
    * 
    * @example
    * 9812
@@ -288,12 +285,12 @@ export class QueryRenewPriceResponseBodyData extends $dara.Model {
 export class QueryRenewPriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Response data.
+   * The returned data.
    */
   data?: QueryRenewPriceResponseBodyData[];
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -301,7 +298,7 @@ export class QueryRenewPriceResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * null
@@ -309,7 +306,7 @@ export class QueryRenewPriceResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -317,7 +314,7 @@ export class QueryRenewPriceResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX
@@ -325,7 +322,7 @@ export class QueryRenewPriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

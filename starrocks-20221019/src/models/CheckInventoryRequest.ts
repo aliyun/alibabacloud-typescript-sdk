@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckInventoryRequest extends $dara.Model {
   /**
    * @remarks
-   * Cluster information.
+   * The cluster information.
    * 
    * @example
    * {
@@ -33,7 +33,7 @@ export class CheckInventoryRequest extends $dara.Model {
   clusterInfo?: string;
   /**
    * @remarks
-   * Zone.
+   * The zone.
    * 
    * @example
    * cn-hangzhou-h

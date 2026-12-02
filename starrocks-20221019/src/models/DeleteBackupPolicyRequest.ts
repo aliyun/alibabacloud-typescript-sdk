@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * c-0104730e9d*****
@@ -13,7 +13,7 @@ export class DeleteBackupPolicyRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Policy ID.
+   * The policy ID.
    * 
    * @example
    * bp-298ahiu289

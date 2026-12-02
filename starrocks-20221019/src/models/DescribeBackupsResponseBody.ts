@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The compute group type. Valid values:
+   * The type of the compute group. Valid values:
    * 
    * - FE
    * - BE
@@ -19,7 +19,7 @@ export class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups extends $
   componentType?: string;
   /**
    * @remarks
-   * The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
+   * The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.
    * 
    * @example
    * 4
@@ -35,7 +35,7 @@ export class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups extends $
   diskNumber?: string;
   /**
    * @remarks
-   * The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.
+   * The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
    * 
    * @example
    * null
@@ -53,11 +53,11 @@ export class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups extends $
    * @remarks
    * The specification type of the compute group. Valid values:
    * 
-   * - standard: standard edition
-   * - localSSD: local SSD
-   * - bigData: large-capacity storage
-   * - ramEnhanced: memory-enhanced instance family
-   * - networkEnhanced: network-enhanced
+   * - standard: Standard Edition.
+   * - localSSD: local SSD.
+   * - bigData: large-capacity storage.
+   * - ramEnhanced: memory-enhanced instance family.
+   * - networkEnhanced: network-enhanced.
    * 
    * @example
    * standard
@@ -200,8 +200,9 @@ export class DescribeBackupsResponseBodyDataInstanceSnapshot extends $dara.Model
   /**
    * @remarks
    * The running mode of the cluster. Valid values:
-   * - shared_nothing: integrated storage and computing
-   * - shared_data: disaggregated storage and computing
+   * 
+   * - shared_nothing: integrated storage and computing.
+   * - shared_data: decoupled storage and computing.
    * 
    * @example
    * shared_data
@@ -211,11 +212,11 @@ export class DescribeBackupsResponseBodyDataInstanceSnapshot extends $dara.Model
    * @remarks
    * The specification type of the compute group. Valid values:
    * 
-   * - standard: standard edition
-   * - localSSD: local SSD
-   * - bigData: large-capacity storage
-   * - ramEnhanced: memory-enhanced instance family
-   * - networkEnhanced: network-enhanced
+   * - standard: Standard Edition.
+   * - localSSD: local SSD.
+   * - bigData: large-capacity storage.
+   * - ramEnhanced: memory-enhanced instance family.
+   * - networkEnhanced: network-enhanced.
    * 
    * @example
    * standard
@@ -306,7 +307,7 @@ export class DescribeBackupsResponseBodyDataSubTasks extends $dara.Model {
   detail?: string;
   /**
    * @remarks
-   * The task end time. The time is a UNIX timestamp in seconds.
+   * The end time of the task. The time is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1747718190
@@ -330,7 +331,7 @@ export class DescribeBackupsResponseBodyDataSubTasks extends $dara.Model {
   snapshotName?: string;
   /**
    * @remarks
-   * The task start time. The time is a UNIX timestamp in seconds.
+   * The start time of the task. The time is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1747708190
@@ -338,7 +339,7 @@ export class DescribeBackupsResponseBodyDataSubTasks extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The backup task status.
+   * The status of the backup task.
    * 
    * @example
    * success
@@ -390,7 +391,7 @@ export class DescribeBackupsResponseBodyDataSubTasks extends $dara.Model {
 export class DescribeBackupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The end time of the current backup. The time is a UNIX timestamp in milliseconds.
+   * The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.
    * 
    * @example
    * 1742179028000
@@ -398,7 +399,7 @@ export class DescribeBackupsResponseBodyData extends $dara.Model {
   backupFinishedTime?: number;
   /**
    * @remarks
-   * The start time of the current backup. The time is a UNIX timestamp in milliseconds.
+   * The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.
    * 
    * @example
    * 1742179018000
@@ -416,8 +417,8 @@ export class DescribeBackupsResponseBodyData extends $dara.Model {
    * @remarks
    * The backup type. Valid values:
    * 
-   * - **0**: quick backup
-   * - **1**: consistent backup
+   * - **0**: quick backup.
+   * - **1**: consistent backup.
    * 
    * @example
    * FullBackup
@@ -433,7 +434,7 @@ export class DescribeBackupsResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.
+   * The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.
    * 
    * @example
    * 1742189008000
@@ -462,7 +463,7 @@ export class DescribeBackupsResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The cloud disk size. Unit: GiB.
+   * The size of the cloud disk, in GiB.
    * 
    * @example
    * 100
@@ -470,7 +471,7 @@ export class DescribeBackupsResponseBodyData extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The backup task status.
+   * The status of the backup task.
    * 
    * @example
    * RUNNING
@@ -578,7 +579,7 @@ export class DescribeBackupsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of query results.
+   * The total number of entries returned.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyChargeTypePriceRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal. This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`. The default value is false.
+   * Specifies whether to enable auto-renewal. This parameter is valid only when \`payType\` is set to \`PrePaid\`. The default value is false.
    * 
    * @example
    * True
@@ -21,7 +21,7 @@ export class QueryModifyChargeTypePriceRequest extends $dara.Model {
   billingInstanceIds?: string;
   /**
    * @remarks
-   * The subscription duration. This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`.
+   * The subscription duration. This parameter is valid only when \`payType\` is set to \`PrePaid\`.
    * 
    * @example
    * 2
@@ -43,7 +43,7 @@ export class QueryModifyChargeTypePriceRequest extends $dara.Model {
    * 
    * - Year
    * 
-   * This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`.
+   * This parameter is valid only when \`payType\` is set to \`PrePaid\`.
    * 
    * @example
    * Month

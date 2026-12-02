@@ -15,7 +15,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the destination resource group.
+   * The ID of the target resource group.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   newResourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the region where the cluster resides.
+   * The ID of the region where the cluster is located.
    * 
    * @example
    * cn-hangzhou
@@ -33,7 +33,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource type. Only instance is supported.
+   * The resource type. Currently, only instance is supported.
    * 
    * This parameter is required.
    * 

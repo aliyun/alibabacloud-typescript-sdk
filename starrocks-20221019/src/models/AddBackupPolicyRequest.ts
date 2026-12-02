@@ -38,12 +38,13 @@ export class AddBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the execution type of the time rule. Valid values:
-   * - DAILY: Repeats daily.
-   * - WEEKLY: Repeats weekly.
-   * - MONTHLY: Repeats monthly.
+   * - Daily: Repeats daily.
+   * - Weekly: Repeats weekly.
+   * - Monthly: Repeats monthly.
+   * - Once: Executes only once.
    * 
    * @example
-   * MONTHLY
+   * Monthly
    */
   recurrenceType?: string;
   /**

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyDiskNumberPriceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.
+   * 
+   * @example
+   * DATA
+   */
+  diskRole?: string;
+  /**
+   * @remarks
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +23,7 @@ export class QueryModifyDiskNumberPriceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the compute group.
+   * The compute group ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +33,7 @@ export class QueryModifyDiskNumberPriceRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The ID of the coupon.
+   * The coupon ID.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -38,11 +46,12 @@ export class QueryModifyDiskNumberPriceRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 500
+   * 16
    */
   target?: number;
   static names(): { [key: string]: string } {
     return {
+      diskRole: 'DiskRole',
       instanceId: 'InstanceId',
       nodeGroupId: 'NodeGroupId',
       promotionOptionNo: 'PromotionOptionNo',
@@ -52,6 +61,7 @@ export class QueryModifyDiskNumberPriceRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      diskRole: 'string',
       instanceId: 'string',
       nodeGroupId: 'string',
       promotionOptionNo: 'string',

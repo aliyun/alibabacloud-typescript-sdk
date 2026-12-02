@@ -21,7 +21,7 @@ export class RebootECSRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The reboot time for the instance.
+   * The restart time of the instance, specified as a UNIX timestamp in seconds.
    * 
    * @example
    * 1772076782

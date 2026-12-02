@@ -2,6 +2,36 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeInstancesResponseBodyDataStorageVolumes extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the storage volume.
+   * 
+   * @example
+   * builtin_storage_volume
+   */
+  name?: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'Name',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeInstancesResponseBodyDataTags extends $dara.Model {
   /**
    * @remarks
@@ -95,7 +125,7 @@ export class DescribeInstancesResponseBodyDataVSwitches extends $dara.Model {
 export class DescribeInstancesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The network access control list (ACL) ID.
+   * The network ACL ID.
    * 
    * @example
    * acl-bp1xc6b9vs013jjtp****
@@ -103,7 +133,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   aclId?: string;
   /**
    * @remarks
-   * The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
+   * The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
    * 
    * @example
    * af-498ae4af
@@ -111,7 +141,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   aiFunctionClusterId?: string;
   /**
    * @remarks
-   * The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
+   * The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
    * 
    * @example
    * fe-af-498ae4af-internal.starrocks.aliyuncs.com
@@ -129,9 +159,9 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
    * @remarks
    * The instance architecture. Valid values:
    * 
-   * - onEci: Deployed based on Elastic Container Instance (ECI).
-   * - onECS: Deployed based on Elastic Compute Service (ECS).
-   * - onBareMetal: Deployed based on bare metal resource pools.
+   * - onEci: Deployed on ECI.
+   * - onECS: Deployed on ECS.
+   * - onBareMetal: Deployed on bare metal resource pools.
    * 
    * @example
    * onECS
@@ -139,12 +169,16 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   architecture?: string;
   /**
    * @remarks
-   * The time when the cluster was created.
+   * The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
    * 
    * @example
    * 1733292921000
    */
   beginTime?: number;
+  /**
+   * @remarks
+   * Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.
+   */
   computeFree?: boolean;
   /**
    * @remarks
@@ -190,15 +224,15 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * The end-of-support date for the cluster version.
+   * The expiration date of the cluster version support. The date format is YYYY-MM-DD.
    * 
    * @example
-   * 2026-07
+   * 2026-07-30
    */
   eosDate?: string;
   /**
    * @remarks
-   * The expiration time of the cluster.
+   * The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
    * 
    * @example
    * 4889001600000
@@ -225,16 +259,16 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
    * The instance status. Valid values:
    * 
    * - not_init: Not initialized.
-   * - unpaid: Unpaid.
+   * - unpaid: Pending payment.
    * - paid: Paid.
    * - creating: Creating.
    * - creating_failed: Creation failed.
    * - created: Created.
    * - running: Running.
-   * - updating: Upgrading.
+   * - updating: Updating.
    * - agent_creating: Creating the agent.
    * - agent_scaling_up: Scaling up the agent.
-   * - modifying_config: Updating configurations.
+   * - modifying_config: Updating the configuration.
    * - scaling_out: Scaling out.
    * - restarting: Restarting.
    * - scaling_in: Scaling in.
@@ -246,8 +280,8 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
    * - convert_from_trial_to_official: Converting the edition.
    * - migration_cluster_to_serverless: Migrating the cluster.
    * - modifying_timezone: Modifying the time zone.
-   * - switch_az: Switching the primary and secondary zones.
-   * - enabling: Recovering.
+   * - switch_az: Switching between primary and secondary zones.
+   * - enabling: Resuming.
    * - disable: Unavailable.
    * - actively_disabled: Unavailable.
    * - deleting: Deleting.
@@ -261,7 +295,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.
+   * Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.
    * 
    * @example
    * true
@@ -376,7 +410,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   runMode?: string;
   /**
    * @remarks
-   * The running time of the cluster. Unit: seconds.
+   * The duration for which the cluster has been running. Unit: seconds.
    * 
    * @example
    * 3645445
@@ -384,7 +418,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   runningTime?: number;
   /**
    * @remarks
-   * Indicates whether the managed security group is used.
+   * Indicates whether it is a managed security group.
    * 
    * @example
    * true
@@ -400,12 +434,17 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   sgId?: string;
   /**
    * @remarks
+   * The list of storage volumes.
+   */
+  storageVolumes?: DescribeInstancesResponseBodyDataStorageVolumes[];
+  /**
+   * @remarks
    * The tags bound to the instance.
    */
   tags?: DescribeInstancesResponseBodyDataTags[];
   /**
    * @remarks
-   * The vSwitches.
+   * The list of vSwitches.
    */
   vSwitches?: DescribeInstancesResponseBodyDataVSwitches[];
   /**
@@ -466,6 +505,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
       runningTime: 'RunningTime',
       securityGroupManaged: 'SecurityGroupManaged',
       sgId: 'SgId',
+      storageVolumes: 'StorageVolumes',
       tags: 'Tags',
       vSwitches: 'VSwitches',
       version: 'Version',
@@ -508,6 +548,7 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
       runningTime: 'number',
       securityGroupManaged: 'boolean',
       sgId: 'string',
+      storageVolumes: { 'type': 'array', 'itemType': DescribeInstancesResponseBodyDataStorageVolumes },
       tags: { 'type': 'array', 'itemType': DescribeInstancesResponseBodyDataTags },
       vSwitches: { 'type': 'array', 'itemType': DescribeInstancesResponseBodyDataVSwitches },
       version: 'string',
@@ -517,6 +558,9 @@ export class DescribeInstancesResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.storageVolumes)) {
+      $dara.Model.validateArray(this.storageVolumes);
+    }
     if(Array.isArray(this.tags)) {
       $dara.Model.validateArray(this.tags);
     }

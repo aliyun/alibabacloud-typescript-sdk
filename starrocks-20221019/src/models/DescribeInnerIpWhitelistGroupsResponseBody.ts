@@ -61,7 +61,7 @@ export class DescribeInnerIpWhitelistGroupsResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -77,7 +77,7 @@ export class DescribeInnerIpWhitelistGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false
@@ -85,7 +85,7 @@ export class DescribeInnerIpWhitelistGroupsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * List of devices.
+   * The list of devices.
    */
   data?: DescribeInnerIpWhitelistGroupsResponseBodyData[];
   static names(): { [key: string]: string } {

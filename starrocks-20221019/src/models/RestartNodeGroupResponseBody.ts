@@ -13,10 +13,10 @@ export class RestartNodeGroupResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The order ID.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -37,7 +37,7 @@ export class RestartNodeGroupResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class RestartNodeGroupResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -53,7 +53,7 @@ export class RestartNodeGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

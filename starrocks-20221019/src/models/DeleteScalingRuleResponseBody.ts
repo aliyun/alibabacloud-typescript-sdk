@@ -13,10 +13,10 @@ export class DeleteScalingRuleResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The upgradable version number.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -45,7 +45,7 @@ export class DeleteScalingRuleResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX

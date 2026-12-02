@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class TogglePublicSlbResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Returned data.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -21,7 +21,7 @@ export class TogglePublicSlbResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [instance not exists].
@@ -29,7 +29,7 @@ export class TogglePublicSlbResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class TogglePublicSlbResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -45,7 +45,7 @@ export class TogglePublicSlbResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Is the request successful?
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

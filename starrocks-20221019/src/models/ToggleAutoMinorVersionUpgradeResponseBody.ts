@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ToggleAutoMinorVersionUpgradeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details of the permission check failure.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -13,10 +13,10 @@ export class ToggleAutoMinorVersionUpgradeResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The returned data.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -37,7 +37,7 @@ export class ToggleAutoMinorVersionUpgradeResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class ToggleAutoMinorVersionUpgradeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

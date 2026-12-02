@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRenewPriceRequest extends $dara.Model {
   /**
    * @remarks
-   * List of billing instance IDs to renew. Separate multiple IDs with commas.
+   * The list of billing instance IDs to be renewed. Separate multiple billing instance IDs with commas.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class QueryRenewPriceRequest extends $dara.Model {
   billingInstanceIds?: string;
   /**
    * @remarks
-   * Renewal period.
+   * The renewal period.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class QueryRenewPriceRequest extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class QueryRenewPriceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Renewal unit.
+   * The renewal unit.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class QueryRenewPriceRequest extends $dara.Model {
   pricingCycle?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The coupon ID.
    * 
    * @example
    * youhuiquan_12378dfj6

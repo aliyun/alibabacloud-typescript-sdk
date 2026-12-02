@@ -21,7 +21,7 @@ export class ResourceSpec extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \\"Local SSD / Large-capacity Storage\\"
+   * Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \"Local SSD / Large-capacity Storage\"
    * 
    * @example
    * local_ssd_4_4xlarge

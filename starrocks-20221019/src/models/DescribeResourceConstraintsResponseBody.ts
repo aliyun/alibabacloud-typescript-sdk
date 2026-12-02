@@ -964,11 +964,17 @@ export class DescribeResourceConstraintsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The EED types supported by the zone.
+   * 
+   * @example
+   * {"cn-beijing-h":["eed_standard"]}
    */
   zoneSupportedEedTypes?: { [key: string]: string[] };
   /**
    * @remarks
    * The types supported by the zone.
+   * 
+   * @example
+   * {"cn-beijing-g":["standard"]}
    */
   zoneSupportedSpecTypes?: { [key: string]: string[] };
   /**
@@ -979,6 +985,9 @@ export class DescribeResourceConstraintsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The compaction service configurations supported by each zone.
+   * 
+   * @example
+   * {"cn-zhangjiakou":[{"zoneId":"cn-zhangjiakou-b","resourceLevel":"MEDIUM","recommended":true}]}
    */
   zoneSupportCompactionService?: { [key: string]: DataZoneSupportCompactionServiceValue[] };
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInstanceV1RequestAgentNodeGroup extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
    * 
    * @example
    * 2
@@ -35,7 +35,7 @@ export class CreateInstanceV1RequestAgentNodeGroup extends $dara.Model {
 export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic billing unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.
    * 
    * @example
    * 8
@@ -43,7 +43,7 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The number of disks.
+   * The number of cloud disks.
    * 
    * @example
    * 1
@@ -54,12 +54,20 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * The local SSD instance type of the node group. This parameter is valid only when the instance is based on ECS and SpecType is set to localSSD or bigData.
+   * The local SSD instance type of the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
    * 
    * @example
    * local_ssd_4_4xlarge
    */
   localStorageInstanceType?: string;
+  /**
+   * @remarks
+   * The name of the compute group. The name of the first compute group is fixed as default_warehouse and can be omitted. Other compute groups must have unique names.
+   * 
+   * @example
+   * analytics
+   */
+  nodeGroupName?: string;
   /**
    * @remarks
    * The number of nodes.
@@ -70,11 +78,11 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
   residentNodeNumber?: number;
   /**
    * @remarks
-   * The instance family category of the compute group. Valid values:
+   * The specification type of the compute group. Valid values:
    * 
    * - standard: Standard.
    * - localSSD: Local SSD.
-   * - bigData: Large storage.
+   * - bigData: Large-capacity storage.
    * - ramEnhanced: Memory-enhanced instance family.
    * - networkEnhanced: Network-enhanced.
    * 
@@ -105,6 +113,38 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
   storageSize?: number;
   /**
    * @remarks
+   * The number of write-ahead log disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+   * 
+   * @example
+   * 1
+   */
+  walDiskNumber?: number;
+  /**
+   * @remarks
+   * The ESSD performance level of the write-ahead log disks in a dual-disk KV compute group.
+   * 
+   * @example
+   * PL1
+   */
+  walStoragePerformanceLevel?: string;
+  /**
+   * @remarks
+   * The capacity of a single write-ahead log disk in a dual-disk KV compute group. Unit: GiB.
+   * 
+   * @example
+   * 50
+   */
+  walStorageSize?: number;
+  /**
+   * @remarks
+   * The type of the initial compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE. Default value: GENERAL.
+   * 
+   * @example
+   * GENERAL
+   */
+  warehouseType?: string;
+  /**
+   * @remarks
    * The zone ID.
    * 
    * @example
@@ -116,10 +156,15 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
       cu: 'cu',
       diskNumber: 'diskNumber',
       localStorageInstanceType: 'localStorageInstanceType',
+      nodeGroupName: 'nodeGroupName',
       residentNodeNumber: 'residentNodeNumber',
       specType: 'specType',
       storagePerformanceLevel: 'storagePerformanceLevel',
       storageSize: 'storageSize',
+      walDiskNumber: 'walDiskNumber',
+      walStoragePerformanceLevel: 'walStoragePerformanceLevel',
+      walStorageSize: 'walStorageSize',
+      warehouseType: 'warehouseType',
       zoneId: 'zoneId',
     };
   }
@@ -129,10 +174,15 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
       cu: 'number',
       diskNumber: 'number',
       localStorageInstanceType: 'string',
+      nodeGroupName: 'string',
       residentNodeNumber: 'number',
       specType: 'string',
       storagePerformanceLevel: 'string',
       storageSize: 'number',
+      walDiskNumber: 'number',
+      walStoragePerformanceLevel: 'string',
+      walStorageSize: 'number',
+      warehouseType: 'string',
       zoneId: 'string',
     };
   }
@@ -149,7 +199,7 @@ export class CreateInstanceV1RequestBackendNodeGroups extends $dara.Model {
 export class CreateInstanceV1RequestFrontendNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
    * 
    * @example
    * 8
@@ -157,7 +207,7 @@ export class CreateInstanceV1RequestFrontendNodeGroups extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The number of disks.
+   * The number of cloud disks.
    * 
    * @example
    * 1
@@ -189,7 +239,7 @@ export class CreateInstanceV1RequestFrontendNodeGroups extends $dara.Model {
   specType?: string;
   /**
    * @remarks
-   * The performance level (PL) of the cloud disk. Only pl1 is supported, where a single disk delivers up to 50,000 random read/write IOPS.
+   * The performance level (PL) of the cloud disk. Only pl1 is supported. A single disk delivers up to 50,000 random read/write IOPS.
    * 
    * @example
    * pl1
@@ -249,7 +299,7 @@ export class CreateInstanceV1RequestFrontendNodeGroups extends $dara.Model {
 export class CreateInstanceV1RequestObserverNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
    * 
    * @example
    * 8
@@ -257,7 +307,7 @@ export class CreateInstanceV1RequestObserverNodeGroups extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * The number of disks.
+   * The number of cloud disks.
    * 
    * @example
    * 1
@@ -265,7 +315,7 @@ export class CreateInstanceV1RequestObserverNodeGroups extends $dara.Model {
   diskNumber?: number;
   /**
    * @remarks
-   * The instance specification for local SSDs. You do not need to specify this parameter for the Observer compute group.
+   * The instance type of the local SSD. You do not need to specify this parameter for the Observer compute group.
    * 
    * @example
    * null
@@ -431,7 +481,7 @@ export class CreateInstanceV1RequestVSwitches extends $dara.Model {
 export class CreateInstanceV1Request extends $dara.Model {
   /**
    * @remarks
-   * The password of the instance administrator.
+   * The administrator password of the instance.
    * 
    * This parameter is required.
    * 
@@ -447,8 +497,8 @@ export class CreateInstanceV1Request extends $dara.Model {
   /**
    * @remarks
    * Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
-   * - true: Enables automatic payment.
-   * - false: Disables automatic payment.
+   * - true: Automatic payment.
+   * - false: No automatic payment.
    * 
    * @example
    * false
@@ -456,7 +506,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal. This parameter takes effect only when PayType is set to PrePaid. Default value: false.
+   * Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
    * 
    * @example
    * true
@@ -464,12 +514,12 @@ export class CreateInstanceV1Request extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The information about the BE or CN compute groups.
+   * The BE or CN compute group information.
    */
   backendNodeGroups?: CreateInstanceV1RequestBackendNodeGroups[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can generate the token on your client, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -485,7 +535,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   dlfCatalogName?: string;
   /**
    * @remarks
-   * The type of the DLF catalog, such as paimon or iceberg.
+   * The type of the DLF catalog. Valid values: paimon and iceberg.
    * 
    * @example
    * paimon
@@ -493,7 +543,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   dlfCatalogType?: string;
   /**
    * @remarks
-   * The subscription duration. This parameter takes effect only when PayType is set to PrePaid.
+   * The subscription duration. This parameter is valid only when PayType is set to PrePaid.
    * 
    * @example
    * 1
@@ -519,7 +569,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * The information about the FE node groups.
+   * The FE node group information.
    */
   frontendNodeGroups?: CreateInstanceV1RequestFrontendNodeGroups[];
   /**
@@ -527,7 +577,7 @@ export class CreateInstanceV1Request extends $dara.Model {
    * The gateway type. Generally, the value is Slb or Privatezone.
    * 
    * @example
-   * Traditional\\"\\"
+   * Traditional\"\"
    */
   gatewayType?: string;
   /**
@@ -585,7 +635,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * The billing method of the instance. Valid values:
+   * The billing method. Valid values:
    * <ol>
    * <li>prePaid: subscription.</li>
    * <li>postPaid: pay-as-you-go.</li>
@@ -604,7 +654,7 @@ export class CreateInstanceV1Request extends $dara.Model {
    * <li>Month</li>
    * <li>Year</li>
    * </ul>
-   * This parameter takes effect only when PayType is set to PrePaid.
+   * This parameter is valid only when PayType is set to PrePaid.
    * 
    * @example
    * Month
@@ -612,7 +662,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   pricingCycle?: string;
   /**
    * @remarks
-   * The RAM authentication type. A value of RS indicates a Resource Access Management (RAM) user, and a value of RR indicates a RAM role.
+   * The RAM authentication type. Valid values: RS for Resource Access Management (RAM) user and RR for RAM role.
    * 
    * @example
    * RR
@@ -668,7 +718,7 @@ export class CreateInstanceV1Request extends $dara.Model {
   runMode?: string;
   /**
    * @remarks
-   * The tags of the instance.
+   * The instance tags.
    */
   tags?: CreateInstanceV1RequestTags[];
   /**

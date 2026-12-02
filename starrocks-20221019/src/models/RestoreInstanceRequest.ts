@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RestoreInstanceRequestTags extends $dara.Model {
   /**
    * @remarks
-   * Tag key.
+   * The tag key.
    * 
    * @example
    * dukang-chengdu-sgueg
@@ -13,10 +13,10 @@ export class RestoreInstanceRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * Tag value.
+   * The tag value.
    * 
    * @example
-   * {\\"reasons\\": [], \\"patterns\\": [], \\"aggregates\\": [], \\"event_statistic\\": {\\"statistic\\": {}}}
+   * {\"reasons\": [], \"patterns\": [], \"aggregates\": [], \"event_statistic\": {\"statistic\": {}}}
    */
   value?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class RestoreInstanceRequestTags extends $dara.Model {
 export class RestoreInstanceRequestVSwitches extends $dara.Model {
   /**
    * @remarks
-   * VSwitch ID.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-bp19mlh98tm9teyyd****
@@ -53,7 +53,7 @@ export class RestoreInstanceRequestVSwitches extends $dara.Model {
   vswId?: string;
   /**
    * @remarks
-   * Zone ID of the VSwitch.
+   * The zone ID of the vSwitch.
    * 
    * @example
    * cn-hangzhou-i
@@ -85,7 +85,7 @@ export class RestoreInstanceRequestVSwitches extends $dara.Model {
 export class RestoreInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * Cluster administrator password.
+   * The cluster administrator password.
    * 
    * @example
    * password_example
@@ -93,7 +93,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   adminPassword?: string;
   /**
    * @remarks
-   * Enable auto-renewal. This parameter applies only when PayType is prePaid. Default: false.
+   * Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
    * 
    * @example
    * true
@@ -101,7 +101,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * Backup job ID.
+   * The backup task ID.
    * 
    * @example
    * bk-adskj23hd9s
@@ -109,7 +109,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   backupTaskId?: string;
   /**
    * @remarks
-   * Subscription duration. This parameter applies only when PayType is prePaid.
+   * The subscription duration. This parameter is valid only when PayType is set to PrePaid.
    * 
    * @example
    * 1
@@ -117,7 +117,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * Instance name.
+   * The instance name.
    * 
    * @example
    * c1
@@ -125,9 +125,9 @@ export class RestoreInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * Payment type:
-   * prePaid for subscription
-   * postPaid for pay-as-you-go
+   * The billing method. Valid values:
+   * - prePaid: subscription.
+   * - postPaid: pay-as-you-go.
    * 
    * @example
    * prePaid
@@ -135,9 +135,9 @@ export class RestoreInstanceRequest extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * Billing cycle unit. This parameter applies only when PayType is prePaid.
-   * Month for monthly billing
-   * Year for yearly billing
+   * The unit of the billing cycle. This parameter is valid only when PayType is set to PrePaid. Valid values:
+   * - Month: month.
+   * - Year: year.
    * 
    * @example
    * Month
@@ -145,7 +145,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   pricingCycle?: string;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -153,7 +153,7 @@ export class RestoreInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Resource group ID.
+   * The resource group ID.
    * 
    * @example
    * rg-aekzllkih7jqxxx
@@ -161,17 +161,17 @@ export class RestoreInstanceRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Tag struct.
+   * The tag struct.
    */
   tags?: RestoreInstanceRequestTags[];
   /**
    * @remarks
-   * VSwitch and zone information.
+   * The vSwitch and zone information.
    */
   vSwitches?: RestoreInstanceRequestVSwitches[];
   /**
    * @remarks
-   * VPC ID.
+   * vpc ID
    * 
    * @example
    * vpc-bp1fll2mci6d7pw8m****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteScalingRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * c-b25e21e24388****
@@ -13,7 +13,7 @@ export class DeleteScalingRuleRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the compute group.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DeleteScalingRuleRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The ID of the scaling rule to be deleted.
+   * The ID of the scaling rule that you want to delete.
    * 
    * This parameter is required.
    * 

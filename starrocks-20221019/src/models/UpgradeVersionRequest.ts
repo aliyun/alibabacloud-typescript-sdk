@@ -10,7 +10,7 @@ export class UpgradeVersionRequest extends $dara.Model {
   fastMode?: boolean;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * This parameter is required.
    * 
@@ -20,11 +20,9 @@ export class UpgradeVersionRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether this upgrade is a minor version upgrade. Default value: true.
-   * 
-   * Valid values:
-   * - true: minor version upgrade.
-   * - false: major engine version upgrade.
+   * Specifies whether the upgrade is a minor version upgrade. Default value: true. Valid values:
+   * - true: minor version upgrade
+   * - false: major engine version upgrade
    * 
    * @example
    * true

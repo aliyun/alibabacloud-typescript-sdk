@@ -2,10 +2,70 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the data storage volume in the volume set.
+   * 
+   * @example
+   * example_data_volume
+   */
+  dataVolume?: string;
+  /**
+   * @remarks
+   * The ID of the reserved volume set.
+   * 
+   * @example
+   * example-volume-set
+   */
+  setId?: string;
+  /**
+   * @remarks
+   * The name of the write-ahead log storage volume in the volume set.
+   * 
+   * @example
+   * example_wal_volume
+   */
+  walVolume?: string;
+  /**
+   * @remarks
+   * The name of the compute group associated with the volume set.
+   * 
+   * @example
+   * analytics
+   */
+  warehouseName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      dataVolume: 'dataVolume',
+      setId: 'setId',
+      walVolume: 'walVolume',
+      warehouseName: 'warehouseName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      dataVolume: 'string',
+      setId: 'string',
+      walVolume: 'string',
+      warehouseName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the restart process can be controlled from the console.
+   * Specifies whether controlling the restart process from the console is supported.
    * 
    * @example
    * true
@@ -13,7 +73,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   consoleControlRestart?: boolean;
   /**
    * @remarks
-   * Indicates whether materialized view management is supported.
+   * Specifies whether managing materialized views is supported.
    * 
    * @example
    * true
@@ -21,7 +81,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   enableManageMv?: boolean;
   /**
    * @remarks
-   * Indicates whether fully managed security groups are supported.
+   * Specifies whether fully managed security groups are supported.
    * 
    * @example
    * true
@@ -29,7 +89,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   fullManagedSecurityGroup?: boolean;
   /**
    * @remarks
-   * Indicates whether mounting DLF meta tokens is supported.
+   * Specifies whether mounting DLF meta tokens is supported.
    * 
    * @example
    * true
@@ -51,10 +111,14 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
    * true
    */
   supportBackup?: boolean;
+  /**
+   * @remarks
+   * Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.
+   */
   supportConvertComputeFreeToPostPaid?: boolean;
   /**
    * @remarks
-   * Indicates whether agent creation is supported.
+   * Specifies whether creating agents is supported.
    * 
    * @example
    * true
@@ -62,7 +126,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportCreateAgent?: boolean;
   /**
    * @remarks
-   * Indicates whether compute groups of non-standard specifications can be created.
+   * Specifies whether creating compute groups of instance types other than standard is supported.
    * 
    * @example
    * true
@@ -70,7 +134,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportCreateNonStandardNodeGroup?: boolean;
   /**
    * @remarks
-   * Indicates whether elastic ephemeral disks are supported.
+   * Specifies whether elastic ephemeral disks are supported.
    * 
    * @example
    * true
@@ -78,7 +142,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportEed?: boolean;
   /**
    * @remarks
-   * Indicates whether AI functions are supported.
+   * Specifies whether AI functions are supported.
    * 
    * @example
    * true
@@ -86,7 +150,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportEnableAi?: boolean;
   /**
    * @remarks
-   * Indicates whether SSL can be enabled.
+   * Specifies whether enabling SSL is supported.
    * 
    * @example
    * true
@@ -94,7 +158,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportEnableSSL?: boolean;
   /**
    * @remarks
-   * Indicates whether fast restart is supported during configuration changes.
+   * Specifies whether fast restart is supported during configuration changes.
    * 
    * @example
    * true
@@ -102,7 +166,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportFastModeModifyConfig?: boolean;
   /**
    * @remarks
-   * Indicates whether resources can be modified by using fast restart.
+   * Specifies whether modifying resources by using fast restart is supported.
    * 
    * @example
    * true
@@ -110,7 +174,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportFastModeModifyResource?: boolean;
   /**
    * @remarks
-   * Indicates whether fast restart is supported.
+   * Specifies whether fast restart is supported.
    * 
    * @example
    * true
@@ -118,7 +182,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportFastRestart?: boolean;
   /**
    * @remarks
-   * Indicates whether FE gateways are supported.
+   * Specifies whether FE gateways are supported.
    * 
    * @example
    * true
@@ -126,7 +190,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportFeGateway?: boolean;
   /**
    * @remarks
-   * Indicates whether custom domain names are supported.
+   * Specifies whether custom domain names are supported.
    * 
    * @example
    * true
@@ -134,7 +198,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportHostAlias?: boolean;
   /**
    * @remarks
-   * Indicates whether the time zone can be modified.
+   * Specifies whether modifying the time zone is supported.
    * 
    * @example
    * true
@@ -142,7 +206,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportModifyTimezone?: boolean;
   /**
    * @remarks
-   * Indicates whether multi-zone deployment of Observers is supported.
+   * Specifies whether deploying Observers across multiple zones is supported.
    * 
    * @example
    * true
@@ -150,7 +214,7 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportMultiAZ?: boolean;
   /**
    * @remarks
-   * Indicates whether compute nodes are used.
+   * Specifies whether using compute nodes is supported.
    * 
    * @example
    * true
@@ -158,12 +222,33 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   useComputeNode?: boolean;
   /**
    * @remarks
-   * Specifies whether the compaction service is supported.
+   * The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.
+   * 
+   * @example
+   * UNSUPPORTED_VERSION
+   */
+  kvComputeGroupUnavailableReason?: string;
+  /**
+   * @remarks
+   * The list of reserved managed KV volume sets. This list is not returned in the current version.
+   */
+  managedKvVolumeSets?: GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets[];
+  /**
+   * @remarks
+   * The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.
+   * 
+   * @example
+   * UNSUPPORTED_VERSION
+   */
+  multimodalComputeGroupUnavailableReason?: string;
+  /**
+   * @remarks
+   * Specifies whether Compaction Service is supported.
    */
   supportCompactionService?: boolean;
   /**
    * @remarks
-   * Specifies whether the compaction service whitelist feature is supported.
+   * Specifies whether the Compaction Service whitelist feature is supported.
    * 
    * @example
    * true
@@ -171,9 +256,38 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
   supportCompactionServiceWhiteList?: boolean;
   /**
    * @remarks
-   * Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.
+   * Specifies whether the current instance supports creating KV compute groups.
+   * 
+   * @example
+   * false
+   */
+  supportKvComputeGroup?: boolean;
+  /**
+   * @remarks
+   * Specifies whether load-based auto scaling rules are supported.
    */
   supportLoadBasedAutoScaling?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the current instance supports creating multimodal compute groups.
+   * 
+   * @example
+   * false
+   */
+  supportMultimodalComputeGroup?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.
+   * 
+   * @example
+   * true
+   */
+  supportSplitKvDisks?: boolean;
+  /**
+   * @remarks
+   * The types of compute groups that can be created in the current DPI engine version.
+   */
+  supportedWarehouseTypes?: string[];
   static names(): { [key: string]: string } {
     return {
       consoleControlRestart: 'ConsoleControlRestart',
@@ -196,9 +310,16 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
       supportModifyTimezone: 'SupportModifyTimezone',
       supportMultiAZ: 'SupportMultiAZ',
       useComputeNode: 'UseComputeNode',
+      kvComputeGroupUnavailableReason: 'kvComputeGroupUnavailableReason',
+      managedKvVolumeSets: 'managedKvVolumeSets',
+      multimodalComputeGroupUnavailableReason: 'multimodalComputeGroupUnavailableReason',
       supportCompactionService: 'supportCompactionService',
       supportCompactionServiceWhiteList: 'supportCompactionServiceWhiteList',
+      supportKvComputeGroup: 'supportKvComputeGroup',
       supportLoadBasedAutoScaling: 'supportLoadBasedAutoScaling',
+      supportMultimodalComputeGroup: 'supportMultimodalComputeGroup',
+      supportSplitKvDisks: 'supportSplitKvDisks',
+      supportedWarehouseTypes: 'supportedWarehouseTypes',
     };
   }
 
@@ -224,15 +345,28 @@ export class GetInstanceFeatureGateResponseBodyData extends $dara.Model {
       supportModifyTimezone: 'boolean',
       supportMultiAZ: 'boolean',
       useComputeNode: 'boolean',
+      kvComputeGroupUnavailableReason: 'string',
+      managedKvVolumeSets: { 'type': 'array', 'itemType': GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets },
+      multimodalComputeGroupUnavailableReason: 'string',
       supportCompactionService: 'boolean',
       supportCompactionServiceWhiteList: 'boolean',
+      supportKvComputeGroup: 'boolean',
       supportLoadBasedAutoScaling: 'boolean',
+      supportMultimodalComputeGroup: 'boolean',
+      supportSplitKvDisks: 'boolean',
+      supportedWarehouseTypes: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
   validate() {
     if(Array.isArray(this.supportAddConfigTypes)) {
       $dara.Model.validateArray(this.supportAddConfigTypes);
+    }
+    if(Array.isArray(this.managedKvVolumeSets)) {
+      $dara.Model.validateArray(this.managedKvVolumeSets);
+    }
+    if(Array.isArray(this.supportedWarehouseTypes)) {
+      $dara.Model.validateArray(this.supportedWarehouseTypes);
     }
     super.validate();
   }

@@ -23,7 +23,7 @@ export class UpdatePublicNetworkStatusRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the compute group.
+   * The compute group ID.
    * 
    * @example
    * ng-3d5ce6454354****

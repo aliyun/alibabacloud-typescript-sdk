@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteGatewayResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -45,7 +45,7 @@ export class DeleteGatewayResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

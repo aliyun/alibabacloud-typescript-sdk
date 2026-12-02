@@ -13,7 +13,7 @@ export class QueryModifyNodeNumberPriceResponseBodyDataComponentPrices extends $
   componentName?: string;
   /**
    * @remarks
-   * The discount.
+   * The discount amount.
    * 
    * @example
    * 0
@@ -73,7 +73,7 @@ export class QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo extends $d
   cheapRate?: number;
   /**
    * @remarks
-   * The total price on the official website after the price reduction.
+   * The total official website price after the price reduction.
    * 
    * @example
    * 26710
@@ -81,7 +81,7 @@ export class QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo extends $d
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to display the price reduction range.
+   * Indicates whether to display the price reduction margin.
    * 
    * @example
    * true
@@ -89,7 +89,7 @@ export class QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo extends $d
   isShow?: boolean;
   /**
    * @remarks
-   * The original total price on the official website.
+   * The original total official website price.
    * 
    * @example
    * 26710
@@ -175,7 +175,7 @@ export class QueryModifyNodeNumberPriceResponseBodyDataOptionalPromotions extend
 export class QueryModifyNodeNumberPriceResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * The price for purchasing a batch of Elastic Compute Service (ECS) instances with a specific configuration. Valid values: 1 to 1000.
+   * Queries the price for purchasing Elastic Computing Service servers of a specific configuration in bulk. Valid values: 1 to 1000.
    * 
    * Default value: 1.
    * 
@@ -233,12 +233,9 @@ export class QueryModifyNodeNumberPriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The currency. Valid values:
-   * 
-   * - CNY: Chinese Yuan.
-   * 
-   * - USD: US Dollar.
-   * 
-   * - JPY: Japanese Yen.
+   * - CNY: Chinese yuan
+   * - USD: US dollar
+   * - JPY: Japanese yen
    * 
    * @example
    * CNY
@@ -247,14 +244,11 @@ export class QueryModifyNodeNumberPriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The price reduction ratio.
-   * 
-   * @example
-   * 0
    */
   depreciateInfo?: QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * The discount amount is the difference between the original amount and the amount payable. The amount payable is the final cost after any coupon deductions.
+   * The discount amount, which is equal to the original price minus the payable amount on the bill (including the coupon deduction amount).
    * 
    * @example
    * 0
@@ -267,7 +261,7 @@ export class QueryModifyNodeNumberPriceResponseBodyData extends $dara.Model {
   optionalPromotions?: QueryModifyNodeNumberPriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price. This is calculated as: List Price × Billable Usage.
+   * The original price, which is equal to the list price multiplied by the billable usage.
    * 
    * @example
    * 26710
@@ -288,7 +282,7 @@ export class QueryModifyNodeNumberPriceResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * The official website discount price.
+   * The official discount price.
    * 
    * @example
    * 26710
@@ -296,7 +290,7 @@ export class QueryModifyNodeNumberPriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * The payable amount.
+   * The transaction amount.
    * 
    * @example
    * 26710
@@ -401,7 +395,7 @@ export class QueryModifyNodeNumberPriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

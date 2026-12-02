@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QueryUnpaidOrderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned order ID.
    * 
    * @example
-   * true
+   * 4125345****
    */
   data?: number;
   /**
@@ -45,7 +45,7 @@ export class QueryUnpaidOrderResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

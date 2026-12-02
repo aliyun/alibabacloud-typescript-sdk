@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyDiskTypePriceRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class QueryModifyDiskTypePriceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Compute group ID.
+   * The compute group ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class QueryModifyDiskTypePriceRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The coupon ID.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -33,7 +33,7 @@ export class QueryModifyDiskTypePriceRequest extends $dara.Model {
   promotionOptionNo?: string;
   /**
    * @remarks
-   * Target disk type.
+   * The target disk type.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class QueryModifyDiskTypePriceRequest extends $dara.Model {
   targetDiskType?: string;
   /**
    * @remarks
-   * Target disk performance.
+   * The target disk performance level.
    * 
    * This parameter is required.
    * 

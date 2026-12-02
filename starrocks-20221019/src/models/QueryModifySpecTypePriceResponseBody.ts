@@ -29,7 +29,7 @@ export class QueryModifySpecTypePriceResponseBodyDataComponentPrices extends $da
   originalAmount?: number;
   /**
    * @remarks
-   * The final price. The final price is the original price minus the discount.
+   * The final price, which is the original price minus the discount.
    * 
    * @example
    * 5612
@@ -81,7 +81,7 @@ export class QueryModifySpecTypePriceResponseBodyDataDepreciateInfo extends $dar
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to display the price reduction.
+   * Indicates whether to display the price reduction margin.
    * 
    * @example
    * true
@@ -238,12 +238,12 @@ export class QueryModifySpecTypePriceResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The name of the campaign.
+   * The promotion name.
    */
   depreciateInfo?: QueryModifySpecTypePriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * The discount amount. Formula: Original amount - Payable amount on the bill. The payable amount includes the amount deducted by coupons.
+   * The discount amount, which equals the original price minus the payable amount on the bill (including the coupon deduction amount).
    * 
    * @example
    * 0
@@ -256,7 +256,7 @@ export class QueryModifySpecTypePriceResponseBodyData extends $dara.Model {
   optionalPromotions?: QueryModifySpecTypePriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price. Formula: List price × Billed usage.
+   * The original price, which equals the list price multiplied by the billable usage.
    * 
    * @example
    * 5612
@@ -269,7 +269,7 @@ export class QueryModifySpecTypePriceResponseBodyData extends $dara.Model {
   rules?: QueryModifySpecTypePriceResponseBodyDataRules[];
   /**
    * @remarks
-   * The discounted price that is based on the official website discount.
+   * The discounted price based on the official website discount.
    * 
    * @example
    * 5612
@@ -285,7 +285,7 @@ export class QueryModifySpecTypePriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * The amount.
+   * The transaction amount.
    * 
    * @example
    * 5612
@@ -345,7 +345,7 @@ export class QueryModifySpecTypePriceResponseBodyData extends $dara.Model {
 export class QueryModifySpecTypePriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about access denial.
+   * AccessDeniedDetail
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -390,7 +390,7 @@ export class QueryModifySpecTypePriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

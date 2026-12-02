@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDiskNumberRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.
+   * Specifies whether to automatically pay for all products specified in the Products parameter.
    * - true: Automatic payment.
    * - false: No automatic payment.
    * 
@@ -18,10 +18,18 @@ export class ModifyDiskNumberRequest extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the fast restart mode. Default value: false.
+   * The disk role to be adjusted for a dual-disk KV compute group. DATA indicates a data cloud disk, and WAL indicates a write-ahead log disk. Omit this parameter for a single-disk compute group.
    * 
-   * - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
-   * - false: Restarts compute nodes in rolling restart mode.
+   * @example
+   * DATA
+   */
+  diskRole?: string;
+  /**
+   * @remarks
+   * Specifies whether to restart in fast restart mode. Default value: false.
+   * 
+   * - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.
+   * - false: Restarts the compute nodes in rolling restart mode.
    * 
    * @example
    * true
@@ -68,6 +76,7 @@ export class ModifyDiskNumberRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       autoPay: 'AutoPay',
+      diskRole: 'DiskRole',
       fastMode: 'FastMode',
       instanceId: 'InstanceId',
       nodeGroupId: 'NodeGroupId',
@@ -79,6 +88,7 @@ export class ModifyDiskNumberRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       autoPay: 'boolean',
+      diskRole: 'string',
       fastMode: 'boolean',
       instanceId: 'string',
       nodeGroupId: 'string',

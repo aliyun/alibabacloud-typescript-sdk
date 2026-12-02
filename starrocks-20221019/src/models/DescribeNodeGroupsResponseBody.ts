@@ -72,11 +72,90 @@ export class DescribeNodeGroupsResponseBodyDataTags extends $dara.Model {
   }
 }
 
+export class DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone extends $dara.Model {
+  /**
+   * @remarks
+   * The vSwitch ID.
+   * 
+   * @example
+   * vsw-example-k
+   */
+  vswId?: string;
+  /**
+   * @remarks
+   * The zone ID.
+   * 
+   * @example
+   * cn-hangzhou-k
+   */
+  zoneId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      vswId: 'vswId',
+      zoneId: 'zoneId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      vswId: 'string',
+      zoneId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeNodeGroupsResponseBodyDataScaleOutZones extends $dara.Model {
+  /**
+   * @remarks
+   * The vSwitch ID.
+   * 
+   * @example
+   * vsw-example-k
+   */
+  vswId?: string;
+  /**
+   * @remarks
+   * The zone ID.
+   * 
+   * @example
+   * cn-hangzhou-k
+   */
+  zoneId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      vswId: 'vswId',
+      zoneId: 'zoneId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      vswId: 'string',
+      zoneId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The account status. Valid values:
-   * 
    * - NORMAL: The account is in a normal state.
    * - OVERDUE: The account has an overdue payment.
    * 
@@ -86,11 +165,10 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   accountStatus?: string;
   /**
    * @remarks
-   * The compute group architecture. Valid values:
-   * 
-   * - onEci: Deployed on ECI.
-   * - onECS: Deployed on ECS.
-   * - onBareMetal: Deployed on a bare metal resource pool.
+   * The architecture of the compute group. Valid values:
+   * - onEci: Deployed based on Elastic Container Instance (ECI).
+   * - onECS: Deployed based on Elastic Compute Service (ECS).
+   * - onBareMetal: Deployed based on a bare metal resource pool.
    * 
    * @example
    * onEci
@@ -98,7 +176,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   architecture?: string;
   /**
    * @remarks
-   * The creation time of the compute group. The value is a UNIX timestamp in milliseconds.
+   * The time when the compute group was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1742179008000
@@ -106,7 +184,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   beginTime?: number;
   /**
    * @remarks
-   * The instance ID corresponding to the bill. For the default compute groups (the FE compute group and the default BE compute group), the value of this field is the instance ID. Otherwise, the value is the compute group ID.
+   * The ID of the instance associated with the bill. For the default compute groups (the FE compute group and the default BE compute group), the value is the instance ID. Otherwise, the value is the compute group ID.
    * 
    * @example
    * c-96f3bc7f04b2****
@@ -136,7 +214,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   componentType?: string;
   /**
    * @remarks
-   * The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
+   * The number of compute units (CUs). A CU is the basic metering unit of the service. One CU consists of one CPU core and 4 GiB of memory. When SpecType is set to memory-enhanced instance family, one CU consists of one CPU core and 8 GiB of memory.
    * 
    * @example
    * 1
@@ -152,7 +230,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   defaultGroup?: boolean;
   /**
    * @remarks
-   * The compute group description.
+   * The description of the compute group.
    * 
    * @example
    * ETL compute group
@@ -184,7 +262,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   enablePublicNetwork?: boolean;
   /**
    * @remarks
-   * The compute group endpoint.
+   * The endpoint of the compute group.
    * 
    * @example
    * be-c-79b0bb9f58ef****-internal.starrocks.aliyuncs.com
@@ -192,7 +270,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The expiration time of the compute group. The value is a UNIX timestamp in milliseconds.
+   * The time when the compute group expires. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1742179008000
@@ -216,7 +294,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is localSSD or bigData.
+   * The local SSD instance type of the node group. This value is valid only when the compute group is deployed based on ECS instances and SpecType is set to localSSD or bigData.
    * 
    * @example
    * local_ssd_4_4xlarge
@@ -224,7 +302,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   localStorageInstanceType?: string;
   /**
    * @remarks
-   * The ratio of memory size to the number of CUs. The value is 8 when SpecType is the memory-enhanced instance family, and 4 for other specification types.
+   * The ratio of memory size to the number of CUs. The value is 8 when SpecType is set to memory-enhanced instance family, and 4 for other specification types.
    * 
    * @example
    * 4
@@ -248,15 +326,15 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The information about the nodes contained in the compute group.
+   * The information about the nodes in the compute group.
    */
   nodeInfo?: DescribeNodeGroupsResponseBodyDataNodeInfo[];
   /**
    * @remarks
    * The billing method. Valid values:
    * <ol>
-   * <li>Subscription (prePaid).</li>
-   * <li>Pay-as-you-go (postPaid).</li>
+   * <li>prePaid: subscription.</li>
+   * <li>postPaid: pay-as-you-go.</li>
    * </ol>
    * 
    * @example
@@ -297,8 +375,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   runningTime?: number;
   /**
    * @remarks
-   * The compute group specification type. Valid values:
-   * 
+   * The specification type of the compute group. Valid values:
    * - standard: Standard Edition.
    * - localSSD: Local SSD.
    * - bigData: Large-capacity storage.
@@ -330,7 +407,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
    * - UPGRADING: Upgrading.
    * - ENABLE_PUBLIC_NETWORK: Enabling public network access.
    * - DISABLE_PUBLIC_NETWORK: Disabling public network access.
-   * - SWITCH_AZ: Switching the zone.
+   * - SWITCH_AZ: Switching zones.
    * - DISABLE: Disabled.
    * - DELETING: Deleting.
    * - DELETED: Deleted.
@@ -342,11 +419,10 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The performance level (PL) of the cloud disk. Valid values:
-   * 
-   * - pl0: Up to 10,000 random read/write IOPS per disk.
-   * - pl1: Up to 50,000 random read/write IOPS per disk.
-   * - pl2: Up to 100,000 random read/write IOPS per disk.
-   * - pl3: Up to 1,000,000 random read/write IOPS per disk.
+   * - pl0: A single disk delivers up to 10,000 random read/write IOPS.
+   * - pl1: A single disk delivers up to 50,000 random read/write IOPS.
+   * - pl2: A single disk delivers up to 100,000 random read/write IOPS.
+   * - pl3: A single disk delivers up to 1,000,000 random read/write IOPS.
    * 
    * @example
    * pl1
@@ -375,12 +451,75 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
   targetElasticNodeNumber?: number;
   /**
    * @remarks
+   * The number of WAL disks per node in a dual-disk KV compute group.
+   * 
+   * @example
+   * 1
+   */
+  walDiskNumber?: number;
+  /**
+   * @remarks
+   * The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+   * 
+   * @example
+   * PL1
+   */
+  walStoragePerformanceLevel?: string;
+  /**
+   * @remarks
+   * The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+   * 
+   * @example
+   * 50
+   */
+  walStorageSize?: number;
+  /**
+   * @remarks
    * The zone ID.
    * 
    * @example
    * cn-hangzhou-i
    */
   zoneId?: string;
+  /**
+   * @remarks
+   * The ID of the data storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.
+   * 
+   * @example
+   * 00000000-0000-0000-0000-000000000001
+   */
+  dataStorageVolumeId?: string;
+  /**
+   * @remarks
+   * Indicates whether the compute group is associated with a managed KV storage volume.
+   */
+  managedKvStorage?: boolean;
+  /**
+   * @remarks
+   * The preferred zone and vSwitch for scaling out the compute group.
+   */
+  preferredScaleOutZone?: DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone;
+  /**
+   * @remarks
+   * The list of zones and vSwitches available for scaling out the compute group.
+   */
+  scaleOutZones?: DescribeNodeGroupsResponseBodyDataScaleOutZones[];
+  /**
+   * @remarks
+   * The ID of the WAL storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.
+   * 
+   * @example
+   * 00000000-0000-0000-0000-000000000002
+   */
+  walStorageVolumeId?: string;
+  /**
+   * @remarks
+   * The type of the compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE.
+   * 
+   * @example
+   * GENERAL
+   */
+  warehouseType?: string;
   static names(): { [key: string]: string } {
     return {
       accountStatus: 'AccountStatus',
@@ -415,7 +554,16 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
       storageSize: 'StorageSize',
       tags: 'Tags',
       targetElasticNodeNumber: 'TargetElasticNodeNumber',
+      walDiskNumber: 'WalDiskNumber',
+      walStoragePerformanceLevel: 'WalStoragePerformanceLevel',
+      walStorageSize: 'WalStorageSize',
       zoneId: 'ZoneId',
+      dataStorageVolumeId: 'dataStorageVolumeId',
+      managedKvStorage: 'managedKvStorage',
+      preferredScaleOutZone: 'preferredScaleOutZone',
+      scaleOutZones: 'scaleOutZones',
+      walStorageVolumeId: 'walStorageVolumeId',
+      warehouseType: 'warehouseType',
     };
   }
 
@@ -453,7 +601,16 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
       storageSize: 'number',
       tags: { 'type': 'array', 'itemType': DescribeNodeGroupsResponseBodyDataTags },
       targetElasticNodeNumber: 'number',
+      walDiskNumber: 'number',
+      walStoragePerformanceLevel: 'string',
+      walStorageSize: 'number',
       zoneId: 'string',
+      dataStorageVolumeId: 'string',
+      managedKvStorage: 'boolean',
+      preferredScaleOutZone: DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone,
+      scaleOutZones: { 'type': 'array', 'itemType': DescribeNodeGroupsResponseBodyDataScaleOutZones },
+      walStorageVolumeId: 'string',
+      warehouseType: 'string',
     };
   }
 
@@ -463,6 +620,12 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.tags)) {
       $dara.Model.validateArray(this.tags);
+    }
+    if(this.preferredScaleOutZone && typeof (this.preferredScaleOutZone as any).validate === 'function') {
+      (this.preferredScaleOutZone as any).validate();
+    }
+    if(Array.isArray(this.scaleOutZones)) {
+      $dara.Model.validateArray(this.scaleOutZones);
     }
     super.validate();
   }
@@ -475,7 +638,7 @@ export class DescribeNodeGroupsResponseBodyData extends $dara.Model {
 export class DescribeNodeGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the permission check failure.
+   * The details of the access denial.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -504,7 +667,7 @@ export class DescribeNodeGroupsResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code.
+   * The HTTP status code of the request.
    * 
    * @example
    * 200
@@ -528,7 +691,7 @@ export class DescribeNodeGroupsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of query results.
    * 
    * @example
    * 100

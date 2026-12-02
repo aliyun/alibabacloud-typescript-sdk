@@ -13,7 +13,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Response data.
+   * The returned data.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -29,7 +29,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * null
@@ -37,7 +37,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX
@@ -53,7 +53,7 @@ export class DeleteBackupPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

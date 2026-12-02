@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyMaintainableTimeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ModifyMaintainableTimeRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maintenance window for the instance.
+   * The maintenance window of the instance.
    * 
    * This parameter is required.
    * 

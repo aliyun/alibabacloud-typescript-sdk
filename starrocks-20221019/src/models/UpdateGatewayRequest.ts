@@ -13,7 +13,7 @@ export class UpdateGatewayRequest extends $dara.Model {
   feNodeNumber?: number;
   /**
    * @remarks
-   * The ID of the gateway.
+   * The gateway ID.
    * 
    * @example
    * dg-65u7d65p5960fjq7
@@ -21,7 +21,7 @@ export class UpdateGatewayRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The name of the gateway.
+   * The gateway name.
    * 
    * @example
    * polar-byd-glm-47
@@ -29,7 +29,7 @@ export class UpdateGatewayRequest extends $dara.Model {
   gatewayName?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * c-b25e21e24388****

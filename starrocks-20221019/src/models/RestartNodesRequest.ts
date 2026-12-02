@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class RestartNodesRequestRestartNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * Whether to use fast restart mode. Default is false.
-   * 
-   * - true: Restart compute nodes in fast mode. Nodes restart in multiple batches. Within each batch, nodes restart in parallel. Batches execute sequentially.
-   * 
-   * - false: Restart compute nodes using rolling restart.
+   * Specifies whether to restart the nodes in fast restart mode. Default value: false.
+   * - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
+   * - false: Restarts compute nodes in rolling restart mode.
    * 
    * @example
    * false
@@ -25,7 +23,7 @@ export class RestartNodesRequestRestartNodeGroups extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * List of node IDs.
+   * The list of node IDs.
    */
   nodeIds?: string[];
   static names(): { [key: string]: string } {
@@ -67,7 +65,7 @@ export class RestartNodesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Information about compute group nodes to restart.
+   * The compute group nodes to restart.
    */
   restartNodeGroups?: RestartNodesRequestRestartNodeGroups[];
   static names(): { [key: string]: string } {

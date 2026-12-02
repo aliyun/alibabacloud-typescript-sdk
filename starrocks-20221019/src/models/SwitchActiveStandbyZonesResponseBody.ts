@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SwitchActiveStandbyZonesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Details about access denial.
+   * AccessDeniedDetail
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -13,10 +13,10 @@ export class SwitchActiveStandbyZonesResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The version number of an available upgrade.
+   * Indicates whether the operation was successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**

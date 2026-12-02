@@ -50,7 +50,7 @@ export class DescribeBackupPoliciesResponseBodyData extends $dara.Model {
   recurrenceValues?: number[];
   /**
    * @remarks
-   * The timeout period of the backup task, in seconds.
+   * The timeout period for the backup task, in seconds.
    * 
    * @example
    * 3600

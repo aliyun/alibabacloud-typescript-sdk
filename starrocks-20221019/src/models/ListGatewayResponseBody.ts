@@ -37,7 +37,7 @@ export class ListGatewayResponseBodyData extends $dara.Model {
   gatewayName?: string;
   /**
    * @remarks
-   * The gateway type. Valid values are \\`Slb\\` and \\`Privatezone\\`.
+   * The gateway type. Valid values are \`Slb\` and \`Privatezone\`.
    * 
    * @example
    * slb

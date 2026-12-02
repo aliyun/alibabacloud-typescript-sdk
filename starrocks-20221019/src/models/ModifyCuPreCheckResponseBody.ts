@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCuPreCheckResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the number of CUs can be modified.
+   * Indicates whether modifying the number of CUs is allowed.
    * 
    * @example
    * false
@@ -45,7 +45,7 @@ export class ModifyCuPreCheckResponseBodyData extends $dara.Model {
 export class ModifyCuPreCheckResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details of the permission check failure.
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -53,7 +53,7 @@ export class ModifyCuPreCheckResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: ModifyCuPreCheckResponseBodyData;
   /**
@@ -90,7 +90,7 @@ export class ModifyCuPreCheckResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

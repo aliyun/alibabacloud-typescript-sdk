@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupRequest extends $dara.Model {
   /**
    * @remarks
-   * The backup task ID.
+   * The ID of the backup task.
    * 
    * This parameter is required.
    * 

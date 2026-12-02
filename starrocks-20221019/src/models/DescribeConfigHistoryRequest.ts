@@ -13,7 +13,7 @@ export class DescribeConfigHistoryRequest extends $dara.Model {
   effectStatuses?: string;
   /**
    * @remarks
-   * The end time of the modification history. The time is a UNIX timestamp in milliseconds.
+   * The end time of the modification history. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1742178604000
@@ -55,7 +55,7 @@ export class DescribeConfigHistoryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the modification history. The time is a UNIX timestamp in milliseconds.
+   * The start time of the modification history. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1742178604000

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDiskPerformanceLevelRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
-   * - true: automatic payment.
-   * - false: no automatic payment.
+   * Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
+   * - true: enables automatic payment.
+   * - false: disables automatic payment.
    * 
    * @example
    * false
@@ -46,7 +46,7 @@ export class ModifyDiskPerformanceLevelRequest extends $dara.Model {
   promotionOptionNo?: string;
   /**
    * @remarks
-   * The target disk performance level (PL).
+   * The target cloud disk performance level.
    * 
    * This parameter is required.
    * 

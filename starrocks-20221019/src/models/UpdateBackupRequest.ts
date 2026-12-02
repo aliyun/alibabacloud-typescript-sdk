@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBackupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region where the cluster is located.
+   * The region ID of the cluster.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class UpdateBackupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the backup job.
+   * The ID of the backup task.
    * 
    * @example
    * bk-t1232839
@@ -21,7 +21,7 @@ export class UpdateBackupRequest extends $dara.Model {
   backupTaskId?: string;
   /**
    * @remarks
-   * The description of the backup.
+   * The backup description.
    * 
    * @example
    * backupTask-desc1

@@ -37,7 +37,7 @@ export class ListSSLDetailsResponseBodyData extends $dara.Model {
   isValid?: boolean;
   /**
    * @remarks
-   * The Distinguished Name (DN) of the certificate\\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
+   * The Distinguished Name (DN) of the certificate\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
    * 
    * @example
    * CN=fe-sr-cn-xxx123-internal.starrocks.aliyuncs.com, OU=Aliyun Big Data Platform EMR StarRocks, O=Aliyun, L=BJ, ST=CN, C=CN
@@ -45,7 +45,7 @@ export class ListSSLDetailsResponseBodyData extends $dara.Model {
   issuerDN?: string;
   /**
    * @remarks
-   * The end time of the certificate\\"s validity period.
+   * The end time of the certificate\"s validity period.
    * 
    * @example
    * 1751010702000
@@ -53,7 +53,7 @@ export class ListSSLDetailsResponseBodyData extends $dara.Model {
   notAfter?: number;
   /**
    * @remarks
-   * The start time of the certificate\\"s validity period.
+   * The start time of the certificate\"s validity period.
    * 
    * @example
    * 1751000702000
@@ -86,7 +86,7 @@ export class ListSSLDetailsResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The subject\\"s Distinguished Name (DN), which includes the following information:
+   * The subject\"s Distinguished Name (DN), which includes the following information:
    * 
    * - **C**: The country code where the organization is located.
    * 

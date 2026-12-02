@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataComponentPrices extends $dara.Model {
   /**
    * @remarks
-   * Resource group ID
+   * The resource group ID.
    * 
    * @example
    * disk_type
@@ -73,7 +73,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo 
   cheapRate?: number;
   /**
    * @remarks
-   * The total official price after the price reduction.
+   * The total official website price after the price reduction.
    * 
    * @example
    * 17629
@@ -81,7 +81,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo 
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to display the price reduction range.
+   * Indicates whether the price reduction margin is displayed.
    * 
    * @example
    * true
@@ -89,7 +89,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo 
   isShow?: boolean;
   /**
    * @remarks
-   * The original total official price.
+   * The original total official website price.
    * 
    * @example
    * 17629
@@ -175,7 +175,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataOptionalPromoti
 export class QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * The number of purchased resources.
+   * The quantity of purchased resources.
    * 
    * @example
    * 1
@@ -231,12 +231,9 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   /**
    * @remarks
    * The currency. Valid values:
-   * 
-   * - CNY: Chinese Yuan.
-   * 
-   * - USD: US Dollar.
-   * 
-   * - JPY: Japanese Yen.
+   * - CNY: Chinese yuan.
+   * - USD: US dollar.
+   * - JPY: Japanese yen.
    * 
    * @example
    * CNY
@@ -244,15 +241,12 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   currency?: string;
   /**
    * @remarks
-   * The total official price after the price reduction.
-   * 
-   * @example
-   * 17629
+   * The total official website price after the price reduction.
    */
   depreciateInfo?: QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * The discount amount. Discount amount = Original price - Amount payable (including the amount deducted by coupons).
+   * The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).
    * 
    * @example
    * 0
@@ -265,7 +259,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   optionalPromotions?: QueryModifyDiskPerformanceLevelPriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * The original price. Original price = List price × Usage.
+   * The original price. Original amount = List price × Billable usage.
    * 
    * @example
    * 17629
@@ -273,12 +267,12 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   originalAmount?: number;
   /**
    * @remarks
-   * A list of hit rules. Each item is a rule. Only information about the hit rules and their locations is returned.
+   * The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the rule hits are returned.
    */
   rules?: QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules[];
   /**
    * @remarks
-   * The discounted price based on the official discount.
+   * The discount price based on the official website discount.
    * 
    * @example
    * 17629
@@ -286,7 +280,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   standDiscountPrice?: number;
   /**
    * @remarks
-   * The official discounted price.
+   * The official website discount price.
    * 
    * @example
    * 17629
@@ -294,7 +288,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
   standPrice?: number;
   /**
    * @remarks
-   * The amount.
+   * The transaction amount.
    * 
    * @example
    * 17629
@@ -354,7 +348,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBodyData extends $dara.
 export class QueryModifyDiskPerformanceLevelPriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about access denial.
+   * AccessDeniedDetail
    * 
    * @example
    * {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
@@ -383,7 +377,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBody extends $dara.Mode
   errMessage?: string;
   /**
    * @remarks
-   * The HTTP status code of the request.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -399,7 +393,7 @@ export class QueryModifyDiskPerformanceLevelPriceResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

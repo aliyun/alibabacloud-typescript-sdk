@@ -20,12 +20,15 @@ export { DescribeInnerIpWhitelistGroupsResponseBodyData } from './DescribeInnerI
 export { DescribeInstanceConfigsResponseBodyData } from './DescribeInstanceConfigsResponseBody';
 export { DescribeInstanceDiagnosisResultResponseBodyData } from './DescribeInstanceDiagnosisResultResponseBody';
 export { DescribeInstancesRequestTag } from './DescribeInstancesRequest';
+export { DescribeInstancesResponseBodyDataStorageVolumes } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyDataTags } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyDataVSwitches } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyData } from './DescribeInstancesResponseBody';
 export { DescribeNodeGroupsRequestTags } from './DescribeNodeGroupsRequest';
 export { DescribeNodeGroupsResponseBodyDataNodeInfo } from './DescribeNodeGroupsResponseBody';
 export { DescribeNodeGroupsResponseBodyDataTags } from './DescribeNodeGroupsResponseBody';
+export { DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone } from './DescribeNodeGroupsResponseBody';
+export { DescribeNodeGroupsResponseBodyDataScaleOutZones } from './DescribeNodeGroupsResponseBody';
 export { DescribeNodeGroupsResponseBodyData } from './DescribeNodeGroupsResponseBody';
 export { DescribeRegionsResponseBodyData } from './DescribeRegionsResponseBody';
 export { DescribeResourceConstraintsResponseBodyDataBeNumber } from './DescribeResourceConstraintsResponseBody';
@@ -48,6 +51,7 @@ export { DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule } from '.
 export { DescribeTimeTriggerScalingRulesResponseBodyData } from './DescribeTimeTriggerScalingRulesResponseBody';
 export { EnableMultiAzRequestObservers } from './EnableMultiAzRequest';
 export { EnableMultiAzResponseBodyData } from './EnableMultiAzResponseBody';
+export { GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets } from './GetInstanceFeatureGateResponseBody';
 export { GetInstanceFeatureGateResponseBodyData } from './GetInstanceFeatureGateResponseBody';
 export { GetNodeGroupFeatureGateResponseBodyData } from './GetNodeGroupFeatureGateResponseBody';
 export { ListGatewayResponseBodyData } from './ListGatewayResponseBody';

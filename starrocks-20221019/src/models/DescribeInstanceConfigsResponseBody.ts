@@ -67,7 +67,7 @@ export class DescribeInstanceConfigsResponseBodyData extends $dara.Model {
   defaultValue?: string;
   /**
    * @remarks
-   * The description of the configuration item\\"s feature.
+   * The description of the configuration item\"s feature.
    * 
    * @example
    * 是否开启 UDF。
@@ -127,7 +127,7 @@ export class DescribeInstanceConfigsResponseBodyData extends $dara.Model {
   valueRange?: string;
   /**
    * @remarks
-   * The data type of the configuration item\\"s value.
+   * The data type of the configuration item\"s value.
    * 
    * @example
    * INT

@@ -6,7 +6,7 @@ import { InstanceConfigDto } from "./InstanceConfigDto";
 export class ModifyInstanceConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * [Deprecated] List of configurations to add
+   * **[Deprecated]** The list of configurations to add.
    * 
    * @example
    * []
@@ -14,15 +14,15 @@ export class ModifyInstanceConfigRequest extends $dara.Model {
   addConfigList?: string;
   /**
    * @remarks
-   * Additional information
+   * The additional information.
    * 
    * @example
-   * [{\\"type\\":\\"sas_analysis_online-sas-operation-log-sh-sas-event-rasp\\",\\"configItemList\\":[{\\"key\\":\\"item_level\\",\\"valueList\\":[\\"all\\"]},{\\"key\\":\\"alert_type\\",\\"valueList\\":[\\"all\\"]}]}]
+   * [{\"type\":\"sas_analysis_online-sas-operation-log-sh-sas-event-rasp\",\"configItemList\":[{\"key\":\"item_level\",\"valueList\":[\"all\"]},{\"key\":\"alert_type\",\"valueList\":[\"all\"]}]}]
    */
   configList?: string;
   /**
    * @remarks
-   * [Deprecated] List of configurations to delete
+   * **[Deprecated]** The list of configurations to delete.
    * 
    * @example
    * []
@@ -30,7 +30,7 @@ export class ModifyInstanceConfigRequest extends $dara.Model {
   deleteConfigList?: string;
   /**
    * @remarks
-   * Sample ID
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class ModifyInstanceConfigRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Reason for modification
+   * The reason for the modification.
    * 
    * @example
    * test
@@ -48,22 +48,22 @@ export class ModifyInstanceConfigRequest extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * Configurations to add
+   * The configurations to add.
    */
   configsToAdd?: InstanceConfigDto[];
   /**
    * @remarks
-   * Configurations to delete
+   * The configurations to delete.
    */
   configsToDelete?: InstanceConfigDto[];
   /**
    * @remarks
-   * Configurations to update
+   * The configurations to update.
    */
   configsToUpdate?: InstanceConfigDto[];
   /**
    * @remarks
-   * Whether to restart quickly
+   * Specifies whether to perform a fast restart.
    * 
    * @example
    * true
@@ -71,7 +71,7 @@ export class ModifyInstanceConfigRequest extends $dara.Model {
   fastMode?: boolean;
   /**
    * @remarks
-   * Whether to restart.
+   * Specifies whether to restart the instance.
    * 
    * @example
    * true

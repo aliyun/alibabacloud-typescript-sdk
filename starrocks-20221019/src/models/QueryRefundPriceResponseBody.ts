@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRefundPriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied detail.
+   * AccessDeniedDetail
    * 
    * @example
    * None
@@ -53,7 +53,7 @@ export class QueryRefundPriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * The request result.
    * 
    * @example
    * True

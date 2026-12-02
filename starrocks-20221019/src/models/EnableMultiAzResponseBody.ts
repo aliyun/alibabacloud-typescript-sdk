@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableMultiAzResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Compute group ID.
+   * The compute group ID.
    * 
    * @example
    * ng-a9b2e9148196****
@@ -13,7 +13,7 @@ export class EnableMultiAzResponseBodyData extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * Order ID.
+   * The order ID.
    * 
    * @example
    * 24782976697****
@@ -53,12 +53,12 @@ export class EnableMultiAzResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Order information.
+   * The order information.
    */
   data?: EnableMultiAzResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -66,7 +66,7 @@ export class EnableMultiAzResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [instance not exists].
@@ -74,7 +74,7 @@ export class EnableMultiAzResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -82,7 +82,7 @@ export class EnableMultiAzResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX
@@ -90,7 +90,7 @@ export class EnableMultiAzResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

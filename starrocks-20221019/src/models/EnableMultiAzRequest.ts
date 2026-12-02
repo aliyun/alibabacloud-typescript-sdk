@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableMultiAzRequestObservers extends $dara.Model {
   /**
    * @remarks
-   * vSwitch ID.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-x1232js012
@@ -13,7 +13,7 @@ export class EnableMultiAzRequestObservers extends $dara.Model {
   vswId?: string;
   /**
    * @remarks
-   * Zone ID.
+   * The zone ID.
    * 
    * @example
    * cn-hangzhou-h
@@ -45,7 +45,7 @@ export class EnableMultiAzRequestObservers extends $dara.Model {
 export class EnableMultiAzRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * c-238sjh237s12***
@@ -53,12 +53,12 @@ export class EnableMultiAzRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Multi-zone information.
+   * The multi-zone information.
    */
   observers?: EnableMultiAzRequestObservers[];
   /**
    * @remarks
-   * Coupon.
+   * The coupon.
    * 
    * @example
    * youhuiquan_12378dfj6

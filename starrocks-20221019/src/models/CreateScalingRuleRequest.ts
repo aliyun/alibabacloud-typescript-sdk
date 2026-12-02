@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateScalingRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * c-b25e21e24388****
@@ -13,7 +13,7 @@ export class CreateScalingRuleRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The compute group ID.
+   * The ID of the compute group.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateScalingRuleRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The rule content.
+   * The content of the rule.
    * 
    * This parameter is required.
    * 

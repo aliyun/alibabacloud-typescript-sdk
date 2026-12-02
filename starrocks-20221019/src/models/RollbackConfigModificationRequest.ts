@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RollbackConfigModificationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the configuration modification history.
+   * The ID of the configuration change history record.
    * 
    * @example
    * 187291
@@ -21,11 +21,10 @@ export class RollbackConfigModificationRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether to restart the instance after the configuration is changed. Valid values:
+   * Specifies whether to restart the instance after changing configuration items. Valid values:
    * 
-   * - **true**: Restart the instance.
-   * 
-   * - **false**: Do not restart the instance.
+   * - **true**: Restarts the instance.
+   * - **false**: Does not restart the instance.
    * 
    * @example
    * true

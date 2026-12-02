@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBackupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * Indicates whether the operation is successful.
    * 
    * @example
-   * 24151320976****
+   * true
    */
   data?: boolean;
   /**
@@ -37,7 +37,7 @@ export class UpdateBackupResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -45,7 +45,7 @@ export class UpdateBackupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false

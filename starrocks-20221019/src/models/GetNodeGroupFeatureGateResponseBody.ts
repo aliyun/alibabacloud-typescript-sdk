@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNodeGroupFeatureGateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Node restart required after modifying disk size.
+   * Indicates whether nodes must be restarted after the disk size is modified.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class GetNodeGroupFeatureGateResponseBodyData extends $dara.Model {
   needRestartAfterModifyDiskSize?: boolean;
   /**
    * @remarks
-   * Supports modifying resources with fast restart.
+   * Indicates whether resources can be modified by using fast restart.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class GetNodeGroupFeatureGateResponseBodyData extends $dara.Model {
   supportFastModeModifyResource?: boolean;
   /**
    * @remarks
-   * Supports fast restart.
+   * Indicates whether fast restart is supported.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class GetNodeGroupFeatureGateResponseBodyData extends $dara.Model {
   supportFastRestart?: boolean;
   /**
    * @remarks
-   * Supports modifying specification type.
+   * Indicates whether the specification type can be modified.
    * 
    * @example
    * true
@@ -73,12 +73,12 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Returned data.
+   * The returned data.
    */
   data?: GetNodeGroupFeatureGateResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -86,7 +86,7 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [instance not exists].
@@ -94,7 +94,7 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -102,7 +102,7 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -110,7 +110,7 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Is the request successful?
+   * Indicates whether the request is successful.
    * 
    * @example
    * false
@@ -118,7 +118,7 @@ export class GetNodeGroupFeatureGateResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * Total number of instances.
+   * The total number of instances.
    * 
    * @example
    * 3

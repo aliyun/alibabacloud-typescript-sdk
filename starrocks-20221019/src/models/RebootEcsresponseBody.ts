@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RebootECSResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the reboot succeeded.
+   * Indicates whether the restart is successful.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class RebootECSResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

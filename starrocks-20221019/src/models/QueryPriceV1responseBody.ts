@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryPriceV1ResponseBodyDataComponentPrices extends $dara.Model {
   /**
    * @remarks
-   * Component name.
+   * The component name.
    * 
    * @example
    * FE
@@ -13,7 +13,7 @@ export class QueryPriceV1ResponseBodyDataComponentPrices extends $dara.Model {
   componentName?: string;
   /**
    * @remarks
-   * Order discount amount.
+   * The order discount amount.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class QueryPriceV1ResponseBodyDataComponentPrices extends $dara.Model {
   discountAmount?: number;
   /**
    * @remarks
-   * Original price.
+   * The original price.
    * 
    * @example
    * 3192
@@ -29,7 +29,7 @@ export class QueryPriceV1ResponseBodyDataComponentPrices extends $dara.Model {
   originalAmount?: number;
   /**
    * @remarks
-   * Final price = original price − discount amount.
+   * The final price, which is the original price minus the discount amount.
    * 
    * @example
    * 3192
@@ -65,7 +65,7 @@ export class QueryPriceV1ResponseBodyDataComponentPrices extends $dara.Model {
 export class QueryPriceV1ResponseBodyDataDepreciateInfo extends $dara.Model {
   /**
    * @remarks
-   * Discount rate.
+   * The price reduction ratio.
    * 
    * @example
    * 0
@@ -73,7 +73,7 @@ export class QueryPriceV1ResponseBodyDataDepreciateInfo extends $dara.Model {
   cheapRate?: number;
   /**
    * @remarks
-   * Total official price after discount.
+   * The total official website price after the price reduction.
    * 
    * @example
    * 8094
@@ -81,7 +81,7 @@ export class QueryPriceV1ResponseBodyDataDepreciateInfo extends $dara.Model {
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Indicates whether to display the discount rate.
+   * Indicates whether the price reduction margin is displayed.
    * 
    * @example
    * true
@@ -89,7 +89,7 @@ export class QueryPriceV1ResponseBodyDataDepreciateInfo extends $dara.Model {
   isShow?: boolean;
   /**
    * @remarks
-   * Original total official price.
+   * The original total price on the official website.
    * 
    * @example
    * 8094
@@ -125,7 +125,7 @@ export class QueryPriceV1ResponseBodyDataDepreciateInfo extends $dara.Model {
 export class QueryPriceV1ResponseBodyDataModuleInstance extends $dara.Model {
   /**
    * @remarks
-   * Pricing module code.
+   * The pricing module code.
    * 
    * @example
    * cu_num
@@ -133,7 +133,7 @@ export class QueryPriceV1ResponseBodyDataModuleInstance extends $dara.Model {
   moduleCode?: string;
   /**
    * @remarks
-   * Pricing module name.
+   * The pricing module name.
    * 
    * @example
    * CU
@@ -141,7 +141,7 @@ export class QueryPriceV1ResponseBodyDataModuleInstance extends $dara.Model {
   moduleName?: string;
   /**
    * @remarks
-   * Discounted price.
+   * The discounted price.
    * 
    * @example
    * 1622
@@ -149,7 +149,7 @@ export class QueryPriceV1ResponseBodyDataModuleInstance extends $dara.Model {
   standPrice?: string;
   /**
    * @remarks
-   * Product original price.
+   * The original price of the product.
    * 
    * @example
    * 1622
@@ -185,7 +185,7 @@ export class QueryPriceV1ResponseBodyDataModuleInstance extends $dara.Model {
 export class QueryPriceV1ResponseBodyDataOptionalPromotions extends $dara.Model {
   /**
    * @remarks
-   * Coupon description.
+   * The coupon description.
    * 
    * @example
    * youhuiquan_desc
@@ -193,7 +193,7 @@ export class QueryPriceV1ResponseBodyDataOptionalPromotions extends $dara.Model 
   promotionDesc?: string;
   /**
    * @remarks
-   * Coupon name.
+   * The coupon name.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank
@@ -201,7 +201,7 @@ export class QueryPriceV1ResponseBodyDataOptionalPromotions extends $dara.Model 
   promotionName?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The ID of the coupon.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -235,7 +235,7 @@ export class QueryPriceV1ResponseBodyDataOptionalPromotions extends $dara.Model 
 export class QueryPriceV1ResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * Quantity.
+   * The quantity.
    * 
    * @example
    * 1
@@ -243,7 +243,7 @@ export class QueryPriceV1ResponseBodyDataRules extends $dara.Model {
   amount?: number;
   /**
    * @remarks
-   * Rule name.
+   * The rule name.
    * 
    * @example
    * rule_8usi12321sa
@@ -251,7 +251,7 @@ export class QueryPriceV1ResponseBodyDataRules extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Rule ID.
+   * The rule ID.
    * 
    * @example
    * 7u22yshaasds
@@ -285,12 +285,12 @@ export class QueryPriceV1ResponseBodyDataRules extends $dara.Model {
 export class QueryPriceV1ResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Component prices.
+   * The component prices.
    */
   componentPrices?: QueryPriceV1ResponseBodyDataComponentPrices[];
   /**
    * @remarks
-   * Currency.
+   * The currency.
    * 
    * @example
    * CNY
@@ -298,12 +298,12 @@ export class QueryPriceV1ResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * Promotion information.
+   * The promotion information.
    */
   depreciateInfo?: QueryPriceV1ResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * Discount amount = original amount − billable amount (including coupon discounts).
+   * The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
    * 
    * @example
    * 0
@@ -311,17 +311,17 @@ export class QueryPriceV1ResponseBodyData extends $dara.Model {
   discountAmount?: number;
   /**
    * @remarks
-   * Product original price.
+   * The original price of the product.
    */
   moduleInstance?: QueryPriceV1ResponseBodyDataModuleInstance[];
   /**
    * @remarks
-   * Coupon information.
+   * The coupon information.
    */
   optionalPromotions?: QueryPriceV1ResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * Original amount = list price × usage.
+   * The original price, which equals the list price multiplied by the billable usage.
    * 
    * @example
    * 8094
@@ -329,12 +329,12 @@ export class QueryPriceV1ResponseBodyData extends $dara.Model {
   originalAmount?: number;
   /**
    * @remarks
-   * Response data structure.
+   * The returned data structure.
    */
   rules?: QueryPriceV1ResponseBodyDataRules[];
   /**
    * @remarks
-   * Discounted price.
+   * The discount price.
    * 
    * @example
    * 8094
@@ -342,7 +342,7 @@ export class QueryPriceV1ResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * Official discounted price.
+   * The discounted price on the official website.
    * 
    * @example
    * 8094
@@ -350,7 +350,7 @@ export class QueryPriceV1ResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * Final amount.
+   * The transaction amount.
    * 
    * @example
    * 8094
@@ -423,12 +423,12 @@ export class QueryPriceV1ResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Response data.
+   * The returned data.
    */
   data?: QueryPriceV1ResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -436,7 +436,7 @@ export class QueryPriceV1ResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [instance not exists].
@@ -444,7 +444,7 @@ export class QueryPriceV1ResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -452,7 +452,7 @@ export class QueryPriceV1ResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE7****
@@ -460,7 +460,7 @@ export class QueryPriceV1ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

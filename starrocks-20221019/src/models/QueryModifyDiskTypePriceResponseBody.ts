@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryModifyDiskTypePriceResponseBodyDataComponentPrices extends $dara.Model {
   /**
    * @remarks
-   * Resource group ID.
+   * The resource group ID.
    * 
    * @example
    * disk_type
@@ -13,7 +13,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataComponentPrices extends $da
   componentName?: string;
   /**
    * @remarks
-   * Discount.
+   * The discount.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataComponentPrices extends $da
   discountAmount?: number;
   /**
    * @remarks
-   * Original price.
+   * The original price.
    * 
    * @example
    * 10923
@@ -29,7 +29,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataComponentPrices extends $da
   originalAmount?: number;
   /**
    * @remarks
-   * Final price, which is the original price minus the discount amount.
+   * The final price, which is the original price minus the discount amount.
    * 
    * @example
    * 10923
@@ -65,7 +65,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataComponentPrices extends $da
 export class QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo extends $dara.Model {
   /**
    * @remarks
-   * Price reduction ratio.
+   * The price reduction ratio.
    * 
    * @example
    * 0
@@ -73,7 +73,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo extends $dar
   cheapRate?: number;
   /**
    * @remarks
-   * Total official website price after reduction.
+   * The total official price after the price reduction.
    * 
    * @example
    * 10923
@@ -81,7 +81,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo extends $dar
   cheapStandAmount?: number;
   /**
    * @remarks
-   * Display price reduction range.
+   * Indicates whether the price reduction margin is displayed.
    * 
    * @example
    * true
@@ -89,7 +89,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo extends $dar
   isShow?: boolean;
   /**
    * @remarks
-   * Original total official website price.
+   * The original total official price.
    * 
    * @example
    * 10923
@@ -125,7 +125,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo extends $dar
 export class QueryModifyDiskTypePriceResponseBodyDataOptionalPromotions extends $dara.Model {
   /**
    * @remarks
-   * The description of the coupon.
+   * The coupon description.
    * 
    * @example
    * youhuiquan_desc
@@ -133,7 +133,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataOptionalPromotions extends 
   promotionDesc?: string;
   /**
    * @remarks
-   * Coupon name.
+   * The coupon name.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank
@@ -141,7 +141,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataOptionalPromotions extends 
   promotionName?: string;
   /**
    * @remarks
-   * Coupon ID.
+   * The coupon ID.
    * 
    * @example
    * youhuiquan_12378dfj6
@@ -175,7 +175,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataOptionalPromotions extends 
 export class QueryModifyDiskTypePriceResponseBodyDataRules extends $dara.Model {
   /**
    * @remarks
-   * Quantity.
+   * The purchase quantity.
    * 
    * @example
    * 10
@@ -183,7 +183,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataRules extends $dara.Model {
   amount?: number;
   /**
    * @remarks
-   * Rule name.
+   * The rule name.
    * 
    * @example
    * rule-928shy23sa
@@ -191,7 +191,7 @@ export class QueryModifyDiskTypePriceResponseBodyDataRules extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Rule ID.
+   * The rule ID.
    * 
    * @example
    * 7dsu230ks23
@@ -225,12 +225,12 @@ export class QueryModifyDiskTypePriceResponseBodyDataRules extends $dara.Model {
 export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Component prices.
+   * The component prices.
    */
   componentPrices?: QueryModifyDiskTypePriceResponseBodyDataComponentPrices[];
   /**
    * @remarks
-   * Currency.
+   * The currency.
    * 
    * @example
    * CNY
@@ -238,12 +238,12 @@ export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * Price reduction ratio.
+   * The price reduction ratio.
    */
   depreciateInfo?: QueryModifyDiskTypePriceResponseBodyDataDepreciateInfo;
   /**
    * @remarks
-   * Discount amount = original amount - bill payable amount (including coupon deduction amount).
+   * The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).
    * 
    * @example
    * 0
@@ -251,12 +251,12 @@ export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   discountAmount?: number;
   /**
    * @remarks
-   * Coupon information.
+   * The coupon information.
    */
   optionalPromotions?: QueryModifyDiskTypePriceResponseBodyDataOptionalPromotions[];
   /**
    * @remarks
-   * Original price (original amount) = catalog price × usage.
+   * The original price. Original amount = List price × Billable usage.
    * 
    * @example
    * 10923
@@ -264,12 +264,12 @@ export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   originalAmount?: number;
   /**
    * @remarks
-   * Returned data structure.
+   * The returned data structure.
    */
   rules?: QueryModifyDiskTypePriceResponseBodyDataRules[];
   /**
    * @remarks
-   * Discounted price based on the official website discount.
+   * The discount price based on the official discount.
    * 
    * @example
    * 10923
@@ -277,7 +277,7 @@ export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * Official website discount price.
+   * The official discount price.
    * 
    * @example
    * 10923
@@ -285,7 +285,7 @@ export class QueryModifyDiskTypePriceResponseBodyData extends $dara.Model {
   standPrice?: number;
   /**
    * @remarks
-   * Amount.
+   * The transaction amount.
    * 
    * @example
    * 10923
@@ -353,12 +353,12 @@ export class QueryModifyDiskTypePriceResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Returned data.
+   * The returned data.
    */
   data?: QueryModifyDiskTypePriceResponseBodyData;
   /**
    * @remarks
-   * Error code.
+   * The error code.
    * 
    * @example
    * InvalidParams
@@ -366,7 +366,7 @@ export class QueryModifyDiskTypePriceResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * Error message.
+   * The error message.
    * 
    * @example
    * Invalid params: [Region id should be select from set [cn-beijing, cn-hangzhou]]
@@ -374,7 +374,7 @@ export class QueryModifyDiskTypePriceResponseBody extends $dara.Model {
   errMessage?: string;
   /**
    * @remarks
-   * HTTP request status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -382,7 +382,7 @@ export class QueryModifyDiskTypePriceResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 32A44F0D-BFF6-5664-999A-218BBDE74XXX
@@ -390,7 +390,7 @@ export class QueryModifyDiskTypePriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Is the request successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

@@ -35,7 +35,7 @@ export class DescribeInstanceConfigsRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The description of the configuration item\\"s feature.
+   * The description of the configuration item\"s feature.
    * 
    * @example
    * 是否开启 UDF。

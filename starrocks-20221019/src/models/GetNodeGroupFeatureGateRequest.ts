@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNodeGroupFeatureGateRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetNodeGroupFeatureGateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Compute group ID.
+   * The compute group ID.
    * 
    * This parameter is required.
    * 

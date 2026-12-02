@@ -23,6 +23,9 @@ export class ListOperationActivityResponseBodyData extends $dara.Model {
    */
   activityStatus?: string;
   /**
+   * @remarks
+   * The number of times the user manually retried the activity in the console.
+   * 
    * @example
    * 0
    */
@@ -36,8 +39,11 @@ export class ListOperationActivityResponseBodyData extends $dara.Model {
    */
   endTime?: number;
   /**
+   * @remarks
+   * The error message of the activity.
+   * 
    * @example
-   * Operation ****** retry
+   * The operation timed out. Please try again
    */
   errMessage?: string;
   /**

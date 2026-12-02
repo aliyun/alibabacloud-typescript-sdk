@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableInternalSlbResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the internal SLB was enabled. Valid values: true, false.
+   * The returned data.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class EnableInternalSlbResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values: true, false.
+   * Indicates whether the request is successful.
    * 
    * @example
    * false
