@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDiskSpecResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order ID. You can obtain the order ID on the <props="china">[Expenses and Costs > My Orders](https://billing-cost.console.aliyun.com/order/list) page.<props="intl">[Expenses and Costs > Order Management](https://usercenter2-intl.aliyun.com/order/list) page.
+   * The order ID. You can obtain the order ID on the <props="china">[Expenses and Costs > My Orders](https://billing-cost.console.aliyun.com/order/list) page.
+   * <props="intl">You can obtain the order ID on the [Expenses and Costs > Order Management](https://usercenter2-intl.aliyun.com/order/list) page.
    * 
    * @example
    * 219861020660568

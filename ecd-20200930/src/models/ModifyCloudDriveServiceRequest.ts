@@ -21,7 +21,7 @@ export class ModifyCloudDriveServiceRequest extends $dara.Model {
   autoCreateUserEnable?: string;
   /**
    * @remarks
-   * The maximum size of the personal space for a user during the automatic creation of a cloud disk user, in bytes.
+   * The maximum personal space capacity for a user during the automatic creation of a cloud disk user, in bytes.
    * 
    * @example
    * 536870912
@@ -47,7 +47,7 @@ export class ModifyCloudDriveServiceRequest extends $dara.Model {
   cdsName?: string;
   /**
    * @remarks
-   * The maximum storage space of the cloud disk, in bytes.
+   * The maximum storage capacity of the cloud disk, in bytes.
    * 
    * @example
    * 536870912000

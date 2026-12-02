@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetUserProfilePathRulesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The desktop group ID.
+   * The ID of the desktop group.
    * 
    * @example
    * dg-2i8qxpv6t1a03****
@@ -23,12 +23,12 @@ export class SetUserProfilePathRulesShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of folder blacklists and whitelists configurations.
+   * The list of folder blacklists and whitelists settings.
    */
   userProfilePathRuleShrink?: string;
   /**
    * @remarks
-   * The directory type to be configured.
+   * The directory type to configure.
    * 
    * @example
    * DesktopGroup

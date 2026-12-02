@@ -27,6 +27,10 @@ export class DescribeSnapshotsRequest extends $dara.Model {
    * testName
    */
   desktopName?: string;
+  /**
+   * @example
+   * office
+   */
   desktopScenario?: string;
   /**
    * @remarks

@@ -24,7 +24,7 @@ export class DescribeVulDetailsResponseBodyCves extends $dara.Model {
    * The vulnerability description.
    * 
    * @example
-   * This update makes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates
+   * This update includes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates
    */
   summary?: string;
   /**

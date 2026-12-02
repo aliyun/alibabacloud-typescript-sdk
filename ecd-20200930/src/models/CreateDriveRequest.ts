@@ -22,7 +22,7 @@ export class CreateDriveRequest extends $dara.Model {
   /**
    * @remarks
    * The storage resource ID.
-   * > You can obtain the ID by calling the DescribeDrives operation.
+   * > You can obtain this ID by calling the DescribeDrives operation.
    * 
    * @example
    * dom-aaaa****
@@ -39,7 +39,7 @@ export class CreateDriveRequest extends $dara.Model {
   /**
    * @remarks
    * The external storage resource ID.
-   * > You can obtain the ID by calling the DescribeDrives operation.
+   * > You can obtain this ID by calling the DescribeDrives operation.
    * 
    * @example
    * 1234****
@@ -47,7 +47,7 @@ export class CreateDriveRequest extends $dara.Model {
   externalDomainId?: string;
   /**
    * @remarks
-   * The list of image platforms for VHD initialization, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHD is initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.
+   * The list of image platforms for which to initialize VHDs, such as WINDOWS_SERVER_2025. This parameter applies to UPM binding scenarios such as workspaces, desktop pools, and cloud application delivery groups. If you specify this parameter, the VHDs are initialized based on the specified platforms. If you do not specify this parameter, the original platform derivation rules for each scenario are used.
    * 
    * @example
    * ["WINDOWS_11","WINDOWS_SERVER_2025"]
@@ -71,7 +71,7 @@ export class CreateDriveRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The storage resource type.
+   * The type of the storage resource.
    * 
    * @example
    * NAS

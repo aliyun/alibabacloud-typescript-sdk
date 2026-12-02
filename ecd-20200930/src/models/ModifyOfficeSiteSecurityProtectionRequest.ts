@@ -12,7 +12,7 @@ export class ModifyOfficeSiteSecurityProtectionRequest extends $dara.Model {
   officeSiteIds?: string[];
   /**
    * @remarks
-   * The Network Security Protection Settings for the office network.
+   * The Network Security Protection Settings for an office network.
    * 
    * This parameter is required.
    * 

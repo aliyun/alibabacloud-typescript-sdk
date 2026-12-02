@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserProfilePathRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.
+   * The desktop group ID. This parameter is required when RuleType is set to DesktopGroup.
    * 
    * @example
    * dg-2i8qxpv6t1a03****

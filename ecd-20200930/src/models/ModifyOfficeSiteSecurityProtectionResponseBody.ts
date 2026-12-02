@@ -13,7 +13,9 @@ export class ModifyOfficeSiteSecurityProtectionResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - true: The operation is successful.
+   * - false: The operation fails.
    * 
    * @example
    * True

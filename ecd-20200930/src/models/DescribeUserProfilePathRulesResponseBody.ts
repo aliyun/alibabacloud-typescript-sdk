@@ -125,7 +125,7 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules ex
 export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRule extends $dara.Model {
   /**
    * @remarks
-   * The ID of the desktop group.
+   * The desktop group ID.
    * 
    * @example
    * dg-4i8fvpv6tfs03****
@@ -175,7 +175,7 @@ export class DescribeUserProfilePathRulesResponseBodyUserProfilePathRule extends
 export class DescribeUserProfilePathRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * A87DBB05-653A-5E4B-B72B-5F4A1E07****

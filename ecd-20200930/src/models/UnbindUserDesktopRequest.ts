@@ -6,6 +6,7 @@ export class UnbindUserDesktopRequest extends $dara.Model {
   desktopAgentIds?: string[];
   desktopGroupId?: string;
   desktopIds?: string[];
+  endUserId?: string;
   force?: boolean;
   reason?: string;
   userDesktopIds?: string[];
@@ -14,6 +15,7 @@ export class UnbindUserDesktopRequest extends $dara.Model {
       desktopAgentIds: 'DesktopAgentIds',
       desktopGroupId: 'DesktopGroupId',
       desktopIds: 'DesktopIds',
+      endUserId: 'EndUserId',
       force: 'Force',
       reason: 'Reason',
       userDesktopIds: 'UserDesktopIds',
@@ -25,6 +27,7 @@ export class UnbindUserDesktopRequest extends $dara.Model {
       desktopAgentIds: { 'type': 'array', 'itemType': 'string' },
       desktopGroupId: 'string',
       desktopIds: { 'type': 'array', 'itemType': 'string' },
+      endUserId: 'string',
       force: 'boolean',
       reason: 'string',
       userDesktopIds: { 'type': 'array', 'itemType': 'string' },

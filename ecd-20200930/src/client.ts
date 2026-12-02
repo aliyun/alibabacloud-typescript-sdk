@@ -634,6 +634,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 进行镜像fota升级
+   * 
+   * @param request - ApproveFotaImageUpdateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ApproveFotaImageUpdateResponse
+   */
+  async approveFotaImageUpdateWithOptions(request: $_model.ApproveFotaImageUpdateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ApproveFotaImageUpdateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.imageId)) {
+      query["ImageId"] = request.imageId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.taskUid)) {
+      query["TaskUid"] = request.taskUid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ApproveFotaImageUpdate",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ApproveFotaImageUpdateResponse>(await this.callApi(params, req, runtime), new $_model.ApproveFotaImageUpdateResponse({}));
+  }
+
+  /**
+   * 进行镜像fota升级
+   * 
+   * @param request - ApproveFotaImageUpdateRequest
+   * @returns ApproveFotaImageUpdateResponse
+   */
+  async approveFotaImageUpdate(request: $_model.ApproveFotaImageUpdateRequest): Promise<$_model.ApproveFotaImageUpdateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.approveFotaImageUpdateWithOptions(request, runtime);
+  }
+
+  /**
    * Allows an image upgrade.
    * 
    * @remarks
@@ -1303,6 +1353,52 @@ export default class Client extends OpenApi {
   async cancelCopyImage(request: $_model.CancelCopyImageRequest): Promise<$_model.CancelCopyImageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.cancelCopyImageWithOptions(request, runtime);
+  }
+
+  /**
+   * Checks whether a user\\"s instance has the specified tag.
+   * 
+   * @param request - CheckUserTagsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckUserTagsResponse
+   */
+  async checkUserTagsWithOptions(request: $_model.CheckUserTagsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CheckUserTagsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      query["Tags"] = request.tags;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckUserTags",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckUserTagsResponse>(await this.callApi(params, req, runtime), new $_model.CheckUserTagsResponse({}));
+  }
+
+  /**
+   * Checks whether a user\\"s instance has the specified tag.
+   * 
+   * @param request - CheckUserTagsRequest
+   * @returns CheckUserTagsResponse
+   */
+  async checkUserTags(request: $_model.CheckUserTagsRequest): Promise<$_model.CheckUserTagsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.checkUserTagsWithOptions(request, runtime);
   }
 
   /**
@@ -2165,6 +2261,44 @@ export default class Client extends OpenApi {
   async createBandwidthResourcePackages(request: $_model.CreateBandwidthResourcePackagesRequest): Promise<$_model.CreateBandwidthResourcePackagesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createBandwidthResourcePackagesWithOptions(request, runtime);
+  }
+
+  /**
+   * @param request - CreateBlindWatermarkBucketRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateBlindWatermarkBucketResponse
+   */
+  async createBlindWatermarkBucketWithOptions(request: $_model.CreateBlindWatermarkBucketRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateBlindWatermarkBucketResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateBlindWatermarkBucket",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateBlindWatermarkBucketResponse>(await this.callApi(params, req, runtime), new $_model.CreateBlindWatermarkBucketResponse({}));
+  }
+
+  /**
+   * @param request - CreateBlindWatermarkBucketRequest
+   * @returns CreateBlindWatermarkBucketResponse
+   */
+  async createBlindWatermarkBucket(request: $_model.CreateBlindWatermarkBucketRequest): Promise<$_model.CreateBlindWatermarkBucketResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createBlindWatermarkBucketWithOptions(request, runtime);
   }
 
   /**
@@ -5046,6 +5180,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 创建文件传输导出sls配置
+   * 
+   * @param request - CreatePostTransferLogToSlsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreatePostTransferLogToSlsResponse
+   */
+  async createPostTransferLogToSlsWithOptions(request: $_model.CreatePostTransferLogToSlsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreatePostTransferLogToSlsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.existedProjectName)) {
+      query["ExistedProjectName"] = request.existedProjectName;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["ProjectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.slsRegionId)) {
+      query["SlsRegionId"] = request.slsRegionId;
+    }
+
+    if (!$dara.isNull(request.ttl)) {
+      query["Ttl"] = request.ttl;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreatePostTransferLogToSls",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreatePostTransferLogToSlsResponse>(await this.callApi(params, req, runtime), new $_model.CreatePostTransferLogToSlsResponse({}));
+  }
+
+  /**
+   * 创建文件传输导出sls配置
+   * 
+   * @param request - CreatePostTransferLogToSlsRequest
+   * @returns CreatePostTransferLogToSlsResponse
+   */
+  async createPostTransferLogToSls(request: $_model.CreatePostTransferLogToSlsRequest): Promise<$_model.CreatePostTransferLogToSlsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createPostTransferLogToSlsWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a bandwidth throttling rule.
    * 
    * @remarks
@@ -5311,6 +5499,44 @@ export default class Client extends OpenApi {
   async createRouteTable(request: $_model.CreateRouteTableRequest): Promise<$_model.CreateRouteTableResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createRouteTableWithOptions(request, runtime);
+  }
+
+  /**
+   * @param request - CreateServiceLinkedRoleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateServiceLinkedRoleResponse
+   */
+  async createServiceLinkedRoleWithOptions(request: $_model.CreateServiceLinkedRoleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateServiceLinkedRoleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateServiceLinkedRole",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateServiceLinkedRoleResponse>(await this.callApi(params, req, runtime), new $_model.CreateServiceLinkedRoleResponse({}));
+  }
+
+  /**
+   * @param request - CreateServiceLinkedRoleRequest
+   * @returns CreateServiceLinkedRoleResponse
+   */
+  async createServiceLinkedRole(request: $_model.CreateServiceLinkedRoleRequest): Promise<$_model.CreateServiceLinkedRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createServiceLinkedRoleWithOptions(request, runtime);
   }
 
   /**
@@ -7021,6 +7247,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 删除录屏文件
+   * 
+   * @param request - DeleteRecordFileRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteRecordFileResponse
+   */
+  async deleteRecordFileWithOptions(request: $_model.DeleteRecordFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteRecordFileResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileNames)) {
+      query["FileNames"] = request.fileNames;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteRecordFile",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteRecordFileResponse>(await this.callApi(params, req, runtime), new $_model.DeleteRecordFileResponse({}));
+  }
+
+  /**
+   * 删除录屏文件
+   * 
+   * @param request - DeleteRecordFileRequest
+   * @returns DeleteRecordFileResponse
+   */
+  async deleteRecordFile(request: $_model.DeleteRecordFileRequest): Promise<$_model.DeleteRecordFileResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteRecordFileWithOptions(request, runtime);
+  }
+
+  /**
    * 删除路由条目
    * 
    * @param request - DeleteRouteEntryRequest
@@ -7322,6 +7594,52 @@ export default class Client extends OpenApi {
   async deleteTemplates(request: $_model.DeleteTemplatesRequest): Promise<$_model.DeleteTemplatesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteTemplatesWithOptions(request, runtime);
+  }
+
+  /**
+   * 删除用户标签
+   * 
+   * @param request - DeleteUserTagsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteUserTagsResponse
+   */
+  async deleteUserTagsWithOptions(request: $_model.DeleteUserTagsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteUserTagsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      query["Tags"] = request.tags;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteUserTags",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteUserTagsResponse>(await this.callApi(params, req, runtime), new $_model.DeleteUserTagsResponse({}));
+  }
+
+  /**
+   * 删除用户标签
+   * 
+   * @param request - DeleteUserTagsRequest
+   * @returns DeleteUserTagsResponse
+   */
+  async deleteUserTags(request: $_model.DeleteUserTagsRequest): Promise<$_model.DeleteUserTagsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteUserTagsWithOptions(request, runtime);
   }
 
   /**
@@ -9209,6 +9527,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status of a cloud desktop.
+   * 
+   * @param request - DescribeDesktopStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeDesktopStatusResponse
+   */
+  async describeDesktopStatusWithOptions(request: $_model.DescribeDesktopStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDesktopStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.desktopId)) {
+      query["DesktopId"] = request.desktopId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeDesktopStatus",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeDesktopStatusResponse>(await this.callApi(params, req, runtime), new $_model.DescribeDesktopStatusResponse({}));
+  }
+
+  /**
+   * Queries the status of a cloud desktop.
+   * 
+   * @param request - DescribeDesktopStatusRequest
+   * @returns DescribeDesktopStatusResponse
+   */
+  async describeDesktopStatus(request: $_model.DescribeDesktopStatusRequest): Promise<$_model.DescribeDesktopStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeDesktopStatusWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of cloud computer specifications.
    * 
    * @param request - DescribeDesktopTypesRequest
@@ -9872,6 +10236,44 @@ export default class Client extends OpenApi {
   async describeEcdReportTasks(request: $_model.DescribeEcdReportTasksRequest): Promise<$_model.DescribeEcdReportTasksResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeEcdReportTasksWithOptions(request, runtime);
+  }
+
+  /**
+   * @param request - DescribeEndUserApplyCoordinateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeEndUserApplyCoordinateResponse
+   */
+  async describeEndUserApplyCoordinateWithOptions(request: $_model.DescribeEndUserApplyCoordinateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeEndUserApplyCoordinateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeEndUserApplyCoordinate",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeEndUserApplyCoordinateResponse>(await this.callApi(params, req, runtime), new $_model.DescribeEndUserApplyCoordinateResponse({}));
+  }
+
+  /**
+   * @param request - DescribeEndUserApplyCoordinateRequest
+   * @returns DescribeEndUserApplyCoordinateResponse
+   */
+  async describeEndUserApplyCoordinate(request: $_model.DescribeEndUserApplyCoordinateRequest): Promise<$_model.DescribeEndUserApplyCoordinateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeEndUserApplyCoordinateWithOptions(request, runtime);
   }
 
   /**
@@ -13301,6 +13703,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * @param request - DescribeUserSlsProjectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeUserSlsProjectResponse
+   */
+  async describeUserSlsProjectWithOptions(request: $_model.DescribeUserSlsProjectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUserSlsProjectResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.slsRegionId)) {
+      query["SlsRegionId"] = request.slsRegionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeUserSlsProject",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeUserSlsProjectResponse>(await this.callApi(params, req, runtime), new $_model.DescribeUserSlsProjectResponse({}));
+  }
+
+  /**
+   * @param request - DescribeUserSlsProjectRequest
+   * @returns DescribeUserSlsProjectResponse
+   */
+  async describeUserSlsProject(request: $_model.DescribeUserSlsProjectRequest): Promise<$_model.DescribeUserSlsProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeUserSlsProjectWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of all authorized users of a shared cloud computer, including the username, email address, phone number, and authorized cloud computer ID.
    * 
    * @param request - DescribeUsersInGroupRequest
@@ -14144,6 +14588,44 @@ export default class Client extends OpenApi {
   async downloadCdsFile(request: $_model.DownloadCdsFileRequest): Promise<$_model.DownloadCdsFileResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.downloadCdsFileWithOptions(request, runtime);
+  }
+
+  /**
+   * @param request - EnableDeliveryUserLogRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableDeliveryUserLogResponse
+   */
+  async enableDeliveryUserLogWithOptions(request: $_model.EnableDeliveryUserLogRequest, runtime: $dara.RuntimeOptions): Promise<$_model.EnableDeliveryUserLogResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableDeliveryUserLog",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableDeliveryUserLogResponse>(await this.callApi(params, req, runtime), new $_model.EnableDeliveryUserLogResponse({}));
+  }
+
+  /**
+   * @param request - EnableDeliveryUserLogRequest
+   * @returns EnableDeliveryUserLogResponse
+   */
+  async enableDeliveryUserLog(request: $_model.EnableDeliveryUserLogRequest): Promise<$_model.EnableDeliveryUserLogResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.enableDeliveryUserLogWithOptions(request, runtime);
   }
 
   /**
@@ -15847,6 +16329,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * @param request - MigratePolicyGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns MigratePolicyGroupResponse
+   */
+  async migratePolicyGroupWithOptions(request: $_model.MigratePolicyGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.MigratePolicyGroupResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.policyGroupId)) {
+      query["PolicyGroupId"] = request.policyGroupId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "MigratePolicyGroup",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.MigratePolicyGroupResponse>(await this.callApi(params, req, runtime), new $_model.MigratePolicyGroupResponse({}));
+  }
+
+  /**
+   * @param request - MigratePolicyGroupRequest
+   * @returns MigratePolicyGroupResponse
+   */
+  async migratePolicyGroup(request: $_model.MigratePolicyGroupRequest): Promise<$_model.MigratePolicyGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.migratePolicyGroupWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies an Active Directory (AD) directory.
    * 
    * @remarks
@@ -17087,12 +17611,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+   * Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
    * 
    * @remarks
-   * When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-   * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-   * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+   * When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+   * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+   * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
    * 
    * @param request - ModifyCloudDrivePermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17139,12 +17663,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.
+   * Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.
    * 
    * @remarks
-   * When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-   * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-   * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.
+   * When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+   * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+   * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.
    * 
    * @param request - ModifyCloudDrivePermissionRequest
    * @returns ModifyCloudDrivePermissionResponse
@@ -18149,10 +18673,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+   * Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
    * 
    * @remarks
-   * When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+   * When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
    * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
    * 
    * @param request - ModifyDiskSpecRequest
@@ -18208,10 +18732,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.
+   * Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.
    * 
    * @remarks
-   * When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.
+   * When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.
    * > Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.
    * 
    * @param request - ModifyDiskSpecRequest
@@ -18483,7 +19007,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the bandwidth of an Internet access package (to be deprecated).
+   * Updates the bandwidth of an Internet access package (to be deprecated).
    * 
    * @param request - ModifyNetworkPackageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18522,7 +19046,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the bandwidth of an Internet access package (to be deprecated).
+   * Updates the bandwidth of an Internet access package (to be deprecated).
    * 
    * @param request - ModifyNetworkPackageRequest
    * @returns ModifyNetworkPackageResponse
@@ -20772,6 +21296,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 批量重启桌面组桌面
+   * 
+   * @param request - RebootDesktopsInGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RebootDesktopsInGroupResponse
+   */
+  async rebootDesktopsInGroupWithOptions(request: $_model.RebootDesktopsInGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RebootDesktopsInGroupResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.desktopGroupId)) {
+      query["DesktopGroupId"] = request.desktopGroupId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RebootDesktopsInGroup",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RebootDesktopsInGroupResponse>(await this.callApi(params, req, runtime), new $_model.RebootDesktopsInGroupResponse({}));
+  }
+
+  /**
+   * 批量重启桌面组桌面
+   * 
+   * @param request - RebootDesktopsInGroupRequest
+   * @returns RebootDesktopsInGroupResponse
+   */
+  async rebootDesktopsInGroup(request: $_model.RebootDesktopsInGroupRequest): Promise<$_model.RebootDesktopsInGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.rebootDesktopsInGroupWithOptions(request, runtime);
+  }
+
+  /**
    * Changes the image for one or more cloud computers.
    * 
    * @remarks
@@ -22242,7 +22812,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the directory blacklists and whitelists for the UPM feature.
+   * Configures the folder blacklists and whitelists settings for the UPM feature.
    * 
    * @param tmpReq - SetUserProfilePathRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22291,7 +22861,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the directory blacklists and whitelists for the UPM feature.
+   * Configures the folder blacklists and whitelists settings for the UPM feature.
    * 
    * @param request - SetUserProfilePathRulesRequest
    * @returns SetUserProfilePathRulesResponse
@@ -22351,6 +22921,52 @@ export default class Client extends OpenApi {
   async startDesktops(request: $_model.StartDesktopsRequest): Promise<$_model.StartDesktopsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.startDesktopsWithOptions(request, runtime);
+  }
+
+  /**
+   * 批量开启桌面组桌面
+   * 
+   * @param request - StartDesktopsInGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StartDesktopsInGroupResponse
+   */
+  async startDesktopsInGroupWithOptions(request: $_model.StartDesktopsInGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StartDesktopsInGroupResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.desktopGroupId)) {
+      query["DesktopGroupId"] = request.desktopGroupId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StartDesktopsInGroup",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StartDesktopsInGroupResponse>(await this.callApi(params, req, runtime), new $_model.StartDesktopsInGroupResponse({}));
+  }
+
+  /**
+   * 批量开启桌面组桌面
+   * 
+   * @param request - StartDesktopsInGroupRequest
+   * @returns StartDesktopsInGroupResponse
+   */
+  async startDesktopsInGroup(request: $_model.StartDesktopsInGroupRequest): Promise<$_model.StartDesktopsInGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.startDesktopsInGroupWithOptions(request, runtime);
   }
 
   /**
@@ -22422,6 +23038,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 批量关闭桌面组桌面
+   * 
+   * @param request - StopDesktopsInGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StopDesktopsInGroupResponse
+   */
+  async stopDesktopsInGroupWithOptions(request: $_model.StopDesktopsInGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StopDesktopsInGroupResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.desktopGroupId)) {
+      query["DesktopGroupId"] = request.desktopGroupId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StopDesktopsInGroup",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StopDesktopsInGroupResponse>(await this.callApi(params, req, runtime), new $_model.StopDesktopsInGroupResponse({}));
+  }
+
+  /**
+   * 批量关闭桌面组桌面
+   * 
+   * @param request - StopDesktopsInGroupRequest
+   * @returns StopDesktopsInGroupResponse
+   */
+  async stopDesktopsInGroup(request: $_model.StopDesktopsInGroupRequest): Promise<$_model.StopDesktopsInGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.stopDesktopsInGroupWithOptions(request, runtime);
+  }
+
+  /**
    * Stop a process that executes the Cloud Assistant script in one or more cloud computers.
    * 
    * @remarks
@@ -22475,6 +23137,44 @@ export default class Client extends OpenApi {
   async stopInvocation(request: $_model.StopInvocationRequest): Promise<$_model.StopInvocationResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.stopInvocationWithOptions(request, runtime);
+  }
+
+  /**
+   * @param request - StopPostUserAuditLogRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StopPostUserAuditLogResponse
+   */
+  async stopPostUserAuditLogWithOptions(request: $_model.StopPostUserAuditLogRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StopPostUserAuditLogResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.slsRegionId)) {
+      query["SlsRegionId"] = request.slsRegionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StopPostUserAuditLog",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StopPostUserAuditLogResponse>(await this.callApi(params, req, runtime), new $_model.StopPostUserAuditLogResponse({}));
+  }
+
+  /**
+   * @param request - StopPostUserAuditLogRequest
+   * @returns StopPostUserAuditLogResponse
+   */
+  async stopPostUserAuditLog(request: $_model.StopPostUserAuditLogRequest): Promise<$_model.StopPostUserAuditLogResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.stopPostUserAuditLogWithOptions(request, runtime);
   }
 
   /**
@@ -22661,6 +23361,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.desktopIds)) {
       query["DesktopIds"] = request.desktopIds;
+    }
+
+    if (!$dara.isNull(request.endUserId)) {
+      query["EndUserId"] = request.endUserId;
     }
 
     if (!$dara.isNull(request.force)) {
@@ -22861,6 +23565,52 @@ export default class Client extends OpenApi {
   async updateFotaTask(request: $_model.UpdateFotaTaskRequest): Promise<$_model.UpdateFotaTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateFotaTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * 设置驱动可用状态
+   * 
+   * @param request - UpdatePeripheralDriverSwitchStatusRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdatePeripheralDriverSwitchStatusResponse
+   */
+  async updatePeripheralDriverSwitchStatusWithOptions(request: $_model.UpdatePeripheralDriverSwitchStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdatePeripheralDriverSwitchStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.driverOwnerType)) {
+      query["DriverOwnerType"] = request.driverOwnerType;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdatePeripheralDriverSwitchStatus",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdatePeripheralDriverSwitchStatusResponse>(await this.callApi(params, req, runtime), new $_model.UpdatePeripheralDriverSwitchStatusResponse({}));
+  }
+
+  /**
+   * 设置驱动可用状态
+   * 
+   * @param request - UpdatePeripheralDriverSwitchStatusRequest
+   * @returns UpdatePeripheralDriverSwitchStatusResponse
+   */
+  async updatePeripheralDriverSwitchStatus(request: $_model.UpdatePeripheralDriverSwitchStatusRequest): Promise<$_model.UpdatePeripheralDriverSwitchStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updatePeripheralDriverSwitchStatusWithOptions(request, runtime);
   }
 
   /**
