@@ -62,8 +62,8 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the VPN gateway. Valid values:
-   * - Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.
-   * - Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.
+   * - Traditional: traditional VPN gateway that covers IPsec and SSL features.
+   * - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
    * 
    * @example
    * Enhanced.SiteToSite
@@ -93,7 +93,7 @@ export class DescribeVpnGatewaysRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Valid values: **1** to **50**. Default value: **10**.
+   * The number of entries per page for paging queries. Valid values: **1** to **50**. Default value: **10**.
    * 
    * @example
    * 10

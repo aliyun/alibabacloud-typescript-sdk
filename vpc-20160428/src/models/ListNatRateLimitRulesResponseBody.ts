@@ -15,8 +15,8 @@ export class ListNatRateLimitRulesResponseBodyRuleInfos extends $dara.Model {
    * @remarks
    * The source match type of the rate limiting rule. Valid values:
    * 
-   * - **CIDR**: CIDR block match. This is the default value.
-   * - **TUNNEL**: tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.
+   * - **CIDR**: CIDR block match (default value).
+   * - **TUNNEL**: Tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.
    * 
    * @example
    * CIDR
@@ -54,9 +54,9 @@ export class ListNatRateLimitRulesResponseBodyRuleInfos extends $dara.Model {
   /**
    * @remarks
    * The status of the rate limiting rule. Valid values:
-   * - **Created**: The rule is available.
-   * - **Deleting**: The rule is being deleted.
-   * - **Modifying**: The rule is being modified.
+   * - **Created**: Available.
+   * - **Deleting**: Being deleted.
+   * - **Modifying**: Being modified.
    * 
    * @example
    * Available
@@ -64,7 +64,7 @@ export class ListNatRateLimitRulesResponseBodyRuleInfos extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tunnel index. If the MatchType parameter is set to TUNNEL, a corresponding SNAT rule must exist.
+   * The tunnel index. If MatchType is set to TUNNEL, a corresponding SNAT rule must exist.
    * 
    * @example
    * 1
@@ -119,7 +119,7 @@ export class ListNatRateLimitRulesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The NAT gateway instance ID.
+   * The instance ID of the NAT gateway.
    * 
    * @example
    * ngw-bp1b0lic8uz4r6vf2****

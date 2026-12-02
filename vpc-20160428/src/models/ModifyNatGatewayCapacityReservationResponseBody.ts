@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus extends $dara.Model {
   /**
    * @remarks
-   * The reason for the processing failure.
+   * The reason for the failure.
    * 
    * @example
    * No Available Resource
@@ -14,10 +14,15 @@ export class ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationS
   /**
    * @remarks
    * The status of the resource reservation. Valid values:
+   * 
    * - pending: The reservation is in progress.
-   * - provisioned: The reservation is completed.
+   * 
+   * - provisioned: The resource is reserved.
+   * 
    * - failed: The reservation failed.
+   * 
    * - deleting: The reservation is being deleted.
+   * 
    * - deleted: The reservation is deleted.
    * 
    * @example
@@ -50,7 +55,7 @@ export class ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationS
 export class ModifyNatGatewayCapacityReservationResponseBodyNatGatewayCapacity extends $dara.Model {
   /**
    * @remarks
-   * The number of LCUs reserved per hour.
+   * The number of load balancer capacity units (LCUs) reserved per hour.
    * 
    * @example
    * 100
@@ -96,7 +101,7 @@ export class ModifyNatGatewayCapacityReservationResponseBodyNatGatewayPerformanc
   cps?: number;
   /**
    * @remarks
-   * The number of packets per second.
+   * The number of packets. Unit: PPS.
    * 
    * @example
    * 3200000
@@ -145,7 +150,7 @@ export class ModifyNatGatewayCapacityReservationResponseBody extends $dara.Model
   capacityReservationStatus?: ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus;
   /**
    * @remarks
-   * The remaining number of times that you can downgrade or cancel the resource reservation.
+   * The remaining number of times that you can downgrade the configuration or cancel the resource reservation.
    * 
    * @example
    * 2

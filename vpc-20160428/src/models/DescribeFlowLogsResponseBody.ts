@@ -207,7 +207,7 @@ export class DescribeFlowLogsResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries per page for paging in a paged query.
+   * The number of entries per page for a paging query.
    * 
    * @example
    * 20

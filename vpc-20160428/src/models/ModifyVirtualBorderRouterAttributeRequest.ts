@@ -9,12 +9,12 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
    * 
    * - **VlanId**: the VLAN ID of the VBR instance.
    * - **CircuitCode**: the circuit encoding provided by the carrier for the Express Connect circuit.
-   * - **LocalGatewayIp**: the IP address of the VBR on the Alibaba Cloud side.
-   * - **PeerGatewayIp**: the IP address of the VBR on the customer side.
-   * - **PeeringSubnetMask**: the subnet mask of the IP addresses of the VBR on the Alibaba Cloud side and the customer side.
-   * - **LocalIpv6GatewayIp**: the IPv6 address of the VBR on the Alibaba Cloud side.
-   * - **PeerIpv6GatewayIp**: the IPv6 address of the VBR on the customer side.
-   * - **PeeringIpv6SubnetMask**: the subnet mask of the IPv6 addresses of the VBR on the Alibaba Cloud side and the customer side.
+   * - **LocalGatewayIp**: the IP address of the VBR instance on the Alibaba Cloud side.
+   * - **PeerGatewayIp**: the IP address of the VBR instance on the customer side.
+   * - **PeeringSubnetMask**: the subnet mask of the IP addresses of the VBR instance on the Alibaba Cloud side and the customer side.
+   * - **LocalIpv6GatewayIp**: the IPv6 address of the VBR instance on the Alibaba Cloud side.
+   * - **PeerIpv6GatewayIp**: the IPv6 address of the VBR instance on the customer side.
+   * - **PeeringIpv6SubnetMask**: the subnet mask of the IPv6 addresses of the VBR instance on the Alibaba Cloud side and the customer side.
    * - **ipv6Enable**: specifies whether to enable IPv6.
    * - **PhysicalConnectionId**: the instance ID of the Express Connect circuit.
    * 
@@ -37,7 +37,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
   associatedPhysicalConnections?: string;
   /**
    * @remarks
-   * The bandwidth value. Unit: Mbit/s.
+   * The bandwidth. Unit: Mbit/s.
    * 
    * @example
    * 100
@@ -57,7 +57,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
    * 
@@ -69,7 +69,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
    * @remarks
    * The description of the VBR.
    * 
-   * The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+   * The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
    * 
    * @example
    * desc
@@ -87,7 +87,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
   detectMultiplier?: number;
   /**
    * @remarks
-   * Specifies whether to enable IPv6.
+   * Specifies whether to enable IPv6. Valid values:
    * 
    * - **true**: enables IPv6.
    * 
@@ -125,7 +125,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
   minRxInterval?: number;
   /**
    * @remarks
-   * The send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: **200** to **1000**. Unit: milliseconds.
+   * Configures the send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: **200** to **1000**. Unit: milliseconds.
    * 
    * @example
    * 300
@@ -134,7 +134,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
   /**
    * @remarks
    * The maximum transmission unit (MTU) value supported by the VBR. Valid values: 1500 and 8500.
-   * You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs within the same ECR.
+   * You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs in the same ECR.
    * 
    * @example
    * 1500
@@ -144,7 +144,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
    * @remarks
    * The name of the VBR.
    * 
-   * The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
+   * The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-). It cannot start with `http://` or `https://`.
    * 
    * @example
    * VBR
@@ -168,7 +168,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
    * 
    * - Only the owner of the VBR can specify or modify this property.
    * 
-   * - This parameter is required when you create a VBR for the owner of the Express Connect circuit. This parameter is not required when you create a VBR for another account.
+   * - This parameter is required when you create a VBR for the owner of the Express Connect circuit, and is not required when you create a VBR for another account.
    * 
    * @example
    * 2001:XXXX:3c4d:0015:0000:0000:0000:2a2b
@@ -210,7 +210,7 @@ export class ModifyVirtualBorderRouterAttributeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Specifies whether to allow service access between data centers.
+   * Specifies whether to allow service access between data centers. Valid values:
    * 
    * - true: allows service access between data centers.
    * 

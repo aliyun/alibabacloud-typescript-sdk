@@ -95,7 +95,7 @@ export class CalculateNatGatewayCapacityUnitsResponseBodyNatGatewayPerformanceVa
 export class CalculateNatGatewayCapacityUnitsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the calculated equivalent reserved CUs.
+   * The details of the calculated equivalent resource reservation CUs.
    */
   natGatewayCapacity?: CalculateNatGatewayCapacityUnitsResponseBodyNatGatewayCapacity;
   /**

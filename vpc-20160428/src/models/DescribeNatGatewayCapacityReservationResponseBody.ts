@@ -13,11 +13,11 @@ export class DescribeNatGatewayCapacityReservationResponseBodyCapacityReservatio
   reason?: string;
   /**
    * @remarks
-   * The resource reservation status. Valid values:
+   * The capacity reservation status. Valid values:
    * 
-   * - pending: The reservation is in progress.
+   * - pending: The reservation is pending.
    * 
-   * - provisioned: The reservation is completed.
+   * - provisioned: The reservation is provisioned.
    * 
    * - failed: The reservation failed.
    * 
@@ -85,7 +85,7 @@ export class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayCapacity
 export class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues extends $dara.Model {
   /**
    * @remarks
-   * The bandwidth value. Unit: Gbit/s.
+   * The bandwidth value. Unit: Gbps.
    * 
    * @example
    * 20
@@ -93,7 +93,7 @@ export class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerforma
   bandwidth?: number;
   /**
    * @remarks
-   * The number of new connections per second.
+   * The number of new connections.
    * 
    * @example
    * 100000
@@ -145,12 +145,12 @@ export class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerforma
 export class DescribeNatGatewayCapacityReservationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The resource reservation status.
+   * The capacity reservation status.
    */
   capacityReservationStatus?: DescribeNatGatewayCapacityReservationResponseBodyCapacityReservationStatus;
   /**
    * @remarks
-   * The remaining number of times that you can downgrade or cancel the resource reservation.
+   * The remaining number of times that you can downgrade or cancel the capacity reservation.
    * 
    * @example
    * 2
@@ -158,10 +158,10 @@ export class DescribeNatGatewayCapacityReservationResponseBody extends $dara.Mod
   decreaseRequestsRemaining?: string;
   /**
    * @remarks
-   * The time when the resource reservation was last modified.
+   * The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.
    * 
    * @example
-   * 2026-07-02 10:07:51
+   * 1767323045000
    */
   lastModifiedTime?: number;
   /**
@@ -179,7 +179,7 @@ export class DescribeNatGatewayCapacityReservationResponseBody extends $dara.Mod
   natGatewayId?: string;
   /**
    * @remarks
-   * The performance metrics of the NAT gateway resource reservation.
+   * The performance metrics of the NAT gateway capacity reservation.
    */
   natGatewayPerformanceValues?: DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues;
   /**

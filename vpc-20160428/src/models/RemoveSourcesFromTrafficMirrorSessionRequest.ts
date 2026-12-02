@@ -7,7 +7,7 @@ export class RemoveSourcesFromTrafficMirrorSessionRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
    * 
@@ -17,11 +17,11 @@ export class RemoveSourcesFromTrafficMirrorSessionRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run on the request. Valid values:
+   * Specifies whether to only precheck the request. Valid values:
    * 
-   * - **true**: performs a dry run and does not remove the traffic mirror sources. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+   * - **true**: prechecks the request without removing the traffic mirror sources. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
    * 
-   * - **false** (default): sends a normal request and removes the traffic mirror sources if the request passes the check.
+   * - **false** (default): sends the request. If the request passes the precheck, the traffic mirror sources are removed.
    * 
    * @example
    * false
@@ -58,7 +58,7 @@ export class RemoveSourcesFromTrafficMirrorSessionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * eni-j6c8znm5l1yt4sox****
+   * ["eni-j6c8znm5l1yt4sox****"]
    */
   trafficMirrorSourceIds?: string[];
   static names(): { [key: string]: string } {

@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNatRateLimitRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
-   * 
-   * You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
    * 
@@ -37,7 +35,7 @@ export class ListNatRateLimitRulesRequest extends $dara.Model {
    * 
    * - If this is your first query or no next query is to be sent, ignore this parameter.
    * 
-   * - If a next query is to be sent, set the value to the **NextToken** value returned from the last call.
+   * - If a next query is to be sent, set the value to the **NextToken** value returned from the last API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -48,7 +46,7 @@ export class ListNatRateLimitRulesRequest extends $dara.Model {
    * @remarks
    * The region ID of the NAT gateway.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
    * 
    * @example
    * cn-hangzhou
@@ -56,7 +54,7 @@ export class ListNatRateLimitRulesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the rate limiting rules.
+   * The IDs of the rate limiting rules to be queried.
    */
   ruleIds?: string[];
   /**
@@ -69,7 +67,7 @@ export class ListNatRateLimitRulesRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The source IP address CIDR block of the rate limiting rule.
+   * The source IP address range of the rate limiting rule to be queried.
    * 
    * @example
    * 10.1.1.0/24

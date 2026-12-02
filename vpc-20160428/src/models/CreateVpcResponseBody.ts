@@ -13,7 +13,7 @@ export class CreateVpcResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmxazb4ph6aiy****
@@ -21,7 +21,7 @@ export class CreateVpcResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the route table that is automatically created when the VPC is created.
+   * The ID of the route table that is automatically created after you create a VPC.
    * 
    * @example
    * vtb-bp145q7glnuzdv****
@@ -29,7 +29,7 @@ export class CreateVpcResponseBody extends $dara.Model {
   routeTableId?: string;
   /**
    * @remarks
-   * The ID of the vRouter that is automatically created when the VPC is created.
+   * The ID of the vRouter that is automatically created after you create a VPC.
    * 
    * @example
    * vrt-bp1lhl0taikrteen8****

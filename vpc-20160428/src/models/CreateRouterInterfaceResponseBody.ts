@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRouterInterfaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order ID. This parameter is returned when the subscription billing method is selected.
+   * The order ID. This parameter is returned only when the billing method is set to subscription.
    * 
    * @example
    * 20210101123456

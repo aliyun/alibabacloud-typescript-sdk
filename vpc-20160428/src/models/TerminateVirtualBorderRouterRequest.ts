@@ -21,7 +21,7 @@ export class TerminateVirtualBorderRouterRequest extends $dara.Model {
    * @remarks
    * The region where the VBR is deployed.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 

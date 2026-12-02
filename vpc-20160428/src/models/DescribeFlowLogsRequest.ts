@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFlowLogsRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+   * The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
    * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -15,7 +15,7 @@ export class DescribeFlowLogsRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+   * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
    * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -95,7 +95,7 @@ export class DescribeFlowLogsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **20**.
+   * The number of entries per page for a paging query. Maximum value: **50**. Default value: **20**.
    * 
    * @example
    * 20
@@ -103,7 +103,7 @@ export class DescribeFlowLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The Log Service project that manages the captured traffic.
+   * The Simple Log Service project that manages the captured traffic.
    * 
    * @example
    * FlowLogProject
@@ -113,7 +113,7 @@ export class DescribeFlowLogsRequest extends $dara.Model {
    * @remarks
    * The region ID of the flow log.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 
@@ -141,13 +141,13 @@ export class DescribeFlowLogsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The resource type of the traffic to catch. Valid values:
+   * The type of the resource whose traffic you want to catch. Valid values:
    *           
    * - **NetworkInterface**: elastic network interface controller (NIC).
    *   
-   * - **VSwitch**: all elastic network interface controller (NIC) in a vSwitch.
+   * - **VSwitch**: all elastic network interface controller (NIC) instances in the vSwitch.
    *   
-   * - **VPC**: all elastic network interface controller (NIC) in a virtual private cloud (VPC).
+   * - **VPC**: all elastic network interface controller (NIC) instances in the virtual private cloud (VPC).
    * 
    * @example
    * NetworkInterface
@@ -174,13 +174,13 @@ export class DescribeFlowLogsRequest extends $dara.Model {
   tags?: DescribeFlowLogsRequestTags[];
   /**
    * @remarks
-   * The traffic type to catch. Valid values:
+   * The traffic type to collect. Valid values:
    *           
    * - **All**: all traffic.
    *   
-   * - **Allow**: traffic that access control allows.
+   * - **Allow**: traffic allowed by access control.
    *   
-   * - **Drop**: traffic that access control policies deny.
+   * - **Drop**: traffic that access control rules deny.
    * 
    * @example
    * All

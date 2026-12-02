@@ -51,7 +51,7 @@ export class DeleteRouteTargetGroupRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * You can use the client to generate the token. Make sure that the token is unique across different requests. The token can be up to 64 ASCII characters in length.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
    * 
@@ -61,15 +61,22 @@ export class DeleteRouteTargetGroupRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run without performing the actual operation.
+   * Specifies whether to perform a dry run without actually executing the operation.
    */
   dryRun?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to force delete the route target group. Valid values:
+   * 
+   * - **true**: force deletes the route target group. The route target group can be deleted even if it is referenced by a route entry. When the route target group is deleted, the route entries that point to the route target group are also deleted.
+   * - **false** (default): does not force delete the route target group. If the route target group is referenced by a route entry, it cannot be deleted, and the DependencyViolation.RouteEntry error is returned.
+   */
   forceDelete?: boolean;
   /**
    * @remarks
    * The region ID of the resource group to be modified.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -79,7 +86,7 @@ export class DeleteRouteTargetGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The instance ID of the routing target group.
+   * The routing target group instance ID.
    * 
    * This parameter is required.
    * 

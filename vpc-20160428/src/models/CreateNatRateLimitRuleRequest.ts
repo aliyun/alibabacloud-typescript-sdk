@@ -15,7 +15,7 @@ export class CreateNatRateLimitRuleRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
    * 
@@ -25,12 +25,12 @@ export class CreateNatRateLimitRuleRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
+   * Specifies whether to perform a dry run on the request. Valid values:
    * 
-   * - **true**: The system prechecks the request without creating the rate limiting rule. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **true**: The system performs a dry run on the request without creating the rate limiting rule. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
    * 
    * 
-   * - **false** (default): The system sends a normal request. If the request passes the precheck, the rate limiting rule is created.
+   * - **false** (default): The system sends a normal request. If the request passes the dry run, the rate limiting rule is created.
    * 
    * @example
    * false
@@ -38,10 +38,10 @@ export class CreateNatRateLimitRuleRequest extends $dara.Model {
   dryRun?: string;
   /**
    * @remarks
-   * The source match type for rate limiting. Valid values:
+   * The source matching type for rate limiting. Valid values:
    * 
-   * CIDR: CIDR block match. This is the default value.
-   * TUNNEL: tunnel match. If you set the value to TUNNEL, a corresponding SNAT rule of the TUNNEL type must exist.
+   * CIDR: CIDR block matching. This is the default value.
+   * TUNNEL: tunnel matching. If you set the value to TUNNEL, a corresponding SNAT rule of the TUNNEL type must exist.
    * 
    * @example
    * CIDR
@@ -59,7 +59,7 @@ export class CreateNatRateLimitRuleRequest extends $dara.Model {
    * @remarks
    * The region ID of the NAT gateway.
    * 
-   * You can call the DescribeRegions operation to query region IDs.
+   * You can call the DescribeRegions operation to query the region ID.
    * 
    * @example
    * cn-hangzhou
@@ -83,7 +83,7 @@ export class CreateNatRateLimitRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The list of source CIDR blocks to which the rate limiting rule applies.
+   * The list of source CIDR blocks to be rate-limited.
    */
   sourceCIDRs?: string[];
   /**

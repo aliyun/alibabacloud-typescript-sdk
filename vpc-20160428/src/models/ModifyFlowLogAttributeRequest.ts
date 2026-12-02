@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyFlowLogAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The sampling interval of the flow log. Unit: minutes. Valid values: **1**, **5**, and **10**.
+   * The new sampling interval of the flow log. Unit: minutes. Valid values: **1**, **5**, and **10**.
    * 
    * @example
    * 1
@@ -13,9 +13,9 @@ export class ModifyFlowLogAttributeRequest extends $dara.Model {
   aggregationInterval?: number;
   /**
    * @remarks
-   * The description of the flow log.
+   * The new description of the flow log.
    * 
-   * The description must be 1 to 256 characters in length, and cannot start with `http://` or `https://`.
+   * The description must be 1 to 256 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * This is my Flowlog.
@@ -23,7 +23,7 @@ export class ModifyFlowLogAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The flow log ID.
+   * The ID of the flow log.
    * 
    * This parameter is required.
    * 
@@ -33,9 +33,9 @@ export class ModifyFlowLogAttributeRequest extends $dara.Model {
   flowLogId?: string;
   /**
    * @remarks
-   * The name of the flow log.
+   * The new name of the flow log.
    * 
-   * The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+   * The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * myFlowlog
@@ -49,6 +49,13 @@ export class ModifyFlowLogAttributeRequest extends $dara.Model {
    * IPv4
    */
   ipVersion?: string;
+  /**
+   * @remarks
+   * The custom log field format of the flow log. The format consists of one or more `${field_name}` strings separated by spaces. Fields cannot be repeated and must be supported. If this parameter is not specified or is set to `DEFAULT`, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.
+   * 
+   * @example
+   * ${account-id} ${vpc-id} ${srcaddr} ${dstaddr}
+   */
   logFormat?: string;
   ownerAccount?: string;
   ownerId?: number;

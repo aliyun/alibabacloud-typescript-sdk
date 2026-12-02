@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyFlowLogAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F7DDDC17-FA06-4AC2-8F35-59D2470FCFC1

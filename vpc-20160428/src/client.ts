@@ -714,13 +714,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more traffic mirror sources to a traffic mirror session.
+   * Adds traffic mirror sources to a traffic mirror session.
    * 
    * @remarks
-   * - The **AddSourcesToTrafficMirrorSession** operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the addition status of the traffic mirror sources:
+   * - The **AddSourcesToTrafficMirrorSession** operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the addition status of the traffic mirror sources:
    *     - If the traffic mirror session is in the **Modifying** state, the traffic mirror sources are being added.
    *     - If the traffic mirror session is in the **Created** state, the traffic mirror sources are added.
-   * - You cannot call the **AddSourcesToTrafficMirrorSession** operation to concurrently add traffic mirror sources to the same traffic mirror session.
+   * - You cannot call the **AddSourcesToTrafficMirrorSession** operation to add traffic mirror sources to the same traffic mirror session concurrently.
    * 
    * @param request - AddSourcesToTrafficMirrorSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -783,13 +783,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more traffic mirror sources to a traffic mirror session.
+   * Adds traffic mirror sources to a traffic mirror session.
    * 
    * @remarks
-   * - The **AddSourcesToTrafficMirrorSession** operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the addition status of the traffic mirror sources:
+   * - The **AddSourcesToTrafficMirrorSession** operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the addition status of the traffic mirror sources:
    *     - If the traffic mirror session is in the **Modifying** state, the traffic mirror sources are being added.
    *     - If the traffic mirror session is in the **Created** state, the traffic mirror sources are added.
-   * - You cannot call the **AddSourcesToTrafficMirrorSession** operation to concurrently add traffic mirror sources to the same traffic mirror session.
+   * - You cannot call the **AddSourcesToTrafficMirrorSession** operation to add traffic mirror sources to the same traffic mirror session concurrently.
    * 
    * @param request - AddSourcesToTrafficMirrorSessionRequest
    * @returns AddSourcesToTrafficMirrorSessionResponse
@@ -4827,8 +4827,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * The **CreateFlowLog** operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/448670.html) operation to query the creation status of the flow log:
-   * - If the flow log is in the **Activating** state, the flow log is being created.
-   * - If the flow log is in the **Active** state, the flow log is created and started.
+   * - When the flow log is in the **Activating** state, the flow log is being created.
+   * - When the flow log is in the **Active** state, the flow log is created and started.
    * 
    * @param request - CreateFlowLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4931,8 +4931,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * The **CreateFlowLog** operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/448670.html) operation to query the creation status of the flow log:
-   * - If the flow log is in the **Activating** state, the flow log is being created.
-   * - If the flow log is in the **Active** state, the flow log is created and started.
+   * - When the flow log is in the **Activating** state, the flow log is being created.
+   * - When the flow log is in the **Active** state, the flow log is created and started.
    * 
    * @param request - CreateFlowLogRequest
    * @returns CreateFlowLogResponse
@@ -6553,14 +6553,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.
+   * Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.
    * 
    * @remarks
-   * This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+   * This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this topic refers to both types of NAT gateways unless otherwise specified.
    * When you call this operation to add a rate limiting rule, take note of the following items:
-   * - The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.
-   *   - If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.
-   *   - If the rule is in the Available state, the source IP address rate limiting rule is created.
+   * - The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.
+   *   - If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.
+   *   - If the rule is in the Available state, the source IP address-based rate limiting rule is created.
    * 
    * @param request - CreateNatRateLimitRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6627,14 +6627,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.
+   * Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.
    * 
    * @remarks
-   * This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+   * This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this topic refers to both types of NAT gateways unless otherwise specified.
    * When you call this operation to add a rate limiting rule, take note of the following items:
-   * - The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.
-   *   - If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.
-   *   - If the rule is in the Available state, the source IP address rate limiting rule is created.
+   * - The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.
+   *   - If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.
+   *   - If the rule is in the Available state, the source IP address-based rate limiting rule is created.
    * 
    * @param request - CreateNatRateLimitRuleRequest
    * @returns CreateNatRateLimitRuleResponse
@@ -7624,10 +7624,10 @@ export default class Client extends OpenApi {
    * @remarks
    * When you call this operation to create a router interface, take note of the following items: 
    * - A maximum of one pair of interconnected router interfaces can exist between any two routers.  
-   * - A maximum of five router interfaces can be created on a single router.  
-   * - If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  
+   * - You can create a maximum of five router interfaces on a single router.  
+   * - You cannot create a router interface if your account has overdue payments for router interfaces.  
    * - Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   
-   * - A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  
+   * - A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  
    *       
    * - You can use this operation to create subscription and pay-as-you-go router interfaces.
    * 
@@ -7781,10 +7781,10 @@ export default class Client extends OpenApi {
    * @remarks
    * When you call this operation to create a router interface, take note of the following items: 
    * - A maximum of one pair of interconnected router interfaces can exist between any two routers.  
-   * - A maximum of five router interfaces can be created on a single router.  
-   * - If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  
+   * - You can create a maximum of five router interfaces on a single router.  
+   * - You cannot create a router interface if your account has overdue payments for router interfaces.  
    * - Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   
-   * - A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  
+   * - A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  
    *       
    * - You can use this operation to create subscription and pay-as-you-go router interfaces.
    * 
@@ -8322,7 +8322,7 @@ export default class Client extends OpenApi {
    * Creates a traffic mirror session.
    * 
    * @remarks
-   * The **CreateTrafficMirrorSession** operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the creation status of the traffic mirror session:
+   * The **CreateTrafficMirrorSession** operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the creation status of the traffic mirror session:
    * - If the traffic mirror session is in the **Creating** state, the traffic mirror session is being created.
    * - If the traffic mirror session is in the **Created** state, the traffic mirror session is created.
    * 
@@ -8430,7 +8430,7 @@ export default class Client extends OpenApi {
    * Creates a traffic mirror session.
    * 
    * @remarks
-   * The **CreateTrafficMirrorSession** operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the creation status of the traffic mirror session:
+   * The **CreateTrafficMirrorSession** operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the creation status of the traffic mirror session:
    * - If the traffic mirror session is in the **Creating** state, the traffic mirror session is being created.
    * - If the traffic mirror session is in the **Created** state, the traffic mirror session is created.
    * 
@@ -8446,14 +8446,14 @@ export default class Client extends OpenApi {
    * Creates a vSwitch.
    * 
    * @remarks
-   * When you call this operation to create a vSwitch, take note of the following items:
-   * - You can create up to 150 vSwitches in a VPC.
+   * Take note of the following items when you call this operation to create a vSwitch:
+   * - You can create a maximum of 150 vSwitches in each VPC.
    * - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
-   * - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.
+   * - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
    * - Each cloud service instance can belong to only one vSwitch.
    * - vSwitches do not support multicast or broadcast.
    * - After a vSwitch is created, you cannot modify its CIDR block.
-   * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+   * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
    *     - If the vSwitch is in the **Pending** state, the vSwitch is being configured.
    *     - If the vSwitch is in the **Available** state, the vSwitch is active.
    * - The **CreateVSwitch** operation does not support concurrent creation of vSwitches in the same VPC.
@@ -8555,14 +8555,14 @@ export default class Client extends OpenApi {
    * Creates a vSwitch.
    * 
    * @remarks
-   * When you call this operation to create a vSwitch, take note of the following items:
-   * - You can create up to 150 vSwitches in a VPC.
+   * Take note of the following items when you call this operation to create a vSwitch:
+   * - You can create a maximum of 150 vSwitches in each VPC.
    * - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
-   * - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.
+   * - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
    * - Each cloud service instance can belong to only one vSwitch.
    * - vSwitches do not support multicast or broadcast.
    * - After a vSwitch is created, you cannot modify its CIDR block.
-   * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+   * - The **CreateVSwitch** operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
    *     - If the vSwitch is in the **Pending** state, the vSwitch is being configured.
    *     - If the vSwitch is in the **Available** state, the vSwitch is active.
    * - The **CreateVSwitch** operation does not support concurrent creation of vSwitches in the same VPC.
@@ -9134,18 +9134,18 @@ export default class Client extends OpenApi {
    * Creates a virtual private cloud (VPC).
    * 
    * @remarks
-   * When you call this operation to create a VPC, take note of the following items:
-   * - A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.
-   * - After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.
-   * - Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.
+   * When you call this operation to create a VPC, note the following items:
+   * - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
+   * - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
+   * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
    *   
-   * - After a VPC is created, a vRouter and a routing table are automatically created.
+   *   - After a VPC is created, a vRouter and a route table are automatically created.
    *   
-   * - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.
-   * - **CreateVpc** is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) to query the VPC creation status:
+   *   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
+   * - The **CreateVpc** operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
    *     - If the VPC is in the **Creating** state, the VPC is being created.
    *     - If the VPC is in the **Created** state, the VPC is created.
-   * - **CreateVpc** supports concurrent creation of non-default VPCs in the same region, subject to [quota](https://help.aliyun.com/document_detail/27750.html) limits.
+   *   - The **CreateVpc** operation supports concurrent creation of non-default VPCs in the same region, subject to [quotas](https://help.aliyun.com/document_detail/27750.html).
    * 
    * @param request - CreateVpcRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9259,18 +9259,18 @@ export default class Client extends OpenApi {
    * Creates a virtual private cloud (VPC).
    * 
    * @remarks
-   * When you call this operation to create a VPC, take note of the following items:
-   * - A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.
-   * - After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.
-   * - Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.
+   * When you call this operation to create a VPC, note the following items:
+   * - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
+   * - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
+   * - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
    *   
-   * - After a VPC is created, a vRouter and a routing table are automatically created.
+   *   - After a VPC is created, a vRouter and a route table are automatically created.
    *   
-   * - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.
-   * - **CreateVpc** is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) to query the VPC creation status:
+   *   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
+   * - The **CreateVpc** operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
    *     - If the VPC is in the **Creating** state, the VPC is being created.
    *     - If the VPC is in the **Created** state, the VPC is created.
-   * - **CreateVpc** supports concurrent creation of non-default VPCs in the same region, subject to [quota](https://help.aliyun.com/document_detail/27750.html) limits.
+   *   - The **CreateVpc** operation supports concurrent creation of non-default VPCs in the same region, subject to [quotas](https://help.aliyun.com/document_detail/27750.html).
    * 
    * @param request - CreateVpcRequest
    * @returns CreateVpcResponse
@@ -13206,9 +13206,9 @@ export default class Client extends OpenApi {
    * Deletes a route target group instance.
    * 
    * @remarks
-   * - The **DeleteRouteTargetGroup** operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:
+   * - The **DeleteRouteTargetGroup** operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
    *     - If the route target group is in the **Deleting** state, the route target group is being deleted.
-   *     - If the specified route target group cannot be queried, the route target group is deleted.
+   *     - If the specified route target group cannot be found, the route target group is deleted.
    * 
    * @param request - DeleteRouteTargetGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13262,9 +13262,9 @@ export default class Client extends OpenApi {
    * Deletes a route target group instance.
    * 
    * @remarks
-   * - The **DeleteRouteTargetGroup** operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:
+   * - The **DeleteRouteTargetGroup** operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
    *     - If the route target group is in the **Deleting** state, the route target group is being deleted.
-   *     - If the specified route target group cannot be queried, the route target group is deleted.
+   *     - If the specified route target group cannot be found, the route target group is deleted.
    * 
    * @param request - DeleteRouteTargetGroupRequest
    * @returns DeleteRouteTargetGroupResponse
@@ -15650,7 +15650,7 @@ export default class Client extends OpenApi {
    * Queries the elastic IP addresses (EIPs) created in a specified region.
    * 
    * @remarks
-   * This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip** error code may be returned. Reduce the query frequency or use sequential paging.
+   * Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip** error code may be returned. Reduce the query frequency or use sequential paging.
    * 
    * @param request - DescribeEipAddressesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15780,7 +15780,7 @@ export default class Client extends OpenApi {
    * Queries the elastic IP addresses (EIPs) created in a specified region.
    * 
    * @remarks
-   * This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip** error code may be returned. Reduce the query frequency or use sequential paging.
+   * Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip** error code may be returned. Reduce the query frequency or use sequential paging.
    * 
    * @param request - DescribeEipAddressesRequest
    * @returns DescribeEipAddressesResponse
@@ -17836,7 +17836,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource reservations of NAT gateway instances.
+   * Queries the capacity reservation of a NAT gateway.
    * 
    * @param request - DescribeNatGatewayCapacityReservationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17863,7 +17863,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource reservations of NAT gateway instances.
+   * Queries the capacity reservation of a NAT gateway.
    * 
    * @param request - DescribeNatGatewayCapacityReservationRequest
    * @returns DescribeNatGatewayCapacityReservationResponse
@@ -24238,7 +24238,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of rate limiting rules.
+   * Queries a list of rate limiting rules.
    * 
    * @param request - ListNatRateLimitRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24301,7 +24301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of rate limiting rules.
+   * Queries a list of rate limiting rules.
    * 
    * @param request - ListNatRateLimitRulesRequest
    * @returns ListNatRateLimitRulesResponse
@@ -26693,7 +26693,7 @@ export default class Client extends OpenApi {
    * Modifies the name and description of a flow log.
    * 
    * @remarks
-   * - The **ModifyFlowLogAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
+   * - The **ModifyFlowLogAttribute** operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
    *     - If the flow log is in the **Modifying** state, the flow log is being modified.
    *     - If the flow log is in the **Active** or **Inactive** state, the flow log is modified.
    * - The **ModifyFlowLogAttribute** operation does not support concurrent modifications to the attributes of the same flow log.
@@ -26770,7 +26770,7 @@ export default class Client extends OpenApi {
    * Modifies the name and description of a flow log.
    * 
    * @remarks
-   * - The **ModifyFlowLogAttribute** operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
+   * - The **ModifyFlowLogAttribute** operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
    *     - If the flow log is in the **Modifying** state, the flow log is being modified.
    *     - If the flow log is in the **Active** or **Inactive** state, the flow log is modified.
    * - The **ModifyFlowLogAttribute** operation does not support concurrent modifications to the attributes of the same flow log.
@@ -28006,10 +28006,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the NAT gateway resource prefetch.
+   * Modifies the NAT resource prefetch.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.
+   * Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.
    * 
    * @param tmpReq - ModifyNatGatewayCapacityReservationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28066,10 +28066,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the NAT gateway resource prefetch.
+   * Modifies the NAT resource prefetch.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.
+   * Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.
    * 
    * @param request - ModifyNatGatewayCapacityReservationRequest
    * @returns ModifyNatGatewayCapacityReservationResponse
@@ -29998,7 +29998,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).
+   * Modifies the primary or secondary CIDR block of a VPC.
    * 
    * @param request - ModifyVpcCidrBlockRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30049,7 +30049,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).
+   * Modifies the primary or secondary CIDR block of a VPC.
    * 
    * @param request - ModifyVpcCidrBlockRequest
    * @returns ModifyVpcCidrBlockResponse
@@ -32168,7 +32168,7 @@ export default class Client extends OpenApi {
    * - **RemoveSourcesFromTrafficMirrorSession** is an asynchronous operation. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately removed. The deletion task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
    *     - If the traffic mirror session is in the **Modifying** state, the traffic mirror sources are being removed.
    *     - If the traffic mirror session is in the **Created** state, the traffic mirror sources are removed.
-   * - **RemoveSourcesFromTrafficMirrorSession** does not support concurrent removal of traffic mirror sources from the same traffic mirror session.
+   * - You cannot call **RemoveSourcesFromTrafficMirrorSession** to concurrently remove traffic mirror sources from the same traffic mirror session.
    * 
    * @param request - RemoveSourcesFromTrafficMirrorSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32237,7 +32237,7 @@ export default class Client extends OpenApi {
    * - **RemoveSourcesFromTrafficMirrorSession** is an asynchronous operation. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately removed. The deletion task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
    *     - If the traffic mirror session is in the **Modifying** state, the traffic mirror sources are being removed.
    *     - If the traffic mirror session is in the **Created** state, the traffic mirror sources are removed.
-   * - **RemoveSourcesFromTrafficMirrorSession** does not support concurrent removal of traffic mirror sources from the same traffic mirror session.
+   * - You cannot call **RemoveSourcesFromTrafficMirrorSession** to concurrently remove traffic mirror sources from the same traffic mirror session.
    * 
    * @param request - RemoveSourcesFromTrafficMirrorSessionRequest
    * @returns RemoveSourcesFromTrafficMirrorSessionResponse

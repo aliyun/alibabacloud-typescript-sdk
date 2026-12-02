@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTrafficMirrorSessionRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+   * The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
    * 
-   * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,9 +15,9 @@ export class CreateTrafficMirrorSessionRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+   * The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
    * 
-   * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * A tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -51,7 +51,7 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+   * You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token supports only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
    * 
@@ -63,9 +63,9 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
    * @remarks
    * Specifies whether to only precheck the request. Valid values:
    * 
-   * - **true**: prechecks the request without creating the traffic mirror session. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **true**: The system prechecks the request without creating the traffic mirror session. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
    * 
-   * - **false** (default): sends the request. If the request passes the precheck, the traffic mirror session is created.
+   * - **false** (default): The system sends a normal request and creates the traffic mirror session after the request passes the precheck.
    * 
    * @example
    * false
@@ -75,9 +75,9 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable the traffic mirror session. Valid values:
    * 
-   * - **false** (default): disables the traffic mirror session.
+   * - **false** (default): The traffic mirror session is not enabled.
    * 
-   * - **true**: enables the traffic mirror session.
+   * - **true**: The traffic mirror session is enabled.
    * 
    * @example
    * false
@@ -87,10 +87,10 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The length of the original mirrored packet, excluding the length of the VXLAN packet. Default value: **1500**. Valid values: **64** to **8500**. Unit: bytes.
+   * The length of the original packet to be mirrored, excluding the length of the VXLAN packet. Default value: **1500**. Valid values: **64** to **8500**. Unit: bytes.
    * - The value of this parameter affects the length of the packet received by the traffic mirror destination. For more information, see the mirrored packet length and MTU limits in [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
    * 
-   * - This parameter is available only in specific regions. For more information, see the description of the mirrored packet length parameter in [Create and manage traffic mirrors](https://help.aliyun.com/document_detail/207514.html).
+   * - This parameter is available only in specific regions. For more information, see the description of the mirrored packet length parameter in [Create and manage traffic mirroring](https://help.aliyun.com/document_detail/207514.html).
    * 
    * @example
    * 1500
@@ -98,9 +98,9 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
   packetLength?: number;
   /**
    * @remarks
-   * The priority of the traffic mirror session. Valid values: **1** to **32766**.
+   * The priority of traffic mirror session. Valid values: **1** to **32766**.
    * 
-   * A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same Alibaba Cloud account in the same region must be unique.
+   * A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same account in the same region must be unique.
    * 
    * This parameter is required.
    * 
@@ -110,7 +110,7 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
+   * The region ID of the traffic mirror session. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
    * 
    * This parameter is required.
    * 
@@ -165,17 +165,17 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
   trafficMirrorSessionName?: string;
   /**
    * @remarks
-   * The instance ID of the traffic mirror source. Currently, elastic network interface controllers (NICs) are supported as traffic mirror sources. The default value of **N** is **1**, which means that you can add only one traffic mirror source to a traffic mirror session.
+   * The instance ID of the traffic mirror source. Currently, network interface controllers (NICs) are supported as traffic mirror sources. The default value of **N** is **1**, which means that only one traffic mirror source can be added to a traffic mirror session.
    * 
    * This parameter is required.
    * 
    * @example
-   * eni-j6c2fp57q8rr47rp****
+   * ["eni-j6c2fp57q8rr47rp****"]
    */
   trafficMirrorSourceIds?: string[];
   /**
    * @remarks
-   * The instance ID of the traffic mirror destination. Currently, elastic network interface controllers (NICs) and internal-facing SLB instances are supported as traffic mirror destinations.
+   * The instance ID of the traffic mirror destination. Currently, network interface controllers (NICs) and private network load balancing instances are supported as traffic mirror destinations.
    * 
    * This parameter is required.
    * 
@@ -185,11 +185,11 @@ export class CreateTrafficMirrorSessionRequest extends $dara.Model {
   trafficMirrorTargetId?: string;
   /**
    * @remarks
-   * The type of the traffic mirror destination. Valid values:
+   * The destination type of the traffic mirror destination. Valid values:
    * 
-   * - **NetworkInterface**: elastic network interface controller (NIC).
+   * - **NetworkInterface**: network interface controller (NIC).
    * 
-   * - **SLB**: internal-facing SLB instance.
+   * - **SLB**: private network load balancing instance.
    * 
    * This parameter is required.
    * 
