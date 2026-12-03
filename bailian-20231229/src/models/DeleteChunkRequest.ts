@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteChunkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of text chunk IDs to delete. A maximum of 10 text chunk IDs can be passed in a single request.
+   * The list of text chunks to delete. You can specify up to 10 text chunk IDs in a single call.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIndexMonitorRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range to query. The end time can be a maximum of 30 days after the start time. This is a UNIX timestamp in seconds.
+   * The end time of the query. The maximum supported value is the start time plus 30 days. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetIndexMonitorRequest extends $dara.Model {
   endTimestamp?: number;
   /**
    * @remarks
-   * The unique ID of the target knowledge base.
+   * The unique ID of the knowledge base.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetIndexMonitorRequest extends $dara.Model {
   indexId?: string;
   /**
    * @remarks
-   * The start of the time range to query. This is a UNIX timestamp in seconds.
+   * The start time of the query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 

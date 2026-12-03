@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemoryNodesResponseBodyMemoryNodes extends $dara.Model {
   /**
    * @remarks
-   * The content of the memory node.
+   * The content of the memory fragment.
    * 
    * @example
-   * 用户喜欢吃西红柿炒鸡蛋
+   * The user likes scrambled eggs with tomatoes
    */
   content?: string;
   /**
    * @remarks
-   * The memory node ID.
+   * The memory fragment ID.
    * 
    * @example
    * 68de06c95368463a8be4a84efc872cc5
@@ -45,7 +45,7 @@ export class ListMemoryNodesResponseBodyMemoryNodes extends $dara.Model {
 export class ListMemoryNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results returned.
+   * The maximum number of results requested.
    * 
    * @example
    * 20
@@ -53,7 +53,7 @@ export class ListMemoryNodesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The array of memory nodes.
+   * The array of memory fragments.
    */
   memoryNodes?: ListMemoryNodesResponseBodyMemoryNodes[];
   /**
@@ -74,7 +74,7 @@ export class ListMemoryNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of memory nodes.
+   * The total number of memory fragments.
    * 
    * @example
    * 100

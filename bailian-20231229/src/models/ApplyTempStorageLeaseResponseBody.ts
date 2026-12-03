@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyTempStorageLeaseResponseBodyDataParam extends $dara.Model {
   /**
    * @remarks
-   * K-V fields to be included in the Header; both Key and Value are strings.
+   * The key-value pairs to be included in the HTTP header. Both keys and values are strings.
    * 
    * @example
    * Content-Type: application/json
@@ -13,7 +13,9 @@ export class ApplyTempStorageLeaseResponseBodyDataParam extends $dara.Model {
   headers?: any;
   /**
    * @remarks
-   * HTTP method for the call. Valid values: PUT POST
+   * The HTTP method. Valid values:
+   * - PUT
+   * - POST
    * 
    * @example
    * PUT
@@ -21,7 +23,7 @@ export class ApplyTempStorageLeaseResponseBodyDataParam extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * Authorized URL for the file upload.
+   * The authorized URL for uploading the file.
    * 
    * @example
    * https://bailian-datahub-data-origin-prod.oss-cn-hangzhou.aliyuncs.com/1005426495169178/10024405/68abd1dea7b6404d8f7d7b9f7fbd332d.1716698936847.pdf?Expires=1716699536&OSSAccessKeyId=TestID&Signature=HfwPUZo4pR6DatSDym0zFKVh9Wg%3D
@@ -55,12 +57,12 @@ export class ApplyTempStorageLeaseResponseBodyDataParam extends $dara.Model {
 export class ApplyTempStorageLeaseResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * HTTP parameters used for uploading the file.
+   * The HTTP parameters used to upload the file.
    */
   param?: ApplyTempStorageLeaseResponseBodyDataParam;
   /**
    * @remarks
-   * Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.
+   * The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.
    * 
    * @example
    * 1e6a159107384782be5e45ac4759b247.1719325231035
@@ -95,7 +97,7 @@ export class ApplyTempStorageLeaseResponseBodyData extends $dara.Model {
 export class ApplyTempStorageLeaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The error status code.
    * 
    * @example
    * DataCenter.FileTooLarge
@@ -103,7 +105,7 @@ export class ApplyTempStorageLeaseResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data fields.
+   * The business data field.
    */
   data?: ApplyTempStorageLeaseResponseBodyData;
   /**
@@ -124,7 +126,7 @@ export class ApplyTempStorageLeaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The status code returned by the API operation.
    * 
    * @example
    * 200
@@ -132,7 +134,7 @@ export class ApplyTempStorageLeaseResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the API operation is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

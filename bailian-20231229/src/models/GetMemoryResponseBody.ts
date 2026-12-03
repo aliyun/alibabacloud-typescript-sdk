@@ -8,7 +8,7 @@ export class GetMemoryResponseBody extends $dara.Model {
    * The description of the long-term memory.
    * 
    * @example
-   * 我的大模型应用$APP_ID关于A用户的长期记忆体
+   * Long-term memory for User A in my large language model application $APP_ID
    */
   description?: string;
   /**
@@ -21,7 +21,7 @@ export class GetMemoryResponseBody extends $dara.Model {
   memoryId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6a71f2d9-f1c9-913b-818b-11402910xxxx

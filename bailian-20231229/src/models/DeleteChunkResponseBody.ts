@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteChunkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error status code.
+   * The error code.
    * 
    * @example
    * InvalidParameter
@@ -13,7 +13,7 @@ export class DeleteChunkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned when the request succeeds.
+   * The business data returned upon a successful request.
    * 
    * @example
    * true
@@ -45,10 +45,10 @@ export class DeleteChunkResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - true: The operation was successful.
-   * - false: The operation failed.
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

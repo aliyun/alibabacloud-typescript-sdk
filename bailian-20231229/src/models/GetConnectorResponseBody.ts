@@ -65,7 +65,7 @@ export class GetConnectorResponseBodyData extends $dara.Model {
 export class GetConnectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code.
+   * The error code.
    * 
    * @example
    * success
@@ -73,7 +73,7 @@ export class GetConnectorResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The business data field.
    */
   data?: GetConnectorResponseBodyData;
   /**
@@ -86,7 +86,7 @@ export class GetConnectorResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 7BA8ADD9-53D6-53F0-918F-A1E776AD230E
@@ -94,7 +94,7 @@ export class GetConnectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code of the response.
+   * The status code returned by the operation.
    * 
    * @example
    * 200
@@ -102,11 +102,9 @@ export class GetConnectorResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. The valid values are:
-   * 
-   * - `true`: The call was successful.
-   * 
-   * - `false`: The call failed.
+   * Indicates whether the call was successful. Valid values:
+   * - true: Successful. 
+   * - false: Failed.
    * 
    * @example
    * True

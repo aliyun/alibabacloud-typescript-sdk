@@ -9,22 +9,22 @@ export class RetrieveResponseBodyDataNodes extends $dara.Model {
    * 
    * The metadata map of the text chunk.
    * 
-   * > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+   * > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
    * 
-   * > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+   * > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
    * 
-   * > When you retrieve an audio and video search knowledge base, if a chunk contains audio, the audio is returned in the audio_url field of the metadata map, along with an expiration time.
+   * > When retrieving an audio and video search knowledge base, if a chunk contains audio, the audio is exposed through the `audio_url` field in the metadata map, along with an expiration time.
    * 
-   * > When you retrieve an audio and video search knowledge base, if a chunk contains a video, the video is returned in the video_url field of the metadata map, along with an expiration time.
+   * > When retrieving an audio and video search knowledge base, if a chunk contains a video, the video is exposed through the `video_url` field in the metadata map, along with an expiration time.
    * 
    * 
    * <props="intl">
    * 
    * The metadata map of the text chunk.
    * 
-   * > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+   * > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
    * 
-   * > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+   * > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
    * 
    * @example
    * {
@@ -36,7 +36,7 @@ export class RetrieveResponseBodyDataNodes extends $dara.Model {
    *   "nid": "***",
    *   "title": "Alibaba Cloud Model Studio Documentation",
    *   "doc_id": "doc_***",
-   *   "content": "Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.",
+   *   "content": "Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.",
    *   "workspace_id": "ws_***",
    *   "hier_title": "Alibaba Cloud Model Studio Documentation",
    *   "doc_name": "Introduction to Alibaba Cloud Model Studio Documentation.pdpf",
@@ -58,7 +58,7 @@ export class RetrieveResponseBodyDataNodes extends $dara.Model {
    * The content of the text chunk.
    * 
    * @example
-   * Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications
+   * Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -119,7 +119,7 @@ export class RetrieveResponseBodyData extends $dara.Model {
 export class RetrieveResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code.
+   * The error status code.
    * 
    * @example
    * Index.InvalidParameter
@@ -127,7 +127,7 @@ export class RetrieveResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data field returned by the operation.
+   * The business data field of the operation.
    */
   data?: RetrieveResponseBodyData;
   /**
@@ -148,7 +148,7 @@ export class RetrieveResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code returned.
+   * The status code returned by the operation.
    * 
    * @example
    * 200
@@ -156,9 +156,9 @@ export class RetrieveResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: The operation was successful.
-   * - false: The operation failed.
+   * Indicates whether the operation call was successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -13,7 +13,7 @@ export class GetAlipayTransferStatusRequest extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The Bailian workspace ID.
+   * The ID of the Model Studio workspace.
    * 
    * @example
    * llm-cxxxxxxb8d47ks

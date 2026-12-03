@@ -205,7 +205,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   /**
    * @remarks
    * The sentence separator. If multiple separators are used, they are separated by |. Valid values:
-   * - \\
+   * - \
    * : line break
    * - ，: Chinese comma
    * - ,: English comma
@@ -219,7 +219,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
    * - ?: English question mark
    * 
    * @example
-   * \\n
+   * \n
    */
   separator?: string;
   /**

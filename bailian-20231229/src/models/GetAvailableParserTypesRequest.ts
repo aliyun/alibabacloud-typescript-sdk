@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAvailableParserTypesRequest extends $dara.Model {
   /**
    * @remarks
-   * The file type (extension) for which to retrieve supported parsers. Valid values: 
+   * The file type (extension) used to retrieve the parsers that support this file type. Valid values: 
    * - doc
    * - docx
    * - ppt

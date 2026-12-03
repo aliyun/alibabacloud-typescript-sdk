@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIndexDocumentResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of successfully deleted file IDs.
+   * The list of IDs of the files that were successfully deleted.
    */
   deletedDocument?: string[];
   static names(): { [key: string]: string } {
@@ -43,7 +43,7 @@ export class DeleteIndexDocumentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data field returned by the operation.
+   * The business data field.
    */
   data?: DeleteIndexDocumentResponseBodyData;
   /**
@@ -72,9 +72,9 @@ export class DeleteIndexDocumentResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: The operation was successful.
-   * - false: The operation failed.
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

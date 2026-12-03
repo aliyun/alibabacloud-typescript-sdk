@@ -43,7 +43,7 @@ export class UpdateIndexResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data field returned by the operation.
+   * The business data field.
    */
   data?: UpdateIndexResponseBodyData;
   /**
@@ -72,11 +72,11 @@ export class UpdateIndexResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * true: The call was successful.
+   * - true: Successful.
    * 
-   * false: The call failed.
+   * - false: Failed.
    * 
    * @example
    * true

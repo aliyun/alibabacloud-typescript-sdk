@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMemoryNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The memory node ID.
+   * The ID of the memory snippet.
    * 
    * @example
    * 68de06c95368463a8be4a84efcxxxxxx
@@ -13,7 +13,7 @@ export class CreateMemoryNodeResponseBody extends $dara.Model {
   memoryNodeId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 8C56C7AF-xxxx-19CE-B018-E05E1EDCF4C5

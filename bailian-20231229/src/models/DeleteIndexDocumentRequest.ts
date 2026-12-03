@@ -12,7 +12,7 @@ export class DeleteIndexDocumentRequest extends $dara.Model {
   documentIds?: string[];
   /**
    * @remarks
-   * The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+   * The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
    * 
    * This parameter is required.
    * 

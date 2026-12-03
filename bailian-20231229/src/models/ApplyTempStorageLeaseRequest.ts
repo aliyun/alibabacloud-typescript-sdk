@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyTempStorageLeaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The file name, including the file extension.
+   * The name of the file, which must include the file name extension.
    * 
    * This parameter is required.
    * 

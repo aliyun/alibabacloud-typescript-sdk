@@ -13,7 +13,7 @@ export class GetAlipayUrlResponseBodyData extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The generated tipping URL.
+   * The generated tipping link.
    * 
    * @example
    * https://xxxxxx.aliyun-inc.com

@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class RetrieveRequestExtra extends $dara.Model {
+  /**
+   * @remarks
+   * The custom unique identifier of the caller in the extended information.
+   * 
+   * @example
+   * customer-123
+   */
   uniqueId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -31,14 +38,12 @@ export class RetrieveRequestQueryHistory extends $dara.Model {
    * The question or answer content of the corresponding role.
    * 
    * @example
-   * A piece of text
+   * Represents a piece of text
    */
   content?: string;
   /**
    * @remarks
-   * The role.
-   * 
-   * Valid values:
+   * The role. Valid values:
    * 
    * - user: If this role is passed, content indicates the text that you input to the Alibaba Cloud Model Studio application.
    * - assistant: If this role is passed, content indicates the reply from the Alibaba Cloud Model Studio application.
@@ -77,29 +82,29 @@ export class RetrieveRequestRerank extends $dara.Model {
    * 
    * <props="china">
    * 
-   * - qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.
-   * - qwen3-rerank: qwen3-rerank reranking.
-   * - gte-rerank-hybrid: gte-rerank (hybrid) reranking.
-   * - gte-rerank: gte-rerank reranking.
+   * - qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking.
+   * - qwen3-rerank: qwen3-rerank ranking.
+   * - gte-rerank-hybrid: gte-rerank (hybrid) ranking.
+   * - gte-rerank: gte-rerank ranking.
    * 
    * 
    * 
    * <props="intl">
    * 
-   * - gte-rerank-hybrid: Official reranking.
-   * - gte-rerank: gte-rerank reranking.
+   * - gte-rerank-hybrid: Official ranking.
+   * - gte-rerank: gte-rerank ranking.
    * 
    * 
    * 
    * 
    * 
    * 
-   * Default value: null. The reranking model selected when the knowledge base was created is used.
+   * Default value: empty. The reranking model selected when the knowledge base was created is used.
    * 
    * 
    * <props="china">
    * 
-   * > If you only need semantic reranking, use qwen3-rerank. If you need both semantic reranking and text matching features to ensure relevance, use qwen3-rerank-hybrid.
+   * > If you only need semantic ranking, use `qwen3-rerank`. If you need both semantic ranking and text matching features to ensure relevance, use `qwen3-rerank-hybrid`.
    * >
    * 
    * 
@@ -109,7 +114,7 @@ export class RetrieveRequestRerank extends $dara.Model {
    * 
    * <props="intl">
    * 
-   * > If you only need semantic reranking, use gte-rerank. If you need both semantic reranking and text matching features to ensure relevance, use gte-rerank-hybrid.
+   * > If you only need semantic ranking, use `gte-rerank`. If you need both semantic ranking and text matching features to ensure relevance, use `gte-rerank-hybrid`.
    * >
    * 
    * 
@@ -119,7 +124,7 @@ export class RetrieveRequestRerank extends $dara.Model {
    * 
    * <props="china">
    * 
-   * > gte-rerank-hybrid and gte-rerank will no longer be updated and are not recommended.
+   * > `gte-rerank-hybrid` and `gte-rerank` will no longer be updated and are not recommended.
    * >
    * 
    * @example
@@ -131,7 +136,7 @@ export class RetrieveRequestRerank extends $dara.Model {
    * <props="intl">This parameter is not available. Do not specify this parameter.
    * 
    * <props="china">A natural language instruction used to fine-tune the behavior of the reranking model.
-   * <notice>This parameter takes effect only when rerank_mode is set to custom.</notice>
+   * <notice>This parameter takes effect only when rerank_mode is set to "custom".</notice>
    * 
    * @example
    * Given a web search query, retrieve relevant passages that answer the query.
@@ -148,7 +153,7 @@ export class RetrieveRequestRerank extends $dara.Model {
    * 
    * - **similar**: Similarity mode. The model tends to assign higher scores to candidates that are highly consistent with the query content. Recommended for matching and retrieval scenarios.
    * 
-   * - **custom**: Custom mode. The reranking behavior of the model is determined by the instruction in the rerank_instruct parameter.
+   * - **custom**: Custom mode. The ranking behavior of the model is determined by the instruction in the rerank_instruct parameter.
    * 
    * 
    * 
@@ -186,10 +191,10 @@ export class RetrieveRequestRerank extends $dara.Model {
 export class RetrieveRequestRewrite extends $dara.Model {
   /**
    * @remarks
-   * The name of the multi-turn conversation rewriting model. The model automatically adjusts the original input prompt (user question) based on the conversation context to improve retrieval performance. Valid values:
+   * The name of the multi-turn conversation rewriting model. It automatically adjusts the original input prompt (user question) based on the conversation context to improve retrieval performance. Valid values:
    * - conv-rewrite-qwen-1.8b: The conv-rewrite-qwen-1.8b model. Currently, only this model is supported.
    * 
-   * Default value: null. The conv-rewrite-qwen-1.8b model is used.
+   * Default value: empty. The conv-rewrite-qwen-1.8b model is used.
    * 
    * @example
    * conv-rewrite-qwen-1.8b
@@ -219,8 +224,8 @@ export class RetrieveRequestRewrite extends $dara.Model {
 export class RetrieveRequest extends $dara.Model {
   /**
    * @remarks
-   * The top K value for AISearch. The system generates a vector for the input text and retrieves the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
-   * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.
+   * The top K value for AISearch. The system generates a vector for the input text to retrieve the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
+   * The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
    * 
    * Default value: 100.
    * 
@@ -242,8 +247,7 @@ export class RetrieveRequest extends $dara.Model {
   enableReranking?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji).
-   * Valid values:
+   * Specifies whether to enable <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji). Valid values:
    * - true: Enabled.
    * - false: Disabled.
    * 
@@ -253,15 +257,19 @@ export class RetrieveRequest extends $dara.Model {
    * false
    */
   enableRewrite?: boolean;
+  /**
+   * @remarks
+   * The optional extended information, which includes the uniqueId string field.
+   */
   extra?: RetrieveRequestExtra;
   /**
    * @remarks
-   * The URLs of the images passed in the query.
+   * Supports passing image URLs when asking a question.
    */
   images?: string[];
   /**
    * @remarks
-   * The ID of the knowledge base, which is the Data.Id returned by the CreateIndex operation.
+   * The ID of the knowledge base, which is the `Data.Id` returned by the **CreateIndex** operation.
    * 
    * > - Make sure that the corresponding knowledge base is created and not deleted.
    * 
@@ -281,7 +289,7 @@ export class RetrieveRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * <props="china">[Multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[Multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) allows you to pass in your own managed conversation history. This parameter takes effect only when EnableRewrite is set to **true**. Otherwise, it does not take effect even if you specify it.
+   * <props="china">[Multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[Multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) allows you to pass in your own managed conversation history. This takes effect only when EnableRewrite is set to **true**. Otherwise, it does not take effect even if it is passed.
    */
   queryHistory?: RetrieveRequestQueryHistory[];
   /**
@@ -291,7 +299,7 @@ export class RetrieveRequest extends $dara.Model {
   rerank?: RetrieveRequestRerank[];
   /**
    * @remarks
-   * The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks and is used to filter the text chunks returned by the ranking model. Only text chunks with a score greater than this value are recalled. Valid values: 0.01 to 1.00. This parameter has a higher priority than the similarity threshold configured for the knowledge base.
+   * The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks. It is used to filter the text chunks returned by the ranking model, meaning that only text chunks with a score exceeding this value are recalled. Valid values: 0.01 to 1.00. This parameter takes precedence over the similarity threshold configured for the knowledge base.
    * 
    * If no specific value is specified, the similarity threshold configured for the knowledge base is used by default.
    * 
@@ -301,7 +309,7 @@ export class RetrieveRequest extends $dara.Model {
   rerankMinScore?: number;
   /**
    * @remarks
-   * The top N text chunks to return after reranking. Valid values: 1 to 20. Default value: 5.
+   * The top N returned data after reranking. Valid values: 1 to 20. Default value: 5.
    * 
    * @example
    * 5
@@ -326,15 +334,14 @@ export class RetrieveRequest extends $dara.Model {
   saveRetrieverHistory?: boolean;
   /**
    * @remarks
-   * The personalized retrieval conditions, such as tags, configured by using SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
-   * The filtering logic takes effect when the is_displayed_chunk_content parameter is set to true. For more information, see [Knowledge base SearchFilters](https://help.aliyun.com/document_detail/2869641.html).
+   * Supports setting personalized retrieval conditions (such as tags) through SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
+   * Set the is_displayed_chunk_content parameter to true to enable the filtering logic. For more information, see [Knowledge base SearchFilters](https://help.aliyun.com/document_detail/2869641.html).
    */
   searchFilters?: { [key: string]: string }[];
   /**
    * @remarks
-   * The top K value for keyword retrieval. The system retrieves chunks from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provides more accurate results.
-   * Valid values: 0 to 100.
-   * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.
+   * The top K value to retrieve by keyword, which searches the knowledge base to retrieve chunks that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
+   * The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
    * 
    * Default value: 100.
    * 

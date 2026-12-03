@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMemoryNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The memory fragment content.
+   * The content of the memory snippet.
    * 
    * This parameter is required.
    * 
    * @example
-   * 用户喜欢吃西红柿炒鸡蛋
+   * The user likes scrambled eggs with tomatoes
    */
   content?: string;
   static names(): { [key: string]: string } {

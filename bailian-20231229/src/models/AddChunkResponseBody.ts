@@ -13,7 +13,7 @@ export class AddChunkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned upon a successful request.
+   * The business data returned when the request is successful.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class AddChunkResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
+   * Indicates whether the operation is successful.
    * 
    * @example
    * true

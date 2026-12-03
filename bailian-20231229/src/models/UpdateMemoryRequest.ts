@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMemoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The new description. The description must be 1 to 50 characters in length and can contain characters in the letter category of Unicode, which includes letters, Chinese characters, and digits. The description can also contain half-width colons (:), underscores (_), periods (.), or hyphens (-).
+   * The new description. The value must be 1 to 50 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
-   * 我的大模型应用$APP_ID关于B用户的长期记忆体
+   * Long-term memory of my large model application $APP_ID for User B
    */
   description?: string;
   static names(): { [key: string]: string } {

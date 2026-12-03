@@ -9,29 +9,27 @@ export class ListChunksResponseBodyDataNodes extends $dara.Model {
    * 
    * The metadata map of the text chunk.
    * 
-   * > The `file_path` field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.
+   * > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
    * 
-   * > When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the `image_url` field in the metadata map, along with an expiration time.
+   * > When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.
    * 
-   * > When retrieving an audio/video search knowledge base, if a chunk contains audio, the audio is returned through the `audio_url` field in the metadata map, along with an expiration time.
+   * > When you retrieve an audio/video search knowledge base, if a chunk contains audio, the audio URL is returned in the audio_url field of the metadata map, along with an expiration time.
    * 
-   * > When retrieving an audio/video search knowledge base, if a chunk contains video, the video is returned through the `video_url` field in the metadata map, along with an expiration time.
+   * > When you retrieve an audio/video search knowledge base, if a chunk contains a video, the video URL is returned in the video_url field of the metadata map, along with an expiration time.
    * 
    * 
    * <props="intl">
    * 
    * The metadata map of the text chunk.
    * 
-   * > The `file_path` field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.
+   * > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
    * 
-   * > When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the `image_url` field in the metadata map, along with an expiration time.
-   * 
-   * .
+   * > When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.
    * 
    * @example
    * {
    *   "file_path": "https://bailian-***",
-   *   "parent": "阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。",
+   *   "parent": "Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation.",
    *   "is_displayed_chunk_content": "true",
    *   "image_url": [],
    *   "nid": "83***",
@@ -39,11 +37,11 @@ export class ListChunksResponseBodyDataNodes extends $dara.Model {
    *   "_score": 0,
    *   "title": "",
    *   "doc_id": "file_24e***",
-   *   "content": "阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。",
+   *   "content": "Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation.",
    *   "_rc_score": 0,
    *   "workspace_id": "llm-zna***",
    *   "hier_title": "",
-   *   "doc_name": "什么是阿里云百炼",
+   *   "doc_name": "What is Alibaba Cloud Model Studio",
    *   "pipeline_id": "j6b***",
    *   "_id": "llm-zna5***"
    * }
@@ -62,7 +60,7 @@ export class ListChunksResponseBodyDataNodes extends $dara.Model {
    * The content of the text chunk.
    * 
    * @example
-   * 阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。
+   * Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -133,7 +131,7 @@ export class ListChunksResponseBodyData extends $dara.Model {
 export class ListChunksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error status code.
+   * The error code.
    * 
    * @example
    * Index.InvalidParameter
@@ -141,7 +139,7 @@ export class ListChunksResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned by the operation.
+   * The response data.
    */
   data?: ListChunksResponseBodyData;
   /**
@@ -170,9 +168,9 @@ export class ListChunksResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - true: The operation is successful.
+   * - false: The operation fails.
    * 
    * @example
    * true

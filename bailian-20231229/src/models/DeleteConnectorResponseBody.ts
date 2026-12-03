@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteConnectorResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The connector ID.
+   * The ID of the connector.
    * 
    * @example
    * conn_file_e0c9db4030b2465a9478028f7d76cd92_1234
@@ -35,7 +35,7 @@ export class DeleteConnectorResponseBodyData extends $dara.Model {
 export class DeleteConnectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error status code.
+   * The error code.
    * 
    * @example
    * Index.InvalidParameter
@@ -43,7 +43,7 @@ export class DeleteConnectorResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data field of the operation.
+   * The business data field of the API.
    */
   data?: DeleteConnectorResponseBodyData;
   /**
@@ -72,9 +72,9 @@ export class DeleteConnectorResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: Succeeded.
-   * - false: Failed.
+   * Specifies whether the operation was successful. Valid values:
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

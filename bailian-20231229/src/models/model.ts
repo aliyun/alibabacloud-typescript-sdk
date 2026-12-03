@@ -59,6 +59,8 @@ export { ListCategoryResponseBodyDataCategoryList } from './ListCategoryResponse
 export { ListCategoryResponseBodyData } from './ListCategoryResponseBody';
 export { ListChunksResponseBodyDataNodes } from './ListChunksResponseBody';
 export { ListChunksResponseBodyData } from './ListChunksResponseBody';
+export { ListConnector2InstanceResponseBodyDataInstanceList } from './ListConnector2instanceResponseBody';
+export { ListConnector2InstanceResponseBodyData } from './ListConnector2instanceResponseBody';
 export { ListFileResponseBodyDataFileList } from './ListFileResponseBody';
 export { ListFileResponseBodyData } from './ListFileResponseBody';
 export { ListIndexDocumentsResponseBodyDataDocuments } from './ListIndexDocumentsResponseBody';
@@ -247,6 +249,9 @@ export { ListCategoryResponse } from './ListCategoryResponse';
 export { ListChunksRequest } from './ListChunksRequest';
 export { ListChunksResponseBody } from './ListChunksResponseBody';
 export { ListChunksResponse } from './ListChunksResponse';
+export { ListConnector2InstanceRequest } from './ListConnector2instanceRequest';
+export { ListConnector2InstanceResponseBody } from './ListConnector2instanceResponseBody';
+export { ListConnector2InstanceResponse } from './ListConnector2instanceResponse';
 export { ListFileRequest } from './ListFileRequest';
 export { ListFileShrinkRequest } from './ListFileShrinkRequest';
 export { ListFileResponseBody } from './ListFileResponseBody';

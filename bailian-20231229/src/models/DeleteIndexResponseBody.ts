@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIndexResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code.
+   * The error status code.
    * 
    * @example
    * Index.InvalidParameter
@@ -37,9 +37,9 @@ export class DeleteIndexResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: The call was successful.
-   * - false: The call failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - true: The operation is successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

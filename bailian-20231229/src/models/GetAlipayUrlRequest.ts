@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAlipayUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Bailian application.
+   * The ID of the Model Studio application.
    * 
    * @example
    * asfasdfxxasdf
@@ -13,7 +13,7 @@ export class GetAlipayUrlRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The ID of the Bailian workspace.
+   * The ID of the Model Studio workspace.
    * 
    * @example
    * xxxllm-czb8d47ks

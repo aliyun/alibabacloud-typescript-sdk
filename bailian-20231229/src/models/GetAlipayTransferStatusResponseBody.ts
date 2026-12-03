@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The sub-account ID (ignored by the API).
+   * The ID of the sub-account. This field is ignored by the API.
    * 
    * @example
    * 1348393307144609
@@ -13,7 +13,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The payment details (ignored by the API).
+   * The payment details. This field is ignored by the API.
    * 
    * @example
    * {}
@@ -21,7 +21,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   alipayOrderDetail?: string;
   /**
    * @remarks
-   * The Alipay order ID.
+   * The ID of the Alipay order.
    * 
    * @example
    * 1234234
@@ -29,7 +29,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   alipayOrderId?: string;
   /**
    * @remarks
-   * The code associated with the tipping.
+   * The code corresponding to the tipping.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The creator (ignored by the API).
+   * The creator. This field is ignored by the API.
    * 
    * @example
    * 234234
@@ -45,7 +45,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The primary account ID (ignored by the API).
+   * The ID of the primary account. This field is ignored by the API.
    * 
    * @example
    * 1007576424487905
@@ -53,7 +53,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   mainAccountId?: string;
   /**
    * @remarks
-   * The modifier (ignored by the API).
+   * The modifier. This field is ignored by the API.
    * 
    * @example
    * 234234
@@ -61,7 +61,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   modifier?: string;
   /**
    * @remarks
-   * The tipping link (ignored by the API).
+   * The tipping link. This field is ignored by the API.
    * 
    * @example
    * https://xxx.aliyun.com
@@ -69,7 +69,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   qrURL?: string;
   /**
    * @remarks
-   * The ownership status of the tipping application.
+   * The ownership status of the tipped application.
    * 
    * @example
    * publish
@@ -78,9 +78,9 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The tipping status. Valid values:
-   * - 1: Succeeded.
+   * - 1: Success.
    * - 0: Deleted.
-   * - 2: Pending tipping.
+   * - 2: Pending.
    * - 3: Canceled.
    * - 4: Refunded.
    * - 5: Closed.
@@ -93,7 +93,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The transfer title.
+   * The title of the transfer.
    * 
    * @example
    * test
@@ -101,7 +101,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The total order amount. Unit: CNY.
+   * The total amount of the order, in CNY.
    * 
    * @example
    * 0.22
@@ -109,7 +109,7 @@ export class GetAlipayTransferStatusResponseBodyData extends $dara.Model {
   transAmount?: string;
   /**
    * @remarks
-   * The Alipay product wallet code.
+   * The code of the Alipay commodity wallet.
    * 
    * @example
    * xsdfsdf

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetMemoryNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The content of the memory fragment.
+   * The memory fragment content.
    * 
    * @example
-   * 用户喜欢吃西红柿炒鸡蛋
+   * The user likes scrambled eggs with tomatoes
    */
   content?: string;
   /**

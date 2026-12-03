@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMemoryNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the memory node. The content must be 1 to 200 characters in length and can contain letters, digits, underscores (_), hyphens (-), periods (.), and colons (:).
+   * The content of the memory snippet. The value must be 1 to 200 characters in length, and can contain Chinese characters, English letters, digits, underscores (_), hyphens (-), periods (.), and colons (:).
    * 
    * This parameter is required.
    * 
    * @example
-   * 用户喜欢吃西红柿炒鸡蛋
+   * The user likes scrambled eggs with tomatoes
    */
   content?: string;
   static names(): { [key: string]: string } {

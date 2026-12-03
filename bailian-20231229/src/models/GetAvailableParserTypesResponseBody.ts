@@ -8,16 +8,16 @@ export class GetAvailableParserTypesResponseBodyDataParserList extends $dara.Mod
    * The display name of the parsing method.
    * 
    * @example
-   * Intelligent Document Parsing
+   * Intelligent document parsing
    */
   displayName?: string;
   /**
    * @remarks
    * The parser code. Valid values:
-   * - DOCMIND: Intelligent Document Parsing.
-   * - DOCMIND_DIGITAL: Electronic Document Parsing.
-   * - DOCMIND_LLM_VERSION: LLM-based Document Parsing.
-   * - DASH_QWEN_VL_PARSER: Qwen-VL Parsing.
+   * - DOCMIND: Intelligent document parsing.
+   * - DOCMIND_DIGITAL: Electronic document parsing.
+   * - DOCMIND_LLM_VERSION: LLM-based document parsing.
+   * - DASH_QWEN_VL_PARSER: Qwen-VL parsing.
    * 
    * @example
    * DOCMIND
@@ -57,7 +57,7 @@ export class GetAvailableParserTypesResponseBodyData extends $dara.Model {
   fileType?: string;
   /**
    * @remarks
-   * The list of parsers supported for the specified file type.
+   * The list of parsers supported by the current file type.
    */
   parserList?: GetAvailableParserTypesResponseBodyDataParserList[];
   static names(): { [key: string]: string } {
@@ -97,7 +97,7 @@ export class GetAvailableParserTypesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned upon a successful request.
+   * The business data returned when the request succeeds.
    */
   data?: GetAvailableParserTypesResponseBodyData;
   /**

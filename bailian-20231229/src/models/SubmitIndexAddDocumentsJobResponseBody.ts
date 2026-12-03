@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitIndexAddDocumentsJobResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The task ID, also known as `JobId`.
+   * The task ID, also known as JobId.
    * 
    * @example
    * 42687eb254a34802bed398357f5498ae
@@ -43,7 +43,7 @@ export class SubmitIndexAddDocumentsJobResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data returned by the operation.
+   * The business fields returned in the response.
    */
   data?: SubmitIndexAddDocumentsJobResponseBodyData;
   /**
@@ -64,7 +64,7 @@ export class SubmitIndexAddDocumentsJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code returned by the operation.
+   * The status code returned in the response.
    * 
    * @example
    * 200
@@ -72,10 +72,10 @@ export class SubmitIndexAddDocumentsJobResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: successful
+   * - false: failed
    * 
    * @example
    * true
