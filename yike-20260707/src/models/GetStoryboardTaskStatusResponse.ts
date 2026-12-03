@@ -1,12 +1,12 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
-import { SubmitVideoRemakeJobResponseBody } from "./SubmitVideoRemakeJobResponseBody";
+import { GetStoryboardTaskStatusResponseBody } from "./GetStoryboardTaskStatusResponseBody";
 
 
-export class SubmitVideoRemakeJobResponse extends $dara.Model {
+export class GetStoryboardTaskStatusResponse extends $dara.Model {
   headers?: { [key: string]: string };
   statusCode?: number;
-  body?: SubmitVideoRemakeJobResponseBody;
+  body?: GetStoryboardTaskStatusResponseBody;
   static names(): { [key: string]: string } {
     return {
       headers: 'headers',
@@ -19,7 +19,7 @@ export class SubmitVideoRemakeJobResponse extends $dara.Model {
     return {
       headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       statusCode: 'number',
-      body: SubmitVideoRemakeJobResponseBody,
+      body: GetStoryboardTaskStatusResponseBody,
     };
   }
 

@@ -65,7 +65,7 @@ export class GetVideoCreativeGenerationJobResponseBodyJobResult extends $dara.Mo
 export class GetVideoCreativeGenerationJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+   * The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
    * 
    * @example
    * 2026-02-06T18:53:34.001+08:00

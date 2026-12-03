@@ -11,6 +11,10 @@ export class GetMediaRequest extends $dara.Model {
    * 3600
    */
   authTimeout?: number;
+  /**
+   * @example
+   * {"UrlType":"raw"}
+   */
   bizConfig?: string;
   /**
    * @remarks

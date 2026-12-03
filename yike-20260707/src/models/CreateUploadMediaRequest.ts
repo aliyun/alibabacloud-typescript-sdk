@@ -44,7 +44,7 @@ export class CreateUploadMediaRequest extends $dara.Model {
    * The media asset metadata in JSON string format. This parameter is required when you create a media asset. It can contain the following fields: **Title** (title, defaults to FileInfo.Name if not specified), **Description**, **CateId** (category ID), **Tags** (comma-separated), **BusinessType** (falls back to general for invalid values), **CoverURL**, **DynamicMetaData** (JSON string, such as ProductionId), **ReferenceId** (external reference ID), and **RegisterConfig** (object containing SearchLibName to specify the search library). This parameter can be omitted when you overwrite an existing media asset.
    * 
    * @example
-   * {"Title":"demo","Description":"test","Tags":"test,demo","BusinessType":"general","DynamicMetaData":"{\\"ProductionId\\":\\"pd_123456\\"}"}
+   * {"Title":"demo","Description":"test","Tags":"test,demo","BusinessType":"general","DynamicMetaData":"{\"ProductionId\":\"pd_123456\"}"}
    */
   mediaMetaData?: string;
   /**

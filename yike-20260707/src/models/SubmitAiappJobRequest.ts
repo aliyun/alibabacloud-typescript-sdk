@@ -13,7 +13,15 @@ export class SubmitAIAppJobRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+   * The application version.
+   * 
+   * @example
+   * 6414082205852633601002
+   */
+  appVersion?: string;
+  /**
+   * @remarks
+   * Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * ******20b48fb04***
@@ -21,7 +29,7 @@ export class SubmitAIAppJobRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The task inputs.
+   * The task input.
    * 
    * @example
    * {
@@ -34,12 +42,13 @@ export class SubmitAIAppJobRequest extends $dara.Model {
    * The custom fields.
    * 
    * @example
-   * {\\"Key\\":\\"Value\\"}
+   * {\"Key\":\"Value\"}
    */
   userData?: string;
   static names(): { [key: string]: string } {
     return {
       appId: 'AppId',
+      appVersion: 'AppVersion',
       clientToken: 'ClientToken',
       inputs: 'Inputs',
       userData: 'UserData',
@@ -49,6 +58,7 @@ export class SubmitAIAppJobRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       appId: 'string',
+      appVersion: 'string',
       clientToken: 'string',
       inputs: 'string',
       userData: 'string',

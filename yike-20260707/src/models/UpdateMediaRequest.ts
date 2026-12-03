@@ -8,6 +8,10 @@ export class UpdateMediaRequest extends $dara.Model {
    * Specifies whether to update the Tags field in append mode.
    */
   appendTags?: boolean;
+  /**
+   * @example
+   * {"UrlType":"raw"}
+   */
   bizConfig?: string;
   /**
    * @remarks

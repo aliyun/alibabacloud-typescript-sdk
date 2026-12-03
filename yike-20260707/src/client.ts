@@ -478,6 +478,88 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+   * 
+   * @param request - CreateStoryboardRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateStoryboardResponse
+   */
+  async createStoryboardWithOptions(request: $_model.CreateStoryboardRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateStoryboardResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.aspectRatio)) {
+      query["AspectRatio"] = request.aspectRatio;
+    }
+
+    if (!$dara.isNull(request.customParams)) {
+      query["CustomParams"] = request.customParams;
+    }
+
+    if (!$dara.isNull(request.language)) {
+      query["Language"] = request.language;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.resolution)) {
+      query["Resolution"] = request.resolution;
+    }
+
+    if (!$dara.isNull(request.scriptType)) {
+      query["ScriptType"] = request.scriptType;
+    }
+
+    if (!$dara.isNull(request.scriptUrl)) {
+      query["ScriptUrl"] = request.scriptUrl;
+    }
+
+    if (!$dara.isNull(request.storyboardType)) {
+      query["StoryboardType"] = request.storyboardType;
+    }
+
+    if (!$dara.isNull(request.style)) {
+      query["Style"] = request.style;
+    }
+
+    if (!$dara.isNull(request.userData)) {
+      query["UserData"] = request.userData;
+    }
+
+    if (!$dara.isNull(request.videoModel)) {
+      query["VideoModel"] = request.videoModel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateStoryboard",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateStoryboardResponse>(await this.callApi(params, req, runtime), new $_model.CreateStoryboardResponse({}));
+  }
+
+  /**
+   * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+   * 
+   * @param request - CreateStoryboardRequest
+   * @returns CreateStoryboardResponse
+   */
+  async createStoryboard(request: $_model.CreateStoryboardRequest): Promise<$_model.CreateStoryboardResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createStoryboardWithOptions(request, runtime);
+  }
+
+  /**
    * Creates or overwrites a media asset for upload and obtains upload credentials.
    * 
    * @remarks
@@ -896,7 +978,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an intelligent workflow task.
+   * Retrieves an AI workflow task.
    * 
    * @param request - GetAIAppJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -931,7 +1013,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves an intelligent workflow task.
+   * Retrieves an AI workflow task.
    * 
    * @param request - GetAIAppJobRequest
    * @returns GetAIAppJobResponse
@@ -1278,13 +1360,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a creative script generation task.
+   * Queries the status of storyboard generation tasks.
    * 
-   * @param request - GetRemakeScriptJobRequest
+   * @param request - GetStoryboardTaskStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
-   * @returns GetRemakeScriptJobResponse
+   * @returns GetStoryboardTaskStatusResponse
    */
-  async getRemakeScriptJobWithOptions(request: $_model.GetRemakeScriptJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRemakeScriptJobResponse> {
+  async getStoryboardTaskStatusWithOptions(request: $_model.GetStoryboardTaskStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetStoryboardTaskStatusResponse> {
     request.validate();
     let query = { };
     if (!$dara.isNull(request.jobId)) {
@@ -1295,7 +1377,7 @@ export default class Client extends OpenApi {
       query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
-      action: "GetRemakeScriptJob",
+      action: "GetStoryboardTaskStatus",
       version: "2026-07-07",
       protocol: "HTTPS",
       pathname: "/",
@@ -1305,18 +1387,18 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $dara.cast<$_model.GetRemakeScriptJobResponse>(await this.callApi(params, req, runtime), new $_model.GetRemakeScriptJobResponse({}));
+    return $dara.cast<$_model.GetStoryboardTaskStatusResponse>(await this.callApi(params, req, runtime), new $_model.GetStoryboardTaskStatusResponse({}));
   }
 
   /**
-   * Queries a creative script generation task.
+   * Queries the status of storyboard generation tasks.
    * 
-   * @param request - GetRemakeScriptJobRequest
-   * @returns GetRemakeScriptJobResponse
+   * @param request - GetStoryboardTaskStatusRequest
+   * @returns GetStoryboardTaskStatusResponse
    */
-  async getRemakeScriptJob(request: $_model.GetRemakeScriptJobRequest): Promise<$_model.GetRemakeScriptJobResponse> {
+  async getStoryboardTaskStatus(request: $_model.GetStoryboardTaskStatusRequest): Promise<$_model.GetStoryboardTaskStatusResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getRemakeScriptJobWithOptions(request, runtime);
+    return await this.getStoryboardTaskStatusWithOptions(request, runtime);
   }
 
   /**
@@ -1506,16 +1588,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a content understanding and creative script generation task.
+   * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
    * 
    * @remarks
-   * Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+   * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
    * 
-   * @param request - GetVideoRemakeJobRequest
+   * @param request - GetVideoRemakeRenderJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
-   * @returns GetVideoRemakeJobResponse
+   * @returns GetVideoRemakeRenderJobResponse
    */
-  async getVideoRemakeJobWithOptions(request: $_model.GetVideoRemakeJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVideoRemakeJobResponse> {
+  async getVideoRemakeRenderJobWithOptions(request: $_model.GetVideoRemakeRenderJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVideoRemakeRenderJobResponse> {
     request.validate();
     let query = { };
     if (!$dara.isNull(request.jobId)) {
@@ -1526,7 +1608,7 @@ export default class Client extends OpenApi {
       query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
-      action: "GetVideoRemakeJob",
+      action: "GetVideoRemakeRenderJob",
       version: "2026-07-07",
       protocol: "HTTPS",
       pathname: "/",
@@ -1536,63 +1618,21 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $dara.cast<$_model.GetVideoRemakeJobResponse>(await this.callApi(params, req, runtime), new $_model.GetVideoRemakeJobResponse({}));
+    return $dara.cast<$_model.GetVideoRemakeRenderJobResponse>(await this.callApi(params, req, runtime), new $_model.GetVideoRemakeRenderJobResponse({}));
   }
 
   /**
-   * Queries a content understanding and creative script generation task.
+   * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
    * 
    * @remarks
-   * Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+   * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
    * 
-   * @param request - GetVideoRemakeJobRequest
-   * @returns GetVideoRemakeJobResponse
+   * @param request - GetVideoRemakeRenderJobRequest
+   * @returns GetVideoRemakeRenderJobResponse
    */
-  async getVideoRemakeJob(request: $_model.GetVideoRemakeJobRequest): Promise<$_model.GetVideoRemakeJobResponse> {
+  async getVideoRemakeRenderJob(request: $_model.GetVideoRemakeRenderJobRequest): Promise<$_model.GetVideoRemakeRenderJobResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getVideoRemakeJobWithOptions(request, runtime);
-  }
-
-  /**
-   * Submits a video rendering and compositing job.
-   * 
-   * @param request - GetVideoRenderJobRequest
-   * @param runtime - runtime options for this request RuntimeOptions
-   * @returns GetVideoRenderJobResponse
-   */
-  async getVideoRenderJobWithOptions(request: $_model.GetVideoRenderJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVideoRenderJobResponse> {
-    request.validate();
-    let query = { };
-    if (!$dara.isNull(request.jobId)) {
-      query["JobId"] = request.jobId;
-    }
-
-    let req = new $OpenApiUtil.OpenApiRequest({
-      query: OpenApiUtil.query(query),
-    });
-    let params = new $OpenApiUtil.Params({
-      action: "GetVideoRenderJob",
-      version: "2026-07-07",
-      protocol: "HTTPS",
-      pathname: "/",
-      method: "POST",
-      authType: "AK",
-      style: "RPC",
-      reqBodyType: "formData",
-      bodyType: "json",
-    });
-    return $dara.cast<$_model.GetVideoRenderJobResponse>(await this.callApi(params, req, runtime), new $_model.GetVideoRenderJobResponse({}));
-  }
-
-  /**
-   * Submits a video rendering and compositing job.
-   * 
-   * @param request - GetVideoRenderJobRequest
-   * @returns GetVideoRenderJobResponse
-   */
-  async getVideoRenderJob(request: $_model.GetVideoRenderJobRequest): Promise<$_model.GetVideoRenderJobResponse> {
-    let runtime = new $dara.RuntimeOptions({ });
-    return await this.getVideoRenderJobWithOptions(request, runtime);
+    return await this.getVideoRemakeRenderJobWithOptions(request, runtime);
   }
 
   /**
@@ -2243,7 +2283,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an intelligent workflow.
+   * Starts an AI application task.
    * 
    * @param request - SubmitAIAppJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2254,6 +2294,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.appId)) {
       query["AppId"] = request.appId;
+    }
+
+    if (!$dara.isNull(request.appVersion)) {
+      query["AppVersion"] = request.appVersion;
     }
 
     if (!$dara.isNull(request.clientToken)) {
@@ -2288,7 +2332,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an intelligent workflow.
+   * Starts an AI application task.
    * 
    * @param request - SubmitAIAppJobRequest
    * @returns SubmitAIAppJobResponse
@@ -2501,35 +2545,60 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a creative script generation task.
+   * Submits a storyboard shot script generation task.
    * 
-   * @remarks
-   * This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-   * 
-   * @param request - SubmitRemakeScriptJobRequest
+   * @param request - SubmitStoryboardScriptGenerateRequest
    * @param runtime - runtime options for this request RuntimeOptions
-   * @returns SubmitRemakeScriptJobResponse
+   * @returns SubmitStoryboardScriptGenerateResponse
    */
-  async submitRemakeScriptJobWithOptions(request: $_model.SubmitRemakeScriptJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitRemakeScriptJobResponse> {
+  async submitStoryboardScriptGenerateWithOptions(request: $_model.SubmitStoryboardScriptGenerateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitStoryboardScriptGenerateResponse> {
     request.validate();
     let query = { };
-    if (!$dara.isNull(request.remakeParams)) {
-      query["RemakeParams"] = request.remakeParams;
+    if (!$dara.isNull(request.avatarPortrait)) {
+      query["AvatarPortrait"] = request.avatarPortrait;
     }
 
-    if (!$dara.isNull(request.remakeType)) {
-      query["RemakeType"] = request.remakeType;
+    if (!$dara.isNull(request.durationTargetSeconds)) {
+      query["DurationTargetSeconds"] = request.durationTargetSeconds;
     }
 
-    if (!$dara.isNull(request.userData)) {
-      query["UserData"] = request.userData;
+    if (!$dara.isNull(request.enableAvatar)) {
+      query["EnableAvatar"] = request.enableAvatar;
+    }
+
+    if (!$dara.isNull(request.overwriteShots)) {
+      query["OverwriteShots"] = request.overwriteShots;
+    }
+
+    if (!$dara.isNull(request.scriptParams)) {
+      query["ScriptParams"] = request.scriptParams;
+    }
+
+    if (!$dara.isNull(request.scriptType)) {
+      query["ScriptType"] = request.scriptType;
+    }
+
+    if (!$dara.isNull(request.storyboardId)) {
+      query["StoryboardId"] = request.storyboardId;
+    }
+
+    if (!$dara.isNull(request.textContent)) {
+      query["TextContent"] = request.textContent;
+    }
+
+    if (!$dara.isNull(request.textType)) {
+      query["TextType"] = request.textType;
+    }
+
+    if (!$dara.isNull(request.userMaterials)) {
+      query["UserMaterials"] = request.userMaterials;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
-      action: "SubmitRemakeScriptJob",
+      action: "SubmitStoryboardScriptGenerate",
       version: "2026-07-07",
       protocol: "HTTPS",
       pathname: "/",
@@ -2539,21 +2608,18 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $dara.cast<$_model.SubmitRemakeScriptJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitRemakeScriptJobResponse({}));
+    return $dara.cast<$_model.SubmitStoryboardScriptGenerateResponse>(await this.callApi(params, req, runtime), new $_model.SubmitStoryboardScriptGenerateResponse({}));
   }
 
   /**
-   * Submits a creative script generation task.
+   * Submits a storyboard shot script generation task.
    * 
-   * @remarks
-   * This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-   * 
-   * @param request - SubmitRemakeScriptJobRequest
-   * @returns SubmitRemakeScriptJobResponse
+   * @param request - SubmitStoryboardScriptGenerateRequest
+   * @returns SubmitStoryboardScriptGenerateResponse
    */
-  async submitRemakeScriptJob(request: $_model.SubmitRemakeScriptJobRequest): Promise<$_model.SubmitRemakeScriptJobResponse> {
+  async submitStoryboardScriptGenerate(request: $_model.SubmitStoryboardScriptGenerateRequest): Promise<$_model.SubmitStoryboardScriptGenerateResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.submitRemakeScriptJobWithOptions(request, runtime);
+    return await this.submitStoryboardScriptGenerateWithOptions(request, runtime);
   }
 
   /**
@@ -2843,16 +2909,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a content understanding and creative script generation task.
+   * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
    * 
    * @remarks
-   * Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+   * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
    * 
-   * @param request - SubmitVideoRemakeJobRequest
+   * @param request - SubmitVideoRemakeRenderJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
-   * @returns SubmitVideoRemakeJobResponse
+   * @returns SubmitVideoRemakeRenderJobResponse
    */
-  async submitVideoRemakeJobWithOptions(request: $_model.SubmitVideoRemakeJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitVideoRemakeJobResponse> {
+  async submitVideoRemakeRenderJobWithOptions(request: $_model.SubmitVideoRemakeRenderJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitVideoRemakeRenderJobResponse> {
     request.validate();
     let query = { };
     if (!$dara.isNull(request.input)) {
@@ -2863,57 +2929,12 @@ export default class Client extends OpenApi {
       query["RemakeParams"] = request.remakeParams;
     }
 
-    if (!$dara.isNull(request.userData)) {
-      query["UserData"] = request.userData;
+    if (!$dara.isNull(request.remakeType)) {
+      query["RemakeType"] = request.remakeType;
     }
 
-    let req = new $OpenApiUtil.OpenApiRequest({
-      query: OpenApiUtil.query(query),
-    });
-    let params = new $OpenApiUtil.Params({
-      action: "SubmitVideoRemakeJob",
-      version: "2026-07-07",
-      protocol: "HTTPS",
-      pathname: "/",
-      method: "POST",
-      authType: "AK",
-      style: "RPC",
-      reqBodyType: "formData",
-      bodyType: "json",
-    });
-    return $dara.cast<$_model.SubmitVideoRemakeJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitVideoRemakeJobResponse({}));
-  }
-
-  /**
-   * Submits a content understanding and creative script generation task.
-   * 
-   * @remarks
-   * Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
-   * 
-   * @param request - SubmitVideoRemakeJobRequest
-   * @returns SubmitVideoRemakeJobResponse
-   */
-  async submitVideoRemakeJob(request: $_model.SubmitVideoRemakeJobRequest): Promise<$_model.SubmitVideoRemakeJobResponse> {
-    let runtime = new $dara.RuntimeOptions({ });
-    return await this.submitVideoRemakeJobWithOptions(request, runtime);
-  }
-
-  /**
-   * Submits a video rendering and compositing task.
-   * 
-   * @param request - SubmitVideoRenderJobRequest
-   * @param runtime - runtime options for this request RuntimeOptions
-   * @returns SubmitVideoRenderJobResponse
-   */
-  async submitVideoRenderJobWithOptions(request: $_model.SubmitVideoRenderJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitVideoRenderJobResponse> {
-    request.validate();
-    let query = { };
-    if (!$dara.isNull(request.script)) {
-      query["Script"] = request.script;
-    }
-
-    if (!$dara.isNull(request.settings)) {
-      query["Settings"] = request.settings;
+    if (!$dara.isNull(request.renderParams)) {
+      query["RenderParams"] = request.renderParams;
     }
 
     if (!$dara.isNull(request.userData)) {
@@ -2924,7 +2945,7 @@ export default class Client extends OpenApi {
       query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
-      action: "SubmitVideoRenderJob",
+      action: "SubmitVideoRemakeRenderJob",
       version: "2026-07-07",
       protocol: "HTTPS",
       pathname: "/",
@@ -2934,25 +2955,28 @@ export default class Client extends OpenApi {
       reqBodyType: "formData",
       bodyType: "json",
     });
-    return $dara.cast<$_model.SubmitVideoRenderJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitVideoRenderJobResponse({}));
+    return $dara.cast<$_model.SubmitVideoRemakeRenderJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitVideoRemakeRenderJobResponse({}));
   }
 
   /**
-   * Submits a video rendering and compositing task.
-   * 
-   * @param request - SubmitVideoRenderJobRequest
-   * @returns SubmitVideoRenderJobResponse
-   */
-  async submitVideoRenderJob(request: $_model.SubmitVideoRenderJobRequest): Promise<$_model.SubmitVideoRenderJobResponse> {
-    let runtime = new $dara.RuntimeOptions({ });
-    return await this.submitVideoRenderJobWithOptions(request, runtime);
-  }
-
-  /**
-   * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+   * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
    * 
    * @remarks
-   * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+   * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
+   * 
+   * @param request - SubmitVideoRemakeRenderJobRequest
+   * @returns SubmitVideoRemakeRenderJobResponse
+   */
+  async submitVideoRemakeRenderJob(request: $_model.SubmitVideoRemakeRenderJobRequest): Promise<$_model.SubmitVideoRemakeRenderJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitVideoRemakeRenderJobWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
+   * 
+   * @remarks
+   * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
    * 
    * @param request - SubmitVideoTranslationJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3011,10 +3035,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+   * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
    * 
    * @remarks
-   * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+   * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
    * 
    * @param request - SubmitVideoTranslationJobRequest
    * @returns SubmitVideoTranslationJobResponse

@@ -2,13 +2,13 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class GetRemakeScriptJobRequest extends $dara.Model {
+export class GetVideoRemakeRenderJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The task ID returned by SubmitRemakeScriptJob.
+   * Required. The job ID returned by SubmitVideoRemakeRenderJob.
    * 
    * @example
-   * 68ca759e798b40b4903b255*******
+   * 0123456789abcdef0123456789abcdef
    */
   jobId?: string;
   static names(): { [key: string]: string } {

@@ -11,6 +11,10 @@ export class BatchGetMediasRequest extends $dara.Model {
    * 3600
    */
   authTimeout?: number;
+  /**
+   * @example
+   * {"test":"codex"}
+   */
   bizConfig?: string;
   /**
    * @remarks

@@ -3,6 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ImportMediaRequest extends $dara.Model {
+  /**
+   * @example
+   * {"UrlType":"raw"}
+   */
   bizConfig?: string;
   /**
    * @remarks
@@ -97,7 +101,7 @@ export class ImportMediaRequest extends $dara.Model {
    * The configuration for registering the media asset.
    * 
    * @example
-   * {\\"SearchLibName\\":\\"AiSaasLib_34140718_MA\\"}
+   * {\"SearchLibName\":\"AiSaasLib_34140718_MA\"}
    */
   registerConfig?: string;
   /**

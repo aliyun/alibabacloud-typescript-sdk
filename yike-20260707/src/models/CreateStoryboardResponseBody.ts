@@ -2,44 +2,34 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class SubmitVideoRenderJobResponseBody extends $dara.Model {
+export class CreateStoryboardResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is returned when the job is in the Failed state.
+   * Id of the request
    * 
    * @example
-   * 200
-   */
-  errorCode?: string;
-  /**
-   * @remarks
-   * The job ID.
-   * 
-   * @example
-   * 68ca759e798b40b4903b255*******
-   */
-  jobId?: string;
-  /**
-   * @remarks
-   * The request ID.
-   * 
-   * @example
-   * ******3B-0E1A-586A-AC29-742247******
+   * ******11-DB8D-4A9A-875B-275798******
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The storyboard ID.
+   * 
+   * @example
+   * xxx134xxx
+   */
+  storyboardId?: string;
   static names(): { [key: string]: string } {
     return {
-      errorCode: 'ErrorCode',
-      jobId: 'JobId',
       requestId: 'RequestId',
+      storyboardId: 'StoryboardId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      errorCode: 'string',
-      jobId: 'string',
       requestId: 'string',
+      storyboardId: 'string',
     };
   }
 

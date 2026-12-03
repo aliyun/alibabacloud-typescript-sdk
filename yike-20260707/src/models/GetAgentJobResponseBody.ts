@@ -16,7 +16,7 @@ export class GetAgentJobResponseBodyJob extends $dara.Model {
    * The output JSON string of the job. The returned structure varies by job and is defined by the service provider.
    * 
    * @example
-   * {\\"OssUri\\":\\"oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\\"}
+   * {\"OssUri\":\"oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\"}
    */
   output?: string;
   /**

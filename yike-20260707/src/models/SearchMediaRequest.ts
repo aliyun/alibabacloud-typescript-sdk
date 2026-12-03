@@ -27,7 +27,7 @@ export class SearchMediaRequest extends $dara.Model {
    * The filter conditions. For syntax rules, see [Media asset search protocol](https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description).
    * 
    * @example
-   * title = \\"China\\" and utcCreate = [\\"1693367158561\\",\\"1693367158562\\"]
+   * title = \"China\" and utcCreate = [\"1693367158561\",\"1693367158562\"]
    */
   match?: string;
   /**

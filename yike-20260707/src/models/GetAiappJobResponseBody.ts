@@ -32,7 +32,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
    * The node results of the workflow task. The results are in JSON format and vary based on the workflow configuration.
    * 
    * @example
-   * {\\"Key\\":\\"Value\\"}
+   * {\"Key\":\"Value\"}
    */
   nodeResults?: string;
   /**
@@ -40,7 +40,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
    * The task outputs.
    * 
    * @example
-   * {\\"Status\\":\\"Success\\"}
+   * {\"Status\":\"Success\"}
    */
   outputs?: string;
   /**
@@ -58,10 +58,18 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The custom information.
+   * The token consumption of the LLM nodes in the workflow.
    * 
    * @example
-   * {\\"Key\\":\\"Value\\"}
+   * {\"total_token\":\"123\"}
+   */
+  usage?: string;
+  /**
+   * @remarks
+   * The custom data.
+   * 
+   * @example
+   * {\"Key\":\"Value\"}
    */
   userData?: string;
   /**
@@ -80,6 +88,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
       nodeResults: 'NodeResults',
       outputs: 'Outputs',
       status: 'Status',
+      usage: 'Usage',
       userData: 'UserData',
       version: 'Version',
     };
@@ -93,6 +102,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
       nodeResults: 'string',
       outputs: 'string',
       status: 'string',
+      usage: 'string',
       userData: 'string',
       version: 'string',
     };
@@ -110,7 +120,7 @@ export class GetAIAppJobResponseBodyAIAppJob extends $dara.Model {
 export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The asset ID, which is the media asset ID obtained after registration.
+   * The artifact ID, which is the media asset ID obtained after registration.
    * 
    * @example
    * xxxx77i16crgqtn96ip914bmixxxx
@@ -118,7 +128,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The asset name.
+   * The name of the artifact.
    * 
    * @example
    * test_00x
@@ -126,7 +136,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The asset status.
+   * The status of the artifact.
    * 
    * @example
    * completed
@@ -142,7 +152,7 @@ export class GetAIAppJobResponseBodyArtifacts extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The asset URL.
+   * The URL of the artifact.
    * 
    * @example
    * https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg
@@ -185,7 +195,7 @@ export class GetAIAppJobResponseBody extends $dara.Model {
   AIAppJob?: GetAIAppJobResponseBodyAIAppJob;
   /**
    * @remarks
-   * The output assets.
+   * The output artifacts.
    * 
    * @example
    * [

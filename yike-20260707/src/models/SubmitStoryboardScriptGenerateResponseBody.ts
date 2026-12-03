@@ -2,34 +2,25 @@
 import * as $dara from '@darabonba/typescript';
 
 
-export class SubmitVideoRemakeJobResponseBody extends $dara.Model {
-  /**
-   * @remarks
-   * The error code.
-   * 
-   * @example
-   * InvalidParameter
-   */
-  errorCode?: string;
+export class SubmitStoryboardScriptGenerateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The job ID.
    * 
    * @example
-   * 0123456789abcdef0123456789abcdef
+   * 68ca759e798b40b4903b255********
    */
   jobId?: string;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
-   * 12345678-1234-4321-ABCD-123456789012
+   * ******11-DB8D-4A9A-875B-275798******
    */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {
-      errorCode: 'ErrorCode',
       jobId: 'JobId',
       requestId: 'RequestId',
     };
@@ -37,7 +28,6 @@ export class SubmitVideoRemakeJobResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      errorCode: 'string',
       jobId: 'string',
       requestId: 'string',
     };

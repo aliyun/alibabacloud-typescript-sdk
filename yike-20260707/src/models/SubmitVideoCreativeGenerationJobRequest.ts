@@ -20,7 +20,7 @@ export class SubmitVideoCreativeGenerationJobRequest extends $dara.Model {
    * - AvatarVoice: The digital human voice. This field is optional. The value is a string that specifies the voice audio ID or the audio URL.
    * 
    * @example
-   * {\\"AvatarPortrait\\":\\"xxxxxxx\\",\\"AvatarVoice\\":\\"https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\\"}
+   * {\"AvatarPortrait\":\"xxxxxxx\",\"AvatarVoice\":\"https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\"}
    */
   avatarData?: string;
   /**
@@ -38,7 +38,7 @@ export class SubmitVideoCreativeGenerationJobRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {"TextType":2,"TextContent":"Today, Beijing held a press conference to announce plans to further optimize the city\\"s transportation network, including adding three new subway lines within the next three years....","SceneImage":{"Prompt":"Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition","BackgroundMediaId":"<media asset ID>","BackgroundMediaUrl":"https://example.com/bg.jpg"}}
+   * {"TextType":2,"TextContent":"Today, Beijing held a press conference to announce plans to further optimize the city\"s transportation network, including adding three new subway lines within the next three years....","SceneImage":{"Prompt":"Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition","BackgroundMediaId":"<media asset ID>","BackgroundMediaUrl":"https://example.com/bg.jpg"}}
    */
   jobParams?: string;
   /**
@@ -46,7 +46,7 @@ export class SubmitVideoCreativeGenerationJobRequest extends $dara.Model {
    * The output language. The value is a JSON array string. Valid values: CN, EN, and YUE. The `avatar-broadcast` and `creator-sales` scenes only support Chinese.
    * 
    * @example
-   * [\\"CN\\",\\"EN\\",\\"YUE\\"]
+   * [\"CN\",\"EN\",\"YUE\"]
    */
   outputLanguages?: string;
   /**
@@ -93,7 +93,7 @@ export class SubmitVideoCreativeGenerationJobRequest extends $dara.Model {
    * - Action: The usage method of the material. Valid values: `match` (matches suitable clips from the video material based on the voiceover) and `insert` (inserts the selected video material before the CTA shot. This is intelligently analyzed after shots are generated based on the voiceover and is only valid for videos). Default value: `match`.
    * 
    * @example
-   * [{\\"Type\\":\\"video\\",\\"MediaId\\":\\"xxxxxxxx\\",\\"Action\\":\\"match\\"}]
+   * [{\"Type\":\"video\",\"MediaId\":\"xxxxxxxx\",\"Action\":\"match\"}]
    */
   userMaterials?: string;
   /**

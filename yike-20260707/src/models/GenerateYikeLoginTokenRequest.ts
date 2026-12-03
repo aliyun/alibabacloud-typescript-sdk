@@ -24,7 +24,7 @@ export class GenerateYikeLoginTokenRequest extends $dara.Model {
    * The nickname.
    * 
    * - Format check: The maximum length is 50 characters.
-   * - Special format check: Chinese and English characters, digits, and _ \\ / () ] [.
+   * - Special format check: Chinese and English characters, digits, and _ \ / () ] [.
    * 
    * @example
    * Feng Kai

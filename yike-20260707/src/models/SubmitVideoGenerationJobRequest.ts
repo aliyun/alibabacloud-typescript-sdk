@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitVideoGenerationJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, and adaptive (valid only for wan3.0-video and wan3.0-video-prime).
+   * The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, and 1:1.
    * 
    * @example
    * 9:16
@@ -13,7 +13,7 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   aspectRatio?: string;
   /**
    * @remarks
-   * The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed only once and prevents duplicate operations caused by multiple retries.
+   * The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once and to avoid duplicate operations caused by multiple retries.
    * 
    * @example
    * ****3e761e9d11edba640c42a1b7****
@@ -21,8 +21,7 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The output duration. Valid values: 4 to 15 seconds. Default value: 5 seconds.
-   * - For wan3.0-video and wan3.0-video-prime, the maximum duration is 30 seconds.
+   * The output duration. Valid values: 4 to 30 seconds. Default value: 5 seconds.
    * 
    * @example
    * 5
@@ -30,14 +29,13 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   duration?: string;
   /**
    * @remarks
-   * The task input. This parameter is required. The value is a JSON string that contains the following fields:
-   * - Prompt: the prompt. This field is required. Type: String.
-   * - Medias: the media list.
+   * The task input. Required. A JSON string that contains the following fields:
+   * - Prompt: String. Required. The prompt.
+   * - Medias: The media list.
    *   - When JobType is set to image_to_video, this field is required and only one media file is needed.
    *   - When JobType is set to first_last_frame, this field is required and exactly two media files are needed.
-   *   - When JobType is set to reference_to_video, this field is required and up to 9 media files are allowed. For wan3.0-video and wan3.0-video-prime, up to 20 media files are allowed, including up to 10 images, 5 videos, and 5 audio files. The total duration of audio and video files cannot exceed 15 seconds.
-   * > The Media structure contains the following fields: Type: the media type. Type: String. Valid values: image, video, and audio. URL: the download URL of the media file. Type: String. MediaId: the media asset ID. Type: String.
-   * >
+   *   - When JobType is set to reference_to_video, this field is required and up to 9 media files are supported (Wonder-Pro and Wonder-Standard: up to 15; Wonder-Ultra: up to 50; Wonder-Ultra: up to 20).
+   * The Media structure contains the following fields: Type (String, the media type, valid values are image, video, and audio), URL (String, the download URL of the media), and MediaId (String, the media asset ID).
    * 
    * @example
    * {"Prompt":"Image 1 is on the basketball court, and Image 2 performs a slam dunk","Medias":[{"Type":"image","Url":"https://xxx/xxx.jpg"},{"Type":"image","Url":"https://xxx/xxx.jpg"}]}
@@ -45,11 +43,11 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   input?: string;
   /**
    * @remarks
-   * The task feature parameters. The value is a JSON string that contains the following fields:
-   * - EnableAudio: specifies whether to output audio. Type: Boolean. This field is optional.
-   * - Watermark: specifies whether to include a watermark. Type: Boolean. This field is optional. Valid values: true (the video contains an AI-generated watermark in the lower-right corner) and false (the generated video does not contain a watermark).
-   * - PromptExtend: specifies whether to enable intelligent prompt rewriting. Type: Boolean. This field is optional. This field is valid only for wan3.0-video and wan3.0-video-prime. Valid values: true (enabled, default value) and false (disabled).
-   * - PostProcessing: the post-processing feature switch. Type: Object. This field contains EnableSubtitleRemoval, which specifies whether to remove subtitles. Type: Boolean. Valid values: true (enabled) and false (disabled).
+   * The job feature parameters. A JSON string that contains the following fields:
+   * - EnableAudio: Boolean. Optional. Specifies whether to output audio. Valid values: true and false.
+   * - Watermark: Boolean. Optional. Specifies whether to include a watermark. Valid values: true (the video contains an "AI-generated" watermark in the lower-right corner) and false (the generated video does not contain a watermark).
+   * - PostProcessing: Object. The post-processing feature switch. It contains EnableSubtitleRemoval (Boolean, true to enable subtitle removal, and false to disable it).
+   * - OutputFormat: String. Optional. Valid values: mov and mp4 (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
    * 
    * @example
    * {}
@@ -57,11 +55,13 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   jobParameters?: string;
   /**
    * @remarks
-   * The task type. This parameter is required. Valid values:
-   * - text_to_video: text-to-video
-   * - image_to_video: image-to-video
-   * - first_last_frame: first and last frame to video
-   * - reference_to_video: reference-to-video
+   * The job type. Required. Valid values:
+   * - text_to_video: Text-to-video.
+   * - image_to_video: Image-to-video.
+   * - first_last_frame: First-and-last-frame-to-video.
+   * - reference_to_video: Reference-to-video.
+   * - video_extend: Video extension (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
+   * - video_edit: Video editing (valid only for Wonder-Ultra and Wonder-Ultra-Flash).
    * 
    * @example
    * text_to_video
@@ -69,24 +69,19 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The model name. This parameter is required. Valid values:
+   * The model name. Required. Valid values:
    * - Wonder-Ultra
    * - Wonder-Ultra-Flash
    * - Wonder-Pro
    * - Wonder-Standard
-   * - wan3.0-video
-   * - wan3.0-video-prime
-   * - happyhorse-1.1
-   * - happyhorse-1.0
-   * - wan2.7
    * 
    * @example
-   * happyhorse-1.1
+   * Wonder-Ultra
    */
   model?: string;
   /**
    * @remarks
-   * The number of output videos. Valid values: 1 to 4. Default value: 1.
+   * The number of outputs. Valid values: 1 to 4. Default value: 1.
    * 
    * @example
    * 1
@@ -94,7 +89,7 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   n?: number;
   /**
    * @remarks
-   * The output configuration JSON string. OssUri is the optional customer OSS output directory. If this parameter is not specified, a signed URL for the service-owned artifact is returned.
+   * The output configuration JSON string. OssUri is the optional Object Storage Service (OSS) output directory for the customer. If not specified, a signed URL for the service-generated artifact is returned.
    * 
    * @example
    * {"OssUri":"oss://example-bucket/video-translation/output/"}
@@ -104,8 +99,8 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
    * @remarks
    * The resolution. Valid values:
    * - 1080P
-   * - 720P: default value
-   * - 480P: valid only for wan3.0-video and wan3.0-video-prime
+   * - 720P (default)
+   * - 480P
    * 
    * @example
    * 720P
@@ -113,7 +108,7 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   resolution?: string;
   /**
    * @remarks
-   * The scene type. Valid values: general.
+   * The scene type. Currently, only general is supported.
    * 
    * @example
    * general
@@ -121,7 +116,7 @@ export class SubmitVideoGenerationJobRequest extends $dara.Model {
   scene?: string;
   /**
    * @remarks
-   * The custom user parameters. The value is a JSON string. The callback result carries this parameter as is. The system reserves the NotifyAddress field, which specifies the callback URL. The system sends a callback to this URL after the task is completed.
+   * The user-defined parameters. A JSON-formatted string that is returned as-is in the callback result. The system reserved field NotifyAddress specifies the callback URL. The system calls back this URL after the task is completed.
    * 
    * @example
    * {"NotifyAddress": "http://xxx.callback.url"}

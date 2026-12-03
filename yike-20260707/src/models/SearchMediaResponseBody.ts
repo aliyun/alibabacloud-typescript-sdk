@@ -418,7 +418,7 @@ export class SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData
    * The content of the dynamic metadata.
    * 
    * @example
-   * "{\\"ThirdPartyAssetStatus\\":\\"Success\\"}"
+   * "{\"ThirdPartyAssetStatus\":\"Success\"}"
    */
   data?: string;
   /**

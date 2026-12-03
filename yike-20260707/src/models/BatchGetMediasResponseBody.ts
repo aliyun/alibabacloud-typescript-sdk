@@ -114,7 +114,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList
    * The profile of the codec.
    * 
    * @example
-   * {\\"ApiKey\\":\\"c0358c6e51c1013b446fdeb21a3a5d1c\\",\\"AppId\\":\\"5b347bfb\\",\\"ApiSecret\\":\\"a9872e2342952e248727798f642936b6\\"}
+   * {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
    */
   profile?: string;
   /**
@@ -604,7 +604,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
    * The profile of the codec.
    * 
    * @example
-   * {\\"ApiKey\\":\\"c0358c6e51c1013b446fdeb21a3a5d1c\\",\\"AppId\\":\\"5b347bfb\\",\\"ApiSecret\\":\\"a9872e2342952e248727798f642936b6\\"}
+   * {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
    */
   profile?: string;
   /**
@@ -775,6 +775,10 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoList extends $dara.Mode
 }
 
 export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Model {
+  /**
+   * @example
+   * 814
+   */
   categoryId?: number;
   categoryName?: string;
   /**

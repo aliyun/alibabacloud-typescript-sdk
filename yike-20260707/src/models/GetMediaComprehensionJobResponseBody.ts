@@ -126,7 +126,7 @@ export class GetMediaComprehensionJobResponseBodyMediaComprehensionJob extends $
    * The analysis result, which is a JSON string.
    * 
    * @example
-   * "{\\"source_video_url\\":\\"http://xxx.mp4\\",\\"narrative_overview\\":{******}}"
+   * "{\"source_video_url\":\"http://xxx.mp4\",\"narrative_overview\":{******}}"
    */
   result?: string;
   /**
