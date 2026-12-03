@@ -14660,6 +14660,92 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * InvokeDesktopService2
+   * 
+   * @param request - InvokeDesktopServiceRequest
+   * @param headers - InvokeDesktopServiceHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InvokeDesktopServiceResponse
+   */
+  async invokeDesktopServiceWithOptions(serviceCode: string, request: $_model.InvokeDesktopServiceRequest, headers: $_model.InvokeDesktopServiceHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.InvokeDesktopServiceResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accountId)) {
+      query["accountId"] = request.accountId;
+    }
+
+    if (!$dara.isNull(request.contentType)) {
+      query["contentType"] = request.contentType;
+    }
+
+    if (!$dara.isNull(request.headerJson)) {
+      query["headerJson"] = request.headerJson;
+    }
+
+    if (!$dara.isNull(request.host)) {
+      query["host"] = request.host;
+    }
+
+    if (!$dara.isNull(request.method)) {
+      query["method"] = request.method;
+    }
+
+    if (!$dara.isNull(request.paramJson)) {
+      query["paramJson"] = request.paramJson;
+    }
+
+    if (!$dara.isNull(request.path)) {
+      query["path"] = request.path;
+    }
+
+    if (!$dara.isNull(request.sandboxId)) {
+      query["sandboxId"] = request.sandboxId;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.agentIdentityToken)) {
+      realHeaders["Agent-Identity-Token"] = String(headers.agentIdentityToken);
+    }
+
+    if (!$dara.isNull(headers.agentProofToken)) {
+      realHeaders["Agent-Proof-Token"] = String(headers.agentProofToken);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InvokeDesktopService",
+      version: "2023-04-26",
+      protocol: "HTTPS",
+      pathname: `/ai/v1/desktop/service/${$dara.URL.percentEncode(serviceCode)}/invoke`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.InvokeDesktopServiceResponse>(await this.callApi(params, req, runtime), new $_model.InvokeDesktopServiceResponse({}));
+  }
+
+  /**
+   * InvokeDesktopService2
+   * 
+   * @param request - InvokeDesktopServiceRequest
+   * @returns InvokeDesktopServiceResponse
+   */
+  async invokeDesktopService(serviceCode: string, request: $_model.InvokeDesktopServiceRequest): Promise<$_model.InvokeDesktopServiceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.InvokeDesktopServiceHeaders({ });
+    return await this.invokeDesktopServiceWithOptions(serviceCode, request, headers, runtime);
+  }
+
+  /**
    * 调用页面操作
    * 
    * @param request - InvokePageRequest
@@ -14771,6 +14857,14 @@ export default class Client extends OpenApi {
       realHeaders["AccountContext"] = typeof headers.accountContextShrink === "string" ? headers.accountContextShrink : JSON.stringify(headers.accountContextShrink);
     }
 
+    if (!$dara.isNull(headers.agentIdentityToken)) {
+      realHeaders["Agent-Identity-Token"] = String(headers.agentIdentityToken);
+    }
+
+    if (!$dara.isNull(headers.agentProofToken)) {
+      realHeaders["Agent-Proof-Token"] = String(headers.agentProofToken);
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: realHeaders,
       body: OpenApiUtil.parseToMap(body),
@@ -14849,6 +14943,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(headers.accountContextShrink)) {
       realHeaders["AccountContext"] = typeof headers.accountContextShrink === "string" ? headers.accountContextShrink : JSON.stringify(headers.accountContextShrink);
+    }
+
+    if (!$dara.isNull(headers.agentIdentityToken)) {
+      realHeaders["Agent-Identity-Token"] = String(headers.agentIdentityToken);
+    }
+
+    if (!$dara.isNull(headers.agentProofToken)) {
+      realHeaders["Agent-Proof-Token"] = String(headers.agentProofToken);
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

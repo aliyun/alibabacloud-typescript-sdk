@@ -41,10 +41,14 @@ export class InvokeSkillHeadersAccountContext extends $dara.Model {
 export class InvokeSkillHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   accountContext?: InvokeSkillHeadersAccountContext;
+  agentIdentityToken?: string;
+  agentProofToken?: string;
   static names(): { [key: string]: string } {
     return {
       commonHeaders: 'commonHeaders',
       accountContext: 'AccountContext',
+      agentIdentityToken: 'Agent-Identity-Token',
+      agentProofToken: 'Agent-Proof-Token',
     };
   }
 
@@ -52,6 +56,8 @@ export class InvokeSkillHeaders extends $dara.Model {
     return {
       commonHeaders: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       accountContext: InvokeSkillHeadersAccountContext,
+      agentIdentityToken: 'string',
+      agentProofToken: 'string',
     };
   }
 
