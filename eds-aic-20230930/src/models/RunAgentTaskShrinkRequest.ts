@@ -74,7 +74,7 @@ export class RunAgentTaskShrinkRequest extends $dara.Model {
   runConfigShrink?: string;
   /**
    * @remarks
-   * Specifies whether to write the task artifacts to the user\\"s OSS.
+   * Specifies whether to write the task artifacts to the user\"s OSS.
    * 
    * @example
    * true

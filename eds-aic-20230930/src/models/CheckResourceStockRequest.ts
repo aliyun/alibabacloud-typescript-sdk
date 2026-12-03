@@ -13,7 +13,7 @@ export class CheckResourceStockRequest extends $dara.Model {
   acpSpecId?: string;
   /**
    * @remarks
-   * The number of cloud phone instances.
+   * The number of Cloud Phone instances.
    * 
    * @example
    * 2
@@ -39,7 +39,7 @@ export class CheckResourceStockRequest extends $dara.Model {
   gpuAcceleration?: boolean;
   /**
    * @remarks
-   * The zone of the resource.
+   * The zone to which the resource belongs.
    * 
    * @example
    * cn-hangzhou-i

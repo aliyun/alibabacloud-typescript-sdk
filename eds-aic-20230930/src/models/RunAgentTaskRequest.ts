@@ -107,7 +107,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   runConfig?: RunAgentTaskRequestRunConfig;
   /**
    * @remarks
-   * Specifies whether to write the task artifacts to the user\\"s OSS.
+   * Specifies whether to write the task artifacts to the user\"s OSS.
    * 
    * @example
    * true

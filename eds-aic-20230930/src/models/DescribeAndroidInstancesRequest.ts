@@ -66,7 +66,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   appManagePolicyId?: string;
   /**
    * @remarks
-   * The ID of the user assigned to the instance, which is the Wuying convenience user ID.
+   * The ID of the user assigned to the instance, which is the Wuying convenience account ID.
    * 
    * @example
    * user
@@ -74,7 +74,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   authorizedUserId?: string;
   /**
    * @remarks
-   * <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.
+   * <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.
    * 
    * <props="intl">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where cloud phones are available for purchase.
    * 
@@ -137,7 +137,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.
+   * The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kw9dGL5jves2FS9RLq****
@@ -181,7 +181,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   qosRuleIds?: string[];
   /**
    * @remarks
-   * The sale mode.
+   * The sales mode.
    * 
    * @example
    * Instance
@@ -189,13 +189,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   saleMode?: string;
   /**
    * @remarks
-   * The sort key used when querying resources.
-   * 
-   * This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.
-   * 
-   * If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.
-   * 
-   * By default, resources are sorted in descending order of creation time.
+   * The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.
    * 
    * @example
    * CreationTime
@@ -204,8 +198,8 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Default value: DESC. Valid values:
-   * - ASC: ascending order
-   * - DESC: descending order
+   * - ASC: Ascending order.
+   * - DESC: Descending order.
    * 
    * @example
    * ASC
@@ -224,6 +218,14 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
    * The tags of the resource.
    */
   tag?: DescribeAndroidInstancesRequestTag[];
+  /**
+   * @remarks
+   * The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.
+   * 
+   * @example
+   * cn-hangzhou-b
+   */
+  zoneId?: string;
   static names(): { [key: string]: string } {
     return {
       androidInstanceIds: 'AndroidInstanceIds',
@@ -249,6 +251,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
       sortType: 'SortType',
       status: 'Status',
       tag: 'Tag',
+      zoneId: 'ZoneId',
     };
   }
 
@@ -277,6 +280,7 @@ export class DescribeAndroidInstancesRequest extends $dara.Model {
       sortType: 'string',
       status: 'string',
       tag: { 'type': 'array', 'itemType': DescribeAndroidInstancesRequestTag },
+      zoneId: 'string',
     };
   }
 

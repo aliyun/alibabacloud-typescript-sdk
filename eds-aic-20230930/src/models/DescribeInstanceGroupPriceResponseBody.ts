@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceGroupPriceResponseBodyPricePromotions extends $dara.Model {
   /**
    * @remarks
-   * The coupon code.
+   * The option code.
    * 
    * @example
    * code
@@ -13,10 +13,10 @@ export class DescribeInstanceGroupPriceResponseBodyPricePromotions extends $dara
   optionCode?: string;
   /**
    * @remarks
-   * The coupon description.
+   * The promotion description.
    * 
    * @example
-   * Regular promotion
+   * Daily promotion
    */
   promotionDesc?: string;
   /**
@@ -29,15 +29,15 @@ export class DescribeInstanceGroupPriceResponseBodyPricePromotions extends $dara
   promotionId?: string;
   /**
    * @remarks
-   * The coupon name.
+   * The promotion name.
    * 
    * @example
-   * Regular promotion
+   * Daily promotion
    */
   promotionName?: string;
   /**
    * @remarks
-   * Indicates whether the promotion is selected.
+   * Specifies whether the promotion is selected.
    * 
    * @example
    * true
@@ -75,7 +75,7 @@ export class DescribeInstanceGroupPriceResponseBodyPricePromotions extends $dara
 export class DescribeInstanceGroupPriceResponseBodyPrice extends $dara.Model {
   /**
    * @remarks
-   * The currency unit.
+   * The currency.
    * 
    * @example
    * CNY
@@ -83,7 +83,7 @@ export class DescribeInstanceGroupPriceResponseBodyPrice extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The discounted price.
+   * The discount price.
    * 
    * @example
    * 12618.0
@@ -148,7 +148,7 @@ export class DescribeInstanceGroupPriceResponseBodyRules extends $dara.Model {
    * The rule description.
    * 
    * @example
-   * Regular promotion
+   * Daily promotion
    */
   description?: string;
   /**

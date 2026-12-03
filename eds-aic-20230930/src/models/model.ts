@@ -25,7 +25,9 @@ export { CreateCloudPhoneNodeShrinkRequestTag } from './CreateCloudPhoneNodeShri
 export { CreateCloudPhoneNodeResponseBodyNetworkPackageOrderModel } from './CreateCloudPhoneNodeResponseBody';
 export { CreateCloudPhoneNodeResponseBodyNodeInfos } from './CreateCloudPhoneNodeResponseBody';
 export { CreateKeyPairResponseBodyData } from './CreateKeyPairResponseBody';
+export { CreateMobileAgentPackageRequestDisplayConfig } from './CreateMobileAgentPackageRequest';
 export { CreateMobileAgentPackageRequestTag } from './CreateMobileAgentPackageRequest';
+export { CreateMobileAgentPackageShrinkRequestTag } from './CreateMobileAgentPackageShrinkRequest';
 export { CreateMobileAgentTaskResponseBodyData } from './CreateMobileAgentTaskResponseBody';
 export { CreatePolicyGroupRequestNetRedirectPolicyRules } from './CreatePolicyGroupRequest';
 export { CreatePolicyGroupRequestNetRedirectPolicy } from './CreatePolicyGroupRequest';
@@ -100,6 +102,7 @@ export { DescribeInstanceGroupPriceForRenewResponseBodyRules } from './DescribeI
 export { DescribeInvocationsResponseBodyData } from './DescribeInvocationsResponseBody';
 export { DescribeJVSInstanceResponseBodyDataAgentVersion } from './DescribeJvsinstanceResponseBody';
 export { DescribeJVSInstanceResponseBodyDataCreditConfig } from './DescribeJvsinstanceResponseBody';
+export { DescribeJVSInstanceResponseBodyDataDisplayConfig } from './DescribeJvsinstanceResponseBody';
 export { DescribeJVSInstanceResponseBodyDataInstalledSkills } from './DescribeJvsinstanceResponseBody';
 export { DescribeJVSInstanceResponseBodyDataUsedCredit } from './DescribeJvsinstanceResponseBody';
 export { DescribeJVSInstanceResponseBodyData } from './DescribeJvsinstanceResponseBody';
@@ -159,6 +162,8 @@ export { ListTagResourcesResponseBodyTagResources } from './ListTagResourcesResp
 export { ModifyDisplayConfigRequestDisplayConfig } from './ModifyDisplayConfigRequest';
 export { ModifyInstanceGroupSpecResponseBodyOrderInfo } from './ModifyInstanceGroupSpecResponseBody';
 export { ModifyJVSInstanceRequestCreditConfig } from './ModifyJvsinstanceRequest';
+export { ModifyJVSInstanceRequestDisplayConfig } from './ModifyJvsinstanceRequest';
+export { ModifyJVSInstanceShrinkRequestCreditConfig } from './ModifyJvsinstanceShrinkRequest';
 export { ModifyMobileAgentPackageRequestTag } from './ModifyMobileAgentPackageRequest';
 export { ModifyPolicyGroupRequestNetRedirectPolicyRules } from './ModifyPolicyGroupRequest';
 export { ModifyPolicyGroupRequestNetRedirectPolicy } from './ModifyPolicyGroupRequest';
@@ -257,6 +262,7 @@ export { CreateKeyPairRequest } from './CreateKeyPairRequest';
 export { CreateKeyPairResponseBody } from './CreateKeyPairResponseBody';
 export { CreateKeyPairResponse } from './CreateKeyPairResponse';
 export { CreateMobileAgentPackageRequest } from './CreateMobileAgentPackageRequest';
+export { CreateMobileAgentPackageShrinkRequest } from './CreateMobileAgentPackageShrinkRequest';
 export { CreateMobileAgentPackageResponseBody } from './CreateMobileAgentPackageResponseBody';
 export { CreateMobileAgentPackageResponse } from './CreateMobileAgentPackageResponse';
 export { CreateMobileAgentTaskRequest } from './CreateMobileAgentTaskRequest';
@@ -496,6 +502,7 @@ export { ModifyInstanceGroupSpecRequest } from './ModifyInstanceGroupSpecRequest
 export { ModifyInstanceGroupSpecResponseBody } from './ModifyInstanceGroupSpecResponseBody';
 export { ModifyInstanceGroupSpecResponse } from './ModifyInstanceGroupSpecResponse';
 export { ModifyJVSInstanceRequest } from './ModifyJvsinstanceRequest';
+export { ModifyJVSInstanceShrinkRequest } from './ModifyJvsinstanceShrinkRequest';
 export { ModifyJVSInstanceResponseBody } from './ModifyJvsinstanceResponseBody';
 export { ModifyJVSInstanceResponse } from './ModifyJvsinstanceResponse';
 export { ModifyKeyPairNameRequest } from './ModifyKeyPairNameRequest';

@@ -8,7 +8,7 @@ export class UpgradeAndroidInstanceGroupResponseBody extends $dara.Model {
    * The instance IDs created during the scale-out.
    * 
    * @example
-   * [\\"acp-2iowaqjyw9nrd****\\", \\"acp-2iowaqjyw9nrd****\\"]
+   * [\"acp-2iowaqjyw9nrd****\", \"acp-2iowaqjyw9nrd****\"]
    */
   instanceIds?: string;
   /**

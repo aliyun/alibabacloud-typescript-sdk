@@ -100,6 +100,9 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The image distribution information by region. The key is the region, and the value is the distribution information.
+   * 
+   * @example
+   * {"cn-hangzhou":{"DistributeStatus":"AVAILABLE","Progress":"100%"}}
    */
   imageRegionDistributeMap?: { [key: string]: DataImageRegionDistributeMapValue };
   /**

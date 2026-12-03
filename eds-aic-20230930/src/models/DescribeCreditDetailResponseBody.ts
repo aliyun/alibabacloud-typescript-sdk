@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
   /**
    * @remarks
-   * The agent type. This field is populated only when you query by a single agent type.
+   * The agent type. This field is populated only when querying by a single agent type.
    * 
    * @example
    * cloudphone_enterprise
@@ -13,7 +13,7 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The name of the API key.
+   * The API key name.
    * 
    * @example
    * default
@@ -37,7 +37,7 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
   changeTime?: string;
   /**
    * @remarks
-   * The amount of credit change.
+   * The credit change.
    * 
    * @example
    * 0.7637
@@ -53,7 +53,7 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The model inference duration in milliseconds.
+   * The model inference duration, in milliseconds.
    * 
    * @example
    * 3000
@@ -139,6 +139,14 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
    * 500
    */
   ttftMs?: number;
+  /**
+   * @remarks
+   * The user data disk ID. This field is returned for dual-disk instances when details are aggregated by disk, and is empty for single-disk instances.
+   * 
+   * @example
+   * cpd-5hh4a31emkt6u****
+   */
+  userDiskId?: string;
   static names(): { [key: string]: string } {
     return {
       agentType: 'AgentType',
@@ -158,6 +166,7 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
       taskId: 'TaskId',
       totalTokens: 'TotalTokens',
       ttftMs: 'TtftMs',
+      userDiskId: 'UserDiskId',
     };
   }
 
@@ -180,6 +189,7 @@ export class DescribeCreditDetailResponseBodyDataDetails extends $dara.Model {
       taskId: 'string',
       totalTokens: 'number',
       ttftMs: 'number',
+      userDiskId: 'string',
     };
   }
 
@@ -216,7 +226,7 @@ export class DescribeCreditDetailResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 100.
+   * The number of entries to return per page. Default value: 10. Maximum value: 100.
    * 
    * @example
    * 10
@@ -224,7 +234,7 @@ export class DescribeCreditDetailResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of detail records.
+   * The total number of records.
    * 
    * @example
    * 100
@@ -232,7 +242,7 @@ export class DescribeCreditDetailResponseBodyData extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The total amount of credit change.
+   * The total credit change.
    * 
    * @example
    * 100
@@ -275,7 +285,7 @@ export class DescribeCreditDetailResponseBodyData extends $dara.Model {
 export class DescribeCreditDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response object.
+   * The result object.
    */
   data?: DescribeCreditDetailResponseBodyData;
   /**

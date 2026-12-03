@@ -85,7 +85,7 @@ export class DescribeMobileAgentPackageResponseBodyPackageList extends $dara.Mod
    * The name of the package specification.
    * 
    * @example
-   * Flagship Edition (Custom)
+   * Ultimate Edition (Custom)
    */
   packageSpecName?: string;
   /**
@@ -119,7 +119,7 @@ export class DescribeMobileAgentPackageResponseBodyPackageList extends $dara.Mod
   tags?: DescribeMobileAgentPackageResponseBodyPackageListTags[];
   /**
    * @remarks
-   * The number of credits used.
+   * The number of used credits.
    * 
    * @example
    * 1000

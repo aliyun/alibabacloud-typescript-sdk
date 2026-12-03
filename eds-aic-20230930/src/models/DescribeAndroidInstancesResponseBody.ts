@@ -360,7 +360,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
   bandwidthPackageType?: string;
   /**
    * @remarks
-   * The user to whom the instance is bound.
+   * The bound user.
    * 
    * @example
    * test
@@ -383,7 +383,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
    * @remarks
    * The order source. Valid values:
    * 
-   * - CLOUDPHONE (AI cloud phone)
+   * - CLOUDPHONE: AI cloud phone
    * 
    * @example
    * CLOUDPHONE
@@ -407,6 +407,14 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
   cpu?: string;
   /**
    * @remarks
+   * The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.
+   * 
+   * @example
+   * ATTACHED
+   */
+  diskStatus?: string;
+  /**
+   * @remarks
    * The disk information.
    */
   disks?: DescribeAndroidInstancesResponseBodyInstanceModelDisks[];
@@ -425,7 +433,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
   downBandwidthLimit?: number;
   /**
    * @remarks
-   * The error cause for data backup or restoration failures of the instance.
+   * The error cause for instance data backup and restoration failures.
    * 
    * @example
    * FilePathNotFound
@@ -483,13 +491,13 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
    * @remarks
    * The network status. Valid values:
    * 
-   * - INIT: Creating.
+   * - INIT: The network is being created.
    * 
-   * - UPDATING: Updating.
+   * - UPDATING: The network is being updated.
    * 
-   * - AVAILABLE: Available.
+   * - AVAILABLE: The network is available.
    * 
-   * - UNAVAILABLE: Unavailable.
+   * - UNAVAILABLE: The network is unavailable.
    * 
    * @example
    * AVAILABLE
@@ -599,7 +607,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
   qosRuleId?: string;
   /**
    * @remarks
-   * The progress of data backup and restoration for the instance.
+   * The progress of instance data backup and restoration.
    * 
    * @example
    * 100
@@ -679,6 +687,14 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
   upBandwidthLimit?: number;
   /**
    * @remarks
+   * The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.
+   * 
+   * @example
+   * cpd-xxxxxxxx
+   */
+  userDiskId?: string;
+  /**
+   * @remarks
    * The vSwitch ID in the virtual private cloud (VPC).
    * 
    * @example
@@ -712,6 +728,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
       channel: 'Channel',
       chargeType: 'ChargeType',
       cpu: 'Cpu',
+      diskStatus: 'DiskStatus',
       disks: 'Disks',
       displayConfig: 'DisplayConfig',
       downBandwidthLimit: 'DownBandwidthLimit',
@@ -746,6 +763,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
       systemVersion: 'SystemVersion',
       tags: 'Tags',
       upBandwidthLimit: 'UpBandwidthLimit',
+      userDiskId: 'UserDiskId',
       vSwitchId: 'VSwitchId',
       zoneId: 'ZoneId',
     };
@@ -770,6 +788,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
       channel: 'string',
       chargeType: 'string',
       cpu: 'string',
+      diskStatus: 'string',
       disks: { 'type': 'array', 'itemType': DescribeAndroidInstancesResponseBodyInstanceModelDisks },
       displayConfig: DescribeAndroidInstancesResponseBodyInstanceModelDisplayConfig,
       downBandwidthLimit: 'number',
@@ -804,6 +823,7 @@ export class DescribeAndroidInstancesResponseBodyInstanceModel extends $dara.Mod
       systemVersion: 'string',
       tags: { 'type': 'array', 'itemType': DescribeAndroidInstancesResponseBodyInstanceModelTags },
       upBandwidthLimit: 'number',
+      userDiskId: 'string',
       vSwitchId: 'string',
       zoneId: 'string',
     };

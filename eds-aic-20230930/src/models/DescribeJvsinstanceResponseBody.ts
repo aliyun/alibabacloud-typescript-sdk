@@ -82,6 +82,56 @@ export class DescribeJVSInstanceResponseBodyDataCreditConfig extends $dara.Model
   }
 }
 
+export class DescribeJVSInstanceResponseBodyDataDisplayConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.
+   * 
+   * @example
+   * 480
+   */
+  dpi?: number;
+  /**
+   * @remarks
+   * The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.
+   * 
+   * @example
+   * 1280
+   */
+  resolutionHeight?: number;
+  /**
+   * @remarks
+   * The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.
+   * 
+   * @example
+   * 720
+   */
+  resolutionWidth?: number;
+  static names(): { [key: string]: string } {
+    return {
+      dpi: 'Dpi',
+      resolutionHeight: 'ResolutionHeight',
+      resolutionWidth: 'ResolutionWidth',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      dpi: 'number',
+      resolutionHeight: 'number',
+      resolutionWidth: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeJVSInstanceResponseBodyDataInstalledSkills extends $dara.Model {
   /**
    * @remarks
@@ -173,7 +223,7 @@ export class DescribeJVSInstanceResponseBodyDataUsedCredit extends $dara.Model {
   credit?: number;
   /**
    * @remarks
-   * The period of the current credit.
+   * The period to which the current credit belongs.
    * 
    * @example
    * day
@@ -210,7 +260,7 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
   agentVersion?: DescribeJVSInstanceResponseBodyDataAgentVersion;
   /**
    * @remarks
-   * The creation time. The time is in UTC and follows the ISO 8601 standard.
+   * The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2026-04-10T01:31:32Z
@@ -218,12 +268,20 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The credit limit configuration. Subsequent quota configurations overwrite previous ones.
+   * The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.
    */
   creditConfig?: DescribeJVSInstanceResponseBodyDataCreditConfig[];
   /**
    * @remarks
-   * The expiration time. The time is in UTC and follows the ISO 8601 standard.
+   * The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.
+   * 
+   * @example
+   * {"Dpi":480,"ResolutionHeight":1280,"ResolutionWidth":720}
+   */
+  displayConfig?: DescribeJVSInstanceResponseBodyDataDisplayConfig;
+  /**
+   * @remarks
+   * The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2026-04-10T01:31:32Z
@@ -260,7 +318,7 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
   jvsPackageId?: string;
   /**
    * @remarks
-   * The modification time. The time is in UTC and follows the ISO 8601 standard.
+   * The modification time. The time is displayed in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2026-04-10T01:31:32Z
@@ -276,7 +334,7 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The used credit.
+   * The used credits.
    */
   usedCredit?: DescribeJVSInstanceResponseBodyDataUsedCredit[];
   static names(): { [key: string]: string } {
@@ -284,6 +342,7 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
       agentVersion: 'AgentVersion',
       createTime: 'CreateTime',
       creditConfig: 'CreditConfig',
+      displayConfig: 'DisplayConfig',
       expireTime: 'ExpireTime',
       installedSkills: 'InstalledSkills',
       instanceId: 'InstanceId',
@@ -300,6 +359,7 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
       agentVersion: DescribeJVSInstanceResponseBodyDataAgentVersion,
       createTime: 'string',
       creditConfig: { 'type': 'array', 'itemType': DescribeJVSInstanceResponseBodyDataCreditConfig },
+      displayConfig: DescribeJVSInstanceResponseBodyDataDisplayConfig,
       expireTime: 'string',
       installedSkills: { 'type': 'array', 'itemType': DescribeJVSInstanceResponseBodyDataInstalledSkills },
       instanceId: 'string',
@@ -318,6 +378,9 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
     if(Array.isArray(this.creditConfig)) {
       $dara.Model.validateArray(this.creditConfig);
     }
+    if(this.displayConfig && typeof (this.displayConfig as any).validate === 'function') {
+      (this.displayConfig as any).validate();
+    }
     if(Array.isArray(this.installedSkills)) {
       $dara.Model.validateArray(this.installedSkills);
     }
@@ -335,12 +398,15 @@ export class DescribeJVSInstanceResponseBodyData extends $dara.Model {
 export class DescribeJVSInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response object.
+   * The response data object.
+   * 
+   * @example
+   * []
    */
   data?: DescribeJVSInstanceResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of data entries returned in the current request.
+   * The maximum number of results returned in the current request.
    * 
    * @example
    * 10
@@ -348,7 +414,7 @@ export class DescribeJVSInstanceResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
+   * The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****

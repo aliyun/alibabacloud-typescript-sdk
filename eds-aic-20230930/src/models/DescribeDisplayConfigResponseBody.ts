@@ -24,7 +24,7 @@ export class DescribeDisplayConfigResponseBodyDisplayConfigModel extends $dara.M
    * > This parameter is not publicly available.
    * 
    * @example
-   * null
+   * 60
    */
   fps?: number;
   /**

@@ -4,26 +4,41 @@ import * as $dara from '@darabonba/typescript';
 
 export class BackupFileRequestCustomScripts extends $dara.Model {
   /**
+   * @remarks
+   * The name of the user OSS bucket.
+   * 
    * @example
    * my-bucket
    */
   ossBucket?: string;
   /**
+   * @remarks
+   * The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
+   * 
    * @example
    * oss-cn-hangzhou-internal.aliyuncs.com
    */
   ossEndpoint?: string;
   /**
+   * @remarks
+   * The objectKey of the user OSS, which is the path of the script in the bucket.
+   * 
    * @example
    * script/backup.sh
    */
   ossObjectKey?: string;
   /**
+   * @remarks
+   * The region of the user OSS bucket, which must be the same as the instance region.
+   * 
    * @example
    * cn-hangzhou
    */
   ossRegion?: string;
   /**
+   * @remarks
+   * Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
+   * 
    * @example
    * ["acp-0n4k52uiyon472rq0"]
    */
@@ -66,6 +81,9 @@ export class BackupFileRequest extends $dara.Model {
    * The list of instance IDs.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * acp-bhiqzl82zfebta****
    */
   androidInstanceIdList?: string[];
   /**
@@ -86,13 +104,16 @@ export class BackupFileRequest extends $dara.Model {
   backupFileName?: string;
   /**
    * @remarks
-   * The upload address of the backup file.
-   * > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
+   * The upload path for the backup file.
+   * > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
    * 
    * This parameter is required.
    */
   backupFilePath?: string;
   /**
+   * @remarks
+   * The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
+   * 
    * @example
    * [{"OssBucket":"my-bucket","OssObjectKey":"script/backup.sh","OssEndpoint":"oss-cn-hangzhou-internal.aliyuncs.com","OssRegion":"cn-hangzhou"}]
    */
@@ -107,29 +128,40 @@ export class BackupFileRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The list of application package names excluded from full instance backup. Matched applications only skip APK collection, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+   * The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+   * 
+   * @example
+   * com.android.chrome
    */
   excludeAppList?: string[];
   /**
    * @remarks
    * The list of file paths in the Android container to exclude from the backup.
+   * 
+   * @example
+   * /data/exclude.txt
    */
   excludeSourceFilePathList?: string[];
   /**
    * @remarks
-   * The list of package names of the applications to back up.
+   * The list of application package names to back up.
+   * 
+   * @example
+   * com.example.xhs
    */
   sourceAppList?: string[];
   /**
    * @remarks
    * The list of file paths to back up.
+   * 
+   * @example
+   * /data
    */
   sourceFilePathList?: string[];
   /**
    * @remarks
-   * The domain name of the backup address.
-   * 
-   * > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the Cloud Phone instance and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
+   * The domain name of the backup endpoint.
+   * > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
    * 
    * @example
    * oss-cn-shanghai-internal.aliyuncs.com

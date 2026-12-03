@@ -29,6 +29,9 @@ export class SendFileRequest extends $dara.Model {
   /**
    * @remarks
    * The MD5 value of the input file.
+   * 
+   * @example
+   * cf0bee3e4dcbc0250d9df62c1492****
    */
   fileMd5?: string;
   /**

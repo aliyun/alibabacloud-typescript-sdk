@@ -13,10 +13,10 @@ export class DescribeInstanceGroupPriceRequest extends $dara.Model {
   amount?: number;
   /**
    * @remarks
-   * The ID of the bandwidth plan.
+   * The network bandwidth.
    * 
    * @example
-   * np-shdbbkdubb****
+   * 5
    */
   bandwidth?: number;
   /**
@@ -39,7 +39,7 @@ export class DescribeInstanceGroupPriceRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The instance group specifications.
+   * The instance group specification.
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class DescribeInstanceGroupPriceRequest extends $dara.Model {
   periodUnit?: string;
   /**
    * @remarks
-   * The ID of the promotion.
+   * The promotion ID.
    * 
    * @example
    * 88436689****

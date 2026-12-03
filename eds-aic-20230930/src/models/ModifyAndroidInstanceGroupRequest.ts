@@ -15,7 +15,7 @@ export class ModifyAndroidInstanceGroupRequest extends $dara.Model {
    * @remarks
    * The new name of the instance group.
    * 
-   * > The name can be up to 30 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), or hyphens (-). It must start with letters but cannot start with http\\:// or https\\://.
+   * > The name can be up to 30 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), or hyphens (-). It must start with letters but cannot start with http\:// or https\://.
    * 
    * @example
    * newName

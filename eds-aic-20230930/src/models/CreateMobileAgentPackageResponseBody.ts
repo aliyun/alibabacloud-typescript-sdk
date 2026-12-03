@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMobileAgentPackageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of resource plan IDs.
+   * The list of package IDs.
    */
   mobileAgentPackageIds?: string[];
   /**

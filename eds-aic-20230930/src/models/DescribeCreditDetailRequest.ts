@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCreditDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of agent types. This parameter is used to filter credit change details by agent type.
+   * The list of agent types used to filter credit change records by agent type.
    */
   agentTypes?: string[];
   /**
@@ -23,7 +23,7 @@ export class DescribeCreditDetailRequest extends $dara.Model {
   instanceIds?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return for this request.
+   * The maximum number of entries to return in the current request.
    * 
    * @example
    * 100
@@ -31,7 +31,7 @@ export class DescribeCreditDetailRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.
+   * The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****
@@ -68,9 +68,14 @@ export class DescribeCreditDetailRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The list of task IDs. This parameter is used to filter credit details by task.
+   * The list of task IDs used to filter credit details by task.
    */
   taskIds?: string[];
+  /**
+   * @remarks
+   * The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.
+   */
+  userDiskIds?: string[];
   static names(): { [key: string]: string } {
     return {
       agentTypes: 'AgentTypes',
@@ -83,6 +88,7 @@ export class DescribeCreditDetailRequest extends $dara.Model {
       pageSize: 'PageSize',
       startTime: 'StartTime',
       taskIds: 'TaskIds',
+      userDiskIds: 'UserDiskIds',
     };
   }
 
@@ -98,6 +104,7 @@ export class DescribeCreditDetailRequest extends $dara.Model {
       pageSize: 'string',
       startTime: 'number',
       taskIds: { 'type': 'array', 'itemType': 'string' },
+      userDiskIds: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
@@ -113,6 +120,9 @@ export class DescribeCreditDetailRequest extends $dara.Model {
     }
     if(Array.isArray(this.taskIds)) {
       $dara.Model.validateArray(this.taskIds);
+    }
+    if(Array.isArray(this.userDiskIds)) {
+      $dara.Model.validateArray(this.userDiskIds);
     }
     super.validate();
   }

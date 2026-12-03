@@ -118,6 +118,9 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
    * The reason for the task status.
+   * 
+   * @example
+   * 任务已完成。
    */
   reason?: string;
   /**

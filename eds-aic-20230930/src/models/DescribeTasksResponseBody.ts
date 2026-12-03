@@ -120,7 +120,7 @@ export class DescribeTasksResponseBodyData extends $dara.Model {
    * The task execution result.
    * 
    * @example
-   * {\\"Success\\": True}
+   * {\"Success\": True}
    */
   result?: string;
   /**

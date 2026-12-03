@@ -21,7 +21,7 @@ export class DescribeAppsRequest extends $dara.Model {
    * > This parameter is for internal use now.
    * 
    * @example
-   * -
+   * my-test
    */
   appType?: string;
   /**

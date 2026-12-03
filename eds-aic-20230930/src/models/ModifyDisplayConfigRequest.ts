@@ -16,7 +16,7 @@ export class ModifyDisplayConfigRequestDisplayConfig extends $dara.Model {
    * > This parameter is not publicly available.
    * 
    * @example
-   * null
+   * 60
    */
   fps?: number;
   /**
