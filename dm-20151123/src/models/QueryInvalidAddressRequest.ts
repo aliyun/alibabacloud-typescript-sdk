@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryInvalidAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * End time, with a span from the start time that cannot exceed 30 days, in the format yyyy-MM-dd.
+   * The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd.
    * 
    * @example
    * 2019-09-29
@@ -13,7 +13,7 @@ export class QueryInvalidAddressRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Keyword. If not provided, it represents all invalid addresses.
+   * The keyword. If left empty, all invalid addresses are returned.
    * 
    * @example
    * info
@@ -21,7 +21,7 @@ export class QueryInvalidAddressRequest extends $dara.Model {
   keyWord?: string;
   /**
    * @remarks
-   * Number of items per request.
+   * The number of items to return per request.
    * 
    * @example
    * 100
@@ -29,10 +29,10 @@ export class QueryInvalidAddressRequest extends $dara.Model {
   length?: number;
   /**
    * @remarks
-   * Request starting position.
+   * The starting position of the request.
    * 
    * @example
-   * ***
+   * e2a6100001#102#1619601108#toaddress@example.com
    */
   nextStart?: string;
   ownerId?: number;
@@ -40,7 +40,7 @@ export class QueryInvalidAddressRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Start time, which cannot be earlier than 30 days ago, in the format yyyy-MM-dd.
+   * The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
    * 
    * @example
    * 2019-09-29

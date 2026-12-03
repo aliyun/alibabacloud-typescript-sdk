@@ -8,7 +8,7 @@ export class BatchSendMailResponseBody extends $dara.Model {
    * The event ID.
    * 
    * @example
-   * xxx
+   * 600000353132708528
    */
   envId?: string;
   /**

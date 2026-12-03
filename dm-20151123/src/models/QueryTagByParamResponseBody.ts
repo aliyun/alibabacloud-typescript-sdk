@@ -60,7 +60,7 @@ export class QueryTagByParamResponseBodyData extends $dara.Model {
 export class QueryTagByParamResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Current page number
+   * The current page number.
    * 
    * @example
    * 5
@@ -68,7 +68,7 @@ export class QueryTagByParamResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Page size
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -76,7 +76,7 @@ export class QueryTagByParamResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Request ID
+   * The request ID.
    * 
    * @example
    * 10A1AD70-E48E-476D-98D9-39BD92193837
@@ -84,7 +84,7 @@ export class QueryTagByParamResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total count
+   * The total number of entries.
    * 
    * @example
    * 2

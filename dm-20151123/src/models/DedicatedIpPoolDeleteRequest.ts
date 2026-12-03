@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpPoolDeleteRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP pool ID.
+   * The ID of the IP pool.
    * 
    * @example
-   * xxx
+   * 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
    */
   id?: string;
   static names(): { [key: string]: string } {

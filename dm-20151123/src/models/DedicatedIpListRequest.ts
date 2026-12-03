@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpListRequest extends $dara.Model {
   /**
    * @remarks
-   * The search keyword for IP addresses.
+   * The keyword used to search for IP addresses.
    * 
    * @example
-   * xxx
+   * 192.0.2
    */
   keyword?: string;
   /**
    * @remarks
-   * The page index, starting from 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DedicatedIpListRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10

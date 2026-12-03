@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpPoolListResponseBodyIpPoolsIps extends $dara.Model {
   /**
    * @remarks
-   * The ID of the IP address instance.
+   * The instance ID.
    * 
    * @example
-   * xxx
+   * dmipsg15cdc5517xxxxxx696b25f47xxx8627f
    */
   id?: string;
   /**
@@ -16,15 +16,15 @@ export class DedicatedIpPoolListResponseBodyIpPoolsIps extends $dara.Model {
    * The IP address.
    * 
    * @example
-   * xxx
+   * 172.20.2.246
    */
   ip?: string;
   /**
    * @remarks
-   * The ID of the Availability Zone.
+   * The zone ID.
    * 
    * @example
-   * xxx
+   * us-east-1b
    */
   zoneId?: string;
   static names(): { [key: string]: string } {
@@ -55,7 +55,7 @@ export class DedicatedIpPoolListResponseBodyIpPoolsIps extends $dara.Model {
 export class DedicatedIpPoolListResponseBodyIpPools extends $dara.Model {
   /**
    * @remarks
-   * The time when the IP pool was created.
+   * The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.
    * 
    * @example
    * 2025-05-23T07:41:43Z
@@ -66,12 +66,12 @@ export class DedicatedIpPoolListResponseBodyIpPools extends $dara.Model {
    * The ID of the IP pool.
    * 
    * @example
-   * xxx
+   * 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
    */
   id?: string;
   /**
    * @remarks
-   * The number of source IP addresses in the IP pool.
+   * The number of source IP addresses.
    * 
    * @example
    * 1
@@ -79,7 +79,7 @@ export class DedicatedIpPoolListResponseBodyIpPools extends $dara.Model {
   ipCount?: number;
   /**
    * @remarks
-   * A list of IP addresses.
+   * The list of IP addresses.
    */
   ips?: DedicatedIpPoolListResponseBodyIpPoolsIps[];
   /**
@@ -87,7 +87,7 @@ export class DedicatedIpPoolListResponseBodyIpPools extends $dara.Model {
    * The name of the IP pool.
    * 
    * @example
-   * xxx
+   * demo-ip-pool
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -133,7 +133,7 @@ export class DedicatedIpPoolListResponseBody extends $dara.Model {
   currentPage?: string;
   /**
    * @remarks
-   * Indicates whether more results are available.
+   * Indicates whether more pages are available.
    * 
    * @example
    * false
@@ -141,12 +141,12 @@ export class DedicatedIpPoolListResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * A list of IP pools.
+   * The list of IP pools.
    */
   ipPools?: DedicatedIpPoolListResponseBodyIpPools[];
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -154,15 +154,15 @@ export class DedicatedIpPoolListResponseBody extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
-   * xxx
+   * 01A0AD1B-88B4-5A4F-88CE-110A1220F303
    */
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of entries that match the query conditions.
    * 
    * @example
    * 5

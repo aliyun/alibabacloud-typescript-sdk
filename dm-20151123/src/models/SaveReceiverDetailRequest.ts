@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveReceiverDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The recipient\\"s email address and template parameters, in an array format.
+   * The recipient email addresses and template parameters in array format.
    * 
    * @example
    * [{ "Email": "example@alimail.com","CustomData": {"name":"Tom","age":"30"}}]
@@ -13,13 +13,13 @@ export class SaveReceiverDetailRequest extends $dara.Model {
   customDetail?: string;
   /**
    * @remarks
-   * The recipient details. You can upload up to 500 recipients in a single request. The value is a string in a JSON array format. Each object in the array represents a recipient. For example: \\`[{ },{ },{ }...]\\`. The format for each recipient object is \\`[{"b":"birthday","e":"xxx\\@example.net","g":"gender","m":"mobile","n":"nickname","u":"name"}]\\`. If you add a duplicate recipient address, the system returns \\`"ErrorCount": 1\\`.
+   * The content. You can upload multiple recipients at a time. A maximum of 500 records can be uploaded each time. Each record is enclosed in braces {} and separated by commas. Example:
    * 
-   * The format is \\`[{ },{ },{ }...]\\`. The format of the content within each \\`{}\\` is as follows:
+   * [{ },{ },{ }...]. The format of the content in the braces is as follows:
    * 
-   * [{"b":"birthday","e":"xxx\\@example.net","g":"gender","m":"mobile","n":"nickname","u":"name"}]. Pass the value as a string, not a list.
+   * [{"b":"birthday","e":"xxx@example.net","g":"gender","m":"mobile","n":"nickname","u":"name"}]. Pass the value as a string, not a list.
    * 
-   * Inserting a duplicate recipient address returns "ErrorCount": 1.
+   * If a duplicate recipient address is inserted, "ErrorCount": 1 is returned.
    * 
    * @example
    * [{"b":"birthday","e":"xxx@alibaba-inc.com","g":"gender","m":"mobile","n":"nickname","u":"name"}]

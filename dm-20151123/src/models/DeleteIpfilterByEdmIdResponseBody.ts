@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIpfilterByEdmIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * E3DFF97B-00CF-5333-8125-3D6819471984

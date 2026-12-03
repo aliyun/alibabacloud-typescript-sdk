@@ -8,7 +8,7 @@ export class DedicatedIpAutoRenewalResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 10A1AD70-E48E-476D-98D9-39BD92193837
    */
   requestId?: string;
   static names(): { [key: string]: string } {

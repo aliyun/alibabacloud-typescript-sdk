@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetDeleteRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the configuration sets. Separate multiple IDs with commas. This parameter is required.
+   * The IDs of the configuration sets. Separate multiple IDs with commas. Required.
    * 
    * @example
-   * xxx
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   ids?: string;
   /**
    * @remarks
-   * Specifies whether to force delete the associations with sender addresses.
+   * Specifies whether to force delete the sender address associate.
    * 
    * @example
    * true

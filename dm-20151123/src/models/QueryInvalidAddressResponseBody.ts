@@ -60,7 +60,7 @@ export class QueryInvalidAddressResponseBodyData extends $dara.Model {
 export class QueryInvalidAddressResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Next request starting position.
+   * The starting position for the next request.
    * 
    * @example
    * 2
@@ -68,7 +68,7 @@ export class QueryInvalidAddressResponseBody extends $dara.Model {
   nextStart?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 95A7D497-F8DD-4834-B81E-C1783236E55F
@@ -76,7 +76,7 @@ export class QueryInvalidAddressResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total count.
+   * The total number of records.
    * 
    * @example
    * 3

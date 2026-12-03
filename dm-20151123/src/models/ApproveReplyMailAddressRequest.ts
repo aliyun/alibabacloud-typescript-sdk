@@ -8,7 +8,7 @@ export class ApproveReplyMailAddressRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Email address Ticket credential, part of the string in the verification email\\"s URL.
+   * The ticket credential for the email address, which is a partial string included in the URL of the verification email.
    * 
    * This parameter is required.
    * 

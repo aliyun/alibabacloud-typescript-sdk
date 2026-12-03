@@ -5,18 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetRelationFromAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * The sender address. This parameter is required.
+   * The sender address. Required.
    * 
    * @example
-   * xxx@xxx.com
+   * test@example.com
    */
   fromAddress?: string;
   /**
    * @remarks
-   * The ID of the configuration set. This parameter is required.
+   * The ID of the sender configuration. Required.
    * 
    * @example
-   * xxx
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   id?: string;
   static names(): { [key: string]: string } {

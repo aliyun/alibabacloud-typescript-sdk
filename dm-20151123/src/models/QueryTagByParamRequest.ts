@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTagByParamRequest extends $dara.Model {
   /**
    * @remarks
-   * Tag name, length 1-50, defaults to all tags if not specified.
+   * The tag name. The length must be 1 to 50 characters. Default value: all tags.
    * 
    * @example
    * 1aTag
@@ -14,7 +14,7 @@ export class QueryTagByParamRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Page number
+   * The page number.
    * 
    * @example
    * 1
@@ -22,7 +22,7 @@ export class QueryTagByParamRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * Page size
+   * The number of entries per page.
    * 
    * @example
    * 10

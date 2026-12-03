@@ -13,7 +13,7 @@ export class DedicatedIpListResponseBodyIpsIpExt extends $dara.Model {
   autoRenewal?: boolean;
   /**
    * @remarks
-   * Indicates whether an email has been sent.
+   * Indicates whether emails have been sent.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DedicatedIpListResponseBodyIpsIpExt extends $dara.Model {
   hasSendMail?: boolean;
   /**
    * @remarks
-   * The last time the warm-up status changed.
+   * The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.
    * 
    * @example
    * 2025-08-07T07:23:49.329Z
@@ -55,7 +55,7 @@ export class DedicatedIpListResponseBodyIpsIpExt extends $dara.Model {
 export class DedicatedIpListResponseBodyIps extends $dara.Model {
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.
    * 
    * @example
    * 2025-06-12T09:19:20Z
@@ -63,44 +63,44 @@ export class DedicatedIpListResponseBodyIps extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The ID of the IP address, which is the same as the ID of the purchased instance.
+   * The IP address ID, which is the same as the purchased instance ID.
    * 
    * @example
-   * xxx
+   * dmipsg15cdc5517xxxxxx696b25f47xxx8627f
    */
   id?: string;
   /**
    * @remarks
-   * The ID of the purchased instance.
+   * The purchased instance ID.
    * 
    * @example
-   * xxx
+   * dmipsg15cdc5517xxxxxx696b25f47xxx8627f
    */
   instanceId?: string;
   /**
    * @remarks
-   * The IP address.
+   * IP
    * 
    * @example
-   * xxx
+   * 121.77.140.211
    */
   ip?: string;
   /**
    * @remarks
-   * Extended properties.
+   * The extended information.
    */
   ipExt?: DedicatedIpListResponseBodyIpsIpExt;
   /**
    * @remarks
-   * The name of the IP pool to which the IP belongs.
+   * The name of the IP pool to which the IP address belongs.
    * 
    * @example
-   * xxx
+   * demo-ip-pool
    */
   ipPoolName?: string;
   /**
    * @remarks
-   * The time when the IP was purchased.
+   * The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.
    * 
    * @example
    * 2025-05-12T09:19:20Z
@@ -108,7 +108,7 @@ export class DedicatedIpListResponseBodyIps extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The status of the IP.
+   * The status of the IP address.
    * 
    * @example
    * sold
@@ -132,22 +132,15 @@ export class DedicatedIpListResponseBodyIps extends $dara.Model {
   warmupType?: string;
   /**
    * @remarks
-   * The ID of the zone where the IP address is located.
+   * The zone ID of the IP address.
    * 
    * - ap-southeast-1a
-   * 
    * - ap-southeast-1b
-   * 
    * - cn-hangzhou-k
-   * 
    * - cn-shanghai-l
-   * 
    * - eu-central-1a
-   * 
    * - eu-central-1b
-   * 
    * - us-east-1a
-   * 
    * - us-east-1b
    * 
    * @example
@@ -209,7 +202,7 @@ export class DedicatedIpListResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Indicates whether another page of results is available.
+   * Indicates whether more pages are available.
    * 
    * @example
    * false
@@ -217,12 +210,12 @@ export class DedicatedIpListResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The list of IPs.
+   * The list of IP addresses.
    */
   ips?: DedicatedIpListResponseBodyIps[];
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -233,12 +226,12 @@ export class DedicatedIpListResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 3F6950C8-BF20-5E72-9D01-3DF908520C01
    */
   requestId?: string;
   /**
    * @remarks
-   * The total number of purchased IPs.
+   * The total number of purchased IP addresses.
    * 
    * @example
    * 5

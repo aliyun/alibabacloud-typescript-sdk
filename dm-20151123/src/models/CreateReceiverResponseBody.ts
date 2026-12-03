@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReceiverResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Receiver list ID
+   * The ID of the recipient list.
    * 
    * @example
    * 7312e09b8fffc5c7b2e2fbf5b6dc2073
@@ -13,7 +13,7 @@ export class CreateReceiverResponseBody extends $dara.Model {
   receiverId?: string;
   /**
    * @remarks
-   * Request ID
+   * The ID of the request.
    * 
    * @example
    * 10A1AD70-E48E-476D-98D9-39BD92193837

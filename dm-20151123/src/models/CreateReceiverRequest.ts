@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReceiverRequest extends $dara.Model {
   /**
    * @remarks
-   * List description.
+   * The description of the list.
    * 
    * @example
    * Description
@@ -14,7 +14,7 @@ export class CreateReceiverRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * List alias, an email address less than 30 characters long.
+   * The alias of the list. The alias must be an email address less than 30 characters in length.
    * 
    * This parameter is required.
    * 
@@ -24,7 +24,7 @@ export class CreateReceiverRequest extends $dara.Model {
   receiversAlias?: string;
   /**
    * @remarks
-   * List name, must be unique, with a length of 1-30 characters.
+   * The name of the list. The name must be unique and 1 to 30 characters in length.
    * 
    * This parameter is required.
    * 

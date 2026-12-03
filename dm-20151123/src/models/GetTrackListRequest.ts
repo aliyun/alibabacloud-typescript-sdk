@@ -7,7 +7,7 @@ export class GetTrackListRequest extends $dara.Model {
    * @remarks
    * The sender address.
    * 
-   * > If you omit this parameter, the query returns data for all sender addresses. This parameter is required if you specify the `TagName` parameter.
+   * > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
    * 
    * @example
    * test@example.com
@@ -15,40 +15,39 @@ export class GetTrackListRequest extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * The ID of the configuration set.
+   * The configuration set ID.
    * 
    * @example
-   * xxx
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   configSetId?: string;
   /**
    * @remarks
-   * The dedicated IP address to query.
-   * 
-   * If this parameter is omitted, data for all dedicated IPs is returned.
+   * The dedicated IP address. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP addresses is queried by default.
    * 
    * @example
-   * xxx.xxx.xxx.xxx
+   * 115.124.21.89
    */
   dedicatedIp?: string;
   /**
    * @remarks
-   * The ID of the dedicated IP pool to query.
-   * 
-   * If this parameter is omitted, data for all IP pools is returned.
+   * The ID of the dedicated IP address pool. This parameter is applicable to users with dedicated IP addresses. If you do not specify this parameter, data of all dedicated IP address pools is queried by default.
    * 
    * @example
-   * xxx
+   * 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
    */
   dedicatedIpPoolId?: string;
   /**
+   * @remarks
+   * The sender domain name.
+   * 
    * @example
    * dmdomain.com
    */
   domain?: string;
   /**
    * @remarks
-   * The end date of the query. The duration between the StartTime and EndTime cannot exceed 7 days. The format is `yyyy-MM-dd`.
+   * The end time. The time span between the start time and the end time cannot exceed 7 days. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 
@@ -58,19 +57,14 @@ export class GetTrackListRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The Email Service Provider (ESP) to query. Valid values are:
-   * 
+   * The Email Service Provider (ESP). This parameter is applicable to users with dedicated IP addresses. Valid values:
    * - gmail.com
-   * 
    * - yahoo.com
-   * 
    * - outlook.com
-   * 
    * - icloud.com
+   * - others: other ESPs not listed above.
    * 
-   * - Others: Any ESP not listed above.
-   * 
-   * If you omit this parameter, the query returns data for all ESPs.
+   * If you do not specify this parameter, data of all ESPs is queried by default.
    * 
    * @example
    * gmail.com
@@ -78,32 +72,32 @@ export class GetTrackListRequest extends $dara.Model {
   esp?: string;
   /**
    * @remarks
-   * Set this to 0 for the first query. For subsequent queries, set it to 1 to perform a paged query in chronological order. (This field is deprecated)
+   * **[Deprecated]** Set to 0 for the first query and 1 for subsequent queries. A value of 1 indicates paging in chronological order.
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   offset?: string;
   /**
    * @remarks
-   * Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the `OffsetCreateTime` value returned in the previous response. (This field is deprecated)
+   * **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   offsetCreateTime?: string;
   /**
    * @remarks
-   * (This field is deprecated)
+   * **[Deprecated]**
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   offsetCreateTimeDesc?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The page number to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -111,7 +105,7 @@ export class GetTrackListRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -121,7 +115,7 @@ export class GetTrackListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The start date of the query. The date must be within the last 30 days. The format is `yyyy-MM-dd`.
+   * The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 
@@ -139,10 +133,10 @@ export class GetTrackListRequest extends $dara.Model {
   tagName?: string;
   /**
    * @remarks
-   * (This field is deprecated)
+   * **[Deprecated]**
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   total?: string;
   static names(): { [key: string]: string } {

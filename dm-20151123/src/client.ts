@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi, * as $OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,13 +12,12 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Dm";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
-      'ap-southeast-1': "dm.ap-southeast-1.aliyuncs.com",
-      'ap-southeast-2': "dm.ap-southeast-2.aliyuncs.com",
       'cn-hangzhou': "dm.aliyuncs.com",
-      'us-east-1': "dm.us-east-1.aliyuncs.com",
-      'eu-central-1': "dm.eu-central-1.aliyuncs.com",
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("dm", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -121,7 +121,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Add IP Protection Information
+   * Adds an IP address whitelist.
    * 
    * @param request - AddIpfilterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -164,7 +164,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Add IP Protection Information
+   * Adds an IP address whitelist.
    * 
    * @param request - AddIpfilterRequest
    * @returns AddIpfilterResponse
@@ -175,7 +175,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verify Reply Address
+   * Verifies a reply-to address.
    * 
    * @param request - ApproveReplyMailAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -218,7 +218,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verify Reply Address
+   * Verifies a reply-to address.
    * 
    * @param request - ApproveReplyMailAddressRequest
    * @returns ApproveReplyMailAddressResponse
@@ -229,7 +229,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends emails in batches.
+   * Sends bulk emails.
    * 
    * @param tmpReq - BatchSendMailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -340,7 +340,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends emails in batches.
+   * Sends bulk emails.
    * 
    * @param request - BatchSendMailRequest
    * @returns BatchSendMailResponse
@@ -422,6 +422,10 @@ export default class Client extends OpenApi {
       query["Email"] = request.email;
     }
 
+    if (!$dara.isNull(request.timeout)) {
+      query["Timeout"] = request.timeout;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -451,7 +455,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Check Domain Status
+   * Verifies a domain name.
    * 
    * @param request - CheckDomainRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -494,7 +498,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Check Domain Status
+   * Verifies a domain name.
    * 
    * @param request - CheckDomainRequest
    * @returns CheckDomainResponse
@@ -505,7 +509,9 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validate Reply-To Address
+   * Verifies a reply-to address by sending an email.
+   * 
+   * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
    * 
    * @param request - CheckReplyToMailAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -556,18 +562,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validate Reply-To Address
+   * Verifies a reply-to address by sending an email.
+   * 
+   * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
    * 
    * @param request - CheckReplyToMailAddressRequest
    * @returns CheckReplyToMailAddressResponse
    */
+  // Deprecated
   async checkReplyToMailAddress(request: $_model.CheckReplyToMailAddressRequest): Promise<$_model.CheckReplyToMailAddressResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.checkReplyToMailAddressWithOptions(request, runtime);
   }
 
   /**
-   * Disassociates a sender address from a configuration set.
+   * Dissociates a sender address from a configuration set.
    * 
    * @param request - ConfigSetCancelRelationFromAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -602,7 +611,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates a sender address from a configuration set.
+   * Dissociates a sender address from a configuration set.
    * 
    * @param request - ConfigSetCancelRelationFromAddressRequest
    * @returns ConfigSetCancelRelationFromAddressResponse
@@ -613,7 +622,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a configuration set. A maximum of 100 configuration sets can be created.
+   * Creates a configuration set. The maximum number of configuration sets is 100.
    * 
    * @param tmpReq - ConfigSetCreateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -666,7 +675,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a configuration set. A maximum of 100 configuration sets can be created.
+   * Creates a configuration set. The maximum number of configuration sets is 100.
    * 
    * @param request - ConfigSetCreateRequest
    * @returns ConfigSetCreateResponse
@@ -677,7 +686,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes configuration sets.
+   * Deletes one or more configuration sets.
    * 
    * @param request - ConfigSetDeleteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -712,7 +721,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes configuration sets.
+   * Deletes one or more configuration sets.
    * 
    * @param request - ConfigSetDeleteRequest
    * @returns ConfigSetDeleteResponse
@@ -765,7 +774,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists configuration sets.
+   * Lists the configuration sets.
    * 
    * @param request - ConfigSetListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -808,7 +817,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists configuration sets.
+   * Lists the configuration sets.
    * 
    * @param request - ConfigSetListRequest
    * @returns ConfigSetListResponse
@@ -933,7 +942,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Domain
+   * Creates a domain name.
    * 
    * @param request - CreateDomainRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -980,7 +989,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Domain
+   * Creates a domain name.
    * 
    * @param request - CreateDomainRequest
    * @returns CreateDomainResponse
@@ -1057,7 +1066,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Receiver List
+   * Creates a recipient list.
    * 
    * @param request - CreateReceiverRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1108,7 +1117,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Receiver List
+   * Creates a recipient list.
    * 
    * @param request - CreateReceiverRequest
    * @returns CreateReceiverResponse
@@ -1177,14 +1186,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new mail template in DirectMail.
+   * Creates a new email template in DirectMail.
    * 
    * @remarks
-   * ## Description
-   * - Set the **templateType** parameter to `0` to create a mail template.
-   * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-   * - The template name (`templateName`) must be unique within an account.
-   * - Newly created templates have a default status of `pending approval`.
+   * ## Request description
+   * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+   * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+   * - The template name (`templateName`) must be unique within the same account.
+   * - The default status of a newly created template is Pending Review.
    * 
    * @param request - CreateTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1259,14 +1268,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new mail template in DirectMail.
+   * Creates a new email template in DirectMail.
    * 
    * @remarks
-   * ## Description
-   * - Set the **templateType** parameter to `0` to create a mail template.
-   * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-   * - The template name (`templateName`) must be unique within an account.
-   * - Newly created templates have a default status of `pending approval`.
+   * ## Request description
+   * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+   * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+   * - The template name (`templateName`) must be unique within the same account.
+   * - The default status of a newly created template is Pending Review.
    * 
    * @param request - CreateTemplateRequest
    * @returns CreateTemplateResponse
@@ -1331,7 +1340,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets auto-renewal for a dedicated IP address.
+   * Configures auto-renewal for an IP address.
    * 
    * @param request - DedicatedIpAutoRenewalRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1366,7 +1375,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets auto-renewal for a dedicated IP address.
+   * Configures auto-renewal for an IP address.
    * 
    * @param request - DedicatedIpAutoRenewalRequest
    * @returns DedicatedIpAutoRenewalResponse
@@ -1377,7 +1386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the prefetch method for a dedicated IP address.
+   * Updates the warm-up method for a purchased IP address.
    * 
    * @param request - DedicatedIpChangeWarmupTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1412,7 +1421,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the prefetch method for a dedicated IP address.
+   * Updates the warm-up method for a purchased IP address.
    * 
    * @param request - DedicatedIpChangeWarmupTypeRequest
    * @returns DedicatedIpChangeWarmupTypeResponse
@@ -1423,7 +1432,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists purchased IPs.
+   * Lists the purchased IP addresses.
    * 
    * @param request - DedicatedIpListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1462,7 +1471,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists purchased IPs.
+   * Lists the purchased IP addresses.
    * 
    * @param request - DedicatedIpListRequest
    * @returns DedicatedIpListResponse
@@ -1473,7 +1482,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+   * Lists the IP addresses that are not added to the IP pool for IP pool configuration.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DedicatedIpNonePoolListResponse
@@ -1495,7 +1504,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+   * Lists the IP addresses that are not added to the IP pool for IP pool configuration.
    * @returns DedicatedIpNonePoolListResponse
    */
   async dedicatedIpNonePoolList(): Promise<$_model.DedicatedIpNonePoolListResponse> {
@@ -1504,7 +1513,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a dedicated IP pool.
+   * Creates an IP address pool.
    * 
    * @param request - DedicatedIpPoolCreateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1539,7 +1548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a dedicated IP pool.
+   * Creates an IP address pool.
    * 
    * @param request - DedicatedIpPoolCreateRequest
    * @returns DedicatedIpPoolCreateResponse
@@ -1550,7 +1559,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a dedicated IP pool.
+   * Deletes an IP pool.
    * 
    * @param request - DedicatedIpPoolDeleteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1581,7 +1590,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a dedicated IP pool.
+   * Deletes an IP pool.
    * 
    * @param request - DedicatedIpPoolDeleteRequest
    * @returns DedicatedIpPoolDeleteResponse
@@ -1650,7 +1659,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an IP pool.
+   * Updates an IP address pool.
    * 
    * @param request - DedicatedIpPoolUpdateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1689,7 +1698,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an IP pool.
+   * Updates an IP address pool.
    * 
    * @param request - DedicatedIpPoolUpdateRequest
    * @returns DedicatedIpPoolUpdateResponse
@@ -1808,7 +1817,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete IP Protection Information
+   * Deletes IP protection information.
    * 
    * @param request - DeleteIpfilterByEdmIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1855,7 +1864,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete IP Protection Information
+   * Deletes IP protection information.
    * 
    * @param request - DeleteIpfilterByEdmIdRequest
    * @returns DeleteIpfilterByEdmIdResponse
@@ -2144,7 +2153,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the verification file after the verification process is complete.
+   * Deletes the check file after the check is complete.
    * 
    * @param request - DeleteValidateFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2175,7 +2184,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the verification file after the verification process is complete.
+   * Deletes the check file after the check is complete.
    * 
    * @param request - DeleteValidateFileRequest
    * @returns DeleteValidateFileResponse
@@ -2236,7 +2245,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configure the domain name.
+   * Configures a domain name.
    * 
    * @param request - DescDomainRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2283,7 +2292,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configure the domain name.
+   * Configures a domain name.
    * 
    * @param request - DescDomainRequest
    * @returns DescDomainResponse
@@ -2666,7 +2675,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Email Tracking retrieves data on sent emails.
+   * Retrieves sending data for email tracking.
    * 
    * @param request - GetTrackListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2765,7 +2774,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Email Tracking retrieves data on sent emails.
+   * Retrieves sending data for email tracking.
    * 
    * @param request - GetTrackListRequest
    * @returns GetTrackListResponse
@@ -2776,7 +2785,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves email tracking data that meets specified conditions.
+   * Retrieves the sending data for email tracking under specified conditions.
    * 
    * @param request - GetTrackListByMailFromAndTagNameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2871,7 +2880,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves email tracking data that meets specified conditions.
+   * Retrieves the sending data for email tracking under specified conditions.
    * 
    * @param request - GetTrackListByMailFromAndTagNameRequest
    * @returns GetTrackListByMailFromAndTagNameResponse
@@ -3601,10 +3610,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * NextStart changed to string
+   * Retrieves invalid address information.
    * 
    * @remarks
-   * Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+   * Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
    * 
    * @param request - QueryInvalidAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3663,10 +3672,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * NextStart changed to string
+   * Retrieves invalid address information.
    * 
    * @remarks
-   * Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+   * Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
    * 
    * @param request - QueryInvalidAddressRequest
    * @returns QueryInvalidAddressResponse
@@ -3875,7 +3884,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call QueryTagByParam to retrieve tags.
+   * Retrieves tags.
    * 
    * @param request - QueryTagByParamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3926,7 +3935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call QueryTagByParam to retrieve tags.
+   * Retrieves tags.
    * 
    * @param request - QueryTagByParamRequest
    * @returns QueryTagByParamResponse
@@ -3937,7 +3946,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries tasks based on specified parameters.
+   * Queries tasks.
    * 
    * @param request - QueryTaskByParamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3992,7 +4001,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries tasks based on specified parameters.
+   * Queries tasks.
    * 
    * @param request - QueryTaskByParamRequest
    * @returns QueryTaskByParamResponse
@@ -4003,10 +4012,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries template list information by paging.
+   * Queries the template list information by using paging.
    * 
    * @remarks
-   * Queries template list information by paging.
+   * Queries the template list information by using paging.
    * 
    * @param request - QueryTemplateByParamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4065,10 +4074,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries template list information by paging.
+   * Queries the template list information by using paging.
    * 
    * @remarks
-   * Queries template list information by paging.
+   * Queries the template list information by using paging.
    * 
    * @param request - QueryTemplateByParamRequest
    * @returns QueryTemplateByParamResponse
@@ -4079,7 +4088,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes system-identified and manually added addresses from the user-level suppression list.
+   * Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
    * 
    * @param request - RemoveUserSuppressionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4122,7 +4131,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes system-identified and manually added addresses from the user-level suppression list.
+   * Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
    * 
    * @param request - RemoveUserSuppressionRequest
    * @returns RemoveUserSuppressionResponse
@@ -4133,7 +4142,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a single recipient.
+   * Creates a single recipient.
    * 
    * @param request - SaveReceiverDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4184,7 +4193,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a single recipient.
+   * Creates a single recipient.
    * 
    * @param request - SaveReceiverDetailRequest
    * @returns SaveReceiverDetailResponse
@@ -4408,7 +4417,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -4416,7 +4425,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       sendValidateFileReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -4507,7 +4516,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries sending details.
+   * Retrieves email sending details.
    * 
    * @param request - SenderStatisticsDetailByParamRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4586,7 +4595,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries sending details.
+   * Retrieves email sending details.
    * 
    * @param request - SenderStatisticsDetailByParamRequest
    * @returns SenderStatisticsDetailByParamResponse
@@ -4862,7 +4871,7 @@ export default class Client extends OpenApi {
             contentType: "",
           });
           ossHeader = {
-            host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+            host: authResponseBody["Endpoint"],
             OSSAccessKeyId: authResponseBody["AccessKeyId"],
             policy: authResponseBody["EncodedPolicy"],
             Signature: authResponseBody["Signature"],
@@ -4870,7 +4879,7 @@ export default class Client extends OpenApi {
             file: fileObj,
             success_action_status: "201",
           };
-          await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+          await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
           let tmpObj : $_model.SingleSendMailRequestAttachments = singleSendMailReq.attachments[i0];
           tmpObj.attachmentUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
           i0++;
@@ -5087,6 +5096,16 @@ export default class Client extends OpenApi {
   async validateEmail(request: $_model.ValidateEmailRequest): Promise<$_model.ValidateEmailResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.validateEmailWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

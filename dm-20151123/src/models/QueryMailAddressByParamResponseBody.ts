@@ -102,7 +102,7 @@ export class QueryMailAddressByParamResponseBodyData extends $dara.Model {
 export class QueryMailAddressByParamResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1

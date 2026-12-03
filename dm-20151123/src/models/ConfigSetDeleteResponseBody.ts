@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetDeleteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
-   * xxx
+   * 01A012AB-BDE6-57FD-AE7D-74E8599D0DB0
    */
   requestId?: string;
   static names(): { [key: string]: string } {

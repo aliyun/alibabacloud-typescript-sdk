@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteIpfilterByEdmIdRequest extends $dara.Model {
   /**
    * @remarks
-   * Deprecated, kept for historical compatibility.
+   * **[Deprecated]** Retained for backward compatibility.
    * 
    * @example
-   * Deprecated. Kept for backward compatibility.
+   * 0
    */
   fromType?: number;
   /**
    * @remarks
-   * Record ID
+   * The record ID.
    * 
    * @example
    * 10120

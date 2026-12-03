@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescDomainResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The CNAME verification status. Valid values: `0` (Success), `1` (Failure).
+   * The CNAME verification status. Valid values:
+   * - 0: Successful.
+   * - 1: Failed.
    * 
    * @example
    * 1
@@ -13,7 +15,9 @@ export class DescDomainResponseBody extends $dara.Model {
   cnameAuthStatus?: string;
   /**
    * @remarks
-   * Indicates if the CNAME host record has been modified. A value of `1` indicates a change, including reverting to the original value. A value of `0` indicates no change.
+   * Indicates whether the host record of the CNAME record is modified. Valid values:
+   * - 1: Modified. Changing the value back to the original value is also considered a modification.
+   * - 0: Not modified.
    * 
    * @example
    * 0
@@ -21,7 +25,7 @@ export class DescDomainResponseBody extends $dara.Model {
   cnameConfirmStatus?: string;
   /**
    * @remarks
-   * The CNAME host record.
+   * The custom part of the CNAME host record.
    * 
    * @example
    * dmtrace
@@ -29,7 +33,7 @@ export class DescDomainResponseBody extends $dara.Model {
   cnameRecord?: string;
   /**
    * @remarks
-   * The time the domain name was created.
+   * The creation time in ISO 8601 UTC format, accurate to the minute.
    * 
    * @example
    * 2025-03-19T12:49Z
@@ -37,9 +41,9 @@ export class DescDomainResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates if this is the default domain name.
+   * Indicates whether the domain name is the default domain name. Valid values:
    * 
-   * This parameter is deprecated and always returns `0` (No).
+   * - 0: No. **[Deprecated]**
    * 
    * @example
    * 0
@@ -47,7 +51,9 @@ export class DescDomainResponseBody extends $dara.Model {
   defaultDomain?: string;
   /**
    * @remarks
-   * The DKIM verification status. Valid values: `0` (Verified), `1` (Not verified).
+   * The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:
+   * - 0: Passed.
+   * - 1: Failed.
    * 
    * @example
    * 0
@@ -55,7 +61,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dkimAuthStatus?: string;
   /**
    * @remarks
-   * The public key for the DKIM record.
+   * The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.
    * 
    * @example
    * v=DKIM1; k=rsa; p=MIGfMA0GCSqGSI...
@@ -63,7 +69,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dkimPublicKey?: string;
   /**
    * @remarks
-   * The DKIM host record.
+   * The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.
    * 
    * @example
    * aliyun-cn-hangzhou._domainkey.hangzhou26
@@ -71,7 +77,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dkimRR?: string;
   /**
    * @remarks
-   * The length of the DKIM RSA key, such as `1024` or `2048`.
+   * The length of the RSA key used for DKIM, such as 1024 or 2048.
    * 
    * @example
    * 1024
@@ -79,7 +85,9 @@ export class DescDomainResponseBody extends $dara.Model {
   dkimRsaLength?: number;
   /**
    * @remarks
-   * The DMARC verification status. Valid values: `0` (Verified), `1` (Not verified).
+   * The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:
+   * - 0: Passed.
+   * - 1: Failed.
    * 
    * @example
    * 1
@@ -87,10 +95,10 @@ export class DescDomainResponseBody extends $dara.Model {
   dmarcAuthStatus?: number;
   /**
    * @remarks
-   * The DMARC host record.
+   * The DMARC host record value.
    * 
    * @example
-   * _dmarc.xxx
+   * _dmarc.example
    */
   dmarcHostRecord?: string;
   /**
@@ -103,7 +111,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dmarcRecord?: string;
   /**
    * @remarks
-   * The DMARC record value resolved from public DNS.
+   * The DMARC record value resolved through the public domain name.
    * 
    * @example
    * v=DMARC1;p=none;rua=mailto:dmarc_report@service.aliyun.com
@@ -111,7 +119,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dnsDmarc?: string;
   /**
    * @remarks
-   * The MX record value resolved from public DNS.
+   * The MX record value resolved through the public domain name.
    * 
    * @example
    * mx01.dm.aliyun.com
@@ -119,15 +127,15 @@ export class DescDomainResponseBody extends $dara.Model {
   dnsMx?: string;
   /**
    * @remarks
-   * The SPF record value resolved from public DNS.
+   * The SPF record value resolved through the public domain name.
    * 
    * @example
-   * v=xxxx
+   * v=spf1 include:spf1.dm.aliyun.com -all
    */
   dnsSpf?: string;
   /**
    * @remarks
-   * The ownership record value resolved from public DNS.
+   * The ownership record value resolved through the public domain name.
    * 
    * @example
    * 0c40d5f125af4e42892a
@@ -135,7 +143,7 @@ export class DescDomainResponseBody extends $dara.Model {
   dnsTxt?: string;
   /**
    * @remarks
-   * The domain ID.
+   * The domain name ID.
    * 
    * @example
    * 158910
@@ -151,11 +159,10 @@ export class DescDomainResponseBody extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The verification status of the domain name. Valid values:
+   * The domain name status, which indicates whether the verification is successful. Valid values:
    * 
-   * - **0**: Available. The domain name is verified.
-   * 
-   * - **1**: Unavailable. The domain name failed verification.
+   * - **0**: Available. The verification is successful.
+   * - **1**: Unavailable. The verification fails.
    * 
    * @example
    * 1
@@ -163,24 +170,31 @@ export class DescDomainResponseBody extends $dara.Model {
   domainStatus?: string;
   /**
    * @remarks
-   * The required value for the domain ownership verification record, from the Direct Mail console.
+   * The ownership record provided by the DirectMail console.
    * 
    * @example
    * 0c40d5f125af4e42892a
    */
   domainType?: string;
+  /**
+   * @remarks
+   * The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.
+   * 
+   * @example
+   * 0
+   */
   domainVersion?: number;
   /**
    * @remarks
-   * The host record for domain ownership verification.
+   * The host record.
    * 
    * @example
-   * xxx
+   * example
    */
   hostRecord?: string;
   /**
    * @remarks
-   * The ICP filing status. **1** indicates the filing is complete. **0** indicates no filing is found.
+   * The ICP filing status. A value of **1** indicates that the domain name is filed. A value of **0** indicates that the domain name is not filed.
    * 
    * @example
    * 1
@@ -188,7 +202,9 @@ export class DescDomainResponseBody extends $dara.Model {
   icpStatus?: string;
   /**
    * @remarks
-   * The MX verification status. Valid values: `0` (Success), `1` (Failure).
+   * The MX verification status. Valid values:
+   * - 0: Successful.
+   * - 1: Failed.
    * 
    * @example
    * 1
@@ -196,7 +212,7 @@ export class DescDomainResponseBody extends $dara.Model {
   mxAuthStatus?: string;
   /**
    * @remarks
-   * The MX record value from the Direct Mail console.
+   * The MX record value provided by the DirectMail console.
    * 
    * @example
    * mx01.dm.aliyun.com
@@ -212,7 +228,9 @@ export class DescDomainResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The SPF verification status. Valid values: `0` (Success), `1` (Failure).
+   * The SPF verification status. Valid values:
+   * - 0: Successful.
+   * - 1: Failed.
    * 
    * @example
    * 1
@@ -220,7 +238,7 @@ export class DescDomainResponseBody extends $dara.Model {
   spfAuthStatus?: string;
   /**
    * @remarks
-   * The SPF record value from the Direct Mail console.
+   * The SPF record value provided by the DirectMail console.
    * 
    * @example
    * include:spf1.dm.aliyun.com
@@ -228,7 +246,7 @@ export class DescDomainResponseBody extends $dara.Model {
   spfRecord?: string;
   /**
    * @remarks
-   * The complete SPF record. This parameter replaces `SpfRecord`. You can directly use the value of `SpfRecordV2` without constructing it from the value of `SpfRecord`.
+   * The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.
    * 
    * @example
    * v=spf1 include:spf1.dm.aliyun.com -all
@@ -236,7 +254,7 @@ export class DescDomainResponseBody extends $dara.Model {
   spfRecordV2?: string;
   /**
    * @remarks
-   * The root domain.
+   * The primary domain name.
    * 
    * @example
    * example.com
@@ -244,7 +262,7 @@ export class DescDomainResponseBody extends $dara.Model {
   tlDomainName?: string;
   /**
    * @remarks
-   * The CNAME record value from the Direct Mail console.
+   * The CNAME record value provided by the DirectMail console.
    * 
    * @example
    * tracedm.aliyuncs.com

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTemplateByParamRequest extends $dara.Model {
   /**
    * @remarks
-   * Deprecated. Retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility
@@ -13,7 +13,7 @@ export class QueryTemplateByParamRequest extends $dara.Model {
   fromType?: number;
   /**
    * @remarks
-   * The keyword of the template name. By default, a paging query is performed on all templates.
+   * Specifies the keyword for the template name. By default, a paging query is performed for all templates.
    * 
    * @example
    * test
@@ -40,7 +40,7 @@ export class QueryTemplateByParamRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Deprecated. Retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained only for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility

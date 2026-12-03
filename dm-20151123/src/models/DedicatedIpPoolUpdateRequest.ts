@@ -5,23 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpPoolUpdateRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the purchased IP instances. Separate multiple IDs with commas. Obtain these IDs from the response of the DedicatedIpNonePoolList operation.
+   * Instance IDs of the purchased IP instances. Separate multiple IDs with commas. Instance IDs are returned by the DedicatedIpNonePoolList operation.
    * 
    * @example
-   * xxx,xxx
+   * dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272
    */
   buyResourceIds?: string;
   /**
    * @remarks
-   * The ID of the IP pool.
+   * The ID of the IP address pool.
    * 
    * @example
-   * xxx
+   * 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
    */
   id?: string;
   /**
    * @remarks
-   * Specifies whether to change the associated IP addresses. Set this parameter to true.
+   * Specifies whether to update the associated IP addresses. Set the value to true.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   /**
    * @remarks
-   * The sender address. If this parameter is not specified, data for all addresses is returned.
+   * The sender address. If you do not specify this parameter, all addresses are included.
    * 
    * @example
    * xxx
@@ -13,9 +13,7 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * For dedicated IP users, specifies a dedicated IP address to query data for.
-   * 
-   * If this parameter is not specified, data for all dedicated IP addresses is returned.
+   * For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.
    * 
    * @example
    * xxx.xxx.xxx.xxx
@@ -23,9 +21,7 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   dedicatedIp?: string;
   /**
    * @remarks
-   * For dedicated IP users, specifies the ID of a dedicated IP pool to query data for.
-   * 
-   * If this parameter is not specified, data for all dedicated IP pools is returned.
+   * For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.
    * 
    * @example
    * xxx
@@ -41,7 +37,7 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The end time. The time span between the start time and end time cannot exceed 31 days. Format: yyyy-MM-dd.
+   * The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 
@@ -51,14 +47,14 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * For dedicated IP users, specifies a particular ESP to query data for. Valid values:
+   * For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:
    * - gmail.com
    * - yahoo.com
    * - outlook.com
    * - icloud.com
-   * - others: data for ESPs other than the ones listed above.
+   * - others: data for ESPs other than the preceding ones.
    * 
-   * If this parameter is not specified, data for all ESPs is returned.
+   * If you do not specify this parameter, data for all ESPs is queried.
    * 
    * @example
    * gmail.com
@@ -69,7 +65,7 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The start time. The time cannot be earlier than 90 days ago. Format: yyyy-MM-dd.
+   * The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.
    * 
    * This parameter is required.
    * 
@@ -79,7 +75,7 @@ export class SenderStatisticsByTagNameAndBatchIDRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The email tag. If this parameter is not specified, data for all tags is returned.
+   * The email tag. If you do not specify this parameter, all tags are included.
    * 
    * @example
    * xxx

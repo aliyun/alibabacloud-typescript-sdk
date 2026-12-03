@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpNonePoolListResponseBodyIps extends $dara.Model {
   /**
    * @remarks
-   * The ID of the purchased instance.
+   * The instance ID of the purchased instance.
    * 
    * @example
-   * xxx
+   * dmipsg15cdc5517xxxxxx696b25f47xxx8627f
    */
   id?: string;
   /**
@@ -16,7 +16,7 @@ export class DedicatedIpNonePoolListResponseBodyIps extends $dara.Model {
    * The IP address.
    * 
    * @example
-   * xxx
+   * 172.20.2.246
    */
   ip?: string;
   /**
@@ -24,7 +24,7 @@ export class DedicatedIpNonePoolListResponseBodyIps extends $dara.Model {
    * The zone ID.
    * 
    * @example
-   * xxx
+   * ap-southeast-1a
    */
   zoneId?: string;
   static names(): { [key: string]: string } {
@@ -55,7 +55,7 @@ export class DedicatedIpNonePoolListResponseBodyIps extends $dara.Model {
 export class DedicatedIpNonePoolListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The IP addresses that are not added to an IP pool.
+   * The information about the IP addresses that are not added to the IP pool.
    */
   ips?: DedicatedIpNonePoolListResponseBodyIps[];
   /**
@@ -63,7 +63,7 @@ export class DedicatedIpNonePoolListResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 53A4BD94-03B9-5D53-B8D7-19F200908C81
    */
   requestId?: string;
   static names(): { [key: string]: string } {

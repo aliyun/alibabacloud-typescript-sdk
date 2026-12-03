@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   /**
    * @remarks
-   * The sender address. If you leave this parameter empty, emails from all sender addresses are queried.
+   * The sender address. If you do not specify this parameter, all sender addresses are queried.
    * 
-   * > You can leave **AccountName**, **TagName**, and **ToAddress** empty. You can specify a value for only one of these parameters at a time.
+   * > You can leave **AccountName**, **TagName**, and **ToAddress** unspecified. If you specify any of these parameters, you can pass only one of them. You cannot pass a combination of two or more parameters.
    * 
    * @example
    * s***@example.net
@@ -26,7 +26,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   configSetId?: string;
   /**
    * @remarks
-   * The end time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.
+   * The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.
    * 
    * @example
    * 2021-04-29 00:00
@@ -34,7 +34,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the independent IP address pool.
+   * The ID of the dedicated IP address pool.
    * 
    * @example
    * e42a4d8e-66e0-4ea3-88aa-74c66c661cef
@@ -45,7 +45,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   ipPoolId?: string;
   /**
    * @remarks
-   * The number of results to return. The value can range from 1 to 100.
+   * Specifies the number of results to return for the current request. Valid values: 1 to 100.
    * 
    * @example
    * 5
@@ -53,7 +53,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   length?: number;
   /**
    * @remarks
-   * The offset for this request, used for paging. If more results are available, set the \\`NextStart\\` parameter in your next request to this return value.
+   * The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.
    * 
    * @example
    * 90f0243616#203#a***@example.net-1658817837#a***@example.net.247475288187
@@ -64,7 +64,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The start time. The time range between the start time and the end time cannot exceed 30 days. The format is yyyy-MM-dd HH:mm.
+   * The start time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd HH:mm.
    * 
    * @example
    * 2021-04-28 00:00
@@ -72,15 +72,12 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The delivery status. If you leave this parameter empty, emails in all delivery statuses are queried. Valid values:
+   * The delivery result. If you do not specify this parameter, all statuses are queried. Valid values:
    * 
-   * - 0: delivered successfully
-   * 
-   * - 2: invalid address
-   * 
-   * - 3: spam
-   * 
-   * - 4: failed
+   * - 0: Success.
+   * - 2: Invalid address.
+   * - 3: Spam.
+   * - 4: Failure.
    * 
    * @example
    * 0
@@ -88,8 +85,8 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The email tag. If you leave this parameter empty, emails with all tags are queried.
-   * When you send an email using SMTP, specify the \\`TagName\\` and its value for the \\`X-AliDM-Trace\\` field. For more information, see the examples for email tracking.
+   * The email tag. If you do not specify this parameter, all tags are queried.
+   * When you send emails over SMTP, refer to the email tracking example to specify the TagName field and its corresponding value for the X-AliDM-Trace field.
    * 
    * @example
    * EmailQuestionnaireHelioscam
@@ -97,7 +94,7 @@ export class SenderStatisticsDetailByParamRequest extends $dara.Model {
   tagName?: string;
   /**
    * @remarks
-   * The recipient address. If you leave this parameter empty, emails sent to all recipient addresses are queried.
+   * The recipient address. If you do not specify this parameter, all recipient addresses are queried.
    * 
    * @example
    * b***@example.net

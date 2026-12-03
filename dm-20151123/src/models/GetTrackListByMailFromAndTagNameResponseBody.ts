@@ -81,18 +81,18 @@ export class GetTrackListByMailFromAndTagNameResponseBodyTrackList extends $dara
 export class GetTrackListByMailFromAndTagNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+   * **[Deprecated]** Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   offsetCreateTime?: string;
   /**
    * @remarks
-   * (This field is deprecated)
+   * **[Deprecated]**
    * 
    * @example
-   * (This field is deprecated.)
+   * **[Deprecated]**
    */
   offsetCreateTimeDesc?: string;
   /**
@@ -121,7 +121,7 @@ export class GetTrackListByMailFromAndTagNameResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * (This field is deprecated)
+   * **[Deprecated]**
    * 
    * @example
    * 4

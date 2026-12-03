@@ -5,17 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class CheckReplyToMailAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * Language.
+   * The language.
    * 
-   * en is English, and any other value or an empty value defaults to Chinese.
+   * Valid values:
+   * - en: English.
+   * - Empty or other values: Chinese.
    * 
    * @example
-   * 无
+   * en
    */
   lang?: string;
   /**
    * @remarks
-   * Sender Address ID
+   * The ID of the sender address.
    * 
    * This parameter is required.
    * 
@@ -26,7 +28,9 @@ export class CheckReplyToMailAddressRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Region
+   * The region ID.
+   * 
+   * For more information about other regions, see [service registration endpoints](https://help.aliyun.com/document_detail/2862356.html).
    * 
    * @example
    * cn-hangzhou

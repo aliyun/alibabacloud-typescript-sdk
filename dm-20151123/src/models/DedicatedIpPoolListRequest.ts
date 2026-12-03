@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DedicatedIpPoolListRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return all entries.
+   * Specifies whether to query all data.
    * 
    * @example
    * false
@@ -13,15 +13,15 @@ export class DedicatedIpPoolListRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The keyword to search for IP pools by name.
+   * The keyword used to search by name.
    * 
    * @example
-   * xxx
+   * demo
    */
   keyword?: string;
   /**
    * @remarks
-   * The page number to return, starting from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1
@@ -36,6 +36,9 @@ export class DedicatedIpPoolListRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the IP pool.
+   * 
    * @example
    * 44fb3ec8-1f87-42e4-866d-e23dad9e7c9a
    */

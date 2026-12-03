@@ -5,16 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Deprecated. This parameter is retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
    * 
    * @example
-   * Abandoned, historical reasons for compatibility
+   * 1
    */
   fromType?: number;
   ownerId?: number;
   /**
    * @remarks
-   * Deprecated. This parameter is retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility
@@ -24,7 +24,7 @@ export class CreateTemplateRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Deprecated. This parameter is retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
    * 
    * @example
    * Abandoned, historical reasons for compatibility
@@ -32,10 +32,10 @@ export class CreateTemplateRequest extends $dara.Model {
   smsContent?: string;
   /**
    * @remarks
-   * Deprecated. This parameter is retained for backward compatibility.
+   * **[Deprecated]** This parameter is deprecated and retained for backward compatibility.
    * 
    * @example
-   * Abandoned, historical reasons for compatibility
+   * 0
    */
   smsType?: number;
   /**
@@ -50,7 +50,7 @@ export class CreateTemplateRequest extends $dara.Model {
   templateName?: string;
   /**
    * @remarks
-   * The sender name.
+   * The sender nickname.
    * 
    * @example
    * Tom
@@ -66,7 +66,7 @@ export class CreateTemplateRequest extends $dara.Model {
   templateSubject?: string;
   /**
    * @remarks
-   * The email HTML body.
+   * The email body.
    * 
    * @example
    * <p>test</p>
@@ -74,7 +74,7 @@ export class CreateTemplateRequest extends $dara.Model {
   templateText?: string;
   /**
    * @remarks
-   * The template type.
+   * The templatetype.
    * 
    * @example
    * 0

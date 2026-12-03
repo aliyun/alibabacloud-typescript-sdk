@@ -8,7 +8,7 @@ export class DedicatedIpPoolDeleteResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 01A17B26-BE4F-59BA-BBDC-55ED3C2D9612
    */
   requestId?: string;
   static names(): { [key: string]: string } {

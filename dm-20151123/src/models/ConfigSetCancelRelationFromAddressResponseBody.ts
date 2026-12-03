@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetCancelRelationFromAddressResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
-   * xxx
+   * 01A1570A-760E-5A3A-9F97-89C2FCFCDC10
    */
   requestId?: string;
   /**
    * @remarks
-   * The result of the request.
+   * The request result.
    * 
    * @example
    * true

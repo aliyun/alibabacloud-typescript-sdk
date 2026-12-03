@@ -103,7 +103,7 @@ export class SenderStatisticsDetailByParamResponseBodyData extends $dara.Model {
 export class SenderStatisticsDetailByParamResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Used for paging. If more results are available, set the \\`NextStart\\` parameter in your next request to this return value.
+   * The offset for pagination. If more results are available, set the return value to the NextStart parameter in the next request.
    * 
    * @example
    * 90f0243616#203#a***@example.net-1658817689#a***@example.net.247141122178
@@ -111,7 +111,7 @@ export class SenderStatisticsDetailByParamResponseBody extends $dara.Model {
   nextStart?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B5AB8EBB-EE64-4BB2-B085-B92CC5DEDC41

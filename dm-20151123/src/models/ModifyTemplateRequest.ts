@@ -71,7 +71,7 @@ export class ModifyTemplateRequest extends $dara.Model {
    * The subject of the email template. This parameter is required only when the templatetype is email. Maximum length: 256 characters.
    * 
    * @example
-   * REAL\\"EN OPEN TONNAGE
+   * REAL\"EN OPEN TONNAGE
    */
   templateSubject?: string;
   /**

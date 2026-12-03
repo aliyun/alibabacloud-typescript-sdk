@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMailAddressResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sender address.
+   * The sender address ID.
    * 
    * @example
    * 15123

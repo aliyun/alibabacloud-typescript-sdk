@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration set ID. This parameter is required.
+   * The ID of the configuration set. This parameter is required.
    * 
    * @example
-   * xxx
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   id?: string;
   static names(): { [key: string]: string } {

@@ -8,7 +8,7 @@ export class DescTemplateRequest extends $dara.Model {
    * Deprecated. Retained for backward compatibility.
    * 
    * @example
-   * Abandoned, historical reasons for compatibility
+   * 1
    */
   fromType?: number;
   ownerId?: number;

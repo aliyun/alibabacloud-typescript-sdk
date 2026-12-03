@@ -8,15 +8,22 @@ export class CheckDisposableRequest extends $dara.Model {
    * Txxxxm@xxxx.com
    */
   email?: string;
+  /**
+   * @example
+   * 5
+   */
+  timeout?: number;
   static names(): { [key: string]: string } {
     return {
       email: 'Email',
+      timeout: 'Timeout',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       email: 'string',
+      timeout: 'number',
     };
   }
 

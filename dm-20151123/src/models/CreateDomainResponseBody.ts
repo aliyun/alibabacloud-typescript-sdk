@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDomainResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Domain ID
+   * The domain name ID.
    * 
    * @example
    * 158910
@@ -13,7 +13,7 @@ export class CreateDomainResponseBody extends $dara.Model {
   domainId?: string;
   /**
    * @remarks
-   * Request ID
+   * The request ID.
    * 
    * @example
    * B49AD828-25D1-488C-90B7-8853C1944486

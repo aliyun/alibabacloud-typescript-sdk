@@ -8,7 +8,7 @@ export class DedicatedIpChangeWarmupTypeResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 265120FF-FA90-51D8-9C75-9F2498941A9E
    */
   requestId?: string;
   static names(): { [key: string]: string } {

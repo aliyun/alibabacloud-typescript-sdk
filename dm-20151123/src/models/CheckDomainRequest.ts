@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain ID.
+   * The domain name ID.
    * 
    * This parameter is required.
    * 

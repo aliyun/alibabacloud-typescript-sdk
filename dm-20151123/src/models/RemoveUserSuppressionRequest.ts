@@ -8,11 +8,11 @@ export class RemoveUserSuppressionRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the suppressed address. To specify multiple IDs, separate them with commas (,). Call the ListUserSuppression operation to obtain the suppression ID.
+   * The IDs of the invalid addresses.
    * 
-   * You can enter multiple values, separated by a comma ",".
+   * Separate multiple values with commas (,).
    * 
-   * You can call ListUserSuppression to obtain the SuppressionId.
+   * You can call the ListUserSuppression operation to obtain the suppression ID.
    * 
    * @example
    * 59511

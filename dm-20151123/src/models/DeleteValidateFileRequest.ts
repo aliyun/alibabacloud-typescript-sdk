@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteValidateFileRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the file that is returned after the task is submitted.
+   * The file ID returned by the submitted task.
    * 
    * @example
    * xxxx-xxxx-xxxx-xxxx

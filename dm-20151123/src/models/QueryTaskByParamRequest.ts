@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTaskByParamRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword for the query. If you leave this blank, all tasks are returned.
+   * The keyword. Default value: all.
    * 
    * @example
    * mesh-notification-788717
@@ -32,7 +32,7 @@ export class QueryTaskByParamRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The task status. If you leave this blank, tasks in all states are returned.
+   * The status. Default value: all.
    * 
    * @example
    * 0

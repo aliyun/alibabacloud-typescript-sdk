@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListValidateFileResponseBodyFiles extends $dara.Model {
   /**
    * @remarks
-   * The number of addresses with the validation result \\"CatchAll\\".
+   * The number of addresses with the validation result \"CatchAll\".
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListValidateFileResponseBodyFiles extends $dara.Model {
   completeTime?: string;
   /**
    * @remarks
-   * The number of addresses with the validation result \\"DoNotMail\\".
+   * The number of addresses with the validation result \"DoNotMail\".
    * 
    * @example
    * 0
@@ -32,7 +32,7 @@ export class ListValidateFileResponseBodyFiles extends $dara.Model {
    * The file ID.
    * 
    * @example
-   * xxx
+   * 29c8d740-6a15-4e93-b057-f1025a7c9d36
    */
   fileId?: string;
   /**
@@ -45,7 +45,7 @@ export class ListValidateFileResponseBodyFiles extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The number of addresses with the validation result \\"Invalid\\".
+   * The number of addresses with the validation result \"Invalid\".
    * 
    * @example
    * 4
@@ -93,7 +93,7 @@ export class ListValidateFileResponseBodyFiles extends $dara.Model {
   totalNum?: string;
   /**
    * @remarks
-   * The number of addresses with the validation result \\"Unknown\\".
+   * The number of addresses with the validation result \"Unknown\".
    * 
    * @example
    * 0
@@ -109,7 +109,7 @@ export class ListValidateFileResponseBodyFiles extends $dara.Model {
   uploadTime?: string;
   /**
    * @remarks
-   * The number of addresses with the validation result \\"Valid\\".
+   * The number of addresses with the validation result \"Valid\".
    * 
    * @example
    * 5
@@ -197,7 +197,7 @@ export class ListValidateFileResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * xxx
+   * 10A1AD70-E48E-476D-98D9-39BD92193837
    */
   requestId?: string;
   /**

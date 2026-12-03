@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTagResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 10A1AD70-E48E-476D-98D9-39BD92193837
@@ -13,7 +13,7 @@ export class CreateTagResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The tag ID.
+   * The ID of the tag.
    * 
    * @example
    * 91141

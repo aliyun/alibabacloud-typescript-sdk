@@ -5,18 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetUpdateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The configuration set ID.
+   * The ID of the configuration set.
    * 
    * @example
-   * xxx
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   id?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
-   * xxx
+   * 01A17B27-D521-50DB-872A-2C4C786A304E
    */
   requestId?: string;
   static names(): { [key: string]: string } {

@@ -5,37 +5,51 @@ import * as $dara from '@darabonba/typescript';
 export class ConfigSetUpdateShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The description. Maximum length: 50 characters.
+   * The description of the configuration set. The description can be up to 50 characters in length.
    * 
    * @example
-   * XXX
+   * This is a sample configuration set
    */
   description?: string;
   /**
    * @remarks
-   * The configuration set ID. This parameter is required.
+   * The ID of the configuration set. This parameter is required.
    * 
    * @example
-   * XXX
+   * a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
    */
   id?: string;
   /**
    * @remarks
-   * The associated IP pool ID. This parameter is optional.
+   * The ID of the associated IP pool. This parameter is optional.
    * 
    * @example
-   * XXX
+   * 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
    */
   ipPoolId?: string;
+  /**
+   * @remarks
+   * Specifies whether to fall back to the public channel for sending when an issue occurs with the associated dedicated IP pool.
+   * 
+   * - true: Falls back. The system excludes dedicated IPs that are throttled or blacklisted by the destination mailbox provider during each delivery attempt, and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.
+   * - false: Does not fall back. The system uses only the associated dedicated IP pool for sending. If IPs in the pool are throttled or blacklisted, the system continues to use them, which may cause delivery failures or delays, but ensures that the sending IPs are always your dedicated IPs.
+   * 
+   * @example
+   * true
+   */
   isPublicChannelBackoff?: boolean;
   /**
    * @remarks
-   * The configuration name. This parameter is required. Maximum length: 50 characters. The name must be unique.
+   * The name of the configuration set. This parameter is required. The name can be up to 50 characters in length and must be unique.
    * 
    * @example
-   * XXX
+   * demo-config
    */
   name?: string;
+  /**
+   * @remarks
+   * The options for the email address validation feature.
+   */
   validationOptionShrink?: string;
   static names(): { [key: string]: string } {
     return {

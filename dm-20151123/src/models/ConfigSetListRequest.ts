@@ -13,15 +13,15 @@ export class ConfigSetListRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The keyword for searching by name.
+   * The keyword used to search by name.
    * 
    * @example
-   * xxx
+   * demo
    */
   keyword?: string;
   /**
    * @remarks
-   * The page number, starting from 1. Required.
+   * The page number. Pages start from 1. Required.
    * 
    * @example
    * 1

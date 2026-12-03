@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain ID. Call `QueryDomainByParam` to obtain it.
+   * The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class DescDomainRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Specifies whether to perform real-time DNS resolution.
+   * Specifies whether real-time DNS resolution is required.
    * 
    * @example
    * true

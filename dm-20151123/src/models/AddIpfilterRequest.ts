@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddIpfilterRequest extends $dara.Model {
   /**
    * @remarks
-   * IP Address/IP Range/IP Segment
+   * The IP address, IP address range, or CIDR block.
    * 
    * This parameter is required.
    * 
