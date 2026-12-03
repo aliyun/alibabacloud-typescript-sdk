@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDomainViewTopUrlResponseBodyUrlList extends $dara.Model {
+  /**
+   * @remarks
+   * The number of requests.
+   * 
+   * @example
+   * 3390671
+   */
   count?: number;
+  /**
+   * @remarks
+   * The website domain name.
+   * 
+   * @example
+   * www.aliyun.com
+   */
   domain?: string;
+  /**
+   * @remarks
+   * The URL. The value is Base64-encoded.
+   * 
+   * @example
+   * Lw==
+   */
   url?: string;
   static names(): { [key: string]: string } {
     return {
@@ -32,7 +53,18 @@ export class DescribeDomainViewTopUrlResponseBodyUrlList extends $dara.Model {
 }
 
 export class DescribeDomainViewTopUrlResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The list of top URLs by access volume for the website service.
+   */
   urlList?: DescribeDomainViewTopUrlResponseBodyUrlList[];
   static names(): { [key: string]: string } {
     return {

@@ -3,10 +3,22 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteSchedulerRuleRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.
+   * 
+   * @example
+   * default
+   */
   resourceGroupId?: string;
   /**
    * @remarks
+   * The name of the rule to delete.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * testrule
    */
   ruleName?: string;
   static names(): { [key: string]: string } {

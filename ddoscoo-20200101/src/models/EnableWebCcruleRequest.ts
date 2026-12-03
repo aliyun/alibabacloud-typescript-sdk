@@ -5,9 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class EnableWebCCRuleRequest extends $dara.Model {
   /**
    * @remarks
+   * The domain name of the website.
+   * 
+   * > A forwarding rule must be configured for the domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * www.aliyun.com
    */
   domain?: string;
+  /**
+   * @remarks
+   * The ID of the resource group to which the Anti-DDoS instance belongs in Resource Management. If you leave this parameter empty, the instance is added to the default resource group.
+   * 
+   * @example
+   * default
+   */
   resourceGroupId?: string;
   static names(): { [key: string]: string } {
     return {

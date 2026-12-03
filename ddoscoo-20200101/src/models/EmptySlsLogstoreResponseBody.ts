@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class EmptySlsLogstoreResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of this request.
+   * 
+   * @example
+   * CF33B4C3-196E-4015-AADD-5CAD00057B80
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

@@ -3,8 +3,31 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeInstanceStatusResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @example
+   * ddoscoo-cn-6ja1y6p5****
+   */
   instanceId?: string;
+  /**
+   * @remarks
+   * The status of the Anti-DDoS Pro or Anti-DDoS Premium instance. Valid values:
+   * 
+   * - **1**: Normal.
+   * 
+   * @example
+   * 1
+   */
   instanceStatus?: number;
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 112777CC-2AD6-46FC-A263-00B931406FCD
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

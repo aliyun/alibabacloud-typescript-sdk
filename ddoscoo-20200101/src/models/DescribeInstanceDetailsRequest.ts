@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceDetailsRequest extends $dara.Model {
   /**
    * @remarks
+   * The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
+   * 
    * This parameter is required.
    */
   instanceIds?: string[];

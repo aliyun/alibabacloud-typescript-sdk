@@ -3,14 +3,77 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDomainQPSListResponseBodyDomainQPSList extends $dara.Model {
+  /**
+   * @remarks
+   * The QPS of attacks.
+   * 
+   * @example
+   * 1
+   */
   attackQps?: number;
+  /**
+   * @remarks
+   * The number of cache hits.
+   * 
+   * @example
+   * 0
+   */
   cacheHits?: number;
+  /**
+   * @remarks
+   * The index number of the returned data.
+   * 
+   * @example
+   * 0
+   */
   index?: number;
+  /**
+   * @remarks
+   * The peak QPS of attacks.
+   * 
+   * @example
+   * 37
+   */
   maxAttackQps?: number;
+  /**
+   * @remarks
+   * The peak normal QPS.
+   * 
+   * @example
+   * 93
+   */
   maxNormalQps?: number;
+  /**
+   * @remarks
+   * The peak total QPS.
+   * 
+   * @example
+   * 130
+   */
   maxQps?: number;
+  /**
+   * @remarks
+   * The statistical time. The time is in the UNIX timestamp format. Unit: seconds.
+   * 
+   * @example
+   * 1582992000
+   */
   time?: number;
+  /**
+   * @remarks
+   * The total number of requests.
+   * 
+   * @example
+   * 20008
+   */
   totalCount?: number;
+  /**
+   * @remarks
+   * The total QPS.
+   * 
+   * @example
+   * 1
+   */
   totalQps?: number;
   static names(): { [key: string]: string } {
     return {
@@ -50,7 +113,18 @@ export class DescribeDomainQPSListResponseBodyDomainQPSList extends $dara.Model 
 }
 
 export class DescribeDomainQPSListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The QPS statistics for website services.
+   */
   domainQPSList?: DescribeDomainQPSListResponseBodyDomainQPSList[];
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 327F2ABB-104D-437A-AAB5-D633E29A8C51
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

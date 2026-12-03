@@ -3,9 +3,37 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDomainAttackEventsResponseBodyDomainAttackEvents extends $dara.Model {
+  /**
+   * @remarks
+   * The attacked domain name.
+   * 
+   * @example
+   * www.aliyun.com
+   */
   domain?: string;
+  /**
+   * @remarks
+   * The end time of the attack. Specify a UNIX timestamp. Unit: seconds.
+   * 
+   * @example
+   * 1560320160
+   */
   endTime?: number;
+  /**
+   * @remarks
+   * The Peak Attack Throughput in queries per second (QPS).
+   * 
+   * @example
+   * 1000
+   */
   maxQps?: number;
+  /**
+   * @remarks
+   * The start time of the attack. Specify a UNIX timestamp. Unit: seconds.
+   * 
+   * @example
+   * 1560312900
+   */
   startTime?: number;
   static names(): { [key: string]: string } {
     return {
@@ -35,8 +63,26 @@ export class DescribeDomainAttackEventsResponseBodyDomainAttackEvents extends $d
 }
 
 export class DescribeDomainAttackEventsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The information about DDoS attack events against website services.
+   */
   domainAttackEvents?: DescribeDomainAttackEventsResponseBodyDomainAttackEvents[];
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The total number of attack events.
+   * 
+   * @example
+   * 1
+   */
   totalCount?: number;
   static names(): { [key: string]: string } {
     return {

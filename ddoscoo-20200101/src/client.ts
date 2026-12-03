@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,11 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "ddoscoo";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'ap-southeast-1': "ddoscoo.ap-southeast-1.aliyuncs.com",
-      'cn-hangzhou': "ddoscoo.cn-hangzhou.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("ddoscoo", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -34,6 +34,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * ### QPS limits
+   * The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+   * 
    * @param request - AddAutoCcBlacklistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns AddAutoCcBlacklistResponse
@@ -71,6 +77,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * ### QPS limits
+   * The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+   * 
    * @param request - AddAutoCcBlacklistRequest
    * @returns AddAutoCcBlacklistResponse
    */
@@ -80,6 +92,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+   * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) operation to clear the whitelist.
+   * ### QPS limit
+   * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * 
    * @param request - AddAutoCcWhitelistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns AddAutoCcWhitelistResponse
@@ -117,6 +137,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+   * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) operation to clear the whitelist.
+   * ### QPS limit
+   * The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * 
    * @param request - AddAutoCcWhitelistRequest
    * @returns AddAutoCcWhitelistResponse
    */
@@ -126,7 +154,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定证书
+   * Associates an SSL certificate with a forwarding rule of a website service.
    * 
    * @param request - AssociateWebCertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -181,7 +209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定证书
+   * Associates an SSL certificate with a forwarding rule of a website service.
    * 
    * @param request - AssociateWebCertRequest
    * @returns AssociateWebCertResponse
@@ -192,7 +220,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定场景策略生效对象
+   * Adds protected objects to a scenario-specific policy.
    * 
    * @param request - AttachSceneDefenseObjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -231,7 +259,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定场景策略生效对象
+   * Adds protected objects to a scenario-specific policy.
    * 
    * @param request - AttachSceneDefenseObjectRequest
    * @returns AttachSceneDefenseObjectResponse
@@ -242,7 +270,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置安全概要属性
+   * Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - ConfigDomainSecurityProfileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -281,7 +309,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置安全概要属性
+   * Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - ConfigDomainSecurityProfileRequest
    * @returns ConfigDomainSecurityProfileResponse
@@ -292,7 +320,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置全局模板规则
+   * Configures the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - ConfigL7GlobalRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -327,7 +355,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置全局模板规则
+   * Configures the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - ConfigL7GlobalRuleRequest
    * @returns ConfigL7GlobalRuleResponse
@@ -338,7 +366,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置域名接入回源策略
+   * Configures back-to-origin policies for website forwarding rules that have been created.
+   * 
+   * @remarks
+   * If a website that is added to Anti-DDoS Pro and Anti-DDoS Premium has multiple origin servers in the website configuration, you can modify the load balancing algorithm by configuring back-to-origin policies. The default algorithm is IP Hash. You can change it to polling or Least Time. For more information, see the description of the **Policy** request parameter.
    * 
    * @param request - ConfigL7RsPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -381,7 +412,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置域名接入回源策略
+   * Configures back-to-origin policies for website forwarding rules that have been created.
+   * 
+   * @remarks
+   * If a website that is added to Anti-DDoS Pro and Anti-DDoS Premium has multiple origin servers in the website configuration, you can modify the load balancing algorithm by configuring back-to-origin policies. The default algorithm is IP Hash. You can change it to polling or Least Time. For more information, see the description of the **Policy** request parameter.
    * 
    * @param request - ConfigL7RsPolicyRequest
    * @returns ConfigL7RsPolicyResponse
@@ -392,7 +426,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置长连接
+   * Configures the back-to-origin keep-alive settings for a domain name.
    * 
    * @param request - ConfigL7UsKeepaliveRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -431,7 +465,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置长连接
+   * Configures the back-to-origin keep-alive settings for a domain name.
    * 
    * @param request - ConfigL7UsKeepaliveRequest
    * @returns ConfigL7UsKeepaliveResponse
@@ -488,7 +522,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入备注
+   * Adds remarks to port forwarding rules.
    * 
    * @param request - ConfigLayer4RemarkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -519,7 +553,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入备注
+   * Adds remarks to port forwarding rules.
    * 
    * @param request - ConfigLayer4RemarkRequest
    * @returns ConfigLayer4RemarkResponse
@@ -530,7 +564,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入回源主备模式
+   * Modifies the back-to-origin mode of a port forwarding rule (enables or disables origin redundancy).
    * 
    * @param request - ConfigLayer4RuleBakModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -565,7 +599,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入回源主备模式
+   * Modifies the back-to-origin mode of a port forwarding rule (enables or disables origin redundancy).
    * 
    * @param request - ConfigLayer4RuleBakModeRequest
    * @returns ConfigLayer4RuleBakModeResponse
@@ -576,7 +610,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入策略
+   * Sets the primary and secondary origin server IP addresses for port forwarding rules.
    * 
    * @param request - ConfigLayer4RulePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -607,7 +641,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置端口接入策略
+   * Sets the primary and secondary origin server IP addresses for port forwarding rules.
    * 
    * @param request - ConfigLayer4RulePolicyRequest
    * @returns ConfigLayer4RulePolicyResponse
@@ -618,7 +652,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置区域封禁
+   * Configures location blacklist settings for an Anti-DDoS Pro or Anti-DDoS Premium instance area.
    * 
    * @param request - ConfigNetworkRegionBlockRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -653,7 +687,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置区域封禁
+   * Configures location blacklist settings for an Anti-DDoS Pro or Anti-DDoS Premium instance area.
    * 
    * @param request - ConfigNetworkRegionBlockRequest
    * @returns ConfigNetworkRegionBlockResponse
@@ -664,7 +698,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置端口接入规则
+   * Modifies the IP addresses of the origin server.
    * 
    * @param request - ConfigNetworkRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -695,7 +729,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置端口接入规则
+   * Modifies the IP addresses of the origin server.
    * 
    * @param request - ConfigNetworkRulesRequest
    * @returns ConfigNetworkRulesResponse
@@ -706,7 +740,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置UDP反射
+   * Adds a UDP reflection attack attack prevention protection policy to filter specified reflection source ports.
+   * 
+   * @remarks
+   * This operation adds a UDP reflection attack attack prevention protection policy for an Anti-DDoS Pro or Anti-DDoS Premium instance to filter specified reflection source ports.
+   * ### QPS limit
+   * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation as needed.
    * 
    * @param request - ConfigUdpReflectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -745,7 +784,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置UDP反射
+   * Adds a UDP reflection attack attack prevention protection policy to filter specified reflection source ports.
+   * 
+   * @remarks
+   * This operation adds a UDP reflection attack attack prevention protection policy for an Anti-DDoS Pro or Anti-DDoS Premium instance to filter specified reflection source ports.
+   * ### QPS limit
+   * You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation as needed.
    * 
    * @param request - ConfigUdpReflectRequest
    * @returns ConfigUdpReflectResponse
@@ -756,7 +800,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置新版基于匹配条件的cc规则
+   * Creates or modifies a custom rule for Frequency Control (CC protection) of website services.
    * 
    * @param request - ConfigWebCCRuleV2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -795,7 +839,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 配置新版基于匹配条件的cc规则
+   * Creates or modifies a custom rule for Frequency Control (CC protection) of website services.
    * 
    * @param request - ConfigWebCCRuleV2Request
    * @returns ConfigWebCCRuleV2Response
@@ -806,7 +850,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置WEB CC防护模板
+   * Sets the defense mode for frequency control (HTTP flood mitigation) of a website service.
    * 
    * @param request - ConfigWebCCTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -845,7 +889,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置WEB CC防护模板
+   * Sets the defense mode for frequency control (HTTP flood mitigation) of a website service.
    * 
    * @param request - ConfigWebCCTemplateRequest
    * @returns ConfigWebCCTemplateResponse
@@ -856,7 +900,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置防护黑白名单
+   * Configures IP address blacklists and whitelists for website services.
    * 
    * @param request - ConfigWebIpSetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -899,7 +943,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置防护黑白名单
+   * Configures IP address blacklists and whitelists for website services.
    * 
    * @param request - ConfigWebIpSetRequest
    * @returns ConfigWebIpSetResponse
@@ -910,6 +954,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an asynchronous export task to export website forwarding rules, port forwarding rules, session persistence and health check configurations, DDoS mitigation policies, or IP blacklists and whitelists.
+   * 
    * @param request - CreateAsyncTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateAsyncTaskResponse
@@ -947,6 +993,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an asynchronous export task to export website forwarding rules, port forwarding rules, session persistence and health check configurations, DDoS mitigation policies, or IP blacklists and whitelists.
+   * 
    * @param request - CreateAsyncTaskRequest
    * @returns CreateAsyncTaskResponse
    */
@@ -956,7 +1004,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 域名资源
+   * Creates a forwarding rule for a website.
    * 
    * @param request - CreateDomainResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1007,7 +1055,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 域名资源
+   * Creates a forwarding rule for a website.
    * 
    * @param request - CreateDomainResourceRequest
    * @returns CreateDomainResourceResponse
@@ -1018,7 +1066,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建全局端口防护规则
+   * Creates port forwarding rules.
    * 
    * @param request - CreateNetworkRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1053,7 +1101,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建全局端口防护规则
+   * Creates port forwarding rules.
    * 
    * @param request - CreateNetworkRulesRequest
    * @returns CreateNetworkRulesResponse
@@ -1064,7 +1112,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terraform创建端口
+   * Creates a port forwarding rule.
+   * 
+   * @remarks
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - CreatePortRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1119,7 +1170,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terraform创建端口
+   * Creates a port forwarding rule.
+   * 
+   * @remarks
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - CreatePortRequest
    * @returns CreatePortResponse
@@ -1130,6 +1184,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a scenario-specific policy.
+   * 
    * @param request - CreateSceneDefensePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateSceneDefensePolicyResponse
@@ -1171,6 +1227,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a scenario-specific policy.
+   * 
    * @param request - CreateSceneDefensePolicyRequest
    * @returns CreateSceneDefensePolicyResponse
    */
@@ -1180,6 +1238,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a scheduling rule for Sec-Traffic Manager.
+   * 
    * @param request - CreateSchedulerRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateSchedulerRuleResponse
@@ -1225,6 +1285,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a scheduling rule for Sec-Traffic Manager.
+   * 
    * @param request - CreateSchedulerRuleRequest
    * @returns CreateSchedulerRuleResponse
    */
@@ -1234,7 +1296,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建资源标签
+   * Adds tags to multiple Anti-DDoS Proxy instances at a time.
+   * 
+   * @remarks
+   * You can call the CreateTagResources operation to add tags to multiple Anti-DDoS Proxy instances at a time.
+   * ### [](#qps-)Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - CreateTagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1281,7 +1348,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建资源标签
+   * Adds tags to multiple Anti-DDoS Proxy instances at a time.
+   * 
+   * @remarks
+   * You can call the CreateTagResources operation to add tags to multiple Anti-DDoS Proxy instances at a time.
+   * ### [](#qps-)Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - CreateTagResourcesRequest
    * @returns CreateTagResourcesResponse
@@ -1292,6 +1364,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a custom rule for website HTTP flood protection (CC protection).
+   * 
    * @deprecated OpenAPI CreateWebCCRule is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - CreateWebCCRuleRequest
@@ -1355,6 +1429,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a custom rule for website HTTP flood protection (CC protection).
+   * 
    * @deprecated OpenAPI CreateWebCCRule is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - CreateWebCCRuleRequest
@@ -1367,6 +1443,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a forwarding rule for website services.
+   * 
    * @param request - CreateWebRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateWebRuleResponse
@@ -1420,6 +1498,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a forwarding rule for website services.
+   * 
    * @param request - CreateWebRuleRequest
    * @returns CreateWebRuleResponse
    */
@@ -1429,6 +1509,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an asynchronous export task.
+   * 
    * @param request - DeleteAsyncTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteAsyncTaskResponse
@@ -1462,6 +1544,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an asynchronous export task.
+   * 
    * @param request - DeleteAsyncTaskRequest
    * @returns DeleteAsyncTaskResponse
    */
@@ -1471,6 +1555,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DeleteAutoCcBlacklistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteAutoCcBlacklistResponse
@@ -1508,6 +1594,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DeleteAutoCcBlacklistRequest
    * @returns DeleteAutoCcBlacklistResponse
    */
@@ -1517,6 +1605,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DeleteAutoCcWhitelistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteAutoCcWhitelistResponse
@@ -1550,6 +1640,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DeleteAutoCcWhitelistRequest
    * @returns DeleteAutoCcWhitelistResponse
    */
@@ -1559,7 +1651,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除域名资源
+   * Deletes the specified website business forwarding rule.
    * 
    * @param request - DeleteDomainResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1590,7 +1682,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除域名资源
+   * Deletes the specified website business forwarding rule.
    * 
    * @param request - DeleteDomainResourceRequest
    * @returns DeleteDomainResourceResponse
@@ -1601,7 +1693,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除端口转发规则
+   * Deletes a port forwarding rule. You can delete only one port forwarding rule at a time.
    * 
    * @param request - DeleteNetworkRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1632,7 +1724,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除端口转发规则
+   * Deletes a port forwarding rule. You can delete only one port forwarding rule at a time.
    * 
    * @param request - DeleteNetworkRuleRequest
    * @returns DeleteNetworkRuleResponse
@@ -1643,6 +1735,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes the specified port forwarding rule.
+   * 
+   * @remarks
+   * After you delete a port forwarding rule, the Anti-DDoS Pro or Anti-DDoS Premium instance no longer forwards service traffic on the Layer 4 port. Before you delete a specific port forwarding rule, make sure that the service traffic destined for the Layer 4 port is redirected to the origin server. This can prevent negative impacts on your services.
+   * > You can call this operation by using Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+   * 
    * @param request - DeletePortRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeletePortResponse
@@ -1688,6 +1786,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes the specified port forwarding rule.
+   * 
+   * @remarks
+   * After you delete a port forwarding rule, the Anti-DDoS Pro or Anti-DDoS Premium instance no longer forwards service traffic on the Layer 4 port. Before you delete a specific port forwarding rule, make sure that the service traffic destined for the Layer 4 port is redirected to the origin server. This can prevent negative impacts on your services.
+   * > You can call this operation by using Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+   * 
    * @param request - DeletePortRequest
    * @returns DeletePortResponse
    */
@@ -1697,6 +1801,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a scenario-specific policy.
+   * 
    * @param request - DeleteSceneDefensePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteSceneDefensePolicyResponse
@@ -1726,6 +1832,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a scenario-specific policy.
+   * 
    * @param request - DeleteSceneDefensePolicyRequest
    * @returns DeleteSceneDefensePolicyResponse
    */
@@ -1735,6 +1843,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a Sec-Traffic Manager scheduling rule.
+   * 
    * @param request - DeleteSchedulerRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteSchedulerRuleResponse
@@ -1768,6 +1878,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a Sec-Traffic Manager scheduling rule.
+   * 
    * @param request - DeleteSchedulerRuleRequest
    * @returns DeleteSchedulerRuleResponse
    */
@@ -1777,6 +1889,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Removes tags from an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * 
+   * @remarks
+   * This API operation removes tags from an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * > Only Anti-DDoS Proxy (Chinese Mainland) supports the tag feature.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Plan your calls accordingly.
+   * 
    * @param request - DeleteTagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteTagResourcesResponse
@@ -1826,6 +1946,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Removes tags from an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * 
+   * @remarks
+   * This API operation removes tags from an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * > Only Anti-DDoS Proxy (Chinese Mainland) supports the tag feature.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Plan your calls accordingly.
+   * 
    * @param request - DeleteTagResourcesRequest
    * @returns DeleteTagResourcesResponse
    */
@@ -1835,6 +1963,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a custom frequency control rule of a website.
+   * 
    * @deprecated OpenAPI DeleteWebCCRule is deprecated, please use ddoscoo::2020-01-01::DeleteWebCCRuleV2 instead.
    * 
    * @param request - DeleteWebCCRuleRequest
@@ -1874,6 +2004,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a custom frequency control rule of a website.
+   * 
    * @deprecated OpenAPI DeleteWebCCRule is deprecated, please use ddoscoo::2020-01-01::DeleteWebCCRuleV2 instead.
    * 
    * @param request - DeleteWebCCRuleRequest
@@ -1886,7 +2018,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除新版cc规则
+   * Deletes custom Frequency Control (CC protection) rules for website services.
    * 
    * @param request - DeleteWebCCRuleV2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1925,7 +2057,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除新版cc规则
+   * Deletes custom Frequency Control (CC protection) rules for website services.
    * 
    * @param request - DeleteWebCCRuleV2Request
    * @returns DeleteWebCCRuleV2Response
@@ -1936,7 +2068,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除缓存规则
+   * Deletes custom rules for the static page caching feature of websites.
+   * 
+   * @remarks
+   * This operation deletes custom rules for the static page caching feature of websites in batches.
+   * ### QPS limit
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
    * 
    * @param request - DeleteWebCacheCustomRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1975,7 +2112,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除缓存规则
+   * Deletes custom rules for the static page caching feature of websites.
+   * 
+   * @remarks
+   * This operation deletes custom rules for the static page caching feature of websites in batches.
+   * ### QPS limit
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
    * 
    * @param request - DeleteWebCacheCustomRuleRequest
    * @returns DeleteWebCacheCustomRuleResponse
@@ -1986,7 +2128,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除精准域名规则
+   * Deletes accurate access control rules for website services.
    * 
    * @param request - DeleteWebPreciseAccessRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2025,7 +2167,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除精准域名规则
+   * Deletes accurate access control rules for website services.
    * 
    * @param request - DeleteWebPreciseAccessRuleRequest
    * @returns DeleteWebPreciseAccessRuleResponse
@@ -2036,6 +2178,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a forwarding rule of a website.
+   * 
    * @param request - DeleteWebRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteWebRuleResponse
@@ -2069,6 +2213,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a forwarding rule of a website.
+   * 
    * @param request - DeleteWebRuleRequest
    * @returns DeleteWebRuleResponse
    */
@@ -2078,6 +2224,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries detailed information about asynchronous export tasks, including task ID, start and end times, status, parameters, results, and more.
+   * 
+   * @remarks
+   * This operation queries detailed information about asynchronous export tasks, including task ID, start and end times, status, parameters, results, and more.
+   * ### QPS limits
+   * The single-user QPS limit for this operation is 10 queries per second (QPS). API calls that exceed this limit will be throttled, which may affect your business. You should call this operation at a reasonable rate.
+   * 
    * @param request - DescribeAsyncTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAsyncTasksResponse
@@ -2115,6 +2268,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries detailed information about asynchronous export tasks, including task ID, start and end times, status, parameters, results, and more.
+   * 
+   * @remarks
+   * This operation queries detailed information about asynchronous export tasks, including task ID, start and end times, status, parameters, results, and more.
+   * ### QPS limits
+   * The single-user QPS limit for this operation is 10 queries per second (QPS). API calls that exceed this limit will be throttled, which may affect your business. You should call this operation at a reasonable rate.
+   * 
    * @param request - DescribeAsyncTasksRequest
    * @returns DescribeAsyncTasksResponse
    */
@@ -2124,6 +2284,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak QPS of DDoS attacks within a specified time period.
+   * 
    * @param request - DescribeAttackAnalysisMaxQpsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAttackAnalysisMaxQpsResponse
@@ -2161,6 +2323,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak QPS of DDoS attacks within a specified time period.
+   * 
    * @param request - DescribeAttackAnalysisMaxQpsRequest
    * @returns DescribeAttackAnalysisMaxQpsResponse
    */
@@ -2170,6 +2334,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DescribeAutoCcBlacklistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAutoCcBlacklistResponse
@@ -2215,6 +2381,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DescribeAutoCcBlacklistRequest
    * @returns DescribeAutoCcBlacklistResponse
    */
@@ -2224,6 +2392,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the numbers of IP addresses in the IP address whitelist and IP address blacklist of an Anti-DDoS Proxy instance.
+   * 
    * @param request - DescribeAutoCcListCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAutoCcListCountResponse
@@ -2257,6 +2427,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the numbers of IP addresses in the IP address whitelist and IP address blacklist of an Anti-DDoS Proxy instance.
+   * 
    * @param request - DescribeAutoCcListCountRequest
    * @returns DescribeAutoCcListCountResponse
    */
@@ -2266,6 +2438,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries IP addresses in the IP address whitelist of an Anti-DDoS Proxy instance.
+   * 
    * @param request - DescribeAutoCcWhitelistRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAutoCcWhitelistResponse
@@ -2307,6 +2481,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries IP addresses in the IP address whitelist of an Anti-DDoS Proxy instance.
+   * 
    * @param request - DescribeAutoCcWhitelistRequest
    * @returns DescribeAutoCcWhitelistResponse
    */
@@ -2316,6 +2492,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the back-to-origin CIDR blocks of Anti-DDoS Proxy.
+   * 
    * @param request - DescribeBackSourceCidrRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeBackSourceCidrResponse
@@ -2353,6 +2531,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the back-to-origin CIDR blocks of Anti-DDoS Proxy.
+   * 
    * @param request - DescribeBackSourceCidrRequest
    * @returns DescribeBackSourceCidrResponse
    */
@@ -2362,6 +2542,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DescribeBlackholeStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeBlackholeStatusResponse
@@ -2391,6 +2573,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
    * @param request - DescribeBlackholeStatusRequest
    * @returns DescribeBlackholeStatusResponse
    */
@@ -2400,6 +2584,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+   * 
+   * @remarks
+   * Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.
+   * ### QPS limit
+   * The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
    * @param request - DescribeBlockStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeBlockStatusResponse
@@ -2433,6 +2625,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+   * 
+   * @remarks
+   * Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.
+   * ### QPS limit
+   * The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
    * @param request - DescribeBlockStatusRequest
    * @returns DescribeBlockStatusResponse
    */
@@ -2442,6 +2642,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the CDN interaction rule configurations for a specified domain name.
+   * 
    * @param request - DescribeCdnLinkageRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCdnLinkageRulesResponse
@@ -2483,6 +2685,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the CDN interaction rule configurations for a specified domain name.
+   * 
    * @param request - DescribeCdnLinkageRulesRequest
    * @returns DescribeCdnLinkageRulesResponse
    */
@@ -2492,6 +2696,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all certificates that are available for a domain name. This operation does not query the certificate that is currently in use.
+   * 
+   * @remarks
+   * You can call this operation to query all certificates that are available for a domain name protected by an Anti-DDoS instance. A domain name can be associated with multiple certificates. For example, a query for a specific domain name can return both a certificate for that specific domain name and a wildcard certificate.
+   * > To query the certificate that is currently used by a domain name, call the [DescribeWebRules](https://help.aliyun.com/document_detail/473610.html) operation to obtain the CertName and CertRegion values. Then, call the [ListUserCertificateOrder](https://help.aliyun.com/document_detail/411733.html) operation of Certificate Management Service. Use the returned CertName value to query the corresponding certificate ID and other details.
+   * 
    * @param request - DescribeCertsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCertsResponse
@@ -2525,6 +2735,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all certificates that are available for a domain name. This operation does not query the certificate that is currently in use.
+   * 
+   * @remarks
+   * You can call this operation to query all certificates that are available for a domain name protected by an Anti-DDoS instance. A domain name can be associated with multiple certificates. For example, a query for a specific domain name can return both a certificate for that specific domain name and a wildcard certificate.
+   * > To query the certificate that is currently used by a domain name, call the [DescribeWebRules](https://help.aliyun.com/document_detail/473610.html) operation to obtain the CertName and CertRegion values. Then, call the [ListUserCertificateOrder](https://help.aliyun.com/document_detail/411733.html) operation of Certificate Management Service. Use the returned CertName value to query the corresponding certificate ID and other details.
+   * 
    * @param request - DescribeCertsRequest
    * @returns DescribeCertsResponse
    */
@@ -2534,6 +2750,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the CNAME reuse information for website services.
+   * 
+   * @remarks
+   * This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.
+   * 
    * @param request - DescribeCnameReusesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCnameReusesResponse
@@ -2567,6 +2788,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the CNAME reuse information for website services.
+   * 
+   * @remarks
+   * This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.
+   * 
    * @param request - DescribeCnameReusesRequest
    * @returns DescribeCnameReusesResponse
    */
@@ -2576,7 +2802,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询DDoS事件
+   * Queries attack events on Anti-DDoS Pro or Anti-DDoS Premium instances.
    * 
    * @param request - DescribeDDoSEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2627,7 +2853,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询DDoS事件
+   * Queries attack events on Anti-DDoS Pro or Anti-DDoS Premium instances.
    * 
    * @param request - DescribeDDoSEventsRequest
    * @returns DescribeDDoSEventsResponse
@@ -2638,6 +2864,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of DDoS attack events.
+   * 
+   * @remarks
+   * This operation is used to query the list of DDoS attack events within a specified time range by using paging. DDoS attack events contain the following information: attack start time and end time, attack type, attacked object, and peak attack traffic (peak bandwidth or peak packet forwarding rate).
+   * ### Rate limit
+   * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+   * 
    * @param request - DescribeDDosAllEventListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosAllEventListResponse
@@ -2687,6 +2920,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list of DDoS attack events.
+   * 
+   * @remarks
+   * This operation is used to query the list of DDoS attack events within a specified time range by using paging. DDoS attack events contain the following information: attack start time and end time, attack type, attacked object, and peak attack traffic (peak bandwidth or peak packet forwarding rate).
+   * ### Rate limit
+   * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+   * 
    * @param request - DescribeDDosAllEventListRequest
    * @returns DescribeDDosAllEventListResponse
    */
@@ -2696,6 +2936,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the source region details of a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventAreaRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosEventAreaResponse
@@ -2737,6 +2982,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the source region details of a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventAreaRequest
    * @returns DescribeDDosEventAreaResponse
    */
@@ -2746,6 +2996,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the attack type details of a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventAttackTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosEventAttackTypeResponse
@@ -2783,6 +3038,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the attack type details of a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventAttackTypeRequest
    * @returns DescribeDDosEventAttackTypeResponse
    */
@@ -2792,6 +3052,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Internet service provider (ISP) information of attack sources for a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventIspRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosEventIspResponse
@@ -2833,6 +3098,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Internet service provider (ISP) information of attack sources for a volumetric attack.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventIspRequest
    * @returns DescribeDDosEventIspResponse
    */
@@ -2842,6 +3112,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).
+   * 
    * @param request - DescribeDDosEventMaxRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosEventMaxResponse
@@ -2879,6 +3151,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).
+   * 
    * @param request - DescribeDDosEventMaxRequest
    * @returns DescribeDDosEventMaxResponse
    */
@@ -2888,6 +3162,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of attack source IP addresses for a specific volumetric attack event.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventSrcIpRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDDosEventSrcIpResponse
@@ -2929,6 +3208,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of attack source IP addresses for a specific volumetric attack event.
+   * 
+   * @remarks
+   * > This operation is applicable only to querying data of volumetric attacks. It is not applicable to querying data of web resource exhaustion or connection flood attacks.
+   * 
    * @param request - DescribeDDosEventSrcIpRequest
    * @returns DescribeDDosEventSrcIpResponse
    */
@@ -2938,6 +3222,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+   * 
+   * @remarks
+   * This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.
+   * >Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+   * ### Rate limit
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
+   * 
    * @param request - DescribeDefenseCountStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDefenseCountStatisticsResponse
@@ -2967,6 +3259,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+   * 
+   * @remarks
+   * This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.
+   * >Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
+   * ### Rate limit
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
+   * 
    * @param request - DescribeDefenseCountStatisticsRequest
    * @returns DescribeDefenseCountStatisticsResponse
    */
@@ -2976,6 +3276,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the advanced mitigation logs of Anti-DDoS Premium.
+   * 
+   * @remarks
+   * > This API operation is available only for the Anti-DDoS Premium service.
+   * 
    * @param request - DescribeDefenseRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDefenseRecordsResponse
@@ -3025,6 +3330,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the advanced mitigation logs of Anti-DDoS Premium.
+   * 
+   * @remarks
+   * > This API operation is available only for the Anti-DDoS Premium service.
+   * 
    * @param request - DescribeDefenseRecordsRequest
    * @returns DescribeDefenseRecordsResponse
    */
@@ -3034,7 +3344,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询目的端口事件
+   * Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.
    * 
    * @param request - DescribeDestinationPortEventRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3081,7 +3391,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询目的端口事件
+   * Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.
    * 
    * @param request - DescribeDestinationPortEventRequest
    * @returns DescribeDestinationPortEventResponse
@@ -3092,6 +3402,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries attack events against website services.
+   * 
    * @param request - DescribeDomainAttackEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainAttackEventsResponse
@@ -3141,6 +3453,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries attack events against website services.
+   * 
    * @param request - DescribeDomainAttackEventsRequest
    * @returns DescribeDomainAttackEventsResponse
    */
@@ -3150,7 +3464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名业务带宽流量
+   * Queries the bandwidth and traffic of a website.
    * 
    * @param request - DescribeDomainBpsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3197,7 +3511,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名业务带宽流量
+   * Queries the bandwidth and traffic of a website.
    * 
    * @param request - DescribeDomainBpsRequest
    * @returns DescribeDomainBpsResponse
@@ -3208,6 +3522,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the enabling status of the HTTP flood protection feature for specified domain names.
+   * 
    * @param request - DescribeDomainCcProtectSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainCcProtectSwitchResponse
@@ -3241,6 +3557,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the enabling status of the HTTP flood protection feature for specified domain names.
+   * 
    * @param request - DescribeDomainCcProtectSwitchRequest
    * @returns DescribeDomainCcProtectSwitchResponse
    */
@@ -3250,7 +3568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询HTTP2指纹
+   * Queries the HTTP/2.0 fingerprint information of a website.
    * 
    * @param request - DescribeDomainH2FingerprintRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3297,7 +3615,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询HTTP2指纹
+   * Queries the HTTP/2.0 fingerprint information of a website.
    * 
    * @param request - DescribeDomainH2FingerprintRequest
    * @returns DescribeDomainH2FingerprintResponse
@@ -3308,6 +3626,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the attack overview of a website, such as the peak HTTP and HTTPS traffic.
+   * 
    * @param request - DescribeDomainOverviewRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainOverviewResponse
@@ -3349,6 +3669,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the attack overview of a website, such as the peak HTTP and HTTPS traffic.
+   * 
    * @param request - DescribeDomainOverviewRequest
    * @returns DescribeDomainOverviewResponse
    */
@@ -3358,6 +3680,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the QPS statistics for website services.
+   * 
    * @param request - DescribeDomainQPSListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainQPSListResponse
@@ -3403,6 +3727,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the QPS statistics for website services.
+   * 
    * @param request - DescribeDomainQPSListRequest
    * @returns DescribeDomainQPSListResponse
    */
@@ -3412,6 +3738,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configurations of forwarding rules for website services.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+   * ### QPS limit
+   * The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+   * 
    * @param request - DescribeDomainResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainResourceResponse
@@ -3457,6 +3791,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configurations of forwarding rules for website services.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+   * ### QPS limit
+   * The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+   * 
    * @param request - DescribeDomainResourceRequest
    * @returns DescribeDomainResourceResponse
    */
@@ -3508,7 +3850,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询各类响应状态码统计信息
+   * Queries the statistics on HTTP status codes of a website within a specified period.
    * 
    * @param request - DescribeDomainStatusCodeCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3551,7 +3893,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询各类响应状态码统计信息
+   * Queries the statistics on HTTP status codes of a website within a specified period.
    * 
    * @param request - DescribeDomainStatusCodeCountRequest
    * @returns DescribeDomainStatusCodeCountResponse
@@ -3562,7 +3904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务的响应状态码统计信息
+   * Queries the response status code statistics information for website services.
    * 
    * @param request - DescribeDomainStatusCodeListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3613,7 +3955,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务的响应状态码统计信息
+   * Queries the response status code statistics information for website services.
    * 
    * @param request - DescribeDomainStatusCodeListRequest
    * @returns DescribeDomainStatusCodeListResponse
@@ -3624,6 +3966,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak queries per second (QPS) data of website services within a specified time period, including attack QPS and total QPS.
+   * 
    * @param request - DescribeDomainTopAttackListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainTopAttackListResponse
@@ -3665,6 +4009,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak queries per second (QPS) data of website services within a specified time period, including attack QPS and total QPS.
+   * 
    * @param request - DescribeDomainTopAttackListRequest
    * @returns DescribeDomainTopAttackListResponse
    */
@@ -3674,7 +4020,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名 top fingerprint
+   * Queries the top N client fingerprints for websites.
    * 
    * @param request - DescribeDomainTopFingerprintRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3729,7 +4075,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名 top fingerprint
+   * Queries the top N client fingerprints for websites.
    * 
    * @param request - DescribeDomainTopFingerprintRequest
    * @returns DescribeDomainTopFingerprintResponse
@@ -3740,7 +4086,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名 top HttpMethod
+   * Queries the top N HTTP methods for websites.
    * 
    * @param request - DescribeDomainTopHttpMethodRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3791,7 +4137,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名 top HttpMethod
+   * Queries the top N HTTP methods for websites.
    * 
    * @param request - DescribeDomainTopHttpMethodRequest
    * @returns DescribeDomainTopHttpMethodResponse
@@ -3802,7 +4148,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名top referer
+   * Queries the top N referers for a website.
    * 
    * @param request - DescribeDomainTopRefererRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3853,7 +4199,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名top referer
+   * Queries the top N referers for a website.
    * 
    * @param request - DescribeDomainTopRefererRequest
    * @returns DescribeDomainTopRefererResponse
@@ -3864,7 +4210,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询top user agent
+   * Queries the top user agents for a website.
    * 
    * @param request - DescribeDomainTopUserAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3915,7 +4261,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询top user agent
+   * Queries the top user agents for a website.
    * 
    * @param request - DescribeDomainTopUserAgentRequest
    * @returns DescribeDomainTopUserAgentResponse
@@ -3926,6 +4272,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request source countries for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewSourceCountriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainViewSourceCountriesResponse
@@ -3967,6 +4315,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request source countries for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewSourceCountriesRequest
    * @returns DescribeDomainViewSourceCountriesResponse
    */
@@ -3976,6 +4326,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request sources by province in China for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewSourceProvincesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainViewSourceProvincesResponse
@@ -4017,6 +4369,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request sources by province in China for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewSourceProvincesRequest
    * @returns DescribeDomainViewSourceProvincesResponse
    */
@@ -4026,6 +4380,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the top N URLs that require the longest time to respond to requests within a specified period of time.
+   * 
    * @param request - DescribeDomainViewTopCostTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainViewTopCostTimeResponse
@@ -4071,6 +4427,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the top N URLs that require the longest time to respond to requests within a specified period of time.
+   * 
    * @param request - DescribeDomainViewTopCostTimeRequest
    * @returns DescribeDomainViewTopCostTimeResponse
    */
@@ -4080,6 +4438,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the top N most visited URLs for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewTopUrlRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainViewTopUrlResponse
@@ -4129,6 +4489,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the top N most visited URLs for website services within a specified time period.
+   * 
    * @param request - DescribeDomainViewTopUrlRequest
    * @returns DescribeDomainViewTopUrlResponse
    */
@@ -4138,6 +4500,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the domain names for which website service forwarding rules are configured.
+   * 
    * @param request - DescribeDomainsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDomainsResponse
@@ -4171,6 +4535,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the domain names for which website service forwarding rules are configured.
+   * 
    * @param request - DescribeDomainsRequest
    * @returns DescribeDomainsResponse
    */
@@ -4180,6 +4546,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the available burstable protection bandwidth specifications for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland) service.
+   * 
    * @param request - DescribeElasticBandwidthSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeElasticBandwidthSpecResponse
@@ -4209,6 +4580,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the available burstable protection bandwidth specifications for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland) service.
+   * 
    * @param request - DescribeElasticBandwidthSpecRequest
    * @returns DescribeElasticBandwidthSpecResponse
    */
@@ -4218,7 +4594,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 高防弹性qps曲线图
+   * Retrieves the elastic QPS time-series data for an Anti-DDoS instance.
    * 
    * @param request - DescribeElasticQpsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4265,7 +4641,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 高防弹性qps曲线图
+   * Retrieves the elastic QPS time-series data for an Anti-DDoS instance.
    * 
    * @param request - DescribeElasticQpsRequest
    * @returns DescribeElasticQpsResponse
@@ -4276,7 +4652,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询qps日95流量图
+   * Queries the burstable QPS details of an Anti-DDoS Proxy instance.
    * 
    * @param request - DescribeElasticQpsRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4315,7 +4691,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询qps日95流量图
+   * Queries the burstable QPS details of an Anti-DDoS Proxy instance.
    * 
    * @param request - DescribeElasticQpsRecordRequest
    * @returns DescribeElasticQpsRecordResponse
@@ -4326,7 +4702,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取header
+   * Queries the custom headers of a domain name.
    * 
    * @param request - DescribeHeadersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4361,7 +4737,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取header
+   * Queries the custom headers of a domain name.
    * 
    * @param request - DescribeHeadersRequest
    * @returns DescribeHeadersResponse
@@ -4372,7 +4748,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询健康检查列表
+   * Queries the Layer 4 or Layer 7 health check configurations of a port forwarding rule.
    * 
    * @param request - DescribeHealthCheckListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4403,7 +4779,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询健康检查列表
+   * Queries the Layer 4 or Layer 7 health check configurations of a port forwarding rule.
    * 
    * @param request - DescribeHealthCheckListRequest
    * @returns DescribeHealthCheckListResponse
@@ -4414,6 +4790,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the health status of an origin server.
+   * 
    * @param request - DescribeHealthCheckStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeHealthCheckStatusResponse
@@ -4443,6 +4821,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the health status of an origin server.
+   * 
    * @param request - DescribeHealthCheckStatusRequest
    * @returns DescribeHealthCheckStatusResponse
    */
@@ -4452,6 +4832,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the IP address and line information of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation is used to query the IP address and line information of an Anti-DDoS Pro or Anti-DDoS Premium instance, such as the IP address, status, and protection line of the instance.
+   * ### QPS limit
+   * You can invoke this operation up to 10 times per second per account. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Invoke this operation within the limit.
+   * 
    * @param request - DescribeInstanceDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstanceDetailsResponse
@@ -4481,6 +4868,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the IP address and line information of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation is used to query the IP address and line information of an Anti-DDoS Pro or Anti-DDoS Premium instance, such as the IP address, status, and protection line of the instance.
+   * ### QPS limit
+   * You can invoke this operation up to 10 times per second per account. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Invoke this operation within the limit.
+   * 
    * @param request - DescribeInstanceDetailsRequest
    * @returns DescribeInstanceDetailsResponse
    */
@@ -4490,7 +4884,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询实例扩展信息用户terraform
+   * Queries the information about Anti-DDoS Pro and Anti-DDoS Premium instances.
    * 
    * @param request - DescribeInstanceExtRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4529,7 +4923,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询实例扩展信息用户terraform
+   * Queries the information about Anti-DDoS Pro and Anti-DDoS Premium instances.
    * 
    * @param request - DescribeInstanceExtRequest
    * @returns DescribeInstanceExtResponse
@@ -4540,6 +4934,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * ### Rate limit
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.
+   * 
    * @param request - DescribeInstanceIdsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstanceIdsResponse
@@ -4577,6 +4978,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * ### Rate limit
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.
+   * 
    * @param request - DescribeInstanceIdsRequest
    * @returns DescribeInstanceIdsResponse
    */
@@ -4586,6 +4994,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the specifications of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * This operation queries the specifications of multiple Anti-DDoS Pro or Anti-DDoS Premium instances in batches, such as the clean bandwidth, mitigation bandwidth, feature edition, number of protected domain names, and number of ports.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
    * @param request - DescribeInstanceSpecsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstanceSpecsResponse
@@ -4615,6 +5030,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the specifications of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * This operation queries the specifications of multiple Anti-DDoS Pro or Anti-DDoS Premium instances in batches, such as the clean bandwidth, mitigation bandwidth, feature edition, number of protected domain names, and number of ports.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
+   * 
    * @param request - DescribeInstanceSpecsRequest
    * @returns DescribeInstanceSpecsResponse
    */
@@ -4624,6 +5046,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.
+   * 
    * @param request - DescribeInstanceStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstanceStatisticsResponse
@@ -4653,6 +5077,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.
+   * 
    * @param request - DescribeInstanceStatisticsRequest
    * @returns DescribeInstanceStatisticsResponse
    */
@@ -4662,6 +5088,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status of a specified Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeInstanceStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstanceStatusResponse
@@ -4695,6 +5123,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status of a specified Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeInstanceStatusRequest
    * @returns DescribeInstanceStatusResponse
    */
@@ -4704,7 +5134,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询实例列表
+   * Queries the details of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * Queries the details of Anti-DDoS Pro or Anti-DDoS Premium instances owned by the current Alibaba Cloud account by using paging. The details include the instance ID, edition, expiration time, and service traffic forwarding status.
+   * ### QPS limit
+   * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation based on your business requirements.
    * 
    * @param request - DescribeInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4779,7 +5214,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询实例列表
+   * Queries the details of Anti-DDoS Pro or Anti-DDoS Premium instances.
+   * 
+   * @remarks
+   * Queries the details of Anti-DDoS Pro or Anti-DDoS Premium instances owned by the current Alibaba Cloud account by using paging. The details include the instance ID, edition, expiration time, and service traffic forwarding status.
+   * ### QPS limit
+   * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation based on your business requirements.
    * 
    * @param request - DescribeInstancesRequest
    * @returns DescribeInstancesResponse
@@ -4790,7 +5230,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 展示全局模板规则
+   * Queries the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - DescribeL7GlobalRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4825,7 +5265,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 展示全局模板规则
+   * Queries the Anti-DDoS Global Mitigation Policy.
    * 
    * @param request - DescribeL7GlobalRuleRequest
    * @returns DescribeL7GlobalRuleResponse
@@ -4836,7 +5276,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名接入回源策略
+   * Queries the back-to-origin policies of forwarding rules for website services.
    * 
    * @param request - DescribeL7RsPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4875,7 +5315,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名接入回源策略
+   * Queries the back-to-origin policies of forwarding rules for website services.
    * 
    * @param request - DescribeL7RsPolicyRequest
    * @returns DescribeL7RsPolicyResponse
@@ -4886,7 +5326,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询长连接
+   * Queries the back-to-origin keep-alive connection settings for a domain name.
    * 
    * @param request - DescribeL7UsKeepaliveRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4917,7 +5357,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询长连接
+   * Queries the back-to-origin keep-alive connection settings for a domain name.
    * 
    * @param request - DescribeL7UsKeepaliveRequest
    * @returns DescribeL7UsKeepaliveResponse
@@ -4928,6 +5368,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the back-to-origin settings of a port forwarding rule.
+   * 
    * @param request - DescribeLayer4RulePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeLayer4RulePolicyResponse
@@ -4957,6 +5399,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the back-to-origin settings of a port forwarding rule.
+   * 
    * @param request - DescribeLayer4RulePolicyRequest
    * @returns DescribeLayer4RulePolicyResponse
    */
@@ -4966,6 +5410,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Checks whether a Logstore is created for Anti-DDoS Proxy.
+   * 
    * @param request - DescribeLogStoreExistStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeLogStoreExistStatusResponse
@@ -4995,6 +5441,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Checks whether a Logstore is created for Anti-DDoS Proxy.
+   * 
    * @param request - DescribeLogStoreExistStatusRequest
    * @returns DescribeLogStoreExistStatusResponse
    */
@@ -5004,6 +5452,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Location Blacklist configuration for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeNetworkRegionBlockRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeNetworkRegionBlockResponse
@@ -5033,6 +5483,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Location Blacklist configuration for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeNetworkRegionBlockRequest
    * @returns DescribeNetworkRegionBlockResponse
    */
@@ -5042,6 +5494,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the protection settings of port forwarding rules for non-website services, including session persistence and DDoS mitigation policies.
+   * 
    * @param request - DescribeNetworkRuleAttributesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeNetworkRuleAttributesResponse
@@ -5071,6 +5525,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the protection settings of port forwarding rules for non-website services, including session persistence and DDoS mitigation policies.
+   * 
    * @param request - DescribeNetworkRuleAttributesRequest
    * @returns DescribeNetworkRuleAttributesResponse
    */
@@ -5080,7 +5536,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口转发规则
+   * Queries port forwarding rules.
    * 
    * @param request - DescribeNetworkRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5127,7 +5583,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口转发规则
+   * Queries port forwarding rules.
    * 
    * @param request - DescribeNetworkRulesRequest
    * @returns DescribeNetworkRulesResponse
@@ -5138,6 +5594,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the operation logs of Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland).
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland).
+   * Operation log types include: settings for elastic protection specifications of an instance, Unblock (deactivation of blackhole filtering), settings for near-origin traffic diversion, offsetting with anti-DDoS mitigation plans, changing an ECS IP address, and clearing full logs.
+   * 
    * @param request - DescribeOpEntitiesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeOpEntitiesResponse
@@ -5191,6 +5653,12 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the operation logs of Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland).
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland).
+   * Operation log types include: settings for elastic protection specifications of an instance, Unblock (deactivation of blackhole filtering), settings for near-origin traffic diversion, offsetting with anti-DDoS mitigation plans, changing an ECS IP address, and clearing full logs.
+   * 
    * @param request - DescribeOpEntitiesRequest
    * @returns DescribeOpEntitiesResponse
    */
@@ -5200,7 +5668,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terraform 查询端口
+   * Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - DescribePortRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5247,7 +5718,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terraform 查询端口
+   * Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @remarks
+   * This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - DescribePortRequest
    * @returns DescribePortResponse
@@ -5258,7 +5732,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口攻击最大峰值
+   * Queries the peak attack traffic bandwidth and peak attack traffic packet rates of one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specified period of time.
+   * 
+   * @remarks
+   * You can call this operation to query the peak bandwidth and peak packet rate of attack traffic on one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specific period of time.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - DescribePortAttackMaxFlowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5301,7 +5780,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口攻击最大峰值
+   * Queries the peak attack traffic bandwidth and peak attack traffic packet rates of one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specified period of time.
+   * 
+   * @remarks
+   * You can call this operation to query the peak bandwidth and peak packet rate of attack traffic on one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specific period of time.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - DescribePortAttackMaxFlowRequest
    * @returns DescribePortAttackMaxFlowResponse
@@ -5312,6 +5796,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configuration information of AI-based intelligent protection for non-website services.
+   * 
    * @param request - DescribePortAutoCcStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortAutoCcStatusResponse
@@ -5341,6 +5827,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configuration information of AI-based intelligent protection for non-website services.
+   * 
    * @param request - DescribePortAutoCcStatusRequest
    * @returns DescribePortAutoCcStatusResponse
    */
@@ -5400,7 +5888,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口连接数统计
+   * The statistics on the connections established over the ports of one or more Anti-DDoS Pro or Anti-DDoS Premium instances are queried.
    * 
    * @param request - DescribePortConnsCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5447,7 +5935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口连接数统计
+   * The statistics on the connections established over the ports of one or more Anti-DDoS Pro or Anti-DDoS Premium instances are queried.
    * 
    * @param request - DescribePortConnsCountRequest
    * @returns DescribePortConnsCountResponse
@@ -5458,7 +5946,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口连接列表
+   * Queries the connections established over the ports of one or more Anti-DDoS Proxy instances.
    * 
    * @param request - DescribePortConnsListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5509,7 +5997,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询端口连接列表
+   * Queries the connections established over the ports of one or more Anti-DDoS Proxy instances.
    * 
    * @param request - DescribePortConnsListRequest
    * @returns DescribePortConnsListResponse
@@ -5520,6 +6008,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the traffic data list of an Anti-DDoS Pro and Anti-DDoS Premium instance.
+   * 
    * @param request - DescribePortFlowListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortFlowListResponse
@@ -5565,6 +6055,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the traffic data list of an Anti-DDoS Pro and Anti-DDoS Premium instance.
+   * 
    * @param request - DescribePortFlowListRequest
    * @returns DescribePortFlowListResponse
    */
@@ -5574,6 +6066,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak connection information of ports on an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribePortMaxConnsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortMaxConnsResponse
@@ -5615,6 +6109,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the peak connection information of ports on an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribePortMaxConnsRequest
    * @returns DescribePortMaxConnsResponse
    */
@@ -5624,6 +6120,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the areas and countries from which requests are sent to one or more Anti-DDoS Pro or Anti-DDoS Premium instances within the specified period of time.
+   * 
    * @param request - DescribePortViewSourceCountriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortViewSourceCountriesResponse
@@ -5665,6 +6163,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the areas and countries from which requests are sent to one or more Anti-DDoS Pro or Anti-DDoS Premium instances within the specified period of time.
+   * 
    * @param request - DescribePortViewSourceCountriesRequest
    * @returns DescribePortViewSourceCountriesResponse
    */
@@ -5674,6 +6174,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request source ISPs for an Anti-DDoS Pro or Anti-DDoS Premium instance within a specified time period.
+   * 
+   * @remarks
+   * Queries the distribution of request source Internet service providers (ISPs) for an Anti-DDoS Pro or Anti-DDoS Premium instance within a specified time period.
+   * > Because the Layer 4 transport-layer identity statistics algorithm of Anti-DDoS Pro and Anti-DDoS Premium has been updated, the data returned by this operation does not reflect the actual traffic volume. The data can only be used to calculate the proportion of requests from different ISPs (that is, the distribution of request source ISPs). To obtain request traffic data, call [DescribePortFlowList](https://help.aliyun.com/document_detail/157460.html).
+   * ### QPS limit
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Call this operation as needed.
+   * 
    * @param request - DescribePortViewSourceIspsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortViewSourceIspsResponse
@@ -5715,6 +6223,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the distribution of request source ISPs for an Anti-DDoS Pro or Anti-DDoS Premium instance within a specified time period.
+   * 
+   * @remarks
+   * Queries the distribution of request source Internet service providers (ISPs) for an Anti-DDoS Pro or Anti-DDoS Premium instance within a specified time period.
+   * > Because the Layer 4 transport-layer identity statistics algorithm of Anti-DDoS Pro and Anti-DDoS Premium has been updated, the data returned by this operation does not reflect the actual traffic volume. The data can only be used to calculate the proportion of requests from different ISPs (that is, the distribution of request source ISPs). To obtain request traffic data, call [DescribePortFlowList](https://help.aliyun.com/document_detail/157460.html).
+   * ### QPS limit
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Call this operation as needed.
+   * 
    * @param request - DescribePortViewSourceIspsRequest
    * @returns DescribePortViewSourceIspsResponse
    */
@@ -5724,6 +6240,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the administrative regions in China from which requests are sent to one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specified period of time.
+   * 
    * @param request - DescribePortViewSourceProvincesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribePortViewSourceProvincesResponse
@@ -5765,6 +6283,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the administrative regions in China from which requests are sent to one or more Anti-DDoS Pro or Anti-DDoS Premium instances within a specified period of time.
+   * 
    * @param request - DescribePortViewSourceProvincesRequest
    * @returns DescribePortViewSourceProvincesResponse
    */
@@ -5774,6 +6294,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the protected objects of a scenario-specific policy.
+   * 
+   * @remarks
+   * This operation queries the protected objects of a scenario-specific policy.
+   * Before you call this operation, you must call [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) to create a scenario-specific policy.
+   * ### QPS limit
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.
+   * 
    * @param request - DescribeSceneDefenseObjectsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSceneDefenseObjectsResponse
@@ -5807,6 +6335,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the protected objects of a scenario-specific policy.
+   * 
+   * @remarks
+   * This operation queries the protected objects of a scenario-specific policy.
+   * Before you call this operation, you must call [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) to create a scenario-specific policy.
+   * ### QPS limit
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.
+   * 
    * @param request - DescribeSceneDefenseObjectsRequest
    * @returns DescribeSceneDefenseObjectsResponse
    */
@@ -5816,6 +6352,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the detailed configurations of scenario-specific policies.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * 
    * @param request - DescribeSceneDefensePoliciesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSceneDefensePoliciesResponse
@@ -5853,6 +6396,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the detailed configurations of scenario-specific policies.
+   * 
+   * @remarks
+   * This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * 
    * @param request - DescribeSceneDefensePoliciesRequest
    * @returns DescribeSceneDefensePoliciesResponse
    */
@@ -5862,6 +6412,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the scheduling rules of a traffic scheduler.
+   * 
    * @param request - DescribeSchedulerRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSchedulerRulesResponse
@@ -5903,6 +6455,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the scheduling rules of a traffic scheduler.
+   * 
    * @param request - DescribeSchedulerRulesRequest
    * @returns DescribeSchedulerRulesResponse
    */
@@ -5912,7 +6466,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询目的限速事件列表
+   * Queries the destination rate limit events.
    * 
    * @param request - DescribeSlaEventListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5963,7 +6517,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询目的限速事件列表
+   * Queries the destination rate limit events.
    * 
    * @param request - DescribeSlaEventListRequest
    * @returns DescribeSlaEventListResponse
@@ -5974,6 +6528,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries whether Anti-DDoS Proxy is authorized to access Simple Log Service.
+   * 
    * @param request - DescribeSlsAuthStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSlsAuthStatusResponse
@@ -6003,6 +6559,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries whether Anti-DDoS Proxy is authorized to access Simple Log Service.
+   * 
    * @param request - DescribeSlsAuthStatusRequest
    * @returns DescribeSlsAuthStatusResponse
    */
@@ -6012,7 +6570,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询全量日志信息
+   * Queries the log store information of Anti-DDoS Pro or Anti-DDoS Premium, such as log storage capacity and storage duration of logs.
    * 
    * @param request - DescribeSlsLogstoreInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6043,7 +6601,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询全量日志信息
+   * Queries the log store information of Anti-DDoS Pro or Anti-DDoS Premium, such as log storage capacity and storage duration of logs.
    * 
    * @param request - DescribeSlsLogstoreInfoRequest
    * @returns DescribeSlsLogstoreInfoResponse
@@ -6054,6 +6612,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Checks whether Simple Log Service is activated.
+   * 
    * @param request - DescribeSlsOpenStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSlsOpenStatusResponse
@@ -6083,6 +6643,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Checks whether Simple Log Service is activated.
+   * 
    * @param request - DescribeSlsOpenStatusRequest
    * @returns DescribeSlsOpenStatusResponse
    */
@@ -6092,6 +6654,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries whether Anti-DDoS Proxy are authorized to access other cloud services.
+   * 
+   * @remarks
+   * This operation queries whether your Alibaba Cloud account has authorized Anti-DDoS Pro and Anti-DDoS Premium to access other cloud services.
+   * ### QPS limits
+   * The maximum number of queries per second (QPS) for this operation is 10 per user. If the number of API calls exceeds this limit, throttling is triggered. This may affect your business operations. Ensure that you call this operation at an appropriate rate.
+   * 
    * @param request - DescribeStsGrantStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeStsGrantStatusResponse
@@ -6125,6 +6694,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries whether Anti-DDoS Proxy are authorized to access other cloud services.
+   * 
+   * @remarks
+   * This operation queries whether your Alibaba Cloud account has authorized Anti-DDoS Pro and Anti-DDoS Premium to access other cloud services.
+   * ### QPS limits
+   * The maximum number of queries per second (QPS) for this operation is 10 per user. If the number of API calls exceeds this limit, throttling is triggered. This may affect your business operations. Ensure that you call this operation at an appropriate rate.
+   * 
    * @param request - DescribeStsGrantStatusRequest
    * @returns DescribeStsGrantStatusResponse
    */
@@ -6134,7 +6710,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询系统日志
+   * Queries the billing details of burstable clean bandwidth.
+   * 
+   * @remarks
+   * This operation lets you query the system logs of Anti-DDoS Pro. System logs currently include only the billing logs of burstable clean bandwidth.
+   * If you have enabled burstable clean bandwidth, you can call this operation to query the billing details of burstable clean bandwidth.
+   * ### QPS limits
+   * The QPS limit for this operation is 10 per second per user. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business operations. Therefore, call this operation at an appropriate frequency.
    * 
    * @param request - DescribeSystemLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6185,7 +6767,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询系统日志
+   * Queries the billing details of burstable clean bandwidth.
+   * 
+   * @remarks
+   * This operation lets you query the system logs of Anti-DDoS Pro. System logs currently include only the billing logs of burstable clean bandwidth.
+   * If you have enabled burstable clean bandwidth, you can call this operation to query the billing details of burstable clean bandwidth.
+   * ### QPS limits
+   * The QPS limit for this operation is 10 per second per user. If the number of calls per second exceeds this limit, throttling is triggered. This may affect your business operations. Therefore, call this operation at an appropriate frequency.
    * 
    * @param request - DescribeSystemLogRequest
    * @returns DescribeSystemLogResponse
@@ -6196,6 +6784,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all tag keys and the number of Anti-DDoS Proxy (Chinese Mainland) instances to which each tag key is added.
+   * 
+   * @remarks
+   * You can call this operation to query all tag keys and the number of Anti-DDoS Proxy (Chinese Mainland) instances to which each tag key is added by page.
+   * >  Only Anti-DDoS Proxy (Chinese Mainland) supports tags.
+   * ### [](#qps-)QPS limits
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - DescribeTagKeysRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeTagKeysResponse
@@ -6241,6 +6837,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all tag keys and the number of Anti-DDoS Proxy (Chinese Mainland) instances to which each tag key is added.
+   * 
+   * @remarks
+   * You can call this operation to query all tag keys and the number of Anti-DDoS Proxy (Chinese Mainland) instances to which each tag key is added by page.
+   * >  Only Anti-DDoS Proxy (Chinese Mainland) supports tags.
+   * ### [](#qps-)QPS limits
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - DescribeTagKeysRequest
    * @returns DescribeTagKeysResponse
    */
@@ -6250,6 +6854,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the information about the tags that are added to an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * 
+   * @remarks
+   * You can call the DescribeTagResources operation to query the information about the tags that are added to an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * >  Only Anti-DDoS Proxy (Chinese Mainland) supports tags.
+   * ### [](#qps-)QPS limits
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - DescribeTagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeTagResourcesResponse
@@ -6299,6 +6911,14 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the information about the tags that are added to an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * 
+   * @remarks
+   * You can call the DescribeTagResources operation to query the information about the tags that are added to an Anti-DDoS Proxy (Chinese Mainland) instance.
+   * >  Only Anti-DDoS Proxy (Chinese Mainland) supports tags.
+   * ### [](#qps-)QPS limits
+   * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - DescribeTagResourcesRequest
    * @returns DescribeTagResourcesResponse
    */
@@ -6362,6 +6982,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the source ports of UDP traffic that are filtered out by the filtering policies for UDP reflection attacks on an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeUdpReflectRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUdpReflectResponse
@@ -6395,6 +7017,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the source ports of UDP traffic that are filtered out by the filtering policies for UDP reflection attacks on an Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
    * @param request - DescribeUdpReflectRequest
    * @returns DescribeUdpReflectResponse
    */
@@ -6404,6 +7028,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the number of times that blackhole filtering can be deactivated.
+   * 
    * @param request - DescribeUnBlackholeCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUnBlackholeCountResponse
@@ -6433,6 +7059,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the number of times that blackhole filtering can be deactivated.
+   * 
    * @param request - DescribeUnBlackholeCountRequest
    * @returns DescribeUnBlackholeCountResponse
    */
@@ -6442,7 +7070,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询解封次数
+   * Queries the available near-origin traffic diversion quota.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland) service.
    * 
    * @param request - DescribeUnBlockCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6473,7 +7104,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询解封次数
+   * Queries the available near-origin traffic diversion quota.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (the Chinese mainland) service.
    * 
    * @param request - DescribeUnBlockCountRequest
    * @returns DescribeUnBlockCountResponse
@@ -6484,7 +7118,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名的全量日志分发状态
+   * Queries the full log switch status of all domain names.
+   * 
+   * @remarks
+   * This operation is used to query the full log switch status of all domain names that are added to Anti-DDoS Pro for protection.
+   * ### QPS limit
+   * The QPS limit on this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. We recommend that you call this operation at a proper frequency.
    * 
    * @param request - DescribeWebAccessLogDispatchStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6523,7 +7162,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名的全量日志分发状态
+   * Queries the full log switch status of all domain names.
+   * 
+   * @remarks
+   * This operation is used to query the full log switch status of all domain names that are added to Anti-DDoS Pro for protection.
+   * ### QPS limit
+   * The QPS limit on this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. We recommend that you call this operation at a proper frequency.
    * 
    * @param request - DescribeWebAccessLogDispatchStatusRequest
    * @returns DescribeWebAccessLogDispatchStatusResponse
@@ -6534,6 +7178,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the remaining quota that allows you to clear the Logstore.
+   * 
    * @param request - DescribeWebAccessLogEmptyCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebAccessLogEmptyCountResponse
@@ -6563,6 +7209,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the remaining quota that allows you to clear the Logstore.
+   * 
    * @param request - DescribeWebAccessLogEmptyCountRequest
    * @returns DescribeWebAccessLogEmptyCountResponse
    */
@@ -6572,6 +7220,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the information about the log analysis feature for a website, such as the feature status and the Simple Log Service project and Logstore that are used.
+   * 
    * @param request - DescribeWebAccessLogStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebAccessLogStatusResponse
@@ -6605,6 +7255,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the information about the log analysis feature for a website, such as the feature status and the Simple Log Service project and Logstore that are used.
+   * 
    * @param request - DescribeWebAccessLogStatusRequest
    * @returns DescribeWebAccessLogStatusResponse
    */
@@ -6614,6 +7266,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the access modes for website services.
+   * 
    * @param request - DescribeWebAccessModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebAccessModeResponse
@@ -6643,6 +7297,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the access modes for website services.
+   * 
    * @param request - DescribeWebAccessModeRequest
    * @returns DescribeWebAccessModeResponse
    */
@@ -6652,6 +7308,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Location Blacklist configurations for website services by domain name.
+   * 
    * @param request - DescribeWebAreaBlockConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebAreaBlockConfigsResponse
@@ -6685,6 +7343,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Location Blacklist configurations for website services by domain name.
+   * 
    * @param request - DescribeWebAreaBlockConfigsRequest
    * @returns DescribeWebAreaBlockConfigsResponse
    */
@@ -6694,6 +7354,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the custom rules of frequency control (HTTP flood mitigation) for website services.
+   * 
    * @deprecated OpenAPI DescribeWebCCRules is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - DescribeWebCCRulesRequest
@@ -6737,6 +7399,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the custom rules of frequency control (HTTP flood mitigation) for website services.
+   * 
    * @deprecated OpenAPI DescribeWebCCRules is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - DescribeWebCCRulesRequest
@@ -6749,7 +7413,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询新版cc规则
+   * Queries the custom rules for Frequency Control (CC) protection for website services.
    * 
    * @param request - DescribeWebCCRulesV2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6792,7 +7456,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询新版cc规则
+   * Queries the custom rules for Frequency Control (CC) protection for website services.
    * 
    * @param request - DescribeWebCCRulesV2Request
    * @returns DescribeWebCCRulesV2Response
@@ -6803,6 +7467,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configurations of the static page caching feature for website services.
+   * 
+   * @remarks
+   * This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
+   * 
    * @param request - DescribeWebCacheConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebCacheConfigsResponse
@@ -6836,6 +7507,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configurations of the static page caching feature for website services.
+   * 
+   * @remarks
+   * This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
+   * 
    * @param request - DescribeWebCacheConfigsRequest
    * @returns DescribeWebCacheConfigsResponse
    */
@@ -6845,6 +7523,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the enabling status of each protection feature for website services.
+   * 
    * @param request - DescribeWebCcProtectSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebCcProtectSwitchResponse
@@ -6878,6 +7558,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the enabling status of each protection feature for website services.
+   * 
    * @param request - DescribeWebCcProtectSwitchRequest
    * @returns DescribeWebCcProtectSwitchResponse
    */
@@ -6887,6 +7569,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the range of custom ports supported by Anti-DDoS Proxy for website services.
+   * 
    * @param request - DescribeWebCustomPortsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebCustomPortsResponse
@@ -6916,6 +7600,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the range of custom ports supported by Anti-DDoS Proxy for website services.
+   * 
    * @param request - DescribeWebCustomPortsRequest
    * @returns DescribeWebCustomPortsResponse
    */
@@ -6925,7 +7611,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务关联的DDoS高防实例信息
+   * Queries the information about Anti-DDoS Pro or Anti-DDoS Premium instances associated with website services.
    * 
    * @param request - DescribeWebInstanceRelationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6960,7 +7646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务关联的DDoS高防实例信息
+   * Queries the information about Anti-DDoS Pro or Anti-DDoS Premium instances associated with website services.
    * 
    * @param request - DescribeWebInstanceRelationsRequest
    * @returns DescribeWebInstanceRelationsResponse
@@ -6971,7 +7657,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务精确访问控制规则
+   * Queries the accurate access control rules for website services.
    * 
    * @param request - DescribeWebPreciseAccessRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7010,7 +7696,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询网站业务精确访问控制规则
+   * Queries the accurate access control rules for website services.
    * 
    * @param request - DescribeWebPreciseAccessRuleRequest
    * @returns DescribeWebPreciseAccessRuleResponse
@@ -7083,7 +7769,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名接入规则
+   * Queries the configurations of website forwarding rules.
+   * 
+   * @remarks
+   * This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+   * Before you invoke this operation, you must invoke [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create a forwarding rule for a website service.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
    * 
    * @param request - DescribeWebRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7138,7 +7830,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询域名接入规则
+   * Queries the configurations of website forwarding rules.
+   * 
+   * @remarks
+   * This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+   * Before you invoke this operation, you must invoke [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create a forwarding rule for a website service.
+   * ### QPS limit
+   * The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
    * 
    * @param request - DescribeWebRulesRequest
    * @returns DescribeWebRulesResponse
@@ -7149,7 +7847,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询场景策略防护对象
+   * Removes a protected object from a scenario-specific custom policy.
    * 
    * @param request - DetachSceneDefenseObjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7188,7 +7886,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询场景策略防护对象
+   * Removes a protected object from a scenario-specific custom policy.
    * 
    * @param request - DetachSceneDefenseObjectRequest
    * @returns DetachSceneDefenseObjectResponse
@@ -7199,6 +7897,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables scenario-specific policies.
+   * 
    * @param request - DisableSceneDefensePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DisableSceneDefensePolicyResponse
@@ -7228,6 +7928,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables scenario-specific policies.
+   * 
    * @param request - DisableSceneDefensePolicyRequest
    * @returns DisableSceneDefensePolicyResponse
    */
@@ -7237,6 +7939,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Shuts down full logs analysis for a website service.
+   * 
    * @param request - DisableWebAccessLogConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DisableWebAccessLogConfigResponse
@@ -7270,6 +7974,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Shuts down full logs analysis for a website service.
+   * 
    * @param request - DisableWebAccessLogConfigRequest
    * @returns DisableWebAccessLogConfigResponse
    */
@@ -7279,6 +7985,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables frequency control for a website.
+   * 
    * @param request - DisableWebCCRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DisableWebCCResponse
@@ -7312,6 +8020,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables frequency control for a website.
+   * 
    * @param request - DisableWebCCRequest
    * @returns DisableWebCCResponse
    */
@@ -7321,6 +8031,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables the custom rule switch for frequency control (HTTP flood mitigation) of a website service.
+   * 
    * @param request - DisableWebCCRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DisableWebCCRuleResponse
@@ -7354,6 +8066,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Disables the custom rule switch for frequency control (HTTP flood mitigation) of a website service.
+   * 
    * @param request - DisableWebCCRuleRequest
    * @returns DisableWebCCRuleResponse
    */
@@ -7363,7 +8077,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询CC黑名单
+   * Clears the IP address blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - EmptyAutoCcBlacklistRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7394,7 +8108,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询CC黑名单
+   * Clears the IP address blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - EmptyAutoCcBlacklistRequest
    * @returns EmptyAutoCcBlacklistResponse
@@ -7405,7 +8119,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 清空CC白名单
+   * Clears the IP address whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - EmptyAutoCcWhitelistRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7436,7 +8150,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 清空CC白名单
+   * Clears the IP address whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - EmptyAutoCcWhitelistRequest
    * @returns EmptyAutoCcWhitelistResponse
@@ -7447,7 +8161,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 清空全量日志库
+   * Deletes the Logstore of Anti-DDoS Proxy.
    * 
    * @param request - EmptySlsLogstoreRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7478,7 +8192,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 清空全量日志库
+   * Deletes the Logstore of Anti-DDoS Proxy.
    * 
    * @param request - EmptySlsLogstoreRequest
    * @returns EmptySlsLogstoreResponse
@@ -7489,6 +8203,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables scenario-specific policies.
+   * 
    * @param request - EnableSceneDefensePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableSceneDefensePolicyResponse
@@ -7518,6 +8234,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables scenario-specific policies.
+   * 
    * @param request - EnableSceneDefensePolicyRequest
    * @returns EnableSceneDefensePolicyResponse
    */
@@ -7527,6 +8245,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the log analysis feature for a website.
+   * 
    * @param request - EnableWebAccessLogConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableWebAccessLogConfigResponse
@@ -7560,6 +8280,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the log analysis feature for a website.
+   * 
    * @param request - EnableWebAccessLogConfigRequest
    * @returns EnableWebAccessLogConfigResponse
    */
@@ -7569,6 +8291,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the Frequency Control policy for a website.
+   * 
    * @param request - EnableWebCCRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableWebCCResponse
@@ -7602,6 +8326,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the Frequency Control policy for a website.
+   * 
    * @param request - EnableWebCCRequest
    * @returns EnableWebCCResponse
    */
@@ -7611,6 +8337,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables a custom HTTP flood protection rule.
+   * 
    * @param request - EnableWebCCRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableWebCCRuleResponse
@@ -7644,6 +8372,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables a custom HTTP flood protection rule.
+   * 
    * @param request - EnableWebCCRuleRequest
    * @returns EnableWebCCRuleResponse
    */
@@ -7699,6 +8429,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deactivates blackhole filtering that is triggered on an instance.
+   * 
    * @param request - ModifyBlackholeStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyBlackholeStatusResponse
@@ -7732,6 +8464,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deactivates blackhole filtering that is triggered on an instance.
+   * 
    * @param request - ModifyBlackholeStatusRequest
    * @returns ModifyBlackholeStatusResponse
    */
@@ -7741,6 +8475,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.
+   * 
    * @param request - ModifyBlockStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyBlockStatusResponse
@@ -7782,6 +8521,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.
+   * 
    * @param request - ModifyBlockStatusRequest
    * @returns ModifyBlockStatusResponse
    */
@@ -7791,6 +8535,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables CNAME reuse for a website.
+   * 
+   * @remarks
+   * > This operation is suitable only for Anti-DDoS Premium.
+   * 
    * @param request - ModifyCnameReuseRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyCnameReuseResponse
@@ -7832,6 +8581,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables CNAME reuse for a website.
+   * 
+   * @remarks
+   * > This operation is suitable only for Anti-DDoS Premium.
+   * 
    * @param request - ModifyCnameReuseRequest
    * @returns ModifyCnameReuseResponse
    */
@@ -7841,7 +8595,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改域名接入资源
+   * Modifies the forwarding rule of a website.
    * 
    * @param request - ModifyDomainResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7892,7 +8646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改域名接入资源
+   * Modifies the forwarding rule of a website.
    * 
    * @param request - ModifyDomainResourceRequest
    * @returns ModifyDomainResourceResponse
@@ -7903,6 +8657,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the burstable protection bandwidth of an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro (the Chinese mainland) service.
+   * 
    * @param request - ModifyElasticBandWidthRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyElasticBandWidthResponse
@@ -7936,6 +8695,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the burstable protection bandwidth of an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland.
+   * 
+   * @remarks
+   * > This operation is applicable only to Anti-DDoS Pro (the Chinese mainland) service.
+   * 
    * @param request - ModifyElasticBandWidthRequest
    * @returns ModifyElasticBandWidthResponse
    */
@@ -7995,7 +8759,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 开启/关闭弹性QPS 首次模式直接生效
+   * Configures the burstable QPS and mode of an Anti-DDoS Proxy instance.
+   * 
+   * @remarks
+   * Both IPv4 and IPv6 instances support burstable QPS.
    * 
    * @param request - ModifyElasticBizQpsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8034,7 +8801,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 开启/关闭弹性QPS 首次模式直接生效
+   * Configures the burstable QPS and mode of an Anti-DDoS Proxy instance.
+   * 
+   * @remarks
+   * Both IPv4 and IPv6 instances support burstable QPS.
    * 
    * @param request - ModifyElasticBizQpsRequest
    * @returns ModifyElasticBizQpsResponse
@@ -8045,6 +8815,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the log storage duration for Anti-DDoS Proxy.
+   * 
    * @param request - ModifyFullLogTtlRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyFullLogTtlResponse
@@ -8078,6 +8850,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the log storage duration for Anti-DDoS Proxy.
+   * 
    * @param request - ModifyFullLogTtlRequest
    * @returns ModifyFullLogTtlResponse
    */
@@ -8087,7 +8861,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 流量标记
+   * Modifies custom headers for a domain on an Anti-DDoS Pro instance.
    * 
    * @param request - ModifyHeadersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8130,7 +8904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 流量标记
+   * Modifies custom headers for a domain on an Anti-DDoS Pro instance.
    * 
    * @param request - ModifyHeadersRequest
    * @returns ModifyHeadersResponse
@@ -8141,6 +8915,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the Layer 4 or Layer 7 health check configuration of a port forwarding rule.
+   * 
    * @param request - ModifyHealthCheckConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyHealthCheckConfigResponse
@@ -8182,6 +8958,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the Layer 4 or Layer 7 health check configuration of a port forwarding rule.
+   * 
    * @param request - ModifyHealthCheckConfigRequest
    * @returns ModifyHealthCheckConfigResponse
    */
@@ -8191,6 +8969,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables HTTP/2 for the forwarding rule of a website.
+   * 
+   * @remarks
+   * >  This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).
+   * 
    * @param request - ModifyHttp2EnableRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyHttp2EnableResponse
@@ -8228,6 +9011,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables HTTP/2 for the forwarding rule of a website.
+   * 
+   * @remarks
+   * >  This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).
+   * 
    * @param request - ModifyHttp2EnableRequest
    * @returns ModifyHttp2EnableResponse
    */
@@ -8237,7 +9025,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 实例变配  类似bss的变配
+   * Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - ModifyInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8324,7 +9112,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 实例变配  类似bss的变配
+   * Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - ModifyInstanceRequest
    * @returns ModifyInstanceResponse
@@ -8335,7 +9123,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改实例备注
+   * Modifies the remark of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - ModifyInstanceRemarkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8370,7 +9158,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改实例备注
+   * Modifies the remark of an Anti-DDoS Pro or Anti-DDoS Premium instance.
    * 
    * @param request - ModifyInstanceRemarkRequest
    * @returns ModifyInstanceRemarkResponse
@@ -8381,7 +9169,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 编辑端口转发规则的会话保持和DDoS防护策略设置
+   * Modifies the session persistence and DDoS mitigation policy settings for a port forwarding rule.
    * 
    * @param request - ModifyNetworkRuleAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8428,7 +9216,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 编辑端口转发规则的会话保持和DDoS防护策略设置
+   * Modifies the session persistence and DDoS mitigation policy settings for a port forwarding rule.
    * 
    * @param request - ModifyNetworkRuleAttributeRequest
    * @returns ModifyNetworkRuleAttributeResponse
@@ -8439,6 +9227,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Specifies whether to enable the Online Certificate Status Protocol (OCSP) feature.
+   * 
+   * @remarks
+   * This feature is available only for a website that supports HTTPS. If HTTPS is selected for Protocol, we recommend that you enable this feature.
+   * 
    * @param request - ModifyOcspStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyOcspStatusResponse
@@ -8472,6 +9265,11 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Specifies whether to enable the Online Certificate Status Protocol (OCSP) feature.
+   * 
+   * @remarks
+   * This feature is available only for a website that supports HTTPS. If HTTPS is selected for Protocol, we recommend that you enable this feature.
+   * 
    * @param request - ModifyOcspStatusRequest
    * @returns ModifyOcspStatusResponse
    */
@@ -8481,7 +9279,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改端口接入配置
+   * Modifies a port forwarding rule.
+   * 
+   * @remarks
+   * This operation can be used with Terraform. For more information, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - ModifyPortRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8532,7 +9333,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改端口接入配置
+   * Modifies a port forwarding rule.
+   * 
+   * @remarks
+   * This operation can be used with Terraform. For more information, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
    * 
    * @param request - ModifyPortRequest
    * @returns ModifyPortResponse
@@ -8543,6 +9347,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures AI-based intelligent protection for non-website services.
+   * 
    * @param request - ModifyPortAutoCcStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyPortAutoCcStatusResponse
@@ -8580,6 +9386,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures AI-based intelligent protection for non-website services.
+   * 
    * @param request - ModifyPortAutoCcStatusRequest
    * @returns ModifyPortAutoCcStatusResponse
    */
@@ -8589,7 +9397,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改弹性qps模式
+   * Switches between the metering methods of the burstable clean bandwidth feature.
    * 
    * @param request - ModifyQpsModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8624,7 +9432,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改弹性qps模式
+   * Switches between the metering methods of the burstable clean bandwidth feature.
    * 
    * @param request - ModifyQpsModeRequest
    * @returns ModifyQpsModeResponse
@@ -8635,6 +9443,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies a scenario-specific policy.
+   * 
    * @param request - ModifySceneDefensePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifySceneDefensePolicyResponse
@@ -8680,6 +9490,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies a scenario-specific policy.
+   * 
    * @param request - ModifySceneDefensePolicyRequest
    * @returns ModifySceneDefensePolicyResponse
    */
@@ -8689,6 +9501,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the scheduling rule of Sec-Traffic Manager.
+   * 
    * @param request - ModifySchedulerRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifySchedulerRuleResponse
@@ -8734,6 +9548,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the scheduling rule of Sec-Traffic Manager.
+   * 
    * @param request - ModifySchedulerRuleRequest
    * @returns ModifySchedulerRuleResponse
    */
@@ -8743,7 +9559,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改证书配置
+   * Modifies the TLS security policy of a website forwarding rule.
    * 
    * @param request - ModifyTlsConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8782,7 +9598,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改证书配置
+   * Modifies the TLS security policy of a website forwarding rule.
    * 
    * @param request - ModifyTlsConfigRequest
    * @returns ModifyTlsConfigResponse
@@ -8793,6 +9609,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Changes the mode of the intelligent protection feature for a website.
+   * 
    * @param request - ModifyWebAIProtectModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebAIProtectModeResponse
@@ -8830,6 +9648,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Changes the mode of the intelligent protection feature for a website.
+   * 
    * @param request - ModifyWebAIProtectModeRequest
    * @returns ModifyWebAIProtectModeResponse
    */
@@ -8839,6 +9659,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Intelligent Protection policy for a website.
+   * 
    * @param request - ModifyWebAIProtectSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebAIProtectSwitchResponse
@@ -8876,6 +9698,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Intelligent Protection policy for a website.
+   * 
    * @param request - ModifyWebAIProtectSwitchRequest
    * @returns ModifyWebAIProtectSwitchResponse
    */
@@ -8885,6 +9709,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the access mode for website services.
+   * 
    * @param request - ModifyWebAccessModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebAccessModeResponse
@@ -8918,6 +9744,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the access mode for website services.
+   * 
    * @param request - ModifyWebAccessModeRequest
    * @returns ModifyWebAccessModeResponse
    */
@@ -8927,6 +9755,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures the blocked regions for the Location Blacklist (for domain names) for website services.
+   * 
    * @param request - ModifyWebAreaBlockRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebAreaBlockResponse
@@ -8964,6 +9794,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Configures the blocked regions for the Location Blacklist (for domain names) for website services.
+   * 
    * @param request - ModifyWebAreaBlockRequest
    * @returns ModifyWebAreaBlockResponse
    */
@@ -8973,6 +9805,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the status of the Location Blacklist feature for website services (for domain names).
+   * 
+   * @remarks
+   * This operation sets the status of the Location Blacklist feature for website services (for domain names).
+   * ### QPS limits
+   * The single-user queries per second (QPS) limit for this operation is 10. API calls that exceed the limit are throttled, which may affect your business. We recommend that you call this operation at an appropriate rate.
+   * 
    * @param request - ModifyWebAreaBlockSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebAreaBlockSwitchResponse
@@ -9010,6 +9849,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the status of the Location Blacklist feature for website services (for domain names).
+   * 
+   * @remarks
+   * This operation sets the status of the Location Blacklist feature for website services (for domain names).
+   * ### QPS limits
+   * The single-user queries per second (QPS) limit for this operation is 10. API calls that exceed the limit are throttled, which may affect your business. We recommend that you call this operation at an appropriate rate.
+   * 
    * @param request - ModifyWebAreaBlockSwitchRequest
    * @returns ModifyWebAreaBlockSwitchResponse
    */
@@ -9019,7 +9865,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 统一全局CC开关
+   * Enables or disables the HTTP flood mitigation feature for a website.
    * 
    * @param request - ModifyWebCCGlobalSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9054,7 +9900,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 统一全局CC开关
+   * Enables or disables the HTTP flood mitigation feature for a website.
    * 
    * @param request - ModifyWebCCGlobalSwitchRequest
    * @returns ModifyWebCCGlobalSwitchResponse
@@ -9065,6 +9911,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies a custom rule for website business frequency control protection (HTTP flood protection).
+   * 
    * @deprecated OpenAPI ModifyWebCCRule is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - ModifyWebCCRuleRequest
@@ -9128,6 +9976,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies a custom rule for website business frequency control protection (HTTP flood protection).
+   * 
    * @deprecated OpenAPI ModifyWebCCRule is deprecated, please use ddoscoo::2020-01-01::ConfigWebCCRuleV2 instead.
    * 
    * @param request - ModifyWebCCRuleRequest
@@ -9140,6 +9990,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the custom rule of the Static Page Caching policy for a website.
+   * 
    * @param request - ModifyWebCacheCustomRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebCacheCustomRuleResponse
@@ -9177,6 +10029,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the custom rule of the Static Page Caching policy for a website.
+   * 
    * @param request - ModifyWebCacheCustomRuleRequest
    * @returns ModifyWebCacheCustomRuleResponse
    */
@@ -9186,6 +10040,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Changes the cache mode of the Static Page Caching policy for a website.
+   * 
    * @param request - ModifyWebCacheModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebCacheModeResponse
@@ -9223,6 +10079,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Changes the cache mode of the Static Page Caching policy for a website.
+   * 
    * @param request - ModifyWebCacheModeRequest
    * @returns ModifyWebCacheModeResponse
    */
@@ -9232,6 +10090,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Static Page Caching policy for a website.
+   * 
+   * @remarks
+   * You can call the ModifyWebCacheSwitch operation to enable or disable the Static Page Caching policy for a website.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - ModifyWebCacheSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebCacheSwitchResponse
@@ -9269,6 +10134,13 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Static Page Caching policy for a website.
+   * 
+   * @remarks
+   * You can call the ModifyWebCacheSwitch operation to enable or disable the Static Page Caching policy for a website.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * 
    * @param request - ModifyWebCacheSwitchRequest
    * @returns ModifyWebCacheSwitchResponse
    */
@@ -9278,6 +10150,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Black Lists and White Lists (Domain Names) policy for a domain name.
+   * 
    * @param request - ModifyWebIpSetSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebIpSetSwitchResponse
@@ -9315,6 +10189,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables the Black Lists and White Lists (Domain Names) policy for a domain name.
+   * 
    * @param request - ModifyWebIpSetSwitchRequest
    * @returns ModifyWebIpSetSwitchResponse
    */
@@ -9324,6 +10200,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates or edits a precise access control rule for a website.
+   * 
    * @param request - ModifyWebPreciseAccessRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebPreciseAccessRuleResponse
@@ -9365,6 +10243,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates or edits a precise access control rule for a website.
+   * 
    * @param request - ModifyWebPreciseAccessRuleRequest
    * @returns ModifyWebPreciseAccessRuleResponse
    */
@@ -9374,6 +10254,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables accurate access control for a website.
+   * 
    * @param request - ModifyWebPreciseAccessSwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebPreciseAccessSwitchResponse
@@ -9411,6 +10293,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables or disables accurate access control for a website.
+   * 
    * @param request - ModifyWebPreciseAccessSwitchRequest
    * @returns ModifyWebPreciseAccessSwitchResponse
    */
@@ -9420,7 +10304,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改已经创建的网站业务转发规则
+   * Modifies the forwarding rules for an existing website service.
    * 
    * @param request - ModifyWebRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9475,7 +10359,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改已经创建的网站业务转发规则
+   * Modifies the forwarding rules for an existing website service.
    * 
    * @param request - ModifyWebRuleRequest
    * @returns ModifyWebRuleResponse
@@ -9486,6 +10370,15 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Release an expired Anti-DDoS Proxy instance.
+   * 
+   * @remarks
+   * After an Anti-DDoS instance expires, it stops providing DDoS attack protection services. Seven days after expiration, it stops forwarding service traffic.
+   * - We recommend that you renew your instance before it expires to avoid impacts on service protection and forwarding. You can call [DescribeInstances](https://help.aliyun.com/document_detail/91478.html) to query the expiration time of an instance. To renew the instance, go to the [Anti-DDoS console](https://yundun.console.aliyun.com/?p=ddoscoo) to perform the operation.
+   * - If you do not plan to renew the instance, we recommend that you restore the protected service IP (no longer use the Anti-DDoS IP as the service IP) or service DNS parsing (no longer parse service traffic to the CNAME address of Anti-DDoS) before the Anti-DDoS instance expires. This prevents service traffic from being forwarded to the Anti-DDoS instance and avoids disruption to normal service forwarding when the instance expires.
+   * After the instance expires, you can call this operation to release the specified Anti-DDoS instance.
+   * > Before releasing the specified instance, ensure that you have restored the protected service IP or service DNS parsing.
+   * 
    * @param request - ReleaseInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ReleaseInstanceResponse
@@ -9515,6 +10408,15 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Release an expired Anti-DDoS Proxy instance.
+   * 
+   * @remarks
+   * After an Anti-DDoS instance expires, it stops providing DDoS attack protection services. Seven days after expiration, it stops forwarding service traffic.
+   * - We recommend that you renew your instance before it expires to avoid impacts on service protection and forwarding. You can call [DescribeInstances](https://help.aliyun.com/document_detail/91478.html) to query the expiration time of an instance. To renew the instance, go to the [Anti-DDoS console](https://yundun.console.aliyun.com/?p=ddoscoo) to perform the operation.
+   * - If you do not plan to renew the instance, we recommend that you restore the protected service IP (no longer use the Anti-DDoS IP as the service IP) or service DNS parsing (no longer parse service traffic to the CNAME address of Anti-DDoS) before the Anti-DDoS instance expires. This prevents service traffic from being forwarded to the Anti-DDoS instance and avoids disruption to normal service forwarding when the instance expires.
+   * After the instance expires, you can call this operation to release the specified Anti-DDoS instance.
+   * > Before releasing the specified instance, ensure that you have restored the protected service IP or service DNS parsing.
+   * 
    * @param request - ReleaseInstanceRequest
    * @returns ReleaseInstanceResponse
    */
@@ -9524,7 +10426,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 切换流量调度器
+   * Switches service traffic to an Anti-DDoS Pro or Anti-DDoS Premium instance for scrubbing or switches service traffic back to the associated cloud resources.
+   * 
+   * @remarks
+   * You can call the SwitchSchedulerRule operation to modify the resources to which service traffic is switched for a scheduling rule. For example, you can switch service traffic to an Anti-DDoS Pro or Anti-DDoS Premium instance for scrubbing or switch the service traffic back to the associated cloud resources.
+   * Before you call this operation, you must have created a scheduling rule by calling the [CreateSchedulerRule](https://help.aliyun.com/document_detail/157479.html) operation.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - SwitchSchedulerRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9563,7 +10471,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 切换流量调度器
+   * Switches service traffic to an Anti-DDoS Pro or Anti-DDoS Premium instance for scrubbing or switches service traffic back to the associated cloud resources.
+   * 
+   * @remarks
+   * You can call the SwitchSchedulerRule operation to modify the resources to which service traffic is switched for a scheduling rule. For example, you can switch service traffic to an Anti-DDoS Pro or Anti-DDoS Premium instance for scrubbing or switch the service traffic back to the associated cloud resources.
+   * Before you call this operation, you must have created a scheduling rule by calling the [CreateSchedulerRule](https://help.aliyun.com/document_detail/157479.html) operation.
+   * ### Limits
+   * You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - SwitchSchedulerRuleRequest
    * @returns SwitchSchedulerRuleResponse

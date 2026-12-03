@@ -3,13 +3,90 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDDosAllEventListResponseBodyAttackEvents extends $dara.Model {
+  /**
+   * @remarks
+   * The source region of the attack. Valid values:
+   * 
+   * - **cn**: the Chinese mainland.
+   * - **alb-cn-hongkong-gf-2**: Hong Kong (China).
+   * - **alb-us-west-1-gf-2**: US (Silicon Valley).
+   * - **alb-ap-northeast-1-gf-1**: Japan (Tokyo).
+   * - **alb-ap-southeast-gf-1**: Singapore.
+   * - **alb-eu-central-1-gf-1**: Germany (Frankfurt).
+   * - **alb-eu-west-1-gf-1** and **selb-eu-west-1-gf-1a**: UK (London).
+   * - **alb-us-east-gf-1**: US (Virginia).
+   * - **CT-yundi**: Hong Kong (China). This value applies only to Anti-DDoS Pro and Anti-DDoS Premium secure acceleration line instances.
+   * 
+   * @example
+   * cn
+   */
   area?: string;
+  /**
+   * @remarks
+   * The end time of the attack. The value is a UNIX timestamp. Unit: seconds.
+   * 
+   * @example
+   * 1634546030
+   */
   endTime?: number;
+  /**
+   * @remarks
+   * The type of the DDoS attack event. Valid values:
+   * 
+   * - **web-cc**: web resource exhaustion attack.
+   * - **cc**: connection flood attack.
+   * - **defense**: volumetric attack (scrubbing event).
+   * - **blackhole**: volumetric attack (blackhole filtering event).
+   * 
+   * @example
+   * cc
+   */
   eventType?: string;
+  /**
+   * @remarks
+   * The attacked object. The attacked object varies based on the attack event type:
+   * 
+   * - Web resource exhaustion attack (**EventType** is **web-cc**): this parameter indicates the attacked website domain name.
+   * - Connection flood attack (**EventType** is **cc**): this parameter indicates the attacked IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * - Volumetric attack (**EventType** is **defense** or **blackhole**): this parameter indicates the attacked IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+   * 
+   * @example
+   * 203.107.XX.XX
+   */
   ip?: string;
+  /**
+   * @remarks
+   * The peak bandwidth of the attack traffic. Unit: Mbit/s.
+   * 
+   * @example
+   * 101899
+   */
   mbps?: number;
+  /**
+   * @remarks
+   * The attacked port number.
+   * 
+   * > This parameter is not returned for web resource exhaustion attacks (**EventType** is **web-cc**).
+   * 
+   * @example
+   * 80
+   */
   port?: string;
+  /**
+   * @remarks
+   * The peak packet forwarding rate of the attack traffic. Unit: pps.
+   * 
+   * @example
+   * 9664270
+   */
   pps?: number;
+  /**
+   * @remarks
+   * The start time of the attack. The value is a UNIX timestamp. Unit: seconds.
+   * 
+   * @example
+   * 1634543764
+   */
   startTime?: number;
   static names(): { [key: string]: string } {
     return {
@@ -47,8 +124,26 @@ export class DescribeDDosAllEventListResponseBodyAttackEvents extends $dara.Mode
 }
 
 export class DescribeDDosAllEventListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of attack events.
+   */
   attackEvents?: DescribeDDosAllEventListResponseBodyAttackEvents[];
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * 25D83ED5-28CB-5683-9CF7-AECE521F3005
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The total number of attack events returned.
+   * 
+   * @example
+   * 1
+   */
   total?: number;
   static names(): { [key: string]: string } {
     return {

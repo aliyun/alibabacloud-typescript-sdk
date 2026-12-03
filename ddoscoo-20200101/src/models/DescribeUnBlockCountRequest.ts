@@ -3,6 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeUnBlockCountRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.
+   * 
+   * @example
+   * default
+   */
   resourceGroupId?: string;
   static names(): { [key: string]: string } {
     return {

@@ -3,7 +3,23 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePortViewSourceIspsResponseBodyIsps extends $dara.Model {
+  /**
+   * @remarks
+   * The relative number of requests.
+   * 
+   * > This value does not represent the actual number of requests. You can use this value to calculate the proportion of requests from different ISPs.
+   * 
+   * @example
+   * 3390671
+   */
   count?: number;
+  /**
+   * @remarks
+   * The ISP ID. For more information, see the ISP code table below the response parameters. The ISP ID corresponds to the code in the table.
+   * 
+   * @example
+   * 100017
+   */
   ispId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -29,7 +45,18 @@ export class DescribePortViewSourceIspsResponseBodyIsps extends $dara.Model {
 }
 
 export class DescribePortViewSourceIspsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The request source ISP information of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+   */
   isps?: DescribePortViewSourceIspsResponseBodyIsps[];
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {

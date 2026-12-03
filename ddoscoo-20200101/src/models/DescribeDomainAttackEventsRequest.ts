@@ -3,26 +3,63 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDomainAttackEventsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The domain name of the website service.
+   * > A traffic forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+   * 
+   * @example
+   * www.aliyun.com
+   */
   domain?: string;
   /**
    * @remarks
+   * The end time of the query. Specify a UNIX timestamp. Unit: seconds.
+   * > The time must be an exact minute.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 1583683200
    */
   endTime?: number;
   /**
    * @remarks
+   * The page number returned for a paged query. For example, to query the first page, set the value to **1**.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 1
    */
   pageNumber?: number;
   /**
    * @remarks
+   * The number of entries to return on each page.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the resource group to which the Anti-DDoS Pro and Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is left empty, which indicates the default resource group.
+   * 
+   * @example
+   * default
+   */
   resourceGroupId?: string;
   /**
    * @remarks
+   * The start time of the query. Specify a UNIX timestamp. Unit: seconds.
+   * > The time must be an exact minute.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 1582992000
    */
   startTime?: number;
   static names(): { [key: string]: string } {

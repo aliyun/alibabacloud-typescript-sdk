@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeDomainViewSourceProvincesResponseBodySourceProvinces extends $dara.Model {
+  /**
+   * @remarks
+   * The number of requests.
+   * 
+   * @example
+   * 3390671
+   */
   count?: number;
+  /**
+   * @remarks
+   * The province ID. For more information, see the **China region codes** section in [China and overseas region codes](https://help.aliyun.com/document_detail/167926.html). For example, **110000** indicates Beijing and **120000** indicates Tianjin.
+   * 
+   * @example
+   * 440000
+   */
   provinceId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -29,7 +43,18 @@ export class DescribeDomainViewSourceProvincesResponseBodySourceProvinces extend
 }
 
 export class DescribeDomainViewSourceProvincesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The information about request source provinces in China for the website service.
+   */
   sourceProvinces?: DescribeDomainViewSourceProvincesResponseBodySourceProvinces[];
   static names(): { [key: string]: string } {
     return {

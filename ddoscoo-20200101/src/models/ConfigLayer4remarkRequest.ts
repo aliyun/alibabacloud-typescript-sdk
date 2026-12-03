@@ -6,6 +6,9 @@ export class ConfigLayer4RemarkRequest extends $dara.Model {
   /**
    * @remarks
    * This parameter is required.
+   * 
+   * @example
+   * [{\"InstanceId\":\"ddosDip-sg-4hr2b3l****\",\"FrontendPort\":2020,\"Protocol\":\"udp\",\"Remark\":\"test\"}]
    */
   listeners?: string;
   static names(): { [key: string]: string } {

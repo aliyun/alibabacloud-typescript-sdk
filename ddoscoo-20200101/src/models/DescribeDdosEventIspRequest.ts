@@ -5,18 +5,45 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDDosEventIspRequest extends $dara.Model {
   /**
    * @remarks
+   * The event type of the attack event to query. Valid values:
+   * 
+   * - **defense**: traffic scrubbing events for volumetric attacks.
+   * - **blackhole**: blackhole filtering events for volumetric attacks.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * defense
    */
   eventType?: string;
   /**
    * @remarks
+   * The attacked IP Address of Anti-DDoS Proxy instance.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 203.***.***.199
    */
   ip?: string;
+  /**
+   * @remarks
+   * The number of data entries to return.
+   * 
+   * @example
+   * 100
+   */
   range?: number;
   /**
    * @remarks
+   * The start timestamp of the event to query. Unit: seconds.
+   * 
+   * > You can call [DescribeDDosAllEventList](https://help.aliyun.com/document_detail/473646.html) to query the start time of all events.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * 1598948471
    */
   startTime?: number;
   static names(): { [key: string]: string } {

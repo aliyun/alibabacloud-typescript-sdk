@@ -3,7 +3,22 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeWebCustomPortsResponseBodyWebCustomPorts extends $dara.Model {
+  /**
+   * @remarks
+   * The available port range.
+   */
   proxyPorts?: string[];
+  /**
+   * @remarks
+   * The Protocol Type. Valid values:
+   * 
+   * - **http**
+   * 
+   * - **https**
+   * 
+   * @example
+   * http
+   */
   proxyType?: string;
   static names(): { [key: string]: string } {
     return {
@@ -32,7 +47,18 @@ export class DescribeWebCustomPortsResponseBodyWebCustomPorts extends $dara.Mode
 }
 
 export class DescribeWebCustomPortsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of this request.
+   * 
+   * @example
+   * 0bcf28g5-d57c-11e7-9bs0-d89d6717dxbc
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The custom port information for website services.
+   */
   webCustomPorts?: DescribeWebCustomPortsResponseBodyWebCustomPorts[];
   static names(): { [key: string]: string } {
     return {

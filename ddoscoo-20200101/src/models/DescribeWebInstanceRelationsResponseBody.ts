@@ -3,8 +3,28 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeWebInstanceRelationsResponseBodyWebInstanceRelationsInstanceDetails extends $dara.Model {
+  /**
+   * @remarks
+   * The list of IP addresses of the Anti-DDoS Pro or Anti-DDoS Premium instance.
+   */
   eipList?: string[];
+  /**
+   * @remarks
+   * The function plan type. Valid values:
+   * - **default**: Standard function.
+   * - **enhance**: Enhanced function.
+   * 
+   * @example
+   * enhance
+   */
   functionVersion?: string;
+  /**
+   * @remarks
+   * The Anti-DDoS Pro or Anti-DDoS Premium instance ID.
+   * 
+   * @example
+   * ddoscoo-cn-0pp163pd****
+   */
   instanceId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -35,7 +55,18 @@ export class DescribeWebInstanceRelationsResponseBodyWebInstanceRelationsInstanc
 }
 
 export class DescribeWebInstanceRelationsResponseBodyWebInstanceRelations extends $dara.Model {
+  /**
+   * @remarks
+   * The domain name of the website.
+   * 
+   * @example
+   * www.aliyun.com
+   */
   domain?: string;
+  /**
+   * @remarks
+   * The information about the associated Anti-DDoS Pro or Anti-DDoS Premium instances.
+   */
   instanceDetails?: DescribeWebInstanceRelationsResponseBodyWebInstanceRelationsInstanceDetails[];
   static names(): { [key: string]: string } {
     return {
@@ -64,7 +95,18 @@ export class DescribeWebInstanceRelationsResponseBodyWebInstanceRelations extend
 }
 
 export class DescribeWebInstanceRelationsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 0222382B-5FE5-4FF7-BC9B-97EE31D58818
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The information about Anti-DDoS Pro or Anti-DDoS Premium instances associated with website services.
+   */
   webInstanceRelations?: DescribeWebInstanceRelationsResponseBodyWebInstanceRelations[];
   static names(): { [key: string]: string } {
     return {

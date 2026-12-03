@@ -3,6 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeStsGrantStatusResponseBodyStsGrant extends $dara.Model {
+  /**
+   * @remarks
+   * The authorization status. Valid values:
+   * 
+   * - **0**: Anti-DDoS Proxy are not authorized to access resources of other cloud services.
+   * 
+   * - **1**: Anti-DDoS Proxy are authorized to access resources of other cloud services.
+   * 
+   * @example
+   * 1
+   */
   status?: number;
   static names(): { [key: string]: string } {
     return {
@@ -26,7 +37,18 @@ export class DescribeStsGrantStatusResponseBodyStsGrant extends $dara.Model {
 }
 
 export class DescribeStsGrantStatusResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 6623EA1F-30FB-5BC8-BEC9-74D55F6F08F1
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The authorization status of Anti-DDoS Pro and Anti-DDoS Premium.
+   */
   stsGrant?: DescribeStsGrantStatusResponseBodyStsGrant;
   static names(): { [key: string]: string } {
     return {

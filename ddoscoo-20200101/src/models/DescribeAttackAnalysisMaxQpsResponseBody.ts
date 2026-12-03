@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeAttackAnalysisMaxQpsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The peak QPS of DDoS attacks. Unit: QPS.
+   * 
+   * @example
+   * 41652
+   */
   qps?: number;
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 8DFB602D-1AAC-46C4-90F2-C84086E7A6E4
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {
