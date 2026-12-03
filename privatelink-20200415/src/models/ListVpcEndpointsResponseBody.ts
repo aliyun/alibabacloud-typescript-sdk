@@ -45,7 +45,7 @@ export class ListVpcEndpointsResponseBodyEndpointsTags extends $dara.Model {
 export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The protocol version. Valid values:
+   * The IP version. Valid values:
    * 
    * - **IPv4**: IPv4.
    * - **DualStack**: dual-stack.
@@ -64,21 +64,21 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   bandwidth?: number;
   /**
    * @remarks
-   * The endpoint connection status. Valid values:
+   * Endpoint connection status of the endpoint. Valid values:
    * 
-   * - **Pending**: being modified.
+   * - **Pending**: Endpoint connection is being modified.
    * 
-   * - **Connecting**: connecting.
+   * - **Connecting**: The endpoint is being connected.
    * 
-   * - **Connected**: connected.
+   * - **Connected**: The endpoint is connected.
    * 
-   * - **Disconnecting**: disconnecting.
+   * - **Disconnecting**: The endpoint is being disconnected.
    * 
-   * - **Disconnected**: disconnected.
+   * - **Disconnected**: The endpoint is disconnected.
    * 
-   * - **Deleting**: being deleted.
+   * - **Deleting**: Endpoint connection is being deleted.
    * 
-   * - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+   * - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
    * 
    * @example
    * Disconnected
@@ -86,7 +86,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The time when the endpoint was created.
+   * The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2021-09-24T18:00:07Z
@@ -104,9 +104,9 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
    * @remarks
    * The business status of the endpoint. Valid values:
    * 
-   * - **Normal**: Normal.
+   * - **Normal**: normal.
    * 
-   * - **FinancialLocked**: locked due to overdue payment.
+   * - **FinancialLocked**: financial lock due to overdue payment.
    * 
    * @example
    * Normal
@@ -122,7 +122,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointDescription?: string;
   /**
    * @remarks
-   * The endpoint domain name.
+   * The domain name of the endpoint.
    * 
    * @example
    * ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
@@ -130,7 +130,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointDomain?: string;
   /**
    * @remarks
-   * The endpoint ID.
+   * The ID of the endpoint.
    * 
    * @example
    * ep-hp33b2e43fays7s8****
@@ -146,15 +146,15 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointName?: string;
   /**
    * @remarks
-   * The status of the endpoint. Valid values:
+   * The endpoint status. Valid values:
    * 
-   * - **Creating**: being created.
+   * - **Creating**: The endpoint is being created.
    * 
-   * - **Active**: available.
+   * - **Active**: The endpoint is available.
    * 
-   * - **Pending**: being modified.
+   * - **Pending**: The endpoint is being modified.
    * 
-   * - **Deleting**: being deleted.
+   * - **Deleting**: The endpoint is being deleted.
    * 
    * @example
    * Active
@@ -167,7 +167,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
    * - **Interface**: interface endpoint.
    * 
    * - **Reverse**: reverse endpoint.
-   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.
+   * - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
    * 
    * @example
    * Interface
@@ -175,17 +175,17 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointType?: string;
   /**
    * @remarks
-   * The RAM access policy. For more information about policy definitions, see [Basic elements of a permission policy](https://help.aliyun.com/document_detail/93738.html).
+   * The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
-   * {\\n  \\"Version\\": \\"1\\",\\n  \\"Statement\\": [\\n    {\\n      \\"Effect\\": \\"Allow\\",\\n      \\"Action\\": \\"*\\",\\n      \\"Principal\\": \\"*\\",\\n      \\"Resource\\": \\"*\\"\\n    }\\n  ]\\n}
+   * {\n  \"Version\": \"1\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"*\",\n      \"Principal\": \"*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}
    */
   policyDocument?: string;
   /**
    * @remarks
-   * Specifies whether managed protection is enabled. This parameter takes effect only for STS-based calls. Valid values:
+   * Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
    * 
-   * - **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete it through STS.
+   * - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
    * 
    * - **false**: disabled.
    */
@@ -200,7 +200,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The instance ID of the resource group.
+   * The resource instance ID.
    * 
    * @example
    * 1
@@ -208,11 +208,11 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
+   * Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
    * 
-   * - **true**: same account.
+   * - **true**: yes.
    * 
-   * - **false**: different accounts.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -249,7 +249,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   tags?: ListVpcEndpointsResponseBodyEndpointsTags[];
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+   * The VPC to which the endpoint belongs.
    * 
    * @example
    * vpc-hp356stwkxg3fn2xe****
@@ -257,10 +257,10 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
-   * - **true**: enabled.
+   * Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+   * - **true**: yes.
    * 
-   * - **false**: disabled.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -350,8 +350,8 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Indicates whether a next query exists. Valid values:
-   * - If **NextToken** is empty, no next query exists.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is required.
    * - If **NextToken** is returned, the value indicates the token for the next query.
    * 
    * @example
@@ -360,7 +360,7 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
@@ -368,7 +368,7 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 12

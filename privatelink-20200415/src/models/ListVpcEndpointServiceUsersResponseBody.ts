@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVpcEndpointServiceUsersResponseBodyUserARNs extends $dara.Model {
   /**
    * @remarks
-   * The whitelist in the format of ARN.
+   * The user whitelist entry in the ARN format.
    * 
    * @example
    * acs:ram:*::*
@@ -35,7 +35,7 @@ export class ListVpcEndpointServiceUsersResponseBodyUserARNs extends $dara.Model
 export class ListVpcEndpointServiceUsersResponseBodyUsers extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+   * The Alibaba Cloud account ID in the service whitelist.
    * 
    * @example
    * 12345678
@@ -65,7 +65,7 @@ export class ListVpcEndpointServiceUsersResponseBodyUsers extends $dara.Model {
 export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The number of entries per page.
    * 
    * @example
    * 50
@@ -73,11 +73,9 @@ export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - If no value is returned for **NextToken**, no next requests are performed.
-   * 
-   * - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is required.
+   * - If **NextToken** has a return value, the value indicates the token for the next query.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -93,7 +91,7 @@ export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 3
@@ -101,12 +99,22 @@ export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
   totalCount?: string;
   /**
    * @remarks
-   * The whitelists in the format of Aliyun Resource Name (ARN).
+   * The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.
    */
   userARNs?: ListVpcEndpointServiceUsersResponseBodyUserARNs[];
   /**
    * @remarks
-   * The Alibaba Cloud accounts in the whitelist of the endpoint service.
+   * The type of the service whitelist. Valid values:
+   * - Users: Returns only the Users list.
+   * - UserARNs: Returns only the UserARNs list.
+   * 
+   * @example
+   * Users
+   */
+  userListType?: string;
+  /**
+   * @remarks
+   * The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.
    */
   users?: ListVpcEndpointServiceUsersResponseBodyUsers[];
   static names(): { [key: string]: string } {
@@ -116,6 +124,7 @@ export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
       requestId: 'RequestId',
       totalCount: 'TotalCount',
       userARNs: 'UserARNs',
+      userListType: 'UserListType',
       users: 'Users',
     };
   }
@@ -127,6 +136,7 @@ export class ListVpcEndpointServiceUsersResponseBody extends $dara.Model {
       requestId: 'string',
       totalCount: 'string',
       userARNs: { 'type': 'array', 'itemType': ListVpcEndpointServiceUsersResponseBodyUserARNs },
+      userListType: 'string',
       users: { 'type': 'array', 'itemType': ListVpcEndpointServiceUsersResponseBodyUsers },
     };
   }

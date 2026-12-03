@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListVpcEndpointServicesByEndUserRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag. The tag key cannot be an empty string.
+   * The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,9 +15,9 @@ export class ListVpcEndpointServicesByEndUserRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag. The tag value can be an empty string.
+   * The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -49,7 +49,7 @@ export class ListVpcEndpointServicesByEndUserRequestTag extends $dara.Model {
 export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values: **1** to **1000**. Default value: **50**.
+   * The number of entries to return per page. Valid values: **1** to **1000**. Default value: **50**.
    * 
    * @example
    * 50
@@ -57,11 +57,9 @@ export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token.
-   * 
-   * - If this is your first request, do not specify this parameter.
-   * 
-   * - If more results are available, set this parameter to the **NextToken** value from the previous response to retrieve the next page.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is to be sent, leave this parameter empty.
+   * - If a next query is to be sent, set this parameter to the **NextToken** value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -81,7 +79,7 @@ export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmy*****
@@ -105,7 +103,7 @@ export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The region ID of the endpoint service.
+   * The ID of the region to which the endpoint service belongs.
    * 
    * @example
    * cn-beijing
@@ -113,9 +111,10 @@ export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   serviceRegionId?: string;
   /**
    * @remarks
-   * The type of the endpoint service.
+   * The endpoint type. Valid values:
    * 
-   * Only **Interface** is supported. An interface endpoint allows you to use Application Load Balancers (ALBs), Classic Load Balancers (CLBs), and Network Load Balancers (NLBs) as service resources.
+   * - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
    * 
    * @example
    * Interface
@@ -123,7 +122,7 @@ export class ListVpcEndpointServicesByEndUserRequest extends $dara.Model {
   serviceType?: string;
   /**
    * @remarks
-   * A list of tags to filter resources. You can specify up to 20 tags.
+   * The list of tags.
    */
   tag?: ListVpcEndpointServicesByEndUserRequestTag[];
   static names(): { [key: string]: string } {

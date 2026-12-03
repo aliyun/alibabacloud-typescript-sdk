@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetVpcEndpointServiceAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region where the endpoint service is located.
+   * The region ID of the endpoint service.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 

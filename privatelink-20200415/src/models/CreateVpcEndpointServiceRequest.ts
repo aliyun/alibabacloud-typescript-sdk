@@ -109,7 +109,7 @@ export class CreateVpcEndpointServiceRequest extends $dara.Model {
    * 
    * - **IPv4**: IPv4 (default).
    * - **DualStack**: dual-stack.
-   * > Only endpoint services whose backend resource type is nlb or gwlb support the DualStack IP address protocol. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.
+   * > Only endpoint services whose backend resource type is nlb or gwlb support DualStack. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.
    * 
    * @example
    * IPv4
@@ -165,7 +165,7 @@ export class CreateVpcEndpointServiceRequest extends $dara.Model {
    * @remarks
    * The region ID of the endpoint service.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/469325.html) operation to query the most recent region list.
+   * You can call [DescribeRegions](https://help.aliyun.com/document_detail/469325.html) to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -175,7 +175,7 @@ export class CreateVpcEndpointServiceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources by adding service resources to the endpoint.
+   * The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources to the endpoint service.
    */
   resource?: CreateVpcEndpointServiceRequestResource[];
   /**
@@ -204,7 +204,7 @@ export class CreateVpcEndpointServiceRequest extends $dara.Model {
    * - **nlb**: Network Load Balancer (NLB).
    * - **gwlb**: Gateway Load Balancer (GWLB).
    * 
-   * > Access to TCPSSL listeners of NLB is not supported.
+   * > TCPSSL listeners of NLB are not supported for access.
    * 
    * @example
    * slb
@@ -226,7 +226,7 @@ export class CreateVpcEndpointServiceRequest extends $dara.Model {
   serviceSupportIPv6?: boolean;
   /**
    * @remarks
-   * The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
+   * The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
    */
   supportedRegionList?: string[];
   /**

@@ -16,10 +16,8 @@ export class AttachSecurityGroupToVpcEndpointRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-   * 
-   * - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * 
-   * - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+   * - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+   * - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * false
@@ -27,7 +25,7 @@ export class AttachSecurityGroupToVpcEndpointRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The ID of the endpoint with which you want to associate the security group.
+   * The ID of the endpoint that you want to add to the security group.
    * 
    * This parameter is required.
    * 
@@ -37,7 +35,8 @@ export class AttachSecurityGroupToVpcEndpointRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The region ID of the endpoint with which you want to associate with the security group. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+   * The region ID of the endpoint that you want to add to the security group.
+   * You can call [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -47,7 +46,7 @@ export class AttachSecurityGroupToVpcEndpointRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the security group with which you want to associate the endpoint.
+   * The ID of the security group to which you want to add the endpoint.
    * 
    * This parameter is required.
    * 

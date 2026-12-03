@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVpcEndpointSecurityGroupsResponseBodySecurityGroups extends $dara.Model {
   /**
    * @remarks
-   * The ID of the security group that is associated with the endpoint.
+   * The ID of the security group associated with the endpoint.
    * 
    * @example
    * sg-hp33bw6ynvm2yb0e****
@@ -13,13 +13,10 @@ export class ListVpcEndpointSecurityGroupsResponseBodySecurityGroups extends $da
   securityGroupId?: string;
   /**
    * @remarks
-   * The associate status of the security group, valid values:
-   * 
-   * - Attaching: The security group is being attached.
-   * 
-   * - Attached: The security group is attached.
-   * 
-   * - Detaching: The security group is being detached.
+   * The association status of the security group. Valid values:
+   * - Attaching: being associated.
+   * - Attached: associated.
+   * - Detaching: being disassociated.
    * 
    * @example
    * Attached
@@ -51,7 +48,7 @@ export class ListVpcEndpointSecurityGroupsResponseBodySecurityGroups extends $da
 export class ListVpcEndpointSecurityGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 50
@@ -59,11 +56,9 @@ export class ListVpcEndpointSecurityGroupsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * - If no value is returned for **NextToken**, no next requests are performed.
-   * 
-   * - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+   * Indicates whether there is a next query token. Valid values:
+   * - If **NextToken** is empty, no next query exists.
+   * - If **NextToken** is returned, the value indicates the token for the next query.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -79,7 +74,7 @@ export class ListVpcEndpointSecurityGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the security groups.
+   * The security group information.
    */
   securityGroups?: ListVpcEndpointSecurityGroupsResponseBodySecurityGroups[];
   /**

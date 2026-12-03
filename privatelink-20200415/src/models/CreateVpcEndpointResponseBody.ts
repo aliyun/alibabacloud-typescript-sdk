@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVpcEndpointResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The protocol version. Valid values:
+   * The IP version. Valid values:
+   * 
+   * - **IPv4**: IPv4 (default).
+   * - **DualStack**: dual-stack.
    * 
    * @example
    * IPv4
@@ -13,7 +16,7 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
   addressIpVersion?: string;
   /**
    * @remarks
-   * The connection bandwidth of the endpoint. Unit: Mbps.
+   * The connection bandwidth of the endpoint. Unit: Mbit/s.
    * 
    * @example
    * 200
@@ -23,13 +26,25 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
    * @remarks
    * The endpoint connection status. Valid values:
    * 
+   * - **Pending**: Updating.
+   * 
+   * - **Connecting**: Connecting.
+   * 
+   * - **Connected**: Connected.
+   * 
+   * - **Disconnecting**: Disconnecting.
+   * 
+   * - **Disconnected**: Disconnected.
+   * 
+   * - **Deleting**: Deleting.
+   * 
    * @example
    * Disconnected
    */
   connectionStatus?: string;
   /**
    * @remarks
-   * The time when the endpoint was created.
+   * The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-01-02T19:11:12Z
@@ -37,7 +52,7 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The cross-region bandwidth value of the endpoint. This parameter is applicable only when the endpoint and the endpoint service are in different regions. Unit: Mbps.
+   * The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.
    * 
    * @example
    * 1000
@@ -46,6 +61,10 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
   /**
    * @remarks
    * The business status of the endpoint. Valid values:
+   * 
+   * - **Normal**: Normal.
+   * 
+   * - **FinancialLocked**: Locked due to overdue payment.
    * 
    * @example
    * Normal
@@ -85,7 +104,15 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
   endpointName?: string;
   /**
    * @remarks
-   * The endpoint status. Valid values:
+   * The status of the endpoint. Valid values:
+   * 
+   * - **Creating**: Creating.
+   * 
+   * - **Active**: Active.
+   * 
+   * - **Pending**: Updating.
+   * 
+   * - **Deleting**: Deleting.
    * 
    * @example
    * Active
@@ -133,7 +160,11 @@ export class CreateVpcEndpointResponseBody extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:
+   * Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
+   * 
+   * - **true**: Yes.
+   * 
+   * - **false**: No.
    * 
    * @example
    * false

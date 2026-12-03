@@ -13,9 +13,9 @@ export class CheckProductOpenResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether PrivateLink is activated.
+   * The activation status of PrivateLink.
    * 
-   * Only **true** is returned. The value indicates that PrivateLink is activated.
+   * The value can only be **true**, which indicates that PrivateLink is activated.
    * 
    * @example
    * true

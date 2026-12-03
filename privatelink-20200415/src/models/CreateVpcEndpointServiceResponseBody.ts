@@ -7,7 +7,7 @@ export class CreateVpcEndpointServiceResponseBodySupportedRegionSet extends $dar
    * @remarks
    * The business status of the region supported by the endpoint service. Valid values:
    * 
-   * - **Normal**: normal.
+   * - **Normal**: Normal.
    * - **FinancialLocked**: financial lock.
    * 
    * @example
@@ -29,12 +29,15 @@ export class CreateVpcEndpointServiceResponseBodySupportedRegionSet extends $dar
    */
   regionServiceStatus?: string;
   /**
+   * @remarks
+   * **[Deprecated]** The region ID supported by the endpoint service. Use SupportedRegionId instead.
+   * 
    * @deprecated
    */
   serviceRegionId?: string;
   /**
    * @remarks
-   * The ID of the region supported by the endpoint service.
+   * The ID of a region supported by the endpoint service.
    * 
    * @example
    * cn-hangzhou
@@ -92,7 +95,7 @@ export class CreateVpcEndpointServiceResponseBody extends $dara.Model {
   autoAcceptEnabled?: boolean;
   /**
    * @remarks
-   * The time when the endpoint service was created.
+   * The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
    * 
    * @example
    * 2022-01-02T19:11:12Z
@@ -118,7 +121,7 @@ export class CreateVpcEndpointServiceResponseBody extends $dara.Model {
    * @remarks
    * The business status of the endpoint service. Valid values:
    * 
-   * - **Normal**: normal.
+   * - **Normal**: Normal.
    * 
    * - **FinancialLocked**: financial lock.
    * 
@@ -190,7 +193,7 @@ export class CreateVpcEndpointServiceResponseBody extends $dara.Model {
   serviceSupportIPv6?: boolean;
   /**
    * @remarks
-   * The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
+   * The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
    */
   supportedRegionSet?: CreateVpcEndpointServiceResponseBodySupportedRegionSet[];
   /**

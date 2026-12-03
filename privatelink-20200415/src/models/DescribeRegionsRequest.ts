@@ -13,14 +13,14 @@ export class DescribeRegionsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The EPS resource type supported by PrivateLink. The available regions vary based on the service resource type. You can specify a service resource type when querying the regions where PrivateLink is available. Valid values:
+   * The EPS resource type. The regions supported by PrivateLink vary based on the EPS resource type. You can specify an EPS resource type when you query the regions supported by PrivateLink. Valid values:
    * 
-   * - **slb** (default): the service resource type is Classic Load Balancer (CLB).
-   * - **alb**: the service resource type is Application Load Balancer (ALB).
-   * - **nlb**: the service resource type is Network Load Balancer (NLB).
-   * - **gwlb**: the service resource type is Gateway Load Balancer (GWLB).
+   * - **slb** (default): Classic Load Balancer (CLB) for load balancing.
+   * - **alb**: Application Load Balancer (ALB) for load balancing.
+   * - **nlb**: Network Load Balancer (NLB) for load balancing.
+   * - **gwlb**: Gateway Load Balancer (GWLB) for load balancing.
    * 
-   * - **ALL**: all of the preceding types.
+   * - **ALL**: All the preceding EPS resource types.
    * 
    * @example
    * slb

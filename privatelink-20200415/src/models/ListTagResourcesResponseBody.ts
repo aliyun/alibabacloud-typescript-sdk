@@ -13,11 +13,11 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The resource type. Valid values:
    * 
-   * - **vpcendpoint**: endpoint
+   * - **vpcendpoint**: endpoint.                                
    * 
-   * - **vpcendpointservice**: endpoint service
+   * - **vpcendpointservice**: endpoint service.
    * 
    * @example
    * vpcendpoint
@@ -25,7 +25,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The key of tag N added to the resource.
+   * The tag key.
    * 
    * @example
    * endpoint
@@ -33,7 +33,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The value of tag N added to the resource.
+   * The tag value.
    * 
    * @example
    * FinanceJoshua
@@ -69,11 +69,11 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+   * Specifies whether a next query token is available. Valid values:
    * 
-   * - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
+   * - If this is the first query or no next query is available, you do not need to specify this parameter.
    * 
-   * - If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.
+   * - If a next query is available, set the value to the **NextToken** value returned in the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -89,7 +89,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resources to which the tags are added.
+   * The information about the resources to which tags are bound.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources[];
   static names(): { [key: string]: string } {

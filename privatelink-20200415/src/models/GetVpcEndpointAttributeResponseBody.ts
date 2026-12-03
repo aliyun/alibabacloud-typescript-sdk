@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The protocol version. Valid values:
+   * The IP version. Valid values:
    * 
    * - **IPv4**: IPv4.
-   * - **DualStack**: dual-stack.
+   * 
+   * - **DualStack**: Dual-stack.
    * 
    * @example
    * IPv4
@@ -16,7 +17,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   addressIpVersion?: string;
   /**
    * @remarks
-   * The bandwidth of the endpoint connection. Unit: Mbps.
+   * The connection bandwidth of the endpoint. Unit: Mbit/s.
    * 
    * @example
    * 1024
@@ -26,19 +27,19 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The endpoint connection status. Valid values:
    * 
-   * - **Pending**: being modified.
+   * - **Pending**: The endpoint is being modified.
    * 
-   * - **Connecting**: connecting.
+   * - **Connecting**: The endpoint is being connected.
    * 
-   * - **Connected**: connected.
+   * - **Connected**: The endpoint is connected.
    * 
-   * - **Disconnecting**: disconnecting.
+   * - **Disconnecting**: The endpoint is being disconnected.
    * 
-   * - **Disconnected**: disconnected.
+   * - **Disconnected**: The endpoint is disconnected.
    * 
-   * - **Deleting**: being deleted.
+   * - **Deleting**: The endpoint is being deleted.
    * 
-   * - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+   * - **ServiceDeleted**: The associated endpoint service is deleted.
    * 
    * @example
    * Connected
@@ -46,7 +47,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The time when the endpoint was created.
+   * The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2021-09-24T18:00:07Z
@@ -54,7 +55,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The cross-region bandwidth of the endpoint. Unit: Mbps.
+   * The cross-region bandwidth of the endpoint. Unit: Mbit/s.
    * 
    * @example
    * 1000
@@ -66,7 +67,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * 
    * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: Financial lock.
+   * - **FinancialLocked**: Locked due to overdue payments.
    * 
    * @example
    * Normal
@@ -82,7 +83,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   endpointDescription?: string;
   /**
    * @remarks
-   * The endpoint domain name.
+   * The domain name of the endpoint.
    * 
    * @example
    * ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
@@ -90,7 +91,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   endpointDomain?: string;
   /**
    * @remarks
-   * The endpoint ID.
+   * The ID of the endpoint.
    * 
    * @example
    * ep-hp33b2e43fays7s8****
@@ -108,13 +109,13 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The status of the endpoint. Valid values:
    * 
-   * - **Creating**: being created.
+   * - **Creating**: The endpoint is being created.
    * 
-   * - **Active**: available.
+   * - **Active**: The endpoint is active.
    * 
-   * - **Pending**: being modified.
+   * - **Pending**: The endpoint is being modified.
    * 
-   * - **Deleting**: being deleted.
+   * - **Deleting**: The endpoint is being deleted.
    * 
    * @example
    * Active
@@ -124,10 +125,11 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The endpoint type. Valid values:
    * 
-   * - **Interface**: interface endpoint.
+   * - **Interface**: Interface endpoint.
    * 
-   * - **Reverse**: reverse endpoint.
-   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe).
+   * - **Reverse**: Reverse endpoint.
+   * 
+   * - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
    * 
    * @example
    * Interface
@@ -137,9 +139,9 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The payer. Valid values:
    * 
-   * - **Endpoint**: the service consumer.
+   * - **Endpoint**: The service consumer.
    * 
-   * - **EndpointService**: the service provider.
+   * - **EndpointService**: The service provider.
    * 
    * @example
    * Endpoint
@@ -147,7 +149,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   payer?: string;
   /**
    * @remarks
-   * The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+   * The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
    * {
@@ -175,11 +177,11 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   policyDocument?: string;
   /**
    * @remarks
-   * Indicates whether managed protection is enabled. This parameter takes effect only when the STS calling method is used. Valid values:
+   * Indicates whether managed protection is enabled for STS calls. Valid values:
    * 
-   * **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete the endpoint by using STS.
+   * - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
    * 
-   * **false**: disabled.
+   * - **false**: Disabled.
    * 
    * This parameter is required.
    */
@@ -202,7 +204,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmz7nocpei***
@@ -210,11 +212,11 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+   * Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
    * 
-   * - **true**: The endpoint and the endpoint service belong to the same account.
+   * - **true**: Yes.
    * 
-   * - **false**: The endpoint and the endpoint service belong to different accounts.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -222,7 +224,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   resourceOwner?: boolean;
   /**
    * @remarks
-   * The ID of the endpoint service with which the endpoint is associated.
+   * The ID of the endpoint service associated with the endpoint.
    * 
    * @example
    * epsrv-hp3vpx8yqxblby3i****
@@ -230,7 +232,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The name of the endpoint service with which the endpoint is associated.
+   * The name of the endpoint service associated with the endpoint.
    * 
    * @example
    * com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****
@@ -238,7 +240,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The region ID of the endpoint service with which the endpoint is associated.
+   * The region ID of the endpoint service associated with the endpoint.
    * 
    * @example
    * cn-hangzhou
@@ -254,11 +256,11 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
+   * Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
    * 
-   * - **true**: enabled.
+   * - **true**: Yes.
    * 
-   * - **false**: disabled.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -266,7 +268,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   zoneAffinityEnabled?: boolean;
   /**
    * @remarks
-   * The number of private IP addresses assigned to the endpoint elastic network interface (ENI) in each zone. The value is fixed to **1**.
+   * The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
    * 
    * @example
    * 1

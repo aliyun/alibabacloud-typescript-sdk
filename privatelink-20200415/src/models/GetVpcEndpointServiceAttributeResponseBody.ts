@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet extends $dara.Model {
   /**
    * @remarks
-   * The business status of the endpoint service in the supported region. Valid values:
+   * The business status of the region supported by the endpoint service. Valid values:
    * 
-   * - **Normal**: The service is operating normally in the supported region.
-   * 
-   * - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+   * - **Normal**: Normal.
+   * - **FinancialLocked**: Locked due to overdue payments.
    * 
    * @example
    * Normal
@@ -17,29 +16,31 @@ export class GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet extend
   regionBusinessStatus?: string;
   /**
    * @remarks
-   * The status of the endpoint service in the supported region. Valid values:
+   * The status of the region supported by the endpoint service. Valid values:
    * 
-   * - **Pending**: The supported region is being modified.
-   * 
-   * - **Available**: The service is available in the supported region.
-   * 
-   * - **Deleting**: The supported region is being deleted.
-   * 
-   * - **Failed**: The service failed to be deployed in the supported region.
-   * 
-   * - **Closed**: The endpoint service is not available in the supported region.
+   * - **Pending**: Updating.
+   * - **Available**: Available.
+   * - **Deleting**: Deleting.
+   * - **Failed**: Failed.
+   * - **Closed**: Closed.
    * 
    * @example
    * Available
    */
   regionServiceStatus?: string;
   /**
+   * @remarks
+   * **[Deprecated]** This field is deprecated. To obtain the ID of the region supported by the endpoint service, refer to SupportedRegionId.
+   * 
+   * @example
+   * cn-wulanchabu
+   * 
    * @deprecated
    */
   serviceRegionId?: string;
   /**
    * @remarks
-   * The ID of the supported region.
+   * The ID of the region supported by the endpoint service.
    * 
    * @example
    * cn-hangzhou
@@ -75,11 +76,10 @@ export class GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet extend
 export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The IP address version. Valid values:
+   * The IP version. Valid values:
    * 
-   * - **IPv4**: The IPv4 address family.
-   * 
-   * - **DualStack**: The dual stack IP address family.
+   * - **IPv4**: IPv4.
+   * - **DualStack**: Dual-stack.
    * 
    * @example
    * IPv4
@@ -89,9 +89,9 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
    * @remarks
    * Specifies whether to automatically accept endpoint connections. Valid values:
    * 
-   * - **true**: Endpoint connections are automatically accepted.
+   * - **true**: Automatically accepts endpoint connections.
    * 
-   * - **false**: Endpoint connections are not automatically accepted.
+   * - **false**: Does not automatically accept endpoint connections.
    * 
    * @example
    * true
@@ -99,7 +99,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   autoAcceptEnabled?: boolean;
   /**
    * @remarks
-   * The default maximum bandwidth of an endpoint connection, in Mbps. Valid values are **100 to 10,240**.
+   * The default connection bandwidth. Unit: Mbps. Valid values: **100 to 10240**.
    * 
    * @example
    * 3072
@@ -107,7 +107,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   connectBandwidth?: number;
   /**
    * @remarks
-   * The time the service was created.
+   * The time when the endpoint service was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2020-01-02T19:11:12Z
@@ -115,7 +115,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The maximum bandwidth of the endpoint connection, in Mbps.
+   * The maximum bandwidth of the endpoint connection. Unit: Mbps.
    * 
    * @example
    * 1024
@@ -123,7 +123,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   maxBandwidth?: number;
   /**
    * @remarks
-   * The minimum bandwidth of the endpoint connection, in Mbps.
+   * The minimum bandwidth of the endpoint connection. Unit: Mbps.
    * 
    * @example
    * 100
@@ -131,10 +131,9 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   minBandwidth?: number;
   /**
    * @remarks
-   * The party that pays for the service. Valid values:
+   * The payer. Valid values:
    * 
    * - **Endpoint**: The service consumer.
-   * 
    * - **EndpointService**: The service provider.
    * 
    * @example
@@ -143,7 +142,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   payer?: string;
   /**
    * @remarks
-   * The region where the service is deployed.
+   * The region to which the endpoint service belongs.
    * 
    * @example
    * cn-huhehaote
@@ -167,11 +166,11 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The business status of the service. Valid values:
+   * The business status of the endpoint service. Valid values:
    * 
-   * - **Normal**: The service is operating normally.
+   * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+   * - **FinancialLocked**: Locked due to overdue payments.
    * 
    * @example
    * Normal
@@ -179,7 +178,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceBusinessStatus?: string;
   /**
    * @remarks
-   * The description of the service.
+   * The description of the endpoint service.
    * 
    * @example
    * This is my EndpointService.
@@ -187,7 +186,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceDescription?: string;
   /**
    * @remarks
-   * The domain name of the service.
+   * The service domain name of the endpoint service.
    * 
    * @example
    * epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com
@@ -195,7 +194,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceDomain?: string;
   /**
    * @remarks
-   * The ID of the service.
+   * The ID of the endpoint service.
    * 
    * @example
    * epsrv-hp3vpx8yqxblby3i****
@@ -203,7 +202,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The name of the service.
+   * The name of the endpoint service.
    * 
    * @example
    * com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
@@ -211,15 +210,12 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The type of the service resource. Valid values:
+   * The service resource type. Valid values:
    * 
-   * - **slb**: The service resource is a Classic Load Balancer (CLB).
-   * 
-   * - **alb**: The service resource is an Application Load Balancer (ALB).
-   * 
-   * - **nlb**: The service resource is a Network Load Balancer (NLB).
-   * 
-   * - **gwlb**: The service resource is a Gateway Load Balancer (GWLB).
+   * - **slb**: The service resource type is Classic Load Balancer (CLB).
+   * - **alb**: The service resource type is Application Load Balancer (ALB).
+   * - **nlb**: The service resource type is Network Load Balancer (NLB).
+   * - **gwlb**: The service resource type is Gateway Load Balancer (GWLB).
    * 
    * @example
    * slb
@@ -227,15 +223,15 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceResourceType?: string;
   /**
    * @remarks
-   * The status of the service. Valid values:
+   * The status of the endpoint service. Valid values:
    * 
-   * - **Creating**: The service is being created.
+   * - **Creating**: Creating.
    * 
-   * - **Pending**: The service is being updated.
+   * - **Pending**: Updating.
    * 
-   * - **Active**: The service is available.
+   * - **Active**: Active.
    * 
-   * - **Deleting**: The service is being deleted.
+   * - **Deleting**: Deleting.
    * 
    * @example
    * Active
@@ -243,11 +239,10 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceStatus?: string;
   /**
    * @remarks
-   * Specifies whether the service supports IPv6. Valid values:
+   * Specifies whether the endpoint service supports IPv6. Valid values:
    * 
-   * - **true**: The service supports IPv6.
-   * 
-   * - **false** (default): The service does not support IPv6.
+   * - **true**: Yes.
+   * - **false** (default): No.
    * 
    * @example
    * false
@@ -257,11 +252,10 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceSupportIPv6?: boolean;
   /**
    * @remarks
-   * The endpoint type.
+   * The endpoint type. Valid values:
    * 
-   * - **Interface**: An interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) instances as service resources.
-   * 
-   * - **GatewayLoadBalancer**: A gateway endpoint. You can add Gateway Load Balancer (GWLB) instances as service resources.
+   * - **Interface**: Interface endpoint. You can add service resource types such as Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB).
+   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) as a service resource.
    * 
    * @example
    * Interface
@@ -269,16 +263,15 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   serviceType?: string;
   /**
    * @remarks
-   * The regions where the service is supported. Service consumers can create endpoint connections to the service from these regions.
+   * The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
    */
   supportedRegionSet?: GetVpcEndpointServiceAttributeResponseBodySupportedRegionSet[];
   /**
    * @remarks
-   * Specifies whether zone affinity is enabled. Valid values:
+   * Specifies whether zone affinity is enabled for the endpoint domain name. Valid values:
    * 
-   * - **true** (default): Zone affinity is enabled.
-   * 
-   * - **false**: Zone affinity is disabled.
+   * - **true** (default): Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -286,7 +279,7 @@ export class GetVpcEndpointServiceAttributeResponseBody extends $dara.Model {
   zoneAffinityEnabled?: boolean;
   /**
    * @remarks
-   * The zones where the service is available.
+   * The list of zones to which the service resources belong.
    */
   zones?: string[];
   static names(): { [key: string]: string } {

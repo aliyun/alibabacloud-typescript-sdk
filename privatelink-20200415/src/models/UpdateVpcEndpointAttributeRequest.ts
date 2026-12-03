@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The protocol version. Valid values:
+   * The IP version. Valid values:
    * 
    * - **IPv4**: IPv4.
    * - **DualStack**: dual-stack.
-   * > To enable dual-stack for the endpoint, the endpoint service connected to the endpoint and the VPC in which the endpoint resides must both support dual-stack.
+   * > To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.
    * 
    * @example
    * IPv4
@@ -17,9 +17,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   addressIpVersion?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
-   * 
-   * You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The **ClientToken** parameter supports only ASCII characters.
    * 
    * @example
    * 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
@@ -31,7 +29,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
    * 
    * - **Minimum value**: 100.
    * - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
-   * > Before you specify this parameter, make sure that the endpoint is a cross-region endpoint.
+   * > To specify this parameter, make sure that the endpoint is a cross-region endpoint.
    * 
    * @example
    * 1000
@@ -39,8 +37,8 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   crossRegionBandwidth?: number;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-   * - **true**: sends a check request without performing the update gateway endpoint attribute operation. The system checks the request for potential issues, including missing parameter values, incorrect request format, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+   * Specifies whether to perform a dry run. Valid values:
+   * - **true**: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
    * - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
@@ -51,7 +49,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
    * @remarks
    * The description of the endpoint.
    * 
-   * The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+   * The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
    * 
    * @example
    * This is my Endpoint.
@@ -69,9 +67,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   endpointId?: string;
   /**
    * @remarks
-   * The name of the endpoint.
-   * 
-   * The name must be 2 to 128 characters in length, and can contain letters, digits, hyphens (-), and underscores (_). The name must start with a letter or a Chinese character.
+   * The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).
    * 
    * @example
    * test
@@ -79,7 +75,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   endpointName?: string;
   /**
    * @remarks
-   * The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+   * The RAM access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
    * {
@@ -107,7 +103,7 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   policyDocument?: string;
   /**
    * @remarks
-   * The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+   * The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -125,10 +121,10 @@ export class UpdateVpcEndpointAttributeRequest extends $dara.Model {
   resetPolicy?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable nearest access for the endpoint domain name of the connected service. Valid values:
+   * Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
    * 
-   * - **true**: enabled.
-   * - **false**: disabled.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false

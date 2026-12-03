@@ -48,6 +48,7 @@ export class CreateVpcEndpointRequestZone extends $dara.Model {
   /**
    * @remarks
    * The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+   * > You can specify this parameter only when the AddressIpVersion property is set to DualStack.
    * 
    * @example
    * 2408:4005:34d:****:a58b:62a3:6b55:****
@@ -55,7 +56,8 @@ export class CreateVpcEndpointRequestZone extends $dara.Model {
   ipv6Address?: string;
   /**
    * @remarks
-   * The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI).
+   * The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
+   * You can configure settings for up to 10 vSwitches.
    * 
    * @example
    * vsw-hp3uf6045ljdhd5zr****
@@ -64,6 +66,8 @@ export class CreateVpcEndpointRequestZone extends $dara.Model {
   /**
    * @remarks
    * The zone of the endpoint.
+   * 
+   * You can specify up to 10 zones.
    * 
    * @example
    * cn-huhehaote-b
@@ -107,7 +111,11 @@ export class CreateVpcEndpointRequestZone extends $dara.Model {
 export class CreateVpcEndpointRequest extends $dara.Model {
   /**
    * @remarks
-   * The protocol version. Valid values:
+   * The IP version. Valid values:
+   * 
+   * - **IPv4**: IPv4 (default).
+   * - **DualStack**: dual-stack.
+   * > For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
    * 
    * @example
    * IPv4
@@ -117,13 +125,20 @@ export class CreateVpcEndpointRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
+   * You can generate the parameter value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters.
+   * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe637760
    */
   clientToken?: string;
   /**
    * @remarks
-   * The cross-region bandwidth value. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbps. Valid values:
+   * The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
+   * 
+   * - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.
+   * - **Minimum value**: 100.
+   * - **Maximum value**: Subject to the quota of the current account. For more information, see the [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits) section.
+   * > To specify this parameter, make sure that you are creating a cross-region endpoint.
    * 
    * @example
    * 1000
@@ -131,7 +146,9 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   crossRegionBandwidth?: number;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+   * Specifies whether to perform a dry run on the request. Valid values:
+   * - **true**: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+   * - **false** (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
    * 
    * @example
    * false
@@ -141,6 +158,8 @@ export class CreateVpcEndpointRequest extends $dara.Model {
    * @remarks
    * The description of the endpoint.
    * 
+   * The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+   * 
    * @example
    * This is my Endpoint.
    */
@@ -148,6 +167,8 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the endpoint.
+   * 
+   * The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
    * 
    * @example
    * test
@@ -157,13 +178,20 @@ export class CreateVpcEndpointRequest extends $dara.Model {
    * @remarks
    * The endpoint type. Valid values:
    * 
+   * - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.
+   * 
+   * - **Reverse**: reverse endpoint. You can add a VPC NAT gateway as a service resource.
+   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.
+   * 
+   * > Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.
+   * 
    * @example
    * Interface
    */
   endpointType?: string;
   /**
    * @remarks
-   * The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+   * The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
    * {
@@ -191,7 +219,10 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   policyDocument?: string;
   /**
    * @remarks
-   * Specifies whether to enable managed protection. This parameter takes effect only when the request is made by using Security Token Service (STS). Valid values:
+   * Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
+   *  
+   * - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+   * - **false** (default): Disabled.
    * 
    * @example
    * false
@@ -200,6 +231,8 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID of the endpoint.
+   * 
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -217,10 +250,10 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The security groups that are associated with the endpoint elastic network interface (ENI).
+   * The list of security groups associated with the endpoint elastic network interface (ENI).
    * 
    * @example
-   * sg-hp33bw6ynvm2yb0e****
+   * ["sg-bp1****o5nq"]
    */
   securityGroupId?: string[];
   /**
@@ -249,7 +282,7 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   serviceRegionId?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: CreateVpcEndpointRequestTag[];
   /**
@@ -264,12 +297,15 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The endpoint zones.
+   * The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.
    */
   zone?: CreateVpcEndpointRequestZone[];
   /**
    * @remarks
-   * Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:
+   * Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false** (default): No.
    * 
    * @example
    * false
@@ -277,7 +313,7 @@ export class CreateVpcEndpointRequest extends $dara.Model {
   zoneAffinityEnabled?: boolean;
   /**
    * @remarks
-   * The number of private IP addresses for the ENI in each zone. Set the value to **1**.
+   * The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
    * 
    * @example
    * 1

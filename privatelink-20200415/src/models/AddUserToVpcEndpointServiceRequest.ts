@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddUserToVpcEndpointServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
-   * 
-   * You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. **ClientToken** can contain only ASCII characters.
    * 
    * @example
    * 0c593ea1-3bea-11e9-b96b-88e9fe637760
@@ -15,11 +13,9 @@ export class AddUserToVpcEndpointServiceRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run, without performing the actual request. Valid values:
-   * 
-   * - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * 
-   * - **false** (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+   * Specifies whether to perform a dry run on the request. Valid values:
+   * - **true**: performs a dry run and does not add the account to the service whitelist. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the corresponding error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
+   * - **false** (default): sends a regular request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * false
@@ -27,7 +23,7 @@ export class AddUserToVpcEndpointServiceRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The region ID of the endpoint service. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+   * The ID of the region where you want to add an account to the service whitelist. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -37,7 +33,7 @@ export class AddUserToVpcEndpointServiceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The endpoint service ID.
+   * The ID of the endpoint service.
    * 
    * This parameter is required.
    * 
@@ -47,18 +43,30 @@ export class AddUserToVpcEndpointServiceRequest extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The whitelist in the format of Aliyun Resource Name (ARN).
+   * The service whitelist in ARN format. Valid values:
+   * - `*`: grants permissions to all Alibaba Cloud accounts.
+   * - `acs:ram:*:<Alibaba Cloud account UID>:*` (the Alibaba Cloud account UID is the UID of the Alibaba Cloud account): grants permissions to a specified Alibaba Cloud account, including all RAM users, groups, and roles under the account. Currently, only authorization at the Alibaba Cloud account granularity is supported, and granular access control for RAM users, groups, or roles is not supported.
+   * 
+   * Specify either UserARN or UserId. We recommend that you use UserARN.
+   * 
+   * >Notice: If the input for UserARN is an Alibaba Cloud account UID, the system will automatically transform it to the ARN format. For example, if you enter 1234567890, the system will automatically transform it to `acs:ram:*:1234567890:*`.
+   * 
+   * >Notice: If you specify the Settings for both UserId and UserARN, their semantics must be consistent. For example, if the UserId Settings is 1234567890 and you also specify the UserARN Settings, the UserARN Settings must be `acs:ram:*:1234567890:*` or 1234567890.
    * 
    * @example
-   * acs:ram:*:<account-id>:*
+   * acs:ram:*:1234567890:*
    */
   userARN?: string;
   /**
    * @remarks
-   * The account ID that you want to add to the whitelist.
+   * The service whitelist in UID format. Enter the UID of the Alibaba Cloud account.
+   * 
+   * Specify either UserARN or UserId. We recommend that you use UserARN.
+   * 
+   * >Notice: If both UserId and UserARN are specified, they must be semantically consistent. For example, if UserId is set to 1234567890 and UserARN is also specified, UserARN must be `acs:ram:*:1234567890:*` or 1234567890.
    * 
    * @example
-   * 132193271328****
+   * 1234567890
    */
   userId?: number;
   static names(): { [key: string]: string } {

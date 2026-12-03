@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListVpcEndpointServicesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance. You can specify up to 20 tag keys. The key cannot be an empty string.
+   * The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -15,9 +15,9 @@ export class ListVpcEndpointServicesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the instance. You can specify up to 20 tag values. The value can be an empty string.
+   * The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
    * 
-   * The value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceJoshua
@@ -49,11 +49,10 @@ export class ListVpcEndpointServicesRequestTag extends $dara.Model {
 export class ListVpcEndpointServicesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address version. Valid values:
+   * The IP version. Valid values:
    * 
-   * - **IPv4**: IPv4 type.
-   * 
-   * - **DualStack**: Dual-stack type.
+   * - **IPv4**: IPv4.
+   * - **DualStack**: Dual-stack.
    * 
    * @example
    * IPv4
@@ -63,9 +62,9 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to automatically accept endpoint connections. Valid values:
    * 
-   * - **true**: Automatically accept endpoint connections.
+   * - **true**: Automatically accepts endpoint connections.
    * 
-   * - **false**: Do not automatically accept endpoint connections.
+   * - **false**: Does not automatically accept endpoint connections.
    * 
    * @example
    * false
@@ -73,7 +72,7 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
   autoAcceptEnabled?: boolean;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: **1** to **1000**. Default value: **50**.
+   * The number of entries to return on each page. Valid values: **1** to **1000**. Default value: **50**.
    * 
    * @example
    * 50
@@ -81,11 +80,9 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token for the next query. Valid values:
-   * 
-   * - Leave this parameter empty for the first query or when no further results exist.
-   * 
-   * - If another query is needed, set this parameter to the NextToken value returned in the previous API call.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
+   * - If a next query is to be sent, set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -93,9 +90,9 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the region where the endpoint service is deployed.
+   * The region ID of the endpoint service.
    * 
-   * Call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 
@@ -123,9 +120,9 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
    * @remarks
    * The business status of the endpoint service. Valid values:
    * 
-   * - **Normal**: The endpoint service is running as expected.
+   * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+   * - **FinancialLocked**: Locked due to overdue payment.
    * 
    * @example
    * Normal
@@ -149,15 +146,13 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The type of the service resource. Valid values:
+   * The service resource type. Valid values:
    * 
-   * - **slb**: The service resource is a Classic Load Balancer (CLB) instance.
+   * - **slb**: Classic Load Balancer (CLB) for traditional load balancing.
    * 
-   * - **alb**: The service resource is an Application Load Balancer (ALB) instance.
-   * 
-   * - **nlb**: The service resource is a Network Load Balancer (NLB) instance.
-   * 
-   * - **gwlb**: The service resource is a Gateway Load Balancer (GWLB) instance.
+   * - **alb**: Application Load Balancer (ALB) for application load balancing.
+   * - **nlb**: Network Load Balancer (NLB) for network load balancing.
+   * - **gwlb**: Gateway Load Balancer (GWLB) for gateway load balancing.
    * 
    * @example
    * slb
@@ -186,10 +181,9 @@ export class ListVpcEndpointServicesRequest extends $dara.Model {
   tag?: ListVpcEndpointServicesRequestTag[];
   /**
    * @remarks
-   * Specifies whether zonal affinity is enabled for domain name resolution. Valid values:
+   * Specifies whether to support zone affinity for the endpoint domain name of the connected service. Valid values:
    * 
    * - **true**: Yes.
-   * 
    * - **false**: No.
    * 
    * @example

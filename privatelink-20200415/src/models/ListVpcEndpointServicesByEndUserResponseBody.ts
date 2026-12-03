@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVpcEndpointServicesByEndUserResponseBodyServicesTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key.
+   * The tag key of the instance.
    * 
    * @example
    * FinanceDept
@@ -13,7 +13,7 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServicesTags extends $d
   key?: string;
   /**
    * @remarks
-   * The tag value.
+   * The tag value of the instance.
    * 
    * @example
    * FinanceJoshua
@@ -47,9 +47,8 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
    * @remarks
    * The IP version. Valid values:
    * 
-   * - **IPv4**: The service supports IPv4.
-   * 
-   * - **DualStack**: The service supports both IPv4 and IPv6 (dual stack).
+   * - **IPv4**: IPv4.
+   * - **DualStack**: dual-stack.
    * 
    * @example
    * IPv4
@@ -57,11 +56,10 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   addressIpVersion?: string;
   /**
    * @remarks
-   * Specifies whether connection requests are automatically accepted. Valid values:
+   * Specifies whether to automatically accept endpoint connections. Valid values:
    * 
-   * - **true**: Connection requests are automatically accepted.
-   * 
-   * - **false**: Connection requests must be manually accepted.
+   * - **true**: automatically accepts endpoint connections.
+   * - **false**: does not automatically accept endpoint connections.
    * 
    * @example
    * true
@@ -89,7 +87,7 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   resourceGroupId?: string;
   /**
    * @remarks
-   * The domain name of the endpoint service.
+   * The domain name of the endpoint service that can be associated when you create an endpoint.
    * 
    * @example
    * epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com
@@ -97,7 +95,7 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   serviceDomain?: string;
   /**
    * @remarks
-   * The ID of the endpoint service.
+   * The ID of the endpoint service that can be associated when you create an endpoint.
    * 
    * @example
    * epsrv-hp3vpx8yqxblby3i****
@@ -105,7 +103,7 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   serviceId?: string;
   /**
    * @remarks
-   * The name of the endpoint service.
+   * The name of the endpoint service that can be associated when you create an endpoint.
    * 
    * @example
    * com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
@@ -113,13 +111,12 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   serviceName?: string;
   /**
    * @remarks
-   * The service resource type.
+   * The service resource type. Valid values:
    * 
-   * - **slb**: A Classic Load Balancer (CLB) instance.
-   * 
-   * - **alb**: An Application Load Balancer (ALB) instance.
-   * 
-   * - **nlb**: A Network Load Balancer (NLB) instance.
+   * - **slb**: Classic Load Balancer (CLB).
+   * - **alb**: Application Load Balancer (ALB).
+   * - **nlb**: Network Load Balancer (NLB).
+   * - **gwlb**: Gateway Load Balancer (GWLB).
    * 
    * @example
    * slb
@@ -129,9 +126,9 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
    * @remarks
    * Specifies whether the endpoint service supports IPv6. Valid values:
    * 
-   * - **true**: The endpoint service supports IPv6.
+   * - **true**: yes.
    * 
-   * - **false**: The endpoint service does not support IPv6.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -139,9 +136,10 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   serviceSupportIPv6?: boolean;
   /**
    * @remarks
-   * The type of the endpoint service.
+   * The endpoint type. Valid values:
    * 
-   * The value is always **Interface**. This indicates an interface endpoint where you can add service resources such as Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB).
+   * - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
    * 
    * @example
    * Interface
@@ -149,17 +147,20 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   serviceType?: string;
   /**
    * @remarks
-   * A list of tags.
+   * The list of tags.
    */
   tags?: ListVpcEndpointServicesByEndUserResponseBodyServicesTags[];
+  /**
+   * @remarks
+   * Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.
+   */
   vpcEndpointPolicySupported?: boolean;
   /**
    * @remarks
-   * Specifies whether zone affinity is enabled. Valid values:
+   * Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:
    * 
-   * - **true**: Zone affinity is enabled.
-   * 
-   * - **false**: Zone affinity is disabled.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -167,7 +168,7 @@ export class ListVpcEndpointServicesByEndUserResponseBodyServices extends $dara.
   zoneAffinityEnabled?: boolean;
   /**
    * @remarks
-   * The zones where the endpoint service is available.
+   * The zones of the endpoint service that can be associated when you create an endpoint.
    */
   zones?: string[];
   static names(): { [key: string]: string } {
@@ -234,11 +235,9 @@ export class ListVpcEndpointServicesByEndUserResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. Valid values:
-   * 
-   * - If this parameter is empty, all results have been returned.
-   * 
-   * - If a value is returned, use it in a subsequent request to retrieve the next page of results.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** returns a value, the value indicates the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
