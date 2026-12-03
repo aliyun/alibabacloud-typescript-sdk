@@ -16,7 +16,7 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
    * The key of the baseline name.
    * 
    * @example
-   * Access Key泄露
+   * Access key leakage
    */
   baselineNameKey?: string;
   /**

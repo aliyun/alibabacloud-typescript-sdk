@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeCheckScopeConfigInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the request.
+   * The status code returned for the request.
    * 
    * @example
    * 200

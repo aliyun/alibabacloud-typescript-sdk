@@ -64,7 +64,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies ex
    * *   **requiredAttestors**: the required witnesses.
    * 
    * @example
-   * {\\"PolicyMode\\":\\"requireAttestor\\",\\"RequiredAttestors\\":[\\"test-xcs-04-11-hhht\\"]}
+   * {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-hhht\"]}
    */
   policy?: { [key: string]: any };
   /**

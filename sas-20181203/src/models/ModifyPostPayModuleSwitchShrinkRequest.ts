@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -13,19 +13,25 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
-   * - true: Only prechecks the request and does not perform the actual operation.
-   * - false: Performs the actual operation.
+   * Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The switch configuration for the EDR module.
+   * The switch configurations for the EDR module.
    */
   edrModuleSwitchShrink?: string;
   /**
    * @remarks
-   * Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:
+   * Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+   * 
+   * @example
+   * false
+   */
+  freeTrial?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to automatically bind new assets to host and container protection. Valid values:
    * 
    * - **0**: disabled
    * - **1**: enabled
@@ -51,7 +57,7 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
    * @remarks
    * The pay-as-you-go instance ID. This parameter is required.
    * 
-   * > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
+   * > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
    * 
    * @example
    * postpay-sas-**
@@ -59,18 +65,18 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
   postPayInstanceId?: string;
   /**
    * @remarks
-   * The switch status of the pay-as-you-go modules. The value is a JSON string. Valid values:
+   * The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
    * - Key:
-   *   - **VUL**: Vulnerability fixing module
-   *   - **CSPM**: Cloud Security Posture Management module
-   *   - **AGENTLESS**: Agentless detection module
-   *   - **SERVERLESS**: Serverless security module
-   *   - **CTDR**: Cloud Threat Detection and Response module
-   *   - **POST_HOST**: Host and container security module
-   *   - **SDK**: Malicious file detection SDK module
-   *   - **RASP**: Application protection module
-   *   - **CTDR_STORAGE**: Log management module
-   *   - **ANTI_RANSOMWARE**: Anti-ransomware management
+   *   - **VUL**: vulnerability fixing module
+   *   - **CSPM**: cloud security posture management module
+   *   - **AGENTLESS**: agentless detection module
+   *   - **SERVERLESS**: serverless security module
+   *   - **CTDR**: threat analysis and response module
+   *   - **POST_HOST**: host and container security module
+   *   - **SDK**: malicious file detection SDK module
+   *   - **RASP**: application protection module
+   *   - **CTDR_STORAGE**: log management module
+   *   - **ANTI_RANSOMWARE**: anti-ransomware management
    * - Value: 0 indicates disabled, and 1 indicates enabled.
    * 
    * > The values of modules that are not specified remain unchanged.
@@ -83,7 +89,7 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
   postPayModuleSwitch?: string;
   /**
    * @remarks
-   * The switch status of the pay-as-you-go modules.
+   * The switches of pay-as-you-go modules.
    * >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
    */
   postPayModuleSwitchObjShrink?: string;
@@ -92,6 +98,7 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
       edrModuleSwitchShrink: 'EdrModuleSwitch',
+      freeTrial: 'FreeTrial',
       postPaidHostAutoBind: 'PostPaidHostAutoBind',
       postPaidHostAutoBindVersion: 'PostPaidHostAutoBindVersion',
       postPayInstanceId: 'PostPayInstanceId',
@@ -105,6 +112,7 @@ export class ModifyPostPayModuleSwitchShrinkRequest extends $dara.Model {
       clientToken: 'string',
       dryRun: 'boolean',
       edrModuleSwitchShrink: 'string',
+      freeTrial: 'boolean',
       postPaidHostAutoBind: 'number',
       postPaidHostAutoBindVersion: 'number',
       postPayInstanceId: 'string',

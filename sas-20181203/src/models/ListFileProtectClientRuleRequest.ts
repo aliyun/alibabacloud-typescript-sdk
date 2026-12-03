@@ -21,7 +21,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
   alertLevel?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,15 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The name of the file.
+   * 
+   * @example
+   * test
+   */
+  fileName?: string;
+  /**
+   * @remarks
+   * The maximum number of entries to return per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -50,11 +58,11 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
    * @remarks
    * The rule action. Valid values:
    * 
-   * - **block**: Block.
+   * - **block**: block
    * 
-   * - **monitor**: Monitor.
+   * - **monitor**: monitor
    * 
-   * - **pass**: Allow.
+   * - **pass**: allow
    * 
    * @example
    * pass
@@ -62,7 +70,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
   ruleAction?: string;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * tetsRule
@@ -72,6 +80,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
     return {
       alertLevel: 'AlertLevel',
       currentPage: 'CurrentPage',
+      fileName: 'FileName',
       pageSize: 'PageSize',
       platform: 'Platform',
       ruleAction: 'RuleAction',
@@ -83,6 +92,7 @@ export class ListFileProtectClientRuleRequest extends $dara.Model {
     return {
       alertLevel: 'number',
       currentPage: 'number',
+      fileName: 'string',
       pageSize: 'number',
       platform: 'string',
       ruleAction: 'string',

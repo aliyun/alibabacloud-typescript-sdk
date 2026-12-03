@@ -18,7 +18,7 @@ export class ListClientUserDefineRulesRequest extends $dara.Model {
    * The name of the rule.
    * 
    * @example
-   * 规则****
+   * Rule****
    */
   name?: string;
   /**
@@ -33,7 +33,15 @@ export class ListClientUserDefineRulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The types of rules.
+   * The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.
+   * 
+   * @example
+   * network
+   */
+  ruleCategory?: string;
+  /**
+   * @remarks
+   * The list of rule types.
    */
   type?: number[];
   static names(): { [key: string]: string } {
@@ -41,6 +49,7 @@ export class ListClientUserDefineRulesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       name: 'Name',
       pageSize: 'PageSize',
+      ruleCategory: 'RuleCategory',
       type: 'Type',
     };
   }
@@ -50,6 +59,7 @@ export class ListClientUserDefineRulesRequest extends $dara.Model {
       currentPage: 'number',
       name: 'string',
       pageSize: 'number',
+      ruleCategory: 'string',
       type: { 'type': 'array', 'itemType': 'number' },
     };
   }

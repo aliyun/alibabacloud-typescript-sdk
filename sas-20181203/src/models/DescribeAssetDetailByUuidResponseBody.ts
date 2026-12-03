@@ -9,11 +9,11 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
    * - **0**: Elastic Compute Service (ECS) server.
    * - **1**: Server Load Balancer (SLB).
    * - **2**: NAT gateway.
-   * - **3**: ApsaraDB RDS database.
+   * - **3**: RDS database.
    * - **4**: MongoDB database.
    * - **5**: Redis database.
-   * - **6**: container image.
-   * - **7**: container.
+   * - **6**: Container image.
+   * - **7**: Container.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   assetType?: string;
   /**
    * @remarks
-   * The timestamp when the asset authorization was bound, in milliseconds.
+   * The timestamp when the asset authorization was bound. Unit: milliseconds.
    * 
    * @example
    * 1627974044000
@@ -54,10 +54,10 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   bind?: boolean;
   /**
    * @remarks
-   * The status of the China China agent client. Valid values:  
-   * - **pause**: Protection paused.
-   * - **online**: Protected.
-   * - **offline**: Not protected.
+   * The status of the Security Center agent. Valid values:  
+   * - **pause**: Protection is paused.
+   * - **online**: The server is protected.
+   * - **offline**: The server is unprotected.
    * 
    * @example
    * online
@@ -65,7 +65,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   clientStatus?: string;
   /**
    * @remarks
-   * The version of the agent client.
+   * The version of the Security Center agent.
    * 
    * @example
    * 2.0.0
@@ -81,7 +81,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   cpu?: number;
   /**
    * @remarks
-   * The CPU details.
+   * The detailed CPU information.
    * 
    * @example
    * Intel(R) Xeon(R) Platinum 8163 CPU @ 2.50GHz
@@ -89,7 +89,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   cpuInfo?: string;
   /**
    * @remarks
-   * The timestamp when Security Center recorded the asset information, in milliseconds.
+   * The timestamp when Security Center recorded the current asset information. Unit: milliseconds.
    * 
    * @example
    * 1603863599000
@@ -97,15 +97,15 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   createTime?: number;
   /**
    * @remarks
-   * The collection of disk information.
+   * The disk information.
    */
   diskInfoList?: string[];
   /**
    * @remarks
    * Indicates whether the asset is an Alibaba Cloud asset. Valid values:
    * 
-   * - **0**: Alibaba Cloud asset.
-   * - **1**: Non-Alibaba Cloud asset.
+   * - **0**: The asset is an Alibaba Cloud asset.
+   * - **1**: The asset is not an Alibaba Cloud asset.
    * 
    * @example
    * 0
@@ -161,7 +161,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   intranetIp?: string;
   /**
    * @remarks
-   * The IP address assigned by ECS.
+   * The IP address assigned to the ECS instance.
    * 
    * @example
    * 192.168.XX.XX
@@ -187,7 +187,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   macList?: string[];
   /**
    * @remarks
-   * The memory size, in GB.
+   * The memory size. Unit: GB.
    * 
    * @example
    * 32
@@ -195,7 +195,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   mem?: number;
   /**
    * @remarks
-   * The memory size, in MB.
+   * The memory size. Unit: MB.
    * 
    * @example
    * 512
@@ -211,7 +211,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   os?: string;
   /**
    * @remarks
-   * The operating system version and architecture of the server.
+   * The bit version of the server operating system.
    * 
    * @example
    * Linux 64bit
@@ -219,10 +219,10 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   osDetail?: string;
   /**
    * @remarks
-   * The operating system name of the server.
+   * The name of the server operating system.
    * 
    * @example
-   * -
+   * CentOS Linux 8.0.1905
    */
   osName?: string;
   /**
@@ -259,7 +259,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   sysInfo?: string;
   /**
    * @remarks
-   * The tag of the server.
+   * The tags of the server.
    * 
    * @example
    * InternetIp
@@ -275,7 +275,7 @@ export class DescribeAssetDetailByUuidResponseBodyAssetDetail extends $dara.Mode
   uuid?: string;
   /**
    * @remarks
-   * The ID of the VPC instance where the server resides.
+   * The VPC-connected instance ID of the server.
    * 
    * @example
    * vpc-bp1fs3bwonlfq503w****
@@ -383,7 +383,7 @@ export class DescribeAssetDetailByUuidResponseBody extends $dara.Model {
   assetDetail?: DescribeAssetDetailByUuidResponseBodyAssetDetail;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 39031E31-6BBA-5C99-A870-D807E78918CD

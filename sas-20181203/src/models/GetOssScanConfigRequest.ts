@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOssScanConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The bucket name.
+   * The name of the bucket. You must specify at least one of BucketName and Id. If neither is specified, the API returns InvalidBucketName (HTTP 400).
    * 
    * @example
    * iboxpublic****
@@ -13,7 +13,7 @@ export class GetOssScanConfigRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The policy ID.
+   * The ID of the policy.
    * 
    * @example
    * 1

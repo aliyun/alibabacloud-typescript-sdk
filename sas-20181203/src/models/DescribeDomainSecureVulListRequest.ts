@@ -13,9 +13,9 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The language type of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -23,7 +23,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 111.196.*.*
@@ -32,7 +32,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
   /**
    * @remarks
    * The vulnerability type. Valid values:
-   *    - **app**: application vulnerability.
+   * - **app**: application vulnerability
    * 
    * @example
    * app

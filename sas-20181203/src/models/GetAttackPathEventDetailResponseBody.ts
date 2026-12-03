@@ -37,7 +37,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
   instanceName?: string;
   /**
    * @remarks
-   * The ID of the region where the cloud service asset instance resides.
+   * The region ID of the cloud service asset instance.
    * 
    * @example
    * cn-shanghai
@@ -45,9 +45,9 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether the asset is a sensitive asset. Valid values:
-   * - **0**: The asset is not sensitive.
-   * - **1**: The asset is sensitive.
+   * The sensitive asset identifier. Valid values:
+   * - **0**: Non-sensitive asset.
+   * - **1**: Sensitive asset.
    * 
    * @example
    * 0
@@ -97,7 +97,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
 export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the edge.
+   * The edge ID.
    * 
    * @example
    * 123
@@ -105,7 +105,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeLis
   edgeId?: number;
   /**
    * @remarks
-   * The type of the edge.
+   * The edge type.
    * 
    * @example
    * role_trust_user
@@ -132,7 +132,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeLis
    * The description of the remediation suggestion.
    * 
    * @example
-   * The RAM role is granted the administrator permissions and trusts the user of another Alibaba Cloud account. In this case, the current Alibaba Cloud account may be fully controlled by the trusted Alibaba Cloud account. We recommend that you delete the trust relationship. If you need to trust another Alibaba Cloud account, we recommend that you split your business requirements and follow the principle of least privilege to grant permissions across accounts in a fine-grained manner. You can also use RAM.\\n\\nIf you confirm that the role does not need to trust an Alibaba Cloud account, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the trust policy of the role. Then, edit the Service field to delete the trust relationship. If you confirm that permissions can be reduced, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the permissions of the role. Then, find the policy that defines the administrator permissions and revoke the policy. Attach another policy to the role based on your business requirements.
+   * The RAM role is granted the administrator permissions and trusts the user of another Alibaba Cloud account. In this case, the current Alibaba Cloud account may be fully controlled by the trusted Alibaba Cloud account. We recommend that you delete the trust relationship. If you need to trust another Alibaba Cloud account, we recommend that you split your business requirements and follow the principle of least privilege to grant permissions across accounts in a fine-grained manner. You can also use RAM.\n\nIf you confirm that the role does not need to trust an Alibaba Cloud account, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the trust policy of the role. Then, edit the Service field to delete the trust relationship. If you confirm that permissions can be reduced, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the permissions of the role. Then, find the policy that defines the administrator permissions and revoke the policy. Attach another policy to the role based on your business requirements.
    */
   repairSuggestionDisplay?: string;
   /**
@@ -177,9 +177,9 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeLis
 export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the asset is an AI asset. Valid values:
-   * - **0**: The asset is not an AI asset.
-   * - **1**: The asset is an AI asset.
+   * The AI asset identifier. Valid values:
+   * - **0**: Non-AI asset.
+   * - **1**: AI asset.
    * 
    * @example
    * 1
@@ -195,7 +195,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   elementType?: string;
   /**
    * @remarks
-   * The details of the node.
+   * The node details.
    * 
    * @example
    * {"assetId":0}
@@ -203,7 +203,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeDetail?: string;
   /**
    * @remarks
-   * The name of the node.
+   * The node name.
    * 
    * @example
    * hypermatch_uploader
@@ -211,7 +211,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeName?: string;
   /**
    * @remarks
-   * The type of the node.
+   * The node type.
    * 
    * @example
    * user
@@ -219,7 +219,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeType?: string;
   /**
    * @remarks
-   * The UUID of the node.
+   * The node UUID.
    * 
    * @example
    * 52d59cca9d1768bab5fe081317637990
@@ -227,9 +227,9 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeUuid?: string;
   /**
    * @remarks
-   * Specifies whether the asset is a sensitive asset. Valid values:
-   * - **0**: The asset is not sensitive.
-   * - **1**: The asset is sensitive.
+   * The sensitive asset identifier. Valid values:
+   * - **0**: Non-sensitive asset.
+   * - **1**: Sensitive asset.
    * 
    * @example
    * 0
@@ -303,7 +303,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventSrcAsset extends
   instanceName?: string;
   /**
    * @remarks
-   * The ID of the region where the cloud service asset instance resides.
+   * The region ID of the cloud service asset instance.
    * 
    * @example
    * cn-hangzhou
@@ -311,9 +311,9 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventSrcAsset extends
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether the asset is a sensitive asset. Valid values:
-   * - **0**: The asset is not sensitive.
-   * - **1**: The asset is sensitive.
+   * The sensitive asset identifier. Valid values:
+   * - **0**: Non-sensitive asset.
+   * - **1**: Sensitive asset.
    * 
    * @example
    * 0
@@ -407,12 +407,15 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   pathInterpretationStatus?: string;
   /**
    * @remarks
-   * The URL of the attack path interpretation result.
+   * The access URL of the attack path interpretation result.
+   * 
+   * @example
+   * https://example.com/attack-path/interpretation.html
    */
   pathInterpretationUrl?: string;
   /**
    * @remarks
-   * The name of the path.
+   * The path name.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -428,7 +431,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   pathNameDesc?: string;
   /**
    * @remarks
-   * The type of the path.
+   * The path type.
    * 
    * @example
    * role_escalation
@@ -522,7 +525,7 @@ export class GetAttackPathEventDetailResponseBody extends $dara.Model {
   attackPathEvent?: GetAttackPathEventDetailResponseBodyAttackPathEvent;
   /**
    * @remarks
-   * The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

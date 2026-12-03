@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.Model {
   /**
    * @remarks
-   * L\\"identifiant de compte Alibaba Cloud du membre.
+   * The Alibaba Cloud account ID of the member.
    * 
    * @example
    * 180803538814****
@@ -13,29 +13,29 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   accountId?: string;
   /**
    * @remarks
-   * Ce paramètre est obsolète et ne doit plus être utilisé.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
-   * true.
+   * true
    * 
    * @deprecated
    */
   buySas?: number;
   /**
    * @remarks
-   * Indique si une instance Security Center en abonnement a été souscrite. Valeurs valides :
-   * - **true**
-   * - **false**.
+   * Indicates whether a Security Center subscription instance is purchased. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
-   * true.
+   * true
    */
   buySasNew?: boolean;
   /**
    * @remarks
-   * Le mode de facturation de l\\"abonnement. Valeurs valides :
-   * * **0** : prépayé
-   * * **1** : paiement à l\\"usage.
+   * The billing method. Valid values:
+   * * **0**: Subscription
+   * * **1**: Pay-as-you-go
    * 
    * @example
    * 1
@@ -43,7 +43,7 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   chargeType?: number;
   /**
    * @remarks
-   * Le nom du compte.
+   * The name of the account.
    * 
    * @example
    * abc**
@@ -51,7 +51,7 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   displayName?: string;
   /**
    * @remarks
-   * L\\"identifiant du dossier dans le répertoire de ressources.
+   * The ID of the folder in the resource directory to which the account belongs.
    * 
    * @example
    * fd-cE2SQP****
@@ -59,9 +59,9 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   folderId?: string;
   /**
    * @remarks
-   * Le type d\\"achat de l\\"instance. Valeurs valides :
-   * - **0** : achat direct
-   * - **1** : alloué via la gestion multi-comptes.
+   * The purchase type of the instance. Valid values:
+   * - **0**: Self-purchased
+   * - **1**: Allocated by multi-account
    * 
    * @example
    * 0
@@ -69,11 +69,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   instanceBuyType?: number;
   /**
    * @remarks
-   * Indique si le compte est le compte de gestion du répertoire de ressources. Valeurs valides :
+   * Indicates whether the account is the management account of the resource directory. Valid values:
    * 
-   * - **yes**
+   * - **yes**: Yes.
    * 
-   * - **no**.
+   * - **no**: No.
    * 
    * @example
    * no
@@ -81,7 +81,7 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isMaAccount?: string;
   /**
    * @remarks
-   * Indique si le compte est marqué comme suivi.
+   * Indicates whether the account is marked as followed.
    * 
    * @example
    * no
@@ -89,11 +89,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isMarked?: string;
   /**
    * @remarks
-   * Indique si le compte est un compte administrateur délégué de Security Center. Valeurs valides :
+   * Indicates whether the account is a delegated administrator account for Security Center. Valid values:
    * 
-   * - **yes**
+   * - **yes**: Yes.
    * 
-   * - **no**.
+   * - **no**: No.
    * 
    * @example
    * no
@@ -101,11 +101,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSasDaAccount?: string;
   /**
    * @remarks
-   * Indique si le compte est un compte de gestion de Cloud Threat Detection and Response (CTDR). Valeurs valides :
+   * Indicates whether the account is a management account for Cloud Threat Detection and Response (CTDR). Valid values:
    * 
-   * - **yes**
+   * - **yes**: Yes.
    * 
-   * - **no**.
+   * - **no**: No.
    * 
    * @example
    * no
@@ -113,11 +113,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSiemControlAccount?: string;
   /**
    * @remarks
-   * Indique si le compte est un compte administrateur délégué de Cloud Threat Detection and Response (CTDR). Valeurs valides :
+   * Indicates whether the account is a delegated administrator account for Cloud Threat Detection and Response (CTDR). Valid values:
    * 
-   * - **yes**
+   * - **yes**: Yes.
    * 
-   * - **no**.
+   * - **no**: No.
    * 
    * @example
    * no
@@ -125,9 +125,9 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSiemDaAccount?: string;
   /**
    * @remarks
-   * Le commutateur de module à paiement à l\\"usage. Valeurs valides :
-   * - **0** : désactivé
-   * - **1** : activé.
+   * The status of the pay-as-you-go module switch. Valid values:
+   * - **0**: Disabled
+   * - **1**: Enabled
    * 
    * @example
    * 1
@@ -135,25 +135,25 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   postBasicService?: number;
   /**
    * @remarks
-   * L\\"état des commutateurs de modules à paiement à l\\"usage, au format JsonString. Valeurs valides :
-   * - Clé :
-   *   - **VUL** : module de gestion des vulnérabilités
-   *   - **CSPM** : module Cloud Security Posture Management (CSPM)
-   *   - **AGENTLESS** : module de détection sans agent
-   *   - **SERVERLESS** : module de ressources serverless
-   *   - **CTDR** : module Cloud Threat Detection and Response (CTDR)
-   *   - **RASP** : module Runtime Application Self-Protection (RASP)
-   *   - **SDK** : module SDK de détection de fichiers malveillants
-   *   - **POST_HOST** : module de sécurité des hôtes et des conteneurs
-   * - Valeur : 0 indique désactivé. 1 indique activé.
+   * The status of the pay-as-you-go module switch, in JSON string format. Valid values:
+   * - Key:
+   *   - **VUL**: Vulnerability fixing module
+   *   - **CSPM**: Cloud Security Posture Management (CSPM) module
+   *   - **AGENTLESS**: Agentless detection module
+   *   - **SERVERLESS**: Serverless asset module
+   *   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
+   *   - **RASP**: Runtime Application Self-Protection (RASP) module
+   *   - **SDK**: Malicious file detection SDK module
+   *   - **POST_HOST**: Host and container security module
+   * - Value: **0** indicates disabled. **1** indicates enabled.
    * 
    * @example
-   * {\\"VUL\\":0}
+   * {\"VUL\":0}
    */
   postPayModuleSwitch?: string;
   /**
    * @remarks
-   * L\\"identifiant de l\\"instance Security Center.
+   * The Security Center instance ID.
    * 
    * @example
    * postpay-sas-x5x3hy1ly***
@@ -161,13 +161,13 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   saleInstance?: string;
   /**
    * @remarks
-   * L\\"édition souscrite de Security Center. Valeurs valides :
+   * The purchased edition of Security Center. Valid values:
    * 
-   * - **0** ou **1** : Édition gratuite
-   * - **2** ou **3** : Édition Enterprise  
-   * - **5** : Édition Premium  
-   * - **6** : Édition Anti-virus 
-   * - **7** : Édition Ultimate.
+   * - **0** or **1**: Free Edition
+   * - **2** or **3**: Enterprise Edition  
+   * - **5**: Premium Edition  
+   * - **6**: Anti-virus Edition 
+   * - **7**: Ultimate Edition
    * 
    * @example
    * 0
@@ -227,12 +227,12 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
 export class ListAccountsInResourceDirectoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * La liste des comptes membres dans le répertoire de ressources.
+   * The list of member accounts in the resource directory.
    */
   accounts?: ListAccountsInResourceDirectoryResponseBodyAccounts[];
   /**
    * @remarks
-   * L\\"identifiant de la requête. Il s\\"agit d\\"un identifiant unique généré par Alibaba Cloud pour la requête. Vous pouvez l\\"utiliser pour le dépannage.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * B7A839E8-70AE-591D-8D9E-C5419A2240DB

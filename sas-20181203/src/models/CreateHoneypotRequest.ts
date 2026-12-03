@@ -53,7 +53,7 @@ export class CreateHoneypotRequest extends $dara.Model {
    *     - **true**: Enabled.
    * 
    * @example
-   * {\\"trojan_git\\":\\"close\\",\\"burp\\":\\"close\\",\\"portrait_option\\":\\"false\\"}
+   * {\"trojan_git\":\"close\",\"burp\":\"close\",\"portrait_option\":\"false\"}
    */
   meta?: string;
   /**

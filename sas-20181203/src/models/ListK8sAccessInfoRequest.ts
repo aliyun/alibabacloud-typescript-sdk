@@ -5,31 +5,39 @@ import * as $dara from '@darabonba/typescript';
 export class ListK8sAccessInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
-   * None
+   * deprecated
    */
   aliyunYundunGatewayApiName?: string;
   /**
    * @remarks
-   * This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
-   * None
+   * deprecated
    */
   aliyunYundunGatewayPopName?: string;
   /**
    * @remarks
-   * This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
-   * None
+   * deprecated
    */
   aliyunYundunGatewayProjectName?: string;
   /**
    * @remarks
-   * The language type for requests and responses. Valid values:
+   * Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
+   * 
+   * @example
+   * cf3824769c85441b4bf3****
+   */
+  clusterId?: string;
+  /**
+   * @remarks
+   * The language type of the request and response messages. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -42,6 +50,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayApiName: 'AliyunYundunGatewayApiName',
       aliyunYundunGatewayPopName: 'AliyunYundunGatewayPopName',
       aliyunYundunGatewayProjectName: 'AliyunYundunGatewayProjectName',
+      clusterId: 'ClusterId',
       lang: 'Lang',
     };
   }
@@ -51,6 +60,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
       aliyunYundunGatewayApiName: 'string',
       aliyunYundunGatewayPopName: 'string',
       aliyunYundunGatewayProjectName: 'string',
+      clusterId: 'string',
       lang: 'string',
     };
   }

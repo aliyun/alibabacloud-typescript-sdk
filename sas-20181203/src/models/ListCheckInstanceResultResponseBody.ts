@@ -21,7 +21,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig exte
   showName?: string;
   /**
    * @remarks
-   * The value of the corresponding configuration for the current asset.
+   * The value of the configuration for the current asset.
    * 
    * @example
    * 8080
@@ -55,12 +55,12 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig exte
 export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo extends $dara.Model {
   /**
    * @remarks
-   * The current instance information displayed for the corresponding remediation configuration.
+   * The current instance information displayed for the corresponding fix configuration.
    */
   config?: ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig[];
   /**
    * @remarks
-   * The time of the first check. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time of the first check. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1716447535531
@@ -68,7 +68,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo extends $d
   firstUpdateTime?: number;
   /**
    * @remarks
-   * The time of the latest check. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time of the latest check. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1716447535531
@@ -105,7 +105,7 @@ export class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo extends $d
 export class ListCheckInstanceResultResponseBodyBasicData extends $dara.Model {
   /**
    * @remarks
-   * The check result ID of the instance.
+   * The ID of the check result for the instance.
    * 
    * @example
    * 300054
@@ -142,14 +142,14 @@ export class ListCheckInstanceResultResponseBodyBasicData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status list of the check item. Multiple statuses are separated by commas (,). Valid values:
+   * The statuses of the check items. Separate multiple statuses with commas (,). Valid values:
    * 
-   * - **PASS**: Passed.
-   * - **NOT_PASS**: Failed.
-   * - **CHECKING**: Being checked.
-   * - **NOT_CHECK**: Not checked.
-   * - **WHITELIST**: Whitelisted.
-   * - **FAILED**: Failed.
+   * - **PASS**: passed
+   * - **NOT_PASS**: not passed
+   * - **CHECKING**: checking
+   * - **NOT_CHECK**: not checked
+   * - **WHITELIST**: whitelisted
+   * - **FAILED**: failed
    * 
    * @example
    * NOT_PASS
@@ -157,15 +157,15 @@ export class ListCheckInstanceResultResponseBodyBasicData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The exception status message of the check item.
+   * The abnormal status message of the check item.
    * 
    * @example
-   * Check task failed
+   * The check task failed
    */
   statusMessage?: string;
   /**
    * @remarks
-   * The multi-cloud vendor account name.
+   * The name of the multi-cloud vendor account.
    * 
    * @example
    * test
@@ -220,7 +220,7 @@ export class ListCheckInstanceResultResponseBodyColumnsGrids extends $dara.Model
   key?: string;
   /**
    * @remarks
-   * The search display name.
+   * The display name for search.
    * 
    * @example
    * Region
@@ -228,7 +228,7 @@ export class ListCheckInstanceResultResponseBodyColumnsGrids extends $dara.Model
   showName?: string;
   /**
    * @remarks
-   * The type of the check instance result. Valid values:
+   * The type of the check result for the instance. Valid values:
    * 
    * - **text**: text
    * - **link**: link
@@ -265,7 +265,7 @@ export class ListCheckInstanceResultResponseBodyColumnsGrids extends $dara.Model
 export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
   /**
    * @remarks
-   * The list of list-type metadata.
+   * The list of metadata for the list type.
    */
   grids?: ListCheckInstanceResultResponseBodyColumnsGrids[];
   /**
@@ -278,9 +278,9 @@ export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * Indicates whether search is supported. Valid values:
-   * - **true**: Supported.
-   * - **false**: Not supported.
+   * Specifies whether search is supported. Valid values:
+   * - **true**: yes
+   * - **false**: no
    * 
    * @example
    * true
@@ -304,7 +304,7 @@ export class ListCheckInstanceResultResponseBodyColumns extends $dara.Model {
   showName?: string;
   /**
    * @remarks
-   * The property type of the check instance result. Valid values:
+   * The property type of the check result for the instance. Valid values:
    * 
    * - **text**: text
    * - **link**: link
@@ -358,7 +358,7 @@ export class ListCheckInstanceResultResponseBodyPageInfo extends $dara.Model {
   count?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query. This parameter is used for paging.
+   * The page number of the current page returned for a paging query.
    * 
    * @example
    * 1
@@ -366,7 +366,7 @@ export class ListCheckInstanceResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. This parameter is used for paging.
+   * The maximum number of entries returned per page for a paging query.
    * 
    * @example
    * 20
@@ -410,12 +410,12 @@ export class ListCheckInstanceResultResponseBodyPageInfo extends $dara.Model {
 export class ListCheckInstanceResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of basic information about affected instances.
+   * The basic information about the affected instances.
    */
   basicData?: ListCheckInstanceResultResponseBodyBasicData[];
   /**
    * @remarks
-   * The list of extended information about affected instances.
+   * The extended information about the affected instances.
    * 
    * @example
    * [{
@@ -431,17 +431,17 @@ export class ListCheckInstanceResultResponseBody extends $dara.Model {
   checks?: { [key: string]: any }[];
   /**
    * @remarks
-   * The metadata of the affected instance information display list.
+   * The metadata of the display list for the affected instance information.
    */
   columns?: ListCheckInstanceResultResponseBodyColumns[];
   /**
    * @remarks
-   * The paging information displayed on the page in a paged query.
+   * The information displayed on the page during a paging query.
    */
   pageInfo?: ListCheckInstanceResultResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 3AB18264-8A1B-52A6-A9AF-A886556E0F2E

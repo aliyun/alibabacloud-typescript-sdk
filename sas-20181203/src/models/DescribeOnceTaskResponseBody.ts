@@ -13,7 +13,7 @@ export class DescribeOnceTaskResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The current page number in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeOnceTaskResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of client tasks on each page in a paged query. Default value: **20**, which indicates that each page contains 20 client tasks.
+   * The number of client tasks per page in a paged query. Default value: **20**.
    * 
    * @example
    * 20
@@ -67,18 +67,18 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
    * @remarks
    * The task execution details. This parameter is in JSON format.
    * 
-   * - **causeCode**: the return code of the troubleshooting cause.
-   * - **causeMsg**: the return message of the troubleshooting cause.
-   * - **resCode**: the troubleshooting return code.
-   * - **resMsg**: the troubleshooting return message.
-   * - **problemType**: the problem type.
-   * - **dispatchType**: the task dispatch method.
-   * - **uuid**: the server UUID.
-   * - **instanceId**: the ID of the server instance.
-   * - **internetIp**: the public IP address of the server.
-   * - **intranetIp**: the private IP address of the server.
-   * - **instanceName**: the name of the server instance.
-   * - **url**: the download URL of the troubleshooting log.
+   * - **causeCode**: return code for the troubleshooting cause
+   * - **causeMsg**: return message for the troubleshooting cause
+   * - **resCode**: troubleshooting return code
+   * - **resMsg**: troubleshooting return message
+   * - **problemType**: problem type
+   * - **dispatchType**: task delivery method
+   * - **uuid**: server UUID
+   * - **instanceId**: server instance ID
+   * - **internetIp**: public IP address of the server
+   * - **intranetIp**: private IP address of the server
+   * - **instanceName**: server instance name
+   * - **url**: download link for the troubleshooting log
    * 
    * @example
    * [
@@ -90,7 +90,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
    *                   "1003"
    *             ],
    *             "resMsg": [
-   *                   "powershell -executionpolicy bypass -c \\"(New-Object Net.WebClient).DownloadFile(\\"http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\\", $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\\".\\\\\\\\aegis_checker.exe\\"))\\"; \\"./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==\\""
+   *                   "powershell -executionpolicy bypass -c \"(New-Object Net.WebClient).DownloadFile(\"http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\", $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\".\\\\aegis_checker.exe\"))\"; \"./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==\""
    *             ],
    *             "problemType": "offline",
    *             "uuid": "inet-eae04867-002f-423d-af00-c72cd629****"
@@ -100,7 +100,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   detailData?: string;
   /**
    * @remarks
-   * The number of tasks that failed to be executed.
+   * The number of failed tasks.
    * 
    * @example
    * 2
@@ -108,7 +108,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   failCount?: number;
   /**
    * @remarks
-   * The task progress, in percentage.
+   * The task progress. Unit: percentage.
    * 
    * @example
    * 10%
@@ -124,7 +124,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   resultInfo?: string;
   /**
    * @remarks
-   * The number of tasks that are executed successfully.
+   * The number of successfully executed tasks.
    * 
    * @example
    * 7
@@ -132,7 +132,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   successCount?: number;
   /**
    * @remarks
-   * The timestamp when the task actually ends. Unit: milliseconds.
+   * The timestamp when the task actually ended. Unit: milliseconds.
    * 
    * @example
    * 1650267989000
@@ -156,7 +156,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   taskName?: string;
   /**
    * @remarks
-   * The timestamp when the task actually starts. Unit: milliseconds.
+   * The timestamp when the task actually started. Unit: milliseconds.
    * 
    * @example
    * 1649732012000
@@ -165,10 +165,10 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   /**
    * @remarks
    * The task status. Valid values:
-   * - **1**: Started.
-   * - **2**: Completed.
-   * - **3**: Failed.
-   * - **4**: Timed out.
+   * - **1**: started
+   * - **2**: completed
+   * - **3**: failed
+   * - **4**: timed out
    * 
    * @example
    * 1
@@ -176,13 +176,13 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
   taskStatus?: number;
   /**
    * @remarks
-   * The text representation of the task status. Valid values:
-   * - **INIT**: Pending.
-   * - **START**: Started.
-   * - **DISPATCH**: Self-check command dispatched.
-   * - **SUCCESS**: Self-check completed.
-   * - **FAIL**: Execution failed.
-   * - **TIMEOUT**: Timed out.
+   * The text object of the task status. Valid values:
+   * - **INIT**: pending
+   * - **START**: started
+   * - **DISPATCH**: self-check command delivered
+   * - **SUCCESS**: self-check completed
+   * - **FAIL**: execution failed
+   * - **TIMEOUT**: timed out
    * 
    * @example
    * INIT
@@ -193,7 +193,7 @@ export class DescribeOnceTaskResponseBodyTaskManageResponseList extends $dara.Mo
    * The task type. Valid values:
    * - **CLIENT_PROBLEM_CHECK**: client task
    * - **CLIENT_DEV_OPS**: cloud O&M task
-   * - **ASSET_SECURITY_CHECK**: asset information collection task.
+   * - **ASSET_SECURITY_CHECK**: asset collection task
    * 
    * @example
    * CLIENT_PROBLEM_CHECK
@@ -250,7 +250,7 @@ export class DescribeOnceTaskResponseBody extends $dara.Model {
   pageInfo?: DescribeOnceTaskResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The request ID.
    * 
    * @example
    * 7E0618A9-D5EF-4220-9471-C42B5E92719F
@@ -258,7 +258,7 @@ export class DescribeOnceTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of client task query results.
+   * The list of returned information for the client task query.
    */
   taskManageResponseList?: DescribeOnceTaskResponseBodyTaskManageResponseList[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * ID of the attack path sensitive asset configuration.
+   * The ID of the attack path sensitive asset setting.
    * 
    * This parameter is required.
    * 

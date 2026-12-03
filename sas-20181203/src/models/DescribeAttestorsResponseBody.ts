@@ -21,7 +21,7 @@ export class DescribeAttestorsResponseBodyAttestors extends $dara.Model {
   keyRegionId?: string;
   /**
    * @remarks
-   * The version ID of the Key Management Service (KMS) key.
+   * The ID of the KMS key version.
    * 
    * @example
    * 8d7c9c91-57ce-4cf4-a959-1e700e13****
@@ -29,7 +29,7 @@ export class DescribeAttestorsResponseBodyAttestors extends $dara.Model {
   keyVersionId?: string;
   /**
    * @remarks
-   * The name of the witness.
+   * The name of the attestor.
    * 
    * @example
    * attestor-123
@@ -37,7 +37,7 @@ export class DescribeAttestorsResponseBodyAttestors extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The description.
+   * The remarks.
    * 
    * @example
    * attestor
@@ -83,7 +83,7 @@ export class DescribeAttestorsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page returned in a paging query.
    * 
    * @example
    * 1
@@ -91,7 +91,7 @@ export class DescribeAttestorsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries returned on each page in a paging query.
    * 
    * @example
    * 20
@@ -99,7 +99,7 @@ export class DescribeAttestorsResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 122
@@ -135,7 +135,7 @@ export class DescribeAttestorsResponseBodyPageInfo extends $dara.Model {
 export class DescribeAttestorsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The witnesses.
+   * The attestors.
    */
   attestors?: DescribeAttestorsResponseBodyAttestors[];
   /**
@@ -145,7 +145,7 @@ export class DescribeAttestorsResponseBody extends $dara.Model {
   pageInfo?: DescribeAttestorsResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

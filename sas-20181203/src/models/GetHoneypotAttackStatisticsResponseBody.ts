@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics extends $dara.Model {
   /**
    * @remarks
-   * The count of the statistical value.
+   * The number of occurrences of the statistical value.
    * 
    * @example
    * 10
@@ -45,7 +45,7 @@ export class GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics
 export class GetHoneypotAttackStatisticsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paging query.
+   * The number of entries returned on the current page in a paged query.
    * 
    * @example
    * 2
@@ -53,17 +53,17 @@ export class GetHoneypotAttackStatisticsResponseBodyData extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of statistics.
+   * The list of statistics information.
    */
   honeypotAttackStatistics?: GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics[];
   /**
    * @remarks
-   * The type of statistics for the attack source. Valid values:
+   * The type of statistics information for the attack source. Valid values:
    * 
-   * - **TOP_ATTACKED_AGENT**: The top 5 probes that are attacked most frequently.
-   * - **TOP_ATTACKED_IP**: The top 5 IP addresses that are attacked most frequently.
+   * - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
+   * - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
    * - **ATTACK_EVENT_TYPE**: The intrusion event type.
-   * - **ATTACK_HONEYPOT_TYPE**: The type of the attacked honeypot.
+   * - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
    * 
    * @example
    * TOP_ATTACKED_IP
@@ -100,7 +100,7 @@ export class GetHoneypotAttackStatisticsResponseBodyData extends $dara.Model {
 export class GetHoneypotAttackStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -108,7 +108,7 @@ export class GetHoneypotAttackStatisticsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The statistics data.
+   * The statistics information data.
    */
   data?: GetHoneypotAttackStatisticsResponseBodyData;
   /**
@@ -121,7 +121,7 @@ export class GetHoneypotAttackStatisticsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned for the request.
+   * The response message.
    * 
    * @example
    * successful
@@ -137,10 +137,10 @@ export class GetHoneypotAttackStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The API call is successful.
-   * - **false**: The API call fails.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

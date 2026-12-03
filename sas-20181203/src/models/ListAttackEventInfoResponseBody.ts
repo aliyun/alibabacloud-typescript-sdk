@@ -6,23 +6,23 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   /**
    * @remarks
    * The attack type. Valid values:
-   * - 9: SQL Server brute-force attacks
-   * - 5: SSH brute-force attacks
-   * - 6: RDP brute-force attacks
-   * - 101: Java Struts2 attack blocked
-   * - 102: Redis attack blocked
-   * - 103: China Chopper (AntSword) WebShell communication
-   * - 104: China Chopper WebShell communication
-   * - 133: XISE WebShell communication
-   * - 161: WebShell upload
-   * - 209: PHP WebShell upload
-   * - 210: JSP WebShell upload
-   * - 211: ASP WebShell upload
-   * - 215: Special extension WebShell upload
-   * - ai_webshell: WebShell upload intelligent defense
-   * - java_common_rce: Java common RCE vulnerability blocked
-   * - alinet_webrce: Adaptive web attack defense
-   * - other: Other
+   * - 9: SQL Server brute-force attacks.
+   * - 5: SSH brute-force attacks.
+   * - 6: RDP brute-force attacks.
+   * - 101: Java Struts2 attack interception.
+   * - 102: Redis attack interception.
+   * - 103: AntSword WebShell communication.
+   * - 104: China Chopper WebShell communication.
+   * - 133: XISE WebShell communication.
+   * - 161: WebShell upload.
+   * - 209: PHP WebShell upload.
+   * - 210: JSP WebShell upload.
+   * - 211: ASP WebShell upload.
+   * - 215: WebShell upload with special suffix.
+   * - ai_webshell: Intelligent defense against WebShell upload.
+   * - java_common_rce: Interception of common Java RCE vulnerabilities.
+   * - alinet_webrce: Adaptive web attack defense.
+   * - other: Other.
    * 
    * @example
    * 9
@@ -31,23 +31,23 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   /**
    * @remarks
    * The mapped name of the attack type. Valid values:
-   * - 9: SQL Server brute-force attacks
-   * - 5: SSH brute-force attacks
-   * - 6: RDP brute-force attacks
-   * - 101: Java Struts2 attack blocked
-   * - 102: Redis attack blocked
-   * - 103: China Chopper (AntSword) WebShell communication
-   * - 104: China Chopper WebShell communication
-   * - 133: XISE WebShell communication
-   * - 161: WebShell upload
-   * - 209: PHP WebShell upload
-   * - 210: JSP WebShell upload
-   * - 211: ASP WebShell upload
-   * - 215: Special extension WebShell upload
-   * - ai_webshell: WebShell upload intelligent defense
-   * - java_common_rce: Java common RCE vulnerability blocked
-   * - alinet_webrce: Adaptive web attack defense
-   * - other: Other
+   * - 9: SQL Server brute-force attacks.
+   * - 5: SSH brute-force attacks.
+   * - 6: RDP brute-force attacks.
+   * - 101: Java Struts2 attack interception.
+   * - 102: Redis attack interception.
+   * - 103: AntSword WebShell communication.
+   * - 104: China Chopper WebShell communication.
+   * - 133: XISE WebShell communication.
+   * - 161: WebShell upload.
+   * - 209: PHP WebShell upload.
+   * - 210: JSP WebShell upload.
+   * - 211: ASP WebShell upload.
+   * - 215: WebShell upload with special suffix.
+   * - ai_webshell: Intelligent defense against WebShell upload.
+   * - java_common_rce: Interception of common Java RCE vulnerabilities.
+   * - alinet_webrce: Adaptive web attack defense.
+   * - other: Other.
    * 
    * @example
    * SQL Server brute-force attacks
@@ -63,7 +63,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The Attack Target Ports of the Attack Target.
+   * The attack target ports.
    * 
    * @example
    * 8000
@@ -71,7 +71,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   dstPort?: string;
   /**
    * @remarks
-   * The time when the attack event first occurred, in timestamp format.
+   * The time when the attack event first occurred. The value is a timestamp.
    * 
    * @example
    * 1752731615000
@@ -79,7 +79,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   firstTime?: number;
   /**
    * @remarks
-   * The time when the attack event first occurred, in string format.
+   * The time string when the attack event first occurred.
    * 
    * @example
    * 2025-07-17 13:53:35
@@ -119,9 +119,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The time when the attack event most recently occurred.
-   * 
-   * This parameter is a UNIX timestamp. Unit: milliseconds.
+   * The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1752731618000
@@ -129,7 +127,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   latestTime?: number;
   /**
    * @remarks
-   * The time when the attack event most recently occurred, in string format.
+   * The time string when the attack event last occurred.
    * 
    * @example
    * 2025-07-17 13:53:38
@@ -145,7 +143,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
   payloadMd5?: string;
   /**
    * @remarks
-   * The Attack Source IP Addresses.
+   * The attack source IP addresses.
    * 
    * @example
    * 140.205.11.**
@@ -222,7 +220,7 @@ export class ListAttackEventInfoResponseBodyList extends $dara.Model {
 export class ListAttackEventInfoResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paging query.
+   * The number of entries on the current page for a paging query.
    * 
    * @example
    * 3
@@ -230,7 +228,7 @@ export class ListAttackEventInfoResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for a paging query.
    * 
    * @example
    * 1
@@ -238,7 +236,7 @@ export class ListAttackEventInfoResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries displayed on each page in a paging query.
+   * The maximum number of entries per page for a paging query.
    * 
    * @example
    * 10
@@ -282,7 +280,7 @@ export class ListAttackEventInfoResponseBodyPageInfo extends $dara.Model {
 export class ListAttackEventInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -290,7 +288,7 @@ export class ListAttackEventInfoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -303,7 +301,7 @@ export class ListAttackEventInfoResponseBody extends $dara.Model {
   list?: ListAttackEventInfoResponseBodyList[];
   /**
    * @remarks
-   * The returned message of the request result.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -316,7 +314,7 @@ export class ListAttackEventInfoResponseBody extends $dara.Model {
   pageInfo?: ListAttackEventInfoResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 52870893-48A7-5A9E-9E05-6253E5B6****
@@ -324,9 +322,9 @@ export class ListAttackEventInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

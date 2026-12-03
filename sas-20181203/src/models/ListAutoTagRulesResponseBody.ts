@@ -24,7 +24,7 @@ export class ListAutoTagRulesResponseBodyAutoTagRuleList extends $dara.Model {
    * The expression of the rule.
    * 
    * @example
-   * [{\\"groups\\":\\"0\\",\\"fieldValueType\\":\\"string\\",\\"field\\":\\"internetIp\\",\\"operator\\":\\"equals\\",\\"value\\":\\"12.0.0.1\\"}]
+   * [{\"groups\":\"0\",\"fieldValueType\":\"string\",\"field\":\"internetIp\",\"operator\":\"equals\",\"value\":\"12.0.0.1\"}]
    */
   expression?: string;
   /**
@@ -64,7 +64,7 @@ export class ListAutoTagRulesResponseBodyAutoTagRuleList extends $dara.Model {
    * The tag content.
    * 
    * @example
-   * {\\"tagId\\":4577447}
+   * {\"tagId\":4577447}
    */
   tagContext?: string;
   /**

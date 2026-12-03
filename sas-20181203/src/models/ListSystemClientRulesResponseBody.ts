@@ -153,7 +153,7 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
    * - **2**: alinet, network-specific defense
    * 
    * @example
-   * alihips
+   * 1
    */
   ruleType?: number;
   /**
@@ -165,7 +165,7 @@ export class ListSystemClientRulesResponseBodyRuleList extends $dara.Model {
    * - **offline**: disabled
    * 
    * @example
-   * online
+   * 0
    */
   status?: number;
   /**

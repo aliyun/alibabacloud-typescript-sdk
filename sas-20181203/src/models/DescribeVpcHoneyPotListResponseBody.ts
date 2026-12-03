@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries returned on the current page during paging for a paged query.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page during paging for a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries returned per page during paging for a paged query.
    * 
    * @example
    * 20
@@ -123,7 +123,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   cidrBlock?: string;
   /**
    * @remarks
-   * The time when the VPC was created. Unit: milliseconds.
+   * The time to create a VPC-connected instance. Unit: milliseconds.
    * 
    * @example
    * 1607365213000
@@ -131,12 +131,12 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   createTime?: number;
   /**
    * @remarks
-   * The status of the Elastic Compute Service (ECS) instance that corresponds to the cloud honeypot instance. Valid values:
-   * - **Pending**: being created
-   * - **Running**: running
-   * - **Starting**: starting
-   * - **Stopping**: stopping
-   * - **Stopped**: stopped
+   * The status of the server corresponding to the cloud honeypot instance. Valid values:
+   * - **Pending**: Creating.
+   * - **Running**: Running.
+   * - **Starting**: Starting.
+   * - **Stopping**: Stopping.
+   * - **Stopped**: Stopped.
    * 
    * @example
    * Running
@@ -144,7 +144,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   honeyPotEcsInstanceStatus?: string;
   /**
    * @remarks
-   * The ID of the elastic network interface (ENI) that the cloud honeypot created in the VPC.
+   * The instance ID of the network interface controller (NIC) created by the cloud honeypot in the VPC.
    * 
    * @example
    * eni-p0whwgg7bing8b80****
@@ -152,9 +152,9 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   honeyPotEniInstanceId?: string;
   /**
    * @remarks
-   * Indicates whether the VPC has cloud honeypot enabled. Valid values:
-   * - **true**: enabled
-   * - **false**: disabled
+   * Specifies whether the cloud honeypot feature is enabled for the VPC-connected instance. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -162,12 +162,12 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   honeyPotExistence?: boolean;
   /**
    * @remarks
-   * The status of the cloud honeypot instance. Valid values:
-   * - **pending**: being created
-   * - **deleting**: being deleted
-   * - **off**: disabled
-   * - **suspending**: being suspended
-   * - **on**: enabled
+   * The cloud honeypot instance status. Valid values:
+   * - **pending**: Creating.
+   * - **deleting**: In delete state.
+   * - **off**: Shutdown.
+   * - **suspending**: In pause state.
+   * - **on**: Enabled.
    * 
    * @example
    * on
@@ -183,7 +183,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   honeyPotVpcSwitchId?: string;
   /**
    * @remarks
-   * The ID of the VPC in which the cloud honeypot instance resides.
+   * The ID of the VPC where the cloud honeypot instance resides.
    * 
    * @example
    * vpc-p0w223apdl49sr5zv****
@@ -191,7 +191,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   vpcId?: string;
   /**
    * @remarks
-   * The name of the VPC in which the cloud honeypot instance resides.
+   * The name of the VPC where the cloud honeypot instance resides.
    * 
    * @example
    * abc-vpcname
@@ -199,8 +199,8 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   vpcName?: string;
   /**
    * @remarks
-   * The region ID of the VPC in which the cloud honeypot instance resides.
-   * > For the mapping between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+   * The region ID of the VPC where the cloud honeypot instance resides.
+   * > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
    * 
    * @example
    * ap-southeast-2
@@ -208,9 +208,9 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   vpcRegionId?: string;
   /**
    * @remarks
-   * The status of the VPC. Valid values:
-   * - **Available**: normal
-   * - **Pending**: being configured
+   * The status of the VPC-connected instance. Valid values:
+   * - **Available**: Active (running normally).
+   * - **Pending**: Configuring.
    * 
    * @example
    * Available
@@ -218,7 +218,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   vpcStatus?: string;
   /**
    * @remarks
-   * The information about vSwitches in the VPC.
+   * The list of vSwitches in the VPC.
    */
   vpcSwitchIdList?: DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOListVpcSwitchIdList[];
   static names(): { [key: string]: string } {
@@ -275,7 +275,7 @@ export class DescribeVpcHoneyPotListResponseBody extends $dara.Model {
   pageInfo?: DescribeVpcHoneyPotListResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier generated by Alibaba Cloud for the request.
    * 
    * @example
    * 4FEC7F58-FCDA-415F-AE25-CD8BC0931DF2
@@ -283,7 +283,7 @@ export class DescribeVpcHoneyPotListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about cloud honeypot instances.
+   * The list of cloud honeypot instances.
    */
   vpcHoneyPotDTOList?: DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList[];
   static names(): { [key: string]: string } {

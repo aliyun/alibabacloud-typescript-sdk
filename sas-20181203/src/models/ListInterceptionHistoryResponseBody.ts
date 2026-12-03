@@ -13,7 +13,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * opa-terway-nonet****
@@ -45,7 +45,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   dstPort?: number;
   /**
    * @remarks
-   * The destination target object name of the rule.
+   * The name of the destination target object in the rule.
    * 
    * @example
    * sas-web****
@@ -72,17 +72,17 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
    * The alert name.
    * 
    * @example
-   * 异常访问。
+   * Unusual access
    */
   interceptionName?: number;
   /**
    * @remarks
    * The processing type. Valid values:
    * 
-   * - **0**: observe
+   * - **0**: monitor
    * - **1**: block
    * - **2**: alert
-   * - **3**: allow.
+   * - **3**: allow
    * 
    * @example
    * 0
@@ -90,7 +90,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   interceptionType?: number;
   /**
    * @remarks
-   * The timestamp of the latest occurrence on the current day.
+   * The timestamp of the last occurrence on the current day.
    * 
    * @example
    * 1639731078000
@@ -98,7 +98,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   lastTime?: number;
   /**
    * @remarks
-   * The destination application name.
+   * The name of the destination application.
    * 
    * @example
    * sas-service****
@@ -106,7 +106,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realDstAppName?: string;
   /**
    * @remarks
-   * The destination image name.
+   * The name of the destination image.
    * 
    * @example
    * sas-servi****
@@ -130,12 +130,12 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realDstPodName?: string;
   /**
    * @remarks
-   * The actual processing type that was matched. Valid values:
+   * The actual processing type that is matched. Valid values:
    * 
-   * - **0**: observe
+   * - **0**: monitor
    * - **1**: block
    * - **2**: alert
-   * - **3**: allow.
+   * - **3**: allow
    * 
    * @example
    * 0
@@ -143,7 +143,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realInterceptionType?: number;
   /**
    * @remarks
-   * The source application name.
+   * The name of the source application.
    * 
    * @example
    * sas-service****
@@ -151,7 +151,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realSrcAppName?: string;
   /**
    * @remarks
-   * The source image name.
+   * The name of the source image.
    * 
    * @example
    * sas-servi****
@@ -181,7 +181,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
    * - **0**: none
    * - **1**: low
    * - **2**: medium
-   * - **3**: high.
+   * - **3**: high
    * 
    * @example
    * 1
@@ -197,7 +197,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   ruleId?: number;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * all****
@@ -221,7 +221,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   srcNamespace?: string;
   /**
    * @remarks
-   * The source target object name of the rule.
+   * The name of the source target object in the rule.
    * 
    * @example
    * sas-web****
@@ -231,10 +231,10 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
    * @remarks
    * The processing status. Valid values:
    * 
-   * - **0**: unprocessed
-   * - **1**: processed
-   * - **2**: manually processed
-   * - **3**: ignored.
+   * - **0**: unhandled
+   * - **1**: handled
+   * - **2**: manually handled
+   * - **3**: ignored
    * 
    * @example
    * 1
@@ -326,7 +326,7 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
 export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of records on the current page in a paged query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 10
@@ -334,7 +334,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -342,7 +342,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -350,7 +350,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records returned.
+   * The total number of entries returned.
    * 
    * @example
    * 45
@@ -386,7 +386,7 @@ export class ListInterceptionHistoryResponseBodyPageInfo extends $dara.Model {
 export class ListInterceptionHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The container firewall interception records.
+   * The micro-segmentation interception records.
    */
   interceptionHistoryList?: ListInterceptionHistoryResponseBodyInterceptionHistoryList[];
   /**
@@ -396,7 +396,7 @@ export class ListInterceptionHistoryResponseBody extends $dara.Model {
   pageInfo?: ListInterceptionHistoryResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * D81DD78E-E006-5C65-A171-C8CB0904****

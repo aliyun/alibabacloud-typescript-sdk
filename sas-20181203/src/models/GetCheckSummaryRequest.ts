@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return check item statistics information, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
+   * Specifies whether to return the statistics information of check items, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
    * - **true**: Returns the statistics information.
    * - **false**: Does not return the statistics information.
    * 
@@ -15,9 +15,9 @@ export class GetCheckSummaryRequest extends $dara.Model {
   isItemStatistic?: boolean;
   /**
    * @remarks
-   * The language type for requests and responses.
+   * The language of the request and response.
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -25,11 +25,11 @@ export class GetCheckSummaryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the member accounts in the resource directory.
-   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
    * @example
-   * 000
+   * 127608589417****
    */
   resourceDirectoryAccountId?: string;
   /**

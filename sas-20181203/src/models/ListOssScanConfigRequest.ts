@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOssScanConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number for paged queries.
+   * The current page number for the paging query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListOssScanConfigRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The maximum number of entries to display on each page for paged queries.
+   * The number of entries per page for the paging query.
    * 
    * @example
    * 20
@@ -30,8 +30,8 @@ export class ListOssScanConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The business source. Valid values:
-   * - **OSS**: OSS
-   * - **NAS**: NAS
+   * - **OSS**: OSS.
+   * - **NAS**: NAS.
    * 
    * @example
    * OSS

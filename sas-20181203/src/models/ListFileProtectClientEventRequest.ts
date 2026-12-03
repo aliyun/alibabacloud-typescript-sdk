@@ -10,7 +10,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -26,7 +26,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The file path.
+   * The path of the file.
    * 
    * @example
    * /etc/pam****
@@ -58,7 +58,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address.
+   * The internal IP address.
    * 
    * @example
    * 172.26.XX.XX
@@ -72,7 +72,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
    * - **WRITE**: File write.
    * - **READ**: File read.
    * - **RENAME**: File rename.
-   * - **CHOWN**: Setting the file owner and file group.
+   * - **CHOWN**: Change of file owner and group.
    * 
    * @example
    * READ
@@ -80,7 +80,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 100
@@ -88,7 +88,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The process path.
+   * The path of the process.
    * 
    * @example
    * c:/windows/system32/i****
@@ -96,7 +96,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   procPath?: string;
   /**
    * @remarks
-   * The name of the configuration rule.
+   * The name of the configured rule.
    * 
    * @example
    * text-001
@@ -104,7 +104,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The start time. This value is a UNIX timestamp in milliseconds.
+   * The start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1650470399999
@@ -112,7 +112,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * - **0**: Unhandled.
    * - **1**: Handled.
    * - **2**: Whitelisted.
@@ -124,7 +124,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server to query.
-   * >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 4fe8e1cd-3c37-4851-b9de-124da32c****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUnknownThreatDetectProcessResponseBodyDataTags extends $dara.Model {
   /**
    * @remarks
-   * The English tag of the process.
+   * The process tag in English.
    * 
    * @example
    * System Process
@@ -13,7 +13,7 @@ export class ListUnknownThreatDetectProcessResponseBodyDataTags extends $dara.Mo
   tagEn?: string;
   /**
    * @remarks
-   * The Chinese tag of the process.
+   * The process tag in Chinese.
    * 
    * @example
    * System Process
@@ -57,7 +57,7 @@ export class ListUnknownThreatDetectProcessResponseBodyData extends $dara.Model 
   analyzeResult?: string;
   /**
    * @remarks
-   * The English description of the process behavior.
+   * The description of the process behavior in English.
    * 
    * @example
    * Normal system process
@@ -65,7 +65,7 @@ export class ListUnknownThreatDetectProcessResponseBodyData extends $dara.Model 
   explanationEn?: string;
   /**
    * @remarks
-   * The Chinese description of the process behavior.
+   * The description of the process behavior in Chinese.
    * 
    * @example
    * 正常系统进程
@@ -73,7 +73,7 @@ export class ListUnknownThreatDetectProcessResponseBodyData extends $dara.Model 
   explanationZh?: string;
   /**
    * @remarks
-   * The timestamp of the first occurrence.
+   * The timestamp when the event first occurred.
    * 
    * @example
    * 1694576692000
@@ -169,7 +169,7 @@ export class ListUnknownThreatDetectProcessResponseBodyData extends $dara.Model 
 export class ListUnknownThreatDetectProcessResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 2
@@ -177,7 +177,7 @@ export class ListUnknownThreatDetectProcessResponseBodyPageInfo extends $dara.Mo
   count?: string;
   /**
    * @remarks
-   * The page number of the current page returned during paging for a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -185,7 +185,7 @@ export class ListUnknownThreatDetectProcessResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned on each page during paging for a paged query.
+   * The maximum number of entries per page in a paging query.
    * 
    * @example
    * 20

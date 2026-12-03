@@ -7,11 +7,11 @@ export class CreateAssetSelectionConfigRequest extends $dara.Model {
    * @remarks
    * The business type of the asset selection. Valid values:
    * 
-   * - **VIRUS_SCAN_CYCLE_CONFIG**: trojan scan configuration.
-   * - **VIRUS_SCAN_ONCE_TASK**: trojan scan one-time scan.
-   * - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelisting rule.
-   * - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelisting rule.
-   * - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection.
+   * - **VIRUS_SCAN_CYCLE_CONFIG**: virus scan configuration
+   * - **VIRUS_SCAN_ONCE_TASK**: one-time virus scan task
+   * - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelist rule
+   * - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelist rule
+   * - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection
    * 
    * This parameter is required.
    * 
@@ -21,27 +21,30 @@ export class CreateAssetSelectionConfigRequest extends $dara.Model {
   businessType?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Use a different token for each request. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    */
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run, without performing the actual request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.
+   * Specifies whether to only precheck the request. Valid values:
+   * - true: prechecks the request without performing the actual operation.
+   * - false: performs the actual operation.
+   * Default value: false.
    */
   dryRun?: boolean;
   /**
    * @remarks
    * The operating system of the target asset. Valid values:
    * 
-   * - **all**: all operating systems.
-   * - **windows**: Windows operating system.
-   * - **linux**: Linux operating system.
-   * > If this parameter is left empty, the default value is determined based on the **BusinessType** value.
-   * >- **VIRUS_SCAN_CYCLE_CONFIG**: the value is **all**.
-   * >- **VIRUS_SCAN_ONCE_TASK**: the value is **all**.
-   * >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: the value is **all**.
-   * >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: the value is **all**.
-   * >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: the value is **linux**.
+   * - **all**: all operating systems
+   * - **windows**: Windows operating system
+   * - **linux**: Linux operating system
+   * > If this parameter is left empty, the default value is matched based on the **BusinessType** parameter.
+   * >- **VIRUS_SCAN_CYCLE_CONFIG**: The value is **all**.
+   * >- **VIRUS_SCAN_ONCE_TASK**: The value is **all**.
+   * >- **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: The value is **all**.
+   * >- **AGENTLESS_VUL_WHITE_LIST_[ID]**: The value is **all**.
+   * >- **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: The value is **linux**.
    * 
    * @example
    * linux
@@ -49,12 +52,21 @@ export class CreateAssetSelectionConfigRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The Asset Type of the target. Valid values:
+   * The Alibaba Cloud account ID of the member accounts in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
-   * - **all_instance**: all servers.
-   * - **instance**: selected by server.
-   * - **group**: selected by group.
-   * - **vpc**: selected by VPC.
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The target Asset Type. Valid values:
+   * 
+   * - **all_instance**: all servers
+   * - **instance**: specific servers
+   * - **group**: specific groups
+   * - **vpc**: specific VPCs
    * 
    * This parameter is required.
    * 
@@ -68,6 +80,7 @@ export class CreateAssetSelectionConfigRequest extends $dara.Model {
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       targetType: 'TargetType',
     };
   }
@@ -78,6 +91,7 @@ export class CreateAssetSelectionConfigRequest extends $dara.Model {
       clientToken: 'string',
       dryRun: 'boolean',
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       targetType: 'string',
     };
   }

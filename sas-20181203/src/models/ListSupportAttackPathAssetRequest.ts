@@ -6,8 +6,8 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
   /**
    * @remarks
    * The node type. Valid values:
-   * - **start**: start node.
-   * - **end**: end node.
+   * - **start**: start node
+   * - **end**: end node
    * 
    * @example
    * end
@@ -17,7 +17,7 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
    * @remarks
    * The path name.
    * 
-   * > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path names.
+   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -26,7 +26,7 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
   /**
    * @remarks
    * The path type.
-   * > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
    * 
    * @example
    * role_escalation
@@ -35,9 +35,9 @@ export class ListSupportAttackPathAssetRequest extends $dara.Model {
   /**
    * @remarks
    * The support type. Valid values:
-   * - **event**: attack path alert event.
-   * - **whitelist**: attack path whitelist.
-   * - **sensitive**: attack path sensitive asset.
+   * - **event**: attack path alert events
+   * - **whitelist**: attack path whitelists
+   * - **sensitive**: sensitive assets in attack paths
    * 
    * This parameter is required.
    * 

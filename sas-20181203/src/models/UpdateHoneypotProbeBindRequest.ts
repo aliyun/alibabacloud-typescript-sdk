@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateHoneypotProbeBindRequestBindPortList extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to bind the port. Valid values:
+   * Specifies whether the port is bound. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -16,7 +16,7 @@ export class UpdateHoneypotProbeBindRequestBindPortList extends $dara.Model {
   bindPort?: boolean;
   /**
    * @remarks
-   * The end port that the probe listens on.
+   * The ending listening port of the probe.
    * 
    * @example
    * 81
@@ -54,7 +54,7 @@ export class UpdateHoneypotProbeBindRequestBindPortList extends $dara.Model {
   proto?: string;
   /**
    * @remarks
-   * The start port that the probe listens on.
+   * The starting listening port of the probe.
    * 
    * @example
    * 81
@@ -104,7 +104,7 @@ export class UpdateHoneypotProbeBindRequestBindPortList extends $dara.Model {
 export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the bound service.
+   * The unique ID of the service binding.
    * 
    * @example
    * f52e8624-e43c-473c-8312-e0fed384****
@@ -119,8 +119,8 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
    * @remarks
    * The service binding type. Valid values:
    * 
-   * - **forward_honey**: forwards traffic to the honeypot.
-   * - **scan_port**: listens for scans.
+   * - **forward_honey**: Forwards traffic to a honeypot.
+   * - **scan_port**: Listens for scans.
    * 
    * @example
    * forward_honey
@@ -128,7 +128,7 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   bindType?: string;
   /**
    * @remarks
-   * The page number of the page to return. The value starts from **1**. Default value: **1**, which indicates that the first page is returned.
+   * The page number of the page to return. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -136,8 +136,8 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The honeypot ID.
-   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+   * The ID of the honeypot.
+   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
    * 
    * @example
    * dba7d44775be8e0e5888ee3b1a62554a93d2512247cabc38ddeac17a3b3f****
@@ -145,7 +145,7 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   honeypotId?: string;
   /**
    * @remarks
-   * The probe service port ID.
+   * The ID of the probe service port.
    * 
    * @example
    * 1906
@@ -163,8 +163,8 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 20
@@ -175,13 +175,13 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
    * The listening port range.
    * 
    * @example
-   * {\\"tcp\\":\\"1-65535\\",\\"udp\\":\\"1-65535\\"}
+   * {\"tcp\":\"1-65535\",\"udp\":\"1-65535\"}
    */
   ports?: string;
   /**
    * @remarks
-   * The probe ID.
-   * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+   * The ID of the probe.
+   * > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
    * 
    * @example
    * 36bad711-d1ac-4419-ac68-c1aa280f****
@@ -189,12 +189,12 @@ export class UpdateHoneypotProbeBindRequest extends $dara.Model {
   probeId?: string;
   /**
    * @remarks
-   * The list of listening IP addresses.
+   * The list of listener IP addresses.
    */
   serviceIpList?: string[];
   /**
    * @remarks
-   * The listening port status setting.
+   * The status setting of the listening port.
    * 
    * @example
    * 0

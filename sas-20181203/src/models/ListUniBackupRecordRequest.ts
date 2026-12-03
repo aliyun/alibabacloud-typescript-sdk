@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUniBackupRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The region where the anti-ransomware backup service is located.
+   * The region where the anti-ransomware backup service is deployed.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   backupRegionId?: string;
   /**
    * @remarks
-   * When performing a paginated query, set the page number for the current page. The default value is **1**.
+   * The Settings of the paging page number for the paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The identification information of the server protected by the anti-ransomware policy. You can enter the IP address or instance ID of the server.
+   * The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
    * 
    * @example
    * 1.1.XX.XX
@@ -31,7 +31,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   machineRemark?: string;
   /**
    * @remarks
-   * The maximum number of data entries to display per page in a paginated query.
+   * The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.
    * 
    * @example
    * 20
@@ -39,10 +39,10 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Backup status. Values:
-   * - **completed**: Success
-   * - **error**: Failure
-   * - **canceled**: Closed
+   * The backup status. Valid values:
+   * - **completed**: Successful.
+   * - **error**: Failed.
+   * - **canceled**: Canceled.
    * 
    * @example
    * completed

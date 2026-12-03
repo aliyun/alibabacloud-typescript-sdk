@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Sas";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-qingdao': "tds.cn-shanghai.aliyuncs.com",
@@ -94,6 +98,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.selectionKey)) {
@@ -191,7 +199,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds instances to the whitelist at the instance level for a specific check item in cloud platform configuration checks.
+   * Adds an instance to the whitelist for a check item in cloud platform configuration checks.
    * 
    * @param request - AddCheckInstanceResultWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -216,6 +224,18 @@ export default class Client extends OpenApi {
       query["DryRun"] = request.dryRun;
     }
 
+    if (!$dara.isNull(request.effectEndTime)) {
+      query["EffectEndTime"] = request.effectEndTime;
+    }
+
+    if (!$dara.isNull(request.effectStartTime)) {
+      query["EffectStartTime"] = request.effectStartTime;
+    }
+
+    if (!$dara.isNull(request.effectType)) {
+      query["EffectType"] = request.effectType;
+    }
+
     if (!$dara.isNull(request.instanceIds)) {
       query["InstanceIds"] = request.instanceIds;
     }
@@ -226,6 +246,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.remark)) {
       query["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.ruleType)) {
@@ -250,7 +274,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds instances to the whitelist at the instance level for a specific check item in cloud platform configuration checks.
+   * Adds an instance to the whitelist for a check item in cloud platform configuration checks.
    * 
    * @param request - AddCheckInstanceResultWhiteListRequest
    * @returns AddCheckInstanceResultWhiteListResponse
@@ -282,12 +306,28 @@ export default class Client extends OpenApi {
       query["DryRun"] = request.dryRun;
     }
 
+    if (!$dara.isNull(request.effectEndTime)) {
+      query["EffectEndTime"] = request.effectEndTime;
+    }
+
+    if (!$dara.isNull(request.effectStartTime)) {
+      query["EffectStartTime"] = request.effectStartTime;
+    }
+
+    if (!$dara.isNull(request.effectType)) {
+      query["EffectType"] = request.effectType;
+    }
+
     if (!$dara.isNull(request.instanceIds)) {
       query["InstanceIds"] = request.instanceIds;
     }
 
     if (!$dara.isNull(request.remark)) {
       query["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.ruleType)) {
@@ -323,7 +363,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a user-defined defense rule.
+   * Creates a custom defense rule.
    * 
    * @param request - AddClientUserDefineRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -338,6 +378,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.cmdline)) {
       query["Cmdline"] = request.cmdline;
+    }
+
+    if (!$dara.isNull(request.direction)) {
+      query["Direction"] = request.direction;
     }
 
     if (!$dara.isNull(request.domain)) {
@@ -422,7 +466,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a user-defined defense rule.
+   * Creates a custom defense rule.
    * 
    * @param request - AddClientUserDefineRuleRequest
    * @returns AddClientUserDefineRuleResponse
@@ -433,7 +477,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates multi-cloud asset configuration information.
+   * Adds multi-cloud asset configuration information.
    * 
    * @param request - AddCloudVendorAccountAKRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -494,6 +538,10 @@ export default class Client extends OpenApi {
       query["VendorAuthAlias"] = request.vendorAuthAlias;
     }
 
+    if (!$dara.isNull(request.vendorUserName)) {
+      query["VendorUserName"] = request.vendorUserName;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -512,7 +560,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates multi-cloud asset configuration information.
+   * Adds multi-cloud asset configuration information.
    * 
    * @param request - AddCloudVendorAccountAKRequest
    * @returns AddCloudVendorAccountAKResponse
@@ -1039,10 +1087,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Connects to a self-managed image registry.
+   * Connects a self-managed image repository.
    * 
    * @remarks
-   * When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+   * When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.
    * 
    * @param request - AddPrivateRegistryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1121,10 +1169,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Connects to a self-managed image registry.
+   * Connects a self-managed image repository.
    * 
    * @remarks
-   * When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+   * When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.
    * 
    * @param request - AddPrivateRegistryRequest
    * @returns AddPrivateRegistryResponse
@@ -1243,6 +1291,9 @@ export default class Client extends OpenApi {
   /**
    * Creates a rule for container tamper-proofing.
    * 
+   * @remarks
+   * 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+   * 
    * @param request - AddSasContainerWebDefenseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns AddSasContainerWebDefenseRuleResponse
@@ -1277,6 +1328,9 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a rule for container tamper-proofing.
+   * 
+   * @remarks
+   * 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
    * 
    * @param request - AddSasContainerWebDefenseRuleRequest
    * @returns AddSasContainerWebDefenseRuleResponse
@@ -1443,7 +1497,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a process to behavior analytics.
+   * Adds intelligent behavior analytics processes.
    * 
    * @param request - AddUnknownThreatDetectProcessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1486,7 +1540,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a process to behavior analytics.
+   * Adds intelligent behavior analytics processes.
    * 
    * @param request - AddUnknownThreatDetectProcessRequest
    * @returns AddUnknownThreatDetectProcessResponse
@@ -1769,7 +1823,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Binds authorization information to servers.
+   * Binds authorization licenses to servers.
    * 
    * @param request - BindAuthToMachineRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1852,7 +1906,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Binds authorization information to servers.
+   * Binds authorization licenses to servers.
    * 
    * @param request - BindAuthToMachineRequest
    * @returns BindAuthToMachineResponse
@@ -1968,6 +2022,10 @@ export default class Client extends OpenApi {
       query["RegionId"] = request.regionId;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -1999,6 +2057,9 @@ export default class Client extends OpenApi {
   /**
    * Modifies the configuration items for cloud platform configuration checks.
    * 
+   * @remarks
+   * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
+   * 
    * @param tmpReq - ChangeCheckConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ChangeCheckConfigResponse
@@ -2024,6 +2085,10 @@ export default class Client extends OpenApi {
       query["ClientToken"] = request.clientToken;
     }
 
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
     if (!$dara.isNull(request.configRequirementIdsShrink)) {
       query["ConfigRequirementIds"] = request.configRequirementIdsShrink;
     }
@@ -2040,6 +2105,10 @@ export default class Client extends OpenApi {
       query["CycleDays"] = request.cycleDays;
     }
 
+    if (!$dara.isNull(request.daysOfMonth)) {
+      query["DaysOfMonth"] = request.daysOfMonth;
+    }
+
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
     }
@@ -2054,6 +2123,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.endTime)) {
       query["EndTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.endTimeSeconds)) {
+      query["EndTimeSeconds"] = request.endTimeSeconds;
+    }
+
+    if (!$dara.isNull(request.frequency)) {
+      query["Frequency"] = request.frequency;
     }
 
     if (!$dara.isNull(request.regionId)) {
@@ -2074,6 +2151,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.startTime)) {
       query["StartTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.startTimeSeconds)) {
+      query["StartTimeSeconds"] = request.startTimeSeconds;
+    }
+
+    if (!$dara.isNull(request.strategyName)) {
+      query["StrategyName"] = request.strategyName;
     }
 
     if (!$dara.isNull(request.systemConfig)) {
@@ -2104,6 +2189,9 @@ export default class Client extends OpenApi {
   /**
    * Modifies the configuration items for cloud platform configuration checks.
    * 
+   * @remarks
+   * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
+   * 
    * @param request - ChangeCheckConfigRequest
    * @returns ChangeCheckConfigResponse
    */
@@ -2113,7 +2201,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the custom configuration of a check item.
+   * Modifies the custom configurations of a check item.
    * 
    * @param request - ChangeCheckCustomConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2138,6 +2226,10 @@ export default class Client extends OpenApi {
       query["RepairConfigs"] = request.repairConfigs;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -2156,7 +2248,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the custom configuration of a check item.
+   * Modifies the custom configurations of a check item.
    * 
    * @param request - ChangeCheckCustomConfigRequest
    * @returns ChangeCheckCustomConfigResponse
@@ -2167,7 +2259,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the check scope configuration instance.
+   * Modifies the scan scope configuration instance.
    * 
    * @param request - ChangeCheckScopeConfigInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2186,6 +2278,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.deleteAssetUuids)) {
       query["DeleteAssetUuids"] = request.deleteAssetUuids;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.selectionKey)) {
@@ -2210,7 +2306,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the check scope configuration instance.
+   * Modifies the scan scope configuration instance.
    * 
    * @param request - ChangeCheckScopeConfigInstanceRequest
    * @returns ChangeCheckScopeConfigInstanceResponse
@@ -2321,7 +2417,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether one or more alerts are generated on a specified server based on alert IDs.
+   * Verifies whether one or more alert event IDs belong to a specified server.
    * 
    * @param request - CheckSecurityEventIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2356,7 +2452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether one or more alerts are generated on a specified server based on alert IDs.
+   * Verifies whether one or more alert event IDs belong to a specified server.
    * 
    * @param request - CheckSecurityEventIdRequest
    * @returns CheckSecurityEventIdResponse
@@ -2367,13 +2463,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authenticates an STS token and returns the Alibaba Cloud account ID.
+   * Authenticates the STS token and returns the Alibaba Cloud account ID.
    * 
+   * @param request - CheckStsTokenAuthRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CheckStsTokenAuthResponse
    */
-  async checkStsTokenAuthWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.CheckStsTokenAuthResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async checkStsTokenAuthWithOptions(request: $_model.CheckStsTokenAuthRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CheckStsTokenAuthResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "CheckStsTokenAuth",
       version: "2018-12-03",
@@ -2389,12 +2494,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authenticates an STS token and returns the Alibaba Cloud account ID.
+   * Authenticates the STS token and returns the Alibaba Cloud account ID.
+   * 
+   * @param request - CheckStsTokenAuthRequest
    * @returns CheckStsTokenAuthResponse
    */
-  async checkStsTokenAuth(): Promise<$_model.CheckStsTokenAuthResponse> {
+  async checkStsTokenAuth(request: $_model.CheckStsTokenAuthRequest): Promise<$_model.CheckStsTokenAuthResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.checkStsTokenAuthWithOptions(runtime);
+    return await this.checkStsTokenAuthWithOptions(request, runtime);
   }
 
   /**
@@ -2785,6 +2892,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.platform)) {
       query["Platform"] = request.platform;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.targetType)) {
@@ -3178,7 +3289,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Creates a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param tmpReq - CreateCheckItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3229,6 +3340,10 @@ export default class Client extends OpenApi {
       query["Remark"] = request.remark;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.riskLevel)) {
       query["RiskLevel"] = request.riskLevel;
     }
@@ -3267,7 +3382,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Creates a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param request - CreateCheckItemRequest
    * @returns CreateCheckItemResponse
@@ -3278,7 +3393,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Policy
+   * Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
    * 
    * @param request - CreateCheckPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3297,6 +3412,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.policyType)) {
       query["PolicyType"] = request.policyType;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.type)) {
@@ -3321,7 +3440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create Policy
+   * Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
    * 
    * @param request - CreateCheckPolicyRequest
    * @returns CreateCheckPolicyResponse
@@ -3498,6 +3617,9 @@ export default class Client extends OpenApi {
   /**
    * Creates custom weak password rules.
    * 
+   * @remarks
+   * 调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。
+   * 
    * @param request - CreateCustomizedDictRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateCustomizedDictResponse
@@ -3537,6 +3659,9 @@ export default class Client extends OpenApi {
   /**
    * Creates custom weak password rules.
    * 
+   * @remarks
+   * 调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。
+   * 
    * @param request - CreateCustomizedDictRequest
    * @returns CreateCustomizedDictResponse
    */
@@ -3546,7 +3671,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an epoch scan task, including image scans, emergency vulnerability scans, and virus scans.
+   * Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
    * 
    * @param request - CreateCycleTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3621,7 +3746,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an epoch scan task, including image scans, emergency vulnerability scans, and virus scans.
+   * Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
    * 
    * @param request - CreateCycleTaskRequest
    * @returns CreateCycleTaskResponse
@@ -3683,21 +3808,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates deep analysis for a malicious file.
+   * Initiates a deep analysis of a malicious file.
    * 
    * @remarks
-   * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial edition verification based on the source.
-   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phases. Valid values for the event name (event):
+   * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
    * - accepted: The request is accepted.
    * - authorized: The purchase verification for the source is passed.
    * - alertResolved: The file hash is parsed from the alert or input parameters.
    * - fileReady: The file download link is ready.
    * - dispatched: The file is delivered to the detection engine, including the requestId.
-   * - result: The analysis result is matched. This parameter is optional and pushed after the asynchronous result is ready.
+   * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
    * - done: The current analysis process is completed.
    * - error: A processing exception occurs, including the error code and message.
-   * The data payload of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+   * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
    * 
    * @param request - CreateFileDeepAnalyzeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3758,21 +3883,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates deep analysis for a malicious file.
+   * Initiates a deep analysis of a malicious file.
    * 
    * @remarks
-   * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial edition verification based on the source.
-   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phases. Valid values for the event name (event):
+   * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
    * - accepted: The request is accepted.
    * - authorized: The purchase verification for the source is passed.
    * - alertResolved: The file hash is parsed from the alert or input parameters.
    * - fileReady: The file download link is ready.
    * - dispatched: The file is delivered to the detection engine, including the requestId.
-   * - result: The analysis result is matched. This parameter is optional and pushed after the asynchronous result is ready.
+   * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
    * - done: The current analysis process is completed.
    * - error: A processing exception occurs, including the error code and message.
-   * The data payload of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+   * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
    * 
    * @param request - CreateFileDeepAnalyzeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3819,21 +3944,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates deep analysis for a malicious file.
+   * Initiates a deep analysis of a malicious file.
    * 
    * @remarks
-   * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial edition verification based on the source.
-   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phases. Valid values for the event name (event):
+   * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+   * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+   * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
    * - accepted: The request is accepted.
    * - authorized: The purchase verification for the source is passed.
    * - alertResolved: The file hash is parsed from the alert or input parameters.
    * - fileReady: The file download link is ready.
    * - dispatched: The file is delivered to the detection engine, including the requestId.
-   * - result: The analysis result is matched. This parameter is optional and pushed after the asynchronous result is ready.
+   * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
    * - done: The current analysis process is completed.
    * - error: A processing exception occurs, including the error code and message.
-   * The data payload of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+   * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
    * 
    * @param request - CreateFileDeepAnalyzeRequest
    * @returns CreateFileDeepAnalyzeResponse
@@ -3942,12 +4067,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the parameters that are required to upload a file for detection.
+   * Retrieves file upload parameters.
    * 
    * @remarks
-   * You can call this operation to query the parameters that are required to upload a file for detection. If the value of the response parameter FileExist is true, the file that you want to upload for detection already exists in the cloud. In this case, you can directly push the file for detection. If the value of the response parameter FileExist is false, you must use the form upload method to upload the file to the specified Object Storage Service (OSS) bucket based on the response parameters of this operation.
-   * The form upload method is provided by OSS. For more information, see [Form upload](https://help.aliyun.com/document_detail/84788.html).
-   * The HashKey parameter is included in all API operations that are related to the file detection feature. The parameter specifies the unique identifier of a file. Only MD5 hash values are supported. Before you call this operation, calculate the MD5 hash value of the file.
+   * Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
+   * The form upload service is provided by Object Storage Service (OSS). For more information, see [Form upload](https://help.aliyun.com/document_detail/84788.html).
+   * All file check-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash value of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check cannot be pushed and the results cannot be queried correctly.
+   * You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:
+   * 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
+   * 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.
    * 
    * @param request - CreateFileDetectUploadUrlRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3986,12 +4114,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the parameters that are required to upload a file for detection.
+   * Retrieves file upload parameters.
    * 
    * @remarks
-   * You can call this operation to query the parameters that are required to upload a file for detection. If the value of the response parameter FileExist is true, the file that you want to upload for detection already exists in the cloud. In this case, you can directly push the file for detection. If the value of the response parameter FileExist is false, you must use the form upload method to upload the file to the specified Object Storage Service (OSS) bucket based on the response parameters of this operation.
-   * The form upload method is provided by OSS. For more information, see [Form upload](https://help.aliyun.com/document_detail/84788.html).
-   * The HashKey parameter is included in all API operations that are related to the file detection feature. The parameter specifies the unique identifier of a file. Only MD5 hash values are supported. Before you call this operation, calculate the MD5 hash value of the file.
+   * Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
+   * The form upload service is provided by Object Storage Service (OSS). For more information, see [Form upload](https://help.aliyun.com/document_detail/84788.html).
+   * All file check-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash value of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check cannot be pushed and the results cannot be queried correctly.
+   * You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:
+   * 1. Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.
+   * 2. Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.
    * 
    * @param request - CreateFileDetectUploadUrlRequest
    * @returns CreateFileDetectUploadUrlResponse
@@ -4164,7 +4295,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Specifies the queries per second (QPS) limit on the files uploaded from the client.
+   * Sets the maximum QPS for client file uploads.
    * 
    * @param request - CreateFileUploadLimitRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4175,6 +4306,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.limit)) {
       query["Limit"] = request.limit;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -4195,7 +4330,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Specifies the queries per second (QPS) limit on the files uploaded from the client.
+   * Sets the maximum QPS for client file uploads.
    * 
    * @param request - CreateFileUploadLimitRequest
    * @returns CreateFileUploadLimitResponse
@@ -4279,7 +4414,7 @@ export default class Client extends OpenApi {
    * Creates a honeypot management node.
    * 
    * @remarks
-   * Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+   * Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
    * 
    * @param request - CreateHoneypotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4325,7 +4460,7 @@ export default class Client extends OpenApi {
    * Creates a honeypot management node.
    * 
    * @remarks
-   * Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+   * Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
    * 
    * @param request - CreateHoneypotNodeRequest
    * @returns CreateHoneypotNodeResponse
@@ -4476,10 +4611,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a listener or forwarding service for a specified probe.
+   * Creates a listening or forwarding service for a specified probe.
    * 
    * @remarks
-   * Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+   * Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
    * 
    * @param request - CreateHoneypotProbeBindRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4526,10 +4661,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a listener or forwarding service for a specified probe.
+   * Creates a listening or forwarding service for a specified probe.
    * 
    * @remarks
-   * Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+   * Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
    * 
    * @param request - CreateHoneypotProbeBindRequest
    * @returns CreateHoneypotProbeBindResponse
@@ -5142,7 +5277,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a rule to block at-risk images.
+   * Creates a risky image blocking policy.
    * 
    * @param tmpReq - CreateOpaStrategyNewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5231,7 +5366,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a rule to block at-risk images.
+   * Creates a risky image blocking policy.
    * 
    * @param request - CreateOpaStrategyNewRequest
    * @returns CreateOpaStrategyNewResponse
@@ -5528,10 +5663,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scan policy for detecting malicious files in OSS under the malicious file detection feature.
+   * Creates a scan policy for detecting malicious files in Object Storage Service (OSS).
    * 
    * @remarks
-   * Before you call this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images that the image scan task covers and the number of authorizations consumed. Make sure that sufficient authorizations are available for the image scan task to prevent the image scan task from being overwritten due to insufficient authorizations.
+   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the container image security scan and the number of consumed authorizations. Ensure that you have sufficient authorizations to prevent the image scan node from being interrupted due to insufficient authorizations.
    * 
    * @param request - CreateOssScanConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5630,10 +5765,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scan policy for detecting malicious files in OSS under the malicious file detection feature.
+   * Creates a scan policy for detecting malicious files in Object Storage Service (OSS).
    * 
    * @remarks
-   * Before you call this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images that the image scan task covers and the number of authorizations consumed. Make sure that sufficient authorizations are available for the image scan task to prevent the image scan task from being overwritten due to insufficient authorizations.
+   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the container image security scan and the number of consumed authorizations. Ensure that you have sufficient authorizations to prevent the image scan node from being interrupted due to insufficient authorizations.
    * 
    * @param request - CreateOssScanConfigRequest
    * @returns CreateOssScanConfigResponse
@@ -5694,6 +5829,9 @@ export default class Client extends OpenApi {
   /**
    * Creates a restoration task.
    * 
+   * @remarks
+   * 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+   * 
    * @param request - CreateRestoreJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateRestoreJobResponse
@@ -5753,6 +5891,9 @@ export default class Client extends OpenApi {
   /**
    * Creates a restoration task.
    * 
+   * @remarks
+   * 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+   * 
    * @param request - CreateRestoreJobRequest
    * @returns CreateRestoreJobResponse
    */
@@ -5762,10 +5903,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts a Security Center trial.
+   * Enables a trial of Security Center.
    * 
    * @remarks
-   * Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+   * Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
    * 
    * @param tmpReq - CreateSasTrialRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5828,10 +5969,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts a Security Center trial.
+   * Enables a trial of Security Center.
    * 
    * @remarks
-   * Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+   * Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
    * 
    * @param request - CreateSasTrialRequest
    * @returns CreateSasTrialResponse
@@ -5842,7 +5983,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a service-linked role and authorizes Security Center to access cloud resources.
+   * Creates a service-linked role and grants Security Center permissions to access cloud resources.
    * 
    * @remarks
    * For more information about service-linked roles, see [Service-linked roles](https://help.aliyun.com/document_detail/160674.html).
@@ -5884,7 +6025,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a service-linked role and authorizes Security Center to access cloud resources.
+   * Creates a service-linked role and grants Security Center permissions to access cloud resources.
    * 
    * @remarks
    * For more information about service-linked roles, see [Service-linked roles](https://help.aliyun.com/document_detail/160674.html).
@@ -5901,10 +6042,10 @@ export default class Client extends OpenApi {
    * Creates a service trail.
    * 
    * @remarks
-   * The **ActionTrail data delivery** feature requires Cloud Security Posture Management (CSPM) and security alerting to read ActionTrail data. To use this feature, enable the **ActionTrail data delivery** toggle in the Security Center console and authorize the service-linked role **AliyunServiceRoleForSas** for Security Center. After authorization, ActionTrail data is delivered to the LogStore of Security Center.
-   * For more information about the service-linked role **AliyunServiceRoleForSas** for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+   * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
+   * For more information about the **AliyunServiceRoleForSas** service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
    * ### Before you begin ###
-   * Before calling this operation, enable the **ActionTrail data delivery** toggle. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+   * Before you call this operation, you must turn on the **ActionTrail data delivery** switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
    * 
    * @param request - CreateServiceTrailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5915,6 +6056,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -5938,10 +6083,10 @@ export default class Client extends OpenApi {
    * Creates a service trail.
    * 
    * @remarks
-   * The **ActionTrail data delivery** feature requires Cloud Security Posture Management (CSPM) and security alerting to read ActionTrail data. To use this feature, enable the **ActionTrail data delivery** toggle in the Security Center console and authorize the service-linked role **AliyunServiceRoleForSas** for Security Center. After authorization, ActionTrail data is delivered to the LogStore of Security Center.
-   * For more information about the service-linked role **AliyunServiceRoleForSas** for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+   * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
+   * For more information about the **AliyunServiceRoleForSas** service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
    * ### Before you begin ###
-   * Before calling this operation, enable the **ActionTrail data delivery** toggle. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+   * Before you call this operation, you must turn on the **ActionTrail data delivery** switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
    * 
    * @param request - CreateServiceTrailRequest
    * @returns CreateServiceTrailResponse
@@ -6566,7 +6711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete attack path sensitive asset.
+   * Deletes sensitive assets in an attack path.
    * 
    * @param request - DeleteAttackPathSensitiveAssetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6597,7 +6742,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete attack path sensitive asset.
+   * Deletes sensitive assets in an attack path.
    * 
    * @param request - DeleteAttackPathSensitiveAssetConfigRequest
    * @returns DeleteAttackPathSensitiveAssetConfigResponse
@@ -6608,7 +6753,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an attack path whitelist entry.
+   * Deletes an attack path whitelist.
    * 
    * @param request - DeleteAttackPathWhitelistRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6639,7 +6784,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an attack path whitelist entry.
+   * Deletes an attack path whitelist.
    * 
    * @param request - DeleteAttackPathWhitelistRequest
    * @returns DeleteAttackPathWhitelistResponse
@@ -6996,7 +7141,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
    * 
    * @param request - DeleteCheckItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7007,6 +7152,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.checkIds)) {
       query["CheckIds"] = request.checkIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -7027,7 +7176,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
    * 
    * @param request - DeleteCheckItemRequest
    * @returns DeleteCheckItemResponse
@@ -7038,7 +7187,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+   * Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.
    * 
    * @param request - DeleteCheckPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7053,6 +7202,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.policyType)) {
       query["PolicyType"] = request.policyType;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -7073,7 +7226,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+   * Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.
    * 
    * @param request - DeleteCheckPolicyRequest
    * @returns DeleteCheckPolicyResponse
@@ -7474,7 +7627,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a web tamper-proofing rule.
+   * Deletes a file protection rule.
    * 
    * @param request - DeleteFileProtectClientRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7489,6 +7642,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.excludeIdList)) {
       query["ExcludeIdList"] = request.excludeIdList;
+    }
+
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
     }
 
     if (!$dara.isNull(request.idList)) {
@@ -7529,7 +7686,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a web tamper-proofing rule.
+   * Deletes a file protection rule.
    * 
    * @param request - DeleteFileProtectClientRuleRequest
    * @returns DeleteFileProtectClientRuleResponse
@@ -7726,7 +7883,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified honeypot template configuration.
+   * Deletes the configuration of a specified honeypot template.
    * 
    * @param request - DeleteHoneypotPresetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7761,7 +7918,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified honeypot template configuration.
+   * Deletes the configuration of a specified honeypot template.
    * 
    * @param request - DeleteHoneypotPresetRequest
    * @returns DeleteHoneypotPresetResponse
@@ -7772,7 +7929,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified probe.
+   * Deletes a specified honeypot probe.
    * 
    * @param request - DeleteHoneypotProbeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7807,7 +7964,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified probe.
+   * Deletes a specified honeypot probe.
    * 
    * @param request - DeleteHoneypotProbeRequest
    * @returns DeleteHoneypotProbeResponse
@@ -7818,7 +7975,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the probe service.
+   * Deletes the probe service.
    * 
    * @param request - DeleteHoneypotProbeBindRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7857,7 +8014,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete the probe service.
+   * Deletes the probe service.
    * 
    * @param request - DeleteHoneypotProbeBindRequest
    * @returns DeleteHoneypotProbeBindResponse
@@ -8235,6 +8392,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.aliyunYundunGatewayProjectName)) {
       query["AliyunYundunGatewayProjectName"] = request.aliyunYundunGatewayProjectName;
+    }
+
+    if (!$dara.isNull(request.clusterId)) {
+      query["ClusterId"] = request.clusterId;
     }
 
     if (!$dara.isNull(request.id)) {
@@ -8725,7 +8886,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an ActionTrail data delivery configuration.
+   * Deletes the ActionTrail data delivery.
    * 
    * @param request - DeleteServiceTrailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8736,6 +8897,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -8756,7 +8921,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an ActionTrail data delivery configuration.
+   * Deletes the ActionTrail data delivery.
    * 
    * @param request - DeleteServiceTrailRequest
    * @returns DeleteServiceTrailResponse
@@ -9009,7 +9174,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes one or more Unknown Threat Detect processes.
+   * Deletes intelligent behavior analytics processes.
    * 
    * @param request - DeleteUnknownThreatDetectProcessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9040,7 +9205,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes one or more Unknown Threat Detect processes.
+   * Deletes intelligent behavior analytics processes.
    * 
    * @param request - DeleteUnknownThreatDetectProcessRequest
    * @returns DeleteUnknownThreatDetectProcessResponse
@@ -9051,7 +9216,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a behavior analytics policy.
+   * Deletes the intelligent behavior analytics policy.
    * 
    * @param request - DeleteUnknownThreatDetectStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9082,7 +9247,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a behavior analytics policy.
+   * Deletes the intelligent behavior analytics policy.
    * 
    * @param request - DeleteUnknownThreatDetectStrategyRequest
    * @returns DeleteUnknownThreatDetectStrategyResponse
@@ -9235,13 +9400,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the overview of user AI assets.
+   * Retrieves an overview of AI assets.
    * 
+   * @param request - DescribeAIAssetSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAIAssetSummaryResponse
    */
-  async describeAIAssetSummaryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAIAssetSummaryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeAIAssetSummaryWithOptions(request: $_model.DescribeAIAssetSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAIAssetSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeAIAssetSummary",
       version: "2018-12-03",
@@ -9257,12 +9431,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the overview of user AI assets.
+   * Retrieves an overview of AI assets.
+   * 
+   * @param request - DescribeAIAssetSummaryRequest
    * @returns DescribeAIAssetSummaryResponse
    */
-  async describeAIAssetSummary(): Promise<$_model.DescribeAIAssetSummaryResponse> {
+  async describeAIAssetSummary(request: $_model.DescribeAIAssetSummaryRequest): Promise<$_model.DescribeAIAssetSummaryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeAIAssetSummaryWithOptions(runtime);
+    return await this.describeAIAssetSummaryWithOptions(request, runtime);
   }
 
   /**
@@ -9312,7 +9488,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about leaked AccessKey pairs in your assets.
+   * Queries the leaked AccessKey information in your assets.
    * 
    * @param request - DescribeAccesskeyLeakListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9363,7 +9539,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about leaked AccessKey pairs in your assets.
+   * Queries the leaked AccessKey information in your assets.
    * 
    * @param request - DescribeAccesskeyLeakListRequest
    * @returns DescribeAccesskeyLeakListResponse
@@ -9771,13 +9947,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of all server assets, including asset group IDs and asset names.
+   * Queries the list of all server assets, including asset group IDs and asset names.
    * 
+   * @param request - DescribeAllEntityRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAllEntityResponse
    */
-  async describeAllEntityWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAllEntityResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeAllEntityWithOptions(request: $_model.DescribeAllEntityRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAllEntityResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeAllEntity",
       version: "2018-12-03",
@@ -9793,12 +9978,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of all server assets, including asset group IDs and asset names.
+   * Queries the list of all server assets, including asset group IDs and asset names.
+   * 
+   * @param request - DescribeAllEntityRequest
    * @returns DescribeAllEntityResponse
    */
-  async describeAllEntity(): Promise<$_model.DescribeAllEntityResponse> {
+  async describeAllEntity(request: $_model.DescribeAllEntityRequest): Promise<$_model.DescribeAllEntityResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeAllEntityWithOptions(runtime);
+    return await this.describeAllEntityWithOptions(request, runtime);
   }
 
   /**
@@ -9844,7 +10031,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of all image baseline check items.
+   * Queries the list of all image baseline checks.
    * 
    * @param request - DescribeAllImageBaselineRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9875,7 +10062,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of all image baseline check items.
+   * Queries the list of all image baseline checks.
    * 
    * @param request - DescribeAllImageBaselineRequest
    * @returns DescribeAllImageBaselineResponse
@@ -10008,11 +10195,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the application vulnerability scanning epoch.
    * 
+   * @param request - DescribeAppVulScanCycleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAppVulScanCycleResponse
    */
-  async describeAppVulScanCycleWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAppVulScanCycleResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeAppVulScanCycleWithOptions(request: $_model.DescribeAppVulScanCycleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAppVulScanCycleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeAppVulScanCycle",
       version: "2018-12-03",
@@ -10029,18 +10225,20 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the application vulnerability scanning epoch.
+   * 
+   * @param request - DescribeAppVulScanCycleRequest
    * @returns DescribeAppVulScanCycleResponse
    */
-  async describeAppVulScanCycle(): Promise<$_model.DescribeAppVulScanCycleResponse> {
+  async describeAppVulScanCycle(request: $_model.DescribeAppVulScanCycleRequest): Promise<$_model.DescribeAppVulScanCycleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeAppVulScanCycleWithOptions(runtime);
+    return await this.describeAppVulScanCycleWithOptions(request, runtime);
   }
 
   /**
-   * Queries the details and extended information of a server asset by UUID.
+   * Queries the details and extended information of a server asset based on the UUID.
    * 
    * @remarks
-   * This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+   * This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
    * 
    * @deprecated OpenAPI DescribeAssetDetailByUuid is deprecated, please use Sas::2018-12-03::GetAssetDetailByUuid instead.
    * 
@@ -10081,10 +10279,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details and extended information of a server asset by UUID.
+   * Queries the details and extended information of a server asset based on the UUID.
    * 
    * @remarks
-   * This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+   * This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
    * 
    * @deprecated OpenAPI DescribeAssetDetailByUuid is deprecated, please use Sas::2018-12-03::GetAssetDetailByUuid instead.
    * 
@@ -10148,13 +10346,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the core count statistics information of assets that are protected by Security Center.
+   * Queries the statistics information on the number of cores for assets protected by Security Center.
    * 
+   * @param request - DescribeAssetSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAssetSummaryResponse
    */
-  async describeAssetSummaryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAssetSummaryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeAssetSummaryWithOptions(request: $_model.DescribeAssetSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAssetSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeAssetSummary",
       version: "2018-12-03",
@@ -10170,12 +10377,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the core count statistics information of assets that are protected by Security Center.
+   * Queries the statistics information on the number of cores for assets protected by Security Center.
+   * 
+   * @param request - DescribeAssetSummaryRequest
    * @returns DescribeAssetSummaryResponse
    */
-  async describeAssetSummary(): Promise<$_model.DescribeAssetSummaryResponse> {
+  async describeAssetSummary(request: $_model.DescribeAssetSummaryRequest): Promise<$_model.DescribeAssetSummaryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeAssetSummaryWithOptions(runtime);
+    return await this.describeAssetSummaryWithOptions(request, runtime);
   }
 
   /**
@@ -10283,7 +10492,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of attack analysis.
+   * Queries attack analysis data.
    * 
    * @deprecated OpenAPI DescribeAttackAnalysisData is deprecated, please use Sas::2018-12-03::ListAttackEventInfo instead.
    * 
@@ -10344,7 +10553,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of attack analysis.
+   * Queries attack analysis data.
    * 
    * @deprecated OpenAPI DescribeAttackAnalysisData is deprecated, please use Sas::2018-12-03::ListAttackEventInfo instead.
    * 
@@ -10358,7 +10567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of witnesses.
+   * Queries attestors.
    * 
    * @param request - DescribeAttestorsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10405,7 +10614,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of witnesses.
+   * Queries attestors.
    * 
    * @param request - DescribeAttestorsRequest
    * @returns DescribeAttestorsResponse
@@ -10416,13 +10625,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+   * Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
    * 
+   * @param request - DescribeAutoDelConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeAutoDelConfigResponse
    */
-  async describeAutoDelConfigWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAutoDelConfigResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeAutoDelConfigWithOptions(request: $_model.DescribeAutoDelConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAutoDelConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeAutoDelConfig",
       version: "2018-12-03",
@@ -10438,12 +10656,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+   * Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
+   * 
+   * @param request - DescribeAutoDelConfigRequest
    * @returns DescribeAutoDelConfigResponse
    */
-  async describeAutoDelConfig(): Promise<$_model.DescribeAutoDelConfigResponse> {
+  async describeAutoDelConfig(request: $_model.DescribeAutoDelConfigRequest): Promise<$_model.DescribeAutoDelConfigResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeAutoDelConfigWithOptions(runtime);
+    return await this.describeAutoDelConfigWithOptions(request, runtime);
   }
 
   /**
@@ -10501,10 +10721,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries servers that have the anti-ransomware client installed in a specified region.
+   * Queries the servers on which the anti-ransomware client is installed in a specified region.
    * 
    * @remarks
-   * Queries servers that have the anti-ransomware client installed in a specified region.
+   * This operation queries the servers on which the anti-ransomware client is installed in a specified region.
    * 
    * @param request - DescribeBackupClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10535,10 +10755,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries servers that have the anti-ransomware client installed in a specified region.
+   * Queries the servers on which the anti-ransomware client is installed in a specified region.
    * 
    * @remarks
-   * Queries servers that have the anti-ransomware client installed in a specified region.
+   * This operation queries the servers on which the anti-ransomware client is installed in a specified region.
    * 
    * @param request - DescribeBackupClientsRequest
    * @returns DescribeBackupClientsResponse
@@ -10757,16 +10977,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data of anti-ransomware restoration tasks.
+   * Queries the statistics of anti-ransomware restoration tasks.
    * 
    * @remarks
-   * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored** and **Restoring** states.
+   * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored** and **restoring** tasks.
    * 
+   * @param request - DescribeBackupRestoreCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeBackupRestoreCountResponse
    */
-  async describeBackupRestoreCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeBackupRestoreCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeBackupRestoreCountWithOptions(request: $_model.DescribeBackupRestoreCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeBackupRestoreCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeBackupRestoreCount",
       version: "2018-12-03",
@@ -10782,15 +11011,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data of anti-ransomware restoration tasks.
+   * Queries the statistics of anti-ransomware restoration tasks.
    * 
    * @remarks
-   * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored** and **Restoring** states.
+   * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored** and **restoring** tasks.
+   * 
+   * @param request - DescribeBackupRestoreCountRequest
    * @returns DescribeBackupRestoreCountResponse
    */
-  async describeBackupRestoreCount(): Promise<$_model.DescribeBackupRestoreCountResponse> {
+  async describeBackupRestoreCount(request: $_model.DescribeBackupRestoreCountRequest): Promise<$_model.DescribeBackupRestoreCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeBackupRestoreCountWithOptions(runtime);
+    return await this.describeBackupRestoreCountWithOptions(request, runtime);
   }
 
   /**
@@ -10970,11 +11201,20 @@ export default class Client extends OpenApi {
   /**
    * Check if the asset can be sold by VPC
    * 
+   * @param request - DescribeCanAccessVpcSaleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCanAccessVpcSaleResponse
    */
-  async describeCanAccessVpcSaleWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCanAccessVpcSaleResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeCanAccessVpcSaleWithOptions(request: $_model.DescribeCanAccessVpcSaleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCanAccessVpcSaleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeCanAccessVpcSale",
       version: "2018-12-03",
@@ -10991,11 +11231,13 @@ export default class Client extends OpenApi {
 
   /**
    * Check if the asset can be sold by VPC
+   * 
+   * @param request - DescribeCanAccessVpcSaleRequest
    * @returns DescribeCanAccessVpcSaleResponse
    */
-  async describeCanAccessVpcSale(): Promise<$_model.DescribeCanAccessVpcSaleResponse> {
+  async describeCanAccessVpcSale(request: $_model.DescribeCanAccessVpcSaleRequest): Promise<$_model.DescribeCanAccessVpcSaleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeCanAccessVpcSaleWithOptions(runtime);
+    return await this.describeCanAccessVpcSaleWithOptions(request, runtime);
   }
 
   /**
@@ -11151,11 +11393,20 @@ export default class Client extends OpenApi {
   /**
    * Checks the permissions on the trial use of Security Center.
    * 
+   * @param request - DescribeCanTrySasRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCanTrySasResponse
    */
-  async describeCanTrySasWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCanTrySasResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeCanTrySasWithOptions(request: $_model.DescribeCanTrySasRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCanTrySasResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeCanTrySas",
       version: "2018-12-03",
@@ -11172,11 +11423,13 @@ export default class Client extends OpenApi {
 
   /**
    * Checks the permissions on the trial use of Security Center.
+   * 
+   * @param request - DescribeCanTrySasRequest
    * @returns DescribeCanTrySasResponse
    */
-  async describeCanTrySas(): Promise<$_model.DescribeCanTrySasResponse> {
+  async describeCanTrySas(request: $_model.DescribeCanTrySasRequest): Promise<$_model.DescribeCanTrySasResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeCanTrySasWithOptions(runtime);
+    return await this.describeCanTrySasWithOptions(request, runtime);
   }
 
   /**
@@ -11431,7 +11684,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of alerts that are triggered by a check item.
+   * Queries the number of alerts for a check item.
    * 
    * @param request - DescribeCheckWarningCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11440,10 +11693,6 @@ export default class Client extends OpenApi {
   async describeCheckWarningCountWithOptions(request: $_model.DescribeCheckWarningCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCheckWarningCountResponse> {
     request.validate();
     let query = { };
-    if (!$dara.isNull(request.aliUid)) {
-      query["AliUid"] = request.aliUid;
-    }
-
     if (!$dara.isNull(request.checkId)) {
       query["CheckId"] = request.checkId;
     }
@@ -11474,7 +11723,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of alerts that are triggered by a check item.
+   * Queries the number of alerts for a check item.
    * 
    * @param request - DescribeCheckWarningCountRequest
    * @returns DescribeCheckWarningCountResponse
@@ -11629,7 +11878,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+   * Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
    * 
    * @param request - DescribeCheckWarningSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11716,7 +11965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+   * Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
    * 
    * @param request - DescribeCheckWarningSummaryRequest
    * @returns DescribeCheckWarningSummaryResponse
@@ -11809,7 +12058,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource configuration information of a client.
+   * Queries the resource configuration information of the client.
    * 
    * @param request - DescribeClientConfSetupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11818,6 +12067,10 @@ export default class Client extends OpenApi {
   async describeClientConfSetupWithOptions(request: $_model.DescribeClientConfSetupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeClientConfSetupResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.strategyTag)) {
       query["StrategyTag"] = request.strategyTag;
     }
@@ -11844,7 +12097,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource configuration information of a client.
+   * Queries the resource configuration information of the client.
    * 
    * @param request - DescribeClientConfSetupRequest
    * @returns DescribeClientConfSetupResponse
@@ -11855,7 +12108,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the server configuration information for clients with different tags.
+   * Queries the machine configuration information for clients with different tags.
    * 
    * @param request - DescribeClientConfStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11864,6 +12117,10 @@ export default class Client extends OpenApi {
   async describeClientConfStrategyWithOptions(request: $_model.DescribeClientConfStrategyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeClientConfStrategyResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.tag)) {
       query["Tag"] = request.tag;
     }
@@ -11890,7 +12147,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the server configuration information for clients with different tags.
+   * Queries the machine configuration information for clients with different tags.
    * 
    * @param request - DescribeClientConfStrategyRequest
    * @returns DescribeClientConfStrategyResponse
@@ -12608,7 +12865,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the global configuration of the main switch.
+   * Queries the global configuration of the master switch.
    * 
    * @param request - DescribeCommonOverallConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12617,6 +12874,10 @@ export default class Client extends OpenApi {
   async describeCommonOverallConfigWithOptions(request: $_model.DescribeCommonOverallConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCommonOverallConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -12643,7 +12904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the global configuration of the main switch.
+   * Queries the global configuration of the master switch.
    * 
    * @param request - DescribeCommonOverallConfigRequest
    * @returns DescribeCommonOverallConfigResponse
@@ -12742,7 +13003,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configured asset information for a specific switch type.
+   * Queries the server information configured for a specified switch type.
    * 
    * @param request - DescribeCommonTargetResultListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12751,6 +13012,10 @@ export default class Client extends OpenApi {
   async describeCommonTargetResultListWithOptions(request: $_model.DescribeCommonTargetResultListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCommonTargetResultListResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -12777,7 +13042,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configured asset information for a specific switch type.
+   * Queries the server information configured for a specified switch type.
    * 
    * @param request - DescribeCommonTargetResultListRequest
    * @returns DescribeCommonTargetResultListResponse
@@ -12897,6 +13162,10 @@ export default class Client extends OpenApi {
       query["GroupField"] = request.groupField;
     }
 
+    if (!$dara.isNull(request.includeMulticloud)) {
+      query["IncludeMulticloud"] = request.includeMulticloud;
+    }
+
     if (!$dara.isNull(request.value)) {
       query["Value"] = request.value;
     }
@@ -12930,13 +13199,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistical information about containers.
+   * Queries container statistics.
    * 
+   * @param request - DescribeContainerFieldStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeContainerFieldStatisticsResponse
    */
-  async describeContainerFieldStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeContainerFieldStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeContainerFieldStatisticsWithOptions(request: $_model.DescribeContainerFieldStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeContainerFieldStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeContainerFieldStatistics",
       version: "2018-12-03",
@@ -12952,12 +13230,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistical information about containers.
+   * Queries container statistics.
+   * 
+   * @param request - DescribeContainerFieldStatisticsRequest
    * @returns DescribeContainerFieldStatisticsResponse
    */
-  async describeContainerFieldStatistics(): Promise<$_model.DescribeContainerFieldStatisticsResponse> {
+  async describeContainerFieldStatistics(request: $_model.DescribeContainerFieldStatisticsRequest): Promise<$_model.DescribeContainerFieldStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeContainerFieldStatisticsWithOptions(runtime);
+    return await this.describeContainerFieldStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -13105,6 +13385,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the Kritis status of a Container Service for Kubernetes cluster.
    * 
+   * @remarks
+   * 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
+   * 
    * @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeContainerServiceK8sClusterKritisStatusResponse
@@ -13143,6 +13426,9 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the Kritis status of a Container Service for Kubernetes cluster.
+   * 
+   * @remarks
+   * 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
    * 
    * @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
    * @returns DescribeContainerServiceK8sClusterKritisStatusResponse
@@ -13371,11 +13657,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the number of images that are not scanned.
    * 
+   * @param request - DescribeCountNotScannedImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCountNotScannedImageResponse
    */
-  async describeCountNotScannedImageWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCountNotScannedImageResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeCountNotScannedImageWithOptions(request: $_model.DescribeCountNotScannedImageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCountNotScannedImageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeCountNotScannedImage",
       version: "2018-12-03",
@@ -13392,21 +13687,32 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the number of images that are not scanned.
+   * 
+   * @param request - DescribeCountNotScannedImageRequest
    * @returns DescribeCountNotScannedImageResponse
    */
-  async describeCountNotScannedImage(): Promise<$_model.DescribeCountNotScannedImageResponse> {
+  async describeCountNotScannedImage(request: $_model.DescribeCountNotScannedImageRequest): Promise<$_model.DescribeCountNotScannedImageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeCountNotScannedImageWithOptions(runtime);
+    return await this.describeCountNotScannedImageWithOptions(request, runtime);
   }
 
   /**
    * Retrieves statistics on scanned images.
    * 
+   * @param request - DescribeCountScannedImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeCountScannedImageResponse
    */
-  async describeCountScannedImageWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCountScannedImageResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeCountScannedImageWithOptions(request: $_model.DescribeCountScannedImageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCountScannedImageResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeCountScannedImage",
       version: "2018-12-03",
@@ -13423,11 +13729,13 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves statistics on scanned images.
+   * 
+   * @param request - DescribeCountScannedImageRequest
    * @returns DescribeCountScannedImageResponse
    */
-  async describeCountScannedImage(): Promise<$_model.DescribeCountScannedImageResponse> {
+  async describeCountScannedImage(request: $_model.DescribeCountScannedImageRequest): Promise<$_model.DescribeCountScannedImageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeCountScannedImageWithOptions(runtime);
+    return await this.describeCountScannedImageWithOptions(request, runtime);
   }
 
   /**
@@ -13767,7 +14075,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about the OSS bucket that stores custom weak password files.
+   * Retrieves the OSS bucket information for storing custom weak password files.
    * 
    * @param request - DescribeCustomizedDictUploadInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13798,7 +14106,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about the OSS bucket that stores custom weak password files.
+   * Retrieves the OSS bucket information for storing custom weak password files.
    * 
    * @param request - DescribeCustomizedDictUploadInfoRequest
    * @returns DescribeCustomizedDictUploadInfoResponse
@@ -13963,7 +14271,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+   * Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
    * 
    * @param request - DescribeDefaultKeyInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13994,7 +14302,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+   * Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
    * 
    * @param request - DescribeDefaultKeyInfoRequest
    * @returns DescribeDefaultKeyInfoResponse
@@ -14005,13 +14313,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the default installation version of the hybrid cloud proxy.
+   * Queries the default installation version of the hybrid cloud agent.
    * 
+   * @param request - DescribeDefaultProxyInstallVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeDefaultProxyInstallVersionResponse
    */
-  async describeDefaultProxyInstallVersionWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDefaultProxyInstallVersionResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeDefaultProxyInstallVersionWithOptions(request: $_model.DescribeDefaultProxyInstallVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDefaultProxyInstallVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeDefaultProxyInstallVersion",
       version: "2018-12-03",
@@ -14027,12 +14344,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the default installation version of the hybrid cloud proxy.
+   * Queries the default installation version of the hybrid cloud agent.
+   * 
+   * @param request - DescribeDefaultProxyInstallVersionRequest
    * @returns DescribeDefaultProxyInstallVersionResponse
    */
-  async describeDefaultProxyInstallVersion(): Promise<$_model.DescribeDefaultProxyInstallVersionResponse> {
+  async describeDefaultProxyInstallVersion(request: $_model.DescribeDefaultProxyInstallVersionRequest): Promise<$_model.DescribeDefaultProxyInstallVersionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeDefaultProxyInstallVersionWithOptions(runtime);
+    return await this.describeDefaultProxyInstallVersionWithOptions(request, runtime);
   }
 
   /**
@@ -14086,7 +14405,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of your domain name assets.
+   * Queries the number of domain name assets.
    * 
    * @param request - DescribeDomainCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14117,7 +14436,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of your domain name assets.
+   * Queries the number of domain name assets.
    * 
    * @param request - DescribeDomainCountRequest
    * @returns DescribeDomainCountResponse
@@ -14128,7 +14447,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of your domain name assets.
+   * Queries the details of your domain assets.
+   * 
+   * @remarks
+   * DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
    * 
    * @param request - DescribeDomainDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14163,7 +14485,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of your domain name assets.
+   * Queries the details of your domain assets.
+   * 
+   * @remarks
+   * DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
    * 
    * @param request - DescribeDomainDetailRequest
    * @returns DescribeDomainDetailResponse
@@ -14174,7 +14499,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about your domain name assets.
+   * Queries the information about your domain name assets.
    * 
    * @param request - DescribeDomainListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14221,7 +14546,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about your domain name assets.
+   * Queries the information about your domain name assets.
    * 
    * @param request - DescribeDomainListRequest
    * @returns DescribeDomainListResponse
@@ -14282,7 +14607,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+   * Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
    * 
    * @param request - DescribeDomainSecureRiskListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14321,7 +14646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+   * Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
    * 
    * @param request - DescribeDomainSecureRiskListRequest
    * @returns DescribeDomainSecureRiskListResponse
@@ -14382,7 +14707,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of a website security report, including the number of websites and security events.
+   * Queries the statistical data of website security reports, including the number of websites and security events.
    * 
    * @param request - DescribeDomainSecureStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14417,7 +14742,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of a website security report, including the number of websites and security events.
+   * Queries the statistical data of website security reports, including the number of websites and security events.
    * 
    * @param request - DescribeDomainSecureStatisticsRequest
    * @returns DescribeDomainSecureStatisticsResponse
@@ -14474,7 +14799,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the vulnerability list in a website security report.
+   * Queries the list of vulnerabilities in the website security report.
    * 
    * @param request - DescribeDomainSecureVulListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14517,7 +14842,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the vulnerability list in a website security report.
+   * Queries the list of vulnerabilities in the website security report.
    * 
    * @param request - DescribeDomainSecureVulListRequest
    * @returns DescribeDomainSecureVulListResponse
@@ -14622,13 +14947,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the emergency vulnerability user authorization agreement.
+   * Queries the user authorization agreement for urgent vulnerabilities.
    * 
+   * @param request - DescribeEmgUserAgreementRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeEmgUserAgreementResponse
    */
-  async describeEmgUserAgreementWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeEmgUserAgreementResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeEmgUserAgreementWithOptions(request: $_model.DescribeEmgUserAgreementRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeEmgUserAgreementResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeEmgUserAgreement",
       version: "2018-12-03",
@@ -14644,12 +14978,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the emergency vulnerability user authorization agreement.
+   * Queries the user authorization agreement for urgent vulnerabilities.
+   * 
+   * @param request - DescribeEmgUserAgreementRequest
    * @returns DescribeEmgUserAgreementResponse
    */
-  async describeEmgUserAgreement(): Promise<$_model.DescribeEmgUserAgreementResponse> {
+  async describeEmgUserAgreement(request: $_model.DescribeEmgUserAgreementRequest): Promise<$_model.DescribeEmgUserAgreementResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeEmgUserAgreementWithOptions(runtime);
+    return await this.describeEmgUserAgreementWithOptions(request, runtime);
   }
 
   /**
@@ -15173,11 +15509,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the statistics of asset exposure analysis.
    * 
+   * @param request - DescribeExposedStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeExposedStatisticsResponse
    */
-  async describeExposedStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeExposedStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeExposedStatisticsWithOptions(request: $_model.DescribeExposedStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeExposedStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeExposedStatistics",
       version: "2018-12-03",
@@ -15194,11 +15539,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the statistics of asset exposure analysis.
+   * 
+   * @param request - DescribeExposedStatisticsRequest
    * @returns DescribeExposedStatisticsResponse
    */
-  async describeExposedStatistics(): Promise<$_model.DescribeExposedStatisticsResponse> {
+  async describeExposedStatistics(request: $_model.DescribeExposedStatisticsRequest): Promise<$_model.DescribeExposedStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeExposedStatisticsWithOptions(runtime);
+    return await this.describeExposedStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -15330,13 +15677,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of vulnerability fixes used by a pay-as-you-go user.
+   * Queries the number of vulnerability fixes used by pay-as-you-go users.
    * 
+   * @param request - DescribeFixUsedCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeFixUsedCountResponse
    */
-  async describeFixUsedCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeFixUsedCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeFixUsedCountWithOptions(request: $_model.DescribeFixUsedCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeFixUsedCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeFixUsedCount",
       version: "2018-12-03",
@@ -15352,12 +15708,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of vulnerability fixes used by a pay-as-you-go user.
+   * Queries the number of vulnerability fixes used by pay-as-you-go users.
+   * 
+   * @param request - DescribeFixUsedCountRequest
    * @returns DescribeFixUsedCountResponse
    */
-  async describeFixUsedCount(): Promise<$_model.DescribeFixUsedCountResponse> {
+  async describeFixUsedCount(request: $_model.DescribeFixUsedCountRequest): Promise<$_model.DescribeFixUsedCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeFixUsedCountWithOptions(runtime);
+    return await this.describeFixUsedCountWithOptions(request, runtime);
   }
 
   /**
@@ -15515,7 +15873,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of containers based on the specified group type.
+   * Queries a list of containers based on the group type.
    * 
    * @param request - DescribeGroupedContainerInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15538,6 +15896,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.groupField)) {
       query["GroupField"] = request.groupField;
+    }
+
+    if (!$dara.isNull(request.includeMulticloud)) {
+      query["IncludeMulticloud"] = request.includeMulticloud;
     }
 
     if (!$dara.isNull(request.logicalExp)) {
@@ -15566,7 +15928,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of containers based on the specified group type.
+   * Queries a list of containers based on the group type.
    * 
    * @param request - DescribeGroupedContainerInstancesRequest
    * @returns DescribeGroupedContainerInstancesResponse
@@ -15959,7 +16321,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of authorized honeypot instances.
+   * Queries the number of honeypot instance authorizations.
    * 
    * @param request - DescribeHoneyPotAuthRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15990,7 +16352,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of authorized honeypot instances.
+   * Queries the number of honeypot instance authorizations.
    * 
    * @param request - DescribeHoneyPotAuthRequest
    * @returns DescribeHoneyPotAuthResponse
@@ -16001,7 +16363,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the top 5 VPCs or assets by number of security alerts.
+   * Queries the top 5 VPCs or assets ranked by the number of security alerts.
    * 
    * @param request - DescribeHoneyPotSuspStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16044,7 +16406,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the top 5 VPCs or assets by number of security alerts.
+   * Queries the top 5 VPCs or assets ranked by the number of security alerts.
    * 
    * @param request - DescribeHoneyPotSuspStatisticsRequest
    * @returns DescribeHoneyPotSuspStatisticsResponse
@@ -16105,7 +16467,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of clients connected to a specified hybrid cloud proxy by paging. This operation is part of the hybrid cloud proxy feature.
+   * Queries the list of clients connected to a specified hybrid cloud proxy by using paging. This API operation is part of the hybrid cloud proxy feature.
    * 
    * @param request - DescribeHybridProxyLinkedClientListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16156,7 +16518,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of clients connected to a specified hybrid cloud proxy by paging. This operation is part of the hybrid cloud proxy feature.
+   * Queries the list of clients connected to a specified hybrid cloud proxy by using paging. This API operation is part of the hybrid cloud proxy feature.
    * 
    * @param request - DescribeHybridProxyLinkedClientListRequest
    * @returns DescribeHybridProxyLinkedClientListResponse
@@ -16619,7 +16981,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of baseline check results for image scanning.
+   * Queries the details of image scan baseline check results.
    * 
    * @param request - DescribeImageBaselineDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16658,7 +17020,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of baseline check results for image scanning.
+   * Queries the details of image scan baseline check results.
    * 
    * @param request - DescribeImageBaselineDetailRequest
    * @returns DescribeImageBaselineDetailResponse
@@ -17075,13 +17437,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the scheduled image fix configuration.
+   * Queries the scheduled image repair configuration.
    * 
+   * @param request - DescribeImageFixCycleConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeImageFixCycleConfigResponse
    */
-  async describeImageFixCycleConfigWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageFixCycleConfigResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeImageFixCycleConfigWithOptions(request: $_model.DescribeImageFixCycleConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageFixCycleConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeImageFixCycleConfig",
       version: "2018-12-03",
@@ -17097,12 +17468,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the scheduled image fix configuration.
+   * Queries the scheduled image repair configuration.
+   * 
+   * @param request - DescribeImageFixCycleConfigRequest
    * @returns DescribeImageFixCycleConfigResponse
    */
-  async describeImageFixCycleConfig(): Promise<$_model.DescribeImageFixCycleConfigResponse> {
+  async describeImageFixCycleConfig(request: $_model.DescribeImageFixCycleConfigRequest): Promise<$_model.DescribeImageFixCycleConfigResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeImageFixCycleConfigWithOptions(runtime);
+    return await this.describeImageFixCycleConfigWithOptions(request, runtime);
   }
 
   /**
@@ -17344,7 +17717,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of image information.
+   * Retrieves a list of images.
    * 
    * @param request - DescribeImageInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17391,7 +17764,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of image information.
+   * Retrieves a list of images.
    * 
    * @param request - DescribeImageInstancesRequest
    * @returns DescribeImageInstancesResponse
@@ -17882,13 +18255,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+   * Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.
    * 
+   * @param request - DescribeImageRiskLevelStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeImageRiskLevelStatisticResponse
    */
-  async describeImageRiskLevelStatisticWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageRiskLevelStatisticResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeImageRiskLevelStatisticWithOptions(request: $_model.DescribeImageRiskLevelStatisticRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageRiskLevelStatisticResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeImageRiskLevelStatistic",
       version: "2018-12-03",
@@ -17904,22 +18286,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+   * Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.
+   * 
+   * @param request - DescribeImageRiskLevelStatisticRequest
    * @returns DescribeImageRiskLevelStatisticResponse
    */
-  async describeImageRiskLevelStatistic(): Promise<$_model.DescribeImageRiskLevelStatisticResponse> {
+  async describeImageRiskLevelStatistic(request: $_model.DescribeImageRiskLevelStatisticRequest): Promise<$_model.DescribeImageRiskLevelStatisticResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeImageRiskLevelStatisticWithOptions(runtime);
+    return await this.describeImageRiskLevelStatisticWithOptions(request, runtime);
   }
 
   /**
-   * Queries the authorization quota information for image security scanning.
+   * Queries the authorization quota information for image scans.
    * 
+   * @param request - DescribeImageScanAuthCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeImageScanAuthCountResponse
    */
-  async describeImageScanAuthCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageScanAuthCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeImageScanAuthCountWithOptions(request: $_model.DescribeImageScanAuthCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageScanAuthCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeImageScanAuthCount",
       version: "2018-12-03",
@@ -17935,12 +18328,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the authorization quota information for image security scanning.
+   * Queries the authorization quota information for image scans.
+   * 
+   * @param request - DescribeImageScanAuthCountRequest
    * @returns DescribeImageScanAuthCountResponse
    */
-  async describeImageScanAuthCount(): Promise<$_model.DescribeImageScanAuthCountResponse> {
+  async describeImageScanAuthCount(request: $_model.DescribeImageScanAuthCountRequest): Promise<$_model.DescribeImageScanAuthCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeImageScanAuthCountWithOptions(runtime);
+    return await this.describeImageScanAuthCountWithOptions(request, runtime);
   }
 
   /**
@@ -18170,17 +18565,26 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the risk statistics information of container image assets.
+   * Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
    * 
    * @remarks
-   * Security Center supports scanning container images only in **Enterprise instances** of Container Registry for security risks and provides statistics.
-   * > Security Center does not support scanning container images in **default instances** of Container Registry for security risks and does not provide statistics for **default instances**.
+   * Security Center only supports scanning container images in **Enterprise Edition instances** of Container Registry for security risks and providing statistical data.
+   * > Security Center does not support scanning container images in **Enterprise instances** of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
    * 
+   * @param request - DescribeImageStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeImageStatisticsResponse
    */
-  async describeImageStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeImageStatisticsWithOptions(request: $_model.DescribeImageStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeImageStatistics",
       version: "2018-12-03",
@@ -18196,16 +18600,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the risk statistics information of container image assets.
+   * Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
    * 
    * @remarks
-   * Security Center supports scanning container images only in **Enterprise instances** of Container Registry for security risks and provides statistics.
-   * > Security Center does not support scanning container images in **default instances** of Container Registry for security risks and does not provide statistics for **default instances**.
+   * Security Center only supports scanning container images in **Enterprise Edition instances** of Container Registry for security risks and providing statistical data.
+   * > Security Center does not support scanning container images in **Enterprise instances** of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
+   * 
+   * @param request - DescribeImageStatisticsRequest
    * @returns DescribeImageStatisticsResponse
    */
-  async describeImageStatistics(): Promise<$_model.DescribeImageStatisticsResponse> {
+  async describeImageStatistics(request: $_model.DescribeImageStatisticsRequest): Promise<$_model.DescribeImageStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeImageStatisticsWithOptions(runtime);
+    return await this.describeImageStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -18487,11 +18893,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the installation verification key for the agent client installation command.
    * 
+   * @param request - DescribeInstallCodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstallCodeResponse
    */
-  async describeInstallCodeWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstallCodeResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeInstallCodeWithOptions(request: $_model.DescribeInstallCodeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstallCodeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeInstallCode",
       version: "2018-12-03",
@@ -18508,26 +18923,37 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the installation verification key for the agent client installation command.
+   * 
+   * @param request - DescribeInstallCodeRequest
    * @returns DescribeInstallCodeResponse
    */
-  async describeInstallCode(): Promise<$_model.DescribeInstallCodeResponse> {
+  async describeInstallCode(request: $_model.DescribeInstallCodeRequest): Promise<$_model.DescribeInstallCodeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeInstallCodeWithOptions(runtime);
+    return await this.describeInstallCodeWithOptions(request, runtime);
   }
 
   /**
-   * Queries the list of installation commands for manually installing the Security Center agent.
+   * Queries the installation commands for manually installing the Security Center agent.
    * 
    * @remarks
-   * This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
    * ### QPS limits
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
+   * @param request - DescribeInstallCodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeInstallCodesResponse
    */
-  async describeInstallCodesWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstallCodesResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeInstallCodesWithOptions(request: $_model.DescribeInstallCodesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeInstallCodesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeInstallCodes",
       version: "2018-12-03",
@@ -18543,17 +18969,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of installation commands for manually installing the Security Center agent.
+   * Queries the installation commands for manually installing the Security Center agent.
    * 
    * @remarks
-   * This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
    * ### QPS limits
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * 
+   * @param request - DescribeInstallCodesRequest
    * @returns DescribeInstallCodesResponse
    */
-  async describeInstallCodes(): Promise<$_model.DescribeInstallCodesResponse> {
+  async describeInstallCodes(request: $_model.DescribeInstallCodesRequest): Promise<$_model.DescribeInstallCodesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeInstallCodesWithOptions(runtime);
+    return await this.describeInstallCodesWithOptions(request, runtime);
   }
 
   /**
@@ -18757,13 +19185,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the progress of the most recent virus scan task.
+   * Queries the progress of the latest virus scan task.
    * 
+   * @param request - DescribeLatestScanTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeLatestScanTaskResponse
    */
-  async describeLatestScanTaskWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLatestScanTaskResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeLatestScanTaskWithOptions(request: $_model.DescribeLatestScanTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLatestScanTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeLatestScanTask",
       version: "2018-12-03",
@@ -18779,12 +19216,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the progress of the most recent virus scan task.
+   * Queries the progress of the latest virus scan task.
+   * 
+   * @param request - DescribeLatestScanTaskRequest
    * @returns DescribeLatestScanTaskResponse
    */
-  async describeLatestScanTask(): Promise<$_model.DescribeLatestScanTaskResponse> {
+  async describeLatestScanTask(request: $_model.DescribeLatestScanTaskRequest): Promise<$_model.DescribeLatestScanTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeLatestScanTaskWithOptions(runtime);
+    return await this.describeLatestScanTaskWithOptions(request, runtime);
   }
 
   /**
@@ -18853,6 +19292,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.from)) {
       query["From"] = request.from;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -18938,13 +19381,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+   * Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
    * 
+   * @param request - DescribeLoginSwitchConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeLoginSwitchConfigsResponse
    */
-  async describeLoginSwitchConfigsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLoginSwitchConfigsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeLoginSwitchConfigsWithOptions(request: $_model.DescribeLoginSwitchConfigsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLoginSwitchConfigsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeLoginSwitchConfigs",
       version: "2018-12-03",
@@ -18960,12 +19412,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+   * Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
+   * 
+   * @param request - DescribeLoginSwitchConfigsRequest
    * @returns DescribeLoginSwitchConfigsResponse
    */
-  async describeLoginSwitchConfigs(): Promise<$_model.DescribeLoginSwitchConfigsResponse> {
+  async describeLoginSwitchConfigs(request: $_model.DescribeLoginSwitchConfigsRequest): Promise<$_model.DescribeLoginSwitchConfigsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeLoginSwitchConfigsWithOptions(runtime);
+    return await this.describeLoginSwitchConfigsWithOptions(request, runtime);
   }
 
   /**
@@ -19109,11 +19563,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the settings of the Asset Fingerprints module.
    * 
+   * @param request - DescribeModuleConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeModuleConfigResponse
    */
-  async describeModuleConfigWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeModuleConfigResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeModuleConfigWithOptions(request: $_model.DescribeModuleConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeModuleConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeModuleConfig",
       version: "2018-12-03",
@@ -19130,24 +19593,35 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the settings of the Asset Fingerprints module.
+   * 
+   * @param request - DescribeModuleConfigRequest
    * @returns DescribeModuleConfigResponse
    */
-  async describeModuleConfig(): Promise<$_model.DescribeModuleConfigResponse> {
+  async describeModuleConfig(request: $_model.DescribeModuleConfigRequest): Promise<$_model.DescribeModuleConfigResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeModuleConfigWithOptions(runtime);
+    return await this.describeModuleConfigWithOptions(request, runtime);
   }
 
   /**
    * Queries the list of monitored accounts for multi-account management.
    * 
    * @remarks
-   * The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+   * The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
    * 
+   * @param request - DescribeMonitorAccountsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeMonitorAccountsResponse
    */
-  async describeMonitorAccountsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeMonitorAccountsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeMonitorAccountsWithOptions(request: $_model.DescribeMonitorAccountsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeMonitorAccountsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeMonitorAccounts",
       version: "2018-12-03",
@@ -19166,12 +19640,14 @@ export default class Client extends OpenApi {
    * Queries the list of monitored accounts for multi-account management.
    * 
    * @remarks
-   * The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+   * The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
+   * 
+   * @param request - DescribeMonitorAccountsRequest
    * @returns DescribeMonitorAccountsResponse
    */
-  async describeMonitorAccounts(): Promise<$_model.DescribeMonitorAccountsResponse> {
+  async describeMonitorAccounts(request: $_model.DescribeMonitorAccountsRequest): Promise<$_model.DescribeMonitorAccountsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeMonitorAccountsWithOptions(runtime);
+    return await this.describeMonitorAccountsWithOptions(request, runtime);
   }
 
   /**
@@ -19411,7 +19887,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of client tasks.
+   * Queries the list of client tasks.
    * 
    * @param request - DescribeOnceTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19430,6 +19906,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.rootTaskId)) {
@@ -19470,7 +19950,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of client tasks.
+   * Queries the list of client tasks.
    * 
    * @param request - DescribeOnceTaskRequest
    * @returns DescribeOnceTaskResponse
@@ -19555,7 +20035,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on the client plug-in installation status.
+   * Queries the statistics on the installation status of client plug-ins.
    * 
    * @param request - DescribePluginSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19590,7 +20070,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on the client plug-in installation status.
+   * Queries the statistics on the installation status of client plug-ins.
    * 
    * @param request - DescribePluginSummaryRequest
    * @returns DescribePluginSummaryResponse
@@ -20507,7 +20987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries middleware types.
+   * Queries the middleware types for Asset Fingerprints.
    * 
    * @param request - DescribePropertyTypeScaItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20546,7 +21026,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries middleware types.
+   * Queries the middleware types for Asset Fingerprints.
    * 
    * @param request - DescribePropertyTypeScaItemRequest
    * @returns DescribePropertyTypeScaItemResponse
@@ -20605,7 +21085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Asset Fingerprints information of account assets on a server.
+   * Queries the asset fingerprint information of server accounts.
    * 
    * @param request - DescribePropertyUserDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20680,7 +21160,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Asset Fingerprints information of account assets on a server.
+   * Queries the asset fingerprint information of server accounts.
    * 
    * @param request - DescribePropertyUserDetailRequest
    * @returns DescribePropertyUserDetailResponse
@@ -22739,7 +23219,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a baseline check policy.
+   * Retrieves the details of a baseline policy.
    * 
    * @param request - DescribeStrategyDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22778,7 +23258,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a baseline check policy.
+   * Retrieves the details of a baseline policy.
    * 
    * @param request - DescribeStrategyDetailRequest
    * @returns DescribeStrategyDetailResponse
@@ -22979,11 +23459,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the discovery time of the latest system vulnerability.
    * 
+   * @param request - DescribeSupervisonInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSupervisonInfoResponse
    */
-  async describeSupervisonInfoWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSupervisonInfoResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeSupervisonInfoWithOptions(request: $_model.DescribeSupervisonInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSupervisonInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeSupervisonInfo",
       version: "2018-12-03",
@@ -23000,21 +23489,32 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the discovery time of the latest system vulnerability.
+   * 
+   * @param request - DescribeSupervisonInfoRequest
    * @returns DescribeSupervisonInfoResponse
    */
-  async describeSupervisonInfo(): Promise<$_model.DescribeSupervisonInfoResponse> {
+  async describeSupervisonInfo(request: $_model.DescribeSupervisonInfoRequest): Promise<$_model.DescribeSupervisonInfoResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeSupervisonInfoWithOptions(runtime);
+    return await this.describeSupervisonInfoWithOptions(request, runtime);
   }
 
   /**
    * Queries the regions supported by anti-ransomware.
    * 
+   * @param request - DescribeSupportRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSupportRegionResponse
    */
-  async describeSupportRegionWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSupportRegionResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeSupportRegionWithOptions(request: $_model.DescribeSupportRegionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSupportRegionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeSupportRegion",
       version: "2018-12-03",
@@ -23031,11 +23531,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the regions supported by anti-ransomware.
+   * 
+   * @param request - DescribeSupportRegionRequest
    * @returns DescribeSupportRegionResponse
    */
-  async describeSupportRegion(): Promise<$_model.DescribeSupportRegionResponse> {
+  async describeSupportRegion(request: $_model.DescribeSupportRegionRequest): Promise<$_model.DescribeSupportRegionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeSupportRegionWithOptions(runtime);
+    return await this.describeSupportRegionWithOptions(request, runtime);
   }
 
   /**
@@ -23453,7 +23955,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a specified feature.
+   * Queries the configuration of proactive defense switches.
    * 
    * @param request - DescribeSuspiciousOverallConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23462,6 +23964,10 @@ export default class Client extends OpenApi {
   async describeSuspiciousOverallConfigWithOptions(request: $_model.DescribeSuspiciousOverallConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSuspiciousOverallConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -23488,7 +23994,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a specified feature.
+   * Queries the configuration of proactive defense switches.
    * 
    * @param request - DescribeSuspiciousOverallConfigRequest
    * @returns DescribeSuspiciousOverallConfigResponse
@@ -23501,11 +24007,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the statistics on security alert events.
    * 
+   * @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeSuspiciousSecurityEventyStatisticsResponse
    */
-  async describeSuspiciousSecurityEventyStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSuspiciousSecurityEventyStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeSuspiciousSecurityEventyStatisticsWithOptions(request: $_model.DescribeSuspiciousSecurityEventyStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSuspiciousSecurityEventyStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeSuspiciousSecurityEventyStatistics",
       version: "2018-12-03",
@@ -23522,15 +24037,17 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the statistics on security alert events.
+   * 
+   * @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
    * @returns DescribeSuspiciousSecurityEventyStatisticsResponse
    */
-  async describeSuspiciousSecurityEventyStatistics(): Promise<$_model.DescribeSuspiciousSecurityEventyStatisticsResponse> {
+  async describeSuspiciousSecurityEventyStatistics(request: $_model.DescribeSuspiciousSecurityEventyStatisticsRequest): Promise<$_model.DescribeSuspiciousSecurityEventyStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeSuspiciousSecurityEventyStatisticsWithOptions(runtime);
+    return await this.describeSuspiciousSecurityEventyStatisticsWithOptions(request, runtime);
   }
 
   /**
-   * Queries the UUIDs of servers on which proactive defense of a specified type takes effect.
+   * Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
    * 
    * @param request - DescribeSuspiciousUUIDConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23539,6 +24056,10 @@ export default class Client extends OpenApi {
   async describeSuspiciousUUIDConfigWithOptions(request: $_model.DescribeSuspiciousUUIDConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSuspiciousUUIDConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -23561,7 +24082,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the UUIDs of servers on which proactive defense of a specified type takes effect.
+   * Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
    * 
    * @param request - DescribeSuspiciousUUIDConfigRequest
    * @returns DescribeSuspiciousUUIDConfigResponse
@@ -23830,7 +24351,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tracing information of a security alert.
+   * Queries the tracing information of security alerts.
    * 
    * @param request - DescribeTraceInfoDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23885,7 +24406,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tracing information of a security alert.
+   * Queries the tracing information of security alerts.
    * 
    * @param request - DescribeTraceInfoDetailRequest
    * @returns DescribeTraceInfoDetailResponse
@@ -24120,13 +24641,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics information of anti-ransomware backup for databases.
+   * Queries the statistics information of anti-ransomware backups for databases.
    * 
+   * @param request - DescribeUniBackupStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUniBackupStatisticsResponse
    */
-  async describeUniBackupStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUniBackupStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeUniBackupStatisticsWithOptions(request: $_model.DescribeUniBackupStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUniBackupStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeUniBackupStatistics",
       version: "2018-12-03",
@@ -24142,12 +24672,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics information of anti-ransomware backup for databases.
+   * Queries the statistics information of anti-ransomware backups for databases.
+   * 
+   * @param request - DescribeUniBackupStatisticsRequest
    * @returns DescribeUniBackupStatisticsResponse
    */
-  async describeUniBackupStatistics(): Promise<$_model.DescribeUniBackupStatisticsResponse> {
+  async describeUniBackupStatistics(request: $_model.DescribeUniBackupStatisticsRequest): Promise<$_model.DescribeUniBackupStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeUniBackupStatisticsWithOptions(runtime);
+    return await this.describeUniBackupStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -24205,13 +24737,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the region that is supported by anti-ransomware for databases.
+   * Queries the regions supported by database anti-ransomware.
    * 
+   * @param request - DescribeUniSupportRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUniSupportRegionResponse
    */
-  async describeUniSupportRegionWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUniSupportRegionResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeUniSupportRegionWithOptions(request: $_model.DescribeUniSupportRegionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUniSupportRegionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeUniSupportRegion",
       version: "2018-12-03",
@@ -24227,22 +24768,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the region that is supported by anti-ransomware for databases.
+   * Queries the regions supported by database anti-ransomware.
+   * 
+   * @param request - DescribeUniSupportRegionRequest
    * @returns DescribeUniSupportRegionResponse
    */
-  async describeUniSupportRegion(): Promise<$_model.DescribeUniSupportRegionResponse> {
+  async describeUniSupportRegion(request: $_model.DescribeUniSupportRegionRequest): Promise<$_model.DescribeUniSupportRegionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeUniSupportRegionWithOptions(runtime);
+    return await this.describeUniSupportRegionWithOptions(request, runtime);
   }
 
   /**
-   * Queries the servers that have the anti-ransomware backup policy enabled.
+   * Queries servers that have the anti-ransomware backup policy enabled.
    * 
+   * @param request - DescribeUserBackupMachinesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUserBackupMachinesResponse
    */
-  async describeUserBackupMachinesWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUserBackupMachinesResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeUserBackupMachinesWithOptions(request: $_model.DescribeUserBackupMachinesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUserBackupMachinesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeUserBackupMachines",
       version: "2018-12-03",
@@ -24258,12 +24810,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the servers that have the anti-ransomware backup policy enabled.
+   * Queries servers that have the anti-ransomware backup policy enabled.
+   * 
+   * @param request - DescribeUserBackupMachinesRequest
    * @returns DescribeUserBackupMachinesResponse
    */
-  async describeUserBackupMachines(): Promise<$_model.DescribeUserBackupMachinesResponse> {
+  async describeUserBackupMachines(request: $_model.DescribeUserBackupMachinesRequest): Promise<$_model.DescribeUserBackupMachinesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeUserBackupMachinesWithOptions(runtime);
+    return await this.describeUserBackupMachinesWithOptions(request, runtime);
   }
 
   /**
@@ -24359,7 +24913,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries vulnerability count statistics by UUID.
+   * Queries the statistics on the number of vulnerabilities by UUID.
    * 
    * @param request - DescribeUuidVulNumClassifyStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24394,7 +24948,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries vulnerability count statistics by UUID.
+   * Queries the statistics on the number of vulnerabilities by UUID.
    * 
    * @param request - DescribeUuidVulNumClassifyStatisticRequest
    * @returns DescribeUuidVulNumClassifyStatisticResponse
@@ -24507,13 +25061,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the supported vendor information for Security Center.
+   * Retrieves the information about the service providers supported by Security Center.
    * 
+   * @param request - DescribeVendorListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeVendorListResponse
    */
-  async describeVendorListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVendorListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeVendorListWithOptions(request: $_model.DescribeVendorListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVendorListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeVendorList",
       version: "2018-12-03",
@@ -24529,12 +25092,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the supported vendor information for Security Center.
+   * Retrieves the information about the service providers supported by Security Center.
+   * 
+   * @param request - DescribeVendorListRequest
    * @returns DescribeVendorListResponse
    */
-  async describeVendorList(): Promise<$_model.DescribeVendorListResponse> {
+  async describeVendorList(request: $_model.DescribeVendorListRequest): Promise<$_model.DescribeVendorListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeVendorListWithOptions(runtime);
+    return await this.describeVendorListWithOptions(request, runtime);
   }
 
   /**
@@ -24672,10 +25237,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of VPC honeypot probes.
+   * Queries the list of honeypot probes in VPCs.
    * 
    * @remarks
-   * If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+   * If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
    * 
    * @param request - DescribeVpcHoneyPotListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24726,10 +25291,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of VPC honeypot probes.
+   * Queries the list of honeypot probes in VPCs.
    * 
    * @remarks
-   * If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+   * If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
    * 
    * @param request - DescribeVpcHoneyPotListRequest
    * @returns DescribeVpcHoneyPotListResponse
@@ -24740,13 +25305,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about virtual private clouds (VPCs).
+   * Queries the VPCs protected by Security Center.
    * 
+   * @param request - DescribeVpcListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeVpcListResponse
    */
-  async describeVpcListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVpcListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeVpcListWithOptions(request: $_model.DescribeVpcListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVpcListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeVpcList",
       version: "2018-12-03",
@@ -24762,12 +25336,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about virtual private clouds (VPCs).
+   * Queries the VPCs protected by Security Center.
+   * 
+   * @param request - DescribeVpcListRequest
    * @returns DescribeVpcListResponse
    */
-  async describeVpcList(): Promise<$_model.DescribeVpcListResponse> {
+  async describeVpcList(request: $_model.DescribeVpcListRequest): Promise<$_model.DescribeVpcListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeVpcListWithOptions(runtime);
+    return await this.describeVpcListWithOptions(request, runtime);
   }
 
   /**
@@ -24971,10 +25547,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the progress of a vulnerability export task.
+   * Retrieves the progress of a vulnerability export task.
    * 
    * @remarks
-   * A download link is returned when the export task status is success.
+   * Returns a download link when the export task status is success.
    * 
    * @param request - DescribeVulExportInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25009,10 +25585,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the progress of a vulnerability export task.
+   * Retrieves the progress of a vulnerability export task.
    * 
    * @remarks
-   * A download link is returned when the export task status is success.
+   * Returns a download link when the export task status is success.
    * 
    * @param request - DescribeVulExportInfoRequest
    * @returns DescribeVulExportInfoResponse
@@ -25023,13 +25599,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of vulnerability fixes.
+   * Retrieves vulnerability fix statistics.
    * 
+   * @param request - DescribeVulFixStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeVulFixStatisticsResponse
    */
-  async describeVulFixStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulFixStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeVulFixStatisticsWithOptions(request: $_model.DescribeVulFixStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulFixStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeVulFixStatistics",
       version: "2018-12-03",
@@ -25045,12 +25630,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of vulnerability fixes.
+   * Retrieves vulnerability fix statistics.
+   * 
+   * @param request - DescribeVulFixStatisticsRequest
    * @returns DescribeVulFixStatisticsResponse
    */
-  async describeVulFixStatistics(): Promise<$_model.DescribeVulFixStatisticsResponse> {
+  async describeVulFixStatistics(request: $_model.DescribeVulFixStatisticsRequest): Promise<$_model.DescribeVulFixStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeVulFixStatisticsWithOptions(runtime);
+    return await this.describeVulFixStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -25240,11 +25827,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the statistics of vulnerabilities in Security Center.
    * 
+   * @param request - DescribeVulMetaCountStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeVulMetaCountStatisticsResponse
    */
-  async describeVulMetaCountStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulMetaCountStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeVulMetaCountStatisticsWithOptions(request: $_model.DescribeVulMetaCountStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulMetaCountStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeVulMetaCountStatistics",
       version: "2018-12-03",
@@ -25261,11 +25857,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the statistics of vulnerabilities in Security Center.
+   * 
+   * @param request - DescribeVulMetaCountStatisticsRequest
    * @returns DescribeVulMetaCountStatisticsResponse
    */
-  async describeVulMetaCountStatistics(): Promise<$_model.DescribeVulMetaCountStatisticsResponse> {
+  async describeVulMetaCountStatistics(request: $_model.DescribeVulMetaCountStatisticsRequest): Promise<$_model.DescribeVulMetaCountStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeVulMetaCountStatisticsWithOptions(runtime);
+    return await this.describeVulMetaCountStatisticsWithOptions(request, runtime);
   }
 
   /**
@@ -25715,11 +26313,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the types of files that are excluded from web tamper proofing.
    * 
+   * @param request - DescribeWebLockExclusiveFileTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebLockExclusiveFileTypeResponse
    */
-  async describeWebLockExclusiveFileTypeWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockExclusiveFileTypeResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeWebLockExclusiveFileTypeWithOptions(request: $_model.DescribeWebLockExclusiveFileTypeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockExclusiveFileTypeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeWebLockExclusiveFileType",
       version: "2018-12-03",
@@ -25736,11 +26343,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the types of files that are excluded from web tamper proofing.
+   * 
+   * @param request - DescribeWebLockExclusiveFileTypeRequest
    * @returns DescribeWebLockExclusiveFileTypeResponse
    */
-  async describeWebLockExclusiveFileType(): Promise<$_model.DescribeWebLockExclusiveFileTypeResponse> {
+  async describeWebLockExclusiveFileType(request: $_model.DescribeWebLockExclusiveFileTypeRequest): Promise<$_model.DescribeWebLockExclusiveFileTypeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeWebLockExclusiveFileTypeWithOptions(runtime);
+    return await this.describeWebLockExclusiveFileTypeWithOptions(request, runtime);
   }
 
   /**
@@ -25858,11 +26467,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the summary of WebLock file types.
    * 
+   * @param request - DescribeWebLockFileTypeSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebLockFileTypeSummaryResponse
    */
-  async describeWebLockFileTypeSummaryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockFileTypeSummaryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeWebLockFileTypeSummaryWithOptions(request: $_model.DescribeWebLockFileTypeSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockFileTypeSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeWebLockFileTypeSummary",
       version: "2018-12-03",
@@ -25879,21 +26497,32 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the summary of WebLock file types.
+   * 
+   * @param request - DescribeWebLockFileTypeSummaryRequest
    * @returns DescribeWebLockFileTypeSummaryResponse
    */
-  async describeWebLockFileTypeSummary(): Promise<$_model.DescribeWebLockFileTypeSummaryResponse> {
+  async describeWebLockFileTypeSummary(request: $_model.DescribeWebLockFileTypeSummaryRequest): Promise<$_model.DescribeWebLockFileTypeSummaryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeWebLockFileTypeSummaryWithOptions(runtime);
+    return await this.describeWebLockFileTypeSummaryWithOptions(request, runtime);
   }
 
   /**
-   * Queries the file types supported by tamper-proofing protection.
+   * Queries the file types protected by tamper-proofing.
    * 
+   * @param request - DescribeWebLockInclusiveFileTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebLockInclusiveFileTypeResponse
    */
-  async describeWebLockInclusiveFileTypeWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockInclusiveFileTypeResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeWebLockInclusiveFileTypeWithOptions(request: $_model.DescribeWebLockInclusiveFileTypeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockInclusiveFileTypeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeWebLockInclusiveFileType",
       version: "2018-12-03",
@@ -25909,12 +26538,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the file types supported by tamper-proofing protection.
+   * Queries the file types protected by tamper-proofing.
+   * 
+   * @param request - DescribeWebLockInclusiveFileTypeRequest
    * @returns DescribeWebLockInclusiveFileTypeResponse
    */
-  async describeWebLockInclusiveFileType(): Promise<$_model.DescribeWebLockInclusiveFileTypeResponse> {
+  async describeWebLockInclusiveFileType(request: $_model.DescribeWebLockInclusiveFileTypeRequest): Promise<$_model.DescribeWebLockInclusiveFileTypeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeWebLockInclusiveFileTypeWithOptions(runtime);
+    return await this.describeWebLockInclusiveFileTypeWithOptions(request, runtime);
   }
 
   /**
@@ -26068,13 +26699,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of times that the files protected by web tamper proofing are changed.
+   * Queries the statistics on modified web tamper-proofed files.
    * 
+   * @param request - DescribeWebLockTotalFileChangeCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeWebLockTotalFileChangeCountResponse
    */
-  async describeWebLockTotalFileChangeCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockTotalFileChangeCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async describeWebLockTotalFileChangeCountWithOptions(request: $_model.DescribeWebLockTotalFileChangeCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeWebLockTotalFileChangeCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "DescribeWebLockTotalFileChangeCount",
       version: "2018-12-03",
@@ -26090,12 +26730,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of times that the files protected by web tamper proofing are changed.
+   * Queries the statistics on modified web tamper-proofed files.
+   * 
+   * @param request - DescribeWebLockTotalFileChangeCountRequest
    * @returns DescribeWebLockTotalFileChangeCountResponse
    */
-  async describeWebLockTotalFileChangeCount(): Promise<$_model.DescribeWebLockTotalFileChangeCountResponse> {
+  async describeWebLockTotalFileChangeCount(request: $_model.DescribeWebLockTotalFileChangeCountRequest): Promise<$_model.DescribeWebLockTotalFileChangeCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.describeWebLockTotalFileChangeCountWithOptions(runtime);
+    return await this.describeWebLockTotalFileChangeCountWithOptions(request, runtime);
   }
 
   /**
@@ -26477,10 +27119,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of application whitelist policy.
+   * Queries the statistics information of the application whitelist policy.
    * 
    * @remarks
-   * Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
    * 
    * @param request - DescribeWhiteListStrategyStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26527,10 +27169,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics of application whitelist policy.
+   * Queries the statistics information of the application whitelist policy.
    * 
    * @remarks
-   * Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
    * 
    * @param request - DescribeWhiteListStrategyStatisticsRequest
    * @returns DescribeWhiteListStrategyStatisticsResponse
@@ -26541,10 +27183,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of the servers on which an application whitelist policy takes effect.
+   * Queries the number of servers to which an application whitelist policy is applied.
    * 
    * @remarks
-   * The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+   * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
    * 
    * @param request - DescribeWhiteListStrategyUuidCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26587,10 +27229,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of the servers on which an application whitelist policy takes effect.
+   * Queries the number of servers to which an application whitelist policy is applied.
    * 
    * @remarks
-   * The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+   * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
    * 
    * @param request - DescribeWhiteListStrategyUuidCountRequest
    * @returns DescribeWhiteListStrategyUuidCountResponse
@@ -26602,6 +27244,9 @@ export default class Client extends OpenApi {
 
   /**
    * Tests whether DingTalk notification configurations are valid.
+   * 
+   * @remarks
+   * 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
    * 
    * @param request - DingTalkOnlineTestRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26634,6 +27279,9 @@ export default class Client extends OpenApi {
   /**
    * Tests whether DingTalk notification configurations are valid.
    * 
+   * @remarks
+   * 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
+   * 
    * @param request - DingTalkOnlineTestRequest
    * @returns DingTalkOnlineTestResponse
    */
@@ -26644,6 +27292,9 @@ export default class Client extends OpenApi {
 
   /**
    * Disables an IP address blocking policy that is in effect.
+   * 
+   * @remarks
+   * 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
    * 
    * @param request - DisableBruteForceRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26695,6 +27346,9 @@ export default class Client extends OpenApi {
 
   /**
    * Disables an IP address blocking policy that is in effect.
+   * 
+   * @remarks
+   * 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
    * 
    * @param request - DisableBruteForceRecordRequest
    * @returns DisableBruteForceRecordResponse
@@ -26757,6 +27411,9 @@ export default class Client extends OpenApi {
   /**
    * Enables an IP address blocking policy for a specified server.
    * 
+   * @remarks
+   * 暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。
+   * 
    * @param request - EnableBruteForceRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableBruteForceRecordResponse
@@ -26807,6 +27464,9 @@ export default class Client extends OpenApi {
 
   /**
    * Enables an IP address blocking policy for a specified server.
+   * 
+   * @remarks
+   * 暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。
    * 
    * @param request - EnableBruteForceRecordRequest
    * @returns EnableBruteForceRecordResponse
@@ -26870,7 +27530,7 @@ export default class Client extends OpenApi {
    * Enables the status of a specific instance in a custom rule.
    * 
    * @remarks
-   * Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+   * Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.
    * 
    * @param request - EnableCustomInstanceBlockRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26916,7 +27576,7 @@ export default class Client extends OpenApi {
    * Enables the status of a specific instance in a custom rule.
    * 
    * @remarks
-   * Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+   * Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.
    * 
    * @param request - EnableCustomInstanceBlockRecordRequest
    * @returns EnableCustomInstanceBlockRecordResponse
@@ -26927,16 +27587,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the multi-account security management feature of Security Center.
+   * Enables the multi-account management feature of Security Center.
    * 
    * @remarks
-   * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+   * You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.
    * 
+   * @param request - EnableServiceAccessResourceDirectoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableServiceAccessResourceDirectoryResponse
    */
-  async enableServiceAccessResourceDirectoryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.EnableServiceAccessResourceDirectoryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async enableServiceAccessResourceDirectoryWithOptions(request: $_model.EnableServiceAccessResourceDirectoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.EnableServiceAccessResourceDirectoryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "EnableServiceAccessResourceDirectory",
       version: "2018-12-03",
@@ -26952,15 +27621,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the multi-account security management feature of Security Center.
+   * Enables the multi-account management feature of Security Center.
    * 
    * @remarks
-   * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+   * You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.
+   * 
+   * @param request - EnableServiceAccessResourceDirectoryRequest
    * @returns EnableServiceAccessResourceDirectoryResponse
    */
-  async enableServiceAccessResourceDirectory(): Promise<$_model.EnableServiceAccessResourceDirectoryResponse> {
+  async enableServiceAccessResourceDirectory(request: $_model.EnableServiceAccessResourceDirectoryRequest): Promise<$_model.EnableServiceAccessResourceDirectoryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.enableServiceAccessResourceDirectoryWithOptions(runtime);
+    return await this.enableServiceAccessResourceDirectoryWithOptions(request, runtime);
   }
 
   /**
@@ -27505,7 +28176,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about network connectivity between two nodes.
+   * Retrieves the network connectivity information between two nodes.
    * 
    * @param tmpReq - FindContainerNetworkConnectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27570,7 +28241,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about network connectivity between two nodes.
+   * Retrieves the network connectivity information between two nodes.
    * 
    * @param request - FindContainerNetworkConnectRequest
    * @returns FindContainerNetworkConnectResponse
@@ -27691,6 +28362,9 @@ export default class Client extends OpenApi {
   /**
    * Generate K8s cluster scan access configuration.
    * 
+   * @remarks
+   * 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
+   * 
    * @param request - GenerateClusterScannerWebhookYamlRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GenerateClusterScannerWebhookYamlResponse
@@ -27725,6 +28399,9 @@ export default class Client extends OpenApi {
 
   /**
    * Generate K8s cluster scan access configuration.
+   * 
+   * @remarks
+   * 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
    * 
    * @param request - GenerateClusterScannerWebhookYamlRequest
    * @returns GenerateClusterScannerWebhookYamlResponse
@@ -27789,7 +28466,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an access command for a self-managed Kubernetes cluster.
+   * Generates the access command for a self-managed Kubernetes cluster.
+   * 
+   * @remarks
+   * If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.
    * 
    * @param request - GenerateK8sAccessInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27822,6 +28502,10 @@ export default class Client extends OpenApi {
       query["AuditRegionId"] = request.auditRegionId;
     }
 
+    if (!$dara.isNull(request.clusterId)) {
+      query["ClusterId"] = request.clusterId;
+    }
+
     if (!$dara.isNull(request.clusterName)) {
       query["ClusterName"] = request.clusterName;
     }
@@ -27830,12 +28514,20 @@ export default class Client extends OpenApi {
       query["CpuArch"] = request.cpuArch;
     }
 
+    if (!$dara.isNull(request.deploymentProfileCodes)) {
+      query["DeploymentProfileCodes"] = request.deploymentProfileCodes;
+    }
+
     if (!$dara.isNull(request.expireDate)) {
       query["ExpireDate"] = request.expireDate;
     }
 
     if (!$dara.isNull(request.groupId)) {
       query["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.installPolicyVersion)) {
+      query["InstallPolicyVersion"] = request.installPolicyVersion;
     }
 
     if (!$dara.isNull(request.vendor)) {
@@ -27860,7 +28552,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an access command for a self-managed Kubernetes cluster.
+   * Generates the access command for a self-managed Kubernetes cluster.
+   * 
+   * @remarks
+   * If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.
    * 
    * @param request - GenerateK8sAccessInfoRequest
    * @returns GenerateK8sAccessInfoResponse
@@ -27882,6 +28577,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.param)) {
       query["Param"] = request.param;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.source)) {
@@ -27971,7 +28670,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a container anti-escape rule.
+   * Queries the details of a container escape prevention rule.
    * 
    * @remarks
    * Only users of the Ultimate edition of Security Center can call this operation.
@@ -28013,7 +28712,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a container anti-escape rule.
+   * Queries the details of a container escape prevention rule.
    * 
    * @remarks
    * Only users of the Ultimate edition of Security Center can call this operation.
@@ -28119,10 +28818,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+   * Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
    * 
    * @remarks
-   * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+   * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
    * 
    * @param request - GetAgentlessTaskCountBatchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28159,10 +28858,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+   * Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
    * 
    * @remarks
-   * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+   * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
    * 
    * @param request - GetAgentlessTaskCountBatchRequest
    * @returns GetAgentlessTaskCountBatchResponse
@@ -28391,7 +29090,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+   * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
    * 
    * @param request - GetAssetsPropertyDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28458,7 +29157,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+   * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
    * 
    * @param request - GetAssetsPropertyDetailRequest
    * @returns GetAssetsPropertyDetailResponse
@@ -28535,7 +29234,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves attack analysis dashboard information.
+   * Retrieves the attack analysis dashboard information.
    * 
    * @param request - GetAttackEventDashboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28574,7 +29273,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves attack analysis dashboard information.
+   * Retrieves the attack analysis dashboard information.
    * 
    * @param request - GetAttackEventDashboardRequest
    * @returns GetAttackEventDashboardResponse
@@ -28588,7 +29287,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of an attack analysis event.
    * 
    * @remarks
-   * Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+   * Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
    * 
    * @param request - GetAttackEventDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28626,7 +29325,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of an attack analysis event.
    * 
    * @remarks
-   * Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+   * Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
    * 
    * @param request - GetAttackEventDetailRequest
    * @returns GetAttackEventDetailResponse
@@ -28689,11 +29388,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the statistics of attack path events.
    * 
+   * @param request - GetAttackPathEventStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetAttackPathEventStatisticsResponse
    */
-  async getAttackPathEventStatisticsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackPathEventStatisticsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getAttackPathEventStatisticsWithOptions(request: $_model.GetAttackPathEventStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackPathEventStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetAttackPathEventStatistics",
       version: "2018-12-03",
@@ -28710,15 +29418,17 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the statistics of attack path events.
+   * 
+   * @param request - GetAttackPathEventStatisticsRequest
    * @returns GetAttackPathEventStatisticsResponse
    */
-  async getAttackPathEventStatistics(): Promise<$_model.GetAttackPathEventStatisticsResponse> {
+  async getAttackPathEventStatistics(request: $_model.GetAttackPathEventStatisticsRequest): Promise<$_model.GetAttackPathEventStatisticsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getAttackPathEventStatisticsWithOptions(runtime);
+    return await this.getAttackPathEventStatisticsWithOptions(request, runtime);
   }
 
   /**
-   * Queries the sensitive assets in an attack path.
+   * Queries sensitive assets in attack paths.
    * 
    * @param request - GetAttackPathSensitiveAssetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28753,7 +29463,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the sensitive assets in an attack path.
+   * Queries sensitive assets in attack paths.
    * 
    * @param request - GetAttackPathSensitiveAssetConfigRequest
    * @returns GetAttackPathSensitiveAssetConfigResponse
@@ -28806,13 +29516,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of attack types for the attack analysis event display.
+   * Retrieves the list of attack types for attack analysis events.
    * 
+   * @param request - GetAttackTypeListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetAttackTypeListResponse
    */
-  async getAttackTypeListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackTypeListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getAttackTypeListWithOptions(request: $_model.GetAttackTypeListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackTypeListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetAttackTypeList",
       version: "2018-12-03",
@@ -28828,22 +29547,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of attack types for the attack analysis event display.
+   * Retrieves the list of attack types for attack analysis events.
+   * 
+   * @param request - GetAttackTypeListRequest
    * @returns GetAttackTypeListResponse
    */
-  async getAttackTypeList(): Promise<$_model.GetAttackTypeListResponse> {
+  async getAttackTypeList(request: $_model.GetAttackTypeListRequest): Promise<$_model.GetAttackTypeListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getAttackTypeListWithOptions(runtime);
+    return await this.getAttackTypeListWithOptions(request, runtime);
   }
 
   /**
    * Retrieves authorization statistics.
    * 
+   * @param request - GetAuthSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetAuthSummaryResponse
    */
-  async getAuthSummaryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetAuthSummaryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getAuthSummaryWithOptions(request: $_model.GetAuthSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAuthSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetAuthSummary",
       version: "2018-12-03",
@@ -28860,21 +29590,32 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves authorization statistics.
+   * 
+   * @param request - GetAuthSummaryRequest
    * @returns GetAuthSummaryResponse
    */
-  async getAuthSummary(): Promise<$_model.GetAuthSummaryResponse> {
+  async getAuthSummary(request: $_model.GetAuthSummaryRequest): Promise<$_model.GetAuthSummaryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getAuthSummaryWithOptions(runtime);
+    return await this.getAuthSummaryWithOptions(request, runtime);
   }
 
   /**
-   * Query asset authorization quantity statistics.
+   * Queries the statistics information on the number of asset authorizations.
    * 
+   * @param request - GetAuthVersionStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetAuthVersionStatisticResponse
    */
-  async getAuthVersionStatisticWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetAuthVersionStatisticResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getAuthVersionStatisticWithOptions(request: $_model.GetAuthVersionStatisticRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAuthVersionStatisticResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetAuthVersionStatistic",
       version: "2018-12-03",
@@ -28890,22 +29631,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query asset authorization quantity statistics.
+   * Queries the statistics information on the number of asset authorizations.
+   * 
+   * @param request - GetAuthVersionStatisticRequest
    * @returns GetAuthVersionStatisticResponse
    */
-  async getAuthVersionStatistic(): Promise<$_model.GetAuthVersionStatisticResponse> {
+  async getAuthVersionStatistic(request: $_model.GetAuthVersionStatisticRequest): Promise<$_model.GetAuthVersionStatisticResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getAuthVersionStatisticWithOptions(runtime);
+    return await this.getAuthVersionStatisticWithOptions(request, runtime);
   }
 
   /**
-   * Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+   * Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
    * 
+   * @param request - GetBackupAutoConfigStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetBackupAutoConfigStatusResponse
    */
-  async getBackupAutoConfigStatusWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetBackupAutoConfigStatusResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getBackupAutoConfigStatusWithOptions(request: $_model.GetBackupAutoConfigStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetBackupAutoConfigStatusResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetBackupAutoConfigStatus",
       version: "2018-12-03",
@@ -28921,22 +29673,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+   * Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
+   * 
+   * @param request - GetBackupAutoConfigStatusRequest
    * @returns GetBackupAutoConfigStatusResponse
    */
-  async getBackupAutoConfigStatus(): Promise<$_model.GetBackupAutoConfigStatusResponse> {
+  async getBackupAutoConfigStatus(request: $_model.GetBackupAutoConfigStatusRequest): Promise<$_model.GetBackupAutoConfigStatusResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getBackupAutoConfigStatusWithOptions(runtime);
+    return await this.getBackupAutoConfigStatusWithOptions(request, runtime);
   }
 
   /**
    * Queries the used anti-ransomware storage capacity.
    * 
+   * @param request - GetBackupStorageCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetBackupStorageCountResponse
    */
-  async getBackupStorageCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetBackupStorageCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getBackupStorageCountWithOptions(request: $_model.GetBackupStorageCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetBackupStorageCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetBackupStorageCount",
       version: "2018-12-03",
@@ -28953,11 +29716,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the used anti-ransomware storage capacity.
+   * 
+   * @param request - GetBackupStorageCountRequest
    * @returns GetBackupStorageCountResponse
    */
-  async getBackupStorageCount(): Promise<$_model.GetBackupStorageCountResponse> {
+  async getBackupStorageCount(request: $_model.GetBackupStorageCountRequest): Promise<$_model.GetBackupStorageCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getBackupStorageCountWithOptions(runtime);
+    return await this.getBackupStorageCountWithOptions(request, runtime);
   }
 
   /**
@@ -29049,7 +29814,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the check item configurations for cloud platform configuration checks.
+   * Retrieves the check items for cloud platform configuration checks.
+   * 
+   * @remarks
+   * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.
    * 
    * @param request - GetCheckConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29058,6 +29826,10 @@ export default class Client extends OpenApi {
   async getCheckConfigWithOptions(request: $_model.GetCheckConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCheckConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
     if (!$dara.isNull(request.resourceDirectoryAccountId)) {
       query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
@@ -29080,7 +29852,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the check item configurations for cloud platform configuration checks.
+   * Retrieves the check items for cloud platform configuration checks.
+   * 
+   * @remarks
+   * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.
    * 
    * @param request - GetCheckConfigRequest
    * @returns GetCheckConfigResponse
@@ -29091,7 +29866,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+   * Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.
    * 
    * @param request - GetCheckCountStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29102,6 +29877,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.statisticType)) {
@@ -29134,7 +29913,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+   * Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.
    * 
    * @param request - GetCheckCountStatisticRequest
    * @returns GetCheckCountStatisticResponse
@@ -29145,7 +29924,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details about a check item that is used for configuration assessment.
+   * Queries the details of a cloud platform configuration check item.
    * 
    * @param request - GetCheckDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29166,6 +29945,10 @@ export default class Client extends OpenApi {
       query["RegionId"] = request.regionId;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -29184,7 +29967,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details about a check item that is used for configuration assessment.
+   * Queries the details of a cloud platform configuration check item.
    * 
    * @param request - GetCheckDetailRequest
    * @returns GetCheckDetailResponse
@@ -29241,7 +30024,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+   * Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
    * 
    * @param request - GetCheckRiskStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29262,6 +30045,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -29280,7 +30067,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+   * Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
    * 
    * @param request - GetCheckRiskStatisticsRequest
    * @returns GetCheckRiskStatisticsResponse
@@ -29333,7 +30120,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the check scope configuration.
+   * Queries the scan scope configuration.
    * 
    * @param request - GetCheckScopeConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29368,7 +30155,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the check scope configuration.
+   * Queries the scan scope configuration.
    * 
    * @param request - GetCheckScopeConfigRequest
    * @returns GetCheckScopeConfigResponse
@@ -29382,7 +30169,7 @@ export default class Client extends OpenApi {
    * Queries the directory structure of the check item list.
    * 
    * @remarks
-   * The cloud platform configuration check feature requires a purchase before use.
+   * The cloud configuration check feature must be purchased before use.
    * 
    * @param request - GetCheckStructureRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29405,6 +30192,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.taskSources)) {
@@ -29432,7 +30223,7 @@ export default class Client extends OpenApi {
    * Queries the directory structure of the check item list.
    * 
    * @remarks
-   * The cloud platform configuration check feature requires a purchase before use.
+   * The cloud configuration check feature must be purchased before use.
    * 
    * @param request - GetCheckStructureRequest
    * @returns GetCheckStructureResponse
@@ -29501,7 +30292,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the time trend pass rate statistics for Cloud Security Posture Management (CSPM) risk items.
+   * Retrieves the time-series pass rate statistics for Cloud Security Posture Management (CSPM) risk items.
    * 
    * @param request - GetCheckTimeDimensionStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29548,7 +30339,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the time trend pass rate statistics for Cloud Security Posture Management (CSPM) risk items.
+   * Retrieves the time-series pass rate statistics for Cloud Security Posture Management (CSPM) risk items.
    * 
    * @param request - GetCheckTimeDimensionStatisticRequest
    * @returns GetCheckTimeDimensionStatisticResponse
@@ -29613,7 +30404,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries custom rules for malicious behavior defense.
+   * Queries the custom rules for malicious behavior defense.
    * 
    * @param request - GetClientUserDefineRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29644,7 +30435,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries custom rules for malicious behavior defense.
+   * Queries the custom rules for malicious behavior defense.
    * 
    * @param request - GetClientUserDefineRuleRequest
    * @returns GetClientUserDefineRuleResponse
@@ -29655,7 +30446,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the filter conditions that are used to search for cloud assets.
+   * Retrieves the query conditions for a list of cloud assets.
    * 
    * @param request - GetCloudAssetCriteriaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29666,6 +30457,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.cloudAssetTypes)) {
       query["CloudAssetTypes"] = request.cloudAssetTypes;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.value)) {
@@ -29690,7 +30485,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the filter conditions that are used to search for cloud assets.
+   * Retrieves the query conditions for a list of cloud assets.
    * 
    * @param request - GetCloudAssetCriteriaRequest
    * @returns GetCloudAssetCriteriaResponse
@@ -29701,7 +30496,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of cloud assets.
+   * Retrieves the details of cloud assets.
    * 
    * @param request - GetCloudAssetDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29720,6 +30515,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.cloudAssetInstances)) {
       query["CloudAssetInstances"] = request.cloudAssetInstances;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.vendor)) {
@@ -29744,7 +30543,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the details of cloud assets.
+   * Retrieves the details of cloud assets.
    * 
    * @param request - GetCloudAssetDetailRequest
    * @returns GetCloudAssetDetailResponse
@@ -29855,7 +30654,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the risk statistics of check items for a cluster.
+   * Queries the risk statistics for cluster check items.
    * 
    * @param request - GetClusterCheckSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29886,7 +30685,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the risk statistics of check items for a cluster.
+   * Queries the risk statistics for cluster check items.
    * 
    * @param request - GetClusterCheckSummaryRequest
    * @returns GetClusterCheckSummaryResponse
@@ -29983,11 +30782,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the number of policies in each cluster.
    * 
+   * @param request - GetClusterStrategyCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetClusterStrategyCountResponse
    */
-  async getClusterStrategyCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetClusterStrategyCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getClusterStrategyCountWithOptions(request: $_model.GetClusterStrategyCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetClusterStrategyCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetClusterStrategyCount",
       version: "2018-12-03",
@@ -30004,11 +30812,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the number of policies in each cluster.
+   * 
+   * @param request - GetClusterStrategyCountRequest
    * @returns GetClusterStrategyCountResponse
    */
-  async getClusterStrategyCount(): Promise<$_model.GetClusterStrategyCountResponse> {
+  async getClusterStrategyCount(request: $_model.GetClusterStrategyCountRequest): Promise<$_model.GetClusterStrategyCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getClusterStrategyCountWithOptions(runtime);
+    return await this.getClusterStrategyCountWithOptions(request, runtime);
   }
 
   /**
@@ -30058,7 +30868,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a common switch.
+   * Retrieves the general switch configuration.
    * 
    * @param request - GetCommonSwitchConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30067,6 +30877,10 @@ export default class Client extends OpenApi {
   async getCommonSwitchConfigWithOptions(request: $_model.GetCommonSwitchConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCommonSwitchConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -30089,7 +30903,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a common switch.
+   * Retrieves the general switch configuration.
    * 
    * @param request - GetCommonSwitchConfigRequest
    * @returns GetCommonSwitchConfigResponse
@@ -30146,7 +30960,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a defense rule for non-image programs.
+   * Retrieves the details of a non-image program defense rule.
    * 
    * @param request - GetContainerDefenseRuleDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30181,7 +30995,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a defense rule for non-image programs.
+   * Retrieves the details of a non-image program defense rule.
    * 
    * @param request - GetContainerDefenseRuleDetailRequest
    * @returns GetContainerDefenseRuleDetailResponse
@@ -30194,11 +31008,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the release information of the current client version.
    * 
+   * @param request - GetCurrentVersionPublishRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetCurrentVersionPublishResponse
    */
-  async getCurrentVersionPublishWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetCurrentVersionPublishResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getCurrentVersionPublishWithOptions(request: $_model.GetCurrentVersionPublishRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetCurrentVersionPublishResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetCurrentVersionPublish",
       version: "2018-12-03",
@@ -30215,11 +31038,13 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the release information of the current client version.
+   * 
+   * @param request - GetCurrentVersionPublishRequest
    * @returns GetCurrentVersionPublishResponse
    */
-  async getCurrentVersionPublish(): Promise<$_model.GetCurrentVersionPublishResponse> {
+  async getCurrentVersionPublish(request: $_model.GetCurrentVersionPublishRequest): Promise<$_model.GetCurrentVersionPublishResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getCurrentVersionPublishWithOptions(runtime);
+    return await this.getCurrentVersionPublishWithOptions(request, runtime);
   }
 
   /**
@@ -30281,13 +31106,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+   * Queries the number of alerts handled by precision defense and web tamper-proofing.
    * 
+   * @param request - GetDefenceCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetDefenceCountResponse
    */
-  async getDefenceCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetDefenceCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getDefenceCountWithOptions(request: $_model.GetDefenceCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDefenceCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetDefenceCount",
       version: "2018-12-03",
@@ -30303,16 +31137,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+   * Queries the number of alerts handled by precision defense and web tamper-proofing.
+   * 
+   * @param request - GetDefenceCountRequest
    * @returns GetDefenceCountResponse
    */
-  async getDefenceCount(): Promise<$_model.GetDefenceCountResponse> {
+  async getDefenceCount(request: $_model.GetDefenceCountRequest): Promise<$_model.GetDefenceCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getDefenceCountWithOptions(runtime);
+    return await this.getDefenceCountWithOptions(request, runtime);
   }
 
   /**
-   * Queries the rankings of images across different dimensions.
+   * Queries the rankings of images across various dimensions.
    * 
    * @param request - GetDockerhubImageRiskRankInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30343,7 +31179,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of images across different dimensions.
+   * Queries the rankings of images across various dimensions.
    * 
    * @param request - GetDockerhubImageRiskRankInfoRequest
    * @returns GetDockerhubImageRiskRankInfoResponse
@@ -30398,11 +31234,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the usage information of the malicious file detection SDK.
    * 
+   * @param request - GetFileDetectApiInvokeInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetFileDetectApiInvokeInfoResponse
    */
-  async getFileDetectApiInvokeInfoWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetFileDetectApiInvokeInfoResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getFileDetectApiInvokeInfoWithOptions(request: $_model.GetFileDetectApiInvokeInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFileDetectApiInvokeInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetFileDetectApiInvokeInfo",
       version: "2018-12-03",
@@ -30419,11 +31264,13 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the usage information of the malicious file detection SDK.
+   * 
+   * @param request - GetFileDetectApiInvokeInfoRequest
    * @returns GetFileDetectApiInvokeInfoResponse
    */
-  async getFileDetectApiInvokeInfo(): Promise<$_model.GetFileDetectApiInvokeInfoResponse> {
+  async getFileDetectApiInvokeInfo(request: $_model.GetFileDetectApiInvokeInfoRequest): Promise<$_model.GetFileDetectApiInvokeInfoResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getFileDetectApiInvokeInfoWithOptions(runtime);
+    return await this.getFileDetectApiInvokeInfoWithOptions(request, runtime);
   }
 
   /**
@@ -30651,7 +31498,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a file protection rule.
+   * Retrieves file protection rules.
    * 
    * @param request - GetFileProtectClientRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30682,7 +31529,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a file protection rule.
+   * Retrieves file protection rules.
    * 
    * @param request - GetFileProtectClientRuleRequest
    * @returns GetFileProtectClientRuleResponse
@@ -30693,7 +31540,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the overview dashboard of file protection rules.
+   * Retrieves the dashboard for file tamper-proofing rules.
    * 
    * @param request - GetFileProtectClientRuleDashboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30717,7 +31564,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the overview dashboard of file protection rules.
+   * Retrieves the dashboard for file tamper-proofing rules.
    * 
    * @param request - GetFileProtectClientRuleDashboardRequest
    * @returns GetFileProtectClientRuleDashboardResponse
@@ -30728,13 +31575,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+   * Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
    * 
+   * @param request - GetFileProtectDashboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetFileProtectDashboardResponse
    */
-  async getFileProtectDashboardWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetFileProtectDashboardResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getFileProtectDashboardWithOptions(request: $_model.GetFileProtectDashboardRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFileProtectDashboardResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetFileProtectDashboard",
       version: "2018-12-03",
@@ -30750,12 +31606,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+   * Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
+   * 
+   * @param request - GetFileProtectDashboardRequest
    * @returns GetFileProtectDashboardResponse
    */
-  async getFileProtectDashboard(): Promise<$_model.GetFileProtectDashboardResponse> {
+  async getFileProtectDashboard(request: $_model.GetFileProtectDashboardRequest): Promise<$_model.GetFileProtectDashboardResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getFileProtectDashboardWithOptions(runtime);
+    return await this.getFileProtectDashboardWithOptions(request, runtime);
   }
 
   /**
@@ -30885,13 +31743,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the queries per second (QPS) limit on the files uploaded from the client.
+   * Retrieves the QPS limit for file uploads configured by the user.
    * 
+   * @param request - GetFileUploadLimitRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetFileUploadLimitResponse
    */
-  async getFileUploadLimitWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetFileUploadLimitResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getFileUploadLimitWithOptions(request: $_model.GetFileUploadLimitRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFileUploadLimitResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetFileUploadLimit",
       version: "2018-12-03",
@@ -30907,16 +31774,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the queries per second (QPS) limit on the files uploaded from the client.
+   * Retrieves the QPS limit for file uploads configured by the user.
+   * 
+   * @param request - GetFileUploadLimitRequest
    * @returns GetFileUploadLimitResponse
    */
-  async getFileUploadLimit(): Promise<$_model.GetFileUploadLimitResponse> {
+  async getFileUploadLimit(request: $_model.GetFileUploadLimitRequest): Promise<$_model.GetFileUploadLimitResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getFileUploadLimitWithOptions(runtime);
+    return await this.getFileUploadLimitWithOptions(request, runtime);
   }
 
   /**
-   * Retrieves the trial eligibility status of a feature.
+   * Retrieves the status of feature trial eligibility.
    * 
    * @param request - GetFunctionTrialStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30947,7 +31816,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the trial eligibility status of a feature.
+   * Retrieves the status of feature trial eligibility.
    * 
    * @param request - GetFunctionTrialStatusRequest
    * @returns GetFunctionTrialStatusResponse
@@ -30958,7 +31827,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the URL that is used to upload a file to a honeypot.
+   * Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
    * 
    * @param request - GetHoneyPotUploadPolicyInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30989,7 +31858,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the URL that is used to upload a file to a honeypot.
+   * Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
    * 
    * @param request - GetHoneyPotUploadPolicyInfoRequest
    * @returns GetHoneyPotUploadPolicyInfoResponse
@@ -31000,7 +31869,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics on attack events from honeypot attack sources.
+   * Retrieves the statistics information of attack events from honeypot attack sources.
    * 
    * @param request - GetHoneypotAttackStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31059,7 +31928,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics on attack events from honeypot attack sources.
+   * Retrieves the statistics information of attack events from honeypot attack sources.
    * 
    * @param request - GetHoneypotAttackStatisticsRequest
    * @returns GetHoneypotAttackStatisticsResponse
@@ -31070,7 +31939,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain attack trend statistics for a single attack source.
+   * Retrieves the attack trend statistics information for a single attack source.
    * 
    * @param request - GetHoneypotEventTrendRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31117,7 +31986,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain attack trend statistics for a single attack source.
+   * Retrieves the attack trend statistics information for a single attack source.
    * 
    * @param request - GetHoneypotEventTrendRequest
    * @returns GetHoneypotEventTrendResponse
@@ -31128,7 +31997,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specified management node.
+   * Queries the details of a honeypot management node.
    * 
    * @param request - GetHoneypotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31163,7 +32032,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a specified management node.
+   * Queries the details of a honeypot management node.
    * 
    * @param request - GetHoneypotNodeRequest
    * @returns GetHoneypotNodeResponse
@@ -31174,7 +32043,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring data of cloud honeypot management nodes.
+   * Queries the monitoring data of a cloud honeypot management node.
    * 
    * @param request - GetHoneypotNodeMetricListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31233,7 +32102,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring data of cloud honeypot management nodes.
+   * Queries the monitoring data of a cloud honeypot management node.
    * 
    * @param request - GetHoneypotNodeMetricListRequest
    * @returns GetHoneypotNodeMetricListResponse
@@ -31244,7 +32113,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of a specified honeypot template.
+   * Retrieves the configuration of a specified honeypot template.
    * 
    * @param request - GetHoneypotPresetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31279,7 +32148,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of a specified honeypot template.
+   * Retrieves the configuration of a specified honeypot template.
    * 
    * @param request - GetHoneypotPresetRequest
    * @returns GetHoneypotPresetResponse
@@ -31293,7 +32162,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified honeypot probe.
    * 
    * @remarks
-   * Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+   * Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
    * 
    * @param request - GetHoneypotProbeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31331,7 +32200,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified honeypot probe.
    * 
    * @remarks
-   * Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+   * Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
    * 
    * @param request - GetHoneypotProbeRequest
    * @returns GetHoneypotProbeResponse
@@ -31566,11 +32435,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the valid value ranges for instance authorizations.
    * 
+   * @param request - GetInstanceAuthRangeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetInstanceAuthRangeResponse
    */
-  async getInstanceAuthRangeWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetInstanceAuthRangeResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getInstanceAuthRangeWithOptions(request: $_model.GetInstanceAuthRangeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetInstanceAuthRangeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetInstanceAuthRange",
       version: "2018-12-03",
@@ -31587,11 +32465,13 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the valid value ranges for instance authorizations.
+   * 
+   * @param request - GetInstanceAuthRangeRequest
    * @returns GetInstanceAuthRangeResponse
    */
-  async getInstanceAuthRange(): Promise<$_model.GetInstanceAuthRangeResponse> {
+  async getInstanceAuthRange(request: $_model.GetInstanceAuthRangeRequest): Promise<$_model.GetInstanceAuthRangeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getInstanceAuthRangeWithOptions(runtime);
+    return await this.getInstanceAuthRangeWithOptions(request, runtime);
   }
 
   /**
@@ -32095,7 +32975,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+   * Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
    * 
    * @param request - GetOnceTaskResultInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32104,6 +32984,10 @@ export default class Client extends OpenApi {
   async getOnceTaskResultInfoWithOptions(request: $_model.GetOnceTaskResultInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOnceTaskResultInfoResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.taskId)) {
       query["TaskId"] = request.taskId;
     }
@@ -32134,7 +33018,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+   * Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
    * 
    * @param request - GetOnceTaskResultInfoRequest
    * @returns GetOnceTaskResultInfoResponse
@@ -32147,11 +33031,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the baselines that are supported by at-risk image blocking.
    * 
+   * @param request - GetOpaClusterBaseLineListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetOpaClusterBaseLineListResponse
    */
-  async getOpaClusterBaseLineListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetOpaClusterBaseLineListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getOpaClusterBaseLineListWithOptions(request: $_model.GetOpaClusterBaseLineListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOpaClusterBaseLineListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetOpaClusterBaseLineList",
       version: "2018-12-03",
@@ -32168,11 +33061,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the baselines that are supported by at-risk image blocking.
+   * 
+   * @param request - GetOpaClusterBaseLineListRequest
    * @returns GetOpaClusterBaseLineListResponse
    */
-  async getOpaClusterBaseLineList(): Promise<$_model.GetOpaClusterBaseLineListResponse> {
+  async getOpaClusterBaseLineList(request: $_model.GetOpaClusterBaseLineListRequest): Promise<$_model.GetOpaClusterBaseLineListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getOpaClusterBaseLineListWithOptions(runtime);
+    return await this.getOpaClusterBaseLineListWithOptions(request, runtime);
   }
 
   /**
@@ -32424,11 +33319,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
    * 
+   * @param request - GetOpaStrategyTemplateSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetOpaStrategyTemplateSummaryResponse
    */
-  async getOpaStrategyTemplateSummaryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetOpaStrategyTemplateSummaryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getOpaStrategyTemplateSummaryWithOptions(request: $_model.GetOpaStrategyTemplateSummaryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOpaStrategyTemplateSummaryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetOpaStrategyTemplateSummary",
       version: "2018-12-03",
@@ -32445,11 +33349,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
+   * 
+   * @param request - GetOpaStrategyTemplateSummaryRequest
    * @returns GetOpaStrategyTemplateSummaryResponse
    */
-  async getOpaStrategyTemplateSummary(): Promise<$_model.GetOpaStrategyTemplateSummaryResponse> {
+  async getOpaStrategyTemplateSummary(request: $_model.GetOpaStrategyTemplateSummaryRequest): Promise<$_model.GetOpaStrategyTemplateSummaryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getOpaStrategyTemplateSummaryWithOptions(runtime);
+    return await this.getOpaStrategyTemplateSummaryWithOptions(request, runtime);
   }
 
   /**
@@ -32499,7 +33405,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the scan policy configuration.
+   * Retrieves the configuration of a scan policy.
    * 
    * @param request - GetOssScanConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32534,7 +33440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the scan policy configuration.
+   * Retrieves the configuration of a scan policy.
    * 
    * @param request - GetOssScanConfigRequest
    * @returns GetOssScanConfigResponse
@@ -32593,11 +33499,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the client upgrade time configuration.
    * 
+   * @param request - GetPublishCronRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetPublishCronResponse
    */
-  async getPublishCronWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetPublishCronResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getPublishCronWithOptions(request: $_model.GetPublishCronRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetPublishCronResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetPublishCron",
       version: "2018-12-03",
@@ -32614,24 +33529,35 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the client upgrade time configuration.
+   * 
+   * @param request - GetPublishCronRequest
    * @returns GetPublishCronResponse
    */
-  async getPublishCron(): Promise<$_model.GetPublishCronResponse> {
+  async getPublishCron(request: $_model.GetPublishCronRequest): Promise<$_model.GetPublishCronResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getPublishCronWithOptions(runtime);
+    return await this.getPublishCronWithOptions(request, runtime);
   }
 
   /**
-   * Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+   * Queries the directory structure of resource organizations in a resource directory for multi-account security management.
    * 
    * @remarks
-   * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+   * You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
    * 
+   * @param request - GetRdTreeRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetRdTreeResponse
    */
-  async getRdTreeWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetRdTreeResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getRdTreeWithOptions(request: $_model.GetRdTreeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRdTreeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetRdTree",
       version: "2018-12-03",
@@ -32647,25 +33573,36 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+   * Queries the directory structure of resource organizations in a resource directory for multi-account security management.
    * 
    * @remarks
-   * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+   * You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+   * 
+   * @param request - GetRdTreeRequest
    * @returns GetRdTreeResponse
    */
-  async getRdTree(): Promise<$_model.GetRdTreeResponse> {
+  async getRdTree(request: $_model.GetRdTreeRequest): Promise<$_model.GetRdTreeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getRdTreeWithOptions(runtime);
+    return await this.getRdTreeWithOptions(request, runtime);
   }
 
   /**
-   * Queries the time range for image security scanning.
+   * Queries the time range for image security scans.
    * 
+   * @param request - GetRegistryScanDayNumRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetRegistryScanDayNumResponse
    */
-  async getRegistryScanDayNumWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetRegistryScanDayNumResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getRegistryScanDayNumWithOptions(request: $_model.GetRegistryScanDayNumRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRegistryScanDayNumResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetRegistryScanDayNum",
       version: "2018-12-03",
@@ -32681,22 +33618,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the time range for image security scanning.
+   * Queries the time range for image security scans.
+   * 
+   * @param request - GetRegistryScanDayNumRequest
    * @returns GetRegistryScanDayNumResponse
    */
-  async getRegistryScanDayNum(): Promise<$_model.GetRegistryScanDayNumResponse> {
+  async getRegistryScanDayNum(request: $_model.GetRegistryScanDayNumRequest): Promise<$_model.GetRegistryScanDayNumResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getRegistryScanDayNumWithOptions(runtime);
+    return await this.getRegistryScanDayNumWithOptions(request, runtime);
   }
 
   /**
-   * Queries the number of system defense rules and user-defined rules.
+   * Counts the number of system defense rules and user-defined rules.
    * 
+   * @param request - GetRulesCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetRulesCountResponse
    */
-  async getRulesCountWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetRulesCountResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getRulesCountWithOptions(request: $_model.GetRulesCountRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRulesCountResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetRulesCount",
       version: "2018-12-03",
@@ -32712,12 +33660,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of system defense rules and user-defined rules.
+   * Counts the number of system defense rules and user-defined rules.
+   * 
+   * @param request - GetRulesCountRequest
    * @returns GetRulesCountResponse
    */
-  async getRulesCount(): Promise<$_model.GetRulesCountResponse> {
+  async getRulesCount(request: $_model.GetRulesCountRequest): Promise<$_model.GetRulesCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getRulesCountWithOptions(runtime);
+    return await this.getRulesCountWithOptions(request, runtime);
   }
 
   /**
@@ -33047,7 +33997,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the audit trail delivery configuration.
+   * Retrieves ActionTrail data delivery.
    * 
    * @param request - GetServiceTrailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33058,6 +34008,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -33078,7 +34032,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the audit trail delivery configuration.
+   * Retrieves ActionTrail data delivery.
    * 
    * @param request - GetServiceTrailRequest
    * @returns GetServiceTrailResponse
@@ -33131,7 +34085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of modules supported for authorization.
+   * Retrieves the list of authorized modules.
    * 
    * @param request - GetSupportedModulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33162,7 +34116,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of modules supported for authorization.
+   * Retrieves the list of authorized modules.
    * 
    * @param request - GetSupportedModulesRequest
    * @returns GetSupportedModulesResponse
@@ -33269,13 +34223,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+   * Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
    * 
+   * @param request - GetTenantCheckAvailableRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetTenantCheckAvailableResponse
    */
-  async getTenantCheckAvailableWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantCheckAvailableResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getTenantCheckAvailableWithOptions(request: $_model.GetTenantCheckAvailableRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantCheckAvailableResponse> {
+    request.validate();
+    let query = OpenApiUtil.query(request.toMap());
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetTenantCheckAvailable",
       version: "2018-12-03",
@@ -33291,16 +34250,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+   * Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
+   * 
+   * @param request - GetTenantCheckAvailableRequest
    * @returns GetTenantCheckAvailableResponse
    */
-  async getTenantCheckAvailable(): Promise<$_model.GetTenantCheckAvailableResponse> {
+  async getTenantCheckAvailable(request: $_model.GetTenantCheckAvailableRequest): Promise<$_model.GetTenantCheckAvailableResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getTenantCheckAvailableWithOptions(runtime);
+    return await this.getTenantCheckAvailableWithOptions(request, runtime);
   }
 
   /**
-   * Retrieves behavior analytics statistics information.
+   * Retrieves intelligent behavior analytics statistics information.
    * 
    * @param request - GetUnknownThreatDetectStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33324,7 +34285,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves behavior analytics statistics information.
+   * Retrieves intelligent behavior analytics statistics information.
    * 
    * @param request - GetUnknownThreatDetectStatisticRequest
    * @returns GetUnknownThreatDetectStatisticResponse
@@ -33335,13 +34296,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the log analysis language settings.
+   * Queries the language settings for log analysis.
    * 
+   * @param request - GetUserLangRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetUserLangResponse
    */
-  async getUserLangWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetUserLangResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getUserLangWithOptions(request: $_model.GetUserLangRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserLangResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetUserLang",
       version: "2018-12-03",
@@ -33357,12 +34327,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the log analysis language settings.
+   * Queries the language settings for log analysis.
+   * 
+   * @param request - GetUserLangRequest
    * @returns GetUserLangResponse
    */
-  async getUserLang(): Promise<$_model.GetUserLangResponse> {
+  async getUserLang(request: $_model.GetUserLangRequest): Promise<$_model.GetUserLangResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getUserLangWithOptions(runtime);
+    return await this.getUserLangWithOptions(request, runtime);
   }
 
   /**
@@ -33458,13 +34430,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the scan information of the latest virus scan.
+   * Retrieves the information about the latest virus scan.
    * 
+   * @param request - GetVirusScanLatestTaskStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetVirusScanLatestTaskStatisticResponse
    */
-  async getVirusScanLatestTaskStatisticWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.GetVirusScanLatestTaskStatisticResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async getVirusScanLatestTaskStatisticWithOptions(request: $_model.GetVirusScanLatestTaskStatisticRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVirusScanLatestTaskStatisticResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "GetVirusScanLatestTaskStatistic",
       version: "2018-12-03",
@@ -33480,12 +34461,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the scan information of the latest virus scan.
+   * Retrieves the information about the latest virus scan.
+   * 
+   * @param request - GetVirusScanLatestTaskStatisticRequest
    * @returns GetVirusScanLatestTaskStatisticResponse
    */
-  async getVirusScanLatestTaskStatistic(): Promise<$_model.GetVirusScanLatestTaskStatisticResponse> {
+  async getVirusScanLatestTaskStatistic(request: $_model.GetVirusScanLatestTaskStatisticRequest): Promise<$_model.GetVirusScanLatestTaskStatisticResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.getVirusScanLatestTaskStatisticWithOptions(runtime);
+    return await this.getVirusScanLatestTaskStatisticWithOptions(request, runtime);
   }
 
   /**
@@ -34303,7 +35286,7 @@ export default class Client extends OpenApi {
    * Installs the CloudMonitor agent on specified servers.
    * 
    * @remarks
-   * > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+   * > Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.
    * 
    * @param request - InstallCloudMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34353,7 +35336,7 @@ export default class Client extends OpenApi {
    * Installs the CloudMonitor agent on specified servers.
    * 
    * @remarks
-   * > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+   * > Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.
    * 
    * @param request - InstallCloudMonitorRequest
    * @returns InstallCloudMonitorResponse
@@ -34365,6 +35348,9 @@ export default class Client extends OpenApi {
 
   /**
    * Installs the Security Center agent on a proxy server in a hybrid cloud.
+   * 
+   * @remarks
+   * 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
    * 
    * @param request - InstallHybridProxyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34404,6 +35390,9 @@ export default class Client extends OpenApi {
 
   /**
    * Installs the Security Center agent on a proxy server in a hybrid cloud.
+   * 
+   * @remarks
+   * 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
    * 
    * @param request - InstallHybridProxyRequest
    * @returns InstallHybridProxyResponse
@@ -34556,16 +35545,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+   * Queries the list of multi-account management accounts.
    * 
    * @remarks
-   * Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+   * You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
    * 
+   * @param request - ListAccountsInResourceDirectoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListAccountsInResourceDirectoryResponse
    */
-  async listAccountsInResourceDirectoryWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListAccountsInResourceDirectoryResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listAccountsInResourceDirectoryWithOptions(request: $_model.ListAccountsInResourceDirectoryRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAccountsInResourceDirectoryResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListAccountsInResourceDirectory",
       version: "2018-12-03",
@@ -34581,19 +35579,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+   * Queries the list of multi-account management accounts.
    * 
    * @remarks
-   * Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+   * You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+   * 
+   * @param request - ListAccountsInResourceDirectoryRequest
    * @returns ListAccountsInResourceDirectoryResponse
    */
-  async listAccountsInResourceDirectory(): Promise<$_model.ListAccountsInResourceDirectoryResponse> {
+  async listAccountsInResourceDirectory(request: $_model.ListAccountsInResourceDirectoryRequest): Promise<$_model.ListAccountsInResourceDirectoryResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listAccountsInResourceDirectoryWithOptions(runtime);
+    return await this.listAccountsInResourceDirectoryWithOptions(request, runtime);
   }
 
   /**
-   * Query user configurations.
+   * Queries user configurations.
    * 
    * @param request - ListAegisContainerPluginRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34640,7 +35640,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query user configurations.
+   * Queries user configurations.
    * 
    * @param request - ListAegisContainerPluginRuleRequest
    * @returns ListAegisContainerPluginRuleResponse
@@ -34699,10 +35699,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries agentless scan assets.
+   * Queries agentless detection assets.
    * 
    * @remarks
-   * Queries the list of assets for agentless scanning.
+   * Queries the list of assets for agentless detection.
    * 
    * @param request - ListAgentlessAssetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34765,10 +35765,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries agentless scan assets.
+   * Queries agentless detection assets.
    * 
    * @remarks
-   * Queries the list of assets for agentless scanning.
+   * Queries the list of assets for agentless detection.
    * 
    * @param request - ListAgentlessAssetRequest
    * @returns ListAgentlessAssetResponse
@@ -34865,13 +35865,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the regions supported by agentless detection.
+   * Retrieves the regions supported for agentless detection.
    * 
+   * @param request - ListAgentlessRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListAgentlessRegionResponse
    */
-  async listAgentlessRegionWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentlessRegionResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listAgentlessRegionWithOptions(request: $_model.ListAgentlessRegionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentlessRegionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListAgentlessRegion",
       version: "2018-12-03",
@@ -34887,12 +35896,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the regions supported by agentless detection.
+   * Retrieves the regions supported for agentless detection.
+   * 
+   * @param request - ListAgentlessRegionRequest
    * @returns ListAgentlessRegionResponse
    */
-  async listAgentlessRegion(): Promise<$_model.ListAgentlessRegionResponse> {
+  async listAgentlessRegion(request: $_model.ListAgentlessRegionRequest): Promise<$_model.ListAgentlessRegionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listAgentlessRegionWithOptions(runtime);
+    return await this.listAgentlessRegionWithOptions(request, runtime);
   }
 
   /**
@@ -34954,7 +35965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of vulnerable servers detected by agentless detection.
+   * Retrieves a list of vulnerable servers detected by agentless detection.
    * 
    * @param request - ListAgentlessRiskUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35025,7 +36036,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of vulnerable servers detected by agentless detection.
+   * Retrieves a list of vulnerable servers detected by agentless detection.
    * 
    * @param request - ListAgentlessRiskUuidRequest
    * @returns ListAgentlessRiskUuidResponse
@@ -35146,11 +36157,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the configurations for cleaning offline hosts whose provider cannot be identified.
    * 
+   * @param request - ListAssetCleanConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListAssetCleanConfigResponse
    */
-  async listAssetCleanConfigWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListAssetCleanConfigResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listAssetCleanConfigWithOptions(request: $_model.ListAssetCleanConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAssetCleanConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListAssetCleanConfig",
       version: "2018-12-03",
@@ -35167,11 +36187,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the configurations for cleaning offline hosts whose provider cannot be identified.
+   * 
+   * @param request - ListAssetCleanConfigRequest
    * @returns ListAssetCleanConfigResponse
    */
-  async listAssetCleanConfig(): Promise<$_model.ListAssetCleanConfigResponse> {
+  async listAssetCleanConfig(request: $_model.ListAssetCleanConfigRequest): Promise<$_model.ListAssetCleanConfigResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listAssetCleanConfigWithOptions(runtime);
+    return await this.listAssetCleanConfigWithOptions(request, runtime);
   }
 
   /**
@@ -35238,6 +36260,10 @@ export default class Client extends OpenApi {
       query["RegionId"] = request.regionId;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.targetId)) {
       query["TargetId"] = request.targetId;
     }
@@ -35280,6 +36306,10 @@ export default class Client extends OpenApi {
   async listAssetSelectionSelectedTargetWithOptions(request: $_model.ListAssetSelectionSelectedTargetRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAssetSelectionSelectedTargetResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.selectionKey)) {
       query["SelectionKey"] = request.selectionKey;
     }
@@ -35334,6 +36364,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.selectionKey)) {
       query["SelectionKey"] = request.selectionKey;
     }
@@ -35367,7 +36401,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of attack analysis events.
+   * Retrieves a list of attack analysis events.
    * 
    * @param request - ListAttackEventInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35430,7 +36464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of attack analysis events.
+   * Retrieves a list of attack analysis events.
    * 
    * @param request - ListAttackEventInfoRequest
    * @returns ListAttackEventInfoResponse
@@ -35441,7 +36475,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attack path events.
+   * Queries the list of attack path events.
    * 
    * @param request - ListAttackPathEventRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35504,7 +36538,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attack path events.
+   * Queries the list of attack path events.
    * 
    * @param request - ListAttackPathEventRequest
    * @returns ListAttackPathEventResponse
@@ -35627,7 +36661,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query Attack Path List.
+   * Queries the list of attack paths.
    * 
    * @param request - ListAvailableAttackPathRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35658,7 +36692,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query Attack Path List.
+   * Queries the list of attack paths.
    * 
    * @param request - ListAvailableAttackPathRequest
    * @returns ListAvailableAttackPathResponse
@@ -35849,7 +36883,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves instances that failed a cloud platform configuration check item.
+   * Queries the instances that failed the cloud platform configuration check items.
    * 
    * @param request - ListCheckInstanceResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35890,6 +36924,10 @@ export default class Client extends OpenApi {
       query["RegionIdKey"] = request.regionIdKey;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sortTypes)) {
       query["SortTypes"] = request.sortTypes;
     }
@@ -35916,7 +36954,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves instances that failed a cloud platform configuration check item.
+   * Queries the instances that failed the cloud platform configuration check items.
    * 
    * @param request - ListCheckInstanceResultRequest
    * @returns ListCheckInstanceResultResponse
@@ -35927,7 +36965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of check items that support custom configuration.
+   * Retrieves the list of check items that support custom configurations.
    * 
    * @param request - ListCheckItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35946,6 +36984,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.taskSources)) {
@@ -35970,7 +37012,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of check items that support custom configuration.
+   * Retrieves the list of check items that support custom configurations.
    * 
    * @param request - ListCheckItemRequest
    * @returns ListCheckItemResponse
@@ -36173,7 +37215,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List custom check items for situational awareness
+   * Queries the custom check items of Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckItemsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36200,7 +37242,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List custom check items for situational awareness
+   * Queries the custom check items of Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckItemsRequest
    * @returns ListCheckItemsResponse
@@ -36211,7 +37253,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List User Policies
+   * Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckPoliciesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36238,7 +37280,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List User Policies
+   * Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckPoliciesRequest
    * @returns ListCheckPoliciesResponse
@@ -36249,7 +37291,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+   * Queries the details of risk items identified in cloud platform configuration checks for cloud services.
    * 
    * @param request - ListCheckResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36288,6 +37330,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.lastCheckTimeEnd)) {
+      query["LastCheckTimeEnd"] = request.lastCheckTimeEnd;
+    }
+
+    if (!$dara.isNull(request.lastCheckTimeStart)) {
+      query["LastCheckTimeStart"] = request.lastCheckTimeStart;
     }
 
     if (!$dara.isNull(request.operationTypes)) {
@@ -36356,7 +37406,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+   * Queries the details of risk items identified in cloud platform configuration checks for cloud services.
    * 
    * @param request - ListCheckResultRequest
    * @returns ListCheckResultResponse
@@ -36367,7 +37417,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Display cloud product configuration check rules
+   * Queries the check item rules for Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36394,7 +37444,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Display cloud product configuration check rules
+   * Queries the check item rules for Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListCheckRuleRequest
    * @returns ListCheckRuleResponse
@@ -36405,7 +37455,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+   * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
    * 
    * @param request - ListCheckRuleInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36432,7 +37482,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+   * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
    * 
    * @param request - ListCheckRuleInstanceRequest
    * @returns ListCheckRuleInstanceResponse
@@ -36443,7 +37493,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of standards for cloud platform configuration checks.
+   * Queries the list of standards for cloud platform configuration checks.
    * 
    * @param request - ListCheckStandardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36466,6 +37516,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.taskSources)) {
@@ -36494,7 +37548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of standards for cloud platform configuration checks.
+   * Queries the list of standards for cloud platform configuration checks.
    * 
    * @param request - ListCheckStandardRequest
    * @returns ListCheckStandardResponse
@@ -36571,7 +37625,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert settings of assets. The default alert setting for assets is balance mode. Only strict mode returns a detailed asset list.
+   * Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
    * 
    * @param request - ListClientAlertModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36598,7 +37652,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the alert settings of assets. The default alert setting for assets is balance mode. Only strict mode returns a detailed asset list.
+   * Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
    * 
    * @param request - ListClientAlertModeRequest
    * @returns ListClientAlertModeResponse
@@ -36611,11 +37665,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the supported types of custom defense rules.
    * 
+   * @param request - ListClientUserDefineRuleTypesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListClientUserDefineRuleTypesResponse
    */
-  async listClientUserDefineRuleTypesWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListClientUserDefineRuleTypesResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listClientUserDefineRuleTypesWithOptions(request: $_model.ListClientUserDefineRuleTypesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListClientUserDefineRuleTypesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListClientUserDefineRuleTypes",
       version: "2018-12-03",
@@ -36632,15 +37695,17 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the supported types of custom defense rules.
+   * 
+   * @param request - ListClientUserDefineRuleTypesRequest
    * @returns ListClientUserDefineRuleTypesResponse
    */
-  async listClientUserDefineRuleTypes(): Promise<$_model.ListClientUserDefineRuleTypesResponse> {
+  async listClientUserDefineRuleTypes(request: $_model.ListClientUserDefineRuleTypesRequest): Promise<$_model.ListClientUserDefineRuleTypesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listClientUserDefineRuleTypesWithOptions(runtime);
+    return await this.listClientUserDefineRuleTypesWithOptions(request, runtime);
   }
 
   /**
-   * Queries custom defense rules.
+   * Queries the list of user-defined defense rules.
    * 
    * @param request - ListClientUserDefineRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36659,6 +37724,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.ruleCategory)) {
+      query["RuleCategory"] = request.ruleCategory;
     }
 
     if (!$dara.isNull(request.type)) {
@@ -36683,7 +37752,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries custom defense rules.
+   * Queries the list of user-defined defense rules.
    * 
    * @param request - ListClientUserDefineRulesRequest
    * @returns ListClientUserDefineRulesResponse
@@ -36694,7 +37763,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of cloud product assets.
+   * Queries the list of cloud service assets.
    * 
    * @param request - ListCloudAssetInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36757,7 +37826,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of cloud product assets.
+   * Queries the list of cloud service assets.
    * 
    * @param request - ListCloudAssetInstancesRequest
    * @returns ListCloudAssetInstancesResponse
@@ -36782,6 +37851,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -36816,7 +37889,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get the list of cloud product asset structure
+   * Retrieves the list of cloud service asset schemas.
    * 
    * @param request - ListCloudAssetSchemasRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36849,6 +37922,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -36867,7 +37944,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get the list of cloud product asset structure
+   * Retrieves the list of cloud service asset schemas.
    * 
    * @param request - ListCloudAssetSchemasRequest
    * @returns ListCloudAssetSchemasResponse
@@ -37290,13 +38367,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all clusters associated with non-image-based program defense rules.
+   * Retrieves a list of all clusters included in non-image program defense rules.
    * 
+   * @param request - ListContainerDefenseRuleClustersRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListContainerDefenseRuleClustersResponse
    */
-  async listContainerDefenseRuleClustersWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListContainerDefenseRuleClustersResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listContainerDefenseRuleClustersWithOptions(request: $_model.ListContainerDefenseRuleClustersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListContainerDefenseRuleClustersResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListContainerDefenseRuleClusters",
       version: "2018-12-03",
@@ -37312,12 +38398,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all clusters associated with non-image-based program defense rules.
+   * Retrieves a list of all clusters included in non-image program defense rules.
+   * 
+   * @param request - ListContainerDefenseRuleClustersRequest
    * @returns ListContainerDefenseRuleClustersResponse
    */
-  async listContainerDefenseRuleClusters(): Promise<$_model.ListContainerDefenseRuleClustersResponse> {
+  async listContainerDefenseRuleClusters(request: $_model.ListContainerDefenseRuleClustersRequest): Promise<$_model.ListContainerDefenseRuleClustersResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listContainerDefenseRuleClustersWithOptions(runtime);
+    return await this.listContainerDefenseRuleClustersWithOptions(request, runtime);
   }
 
   /**
@@ -37421,7 +38509,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of servers associated with tamper-proofing.
+   * Queries the list of servers bound to tamper-proofing.
    * 
    * @param request - ListFileProtectBindMachineRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -37448,7 +38536,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of servers associated with tamper-proofing.
+   * Queries the list of servers bound to tamper-proofing.
    * 
    * @param request - ListFileProtectBindMachineRequest
    * @returns ListFileProtectBindMachineResponse
@@ -37459,7 +38547,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of file protection events.
+   * Queries the list of file protection events.
    * 
    * @param request - ListFileProtectClientEventRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -37486,7 +38574,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of file protection events.
+   * Queries the list of file protection events.
    * 
    * @param request - ListFileProtectClientEventRequest
    * @returns ListFileProtectClientEventResponse
@@ -37497,7 +38585,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of file protection rules.
+   * Queries a list of file protection rules.
    * 
    * @param request - ListFileProtectClientRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -37512,6 +38600,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.currentPage)) {
       query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
     }
 
     if (!$dara.isNull(request.pageSize)) {
@@ -37548,7 +38640,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of file protection rules.
+   * Queries a list of file protection rules.
    * 
    * @param request - ListFileProtectClientRuleRequest
    * @returns ListFileProtectClientRuleResponse
@@ -37854,7 +38946,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of honeypots.
+   * Queries the list of honeypots.
    * 
    * @param request - ListHoneypotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -37905,7 +38997,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of honeypots.
+   * Queries the list of honeypots.
    * 
    * @param request - ListHoneypotRequest
    * @returns ListHoneypotResponse
@@ -37916,7 +39008,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about alert events that are generated.
+   * Retrieves information about honeypot alert events.
    * 
    * @param request - ListHoneypotAlarmEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -37943,7 +39035,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about alert events that are generated.
+   * Retrieves information about honeypot alert events.
    * 
    * @param request - ListHoneypotAlarmEventsRequest
    * @returns ListHoneypotAlarmEventsResponse
@@ -38016,7 +39108,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of attack sources that launched attacks on honeypots.
+   * Retrieves the list of attack sources that attacked honeypots.
    * 
    * @param request - ListHoneypotAttackerSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38071,7 +39163,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of attack sources that launched attacks on honeypots.
+   * Retrieves the list of attack sources that attacked honeypots.
    * 
    * @param request - ListHoneypotAttackerSourceRequest
    * @returns ListHoneypotAttackerSourceResponse
@@ -38082,7 +39174,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a honeypot attack event.
+   * Queries the details of a honeypot attack event.
    * 
    * @param request - ListHoneypotEventFlowsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38133,7 +39225,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a honeypot attack event.
+   * Queries the details of a honeypot attack event.
    * 
    * @param request - ListHoneypotEventFlowsRequest
    * @returns ListHoneypotEventFlowsResponse
@@ -38144,7 +39236,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves intrusion events of a honeypot.
+   * Queries the intrusion events of honeypots.
    * 
    * @param request - ListHoneypotEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38171,7 +39263,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves intrusion events of a honeypot.
+   * Queries the intrusion events of honeypots.
    * 
    * @param request - ListHoneypotEventsRequest
    * @returns ListHoneypotEventsResponse
@@ -38182,7 +39274,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about management nodes.
+   * Queries a list of honeypot nodes.
    * 
    * @param request - ListHoneypotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38225,7 +39317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about management nodes.
+   * Queries a list of honeypot nodes.
    * 
    * @param request - ListHoneypotNodeRequest
    * @returns ListHoneypotNodeResponse
@@ -38236,7 +39328,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries honeypot templates.
+   * Queries the list of honeypot templates.
    * 
    * @param request - ListHoneypotPresetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38291,7 +39383,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries honeypot templates.
+   * Queries the list of honeypot templates.
    * 
    * @param request - ListHoneypotPresetRequest
    * @returns ListHoneypotPresetResponse
@@ -38364,7 +39456,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries probe IDs by probe type and node ID.
+   * Queries probe IDs based on the probe type and node ID.
    * 
    * @param request - ListHoneypotProbeUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38403,7 +39495,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries probe IDs by probe type and node ID.
+   * Queries probe IDs based on the probe type and node ID.
    * 
    * @param request - ListHoneypotProbeUuidRequest
    * @returns ListHoneypotProbeUuidResponse
@@ -38752,7 +39844,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries container firewall interception records.
+   * Queries micro-segmentation interception records.
    * 
    * @param request - ListInterceptionHistoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38811,7 +39903,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries container firewall interception records.
+   * Queries micro-segmentation interception records.
    * 
    * @param request - ListInterceptionHistoryRequest
    * @returns ListInterceptionHistoryResponse
@@ -38950,10 +40042,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists K8s access information.
+   * Queries Kubernetes access information.
    * 
    * @remarks
-   * Lists K8s access information.
+   * Queries Kubernetes access information.
    * 
    * @param request - ListK8sAccessInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -38972,6 +40064,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.aliyunYundunGatewayProjectName)) {
       query["AliyunYundunGatewayProjectName"] = request.aliyunYundunGatewayProjectName;
+    }
+
+    if (!$dara.isNull(request.clusterId)) {
+      query["ClusterId"] = request.clusterId;
     }
 
     if (!$dara.isNull(request.lang)) {
@@ -38996,10 +40092,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists K8s access information.
+   * Queries Kubernetes access information.
    * 
    * @remarks
-   * Lists K8s access information.
+   * Queries Kubernetes access information.
    * 
    * @param request - ListK8sAccessInfoRequest
    * @returns ListK8sAccessInfoResponse
@@ -39074,11 +40170,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the regions supported for log delivery in pay-as-you-go mode.
    * 
+   * @param request - ListLogShipperRegionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListLogShipperRegionsResponse
    */
-  async listLogShipperRegionsWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListLogShipperRegionsResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listLogShipperRegionsWithOptions(request: $_model.ListLogShipperRegionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListLogShipperRegionsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListLogShipperRegions",
       version: "2018-12-03",
@@ -39095,11 +40200,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the regions supported for log delivery in pay-as-you-go mode.
+   * 
+   * @param request - ListLogShipperRegionsRequest
    * @returns ListLogShipperRegionsResponse
    */
-  async listLogShipperRegions(): Promise<$_model.ListLogShipperRegionsResponse> {
+  async listLogShipperRegions(request: $_model.ListLogShipperRegionsRequest): Promise<$_model.ListLogShipperRegionsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listLogShipperRegionsWithOptions(runtime);
+    return await this.listLogShipperRegionsWithOptions(request, runtime);
   }
 
   /**
@@ -39447,10 +40554,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a one-click fix or rollback task for cloud platform configuration checks.
+   * Queries the details of a one-click repair or rollback task for cloud platform configuration checks.
    * 
    * @remarks
-   * Only users who have purchased the cloud platform configuration check quota or enabled pay-as-you-go billing for cloud platform configuration checks can call this operation.
+   * Only users who have purchased cloud platform configuration check quotas or enabled the pay-as-you-go billing method for cloud platform configuration checks can call this operation.
    * 
    * @param request - ListOperationCheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -39477,10 +40584,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a one-click fix or rollback task for cloud platform configuration checks.
+   * Queries the details of a one-click repair or rollback task for cloud platform configuration checks.
    * 
    * @remarks
-   * Only users who have purchased the cloud platform configuration check quota or enabled pay-as-you-go billing for cloud platform configuration checks can call this operation.
+   * Only users who have purchased cloud platform configuration check quotas or enabled the pay-as-you-go billing method for cloud platform configuration checks can call this operation.
    * 
    * @param request - ListOperationCheckRequest
    * @returns ListOperationCheckResponse
@@ -39491,7 +40598,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of operation tasks.
+   * Queries the list of operation tasks.
    * 
    * @remarks
    * Currently, only check operation task queries are supported.
@@ -39503,6 +40610,10 @@ export default class Client extends OpenApi {
   async listOperationProcessWithOptions(request: $_model.ListOperationProcessRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListOperationProcessResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.checkId)) {
+      query["CheckId"] = request.checkId;
+    }
+
     if (!$dara.isNull(request.currentPage)) {
       query["CurrentPage"] = request.currentPage;
     }
@@ -39511,8 +40622,24 @@ export default class Client extends OpenApi {
       query["EndTime"] = request.endTime;
     }
 
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.realtime)) {
+      query["Realtime"] = request.realtime;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    if (!$dara.isNull(request.serviceName)) {
+      query["ServiceName"] = request.serviceName;
     }
 
     if (!$dara.isNull(request.startTime)) {
@@ -39553,7 +40680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of operation tasks.
+   * Queries the list of operation tasks.
    * 
    * @remarks
    * Currently, only check operation task queries are supported.
@@ -39567,10 +40694,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the subtask list of an operation task.
+   * Queries the subtasks of an operation task.
    * 
    * @remarks
-   * Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+   * Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
    * 
    * @param request - ListOperationProcessDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -39593,6 +40720,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.startTime)) {
@@ -39625,10 +40756,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the subtask list of an operation task.
+   * Queries the subtasks of an operation task.
    * 
    * @remarks
-   * Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+   * Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
    * 
    * @param request - ListOperationProcessDetailRequest
    * @returns ListOperationProcessDetailResponse
@@ -39639,7 +40770,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Display the list of cloud product configuration check, repair, and rollback tasks
+   * Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListOperationTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -39666,7 +40797,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Display the list of cloud product configuration check, repair, and rollback tasks
+   * Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
    * 
    * @param request - ListOperationTaskRequest
    * @returns ListOperationTaskResponse
@@ -39955,11 +41086,20 @@ export default class Client extends OpenApi {
   /**
    * Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
    * 
+   * @param request - ListPrivateK8sRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListPrivateK8sResponse
    */
-  async listPrivateK8sWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListPrivateK8sResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listPrivateK8sWithOptions(request: $_model.ListPrivateK8sRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListPrivateK8sResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListPrivateK8s",
       version: "2018-12-03",
@@ -39976,11 +41116,13 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
+   * 
+   * @param request - ListPrivateK8sRequest
    * @returns ListPrivateK8sResponse
    */
-  async listPrivateK8s(): Promise<$_model.ListPrivateK8sResponse> {
+  async listPrivateK8s(request: $_model.ListPrivateK8sRequest): Promise<$_model.ListPrivateK8sResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listPrivateK8sWithOptions(runtime);
+    return await this.listPrivateK8sWithOptions(request, runtime);
   }
 
   /**
@@ -40068,7 +41210,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the custom upgrade and release batches of the current user.
+   * Queries the custom upgrade release batches of the current user.
    * 
    * @param request - ListPublishBatchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -40111,7 +41253,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the custom upgrade and release batches of the current user.
+   * Queries the custom upgrade release batches of the current user.
    * 
    * @param request - ListPublishBatchRequest
    * @returns ListPublishBatchResponse
@@ -40122,17 +41264,26 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+   * Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
    * 
    * @remarks
-   * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-   * Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+   * Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+   * Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
    * 
+   * @param request - ListRdDefaultSyncListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListRdDefaultSyncListResponse
    */
-  async listRdDefaultSyncListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListRdDefaultSyncListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listRdDefaultSyncListWithOptions(request: $_model.ListRdDefaultSyncListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListRdDefaultSyncListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListRdDefaultSyncList",
       version: "2018-12-03",
@@ -40148,16 +41299,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+   * Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
    * 
    * @remarks
-   * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-   * Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+   * Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+   * Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+   * 
+   * @param request - ListRdDefaultSyncListRequest
    * @returns ListRdDefaultSyncListResponse
    */
-  async listRdDefaultSyncList(): Promise<$_model.ListRdDefaultSyncListResponse> {
+  async listRdDefaultSyncList(request: $_model.ListRdDefaultSyncListRequest): Promise<$_model.ListRdDefaultSyncListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listRdDefaultSyncListWithOptions(runtime);
+    return await this.listRdDefaultSyncListWithOptions(request, runtime);
   }
 
   /**
@@ -40257,7 +41410,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the cloud service asset types supported by attack path analysis.
+   * Queries the cloud service asset types supported by attack paths.
    * 
    * @param request - ListSupportAttackPathAssetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -40300,7 +41453,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the cloud service asset types supported by attack path analysis.
+   * Queries the cloud service asset types supported by attack paths.
    * 
    * @param request - ListSupportAttackPathAssetRequest
    * @returns ListSupportAttackPathAssetResponse
@@ -40311,13 +41464,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the supported file type suffixes.
+   * Queries the supported file name extensions.
    * 
+   * @param request - ListSupportObjectSuffixRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListSupportObjectSuffixResponse
    */
-  async listSupportObjectSuffixWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListSupportObjectSuffixResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listSupportObjectSuffixWithOptions(request: $_model.ListSupportObjectSuffixRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListSupportObjectSuffixResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListSupportObjectSuffix",
       version: "2018-12-03",
@@ -40333,12 +41495,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the supported file type suffixes.
+   * Queries the supported file name extensions.
+   * 
+   * @param request - ListSupportObjectSuffixRequest
    * @returns ListSupportObjectSuffixResponse
    */
-  async listSupportObjectSuffix(): Promise<$_model.ListSupportObjectSuffixResponse> {
+  async listSupportObjectSuffix(request: $_model.ListSupportObjectSuffixRequest): Promise<$_model.ListSupportObjectSuffixResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listSupportObjectSuffixWithOptions(runtime);
+    return await this.listSupportObjectSuffixWithOptions(request, runtime);
   }
 
   /**
@@ -40382,11 +41546,20 @@ export default class Client extends OpenApi {
   /**
    * Queries the system rule types.
    * 
+   * @param request - ListSystemClientRuleTypesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListSystemClientRuleTypesResponse
    */
-  async listSystemClientRuleTypesWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.ListSystemClientRuleTypesResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async listSystemClientRuleTypesWithOptions(request: $_model.ListSystemClientRuleTypesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListSystemClientRuleTypesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "ListSystemClientRuleTypes",
       version: "2018-12-03",
@@ -40403,11 +41576,13 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the system rule types.
+   * 
+   * @param request - ListSystemClientRuleTypesRequest
    * @returns ListSystemClientRuleTypesResponse
    */
-  async listSystemClientRuleTypes(): Promise<$_model.ListSystemClientRuleTypesResponse> {
+  async listSystemClientRuleTypes(request: $_model.ListSystemClientRuleTypesRequest): Promise<$_model.ListSystemClientRuleTypesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.listSystemClientRuleTypesWithOptions(runtime);
+    return await this.listSystemClientRuleTypesWithOptions(request, runtime);
   }
 
   /**
@@ -40619,7 +41794,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List Database Backup Records
+   * Queries the list of database backup records.
    * 
    * @param request - ListUniBackupRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -40666,7 +41841,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * List Database Backup Records
+   * Queries the list of database backup records.
    * 
    * @param request - ListUniBackupRecordRequest
    * @returns ListUniBackupRecordResponse
@@ -40747,7 +41922,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of intelligent behavior analytics alerting events.
+   * Queries the intelligent behavior analytics alerting list.
    * 
    * @param request - ListUnknownThreatDetectEventRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -40814,7 +41989,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of intelligent behavior analytics alerting events.
+   * Queries the intelligent behavior analytics alerting list.
    * 
    * @param request - ListUnknownThreatDetectEventRequest
    * @returns ListUnknownThreatDetectEventResponse
@@ -40825,7 +42000,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of machines for intelligent behavior analytics.
+   * Queries the list of servers for intelligent behavior analytics.
    * 
    * @param request - ListUnknownThreatDetectMachineRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -40888,7 +42063,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of machines for intelligent behavior analytics.
+   * Queries the list of servers for intelligent behavior analytics.
    * 
    * @param request - ListUnknownThreatDetectMachineRequest
    * @returns ListUnknownThreatDetectMachineResponse
@@ -41509,6 +42684,9 @@ export default class Client extends OpenApi {
   /**
    * Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
    * 
+   * @remarks
+   * 调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。
+   * 
    * @param request - MarkMonitorAccountsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns MarkMonitorAccountsResponse
@@ -41539,6 +42717,9 @@ export default class Client extends OpenApi {
 
   /**
    * Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
+   * 
+   * @remarks
+   * 调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。
    * 
    * @param request - MarkMonitorAccountsRequest
    * @returns MarkMonitorAccountsResponse
@@ -42183,7 +43364,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the rule settings of Cloud Security Posture Management (CSPM).
+   * Modifies the rule settings of Cloud Security Posture Management.
    * 
    * @param request - ModifyCheckRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -42200,8 +43381,24 @@ export default class Client extends OpenApi {
       query["DeleteInstanceList"] = request.deleteInstanceList;
     }
 
+    if (!$dara.isNull(request.effectEndTime)) {
+      query["EffectEndTime"] = request.effectEndTime;
+    }
+
+    if (!$dara.isNull(request.effectStartTime)) {
+      query["EffectStartTime"] = request.effectStartTime;
+    }
+
+    if (!$dara.isNull(request.effectType)) {
+      query["EffectType"] = request.effectType;
+    }
+
     if (!$dara.isNull(request.remark)) {
       query["Remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.ruleId)) {
@@ -42234,7 +43431,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the rule settings of Cloud Security Posture Management (CSPM).
+   * Modifies the rule settings of Cloud Security Posture Management.
    * 
    * @param request - ModifyCheckRuleRequest
    * @returns ModifyCheckRuleResponse
@@ -42305,7 +43502,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the resource configurations of the Security Center agent.
+   * Modifies the resource configuration of the client.
    * 
    * @param request - ModifyClientConfSetupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -42314,6 +43511,10 @@ export default class Client extends OpenApi {
   async modifyClientConfSetupWithOptions(request: $_model.ModifyClientConfSetupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyClientConfSetupResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.strategyConfig)) {
       query["StrategyConfig"] = request.strategyConfig;
     }
@@ -42344,7 +43545,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the resource configurations of the Security Center agent.
+   * Modifies the resource configuration of the client.
    * 
    * @param request - ModifyClientConfSetupRequest
    * @returns ModifyClientConfSetupResponse
@@ -42355,7 +43556,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a client configuration policy.
+   * Modifies the client configuration policy.
    * 
    * @param request - ModifyClientConfStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -42364,6 +43565,10 @@ export default class Client extends OpenApi {
   async modifyClientConfStrategyWithOptions(request: $_model.ModifyClientConfStrategyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyClientConfStrategyResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.tag)) {
       query["Tag"] = request.tag;
     }
@@ -42402,7 +43607,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a client configuration policy.
+   * Modifies the client configuration policy.
    * 
    * @param request - ModifyClientConfStrategyRequest
    * @returns ModifyClientConfStrategyResponse
@@ -42428,6 +43633,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.cmdline)) {
       query["Cmdline"] = request.cmdline;
+    }
+
+    if (!$dara.isNull(request.direction)) {
+      query["Direction"] = request.direction;
     }
 
     if (!$dara.isNull(request.domain)) {
@@ -42582,6 +43791,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.vendorAuthAlias)) {
       query["VendorAuthAlias"] = request.vendorAuthAlias;
+    }
+
+    if (!$dara.isNull(request.vendorUserName)) {
+      query["VendorUserName"] = request.vendorUserName;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -42757,6 +43970,9 @@ export default class Client extends OpenApi {
   /**
    * Modifies a rule for non-image program defense.
    * 
+   * @remarks
+   * 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
+   * 
    * @param tmpReq - ModifyContainerDefenseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyContainerDefenseRuleResponse
@@ -42821,6 +44037,9 @@ export default class Client extends OpenApi {
 
   /**
    * Modifies a rule for non-image program defense.
+   * 
+   * @remarks
+   * 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
    * 
    * @param request - ModifyContainerDefenseRuleRequest
    * @returns ModifyContainerDefenseRuleResponse
@@ -43567,7 +44786,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the configuration of an image registry.
+   * Modifies the transfer time configuration of an image registry.
    * 
    * @param request - ModifyImageRegistryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -43624,7 +44843,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the configuration of an image registry.
+   * Modifies the transfer time configuration of an image registry.
    * 
    * @param request - ModifyImageRegistryRequest
    * @returns ModifyImageRegistryResponse
@@ -44169,7 +45388,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+   * Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
    * 
    * @param request - ModifyOperateVulRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -44228,7 +45447,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+   * Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
    * 
    * @param request - ModifyOperateVulRequest
    * @returns ModifyOperateVulResponse
@@ -44268,6 +45487,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.edrModuleSwitchShrink)) {
       query["EdrModuleSwitch"] = request.edrModuleSwitchShrink;
+    }
+
+    if (!$dara.isNull(request.freeTrial)) {
+      query["FreeTrial"] = request.freeTrial;
     }
 
     if (!$dara.isNull(request.postPaidHostAutoBind)) {
@@ -44322,7 +45545,7 @@ export default class Client extends OpenApi {
    * Adds a process to or removes a process from the application whitelist.
    * 
    * @remarks
-   * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
    * 
    * @param request - ModifyProcessWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -44372,7 +45595,7 @@ export default class Client extends OpenApi {
    * Adds a process to or removes a process from the application whitelist.
    * 
    * @remarks
-   * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
    * 
    * @param request - ModifyProcessWhiteListRequest
    * @returns ModifyProcessWhiteListResponse
@@ -44920,7 +46143,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the quick scan feature on the Vulnerability Management page in the console.
+   * Enables the one-click scan feature on the Vulnerability Management page in the console.
    * 
    * @param request - ModifyStartVulScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -44967,7 +46190,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the quick scan feature on the Vulnerability Management page in the console.
+   * Enables the one-click scan feature on the Vulnerability Management page in the console.
    * 
    * @param request - ModifyStartVulScanRequest
    * @returns ModifyStartVulScanResponse
@@ -45256,7 +46479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables a honeypot.
+   * Suspends or starts a cloud honeypot instance.
    * 
    * @deprecated OpenAPI ModifyVpcHoneyPot is deprecated
    * 
@@ -45293,7 +46516,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables a honeypot.
+   * Suspends or starts a cloud honeypot instance.
    * 
    * @deprecated OpenAPI ModifyVpcHoneyPot is deprecated
    * 
@@ -45461,7 +46684,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the servers that are added to a vulnerability whitelist.
+   * Modifies the list of servers in the vulnerability whitelist.
    * 
    * @param request - ModifyVulWhitelistTargetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -45504,7 +46727,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the servers that are added to a vulnerability whitelist.
+   * Modifies the list of servers in the vulnerability whitelist.
    * 
    * @param request - ModifyVulWhitelistTargetRequest
    * @returns ModifyVulWhitelistTargetResponse
@@ -45663,6 +46886,9 @@ export default class Client extends OpenApi {
   /**
    * Sets the status of a tamper-proofing process.
    * 
+   * @remarks
+   * 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
+   * 
    * @param request - ModifyWebLockProcessStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyWebLockProcessStatusResponse
@@ -45709,6 +46935,9 @@ export default class Client extends OpenApi {
 
   /**
    * Sets the status of a tamper-proofing process.
+   * 
+   * @remarks
+   * 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
    * 
    * @param request - ModifyWebLockProcessStatusRequest
    * @returns ModifyWebLockProcessStatusResponse
@@ -46269,6 +47498,9 @@ export default class Client extends OpenApi {
   /**
    * Adds or deletes container applications for tamper proofing.
    * 
+   * @remarks
+   * 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
+   * 
    * @param request - OperateApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns OperateApplicationResponse
@@ -46303,6 +47535,9 @@ export default class Client extends OpenApi {
 
   /**
    * Adds or deletes container applications for tamper proofing.
+   * 
+   * @remarks
+   * 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
    * 
    * @param request - OperateApplicationRequest
    * @returns OperateApplicationResponse
@@ -46375,7 +47610,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the global switch based on the specified type.
+   * Sets a global switch based on the type.
    * 
    * @param request - OperateCommonOverallConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -46398,6 +47633,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.noTargetAsOn)) {
       query["NoTargetAsOn"] = request.noTargetAsOn;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -46426,7 +47665,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the global switch based on the specified type.
+   * Sets a global switch based on the type.
    * 
    * @param request - OperateCommonOverallConfigRequest
    * @returns OperateCommonOverallConfigResponse
@@ -46437,7 +47676,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the general switch for a feature module by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
+   * Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
    * 
    * @param request - OperateCommonTargetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -46452,6 +47691,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.fieldValue)) {
       query["FieldValue"] = request.fieldValue;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -46488,7 +47731,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the general switch for a feature module by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
+   * Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
    * 
    * @param request - OperateCommonTargetConfigRequest
    * @returns OperateCommonTargetConfigResponse
@@ -46607,7 +47850,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the global configuration for abnormal events.
+   * Configures the global settings for anomaly events.
    * 
    * @param request - OperateSuspiciousOverallConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -46626,6 +47869,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.noTargetAsOn)) {
       query["NoTargetAsOn"] = request.noTargetAsOn;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -46654,7 +47901,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the global configuration for abnormal events.
+   * Configures the global settings for anomaly events.
    * 
    * @param request - OperateSuspiciousOverallConfigRequest
    * @returns OperateSuspiciousOverallConfigResponse
@@ -46665,7 +47912,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the scope on which proactive defense takes effect.
+   * Manages the defense scope of proactive defense.
    * 
    * @param request - OperateSuspiciousTargetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -46676,6 +47923,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -46712,7 +47963,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the scope on which proactive defense takes effect.
+   * Manages the defense scope of proactive defense.
    * 
    * @param request - OperateSuspiciousTargetConfigRequest
    * @returns OperateSuspiciousTargetConfigResponse
@@ -46769,7 +48020,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the unknown threat detection settings for specified servers.
+   * Modifies the machine settings for intelligent behavior analytics.
    * 
    * @param request - OperateUnknownThreatDetectMachineRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -46808,7 +48059,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the unknown threat detection settings for specified servers.
+   * Modifies the machine settings for intelligent behavior analytics.
    * 
    * @param request - OperateUnknownThreatDetectMachineRequest
    * @returns OperateUnknownThreatDetectMachineResponse
@@ -47301,10 +48552,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an image scan task that is not limited by a single primary task.
+   * Creates an image scan task independently of a single main task.
    * 
    * @remarks
-   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
    * 
    * @param request - PublicCreateImageScanTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -47367,10 +48618,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an image scan task that is not limited by a single primary task.
+   * Creates an image scan task independently of a single main task.
    * 
    * @remarks
-   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+   * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
    * 
    * @param request - PublicCreateImageScanTaskRequest
    * @returns PublicCreateImageScanTaskResponse
@@ -47463,7 +48714,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds images to Security Center and creates an image scan task to scan the images.
+   * Imports an image to the asset center and creates a scan task for the image.
    * 
    * @param request - PublicSyncAndCreateImageScanTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -47498,7 +48749,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds images to Security Center and creates an image scan task to scan the images.
+   * Imports an image to the asset center and creates a scan task for the image.
    * 
    * @param request - PublicSyncAndCreateImageScanTaskRequest
    * @returns PublicSyncAndCreateImageScanTaskResponse
@@ -47739,13 +48990,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+   * Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
    * 
+   * @param request - QueryGuidTaskListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns QueryGuidTaskListResponse
    */
-  async queryGuidTaskListWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.QueryGuidTaskListResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async queryGuidTaskListWithOptions(request: $_model.QueryGuidTaskListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryGuidTaskListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "QueryGuidTaskList",
       version: "2018-12-03",
@@ -47761,12 +49021,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+   * Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
+   * 
+   * @param request - QueryGuidTaskListRequest
    * @returns QueryGuidTaskListResponse
    */
-  async queryGuidTaskList(): Promise<$_model.QueryGuidTaskListResponse> {
+  async queryGuidTaskList(request: $_model.QueryGuidTaskListRequest): Promise<$_model.QueryGuidTaskListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.queryGuidTaskListWithOptions(runtime);
+    return await this.queryGuidTaskListWithOptions(request, runtime);
   }
 
   /**
@@ -47963,6 +49225,14 @@ export default class Client extends OpenApi {
       query["AssetType"] = request.assetType;
     }
 
+    if (!$dara.isNull(request.authIds)) {
+      query["AuthIds"] = request.authIds;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.cloudAssetSubType)) {
       query["CloudAssetSubType"] = request.cloudAssetSubType;
     }
@@ -47971,8 +49241,16 @@ export default class Client extends OpenApi {
       query["CloudAssetType"] = request.cloudAssetType;
     }
 
+    if (!$dara.isNull(request.clusterIds)) {
+      query["ClusterIds"] = request.clusterIds;
+    }
+
     if (!$dara.isNull(request.resourceDirectoryAccountId)) {
       query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    if (!$dara.isNull(request.scopeIds)) {
+      query["ScopeIds"] = request.scopeIds;
     }
 
     if (!$dara.isNull(request.vendor)) {
@@ -48008,7 +49286,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Refreshes container asset data in the asset center.
+   * Refreshes the container asset data in the asset center.
    * 
    * @param request - RefreshContainerAssetsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -48039,7 +49317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Refreshes container asset data in the asset center.
+   * Refreshes the container asset data in the asset center.
    * 
    * @param request - RefreshContainerAssetsRequest
    * @returns RefreshContainerAssetsResponse
@@ -48180,7 +49458,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the whitelist status at the instance dimension.
+   * Removes the instance-level whitelist status.
    * 
    * @param request - RemoveCheckInstanceResultWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -48195,6 +49473,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.instanceIds)) {
       query["InstanceIds"] = request.instanceIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -48215,7 +49497,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the whitelist status at the instance dimension.
+   * Removes the instance-level whitelist status.
    * 
    * @param request - RemoveCheckInstanceResultWhiteListRequest
    * @returns RemoveCheckInstanceResultWhiteListResponse
@@ -48226,7 +49508,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the check items of the configuration assessment feature from the whitelist.
+   * Removes a check item from the whitelist for cloud platform configuration checks.
    * 
    * @param request - RemoveCheckResultWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -48245,6 +49527,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.instanceIds)) {
       query["InstanceIds"] = request.instanceIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.ruleId)) {
@@ -48273,7 +49559,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the check items of the configuration assessment feature from the whitelist.
+   * Removes a check item from the whitelist for cloud platform configuration checks.
    * 
    * @param request - RemoveCheckResultWhiteListRequest
    * @returns RemoveCheckResultWhiteListResponse
@@ -48332,6 +49618,9 @@ export default class Client extends OpenApi {
   /**
    * Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
    * 
+   * @remarks
+   * 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
+   * 
    * @param request - ResetLogShipperRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ResetLogShipperResponse
@@ -48370,6 +49659,9 @@ export default class Client extends OpenApi {
 
   /**
    * Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
+   * 
+   * @remarks
+   * 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
    * 
    * @param request - ResetLogShipperRequest
    * @returns ResetLogShipperResponse
@@ -48858,7 +50150,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages the servers to which an application whitelist policy is applied.
+   * Modifies the servers configured in an application whitelist policy.
    * 
    * @param request - SaveWhiteListStrategyAssetsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -48905,7 +50197,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages the servers to which an application whitelist policy is applied.
+   * Modifies the servers configured in an application whitelist policy.
    * 
    * @param request - SaveWhiteListStrategyAssetsRequest
    * @returns SaveWhiteListStrategyAssetsResponse
@@ -49260,7 +50552,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the region list for asset refresh and synchronization.
+   * Sets the list of regions for asset refresh synchronization.
    * 
    * @param request - SetSyncRefreshRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49275,6 +50567,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.regionIds)) {
       query["RegionIds"] = request.regionIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.vendor)) {
@@ -49299,7 +50595,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the region list for asset refresh and synchronization.
+   * Sets the list of regions for asset refresh synchronization.
    * 
    * @param request - SetSyncRefreshRegionRequest
    * @returns SetSyncRefreshRegionResponse
@@ -49381,11 +50677,20 @@ export default class Client extends OpenApi {
   /**
    * Starts a database scan task.
    * 
+   * @param request - StartDiscoverDatabaseTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns StartDiscoverDatabaseTaskResponse
    */
-  async startDiscoverDatabaseTaskWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.StartDiscoverDatabaseTaskResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async startDiscoverDatabaseTaskWithOptions(request: $_model.StartDiscoverDatabaseTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StartDiscoverDatabaseTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "StartDiscoverDatabaseTask",
       version: "2018-12-03",
@@ -49402,15 +50707,17 @@ export default class Client extends OpenApi {
 
   /**
    * Starts a database scan task.
+   * 
+   * @param request - StartDiscoverDatabaseTaskRequest
    * @returns StartDiscoverDatabaseTaskResponse
    */
-  async startDiscoverDatabaseTask(): Promise<$_model.StartDiscoverDatabaseTaskResponse> {
+  async startDiscoverDatabaseTask(request: $_model.StartDiscoverDatabaseTaskRequest): Promise<$_model.StartDiscoverDatabaseTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.startDiscoverDatabaseTaskWithOptions(runtime);
+    return await this.startDiscoverDatabaseTaskWithOptions(request, runtime);
   }
 
   /**
-   * Starts a honeypot.
+   * Enables a honeypot.
    * 
    * @param request - StartHoneypotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49445,7 +50752,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts a honeypot.
+   * Enables a honeypot.
    * 
    * @param request - StartHoneypotRequest
    * @returns StartHoneypotResponse
@@ -49458,11 +50765,23 @@ export default class Client extends OpenApi {
   /**
    * Starts an IDC scan task.
    * 
+   * @remarks
+   * 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+   * 
+   * @param request - StartIdcProbeScanRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns StartIdcProbeScanResponse
    */
-  async startIdcProbeScanWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.StartIdcProbeScanResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async startIdcProbeScanWithOptions(request: $_model.StartIdcProbeScanRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StartIdcProbeScanResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "StartIdcProbeScan",
       version: "2018-12-03",
@@ -49479,11 +50798,16 @@ export default class Client extends OpenApi {
 
   /**
    * Starts an IDC scan task.
+   * 
+   * @remarks
+   * 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+   * 
+   * @param request - StartIdcProbeScanRequest
    * @returns StartIdcProbeScanResponse
    */
-  async startIdcProbeScan(): Promise<$_model.StartIdcProbeScanResponse> {
+  async startIdcProbeScan(request: $_model.StartIdcProbeScanRequest): Promise<$_model.StartIdcProbeScanResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.startIdcProbeScanWithOptions(runtime);
+    return await this.startIdcProbeScanWithOptions(request, runtime);
   }
 
   /**
@@ -49582,7 +50906,7 @@ export default class Client extends OpenApi {
    * Stops a honeypot.
    * 
    * @remarks
-   * Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+   * Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
    * 
    * @param request - StopHoneypotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49620,7 +50944,7 @@ export default class Client extends OpenApi {
    * Stops a honeypot.
    * 
    * @remarks
-   * Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+   * Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
    * 
    * @param request - StopHoneypotRequest
    * @returns StopHoneypotResponse
@@ -49633,6 +50957,9 @@ export default class Client extends OpenApi {
   /**
    * Submits a cloud service configuration check.
    * 
+   * @remarks
+   * Commits a cloud service configuration check task. When ScanRange is set to POLICY, you can specify ConfigId to trigger a scan based on a specific check policy: If this parameter is not specified or is set to default, the scan is triggered based on the system default policy. If the system default policy does not exist in the account, NoDefaultStrategy is returned and no policy records are added. If another value is specified, the scan is triggered based on the check items of the specified policy. If the policy does not exist or does not belong to the current account, IllegalParam (paramName=configId) is returned. If the hit policy does not have scheduled scanning enabled (EnableAutoCheck=false), requests from timed scheduling (SCHEDULE) return StrategyAutoCheckDisabled, while requests manually triggered from the console (CONSOLE) are processed normally. When ScanRange is set to FULL or FREE, the behavior is independent of ConfigId and remains unchanged. Note: The scan results in the current phase do not include the policy dimension. The check results and task lists are not categorized by policy. ThrottlingTimeSecond indicates that throttling is triggered, and you must retry after the specified number of seconds.
+   * 
    * @param request - SubmitCheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SubmitCheckResponse
@@ -49640,6 +50967,10 @@ export default class Client extends OpenApi {
   async submitCheckWithOptions(request: $_model.SubmitCheckRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitCheckResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.configId)) {
+      query["ConfigId"] = request.configId;
+    }
+
     if (!$dara.isNull(request.resourceDirectoryAccountId)) {
       query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
@@ -49671,6 +51002,9 @@ export default class Client extends OpenApi {
 
   /**
    * Submits a cloud service configuration check.
+   * 
+   * @remarks
+   * Commits a cloud service configuration check task. When ScanRange is set to POLICY, you can specify ConfigId to trigger a scan based on a specific check policy: If this parameter is not specified or is set to default, the scan is triggered based on the system default policy. If the system default policy does not exist in the account, NoDefaultStrategy is returned and no policy records are added. If another value is specified, the scan is triggered based on the check items of the specified policy. If the policy does not exist or does not belong to the current account, IllegalParam (paramName=configId) is returned. If the hit policy does not have scheduled scanning enabled (EnableAutoCheck=false), requests from timed scheduling (SCHEDULE) return StrategyAutoCheckDisabled, while requests manually triggered from the console (CONSOLE) are processed normally. When ScanRange is set to FULL or FREE, the behavior is independent of ConfigId and remains unchanged. Note: The scan results in the current phase do not include the policy dimension. The check results and task lists are not categorized by policy. ThrottlingTimeSecond indicates that throttling is triggered, and you must retry after the specified number of seconds.
    * 
    * @param request - SubmitCheckRequest
    * @returns SubmitCheckResponse
@@ -49710,6 +51044,10 @@ export default class Client extends OpenApi {
       query["RepairTempParam"] = request.repairTempParam;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -49745,11 +51083,20 @@ export default class Client extends OpenApi {
   /**
    * Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
    * 
+   * @param request - SubmitTenantCheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SubmitTenantCheckResponse
    */
-  async submitTenantCheckWithOptions(runtime: $dara.RuntimeOptions): Promise<$_model.SubmitTenantCheckResponse> {
-    let req = new $OpenApiUtil.OpenApiRequest({ });
+  async submitTenantCheckWithOptions(request: $_model.SubmitTenantCheckRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitTenantCheckResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
     let params = new $OpenApiUtil.Params({
       action: "SubmitTenantCheck",
       version: "2018-12-03",
@@ -49766,11 +51113,13 @@ export default class Client extends OpenApi {
 
   /**
    * Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
+   * 
+   * @param request - SubmitTenantCheckRequest
    * @returns SubmitTenantCheckResponse
    */
-  async submitTenantCheck(): Promise<$_model.SubmitTenantCheckResponse> {
+  async submitTenantCheck(request: $_model.SubmitTenantCheckRequest): Promise<$_model.SubmitTenantCheckResponse> {
     let runtime = new $dara.RuntimeOptions({ });
-    return await this.submitTenantCheckWithOptions(runtime);
+    return await this.submitTenantCheckWithOptions(request, runtime);
   }
 
   /**
@@ -49853,6 +51202,9 @@ export default class Client extends OpenApi {
   /**
    * Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
    * 
+   * @remarks
+   * 需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。
+   * 
    * @param request - UnMarkMonitorAccountsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UnMarkMonitorAccountsResponse
@@ -49883,6 +51235,9 @@ export default class Client extends OpenApi {
 
   /**
    * Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
+   * 
+   * @remarks
+   * 需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。
    * 
    * @param request - UnMarkMonitorAccountsRequest
    * @returns UnMarkMonitorAccountsResponse
@@ -49949,7 +51304,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls the anti-ransomware agent.
+   * Uninstalls the anti-ransomware client.
    * 
    * @param request - UninstallBackupClientRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49988,7 +51343,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls the anti-ransomware agent.
+   * Uninstalls the anti-ransomware client.
    * 
    * @param request - UninstallBackupClientRequest
    * @returns UninstallBackupClientResponse
@@ -50097,7 +51452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the sensitive asset configuration for attack path analysis.
+   * Updates the sensitive asset configuration for attack paths.
    * 
    * @param request - UpdateAttackPathSensitiveAssetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50132,7 +51487,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the sensitive asset configuration for attack path analysis.
+   * Updates the sensitive asset configuration for attack paths.
    * 
    * @param request - UpdateAttackPathSensitiveAssetConfigRequest
    * @returns UpdateAttackPathSensitiveAssetConfigResponse
@@ -50275,7 +51630,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Updates a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param tmpReq - UpdateCheckItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50330,6 +51685,10 @@ export default class Client extends OpenApi {
       query["Remark"] = request.remark;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.riskLevel)) {
       query["RiskLevel"] = request.riskLevel;
     }
@@ -50368,7 +51727,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+   * Updates a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param request - UpdateCheckItemRequest
    * @returns UpdateCheckItemResponse
@@ -50379,7 +51738,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Update Custom Policy
+   * Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param request - UpdateCheckPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50404,6 +51763,10 @@ export default class Client extends OpenApi {
       query["PolicyType"] = request.policyType;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -50426,7 +51789,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Update Custom Policy
+   * Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
    * 
    * @param request - UpdateCheckPolicyRequest
    * @returns UpdateCheckPolicyResponse
@@ -50495,7 +51858,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the alert settings for servers.
+   * Modifies the alert settings for a server.
    * 
    * @param request - UpdateClientAlertModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50506,6 +51869,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.mode)) {
       query["Mode"] = request.mode;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.uuids)) {
@@ -50530,7 +51897,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the alert settings for servers.
+   * Modifies the alert settings for a server.
    * 
    * @param request - UpdateClientAlertModeRequest
    * @returns UpdateClientAlertModeResponse
@@ -50541,7 +51908,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the settings of common switches.
+   * Modifies the general switch configuration.
    * 
    * @param request - UpdateCommonSwitchConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50550,6 +51917,10 @@ export default class Client extends OpenApi {
   async updateCommonSwitchConfigWithOptions(request: $_model.UpdateCommonSwitchConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCommonSwitchConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.targetDefault)) {
       query["TargetDefault"] = request.targetDefault;
     }
@@ -50576,7 +51947,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the settings of common switches.
+   * Modifies the general switch configuration.
    * 
    * @param request - UpdateCommonSwitchConfigRequest
    * @returns UpdateCommonSwitchConfigResponse
@@ -50637,7 +52008,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of file tamper-proofing events.
+   * Updates the status of a file protection event.
    * 
    * @param request - UpdateFileProtectClientEventRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50736,7 +52107,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of file tamper-proofing events.
+   * Updates the status of a file protection event.
    * 
    * @param request - UpdateFileProtectClientEventRequest
    * @returns UpdateFileProtectClientEventResponse
@@ -50825,7 +52196,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of file tamper-proofing rules.
+   * Updates the status of file protection rules.
    * 
    * @param request - UpdateFileProtectClientRuleStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -50840,6 +52211,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.excludeIdList)) {
       query["ExcludeIdList"] = request.excludeIdList;
+    }
+
+    if (!$dara.isNull(request.fileName)) {
+      query["FileName"] = request.fileName;
     }
 
     if (!$dara.isNull(request.idList)) {
@@ -50884,7 +52259,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of file tamper-proofing rules.
+   * Updates the status of file protection rules.
    * 
    * @param request - UpdateFileProtectClientRuleStatusRequest
    * @returns UpdateFileProtectClientRuleStatusResponse
@@ -51162,6 +52537,10 @@ export default class Client extends OpenApi {
       query["Limit"] = request.limit;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -51245,7 +52624,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified honeypot management node.
+   * Updates the specified honeypot management node.
    * 
    * @param request - UpdateHoneypotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -51288,7 +52667,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a specified honeypot management node.
+   * Updates the specified honeypot management node.
    * 
    * @param request - UpdateHoneypotNodeRequest
    * @returns UpdateHoneypotNodeResponse
@@ -51357,7 +52736,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the properties of a specified probe.
+   * Updates the attributes of a specified probe.
+   * 
+   * @remarks
+   * 目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。
    * 
    * @param request - UpdateHoneypotProbeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -51408,7 +52790,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the properties of a specified probe.
+   * Updates the attributes of a specified probe.
+   * 
+   * @remarks
+   * 目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。
    * 
    * @param request - UpdateHoneypotProbeRequest
    * @returns UpdateHoneypotProbeResponse
@@ -51419,7 +52804,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a probe service.
+   * Modifies a honeypot probe service.
    * 
    * @param request - UpdateHoneypotProbeBindRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -51494,7 +52879,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a probe service.
+   * Modifies a honeypot probe service.
    * 
    * @param request - UpdateHoneypotProbeBindRequest
    * @returns UpdateHoneypotProbeBindResponse
@@ -52091,6 +53476,9 @@ export default class Client extends OpenApi {
   /**
    * Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
    * 
+   * @remarks
+   * 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
+   * 
    * @param request - UpdatePostPaidBindRelRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdatePostPaidBindRelResponse
@@ -52145,6 +53533,9 @@ export default class Client extends OpenApi {
 
   /**
    * Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
+   * 
+   * @remarks
+   * 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
    * 
    * @param request - UpdatePostPaidBindRelRequest
    * @returns UpdatePostPaidBindRelResponse
@@ -52405,7 +53796,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the strict mode configuration, including whether to enable alerting in strict mode. This is a full-update operation.
+   * Modifies the strict mode configuration to specify whether alerts are enabled in strict mode. This API operation performs a full update.
    * 
    * @param request - UpdateStrictEventNameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52426,6 +53817,10 @@ export default class Client extends OpenApi {
       query["Operator"] = request.operator;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -52444,7 +53839,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the strict mode configuration, including whether to enable alerting in strict mode. This is a full-update operation.
+   * Modifies the strict mode configuration to specify whether alerts are enabled in strict mode. This API operation performs a full update.
    * 
    * @param request - UpdateStrictEventNameRequest
    * @returns UpdateStrictEventNameResponse
@@ -52456,6 +53851,9 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the machines included in a batch.
+   * 
+   * @remarks
+   * 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
    * 
    * @param request - UpdateTargetListByBatchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52492,6 +53890,9 @@ export default class Client extends OpenApi {
   /**
    * Updates the machines included in a batch.
    * 
+   * @remarks
+   * 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
+   * 
    * @param request - UpdateTargetListByBatchRequest
    * @returns UpdateTargetListByBatchResponse
    */
@@ -52501,7 +53902,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the remark for a specified unknown threat detection process.
+   * Updates the process details of intelligent behavior analytics.
+   * 
+   * @remarks
+   * 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
    * 
    * @param request - UpdateUnknownThreatDetectProcessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52536,7 +53940,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the remark for a specified unknown threat detection process.
+   * Updates the process details of intelligent behavior analytics.
+   * 
+   * @remarks
+   * 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
    * 
    * @param request - UpdateUnknownThreatDetectProcessRequest
    * @returns UpdateUnknownThreatDetectProcessResponse
@@ -52547,7 +53954,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an intelligent behavior analytics policy.
+   * Updates the intelligent behavior analytics policy.
    * 
    * @param request - UpdateUnknownThreatDetectStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52594,7 +54001,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an intelligent behavior analytics policy.
+   * Updates the intelligent behavior analytics policy.
    * 
    * @param request - UpdateUnknownThreatDetectStrategyRequest
    * @returns UpdateUnknownThreatDetectStrategyResponse
@@ -52654,7 +54061,7 @@ export default class Client extends OpenApi {
    * Modifies the status of an application whitelist policy.
    * 
    * @remarks
-   * Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
    * 
    * @param request - UpdateWhiteListStrategyStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52700,7 +54107,7 @@ export default class Client extends OpenApi {
    * Modifies the status of an application whitelist policy.
    * 
    * @remarks
-   * Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+   * The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
    * 
    * @param request - UpdateWhiteListStrategyStatusRequest
    * @returns UpdateWhiteListStrategyStatusResponse
@@ -52776,10 +54183,10 @@ export default class Client extends OpenApi {
    * Upgrades the version of a specified honeypot management node.
    * 
    * @remarks
-   * Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
-   * 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+   * Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+   * 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
    * 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
-   * 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+   * 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
    * 
    * @param request - UpgradeHoneypotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -52821,10 +54228,10 @@ export default class Client extends OpenApi {
    * Upgrades the version of a specified honeypot management node.
    * 
    * @remarks
-   * Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
-   * 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+   * Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+   * 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
    * 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
-   * 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+   * 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
    * 
    * @param request - UpgradeHoneypotNodeRequest
    * @returns UpgradeHoneypotNodeResponse
@@ -52884,7 +54291,7 @@ export default class Client extends OpenApi {
    * Creates and confirms a record after a honeypot file is uploaded.
    * 
    * @remarks
-   * Before calling this operation, complete the following steps in order:
+   * Before you call this operation, complete the following steps in sequence:
    * 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
    * 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
    * 3. Use the returned STS credentials to upload the file to the specified bucket by using the OSS PostObject protocol.
@@ -52946,7 +54353,7 @@ export default class Client extends OpenApi {
    * Creates and confirms a record after a honeypot file is uploaded.
    * 
    * @remarks
-   * Before calling this operation, complete the following steps in order:
+   * Before you call this operation, complete the following steps in sequence:
    * 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
    * 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
    * 3. Use the returned STS credentials to upload the file to the specified bucket by using the OSS PostObject protocol.
@@ -53015,7 +54422,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+   * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
    * 
    * @param tmpReq - VerifyCheckCustomConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -53046,6 +54453,10 @@ export default class Client extends OpenApi {
       query["RepairConfigs"] = request.repairConfigs;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -53068,7 +54479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+   * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
    * 
    * @param request - VerifyCheckCustomConfigRequest
    * @returns VerifyCheckCustomConfigResponse
@@ -53079,7 +54490,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs instance-level verification for a check item.
+   * Validates the instance dimension under a check item.
    * 
    * @param request - VerifyCheckInstanceResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -53108,6 +54519,10 @@ export default class Client extends OpenApi {
       query["InstanceIds"] = request.instanceIds;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.taskSource)) {
       query["TaskSource"] = request.taskSource;
     }
@@ -53130,7 +54545,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs instance-level verification for a check item.
+   * Validates the instance dimension under a check item.
    * 
    * @param request - VerifyCheckInstanceResultRequest
    * @returns VerifyCheckInstanceResultResponse
@@ -53160,6 +54575,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.instanceIds)) {
       query["InstanceIds"] = request.instanceIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.taskSource)) {

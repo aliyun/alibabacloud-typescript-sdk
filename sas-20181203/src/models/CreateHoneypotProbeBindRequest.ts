@@ -7,8 +7,8 @@ export class CreateHoneypotProbeBindRequestBindPortList extends $dara.Model {
    * @remarks
    * Specifies whether to bind the port. Valid values:
    * 
-   * - **true**: The port is bound.
-   * - **false**: The port is not bound.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -16,7 +16,7 @@ export class CreateHoneypotProbeBindRequestBindPortList extends $dara.Model {
   bindPort?: boolean;
   /**
    * @remarks
-   * The end port of the probe listener.
+   * The end port for probe listening.
    * 
    * @example
    * 80
@@ -26,8 +26,8 @@ export class CreateHoneypotProbeBindRequestBindPortList extends $dara.Model {
    * @remarks
    * Specifies whether the port is fixed. Valid values:
    * 
-   * - **true**: The port is fixed.
-   * - **false**: The port is not fixed.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * false
@@ -37,8 +37,8 @@ export class CreateHoneypotProbeBindRequestBindPortList extends $dara.Model {
    * @remarks
    * The protocol type. Valid values:
    * 
-   * - **tcp**: TCP protocol.
-   * - **udp**: UDP protocol.
+   * - **tcp**: TCP.
+   * - **udp**: UDP.
    * 
    * @example
    * tcp
@@ -46,7 +46,7 @@ export class CreateHoneypotProbeBindRequestBindPortList extends $dara.Model {
   proto?: string;
   /**
    * @remarks
-   * The start port of the probe listener.
+   * The start port for probe listening.
    * 
    * @example
    * 80
@@ -99,9 +99,9 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
   bindPortList?: CreateHoneypotProbeBindRequestBindPortList[];
   /**
    * @remarks
-   * The honeypot ID.
-   * > Call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
-   * This parameter is required. If this parameter is not specified, the API returns InternalError (400).
+   * The ID of the honeypot.
+   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
+   * This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
    * 
    * @example
    * dba7d44775be8e0e5888ee3b1a62554a93d2512247cabc38ddeac17a3b3f****
@@ -110,8 +110,8 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -119,9 +119,9 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The probe ID.
-   * >Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
-   * This parameter is required. If this parameter is not specified, the API returns InvalidParam (400).
+   * The ID of the probe.
+   * > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+   * This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
    * 
    * @example
    * 36bad711-d1ac-4419-ac68-c1aa280f****
@@ -129,7 +129,7 @@ export class CreateHoneypotProbeBindRequest extends $dara.Model {
   probeId?: string;
   /**
    * @remarks
-   * The list of listener IP addresses.
+   * The list of listening IP addresses.
    */
   serviceIpList?: string[];
   static names(): { [key: string]: string } {

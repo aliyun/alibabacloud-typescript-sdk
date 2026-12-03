@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVirusScanOnceTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CE500770-42D3-442E-9DDD-156E0F9F3B45

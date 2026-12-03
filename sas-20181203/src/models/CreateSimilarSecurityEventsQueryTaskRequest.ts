@@ -5,19 +5,27 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSimilarSecurityEventsQueryTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Different requests should use different tokens. The token supports only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * 
+   * @example
+   * 02fb3da4-130e-11e9-8e44-0016e04115b
    */
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run of the request. Valid values:
-   * 
-   * - true: performs only a dry run without executing the actual operation.
-   * - false: performs the actual operation.
-   * 
+   * Specifies whether to precheck the request. Valid values:
+   * - true: The system only prechecks the request and does not perform the actual operation.
+   * - false: The system performs the actual operation.
    * Default value: false.
    */
   dryRun?: boolean;
+  /**
+   * @remarks
+   * The UID of the member accounts in the resource folder. This parameter is used to specify the target member accounts in multi-account scenarios.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
@@ -32,7 +40,7 @@ export class CreateSimilarSecurityEventsQueryTaskRequest extends $dara.Model {
   securityEventId?: number;
   /**
    * @remarks
-   * The code of the alerting event that has the same type or rule hits.
+   * The code of alerting events that hit the same rule or have the same rule hits.
    * 
    * @example
    * default

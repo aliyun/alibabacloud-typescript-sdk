@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAttackEventDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the alert event.
-   * 
-   * Note: This parameter is required. If this parameter is not specified, the API returns a 400 error.
+   * The unique identifier of the alert event. Note: This parameter is required. If it is not provided, the API returns a 400 error.
    * 
    * @example
    * 18825544674********

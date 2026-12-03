@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class RefreshContainerAssetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Asset Type of the container asset to refresh. Valid values:
-   * - **IMAGE**: container image.
-   * - **CONTAINER**: container.
+   * Specifies the Asset Type of the container assets to refresh. Valid values:
+   * - **IMAGE**: Container images.
+   * - **CONTAINER**: Containers.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckResultResponseBodyChecksCheckPolicies extends $dara.Model {
   /**
    * @remarks
-   * The ID of the requirement item for the check item.
+   * The requirement ID of the check item.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class ListCheckResultResponseBodyChecksCheckPolicies extends $dara.Model 
   requirementId?: number;
   /**
    * @remarks
-   * The display name of the requirement item for the check item.
+   * The display name of the requirement for the check item.
    * 
    * @example
    * Alibaba cloud OSS best security practices
@@ -21,7 +21,7 @@ export class ListCheckResultResponseBodyChecksCheckPolicies extends $dara.Model 
   requirementShowName?: string;
   /**
    * @remarks
-   * The ID of the section for the check item.
+   * The section ID of the check item.
    * 
    * @example
    * 3
@@ -45,7 +45,7 @@ export class ListCheckResultResponseBodyChecksCheckPolicies extends $dara.Model 
   standardId?: number;
   /**
    * @remarks
-   * The standard display name of the check item.
+   * The display name of the standard for the check item.
    * 
    * @example
    * Best security practices
@@ -93,23 +93,15 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   assetSubType?: number;
   /**
    * @remarks
-   * The type of the asset. Valid values:
-   * 
-   * - **0**: an ECS instance
-   * 
-   * - **1**: a SLB instance
-   * 
-   * - **2**: a NAT gateway
-   * 
-   * - **3**: an ApsaraDB RDS instance
-   * 
-   * - **4**: an ApsaraDB for MongoDB instance
-   * 
-   * - **5**: an ApsaraDB for Redis instance
-   * 
-   * - **6**: a container image
-   * 
-   * - **7**: a container
+   * The asset type. Valid values:  
+   * - **0**: Elastic Computing Service server.
+   * - **1**: load balancing SLB.
+   * - **2**: NAT gateway.
+   * - **3**: RDS database.
+   * - **4**: MongoDB database.
+   * - **5**: Redis database.
+   * - **6**: Container image.
+   * - **7**: Container.
    * 
    * @example
    * 0
@@ -117,17 +109,12 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   assetType?: number;
   /**
    * @remarks
-   * The service provider of the asset. Valid values:
-   * 
-   * - **0**: Alibaba Cloud
-   * 
-   * - **3**: Huawei Cloud
-   * 
-   * - **4**: Microsoft Azure
-   * 
-   * - **5**: AWS
-   * 
-   * - **7**: Tencent Cloud
+   * The provider of the asset. Valid values:
+   * - **0**: Alibaba Cloud.
+   * - **3**: Other cloud providers.
+   * - **4**: Other cloud providers.
+   * - **5**: Other cloud providers.
+   * - **7**: Other cloud providers.
    * 
    * @example
    * 3
@@ -135,7 +122,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   assetVendor?: number;
   /**
    * @remarks
-   * The ID of the check item.
+   * The check item ID.
    * 
    * @example
    * 5
@@ -143,16 +130,15 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The check policies.
+   * The check item policies.
    */
   checkPolicies?: ListCheckResultResponseBodyChecksCheckPolicies[];
   /**
    * @remarks
-   * The type of the check item. Valid values:
+   * The billing type of the check item. Valid values:
    * 
-   * - **0**: paid
-   * 
-   * - **1**: free
+   * - **0**: Paid check item.
+   * - **1**: Free check item.
    * 
    * @example
    * 1
@@ -168,11 +154,9 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   checkShowName?: string;
   /**
    * @remarks
-   * The source type of the situation awareness check item:
-   * 
-   * - **CUSTOM**: User-defined
-   * 
-   * - **SYSTEM**: Predefined by the situation awareness platform
+   * The source type of the Threat Detection Service check item. Valid values:
+   *  - **CUSTOM**: Custom.
+   *  - **SYSTEM**: Predefined by the Threat Detection Service platform.
    * 
    * @example
    * SYSTEM
@@ -180,39 +164,32 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   checkType?: string;
   /**
    * @remarks
+   * The time of the first check.
+   * 
+   * @example
+   * 1794153600000
+   */
+  firstCheckTime?: number;
+  /**
+   * @remarks
    * The asset subtype of the cloud service. Valid values:
    * 
-   * - If the **InstanceType** parameter is set to **ECS**, this parameter supports the following valid values:
-   * 
-   *   - **INSTANCE**
-   * 
-   *   - **DISK**
-   * 
-   *   - **SECURITY_GROUP**
-   * 
-   * - If the **InstanceType** parameter is set to **ACR**, this parameter supports the following valid values:
-   * 
-   *   - **REPOSITORY_ENTERPRISE**
-   * 
-   *   - **REPOSITORY_PERSON**
-   * 
-   * - If the **InstanceType** parameter is set to **RAM**, this parameter supports the following valid values:
-   * 
-   *   - **ALIAS**
-   * 
-   *   - **USER**
-   * 
-   *   - **POLICY**
-   * 
-   *   - **GROUP**
-   * 
-   * - If the **InstanceType** parameter is set to **WAF**, this parameter supports the following valid values:
-   * 
-   *   - **DOMAIN**
-   * 
-   * - If the **InstanceType** parameter is set to other values, this parameter supports the following valid values:
-   * 
-   *   - **INSTANCE**
+   * - When **InstanceType** is set to **ECS**, valid values are:
+   *     - **INSTANCE**
+   *     - **DISK**
+   *     - **SECURITY_GROUP**
+   * - When **InstanceType** is set to **ACR**, valid values are:
+   *     - **REPOSITORY_ENTERPRISE**
+   *     - **REPOSITORY_PERSON**
+   * - When **InstanceType** is set to **RAM**, valid values are:
+   *     - **ALIAS**
+   *     - **USER**
+   *     - **POLICY**
+   *     - **GROUP**
+   * - When **InstanceType** is set to **WAF**, valid values are:
+   *     - **DOMAIN**
+   * - When **InstanceType** is set to other values, valid values are:
+   *     - **INSTANCE**
    * 
    * @example
    * DISK
@@ -220,51 +197,30 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   instanceSubType?: string;
   /**
    * @remarks
-   * The asset type of the cloud service. Valid values:
+   * The asset types of the cloud services. Valid values:
    * 
-   * - **ECS**: ECS
-   * 
-   * - **SLB**: SLB
-   * 
-   * - **RDS**: ApsaraDB RDS
-   * 
-   * - **MONGODB**: MongoDB
-   * 
-   * - **KVSTORE**: Redis
-   * 
-   * - **ACR**: Container Registry
-   * 
-   * - **CSK**: ACK
-   * 
-   * - **VPC**: VPC
-   * 
-   * - **ACTIONTRAIL**: ActionTrail
-   * 
-   * - **CDN**: CDN
-   * 
-   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
-   * 
-   * - **RDC**: Apsara Devops
-   * 
-   * - **RAM**: RAM
-   * 
-   * - **DDOS**: Anti-DDoS
-   * 
-   * - **WAF**: WAF
-   * 
-   * - **OSS**: OSS
-   * 
-   * - **POLARDB**: PolarDB
-   * 
-   * - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
-   * 
-   * - **MSE**: MSE
-   * 
-   * - **NAS**: NAS
-   * 
-   * - **SDDP**: SDDP
-   * 
-   * - **EIP**: EIP
+   * - **ECS**: cloud server.
+   * - **SLB**: load balancing.
+   * - **RDS**: RDS database.
+   * - **MONGODB**: MongoDB database.
+   * - **KVSTORE**: Redis database.
+   * - **ACR**: ACR.
+   * - **CSK**: CSK.
+   * - **VPC**: VPC.
+   * - **ACTIONTRAIL**: ActionTrail.
+   * - **CDN**: CDN.
+   * - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+   * - **RDC**: Apsara Devops.
+   * - **RAM**: RAM.
+   * - **DDOS**: distributed deny service.
+   * - **WAF**: WAF.
+   * - **OSS**: access control.
+   * - **POLARDB**: PolarDB.
+   * - **POSTGRESQL**: PostgreSQL.
+   * - **MSE**: MSE.
+   * - **NAS**: NAS.
+   * - **SDDP**: SDDP.
+   * - **EIP**: EIP.
    * 
    * @example
    * ECS
@@ -272,7 +228,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The timestamp when the last check was performed. Unit: milliseconds.
+   * The timestamp of the last check. Unit: milliseconds.
    * 
    * @example
    * 1657793398000
@@ -280,11 +236,9 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   lastCheckTime?: number;
   /**
    * @remarks
-   * Indicates whether fixing is supported. Valid values:
-   * 
-   * - **SUPPORT_REPAIR**
-   * 
-   * - **NOT_SUPPORT_REPAIR**
+   * Specifies whether remediation is supported. Valid values:
+   * - **SUPPORT_REPAIR**: Supported.
+   * - **NOT_SUPPORT_REPAIR**: Not supported.
    * 
    * @example
    * NOT_SUPPORT_REPAIR
@@ -294,11 +248,9 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The risk level of the check item. Valid values:
    * 
-   * - **HIGH**
-   * 
-   * - **MEDIUM**
-   * 
-   * - **LOW**
+   * - **HIGH**: High.
+   * - **MEDIUM**: Medium.
+   * - **LOW**: Low.
    * 
    * @example
    * HIGH
@@ -308,17 +260,12 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The status of the check item. Valid values:
    * 
-   * - **PASS**: passed
-   * 
-   * - **NOT_PASS**: failed
-   * 
-   * - **CHECKING**: being checked
-   * 
-   * - **NOT_CHECK**: not checked
-   * 
-   * - **WHITELIST**: added to the whitelist
-   * 
-   * - **FAILED**: failed
+   * - **PASS**: Passed.
+   * - **NOT_PASS**: Not passed.
+   * - **CHECKING**: Checking.
+   * - **NOT_CHECK**: Not checked.
+   * - **WHITELIST**: Whitelisted.
+   * - **FAILED**: Failed.
    * 
    * @example
    * PASS
@@ -326,7 +273,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The message returned if the status of the check item is abnormal.
+   * The abnormal status message of the check item.
    * 
    * @example
    * TIMEOUT
@@ -342,7 +289,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * Indicates whether the TRIAL permission is required.
+   * Specifies whether the check depends on the TRIAL permission.
    * 
    * @example
    * true
@@ -350,11 +297,9 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   trialPermission?: boolean;
   /**
    * @remarks
-   * Check whether the data delivery period for ActionTrail is enabled for more than 30 days to establish a baseline of behaviour.
-   * 
-   * - **0**: REQUIRED
-   * 
-   * - **1**: NOT REQUIRED
+   * Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
+   * - **1**: Required.
+   * - **0**: Not required.
    * 
    * @example
    * 1
@@ -362,7 +307,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   trialPermissionType?: number;
   /**
    * @remarks
-   * The cloud service provider.
+   * The cloud provider value.
    * 
    * @example
    * ALIYUN
@@ -370,7 +315,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   vendor?: string;
   /**
    * @remarks
-   * The name of the cloud service provider.
+   * The cloud provider name.
    * 
    * @example
    * Aliyun
@@ -386,6 +331,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
       checkSaleType: 'CheckSaleType',
       checkShowName: 'CheckShowName',
       checkType: 'CheckType',
+      firstCheckTime: 'FirstCheckTime',
       instanceSubType: 'InstanceSubType',
       instanceType: 'InstanceType',
       lastCheckTime: 'LastCheckTime',
@@ -411,6 +357,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
       checkSaleType: 'number',
       checkShowName: 'string',
       checkType: 'string',
+      firstCheckTime: 'number',
       instanceSubType: 'string',
       instanceType: 'string',
       lastCheckTime: 'number',
@@ -441,7 +388,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
 export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned on the current page during paging for a paged query.
    * 
    * @example
    * 2
@@ -449,7 +396,7 @@ export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 1
@@ -457,7 +404,7 @@ export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries returned per page during paging for a paged query.
    * 
    * @example
    * 20
@@ -501,17 +448,17 @@ export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
 export class ListCheckResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The check items.
+   * The list of check item information.
    */
   checks?: ListCheckResultResponseBodyChecks[];
   /**
    * @remarks
-   * The pagination information.
+   * The paging information for a paged query.
    */
   pageInfo?: ListCheckResultResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request.
+   * The unique identifier generated by Alibaba Cloud for the request.
    * 
    * @example
    * F9B6DD67-B289-5406-B35C-B0F4A217S23

@@ -35,7 +35,7 @@ export class OperateVirusEventsRequest extends $dara.Model {
    * The scope of the handling operation.
    * 
    * @example
-   * [{\\"type\\":\\"machine\\",\\"list\\":[\\"xxxxxxxxx-4cbf-4ca6-a1b7-8a09d1f86ab0\\"]}]
+   * [{\"type\":\"machine\",\"list\":[\"xxxxxxxxx-4cbf-4ca6-a1b7-8a09d1f86ab0\"]}]
    */
   operationRange?: string;
   static names(): { [key: string]: string } {

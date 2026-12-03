@@ -16,7 +16,7 @@ export class DescribeContainerScanConfigResponseBodyData extends $dara.Model {
    * The container application name.
    * 
    * @example
-   * [\\"alicloud-monitor-controller\\"]
+   * [\"alicloud-monitor-controller\"]
    */
   appNames?: string;
   /**

@@ -25,7 +25,7 @@ export class AddCloudVendorTrialConfigRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+   * {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
    */
   authInfo?: string;
   /**

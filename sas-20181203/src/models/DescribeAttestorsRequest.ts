@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAttestorsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeAttestorsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the witness.
+   * The name of the attestor.
    * 
    * @example
    * attestor-auto-ad5316
@@ -21,7 +21,7 @@ export class DescribeAttestorsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAvailableAttackPathRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for requests and responses. Values:
+   * The language of the request and response messages. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 

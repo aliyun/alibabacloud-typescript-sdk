@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAssetDetailByUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -23,7 +23,7 @@ export class DescribeAssetDetailByUuidRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The UUID of the asset that you want to query.
+   * The UUID of the asset to query.
    * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.

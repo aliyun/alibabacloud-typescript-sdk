@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return in a paged query. Default value: **1**, which indicates that the first page is returned.
+   * The number of the page to return. Default value: **1**, which indicates that the query results are displayed starting from the first page.
    * 
    * @example
    * 1
@@ -16,7 +16,7 @@ export class DescribeDomainListRequest extends $dara.Model {
    * The type of the domain name to query. Valid values:
    * 
    * - **root**: root domain name
-   * - **sub**: subdomain name.
+   * - **sub**: subdomain
    * 
    * @example
    * root
@@ -32,7 +32,7 @@ export class DescribeDomainListRequest extends $dara.Model {
   fuzzyDomain?: string;
   /**
    * @remarks
-   * The number of domain names to display on each page in a paged query. Default value: **10**, which indicates that 10 domain names are displayed on each page.
+   * The Settings for paging in a paged query. This parameter specifies the number of domain names to return on each page. Default value: **10**, which indicates that 10 domain names are displayed on each page.
    * 
    * @example
    * 10
@@ -40,7 +40,7 @@ export class DescribeDomainListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 192.122.XX.XX

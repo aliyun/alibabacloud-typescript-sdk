@@ -7,8 +7,8 @@ export class CreateHoneypotProbeRequestHoneypotBindListBindPortList extends $dar
    * @remarks
    * Specifies whether to bind the port. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes
+   * - **false**: no
    * 
    * @example
    * true
@@ -26,8 +26,8 @@ export class CreateHoneypotProbeRequestHoneypotBindListBindPortList extends $dar
    * @remarks
    * Specifies whether the port is fixed. Valid values:
    * 
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * false
@@ -44,7 +44,7 @@ export class CreateHoneypotProbeRequestHoneypotBindListBindPortList extends $dar
   /**
    * @remarks
    * The destination port.
-   * > This parameter is required when **HoneypotId** is not empty.
+   * > This parameter is required when **HoneypotId** is specified.
    * 
    * @example
    * 80
@@ -87,8 +87,8 @@ export class CreateHoneypotProbeRequestHoneypotBindList extends $dara.Model {
   bindPortList?: CreateHoneypotProbeRequestHoneypotBindListBindPortList[];
   /**
    * @remarks
-   * The honeypot ID.
-   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+   * The ID of the honeypot.
+   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
    * 
    * @example
    * 1a5eda2d40f92ac87d6b63e1a5ad4b76fe0d4110c4a3e2fa85438a29ae55****
@@ -123,9 +123,9 @@ export class CreateHoneypotProbeRequestHoneypotBindList extends $dara.Model {
 export class CreateHoneypotProbeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable ARP spoof detection. Valid values:
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * Specifies whether to enable ARP spoofing detection. Valid values:
+   * - **true**: enabled
+   * - **false**: disabled
    * 
    * @example
    * true
@@ -141,8 +141,8 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   businessGroupId?: string;
   /**
    * @remarks
-   * The management node ID.
-   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+   * The ID of the management node.
+   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the value.
    * 
    * This parameter is required.
    * 
@@ -152,7 +152,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   controlNodeId?: string;
   /**
    * @remarks
-   * The probe name.
+   * The name of the probe.
    * 
    * This parameter is required.
    * 
@@ -162,15 +162,15 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The collection of service configurations.
+   * The configuration service collection.
    */
   honeypotBindList?: CreateHoneypotProbeRequestHoneypotBindList[];
   /**
    * @remarks
    * Specifies whether to enable ping scan detection. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: enabled
+   * - **false**: disabled
    * 
    * @example
    * true
@@ -178,7 +178,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   ping?: boolean;
   /**
    * @remarks
-   * The probe type. Valid values:
+   * The type of the probe. Valid values:
    * 
    * - **host_probe**: host probe
    * 
@@ -192,7 +192,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   probeType?: string;
   /**
    * @remarks
-   * The probe version.
+   * The version of the probe.
    * 
    * @example
    * 0.0.0
@@ -208,7 +208,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
   proxyIp?: string;
   /**
    * @remarks
-   * The instance UUID.
+   * The UUID of the instance.
    * > This parameter is required when **ProbeType** is set to **host_probe**.
    * 
    * @example
@@ -219,7 +219,7 @@ export class CreateHoneypotProbeRequest extends $dara.Model {
    * @remarks
    * The ID of the virtual private cloud (VPC).
    * 
-   * > This parameter is required when **ProbeType** is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain this value.
+   * > This parameter is required when **ProbeType** is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the value.
    * 
    * @example
    * vpc-zm0asrkpv1q8gnk7mn4dn

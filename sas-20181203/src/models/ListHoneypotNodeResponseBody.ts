@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether a honeypot is allowed to access the Internet. Valid values:
+   * Specifies whether the honeypot is allowed to access the Internet. Valid values:
    * 
-   * *   **true**: The honeypot is allowed to access the Internet.
-   * *   **false**: The honeypot is not allowed to access the Internet.
+   * - **true**: Allowed.
+   * - **false**: Not allowed.
    * 
    * @example
    * true
@@ -16,7 +16,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   allowHoneypotAccessInternet?: boolean;
   /**
    * @remarks
-   * The time when the management node was created.
+   * The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-04 15:52:56
@@ -24,10 +24,9 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The type of the management node. Default value: **false**. Valid values:
-   * 
-   * *   **false**: non-default type
-   * *   **true**: default type
+   * The type of the node. Default value: **false**. Valid values:
+   * - **false**: Non-default.
+   * - **true**: Default.
    * 
    * @example
    * false
@@ -35,7 +34,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   defaultNode?: boolean;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * i-bp1fs3qsc1msa3512k****
@@ -43,7 +42,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The maximum number of honeypots that can be deployed to the management node.
+   * The maximum number of honeypots.
    * 
    * @example
    * 10
@@ -51,7 +50,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   honeypotTotalCount?: number;
   /**
    * @remarks
-   * The number of honeypots that are deployed to the management node.
+   * The number of honeypots in use.
    * 
    * @example
    * 2
@@ -59,7 +58,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   honeypotUsedCount?: number;
   /**
    * @remarks
-   * The ID of the management node.
+   * The ID of the node.
    * 
    * @example
    * 7d110ca6-05ee-4149-8042-13ad1a41fd****
@@ -67,7 +66,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The IP address of the management node.
+   * The IP address of the node.
    * 
    * @example
    * 119.180.XX.XX
@@ -75,7 +74,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   nodeIp?: string;
   /**
    * @remarks
-   * The name of the management node.
+   * The name of the node.
    * 
    * @example
    * cyct_cnymu
@@ -83,7 +82,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The maximum number of probes that can be deployed for the management node.
+   * The maximum number of probes.
    * 
    * @example
    * 5
@@ -91,7 +90,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   probeTotalCount?: number;
   /**
    * @remarks
-   * The number of probes that are deployed for the management node.
+   * The number of probes in use.
    * 
    * @example
    * 2
@@ -99,15 +98,15 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   probeUsedCount?: number;
   /**
    * @remarks
-   * An array consisting of the CIDR blocks that are allowed to access the management node.
+   * The list of allowed CIDR blocks.
    */
   securityGroupProbeIpList?: string[];
   /**
    * @remarks
    * The status of the management node. Valid values:
    * 
-   * *   **1**: normal
-   * *   **2**: abnormal
+   * - **1**: Normal.
+   * - **2**: Abnormal.
    * 
    * @example
    * 1
@@ -115,10 +114,9 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
   totalStatus?: number;
   /**
    * @remarks
-   * Indicates whether the management node can be upgraded. Valid values:
-   * 
-   * *   **false**: no
-   * *   **true**: yes
+   * Specifies whether the node can be upgraded. Valid values:
+   * - **false**: The node cannot be upgraded.
+   * - **true**: The node can be upgraded.
    * 
    * @example
    * true
@@ -177,7 +175,7 @@ export class ListHoneypotNodeResponseBodyHoneypotNodeList extends $dara.Model {
 export class ListHoneypotNodeResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 2
@@ -185,7 +183,7 @@ export class ListHoneypotNodeResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number returned for a paging query.
    * 
    * @example
    * 1
@@ -193,7 +191,7 @@ export class ListHoneypotNodeResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 20
@@ -201,7 +199,7 @@ export class ListHoneypotNodeResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 149
@@ -237,7 +235,7 @@ export class ListHoneypotNodeResponseBodyPageInfo extends $dara.Model {
 export class ListHoneypotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned. The status code **200** indicates that the request was successful. Other status codes indicate that the request failed. You can identify the cause of the failure based on the status code.
+   * The result code. A value of **200** indicates that the call was successful. Any other value indicates that the call failed. You can use this field to troubleshoot the failure.
    * 
    * @example
    * 200
@@ -245,12 +243,12 @@ export class ListHoneypotNodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * An array that consists of the information about the management nodes.
+   * The list of honeypot nodes.
    */
   honeypotNodeList?: ListHoneypotNodeResponseBodyHoneypotNodeList[];
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -258,7 +256,7 @@ export class ListHoneypotNodeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned.
+   * The detailed information about the error code.
    * 
    * @example
    * successful
@@ -271,7 +269,7 @@ export class ListHoneypotNodeResponseBody extends $dara.Model {
   pageInfo?: ListHoneypotNodeResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 337BEA70-B03D-5370-8420-436F3FCD9924
@@ -279,10 +277,9 @@ export class ListHoneypotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**: The request was successful.
-   * *   **false**: The request failed.
+   * Specifies whether the API call was successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

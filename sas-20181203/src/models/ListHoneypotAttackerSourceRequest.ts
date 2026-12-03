@@ -13,7 +13,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time in UNIX timestamp format.
+   * The end time. The value is a UNIX timestamp.
    * 
    * @example
    * 1676945366221
@@ -23,8 +23,8 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -53,7 +53,7 @@ export class ListHoneypotAttackerSourceRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The start time in UNIX timestamp format.
+   * The start time. The value is a UNIX timestamp.
    * 
    * @example
    * 1674007632124

@@ -327,7 +327,7 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
    * The restored content.
    * 
    * @example
-   * ["/home/admin","\\\\\\\\servername\\\\sharename"]
+   * ["/home/admin","\\\\servername\\sharename"]
    */
   source?: string;
   /**

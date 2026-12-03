@@ -5,20 +5,24 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time in timestamp format.
+   * The end time in UNIX timestamp format.
    * 
    * @example
    * 1672285044000
    */
   endTimeStamp?: number;
   /**
+   * @remarks
+   * The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 1234567890123456
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The start time in timestamp format.
+   * The start time in UNIX timestamp format.
    * 
    * @example
    * 1672385044000
@@ -26,9 +30,9 @@ export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   startTimeStamp?: number;
   /**
    * @remarks
-   * The type of data statistics. Valid values:
-   * - **CheckPassRate**: Check item pass rate.
-   * - **AssetPassRate**: Asset pass rate.
+   * The data statistics type. Valid values:
+   * - **CheckPassRate**: The pass rate of check items.
+   * - **AssetPassRate**: The pass rate of assets.
    * 
    * @example
    * AssetPassRate
@@ -36,7 +40,7 @@ export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   statisticType?: string;
   /**
    * @remarks
-   * The list of cloud service providers.
+   * The list of cloud providers.
    */
   vendors?: string[];
   static names(): { [key: string]: string } {

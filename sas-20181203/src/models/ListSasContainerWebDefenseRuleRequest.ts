@@ -13,7 +13,7 @@ export class ListSasContainerWebDefenseRuleRequest extends $dara.Model {
    *     - **AND**: The search item values are evaluated by using the AND operator.
    * 
    * @example
-   * [{\\"name\\":\\"ruleName\\",\\"value\\":\\"test-1818\\",\\"logicalExp\\":\\"AND\\"}]
+   * [{\"name\":\"ruleName\",\"value\":\"test-1818\",\"logicalExp\":\"AND\"}]
    */
   criteria?: string;
   /**

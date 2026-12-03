@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteHoneypotProbeBindRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the bound service.
+   * The unique ID of the service binding record.
    * 
    * @example
    * aa20815f-f0f3-4e3b-8e13-55771742****
@@ -13,10 +13,9 @@ export class DeleteHoneypotProbeBindRequest extends $dara.Model {
   bindId?: string;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * Specifies the language of the request and response messages. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -24,9 +23,7 @@ export class DeleteHoneypotProbeBindRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The probe ID.
-   * 
-   * >  You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query the IDs of probes.
+   * The probe ID. >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
    * 
    * @example
    * aa234650-cfcf-4e25-b61f-c58f603f****

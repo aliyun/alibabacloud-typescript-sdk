@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number from which query results are displayed. Default value: **1**, which means results start from page 1.
+   * The page number of the returned results. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,10 +13,10 @@ export class ListCheckItemRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -24,12 +24,17 @@ export class ListCheckItemRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: **20**.
+   * The maximum number of entries to display per page during paging in a paged query. Default value: **20**.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of task sources.
@@ -40,6 +45,7 @@ export class ListCheckItemRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskSources: 'TaskSources',
     };
   }
@@ -49,6 +55,7 @@ export class ListCheckItemRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       taskSources: { 'type': 'array', 'itemType': 'string' },
     };
   }

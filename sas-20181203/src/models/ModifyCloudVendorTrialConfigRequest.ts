@@ -21,7 +21,7 @@ export class ModifyCloudVendorTrialConfigRequest extends $dara.Model {
    * - Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic
    * 
    * @example
-   * {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+   * {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
    */
   authInfo?: string;
   /**

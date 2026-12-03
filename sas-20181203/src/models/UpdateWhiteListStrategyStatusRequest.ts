@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -16,7 +16,7 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains this value.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
    * 
    * @example
    * 219.143.XX.XX
@@ -24,16 +24,16 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The policy status. Valid values:
-   * - **0**: Deleted.
-   * - **1**: Learning.
-   * - **2**: Paused.
-   * - **3**: Learning complete.
-   * - **4**: Active.
+   * The status of the policy. Valid values:
+   * - **0**: deleted
+   * - **1**: learning
+   * - **2**: paused
+   * - **3**: learning completed
+   * - **4**: effective
    * 
-   * > - Only a policy in the **Learning** state can be changed to the **Paused** state.
-   * > - Only a policy in the **Paused** state can be changed to the **Learning** state.
-   * > - Only a policy in the **Learning complete** state can be changed to the **Active** state.
+   * > - You can change the status from **Learning** only to **Paused**.
+   * > - You can change the status from **Paused** only to **Learning**.
+   * > - You can change the status from **Learning completed** only to **Effective**.
    * 
    * This parameter is required.
    * 
@@ -44,7 +44,7 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The policy ID.
-   * >Call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain this parameter.
+   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 

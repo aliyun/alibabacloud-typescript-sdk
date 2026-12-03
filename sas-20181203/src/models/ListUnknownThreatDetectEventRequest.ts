@@ -4,13 +4,18 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   /**
+   * @remarks
+   * The analysis result. Valid values:
+   * - **black**: Abnormal process
+   * - **white**: Normal process
+   * 
    * @example
    * white
    */
   analyzeResult?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -25,13 +30,18 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
    */
   hashKey?: string;
   /**
+   * @remarks
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
+   * 
    * @example
    * zh
    */
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries to return on each page for paging in a paged query.
    * 
    * @example
    * 10
@@ -39,7 +49,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The parent process path.
+   * The path of the parent process.
    * 
    * @example
    * /bin/bash
@@ -47,7 +57,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   parentProcessPath?: string;
   /**
    * @remarks
-   * The process path.
+   * The path of the process.
    * 
    * @example
    * /test
@@ -55,7 +65,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   processPath?: string;
   /**
    * @remarks
-   * The filter condition based on instance name or IP address.
+   * The keyword used to filter results by instance name or IP address.
    * 
    * @example
    * 10.167.XX.XX
@@ -63,7 +73,7 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * 
    * - **1**: Unhandled.
    * - **2**: Blocked.

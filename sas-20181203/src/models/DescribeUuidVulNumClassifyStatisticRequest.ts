@@ -5,11 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUuidVulNumClassifyStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to query image vulnerability statistics. Valid values:
-   * - true: The Uuids parameter specifies image IDs.
-   * - false: The Uuids parameter specifies host UUIDs.
-   * 
-   * Default value: false.
+   * Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.
    * 
    * @example
    * true
@@ -17,7 +13,7 @@ export class DescribeUuidVulNumClassifyStatisticRequest extends $dara.Model {
   imageVul?: boolean;
   /**
    * @remarks
-   * The unique identifier of the asset. If ImageVul is set to false, specify the host UUID. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).
+   * The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).
    * 
    * This parameter is required.
    * 

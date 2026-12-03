@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOnceTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates the first page.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The timestamp when the root task ends. Unit: milliseconds.
+   * The timestamp when the root task ended. Unit: milliseconds.
    * 
    * @example
    * 1651766520000
@@ -21,7 +21,7 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   endTimeQuery?: number;
   /**
    * @remarks
-   * Settings for the number of client tasks on each page in a paged query. Default value: **20**, which indicates that each page contains 20 client tasks.
+   * The number of client tasks per page in a paged query. Default value: **20**.
    * 
    * @example
    * 20
@@ -29,8 +29,18 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 176618589410****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The root task ID.
-   * > **TaskType** and **RootTaskId** cannot both be empty.
+   * > You can call the [DescribeOnceTask](~~DescribeOnceTask~~) operation and specify TaskType to query the root task list. Obtain this parameter from TaskManageResponseList[].TaskId in the response.
+   * > You must specify at least one of **TaskType** and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
    * 
    * @example
    * bb5d657479bba5e1d308b6c9e85c9174
@@ -38,9 +48,9 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * The node source. Valid values include but are not limited to:
-   * - **schedule**: automatic scheduling of vulnerability scanning
-   * - **console**: one-click detection from the vulnerability scanning console
+   * The source of the task. Valid values include but are not limited to:
+   * - **schedule**: automatic scheduling for vulnerability scanning
+   * - **console**: one-click detection in the vulnerability scanning console
    * 
    * @example
    * console
@@ -48,7 +58,7 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The timestamp when the root task starts. Unit: milliseconds.
+   * The timestamp when the root task started. Unit: milliseconds.
    * 
    * @example
    * 1651737301000
@@ -64,13 +74,13 @@ export class DescribeOnceTaskRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The node type. Valid values:
-   * - **VUL_CHECK_TASK**: vulnerability scanning node
-   * - **CLIENT_PROBLEM_CHECK**: client node
-   * - **CLIENT_DEV_OPS**: cloud O&M node
-   * - **ASSET_SECURITY_CHECK**: asset information collection node
-   * - **ASSET_REFRESH_HOST**: host asset synchronization node
-   * > **TaskType** and **RootTaskId** cannot both be empty.
+   * The task type. Valid values:
+   * - **VUL_CHECK_TASK**: vulnerability scanning task
+   * - **CLIENT_PROBLEM_CHECK**: client task
+   * - **CLIENT_DEV_OPS**: cloud O&M task
+   * - **ASSET_SECURITY_CHECK**: asset collection task
+   * - **ASSET_REFRESH_HOST**: host asset synchronization task
+   * > You must specify at least one of **TaskType** and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
    * 
    * @example
    * CLIENT_PROBLEM_CHECK
@@ -81,6 +91,7 @@ export class DescribeOnceTaskRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       endTimeQuery: 'EndTimeQuery',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       rootTaskId: 'RootTaskId',
       source: 'Source',
       startTimeQuery: 'StartTimeQuery',
@@ -94,6 +105,7 @@ export class DescribeOnceTaskRequest extends $dara.Model {
       currentPage: 'number',
       endTimeQuery: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       rootTaskId: 'string',
       source: 'string',
       startTimeQuery: 'number',

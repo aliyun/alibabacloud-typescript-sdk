@@ -5,20 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCheckItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of check item IDs.
+   * The IDs of the check items.
    * 
    * This parameter is required.
    */
   checkIds?: number[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       checkIds: 'CheckIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       checkIds: { 'type': 'array', 'itemType': 'number' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

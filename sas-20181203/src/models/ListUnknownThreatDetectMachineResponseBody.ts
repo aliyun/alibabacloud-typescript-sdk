@@ -13,7 +13,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   effectDays?: number;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * 12
@@ -55,7 +55,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   normalEventCount?: number;
   /**
    * @remarks
-   * The plug-in status.
+   * The running status of the intelligent behavior analytics plugin.
    * 
    * @example
    * online
@@ -71,7 +71,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   processCount?: number;
   /**
    * @remarks
-   * The number of recent deviation behaviors.
+   * The number of recent behavioral deviations.
    * 
    * @example
    * 0
@@ -79,11 +79,11 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   recentDeviationBehaviorCount?: number;
   /**
    * @remarks
-   * The machine running status. Valid values:
+   * The running status of the server. Valid values:
    * 
-   * - **monitoring**: warning in progress
-   * - **blocking**: under control
-   * - **studying**: learning in progress
+   * - **monitoring**: alerting
+   * - **blocking**: blocking
+   * - **studying**: learning
    * 
    * @example
    * studying
@@ -102,7 +102,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   studyMode?: string;
   /**
    * @remarks
-   * The number of remaining learning days.
+   * The remaining learning time, in days.
    * 
    * @example
    * 0
@@ -110,7 +110,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
   studyRemainDays?: number;
   /**
    * @remarks
-   * The timestamp when learning started.
+   * The timestamp when the learning started.
    * 
    * @example
    * 1766988192
@@ -174,7 +174,7 @@ export class ListUnknownThreatDetectMachineResponseBodyData extends $dara.Model 
 export class ListUnknownThreatDetectMachineResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries displayed on the current page in a paged query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 10
@@ -182,7 +182,7 @@ export class ListUnknownThreatDetectMachineResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -190,7 +190,7 @@ export class ListUnknownThreatDetectMachineResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to display per page in a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20

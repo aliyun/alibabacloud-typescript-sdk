@@ -3,9 +3,10 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListAssetSelectionSelectedTargetRequest extends $dara.Model {
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The unique identifier for the current asset selection.
+   * The unique identifier for this asset selection.
    * 
    * This parameter is required.
    * 
@@ -20,6 +21,7 @@ export class ListAssetSelectionSelectedTargetRequest extends $dara.Model {
   targetList?: string[];
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selectionKey: 'SelectionKey',
       targetList: 'TargetList',
     };
@@ -27,6 +29,7 @@ export class ListAssetSelectionSelectedTargetRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       selectionKey: 'string',
       targetList: { 'type': 'array', 'itemType': 'string' },
     };

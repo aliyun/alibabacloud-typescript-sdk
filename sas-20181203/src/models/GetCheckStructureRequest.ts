@@ -13,10 +13,10 @@ export class GetCheckStructureRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -24,7 +24,7 @@ export class GetCheckStructureRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -32,15 +32,24 @@ export class GetCheckStructureRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the asset resides. Valid values:
+   * The region of the asset. Valid values:
    * 
    * - cn-hangzhou: China
-   * - ap-southeast-1: outside China.
+   * - ap-southeast-1: Global (excluding China)
    * 
    * @example
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of task sources.
@@ -52,6 +61,7 @@ export class GetCheckStructureRequest extends $dara.Model {
       lang: 'Lang',
       pageSize: 'PageSize',
       regionId: 'RegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskSources: 'TaskSources',
     };
   }
@@ -62,6 +72,7 @@ export class GetCheckStructureRequest extends $dara.Model {
       lang: 'string',
       pageSize: 'number',
       regionId: 'string',
+      resourceDirectoryAccountId: 'number',
       taskSources: { 'type': 'array', 'itemType': 'string' },
     };
   }

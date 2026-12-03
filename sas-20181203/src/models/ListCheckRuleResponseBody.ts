@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckRuleResponseBodyCheckRulesCheckPolicies extends $dara.Model {
   /**
    * @remarks
-   * Display name of the item\\"s chapter.
+   * The display name of the check item section.
    * 
    * @example
    * Access Control
@@ -43,9 +43,9 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The subtype of the cloud product.
+   * The subtype of the cloud service.
    * 
-   * > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) AssetSubType.
+   * > For more information, refer to the AssetSubType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
    * 
    * @example
    * 0
@@ -53,8 +53,8 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   assetSubType?: number;
   /**
    * @remarks
-   * The type of cloud asset.
-   * > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) AssetType.
+   * The type of the cloud asset.
+   * > For more information, refer to the AssetType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
    * 
    * @example
    * 1
@@ -83,7 +83,39 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   checkShowName?: string;
   /**
    * @remarks
-   * The sub-asset type of the cloud product.
+   * The end time when the whitelist takes effect.
+   * 
+   * @example
+   * 1774915200000
+   */
+  effectEndTime?: number;
+  /**
+   * @remarks
+   * The start time when the whitelist takes effect.
+   * 
+   * @example
+   * 1767225600000
+   */
+  effectStartTime?: number;
+  /**
+   * @remarks
+   * The effective status of the whitelist.
+   * 
+   * @example
+   * EFFECTIVE
+   */
+  effectStatus?: string;
+  /**
+   * @remarks
+   * The effective mode of the whitelist.
+   * 
+   * @example
+   * CUSTOM
+   */
+  effectType?: string;
+  /**
+   * @remarks
+   * The asset subtype of the cloud service.
    * 
    * @example
    * INSTANCE
@@ -91,7 +123,7 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   instanceSubType?: string;
   /**
    * @remarks
-   * The asset type of the cloud product.
+   * The asset type of the cloud service.
    * 
    * @example
    * ecs
@@ -99,7 +131,7 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Remark.
+   * The remark.
    * 
    * @example
    * remark
@@ -107,7 +139,7 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The ID of the rule.
+   * The rule ID.
    * 
    * @example
    * 8000**
@@ -115,8 +147,8 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * The type of rule. Default is **WHITE**. Values:
-   * - **WHITE**: Add to whitelist
+   * The rule type. Default value: **WHITE**. Valid values:
+   * - **WHITE**: whitelist
    * 
    * @example
    * WHITE
@@ -124,9 +156,9 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * The scope where the rule applies. Values:
-   * - **INSTNACE**: Instance
-   * - **ITEM**: Check item
+   * The effective scope of the rule. Valid values:
+   * - **INSTNACE**: instance
+   * - **ITEM**: check item
    * 
    * @example
    * INSTANCE
@@ -134,12 +166,12 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   scopeType?: string;
   /**
    * @remarks
-   * The server vendor. Values:
+   * The server vendor. Valid values:
    * 
    * - **0**: Alibaba Cloud asset
-   * - **1**: Non-cloud asset
+   * - **1**: non-Alibaba Cloud asset
    * - **2**: IDC asset
-   * - **3**, **4**, **5**, **7**: Other cloud assets
+   * - **3**, **4**, **5**, **7**: other cloud asset
    * 
    * @example
    * 0
@@ -147,7 +179,7 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
   vendor?: number;
   /**
    * @remarks
-   * The name of the server provider.
+   * The name of the server service provider.
    * 
    * @example
    * ALIYUN
@@ -161,6 +193,10 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
       checkId: 'CheckId',
       checkPolicies: 'CheckPolicies',
       checkShowName: 'CheckShowName',
+      effectEndTime: 'EffectEndTime',
+      effectStartTime: 'EffectStartTime',
+      effectStatus: 'EffectStatus',
+      effectType: 'EffectType',
       instanceSubType: 'InstanceSubType',
       instanceType: 'InstanceType',
       remark: 'Remark',
@@ -180,6 +216,10 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
       checkId: 'number',
       checkPolicies: { 'type': 'array', 'itemType': ListCheckRuleResponseBodyCheckRulesCheckPolicies },
       checkShowName: 'string',
+      effectEndTime: 'number',
+      effectStartTime: 'number',
+      effectStatus: 'string',
+      effectType: 'string',
       instanceSubType: 'string',
       instanceType: 'string',
       remark: 'string',
@@ -206,7 +246,7 @@ export class ListCheckRuleResponseBodyCheckRules extends $dara.Model {
 export class ListCheckRuleResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of data entries displayed on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 10
@@ -214,7 +254,7 @@ export class ListCheckRuleResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number in a paginated query.
+   * The page number of the current page returned for a paging query.
    * 
    * @example
    * 1
@@ -222,7 +262,7 @@ export class ListCheckRuleResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of data entries displayed per page in a paginated query.
+   * The maximum number of entries returned per page for a paging query.
    * 
    * @example
    * 20
@@ -230,7 +270,7 @@ export class ListCheckRuleResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Total number of data entries.
+   * The total number of entries.
    * 
    * @example
    * 10
@@ -266,17 +306,17 @@ export class ListCheckRuleResponseBodyPageInfo extends $dara.Model {
 export class ListCheckRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Check rules.
+   * The check rules.
    */
   checkRules?: ListCheckRuleResponseBodyCheckRules[];
   /**
    * @remarks
-   * Pagination information.
+   * The pagination information.
    */
   pageInfo?: ListCheckRuleResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used for troubleshooting and problem localization.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.
    * 
    * @example
    * 52870893-48A7-5A9E-9E05-6253E5B6****

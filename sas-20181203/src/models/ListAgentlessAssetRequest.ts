@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessAssetRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page for paging in a paged query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The type of the cloud disk. Valid values:
+   * The cloud disk type. Valid values:
    * 
    * - **system**: system cloud disk
    * 
@@ -33,7 +33,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The IDs of the asset instances to query.
+   * The list of asset instance IDs to query.
    */
   instanceIds?: string[];
   /**
@@ -46,7 +46,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for paging in a paged query.
+   * The maximum number of entries to return on each page during paging in a paged query.
    * 
    * @example
    * 10
@@ -54,7 +54,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type of the operating system.
+   * The operating system type.
    * 
    * @example
    * CentOS
@@ -70,7 +70,7 @@ export class ListAgentlessAssetRequest extends $dara.Model {
   scanRegionId?: string;
   /**
    * @remarks
-   * The object type to scan. Valid values:
+   * The object type of the detection. Valid values:
    * 
    * - **3**: user snapshot
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud UID of the user.
+   * The Alibaba Cloud account ID of the user.
    * 
    * @example
    * 1960721413485****
@@ -29,7 +29,7 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   auditProject?: string;
   /**
    * @remarks
-   * The region ID of the server.
+   * The ID of the region where the server is located.
    * 
    * @example
    * cn-hangzhou
@@ -37,7 +37,7 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   auditRegionId?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * c0da5e4cb82a848c4a57c4dc9f49a****
@@ -45,15 +45,15 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
-   * test
+   * sas-test-cnnf
    */
   clusterName?: string;
   /**
    * @remarks
-   * The CPU architecture. Valid values: ARM architecture and x86 architecture.
+   * The CPU architecture, which includes ARM architecture and x86 architecture.
    * 
    * @example
    * arm
@@ -61,7 +61,15 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   cpuArch?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The canonicalized deployment JSON snapshot, which includes the template version, deployment form, and declarative node selection expressions.
+   * 
+   * @example
+   * {"templateVersion":"cloud-k8s-compat-v2","profileCodes":["EKS_STANDARD"],"nodeMatchExpressions":[{"key":"kubernetes.io/os","operator":"In","values":["linux"]}]}
+   */
+  deploymentConfig?: string;
+  /**
+   * @remarks
+   * The expiration time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1690596321613
@@ -69,7 +77,7 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   expireDate?: number;
   /**
    * @remarks
-   * The server group ID.
+   * The ID of the server group.
    * 
    * @example
    * 11088522
@@ -77,12 +85,22 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The server group name.
+   * The name of the server group.
    * 
    * @example
-   * test
+   * sas-demo-group
    */
   groupName?: string;
+  /**
+   * @remarks
+   * The host grouping policy. Valid values:
+   * - **ASSIGN_SELECTED_GROUP**: Uses the selected group.
+   * - **KEEP_EXISTING_DEFAULT_FOR_NEW**: Retains the existing group or uses the default group.
+   * 
+   * @example
+   * KEEP_EXISTING_DEFAULT_FOR_NEW
+   */
+  groupPolicy?: string;
   /**
    * @remarks
    * The unique ID of the access information.
@@ -93,12 +111,28 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The K8s installation key.
+   * The Kubernetes installation key.
    * 
    * @example
-   * xxx
+   * demo****installkey
    */
   installKey?: string;
+  /**
+   * @remarks
+   * The version of the installation policy. By default, historical records maintain the v1 semantics.
+   * 
+   * @example
+   * cloud-k8s-install-v2
+   */
+  installPolicyVersion?: string;
+  /**
+   * @remarks
+   * The ID of the independent multi-cloud installation record. This ID does not replace ClusterId.
+   * 
+   * @example
+   * 1
+   */
+  installationId?: number;
   /**
    * @remarks
    * The vendor.
@@ -116,11 +150,15 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
       clusterId: 'ClusterId',
       clusterName: 'ClusterName',
       cpuArch: 'CpuArch',
+      deploymentConfig: 'DeploymentConfig',
       expireDate: 'ExpireDate',
       groupId: 'GroupId',
       groupName: 'GroupName',
+      groupPolicy: 'GroupPolicy',
       id: 'Id',
       installKey: 'InstallKey',
+      installPolicyVersion: 'InstallPolicyVersion',
+      installationId: 'InstallationId',
       vendor: 'Vendor',
     };
   }
@@ -134,11 +172,15 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
       clusterId: 'string',
       clusterName: 'string',
       cpuArch: 'string',
+      deploymentConfig: 'string',
       expireDate: 'number',
       groupId: 'string',
       groupName: 'string',
+      groupPolicy: 'string',
       id: 'number',
       installKey: 'string',
+      installPolicyVersion: 'string',
+      installationId: 'number',
       vendor: 'string',
     };
   }
@@ -155,12 +197,12 @@ export class ListK8sAccessInfoResponseBodyK8sAccessInfos extends $dara.Model {
 export class ListK8sAccessInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of K8s access information.
+   * The list of Kubernetes access information.
    */
   k8sAccessInfos?: ListK8sAccessInfoResponseBodyK8sAccessInfos[];
   /**
    * @remarks
-   * The ID of the request. The China Chinese Cloud generates a unique ID for each request. You can use the ID to troubleshoot issues.
+   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 0B48AB3C-84FC-424D-A01D-B9270EF46038

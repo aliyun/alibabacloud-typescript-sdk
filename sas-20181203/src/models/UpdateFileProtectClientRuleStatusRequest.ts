@@ -13,7 +13,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
    * 
    * - 2: Suspicious.
    * 
-   * - 3: High-risk.
+   * - 3: High risk.
    * 
    * @example
    * 0
@@ -26,12 +26,20 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   excludeIdList?: number[];
   /**
    * @remarks
+   * The name of the file.
+   * 
+   * @example
+   * test
+   */
+  fileName?: string;
+  /**
+   * @remarks
    * The list of rule IDs.
    */
   idList?: number[];
   /**
    * @remarks
-   * The operating system type. Valid values:
+   * The type of the operating system. Valid values:
    * 
    * - **windows**: Windows.
    * - **linux**: Linux.
@@ -42,7 +50,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The rule action. Valid values:
+   * The action of the rule. Valid values:
    * 
    * - **block**: Block.
    * 
@@ -56,7 +64,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   ruleAction?: string;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * test
@@ -64,7 +72,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * Specifies whether to select all rules.
+   * Specifies whether to select all.
    * 
    * This parameter is required.
    * 
@@ -88,6 +96,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
     return {
       alertLevel: 'AlertLevel',
       excludeIdList: 'ExcludeIdList',
+      fileName: 'FileName',
       idList: 'IdList',
       platform: 'Platform',
       ruleAction: 'RuleAction',
@@ -101,6 +110,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
     return {
       alertLevel: 'number',
       excludeIdList: { 'type': 'array', 'itemType': 'number' },
+      fileName: 'string',
       idList: { 'type': 'array', 'itemType': 'number' },
       platform: 'string',
       ruleAction: 'string',

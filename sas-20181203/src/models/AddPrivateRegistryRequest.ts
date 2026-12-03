@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddPrivateRegistryRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name of the registry.
+   * The domain name of the repository.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The additional parameters for the image registry. This parameter is required when you use **quay**. The parameters include:
+   * The additional parameters for the image repository. This parameter is required when you use **quay**. The parameters include:
    * 
    * - **namespace**: The namespace.
    * - **authToken**: The authorization token.
@@ -43,7 +43,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ******
+   * Demo****pwd
    */
   password?: string;
   /**
@@ -68,14 +68,14 @@ export class AddPrivateRegistryRequest extends $dara.Model {
   protocolType?: number;
   /**
    * @remarks
-   * The IP address of the registry.
+   * The IP address of the repository.
    * 
-   * Enter a valid IPv4 address that can be used to connect to the image registry. To specify a domain name for the image registry, use the DomainName parameter.
+   * Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.
    * 
    * This parameter is required.
    * 
    * @example
-   * ``114.55.**.**``
+   * `114.55.**.**`
    */
   registryHostIp?: string;
   /**
@@ -91,7 +91,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
   registryRegionId?: string;
   /**
    * @remarks
-   * The type of the private image registry. Valid values:
+   * The type of the private image repository. Valid values:
    * - **harbor**: Harbor environment.
    * - **quay**: Quay environment.
    * 
@@ -103,8 +103,7 @@ export class AddPrivateRegistryRequest extends $dara.Model {
   registryType?: string;
   /**
    * @remarks
-   * The version of the image registry. Valid values:
-   * 
+   * The version of the image repository. Valid values:
    * 
    * - **V1**: Version 1.0.
    * - **V2**: Version 2.0.
@@ -125,12 +124,12 @@ export class AddPrivateRegistryRequest extends $dara.Model {
   transPerHour?: number;
   /**
    * @remarks
-   * The username of the image registry.
+   * The username of the image repository.
    * 
    * This parameter is required.
    * 
    * @example
-   * xxxxx
+   * demo_user
    */
   userName?: string;
   /**

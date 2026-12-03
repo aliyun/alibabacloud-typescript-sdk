@@ -23,6 +23,7 @@ export class ListAssetSelectionTargetRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The globally unique identifier (GUID) of the asset.
@@ -37,6 +38,7 @@ export class ListAssetSelectionTargetRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selectionKey: 'SelectionKey',
     };
   }
@@ -45,6 +47,7 @@ export class ListAssetSelectionTargetRequest extends $dara.Model {
     return {
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       selectionKey: 'string',
     };
   }

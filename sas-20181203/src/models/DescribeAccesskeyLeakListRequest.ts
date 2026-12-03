@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: **1**.
+   * Specifies the page number of the current page during paging in a paged query. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,9 @@ export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query. The maximum value of PageSize is 100. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-   * > Do not leave PageSize empty.
+   * Specifies the maximum number of entries to return on each page in a paged query.  
+   * The maximum value of the PageSize parameter is 100. The default number of entries displayed per page during paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
+   * > Do not leave the PageSize parameter empty.
    * 
    * This parameter is required.
    * 
@@ -26,7 +27,7 @@ export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The AccessKey ID that you want to query. Only exact match is supported.
+   * Specifies the AccessKey ID to query. Only exact match is supported.
    * 
    * @example
    * yourAccessKeyID
@@ -34,7 +35,7 @@ export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
    * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
@@ -43,7 +44,7 @@ export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The discovery time of the leaked information that you want to query. All AccessKey leak information discovered after this point in time is returned. This parameter is a UNIX timestamp. Unit: milliseconds.
+   * Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1614155361489
@@ -51,9 +52,9 @@ export class DescribeAccesskeyLeakListRequest extends $dara.Model {
   startTs?: number;
   /**
    * @remarks
-   * The processing status of the leaked AccessKey information that you want to query. Valid values:
-   * - **pending**: unprocessed
-   * - **dealed**: processed.
+   * Specifies the processing status of the leaked AccessKey information to query. Valid values:
+   * - **pending**: Unprocessed.
+   * - **dealed**: Processed.
    * 
    * @example
    * pending

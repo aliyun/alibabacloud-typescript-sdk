@@ -167,7 +167,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBuildRisk extends
 export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the malicious sample.
+   * The malicious sample ID.
    * 
    * @example
    * 1811
@@ -175,7 +175,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem
   id?: string;
   /**
    * @remarks
-   * The name of the malicious sample.
+   * The malicious sample name.
    * 
    * @example
    * abnormal binary file
@@ -207,7 +207,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem
 export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFile extends $dara.Model {
   /**
    * @remarks
-   * The information about malicious sample items.
+   * The malicious sample item information.
    */
   item?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem[];
   /**
@@ -413,7 +413,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulRiskClass exte
 export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVul extends $dara.Model {
   /**
    * @remarks
-   * The information about vulnerability items.
+   * The vulnerability item information.
    */
   item?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulItem[];
   /**
@@ -468,17 +468,17 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetail extends $dara.Mo
   baseline?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBaseline;
   /**
    * @remarks
-   * The information about risky image build commands.
+   * The risky image build command information.
    */
   buildRisk?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBuildRisk;
   /**
    * @remarks
-   * The configuration information for malicious samples.
+   * The malicious sample configuration information.
    */
   maliciousFile?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFile;
   /**
    * @remarks
-   * The information about sensitive files.
+   * The sensitive file information.
    */
   sensitiveFile?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetailSensitiveFile;
   /**
@@ -533,7 +533,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetail extends $dara.Mo
 export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   /**
    * @remarks
-   * The policy instance ID in the cluster.
+   * The instance ID of the policy in the cluster.
    * 
    * @example
    * ack-0
@@ -541,7 +541,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   ackPolicyInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether all namespaces are included. Valid values:
+   * Indicates whether all namespaces are included. Valid values:
    * 
    * - **1**: Yes.
    * - **0**: No.
@@ -552,7 +552,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c1fdb5fd8d**7163
@@ -617,7 +617,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The page number from which to display the query results. Default value: **1**.
+   * The page number of the returned results. Default value: **1**.
    * 
    * @example
    * 4
@@ -638,7 +638,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   imageName?: string[];
   /**
    * @remarks
-   * The image label.
+   * The image tag.
    */
   label?: string[];
   /**
@@ -653,7 +653,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether the policy supports malicious images from the Internet. Valid values:
+   * Indicates whether the policy supports malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -664,7 +664,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -704,7 +704,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The ID of the policy template.
+   * The policy template ID.
    * 
    * @example
    * 1204
@@ -712,7 +712,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy supports unscanned images. Valid values:
+   * Indicates whether the policy supports unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -797,7 +797,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
 export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -818,7 +818,7 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned by the request.
+   * The message returned by the API request.
    * 
    * @example
    * success
@@ -826,7 +826,7 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * E819FD71-D240-5E54-AA7F-20FED2ECBEB6
@@ -834,10 +834,10 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the API call is successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: The API call is successful.
+   * - **false**: The API call fails.
    * 
    * @example
    * true

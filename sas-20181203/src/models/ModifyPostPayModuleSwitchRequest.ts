@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyPostPayModuleSwitchRequestEdrModuleSwitch extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable automatic binding of new assets to the EDR module. Valid values: 0: disabled. 1: enabled.
+   * Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class ModifyPostPayModuleSwitchRequestEdrModuleSwitch extends $dara.Model
 export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dara.Model {
   /**
    * @remarks
-   * The Agentless detection module. Valid values:
+   * The agentless detection module. Valid values:
    * - **0**: disabled
    * - **1**: enabled
    * 
@@ -55,7 +55,7 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
   agentless?: number;
   /**
    * @remarks
-   * The AI digitalization feature.
+   * The AI digital human module.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
    * - **0**: disabled
    * - **1**: enabled
    * 
-   * >Notice: The switch for the basic service module cannot be manually modified. This module is enabled when any other module is enabled, and disabled when all other modules are disabled.</notice>
+   * >Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
    * 
    * @example
    * 1
@@ -85,7 +85,7 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
   basicService?: number;
   /**
    * @remarks
-   * The Cloud Security Posture Management module. Valid values:
+   * The cloud security configuration check module. Valid values:
    * - **0**: disabled
    * - **1**: enabled
    * 
@@ -95,7 +95,17 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
   cspm?: number;
   /**
    * @remarks
-   * The Cloud Threat Detection and Response module. Valid values:
+   * The Agentic cloud security configuration check module. Valid values:
+   * - **0**: disabled
+   * - **1**: enabled
+   * 
+   * @example
+   * 1
+   */
+  cspmInstance?: number;
+  /**
+   * @remarks
+   * The threat analysis and response module. Valid values:
    * - **0**: disabled
    * - **1**: enabled
    * 
@@ -113,6 +123,16 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
    * 1
    */
   ctdrStorage?: number;
+  /**
+   * @remarks
+   * The image scan module. Valid values:
+   * - **0**: disabled
+   * - **1**: enabled
+   * 
+   * @example
+   * 1
+   */
+  imageScan?: number;
   /**
    * @remarks
    * The host and container security module. Valid values:
@@ -145,7 +165,7 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
   sdk?: number;
   /**
    * @remarks
-   * The Serverless security module. Valid values:
+   * The serverless security module. Valid values:
    * - **0**: disabled
    * - **1**: enabled
    * 
@@ -180,8 +200,10 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
       antiRansomware: 'AntiRansomware',
       basicService: 'BasicService',
       cspm: 'Cspm',
+      cspmInstance: 'CspmInstance',
       ctdr: 'Ctdr',
       ctdrStorage: 'CtdrStorage',
+      imageScan: 'ImageScan',
       postHost: 'PostHost',
       rasp: 'Rasp',
       sdk: 'Sdk',
@@ -198,8 +220,10 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
       antiRansomware: 'number',
       basicService: 'number',
       cspm: 'number',
+      cspmInstance: 'number',
       ctdr: 'number',
       ctdrStorage: 'number',
+      imageScan: 'number',
       postHost: 'number',
       rasp: 'number',
       sdk: 'number',
@@ -221,7 +245,7 @@ export class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends $dar
 export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -229,19 +253,25 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
-   * - true: Only prechecks the request and does not perform the actual operation.
-   * - false: Performs the actual operation.
+   * Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The switch configuration for the EDR module.
+   * The switch configurations for the EDR module.
    */
   edrModuleSwitch?: ModifyPostPayModuleSwitchRequestEdrModuleSwitch;
   /**
    * @remarks
-   * Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:
+   * Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
+   * 
+   * @example
+   * false
+   */
+  freeTrial?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to automatically bind new assets to host and container protection. Valid values:
    * 
    * - **0**: disabled
    * - **1**: enabled
@@ -267,7 +297,7 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
    * @remarks
    * The pay-as-you-go instance ID. This parameter is required.
    * 
-   * > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
+   * > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
    * 
    * @example
    * postpay-sas-**
@@ -275,18 +305,18 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
   postPayInstanceId?: string;
   /**
    * @remarks
-   * The switch status of the pay-as-you-go modules. The value is a JSON string. Valid values:
+   * The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
    * - Key:
-   *   - **VUL**: Vulnerability fixing module
-   *   - **CSPM**: Cloud Security Posture Management module
-   *   - **AGENTLESS**: Agentless detection module
-   *   - **SERVERLESS**: Serverless security module
-   *   - **CTDR**: Cloud Threat Detection and Response module
-   *   - **POST_HOST**: Host and container security module
-   *   - **SDK**: Malicious file detection SDK module
-   *   - **RASP**: Application protection module
-   *   - **CTDR_STORAGE**: Log management module
-   *   - **ANTI_RANSOMWARE**: Anti-ransomware management
+   *   - **VUL**: vulnerability fixing module
+   *   - **CSPM**: cloud security posture management module
+   *   - **AGENTLESS**: agentless detection module
+   *   - **SERVERLESS**: serverless security module
+   *   - **CTDR**: threat analysis and response module
+   *   - **POST_HOST**: host and container security module
+   *   - **SDK**: malicious file detection SDK module
+   *   - **RASP**: application protection module
+   *   - **CTDR_STORAGE**: log management module
+   *   - **ANTI_RANSOMWARE**: anti-ransomware management
    * - Value: 0 indicates disabled, and 1 indicates enabled.
    * 
    * > The values of modules that are not specified remain unchanged.
@@ -299,7 +329,7 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
   postPayModuleSwitch?: string;
   /**
    * @remarks
-   * The switch status of the pay-as-you-go modules.
+   * The switches of pay-as-you-go modules.
    * >Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
    */
   postPayModuleSwitchObj?: ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj;
@@ -308,6 +338,7 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
       edrModuleSwitch: 'EdrModuleSwitch',
+      freeTrial: 'FreeTrial',
       postPaidHostAutoBind: 'PostPaidHostAutoBind',
       postPaidHostAutoBindVersion: 'PostPaidHostAutoBindVersion',
       postPayInstanceId: 'PostPayInstanceId',
@@ -321,6 +352,7 @@ export class ModifyPostPayModuleSwitchRequest extends $dara.Model {
       clientToken: 'string',
       dryRun: 'boolean',
       edrModuleSwitch: ModifyPostPayModuleSwitchRequestEdrModuleSwitch,
+      freeTrial: 'boolean',
       postPaidHostAutoBind: 'number',
       postPaidHostAutoBindVersion: 'number',
       postPayInstanceId: 'string',

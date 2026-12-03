@@ -5,18 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCheckPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Array of policies to delete
+   * The array of policies to delete.
    * 
    * This parameter is required.
    */
   policyIds?: number[];
   /**
    * @remarks
-   * Policy type for custom check rule:
-   * 
-   * *   **STANDARD**: Standard-level policy
-   * *   **REQUIREMENT**: Requirement-level policy
-   * *   **SECTION**: Section-level policy
+   * The policy type of the custom check item rule. Valid values:
+   * - **STANDARD**: standard
+   * - **REQUIREMENT**: requirement
+   * - **SECTION**: section
    * 
    * This parameter is required.
    * 
@@ -24,10 +23,12 @@ export class DeleteCheckPolicyRequest extends $dara.Model {
    * STANDARD
    */
   policyType?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       policyIds: 'PolicyIds',
       policyType: 'PolicyType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -35,6 +36,7 @@ export class DeleteCheckPolicyRequest extends $dara.Model {
     return {
       policyIds: { 'type': 'array', 'itemType': 'number' },
       policyType: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

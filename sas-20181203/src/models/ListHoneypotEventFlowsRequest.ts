@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotEventFlowsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: **1**.
+   * The page number of the current page for paging. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListHoneypotEventFlowsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether the event has been handled. Valid values:
+   * Specifies whether the event is handled. Valid values:
    * - **y**: Handled. 
    * - **n**: Unhandled. 
    * - **a**: All.
@@ -25,7 +25,7 @@ export class ListHoneypotEventFlowsRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -34,8 +34,8 @@ export class ListHoneypotEventFlowsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paged query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 20
@@ -43,7 +43,7 @@ export class ListHoneypotEventFlowsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Invalid parameter.
+   * An invalid parameter.
    * 
    * @example
    * 9F4E6157-9600-5588-86B9-38F09067****
@@ -52,7 +52,7 @@ export class ListHoneypotEventFlowsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the alert event.
-   * >You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to obtain this parameter.
+   * > You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to query this parameter.
    * 
    * @example
    * 7455818

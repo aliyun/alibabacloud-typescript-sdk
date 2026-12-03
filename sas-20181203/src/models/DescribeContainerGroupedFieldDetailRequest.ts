@@ -11,7 +11,7 @@ export class DescribeContainerGroupedFieldDetailRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"name\\":\\"clusterId\\",\\"value\\":\\"cfd26658431084c73a48dd97328ba8acf\\"}]
+   * [{\"name\":\"clusterId\",\"value\":\"cfd26658431084c73a48dd97328ba8acf\"}]
    */
   criteria?: string;
   /**

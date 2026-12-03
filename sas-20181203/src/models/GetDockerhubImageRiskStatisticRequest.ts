@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDockerhubImageRiskStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * The risk types that you want to query.
+   * The image risk types to query. This parameter is required. You must specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.
    */
   types?: string[];
   static names(): { [key: string]: string } {

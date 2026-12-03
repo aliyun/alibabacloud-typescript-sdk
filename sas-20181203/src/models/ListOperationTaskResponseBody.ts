@@ -16,12 +16,12 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
    * The name of the check item.
    * 
    * @example
-   * 开启恶意主机行为防御功能
+   * Enable malicious host behavior defense
    */
   checkShowName?: string;
   /**
    * @remarks
-   * The processing time of the task.
+   * The processing time of the task. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1723173101010
@@ -29,7 +29,7 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   dealTime?: number;
   /**
    * @remarks
-   * The error code.
+   * The error code returned when the operation task fails.
    * 
    * @example
    * BackUpScriptError
@@ -45,11 +45,9 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * Whether the instance is released:
-   * 
-   * - true: Released
-   * 
-   * - false: Not released
+   * Specifies whether the instance is released. Valid values:
+   * - true: Released.
+   * - false: Not released.
    * 
    * @example
    * true
@@ -65,7 +63,7 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The timestamp of the latest check, in milliseconds.
+   * The timestamp of the latest check. Unit: milliseconds.
    * 
    * @example
    * 1723173101000
@@ -73,7 +71,7 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   lastCheckTime?: number;
   /**
    * @remarks
-   * The ID of the region where the server is located.
+   * The region ID of the server.
    * 
    * @example
    * cn-shenzhen
@@ -81,13 +79,11 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The type of repair supported by the check item:
+   * The repair type supported by the check item. Valid values:
    * 
-   * - **1**:Supports repair and rollback operations
-   * 
-   * - **2**:Supports repair but not rollback
-   * 
-   * - **3**:Redirect to a third-party platform for operation
+   * - **1**: Supports repair and rollback.
+   * - **2**: Supports repair but does not support rollback.
+   * - **3**: Redirects to a third-party platform for operations.
    * 
    * @example
    * 1
@@ -95,12 +91,10 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   repairSupportType?: number;
   /**
    * @remarks
-   * The risk level of the detected alert. Values:
+   * The risk level of the scanned alert. Valid values:
    * 
    * - **high**: High risk.
-   * 
    * - **medium**: Medium risk.
-   * 
    * - **low**: Low risk.
    * 
    * @example
@@ -109,7 +103,7 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The ID of the main task.
+   * The ID of the root task.
    * 
    * @example
    * 01db51b0e5307bb703a22611c86f****
@@ -117,47 +111,28 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * The status of the task. Possible values:
+   * The status of the task. Valid values:
    * 
-   * - **INIT**:Initialization
-   * 
-   * - **FAIL**:Processing failed
-   * 
-   * - **THROTTLING**:Repairing concurrently
-   * 
-   * - **IN_BACKUP**:Backing up
-   * 
-   * - **BACKED_UP**:Backed up
-   * 
-   * - **BACKUP_FAIL**:Backup failed
-   * 
-   * - **REPAIRING**:Repairing
-   * 
-   * - **REPAIR_SUCCESS**:Repair succeeded
-   * 
-   * - **REPAIR_FAIL**:Repair failed
-   * 
-   * - **REPAIR_SUCCESS_VERIFYING**:Verifying repair success
-   * 
-   * - **REPAIR_SUCCESS_UNVERIFIED**:Verification of repair success failed
-   * 
-   * - **REPAIR_SUCCESS_VERIFIED**:Verification of repair success succeeded
-   * 
-   * - **REPAIR_RE_EXECUTE**:Re-executing repair
-   * 
-   * - **ROLL_BACKING**:Rolling back
-   * 
-   * - **ROLL_BACKED**:Rolled back
-   * 
-   * - **ROLL_BACK_FAIL**:Rollback failed
-   * 
-   * - **ROLL_BACK_INIT**:Initiating rollback
-   * 
-   * - **ROLL_BACK_VERIFYING**:Verifying rollback success
-   * 
-   * - **ROLL_BACK_UNVERIFIED**:Verification of rollback success failed
-   * 
-   * - **ROLL_BACK_VERIFIED**:Verification of rollback success succeeded
+   * - **INIT**: Initialized.
+   * - **FAIL**: Processing failed.
+   * - **THROTTLING**: Repairing concurrently.
+   * - **IN_BACKUP**: Backing up.
+   * - **BACKED_UP**: Backed up.
+   * - **BACKUP_FAIL**: Backup failed.
+   * - **REPAIRING**: Repairing.
+   * - **REPAIR_SUCCESS**: Repair succeeded.
+   * - **REPAIR_FAIL**: Repair failed.
+   * - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
+   * - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
+   * - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
+   * - **REPAIR_RE_EXECUTE**: Re-executing repair.
+   * - **ROLL_BACKING**: Rolling back.
+   * - **ROLL_BACKED**: Rolled back.
+   * - **ROLL_BACK_FAIL**: Rollback failed.
+   * - **ROLL_BACK_INIT**: Rollback initiated.
+   * - **ROLL_BACK_VERIFYING**: Verifying rollback success.
+   * - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
+   * - **ROLL_BACK_VERIFIED**: Rollback success verified.
    * 
    * @example
    * REPAIRING
@@ -168,16 +143,14 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
    * The display status of the repair task.
    * 
    * @example
-   * 回滚已验证
+   * Rollback verified
    */
   statusShowName?: string;
   /**
    * @remarks
-   * Whether rollback is supported:
-   * 
-   * - true: Supported
-   * 
-   * - false: Not supported
+   * Specifies whether rollback is supported. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -193,11 +166,9 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The type of the operation task being queried:
-   * 
-   * - REPAIR: Repair
-   * 
-   * - ROLLBACK: Rollback
+   * The type of the operation task to query. Valid values:
+   * - REPAIR: Repair.
+   * - ROLLBACK: Rollback.
    * 
    * @example
    * REPAIR
@@ -259,7 +230,7 @@ export class ListOperationTaskResponseBodyOperationTasks extends $dara.Model {
 export class ListOperationTaskResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 20
@@ -267,7 +238,7 @@ export class ListOperationTaskResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paginated query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -275,7 +246,7 @@ export class ListOperationTaskResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of items to display per page in a paginated query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -283,7 +254,7 @@ export class ListOperationTaskResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records in the query result.
+   * The total number of entries returned.
    * 
    * @example
    * 149
@@ -319,17 +290,17 @@ export class ListOperationTaskResponseBodyPageInfo extends $dara.Model {
 export class ListOperationTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Detailed instance information list of operation tasks.
+   * The list of detailed instance information for the operation tasks.
    */
   operationTasks?: ListOperationTaskResponseBodyOperationTasks[];
   /**
    * @remarks
-   * Page information when performing a paginated query.
+   * The paging information for a paging query.
    */
   pageInfo?: ListOperationTaskResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the current request, which is a unique identifier generated by Alibaba Cloud for this request and can be used for troubleshooting and problem localization.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 3956048F-9D73-5EDB-834B-4827BB48****

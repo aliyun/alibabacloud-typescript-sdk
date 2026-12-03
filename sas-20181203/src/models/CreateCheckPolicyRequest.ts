@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCheckPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the parent policy.
+   * The ID of the associated parent policy.
    *       
-   * (The specific dependency order from low to high is Section -> Requirement -> Standard)
+   * (The dependency hierarchy from lowest to highest is section > requirement > standard.)
    * 
    * @example
    * 123
@@ -25,10 +25,10 @@ export class CreateCheckPolicyRequest extends $dara.Model {
   policyShowName?: string;
   /**
    * @remarks
-   * The policy category type for custom check rules:
-   * - **STANDARD**: Add to a standard.
-   * - **REQUIREMENT**: Add to a requirement.
-   * - **SECTION**: Add to a section.
+   * The policy classification type of the custom check item rule. Valid values:
+   * - **STANDARD**: Adds a standard.
+   * - **REQUIREMENT**: Adds a requirement.
+   * - **SECTION**: Adds a section.
    * 
    * This parameter is required.
    * 
@@ -38,11 +38,20 @@ export class CreateCheckPolicyRequest extends $dara.Model {
   policyType?: string;
   /**
    * @remarks
-   * The name of the major policy category (required when PolicyType is STANDARD):
-   * - **AISPM**: AI Configuration Management (AISPM).
-   * - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM).
-   * - **RISK**: Security Risk.
-   * - **COMPLIANCE**: Compliance Risk.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+   * - **AISPM**: AI configuration management (AISPM).
+   * - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
+   * - **RISK**: Security risk.
+   * - **COMPLIANCE**: Compliance risk.
    * 
    * @example
    * AISPM
@@ -53,6 +62,7 @@ export class CreateCheckPolicyRequest extends $dara.Model {
       dependentPolicyId: 'DependentPolicyId',
       policyShowName: 'PolicyShowName',
       policyType: 'PolicyType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -62,6 +72,7 @@ export class CreateCheckPolicyRequest extends $dara.Model {
       dependentPolicyId: 'number',
       policyShowName: 'string',
       policyType: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateClientAlertModeRequest extends $dara.Model {
   /**
    * @remarks
-   * The protection mode. Valid values:
-   * 
-   * - **strict**: Strict mode. Defense mode has a risk of false positives. Use Defense mode during critical event protection periods.
+   * Specifies the protection mode. Valid values:
+   * - **strict**: Strict mode. Defense mode has a certain risk of false positives and is recommended during critical event protection.
    * - **balance**: Balanced mode. Defense mode detects more suspicious risks while reducing false positives.
    * 
    * @example
    * balance
    */
   mode?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of server UUIDs.
@@ -22,6 +22,7 @@ export class UpdateClientAlertModeRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       mode: 'Mode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
@@ -29,6 +30,7 @@ export class UpdateClientAlertModeRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       mode: 'string',
+      resourceDirectoryAccountId: 'number',
       uuids: { 'type': 'array', 'itemType': 'string' },
     };
   }

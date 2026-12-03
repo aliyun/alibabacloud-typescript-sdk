@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number Settings of the current page for paging in a paged query. Default value: **1**.
+   * The page number Settings for the current page during paging in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page for paging in a paged query. Default value: 20.
+   * The maximum number of entries per page during paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
@@ -31,8 +31,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The path name description.
-   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+   * The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
    * 
    * @example
    * ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User
@@ -40,8 +39,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pathNameDesc?: string;
   /**
    * @remarks
-   * The path type.
-   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+   * The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
    * 
    * @example
    * role_escalation
@@ -49,7 +47,7 @@ export class ListAttackPathWhitelistRequest extends $dara.Model {
   pathType?: string;
   /**
    * @remarks
-   * The whitelist name.
+   * The name of the whitelist.
    * 
    * @example
    * test

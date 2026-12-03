@@ -303,7 +303,7 @@ export class DescribeGraph4InvestigationOnlineResponseBodyDataVertexList extends
    * The properties.
    * 
    * @example
-   * {\\"DomainName\\": {\\"SupportScratchDetection\\": False, \\"Description\\": \\"The name of the domain.\\", \\"Required\\": True, \\"UpdateAllowed\\": False, \\"Type\\": \\"string\\", \\"Immutable\\": False}}
+   * {\"DomainName\": {\"SupportScratchDetection\": False, \"Description\": \"The name of the domain.\", \"Required\": True, \"UpdateAllowed\": False, \"Type\": \"string\", \"Immutable\": False}}
    */
   properties?: string;
   /**

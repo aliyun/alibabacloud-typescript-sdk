@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrictEventNameRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the language for requests and response messages. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese.
    * - **en**: English.
@@ -14,15 +14,26 @@ export class DescribeStrictEventNameRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

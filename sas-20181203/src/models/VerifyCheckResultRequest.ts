@@ -12,15 +12,16 @@ export class VerifyCheckResultRequest extends $dara.Model {
    * @remarks
    * Specifies whether to forcibly execute the specified check item. Default value: false.
    * 
-   * - true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.
-   * - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.
+   * - true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.
+   * - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
    */
   force?: boolean;
   /**
    * @remarks
-   * The list of instance IDs for the check item assets.
+   * The list of instance IDs for the assets of the check items.
    */
   instanceIds?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the task. Valid values:
@@ -36,6 +37,7 @@ export class VerifyCheckResultRequest extends $dara.Model {
       checkIds: 'CheckIds',
       force: 'Force',
       instanceIds: 'InstanceIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskSource: 'TaskSource',
     };
   }
@@ -45,6 +47,7 @@ export class VerifyCheckResultRequest extends $dara.Model {
       checkIds: { 'type': 'array', 'itemType': 'number' },
       force: 'boolean',
       instanceIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       taskSource: 'string',
     };
   }

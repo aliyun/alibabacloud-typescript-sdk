@@ -45,9 +45,9 @@ export class ListAttackPathEventResponseBodyAttackPathEventListDstAsset extends 
   regionId?: string;
   /**
    * @remarks
-   * The sensitive asset flag. Valid values:
-   * - **0**: non-sensitive asset
-   * - **1**: sensitive asset
+   * Indicates whether the asset is sensitive. Valid values:
+   * - **0**: The asset is not sensitive.
+   * - **1**: The asset is sensitive.
    * 
    * @example
    * 1
@@ -137,9 +137,9 @@ export class ListAttackPathEventResponseBodyAttackPathEventListSrcAsset extends 
   regionId?: string;
   /**
    * @remarks
-   * The sensitive asset flag. Valid values:
-   * - **0**: non-sensitive asset
-   * - **1**: sensitive asset
+   * Indicates whether the asset is sensitive. Valid values:
+   * - **0**: The asset is not sensitive.
+   * - **1**: The asset is sensitive.
    * 
    * @example
    * 0
@@ -189,7 +189,7 @@ export class ListAttackPathEventResponseBodyAttackPathEventListSrcAsset extends 
 export class ListAttackPathEventResponseBodyAttackPathEventList extends $dara.Model {
   /**
    * @remarks
-   * The destination asset.
+   * The end asset.
    */
   dstAsset?: ListAttackPathEventResponseBodyAttackPathEventListDstAsset;
   /**
@@ -202,7 +202,7 @@ export class ListAttackPathEventResponseBodyAttackPathEventList extends $dara.Mo
   eventId?: number;
   /**
    * @remarks
-   * The timestamp of the latest detection. Unit: milliseconds.
+   * The timestamp when the event was last detected. Unit: milliseconds.
    * 
    * @example
    * 1742869699000
@@ -250,7 +250,7 @@ export class ListAttackPathEventResponseBodyAttackPathEventList extends $dara.Mo
   riskLevel?: string;
   /**
    * @remarks
-   * The source asset.
+   * The start asset.
    */
   srcAsset?: ListAttackPathEventResponseBodyAttackPathEventListSrcAsset;
   static names(): { [key: string]: string } {
@@ -299,7 +299,7 @@ export class ListAttackPathEventResponseBodyAttackPathEventList extends $dara.Mo
 export class ListAttackPathEventResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paging query.
+   * The number of entries returned on the current page for a paging query.
    * 
    * @example
    * 20
@@ -307,7 +307,7 @@ export class ListAttackPathEventResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The current page number for a paging query.
    * 
    * @example
    * 1

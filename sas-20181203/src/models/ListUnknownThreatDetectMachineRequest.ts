@@ -5,20 +5,31 @@ import * as $dara from '@darabonba/typescript';
 export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
    */
   currentPage?: number;
   /**
+   * @remarks
+   * The status of the alert event. Valid values:
+   * - **1**: pending
+   * - **2**: ignored
+   * - **4**: confirmed
+   * - **8**: marked as false positive
+   * - **16**: processing
+   * - **32**: resolved
+   * - **64**: expired
+   * - **604**: marked as false positive by the system
+   * 
    * @example
    * 1
    */
   eventStatus?: number;
   /**
    * @remarks
-   * The maximum number of entries to display per page in a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -26,7 +37,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The server name or IP address.
+   * The name or IP address of the server.
    * 
    * @example
    * test-ecs
@@ -34,11 +45,11 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The machine running status. Valid values:
+   * The running status of the server. Valid values:
    * 
-   * - **monitoring**: warning in progress
-   * - **blocking**: under control
-   * - **studying**: learning in progress
+   * - **monitoring**: alerting
+   * - **blocking**: blocking
+   * - **studying**: learning
    * - **study_finish**: learning completed
    * 
    * @example
@@ -58,7 +69,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
   studyMode?: string;
   /**
    * @remarks
-   * The end of the model creation time range. The value is a timestamp in milliseconds.
+   * The end time of the time range when the model was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1768891966346
@@ -66,7 +77,7 @@ export class ListUnknownThreatDetectMachineRequest extends $dara.Model {
   studyTimeEnd?: number;
   /**
    * @remarks
-   * The start of the model creation time range. The value is a timestamp in milliseconds.
+   * The start time of the time range when the model was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1768891966344

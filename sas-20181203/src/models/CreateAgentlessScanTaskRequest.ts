@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentlessScanTaskRequestTargets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the source ECS custom image to be remediated. The image must be located in the region specified by RegionId of this target.
+   * The ID of the source ECS custom image to be remediated. The image must be located in the region specified by the RegionId parameter of the target.
    * 
    * @example
    * m-bp1example123456789
@@ -21,7 +21,7 @@ export class CreateAgentlessScanTaskRequestTargets extends $dara.Model {
   originImageName?: string;
   /**
    * @remarks
-   * The name of the ECS image generated after remediation.
+   * The name of the ECS image generated after the remediation is completed.
    * 
    * @example
    * patched-image-20260909
@@ -37,7 +37,7 @@ export class CreateAgentlessScanTaskRequestTargets extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of vulnerability identifiers to be fixed. At least one vulnerability identifier must be specified, and each identifier must be unique and non-empty.
+   * The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.
    */
   vulnerabilityIds?: string[];
   static names(): { [key: string]: string } {
@@ -83,7 +83,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   assetSelectionType?: string;
   /**
    * @remarks
-   * The image retention period, in days. This parameter takes effect only for host detection. It does not take effect for user snapshot detection or user custom image detection.
+   * The retention period of the image, in days. This parameter takes effect only for host detection and does not take effect for user snapshot detection or custom image detection.
    * 
    * @example
    * 1
@@ -99,7 +99,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The source of the API call, which is used to collect statistics on scan task volume and scan data volume by source. If this parameter is not specified, the value is empty.
+   * The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
    * 
    * @example
    * image-console
@@ -107,7 +107,7 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The region ID, which is usually automatically populated by the gateway.
+   * The region ID. This parameter is usually automatically populated by the gateway.
    * 
    * @example
    * cn-shanghai
@@ -117,8 +117,8 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable the cost-saving mode. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Enable.
+   * - **false**: Disable.
    * 
    * @example
    * true
@@ -136,8 +136,8 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
    * @remarks
    * Specifies whether to detect data cloud disks. Valid values:
    * 
-   * - **true**: Detected.
-   * - **false**: Not detected.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -147,10 +147,10 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
    * @remarks
    * The target type. Valid values:
    * 
-   * - **1**: Host detection - detection by snapshot.
-   * - **2**: Host detection - detection by image.
+   * - **1**: Host detection by using snapshots.
+   * - **2**: Host detection by using images.
    * - **3**: User snapshot detection.
-   * - **2**: User custom image detection.
+   * - **2**: Custom image detection.
    * 
    * This parameter is required.
    * 
@@ -160,14 +160,14 @@ export class CreateAgentlessScanTaskRequest extends $dara.Model {
   targetType?: number;
   /**
    * @remarks
-   * The list of targets for image security remediation. Each target specifies the source image, the region, the name of the remediated image, and the vulnerability identifiers to be fixed.
+   * The list of targets for image security remediation. Each target specifies the source image, the region, the name of the remediated image, and the identifiers of the vulnerabilities to be remediated.
    */
   targets?: CreateAgentlessScanTaskRequestTargets[];
   /**
    * @remarks
    * The UUIDs of the assets to be detected.
    * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of servers.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetClusterCheckSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to query.
+   * The ID of the cluster.
    * 
    * This parameter is required.
    * 

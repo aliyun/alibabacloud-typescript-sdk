@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainSecureSuggestsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -15,7 +15,7 @@ export class DescribeDomainSecureSuggestsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 218.249.*.*

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotEventTrendRequest extends $dara.Model {
   /**
    * @remarks
-   * End time, timestamp format.
+   * The end time in timestamp format.
    * 
    * @example
    * 1687831329169
@@ -13,10 +13,9 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
   endTimeStamp?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -24,12 +23,12 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The risk levels of the alert events.
+   * The list of risk levels.
    */
   riskLevelList?: string[];
   /**
    * @remarks
-   * The source IP address of the attack.
+   * The IP address of the attack source.
    * 
    * This parameter is required.
    * 
@@ -39,7 +38,7 @@ export class GetHoneypotEventTrendRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * Start time, timestamp format.
+   * The start time in timestamp format.
    * 
    * @example
    * 1683516557757

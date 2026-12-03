@@ -14,6 +14,9 @@ export class DescribeVulExportInfoRequest extends $dara.Model {
    */
   exportId?: number;
   /**
+   * @remarks
+   * The ID of the resource directory account.
+   * 
    * @example
    * 1
    */

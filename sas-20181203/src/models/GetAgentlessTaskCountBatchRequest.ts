@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentlessTaskCountBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The detection object type. Valid values:
+   * The object type for detection. Valid values:
    * 
    * - **1**: host snapshot
    * - **2**: host image

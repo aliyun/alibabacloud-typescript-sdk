@@ -97,7 +97,7 @@ export class DescribeRiskCheckSummaryResponseBodyRiskCheckSummaryGroups extends 
    * The name of the check item category.
    * 
    * @example
-   * 身份认证及权限
+   * Identity authentication and permissions
    */
   title?: string;
   static names(): { [key: string]: string } {

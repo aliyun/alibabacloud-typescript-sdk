@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the custom configuration item for the check item. The name is unique within the check item.
+   * The name of the custom configuration item for the check item. The name is unique within the same check item.
    * 
    * @example
    * IPList
@@ -13,7 +13,7 @@ export class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
    * 
    * @example
    * DELETE
@@ -55,7 +55,7 @@ export class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends $dara.Mod
 export class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the repair flow that corresponds to the repair operation.
+   * The ID of the repair flow corresponding to the repair operation.
    * 
    * @example
    * 7fec0a3395b345c18f108ffc9fc0****
@@ -63,7 +63,7 @@ export class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends $dara.Mod
   flowId?: string;
   /**
    * @remarks
-   * The name of the repair parameter for the check item. The name is unique within the check item.
+   * The name of the repair parameter for the check item. The name is unique within the same check item.
    * 
    * @example
    * IPLists
@@ -71,7 +71,7 @@ export class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
    * 
    * @example
    * DELETE
@@ -136,9 +136,10 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
    * The repair parameters supported by the repair feature of the check item.
    */
   repairConfigs?: VerifyCheckCustomConfigShrinkRequestRepairConfigs[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The validation type for Threat Detection Service parameters. Valid values:
+   * The parameter validation type for Threat Detection Service. Valid values:
    * - **REPAIR_CONFIG**: repair and custom parameter validation (default).
    * - **CHECK_ITEM_CONFIG**: custom check item validation.
    * 
@@ -152,6 +153,7 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
       customCheckConfigShrink: 'CustomCheckConfig',
       customConfigs: 'CustomConfigs',
       repairConfigs: 'RepairConfigs',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -162,6 +164,7 @@ export class VerifyCheckCustomConfigShrinkRequest extends $dara.Model {
       customCheckConfigShrink: 'string',
       customConfigs: { 'type': 'array', 'itemType': VerifyCheckCustomConfigShrinkRequestCustomConfigs },
       repairConfigs: { 'type': 'array', 'itemType': VerifyCheckCustomConfigShrinkRequestRepairConfigs },
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

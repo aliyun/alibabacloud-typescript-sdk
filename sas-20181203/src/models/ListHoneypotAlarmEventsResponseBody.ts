@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList extends $dara.Model {
   /**
    * @remarks
-   * The extended value that corresponds to the field key.
+   * The extended value of the field key.
    * 
    * @example
    * dest_ip_ext
@@ -21,7 +21,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldLis
   fieldKey?: string;
   /**
    * @remarks
-   * The type of the field. You can ignore this internal parameter.
+   * The field type. This is an internal field and can be ignored.
    * 
    * @example
    * level1_item3
@@ -29,7 +29,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldLis
   fieldType?: string;
   /**
    * @remarks
-   * The value that corresponds to the field key.
+   * The value of the field key.
    * 
    * @example
    * 1
@@ -73,7 +73,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   alarmEventId?: number;
   /**
    * @remarks
-   * The name of the alert event.
+   * The alert event name.
    * 
    * @example
    * Attack Honeypot
@@ -81,7 +81,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   alarmEventName?: string;
   /**
    * @remarks
-   * The type of the alert event.
+   * The alert event type.
    * 
    * @example
    * Initial Access
@@ -97,7 +97,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   alarmUniqueInfo?: string;
   /**
    * @remarks
-   * The total number of times that the alert event was generated.
+   * The total number of occurrences of the event.
    * 
    * @example
    * 11
@@ -105,7 +105,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   eventCount?: number;
   /**
    * @remarks
-   * The timestamp that indicates the time when the alert event was first detected. Unit: milliseconds.
+   * The timestamp when the event was first detected. Unit: milliseconds.
    * 
    * @example
    * 1658193602000
@@ -113,7 +113,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   firstTime?: number;
   /**
    * @remarks
-   * The timestamp that indicates the time when the alert event was last detected. Unit: milliseconds.
+   * The timestamp when the event was last detected. Unit: milliseconds.
    * 
    * @example
    * 1660610772000
@@ -121,16 +121,16 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
   lastTime?: number;
   /**
    * @remarks
-   * The risk information.
+   * The list of risk summaries.
    */
   mergeFieldList?: ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList[];
   /**
    * @remarks
-   * The handling status of the alert event. Valid values:
+   * The processing status of the alert event. Valid values:
    * 
-   * *   **1**: pending
-   * *   **2**: ignored
-   * *   **4**: confirmed
+   * - **1**: Pending
+   * - **2**: Ignored
+   * - **4**: Confirmed
    * 
    * @example
    * 1
@@ -140,9 +140,9 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
    * @remarks
    * The risk level. Valid values:
    * 
-   * *   **2**: low
-   * *   **3**: medium
-   * *   **4**: high
+   * - **2**: Low risk
+   * - **3**: Medium risk
+   * - **4**: High risk
    * 
    * @example
    * 2
@@ -193,7 +193,7 @@ export class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents extends $dar
 export class ListHoneypotAlarmEventsResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of entries returned on the current page when paging.
    * 
    * @example
    * 2
@@ -201,7 +201,7 @@ export class ListHoneypotAlarmEventsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number.
    * 
    * @example
    * 1
@@ -217,7 +217,7 @@ export class ListHoneypotAlarmEventsResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 69
@@ -253,7 +253,7 @@ export class ListHoneypotAlarmEventsResponseBodyPageInfo extends $dara.Model {
 export class ListHoneypotAlarmEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The alert events.
+   * The list of alert events.
    */
   honeypotAlarmEvents?: ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents[];
   /**

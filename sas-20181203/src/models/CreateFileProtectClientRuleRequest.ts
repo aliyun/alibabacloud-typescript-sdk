@@ -8,11 +8,8 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
    * The alert notification level. Valid values:
    * 
    * - 0: No alert.
-   * 
    * - 1: Reminder.
-   * 
    * - 2: Suspicious.
-   * 
    * - 3: High-risk.
    * 
    * @example
@@ -21,10 +18,10 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
   alertLevel?: number;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
-   * xxx
+   * 8d4a7c16-25d9-4b74-b5a7-4b97d277e246
    */
   clientToken?: string;
   /**
@@ -64,18 +61,18 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The list of process monitoring paths. Wildcards are supported.
+   * The list of paths monitored by processes. Wildcards are supported.
    * 
    * This parameter is required.
    */
   procPaths?: string[];
   /**
    * @remarks
-   * The action to take when the policy is hit. Valid values:
+   * The action to perform when the rule is matched. Valid values:
    * 
-   * - **monitor**: Alert.
-   * - **block**: Block.
-   * - **pass**: Allow.
+   * - **monitor**: Generates an alert.
+   * - **block**: Blocks the operation.
+   * - **pass**: Allows the operation.
    * 
    * This parameter is required.
    * 
@@ -95,7 +92,7 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule status. Valid values:
+   * The status of the rule. Valid values:
    * 
    * - **0**: Disabled.
    * - **1**: Enabled.
@@ -108,7 +105,7 @@ export class CreateFileProtectClientRuleRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The switch ID that corresponds to the rule.
+   * The ID of the switch associated with the rule.
    * 
    * @example
    * FILE_PROTECT_RULE_SWITCH_TYPE_0000

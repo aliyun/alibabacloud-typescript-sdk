@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the check items.
+   * The list of check item IDs.
    */
   checkIds?: number[];
   /**
    * @remarks
-   * The key that you want to use to search for check items in fuzzy match mode.
+   * The keyword for fuzzy search of check items.
    * 
    * @example
    * OSS
@@ -18,12 +18,12 @@ export class ListCheckResultRequest extends $dara.Model {
   checkKey?: string;
   /**
    * @remarks
-   * Source type of the situation awareness check item.
+   * The source type of the Threat Detection Service check item.
    */
   checkTypes?: string[];
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 2
@@ -33,9 +33,8 @@ export class ListCheckResultRequest extends $dara.Model {
    * @remarks
    * Specifies whether the check item supports custom parameters. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: Supported.
+   * - **false**: Not supported.
    * 
    * @example
    * true
@@ -43,65 +42,42 @@ export class ListCheckResultRequest extends $dara.Model {
   customParam?: boolean;
   /**
    * @remarks
-   * The instance IDs of the cloud services that you want to query. Separate multiple IDs with commas (,).
+   * The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The asset type of the cloud services. Valid values:
+   * The asset types of the cloud services. Valid values:
    * 
-   * - **ECS**: Elastic Compute Service (ECS)
-   * 
-   * - **SLB**: Server Load Balancer (SLB)
-   * 
-   * - **RDS**: ApsaraDB RDS
-   * 
-   * - **MONGODB**: ApsaraDB for MongoDB (MongoDB)
-   * 
-   * - **KVSTORE**: ApsaraDB for Redis (Redis)
-   * 
-   * - **ACR**: Container Registry
-   * 
-   * - **CSK**: Container Service for Kubernetes (ACK)
-   * 
-   * - **VPC**: Virtual Private Cloud (VPC)
-   * 
-   * - **ACTIONTRAIL**: ActionTrail
-   * 
-   * - **CDN**: Alibaba Cloud CDN (CDN)
-   * 
-   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
-   * 
-   * - **RDC**: Apsara Devops
-   * 
-   * - **RAM**: Resource Access Management (RAM)
-   * 
-   * - **DDOS**: Anti-DDoS
-   * 
-   * - **WAF**: Web Application Firewall (WAF)
-   * 
-   * - **OSS**: Object Storage Service (OSS)
-   * 
-   * - **POLARDB**: PolarDB
-   * 
-   * - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
-   * 
-   * - **MSE**: Microservices Engine (MSE)
-   * 
-   * - **NAS**: File Storage NAS (NAS)
-   * 
-   * - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
-   * 
-   * - **EIP**: Elastic IP Address (EIP)
+   * - **ECS**: cloud server.
+   * - **SLB**: load balancing.
+   * - **RDS**: RDS database.
+   * - **MONGODB**: MongoDB database.
+   * - **KVSTORE**: Redis database.
+   * - **ACR**: ACR.
+   * - **CSK**: CSK.
+   * - **VPC**: VPC.
+   * - **ACTIONTRAIL**: ActionTrail.
+   * - **CDN**: CDN.
+   * - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+   * - **RDC**: Apsara Devops.
+   * - **RAM**: RAM.
+   * - **DDOS**: distributed deny service.
+   * - **WAF**: WAF.
+   * - **OSS**: access control.
+   * - **POLARDB**: PolarDB.
+   * - **POSTGRESQL**: PostgreSQL.
+   * - **MSE**: MSE.
+   * - **NAS**: NAS.
+   * - **SDDP**: SDDP.
+   * - **EIP**: EIP.
    */
   instanceTypes?: string[];
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -109,16 +85,30 @@ export class ListCheckResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether fixing is supported. Valid values:
+   * The end time for the last check filter.
    * 
-   * - **SUPPORT_REPAIR**
+   * @example
+   * 1794153700000
+   */
+  lastCheckTimeEnd?: number;
+  /**
+   * @remarks
+   * The start time for the last check filter.
    * 
-   * - **NOT_SUPPORT_REPAIR**
+   * @example
+   * 1794153600000
+   */
+  lastCheckTimeStart?: number;
+  /**
+   * @remarks
+   * Specifies whether remediation is supported. Valid values:
+   * - **SUPPORT_REPAIR**: Supported.
+   * - **NOT_SUPPORT_REPAIR**: Not supported.
    */
   operationTypes?: string[];
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100.
+   * The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
    * 
    * @example
    * 50
@@ -128,9 +118,8 @@ export class ListCheckResultRequest extends $dara.Model {
    * @remarks
    * The region ID of the instance. Valid values:
    * 
-   * - **cn-hangzhou**: International
-   * 
-   * - **ap-southeast-1**: Singapore
+   * - **cn-hangzhou**: China (Hangzhou).
+   * - **ap-southeast-1**: Singapore.
    * 
    * @example
    * cn-hangzhou
@@ -138,14 +127,13 @@ export class ListCheckResultRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the requirements.
+   * The list of requirement IDs.
    */
   requirementIds?: number[];
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the member in the resource directory.
-   * 
-   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the IDs.
+   * The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****
@@ -153,65 +141,55 @@ export class ListCheckResultRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The risk levels of check items. Separate multiple risk levels with commas (,). Valid values:
+   * The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:
    * 
-   * - **HIGH**
-   * 
-   * - **MEDIUM**
-   * 
-   * - **LOW**
+   * - **HIGH**: High.
+   * - **MEDIUM**: Medium.
+   * - **LOW**: Low.
    */
   riskLevels?: string[];
   /**
    * @remarks
-   * The types of the conditions based on which check items are sorted. Valid values:
+   * The sorting type for check items. Valid values:
    * 
-   * - **RISK_LEVEL**: risk level
-   * 
-   * - **STATUS**: status
+   * - **RISK_LEVEL**: Risk level.
+   * - **STATUS**: Check item status.
    */
   sortTypes?: string[];
   /**
    * @remarks
-   * The standard IDs.
+   * The list of standard IDs.
    */
   standardIds?: number[];
   /**
    * @remarks
-   * The statuses of check items. Separate multiple statuses with commas (,). Valid values:
+   * The list of check item statuses. Separate multiple statuses with commas (,). Valid values:
    * 
-   * - **PASS**
-   * 
-   * - **NOT_PASS**
-   * 
-   * - **CHECKING**
-   * 
-   * - **NOT_CHECK**
-   * 
-   * - **WHITELIST**
+   * - **PASS**: Passed.
+   * - **NOT_PASS**: Not passed.
+   * - **CHECKING**: Checking.
+   * - **NOT_CHECK**: Not checked.
+   * - **WHITELIST**: Whitelisted.
+   * - **FAILED**: Failed.
    */
   statuses?: string[];
   /**
    * @remarks
-   * Delete the custom category in a custom inspection item.
+   * The custom category of the custom check items to delete.
    */
   taskSources?: string[];
   /**
    * @remarks
-   * The types of check standards.
+   * The list of check standard types.
    */
   types?: string[];
   /**
    * @remarks
-   * The cloud service providers. Valid values:
-   * 
-   * - **ALIYUN**: Alibaba Cloud
-   * 
-   * - **TENCENT**: Tencent Cloud
-   * 
-   * - **AWS**: Amazon Web Services (AWS)
-   * 
-   * - **MICROSOFT**: Microsoft Azure
+   * The cloud provider. Valid values:
+   * - **ALIYUN**: Alibaba Cloud.
+   * - **TENCENT**: Other cloud providers.
+   * - **AWS**: Other cloud providers.
+   * - **MICROSOFT**: Other cloud providers.
    */
   vendors?: string[];
   static names(): { [key: string]: string } {
@@ -224,6 +202,8 @@ export class ListCheckResultRequest extends $dara.Model {
       instanceIds: 'InstanceIds',
       instanceTypes: 'InstanceTypes',
       lang: 'Lang',
+      lastCheckTimeEnd: 'LastCheckTimeEnd',
+      lastCheckTimeStart: 'LastCheckTimeStart',
       operationTypes: 'OperationTypes',
       pageSize: 'PageSize',
       regionId: 'RegionId',
@@ -249,6 +229,8 @@ export class ListCheckResultRequest extends $dara.Model {
       instanceIds: { 'type': 'array', 'itemType': 'string' },
       instanceTypes: { 'type': 'array', 'itemType': 'string' },
       lang: 'string',
+      lastCheckTimeEnd: 'number',
+      lastCheckTimeStart: 'number',
       operationTypes: { 'type': 'array', 'itemType': 'string' },
       pageSize: 'number',
       regionId: 'string',

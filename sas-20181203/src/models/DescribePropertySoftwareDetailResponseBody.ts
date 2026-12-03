@@ -220,7 +220,7 @@ export class DescribePropertySoftwareDetailResponseBody extends $dara.Model {
   pageInfo?: DescribePropertySoftwareDetailResponseBodyPageInfo;
   /**
    * @remarks
-   * Details list of the queried software asset\\"s fingerprint information.
+   * Details list of the queried software asset\"s fingerprint information.
    */
   propertys?: DescribePropertySoftwareDetailResponseBodyPropertys[];
   /**

@@ -21,12 +21,12 @@ export class ListCheckItemsRequest extends $dara.Model {
   checkShowName?: string;
   /**
    * @remarks
-   * The source type of the situational awareness check item.
+   * The source type of the Threat Detection Service check item.
    */
   checkTypes?: string[];
   /**
    * @remarks
-   * Specifies the page number to display when performing a paginated query. The starting value is **1**, and the default value is **1**.
+   * The page number of the current page to return during a paged query. For paging, pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -34,11 +34,9 @@ export class ListCheckItemsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for requests and responses. The default value is **zh**. Values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -46,14 +44,22 @@ export class ListCheckItemsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.
-   * 
-   * > It is recommended that the PageSize value is not left empty.
+   * The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The status of the check item.
@@ -67,6 +73,7 @@ export class ListCheckItemsRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statuses: 'Statuses',
     };
   }
@@ -79,6 +86,7 @@ export class ListCheckItemsRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       statuses: { 'type': 'array', 'itemType': 'string' },
     };
   }

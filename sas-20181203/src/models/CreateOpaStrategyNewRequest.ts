@@ -6,8 +6,7 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends $dara.Mo
   /**
    * @remarks
    * The ID of the baseline check item.
-   * 
-   * > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query the ID.
+   * >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
    * 
    * @example
    * hc.image.checklist.identify.hc_exploit_couchdb_linux.item
@@ -16,8 +15,7 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends $dara.Mo
   /**
    * @remarks
    * The name of the baseline check item.
-   * 
-   * > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query the name.
+   * >You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
    * 
    * @example
    * Unauthorized access to CouchDB configuration risk
@@ -49,12 +47,12 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends $dara.Mo
 export class CreateOpaStrategyNewRequestAlarmDetailBaseline extends $dara.Model {
   /**
    * @remarks
-   * The baseline check items.
+   * The list of baseline check items.
    */
   item?: CreateOpaStrategyNewRequestAlarmDetailBaselineItem[];
   /**
    * @remarks
-   * The risk levels.
+   * The risk level.
    */
   riskLevel?: string[];
   static names(): { [key: string]: string } {
@@ -89,9 +87,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBaseline extends $dara.Model 
 export class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the image build risk.
-   * 
-   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the ID of the malicious sample.
+   * The ID of the risky image build command type.
+   * >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
    * 
    * @example
    * key
@@ -99,9 +96,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends $dara.M
   id?: string;
   /**
    * @remarks
-   * The name of the image build risk.
-   * 
-   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the ID of the malicious sample.
+   * The name of the risky image build command type.
+   * >You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
    * 
    * @example
    * name
@@ -133,12 +129,12 @@ export class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends $dara.M
 export class CreateOpaStrategyNewRequestAlarmDetailBuildRisk extends $dara.Model {
   /**
    * @remarks
-   * The configuration of image build risk.
+   * The list of risk items.
    */
   item?: CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem[];
   /**
    * @remarks
-   * The risk levels.
+   * The list of risk levels.
    */
   riskLevel?: string[];
   static names(): { [key: string]: string } {
@@ -174,8 +170,7 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends $da
   /**
    * @remarks
    * The ID of the malicious sample.
-   * 
-   * > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query the ID.
+   * >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
    * 
    * @example
    * 3685699
@@ -184,8 +179,7 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends $da
   /**
    * @remarks
    * The name of the malicious sample.
-   * 
-   * > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query the name.
+   * >You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
    * 
    * @example
    * abnormal binary file
@@ -217,12 +211,12 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends $da
 export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFile extends $dara.Model {
   /**
    * @remarks
-   * The malicious samples.
+   * The list of malicious samples.
    */
   item?: CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem[];
   /**
    * @remarks
-   * The risk levels.
+   * The list of risk levels.
    */
   riskLevel?: string[];
   static names(): { [key: string]: string } {
@@ -257,9 +251,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailMaliciousFile extends $dara.M
 export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sensitive files.
-   * 
-   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the ID of the malicious sample.
+   * The ID of the sensitive file type.
+   * >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
    * 
    * @example
    * key
@@ -267,9 +260,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends $da
   id?: string;
   /**
    * @remarks
-   * The name of the sensitive files.
-   * 
-   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the ID of the malicious sample.
+   * The name of the sensitive file type.
+   * >You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
    * 
    * @example
    * name
@@ -301,12 +293,12 @@ export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends $da
 export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFile extends $dara.Model {
   /**
    * @remarks
-   * The configuration of sensitive file.
+   * The list of sensitive file check items.
    */
   item?: CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem[];
   /**
    * @remarks
-   * The risk levels.
+   * The list of risk levels.
    */
   riskLevel?: string[];
   static names(): { [key: string]: string } {
@@ -341,9 +333,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailSensitiveFile extends $dara.M
 export class CreateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   /**
    * @remarks
-   * The ID of the vulnerability.
-   * 
-   * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query the ID.
+   * The vulnerability ID.
+   * >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
    * CVE-2023-36034
@@ -351,9 +342,8 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the vulnerability.
-   * 
-   * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query the name.
+   * The vulnerability name.
+   * >You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
    * Microsoft Edge vul
@@ -385,11 +375,9 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
 export class CreateOpaStrategyNewRequestAlarmDetailVulRiskClass extends $dara.Model {
   /**
    * @remarks
-   * The ID of the vulnerability types. Valid values:
-   * 
-   * - **cve**: system vulnerability
-   * 
-   * - **app**: application vulnerability
+   * The ID of the vulnerability type. Valid values:
+   * - **cve**: System vulnerability.
+   * - **app**: Application vulnerability.
    * 
    * @example
    * cve
@@ -397,14 +385,12 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulRiskClass extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The name of the vulnerability. Valid values:
-   * 
-   * - **system vulnerability**
-   * 
-   * - **application vulnerability**
+   * The name of the vulnerability type. Valid values:
+   * - **System vulnerability**
+   * - **Application vulnerability**
    * 
    * @example
-   * 系统漏洞
+   * System vulnerability
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -433,17 +419,17 @@ export class CreateOpaStrategyNewRequestAlarmDetailVulRiskClass extends $dara.Mo
 export class CreateOpaStrategyNewRequestAlarmDetailVul extends $dara.Model {
   /**
    * @remarks
-   * The vulnerabilities.
+   * The list of vulnerabilities.
    */
   item?: CreateOpaStrategyNewRequestAlarmDetailVulItem[];
   /**
    * @remarks
-   * Risk type of vulnerability.
+   * The list of vulnerability types.
    */
   riskClass?: CreateOpaStrategyNewRequestAlarmDetailVulRiskClass[];
   /**
    * @remarks
-   * The risk levels.
+   * The list of risk levels.
    */
   riskLevel?: string[];
   static names(): { [key: string]: string } {
@@ -483,27 +469,27 @@ export class CreateOpaStrategyNewRequestAlarmDetailVul extends $dara.Model {
 export class CreateOpaStrategyNewRequestAlarmDetail extends $dara.Model {
   /**
    * @remarks
-   * The baseline risks.
+   * The baseline.
    */
   baseline?: CreateOpaStrategyNewRequestAlarmDetailBaseline;
   /**
    * @remarks
-   * The configuration of image build risk.
+   * The information about risky image build commands.
    */
   buildRisk?: CreateOpaStrategyNewRequestAlarmDetailBuildRisk;
   /**
    * @remarks
-   * The malicious sample risks.
+   * The malicious sample information.
    */
   maliciousFile?: CreateOpaStrategyNewRequestAlarmDetailMaliciousFile;
   /**
    * @remarks
-   * The configuration of sensitive file.
+   * The sensitive file information.
    */
   sensitiveFile?: CreateOpaStrategyNewRequestAlarmDetailSensitiveFile;
   /**
    * @remarks
-   * The vulnerability risks.
+   * The vulnerability information.
    */
   vul?: CreateOpaStrategyNewRequestAlarmDetailVul;
   static names(): { [key: string]: string } {
@@ -553,9 +539,9 @@ export class CreateOpaStrategyNewRequestAlarmDetail extends $dara.Model {
 export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster node to which the rule is applied.
+   * The instance ID of the policy in the cluster.
    * 
-   * > This parameter is not required when you create the instance.
+   * >Notice: This parameter is not required when you create a policy.
    * 
    * @example
    * ack-p-1
@@ -563,11 +549,10 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   ackPolicyInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether to include all namespaces. Valid values:
+   * Specifies whether all namespaces are included. Valid values:
    * 
-   * - **1**: includes all namespaces.
-   * 
-   * - **0**: does not include all namespaces.
+   * - **1**: Yes.
+   * - **0**: No.
    * 
    * @example
    * 1
@@ -575,9 +560,8 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The ID of the cluster that is specified in the rule.
-   * 
-   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to query the cluster ID.
+   * The ID of the cluster included in the policy.
+   * >You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
    * 
    * @example
    * cc50d***015d2
@@ -585,9 +569,9 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The namespaces.
+   * The list of namespaces.
    * 
-   * > This parameter is valid only when the AllNamespace parameter is set to 0.
+   * >Notice: This parameter takes effect only when AllNamespace is set to 0.
    */
   namespaceList?: string[];
   static names(): { [key: string]: string } {
@@ -623,14 +607,13 @@ export class CreateOpaStrategyNewRequestScopes extends $dara.Model {
 export class CreateOpaStrategyNewRequest extends $dara.Model {
   /**
    * @remarks
-   * The risks that you want to detect by using the rule.
+   * The details of the alert content included in the policy.
    */
   alarmDetail?: CreateOpaStrategyNewRequestAlarmDetail;
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * > This parameter is deprecated.
+   * >Notice: **[Deprecated]**</notice>
    * 
    * @example
    * cfa7e2fb8c221483ba59e098c34c6****
@@ -640,15 +623,15 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
    * @remarks
    * The cluster name.
    * 
-   * > This parameter is deprecated.
+   * >Notice: **[Deprecated]**</notice>
    * 
    * @example
-   * *
+   * sas-test-cnnf
    */
   clusterName?: string;
   /**
    * @remarks
-   * The rule description.
+   * The policy description.
    * 
    * @example
    * default policy
@@ -656,21 +639,20 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The image names.
+   * The list of image names.
    */
   imageName?: string[];
   /**
    * @remarks
-   * The container tags.
+   * The list of container labels.
    */
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the rule supports malicious Internet images. Valid values:
+   * Specifies whether the policy supports malicious images from the Internet. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: Supported.
+   * - **false**: Not supported.
    * 
    * @example
    * true
@@ -678,13 +660,11 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The action that is performed when the rule is hit. Valid values:
+   * The action to perform when the policy is matched. Valid values:
    * 
-   * - **1**: trigger alerts
-   * 
-   * - **2**: block
-   * 
-   * - **3**: allow
+   * - **1**: Alert.
+   * - **2**: Block.
+   * - **3**: Allow.
    * 
    * @example
    * 1
@@ -692,16 +672,15 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   ruleAction?: number;
   /**
    * @remarks
-   * The application scope of the rule.
+   * The list of policy scopes.
    */
   scopes?: CreateOpaStrategyNewRequestScopes[];
   /**
    * @remarks
-   * The rule ID.
+   * The policy ID.
+   * >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
-   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query the rule ID.
-   * 
-   * > This parameter is invalid when you create a rule.
+   * <notice>This parameter does not take effect when you create a policy.
    * 
    * @example
    * 16
@@ -709,7 +688,7 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   strategyId?: number;
   /**
    * @remarks
-   * The rule name.
+   * The policy name.
    * 
    * @example
    * default
@@ -717,9 +696,8 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The ID of the rule template.
-   * 
-   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query the ID of the rule template.
+   * The policy template ID.
+   * >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109
@@ -727,11 +705,10 @@ export class CreateOpaStrategyNewRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the rule supports unscanned images. Valid values:
+   * Specifies whether the policy supports unscanned images. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: Supported.
+   * - **false**: Not supported.
    * 
    * @example
    * true

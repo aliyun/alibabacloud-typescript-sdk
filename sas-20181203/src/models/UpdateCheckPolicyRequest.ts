@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCheckPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * ID of the associated parent policy.
+   * The ID of the associated parent policy.
    * 
-   * (The specific dependency hierarchy, from low to high, is Section -> Requirement -> Standard).
+   * (The dependency hierarchy from lowest to highest is section, requirement, and standard.)
    * 
    * @example
    * 1000000000002
@@ -15,8 +15,8 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
   dependentPolicyId?: number;
   /**
    * @remarks
-   * ID of the custom policy.
-   * > You can obtain this parameter by calling the [ListCheckPolicies](~~ListCheckPolicies~~) API.
+   * The ID of the custom policy.
+   * >You can call the [ListCheckPolicies](~~ListCheckPolicies~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -26,7 +26,7 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * Name of the custom classification.
+   * The name of the custom classification.
    * 
    * @example
    * testPolicyName
@@ -34,10 +34,10 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
   policyShowName?: string;
   /**
    * @remarks
-   * Classification type of the custom check item rule:
-   * - **STANDARD**: Add to standard.
-   * - **REQUIREMENT**: Add to requirement.
-   * - **SECTION**: Add to section.
+   * The policy classification type of the custom check item rule. Valid values:
+   * - **STANDARD**: Adds an associated standard.
+   * - **REQUIREMENT**: Adds an associated requirement.
+   * - **SECTION**: Adds an associated section.
    * 
    * This parameter is required.
    * 
@@ -46,11 +46,16 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
    */
   policyType?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
-   * Name of the associated major policy category (required when PolicyType is STANDARD):
-   * - **AISPM**: AI Configuration Management (AISPM).
-   * - **RISK**: Security Risk.
-   * - **COMPLIANCE**: Compliance Risk.
+   * The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+   * - **AISPM**: AI configuration management (AISPM).
+   * - **RISK**: Security risk.
+   * - **COMPLIANCE**: Compliance risk.
    * 
    * @example
    * AISPM
@@ -62,6 +67,7 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
       policyId: 'PolicyId',
       policyShowName: 'PolicyShowName',
       policyType: 'PolicyType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -72,6 +78,7 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
       policyId: 'number',
       policyShowName: 'string',
       policyType: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

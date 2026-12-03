@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientConfSetupRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource tag of the client to query.
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * Specifies the client resource tag to query.
    * 
    * This parameter is required.
    * 
@@ -18,7 +27,7 @@ export class DescribeClientConfSetupRequest extends $dara.Model {
    * The policy value. Valid values:
    * - major
    * - advanced
-   * - basic.
+   * - basic
    * 
    * This parameter is required.
    * 
@@ -28,6 +37,7 @@ export class DescribeClientConfSetupRequest extends $dara.Model {
   strategyTagValue?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyTag: 'StrategyTag',
       strategyTagValue: 'StrategyTagValue',
     };
@@ -35,6 +45,7 @@ export class DescribeClientConfSetupRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       strategyTag: 'string',
       strategyTagValue: 'string',
     };

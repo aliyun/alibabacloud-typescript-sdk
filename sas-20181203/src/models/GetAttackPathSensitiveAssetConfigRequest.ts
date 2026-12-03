@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the attack path sensitive asset configuration.
+   * The ID of the sensitive asset setting for the attack path.
    * 
    * @example
    * apsac-123
@@ -14,7 +14,7 @@ export class GetAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The configuration type. Valid values:
-   * - asset_instance: asset.
+   * - asset_instance: Asset.
    * 
    * This parameter is required.
    * 

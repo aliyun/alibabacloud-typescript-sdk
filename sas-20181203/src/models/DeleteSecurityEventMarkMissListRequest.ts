@@ -10,7 +10,7 @@ export class DeleteSecurityEventMarkMissListRequest extends $dara.Model {
   ids?: number[];
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the member accounts in the resource folder.
+   * The ID of the Alibaba Cloud account to which the member account in the resource directory belongs.
    * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example

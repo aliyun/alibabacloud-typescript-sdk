@@ -15,7 +15,7 @@ export class DescribeCustomizeReportConfigDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The report ID.\\
+   * The report ID.\
    * Call the [DescribeCustomizeReportList](https://help.aliyun.com/document_detail/271655.html) operation to obtain the value of ReportId from the response.
    * 
    * This parameter is required.

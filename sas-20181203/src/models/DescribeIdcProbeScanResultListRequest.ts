@@ -9,7 +9,7 @@ export class DescribeIdcProbeScanResultListRequest extends $dara.Model {
    * > You can search for assets by instance ID, instance name, VPC ID, region, or public IP address.
    * 
    * @example
-   * [{\\"name\\":\\"scannedIp\\",\\"value\\":\\"192.168.2.11\\"}]
+   * [{\"name\":\"scannedIp\",\"value\":\"192.168.2.11\"}]
    */
   criteria?: string;
   /**

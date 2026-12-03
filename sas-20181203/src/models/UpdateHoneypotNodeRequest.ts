@@ -15,8 +15,7 @@ export class UpdateHoneypotNodeRequest extends $dara.Model {
   availableProbeNum?: number;
   /**
    * @remarks
-   * The ID of the management node.
-   * >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+   * The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

@@ -26,7 +26,7 @@ export class ModifySearchConditionRequest extends $dara.Model {
    *     "filterParams": [
    *         {
    *             "label": "UUID：xxx",
-   *             "value": "{\\"name\\":\\"uuidList\\",\\"value\\":\\"xxx\\"}"
+   *             "value": "{\"name\":\"uuidList\",\"value\":\"xxx\"}"
    *         }
    *     ],
    *     "LogicalExp": "OR"

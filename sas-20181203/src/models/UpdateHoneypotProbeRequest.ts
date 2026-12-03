@@ -13,7 +13,7 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
   arp?: boolean;
   /**
    * @remarks
-   * The probe name.
+   * The name of the probe.
    * 
    * @example
    * svwsx-vpc-4430
@@ -24,7 +24,7 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -40,8 +40,8 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
   ping?: boolean;
   /**
    * @remarks
-   * The probe ID.
-   * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+   * The ID of the probe.
+   * > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value.
    * 
    * This parameter is required.
    * 

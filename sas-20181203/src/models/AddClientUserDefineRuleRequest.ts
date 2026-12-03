@@ -7,8 +7,8 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The action type. Valid values:
    * 
-   * - **0**: allow
-   * - **1**: block
+   * - **0**: Add to allowlist
+   * - **1**: Add to blocklist
    * 
    * This parameter is required.
    * 
@@ -24,6 +24,14 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * /usr/sbin/s****
    */
   cmdline?: string;
+  /**
+   * @remarks
+   * The traffic direction for standard IP rules (when Type is set to 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
+   * 
+   * @example
+   * out
+   */
+  direction?: string;
   /**
    * @remarks
    * The domain name.
@@ -63,12 +71,12 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Rule1
+   * Rule 1
    */
   name?: string;
   /**
    * @remarks
-   * The new file path for file rename.
+   * The new file path for the renamed file.
    * 
    * @example
    * /etc/pam****
@@ -96,7 +104,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * 
    * - **windows**: Windows
    * - **linux**: Linux
-   * - **all**: all
+   * - **all**: All
    * 
    * @example
    * linux
@@ -104,7 +112,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The port number. This parameter is deprecated.
+   * The port number. **[Deprecated]**
    * 
    * @example
    * 22
@@ -112,7 +120,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The port number. Valid values: **1 to 65535**.
+   * The port number. Valid values: **1** to **65535**.
    * 
    * @example
    * 80
@@ -146,8 +154,8 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
    * 
-   * - **add**: Automatically added by default.
-   * - **del**: Not automatically added by default.
+   * - **add**: Added by default.
+   * - **del**: Not added by default.
    * 
    * @example
    * add
@@ -157,16 +165,16 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The rule type. Valid values:
    * 
-   * - **1**: process hash
-   * - **2**: command line
-   * - **3**: process network
-   * - **4**: file read/write
-   * - **5**: registry operation
-   * - **6**: dynamic-link library loading
-   * - **7**: file rename
-   * - **8**: network domain name
-   * - **9**: network IP
-   * - **10**: file path
+   * - **1**: Process hash
+   * - **2**: Command line
+   * - **3**: Process network
+   * - **4**: File read and write
+   * - **5**: Registry operation
+   * - **6**: Dynamic-link library loading
+   * - **7**: File renaming
+   * - **8**: Network domain name
+   * - **9**: Network IP address
+   * - **10**: File path
    * 
    * This parameter is required.
    * 
@@ -178,6 +186,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
     return {
       actionType: 'ActionType',
       cmdline: 'Cmdline',
+      direction: 'Direction',
       domain: 'Domain',
       filePath: 'FilePath',
       IP: 'IP',
@@ -201,6 +210,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
     return {
       actionType: 'number',
       cmdline: 'string',
+      direction: 'string',
       domain: 'string',
       filePath: 'string',
       IP: 'string',

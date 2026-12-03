@@ -43,7 +43,7 @@ export class DescribeImageVulWhiteListResponseBodyImageVulWhitelist extends $dar
    * - **target**: the target content. Format: namespace/image repository.
    * 
    * @example
-   * {\\"type\\":\\"repo\\",\\"target\\":[\\"sas_test/script_0209\\",\\"sas_test/script\\"]}
+   * {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
    */
   target?: string;
   /**

@@ -14,7 +14,7 @@ export class ModifyVulTargetRequest extends $dara.Model {
    *   - **emg**: Emergency vulnerability.
    * 
    * @example
-   * {\\"vulType\\":\\"sys\\"}
+   * {\"vulType\":\"sys\"}
    */
   config?: string;
   /**
@@ -28,7 +28,7 @@ export class ModifyVulTargetRequest extends $dara.Model {
    *   - **del**: Deselected.
    * 
    * @example
-   * [{\\"target\\": \\"9cd5c684-7201-4de5-ad2c-cea89a5e****\\", \\"targetType\\": \\"uuid\\", \\"flag\\": \\"add\\"}]
+   * [{\"target\": \"9cd5c684-7201-4de5-ad2c-cea89a5e****\", \"targetType\": \"uuid\", \"flag\": \"add\"}]
    */
   target?: string;
   static names(): { [key: string]: string } {

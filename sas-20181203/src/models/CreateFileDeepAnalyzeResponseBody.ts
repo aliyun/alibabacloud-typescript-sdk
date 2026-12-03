@@ -20,7 +20,7 @@ export class CreateFileDeepAnalyzeResponseBody extends $dara.Model {
    *   "result": 0,
    *   "file_analysis": {
    *     "summary": {
-   *       "ai_interpretation": "The file is a JetBrains PhpStorm stub generation tool script and is a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. The DPI engine analysis did not detect any dangerous function invoke, external input processing, code obfuscation, or malicious behavior characteristics. The file is determined to be normal."
+   *       "ai_interpretation": "This file is a JetBrains PhpStorm stub generation tool script and belongs to a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. The engine analysis did not find any dangerous function invocations, external input processing, encoding obfuscation, or malicious behavior characteristics, and determined it to be a normal file."
    *     }
    *   }
    * }
@@ -28,7 +28,7 @@ export class CreateFileDeepAnalyzeResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The phase description.
+   * The stage description.
    * 
    * @example
    * File hash parsed
@@ -44,7 +44,7 @@ export class CreateFileDeepAnalyzeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The phase status.
+   * The stage status.
    * 
    * @example
    * RUNNING

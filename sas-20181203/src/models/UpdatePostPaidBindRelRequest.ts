@@ -6,7 +6,6 @@ export class UpdatePostPaidBindRelRequestBindAction extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to bind all servers. Default value: **false**. Valid values:
-   * 
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -16,7 +15,7 @@ export class UpdatePostPaidBindRelRequestBindAction extends $dara.Model {
   bindAll?: boolean;
   /**
    * @remarks
-   * The type of free quota used for the binding operation.
+   * Specifies the type of free quota used for the binding action.
    * 
    * @example
    * freeEnterprise
@@ -24,12 +23,12 @@ export class UpdatePostPaidBindRelRequestBindAction extends $dara.Model {
   freeType?: string;
   /**
    * @remarks
-   * The UUIDs of the specified servers.
+   * Specifies the list of server UUIDs.
    */
   uuidList?: string[];
   /**
    * @remarks
-   * The Security Center protection edition to bind. Valid values:  
+   * Specifies the Security Center protection edition to bind. Valid values:  
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -74,9 +73,8 @@ export class UpdatePostPaidBindRelRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable automatic binding for newly added assets. Valid values:
-   * 
-   * - **0**: Disabled.
-   * - **1**: Enabled.
+   * - **0**: Disable.
+   * - **1**: Enable.
    * 
    * @example
    * 1
@@ -84,7 +82,7 @@ export class UpdatePostPaidBindRelRequest extends $dara.Model {
   autoBind?: number;
   /**
    * @remarks
-   * The edition to automatically bind to newly added assets. Valid values:
+   * Specifies the protection edition to automatically bind to newly added assets. Valid values:
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -97,7 +95,7 @@ export class UpdatePostPaidBindRelRequest extends $dara.Model {
   autoBindVersion?: number;
   /**
    * @remarks
-   * The action parameters for the binding operation.
+   * Specifies the action parameters for the binding operation.
    */
   bindAction?: UpdatePostPaidBindRelRequestBindAction[];
   /**
@@ -110,12 +108,12 @@ export class UpdatePostPaidBindRelRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run for the request. A value of true indicates that only a dry run is performed and no actual operation is executed. A value of false indicates that the request is normally executed. Default value: false.
+   * Specifies whether to perform a dry run on the request. true: performs a dry run and does not perform the actual operation. false: performs the actual operation. Default value: false.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The abbreviation of the cloud service. Valid values:
+   * Specifies the abbreviated name of the cloud service. Valid values:
    * - **sas**: Security Center
    * 
    * @example

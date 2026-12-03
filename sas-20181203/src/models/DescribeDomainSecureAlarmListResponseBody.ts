@@ -88,7 +88,7 @@ export class DescribeDomainSecureAlarmListResponseBodyAlarmList extends $dara.Mo
    * - **Y**: Handled.
    * 
    * @example
-   * y
+   * true
    */
   dealed?: boolean;
   /**
@@ -96,7 +96,7 @@ export class DescribeDomainSecureAlarmListResponseBodyAlarmList extends $dara.Mo
    * The description of the alert event.
    * 
    * @example
-   * The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user\\"s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.
+   * The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user\"s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.
    */
   description?: string;
   /**
@@ -217,7 +217,7 @@ export class DescribeDomainSecureAlarmListResponseBodyAlarmList extends $dara.Mo
    * The stage of the attack or intrusion.
    * 
    * @example
-   * [\\"authority_maintenance\\"]
+   * [\"authority_maintenance\"]
    */
   stages?: string;
   /**

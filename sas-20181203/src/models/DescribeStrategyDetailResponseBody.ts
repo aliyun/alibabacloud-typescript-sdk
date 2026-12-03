@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryResultListSubTypesCheckDetailsRulesParamList extends $dara.Model {
   /**
    * @remarks
-   * The options for the rule parameter when the parameter type is selection.
+   * The options for the rule parameter when the parameter type is Selection.
    * 
    * @example
    * 0,1,2,3
@@ -55,8 +55,8 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
    * @remarks
    * The type of the rule parameter. Valid values:
    * 
-   * - **1**: input
-   * - **2**: selection.
+   * - **1**: Input.
+   * - **2**: Selection.
    * 
    * @example
    * 1
@@ -116,7 +116,7 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   defaultValue?: number;
   /**
    * @remarks
-   * Indicates whether the rule is optional. Valid values:
+   * Specifies whether the rule is optional. Valid values:
    * 
    * - **1**: Optional.
    * - **0**: Not optional.
@@ -205,7 +205,7 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   checkItem?: string;
   /**
    * @remarks
-   * The list of rule information.
+   * The list of rules.
    */
   rules?: DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryResultListSubTypesCheckDetailsRules[];
   static names(): { [key: string]: string } {
@@ -254,7 +254,7 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   checkDetails?: DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryResultListSubTypesCheckDetails[];
   /**
    * @remarks
-   * Indicates whether the sub-risk item is selected. Valid values:
+   * Specifies whether the sub-risk item is selected. Valid values:
    * 
    * - **true**: Selected.
    * - **false**: Not selected.
@@ -265,10 +265,10 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   on?: boolean;
   /**
    * @remarks
-   * The supported operating system. Valid values:
+   * The supported operating systems. Valid values:
    * 
    * - **windows**
-   * - **linux**.
+   * - **linux**
    * 
    * @example
    * windows
@@ -276,7 +276,7 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   supportedOs?: string;
   /**
    * @remarks
-   * The type name of the sub-check item.
+   * The name of the sub-check item type.
    * 
    * @example
    * hc_exploit_redis
@@ -325,7 +325,7 @@ export class DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryRes
   alias?: string;
   /**
    * @remarks
-   * Indicates whether the risk item is selected. Valid values:
+   * Specifies whether the risk item is selected. Valid values:
    * 
    * - **true**: Selected.
    * - **false**: Not selected.
@@ -391,7 +391,7 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   customType?: string;
   /**
    * @remarks
-   * The detection cycle of the policy.
+   * The check cycle of the policy.
    * 
    * @example
    * 3
@@ -399,12 +399,12 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   cycleDays?: number;
   /**
    * @remarks
-   * The detection cycle of the policy. Valid values:
+   * The start time of the check cycle for the policy. Valid values:
    * 
    * - **0**: 00:00 to 06:00
    * - **6**: 06:00 to 12:00
    * - **12**: 12:00 to 18:00
-   * - **18**: 18:00 to 24:00.
+   * - **18**: 18:00 to 24:00
    * 
    * @example
    * 0
@@ -412,7 +412,7 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   cycleStartTime?: number;
   /**
    * @remarks
-   * The end time of the baseline check policy execution.
+   * The end time of the baseline check policy execution. The time is in the HH:mm:ss format.
    * 
    * @example
    * 03:00:00
@@ -444,12 +444,12 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   riskSubTypeName?: string;
   /**
    * @remarks
-   * The list of risk item whitelists.
+   * The whitelist of risk items.
    */
   riskTypeWhiteListQueryResultList?: DescribeStrategyDetailResponseBodyStrategyRiskTypeWhiteListQueryResultList[];
   /**
    * @remarks
-   * The start time of the baseline check policy.
+   * The start time of the baseline check policy. The time is in the HH:mm:ss format.
    * 
    * @example
    * 02:00:00
@@ -457,10 +457,10 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The method used to add assets to the policy. Valid values:
+   * The method used to add the assets to which the policy applies. Valid values:
    * 
-   * - **groupId**: Assets are added by asset group.
-   * - **uuid**: Assets are added individually.
+   * - **groupId**: Add by asset group.
+   * - **uuid**: Add by individual asset.
    * 
    * @example
    * groupId
@@ -468,10 +468,10 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * The type of the policy. Valid values:
+   * The method used to add the policy. Valid values:
    * 
-   * - **1**: system-added policy. The policy name is the default policy.
-   * - **2**: user-added policy.
+   * - **1**: System-added policy. The policy name is Default Policy.
+   * - **2**: User-added policy.
    * 
    * @example
    * 1
@@ -524,7 +524,7 @@ export class DescribeStrategyDetailResponseBodyStrategy extends $dara.Model {
 export class DescribeStrategyDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * C5B28F65-9245-5DC1-B3CF-5F2756A756A8
@@ -532,7 +532,7 @@ export class DescribeStrategyDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the policy.
+   * The policy information.
    */
   strategy?: DescribeStrategyDetailResponseBodyStrategy;
   static names(): { [key: string]: string } {

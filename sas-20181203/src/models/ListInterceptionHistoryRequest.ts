@@ -13,7 +13,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -32,20 +32,20 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
    * The alert name.
    * 
    * @example
-   * 异常访问。
+   * Unusual access
    */
   historyName?: string;
   /**
    * @remarks
-   * The types of exception events.
+   * The type of the unusual event.
    */
   interceptionTypes?: number[];
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -53,7 +53,7 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20

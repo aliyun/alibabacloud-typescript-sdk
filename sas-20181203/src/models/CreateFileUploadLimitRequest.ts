@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFileUploadLimitRequest extends $dara.Model {
   /**
    * @remarks
-   * The QPS limit on the files uploaded from the client. Valid values: 100 to 10000.
+   * Sets the QPS limit threshold for client file uploads. Valid values: 100 to 10000.
    * 
    * This parameter is required.
    * 
@@ -13,15 +13,25 @@ export class CreateFileUploadLimitRequest extends $dara.Model {
    * 100
    */
   limit?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       limit: 'Limit',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       limit: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

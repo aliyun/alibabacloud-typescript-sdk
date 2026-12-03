@@ -8,7 +8,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * The alias of the baseline category.
    * 
    * @example
-   * Access Key泄漏
+   * Access key leakage
    */
   baselineClassAlias?: string;
   /**
@@ -24,7 +24,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * The alias of the baseline sub-item.
    * 
    * @example
-   * Access Key泄漏
+   * Access key leakage
    */
   baselineItemAlias?: string;
   /**
@@ -40,7 +40,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * The alias of the baseline name.
    * 
    * @example
-   * Access Key泄漏
+   * Access key leakage
    */
   baselineNameAlias?: string;
   /**

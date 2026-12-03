@@ -31,7 +31,7 @@ export class DescribeSearchConditionResponseBodyConditionList extends $dara.Mode
    * >When **ConditionType** is set to **system**, **labelKey** exists and is used only for internationalization rendering.
    * 
    * @example
-   * {\\"filterParams\\":[{\\"labelKey\\":\\"a|b\\",\\"value\\":\\"{\\\\\\"name\\\\\\":\\\\\\"sadsasd\\\\\\",\\\\\\"value\\\\\\":\\\\\\"dasdsdas\\\\\\"}\\"}],\\"LogicalExp\\":\\"OR\\"}
+   * {\"filterParams\":[{\"labelKey\":\"a|b\",\"value\":\"{\\\"name\\\":\\\"sadsasd\\\",\\\"value\\\":\\\"dasdsdas\\\"}\"}],\"LogicalExp\":\"OR\"}
    */
   filterConditions?: string;
   /**

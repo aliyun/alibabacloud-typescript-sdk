@@ -16,7 +16,7 @@ export class UpdatePublishBatchRequest extends $dara.Model {
    * The name of the release batch.
    * 
    * @example
-   * 批次1
+   * Batch 1
    */
   batchName?: string;
   /**

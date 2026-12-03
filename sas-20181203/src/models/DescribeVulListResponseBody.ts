@@ -269,7 +269,7 @@ export class DescribeVulListResponseBodyVulRecordsExtendContentJson extends $dar
    * The returned message that indicates the urgent vulnerability.
    * 
    * @example
-   * com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\\n\\tat com.xxl.rpc.remoting.net.impl.servlet.serve"
+   * com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve"
    */
   emgProof?: string;
   /**

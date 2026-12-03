@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of account asset fingerprint entries on the current page.
+   * The number of account asset fingerprint entries returned on the current page.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during paging for a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
   nextToken?: string;
   /**
    * @remarks
-   * The number of account asset fingerprint entries per page in a paging query. Default value: **10**, which indicates 10 account asset fingerprint entries per page.
+   * The number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: **10**, which indicates that 10 account Asset fingerprint entries are returned on each page.
    * 
    * @example
    * 10
@@ -75,7 +75,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
 export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the account.
+   * The expiration time of the account. A value of **never** indicates that the account never expires.
    * 
    * @example
    * never
@@ -83,7 +83,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   accountsExpirationDate?: string;
   /**
    * @remarks
-   * The timestamp of the latest Asset Fingerprints scan. Unit: milliseconds.
+   * The timestamp of the latest scan for the asset fingerprints. Unit: milliseconds.
    * 
    * @example
    * 1649149566000
@@ -91,7 +91,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   createTimestamp?: number;
   /**
    * @remarks
-   * The details of the user groups to which the account belongs.
+   * The details of the user groups to which the queried account belongs.
    */
   groupNames?: string[];
   /**
@@ -136,7 +136,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   ip?: string;
   /**
    * @remarks
-   * Indicates whether the account is an interactive logon account. Valid values:
+   * Specifies whether the account is an interactive logon account. Valid values:
    * 
    * - **0**: No.
    * - **1**: Yes.
@@ -147,7 +147,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isCouldLogin?: number;
   /**
    * @remarks
-   * Indicates whether the password has expired. Valid values:
+   * Specifies whether the password has expired. Valid values:
    * 
    * - **0**: Expired.
    * - **1**: Not expired.
@@ -158,7 +158,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isPasswdExpired?: number;
   /**
    * @remarks
-   * Indicates whether the password is locked. Valid values:
+   * Specifies whether the password is locked. Valid values:
    * 
    * - **0**: Locked.
    * - **1**: Not locked.
@@ -169,7 +169,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isPasswdLocked?: number;
   /**
    * @remarks
-   * Indicates whether the account has ROOT permissions. Valid values:
+   * Specifies whether the account has root permissions. Valid values:
    * 
    * - **0**: No.
    * - **1**: Yes.
@@ -180,7 +180,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isRoot?: string;
   /**
    * @remarks
-   * Indicates whether the account is a sudo account. Valid values:
+   * Specifies whether the account is a sudo account. Valid values:
    * 
    * - **0**: No.
    * - **1**: Yes.
@@ -191,7 +191,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isSudoer?: number;
   /**
    * @remarks
-   * Indicates whether the user has expired. Valid values:
+   * Specifies whether the user has expired. Valid values:
    * 
    * - **0**: Expired.
    * - **1**: Not expired.
@@ -202,7 +202,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   isUserExpired?: number;
   /**
    * @remarks
-   * The source IP address of the last logon of the account.
+   * The source IP address of the last logon to the account.
    * 
    * @example
    * 192.168.XX.XX
@@ -210,7 +210,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   lastLoginIp?: string;
   /**
    * @remarks
-   * The time of the last logon of the account.
+   * The last logon time of the account. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-04-04 18:07:06
@@ -218,7 +218,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   lastLoginTime?: string;
   /**
    * @remarks
-   * The timestamp of the last logon of the account. Unit: milliseconds.
+   * The timestamp of the last logon to the account. Unit: milliseconds.
    * 
    * @example
    * 1649066826000
@@ -226,7 +226,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   lastLoginTimeDt?: number;
   /**
    * @remarks
-   * The timestamp of the last logon of the account. Unit: milliseconds.
+   * The timestamp of the last logon to the account. Unit: milliseconds.
    * 
    * @example
    * 1649066826000
@@ -234,7 +234,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   lastLoginTimestamp?: number;
   /**
    * @remarks
-   * The expiration time of the account password.
+   * The expiration time of the account password. A value of **never** indicates that the password never expires.
    * 
    * @example
    * never
@@ -242,7 +242,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   passwordExpirationDate?: string;
   /**
    * @remarks
-   * This parameter is deprecated and can be ignored.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * **
@@ -333,17 +333,17 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
 export class DescribePropertyUserDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information of the query result.
+   * The pagination information of the query results.
    */
   pageInfo?: DescribePropertyUserDetailResponseBodyPageInfo;
   /**
    * @remarks
-   * The details of the account asset fingerprint entries returned.
+   * The list of details about the queried account asset fingerprints.
    */
   propertys?: DescribePropertyUserDetailResponseBodyPropertys[];
   /**
    * @remarks
-   * The ID of the request. Alibaba Cloud generates a unique identifier for the request. You can use the ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 33A71BE3-2CC2-14CB-B460-33A1DD82953A

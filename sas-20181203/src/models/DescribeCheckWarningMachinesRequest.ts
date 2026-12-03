@@ -23,7 +23,7 @@ export class DescribeCheckWarningMachinesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The instance ID of the asset that you don\\"t want to query.
+   * The instance ID of the asset that you don\"t want to query.
    * 
    * @example
    * 2f64e1a0f9316c48*******

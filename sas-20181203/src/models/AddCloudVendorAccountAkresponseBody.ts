@@ -43,9 +43,9 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
    * @remarks
    * The status of the module. Valid values:
    * - **0**: In use
-   * - **1**: Exception
-   * - **2**: Verifying
-   * - **3**: Verification timed out
+   * - **1**: Usage exception
+   * - **2**: Validating
+   * - **3**: Validation timed out
    * 
    * @example
    * 0
@@ -93,10 +93,10 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
 export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey type. Valid values:
+   * The AK type. Valid values:
    * 
-   * - **primary**: Primary account
-   * - **sub**: Sub-account
+   * - **primary**: primary account
+   * - **sub**: sub-account
    * 
    * @example
    * sub
@@ -104,7 +104,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   akType?: string;
   /**
    * @remarks
-   * The unique ID of the AccessKey.
+   * The unique ID of the AK.
    * 
    * @example
    * 2158
@@ -112,7 +112,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   authId?: number;
   /**
    * @remarks
-   * The list of modules associated with the AccessKey.
+   * The list of modules associated with the AK.
    */
   authModules?: AddCloudVendorAccountAKResponseBodyDataAuthModules[];
   /**
@@ -127,7 +127,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   ctdrCloudUserId?: string;
   /**
    * @remarks
-   * The exception information of the AccessKey.
+   * The exception information of the AK.
    * 
    * @example
    * The IAM user is forbidden in the currently selected region
@@ -135,7 +135,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The AccessKey ID.
+   * The AK parameter ID.
    * 
    * @example
    * AE6SLd****
@@ -143,11 +143,11 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   secretId?: string;
   /**
    * @remarks
-   * The usage status of the AccessKey. Valid values:
+   * The usage status of the AK. Valid values:
    * - **0**: In use
-   * - **1**: Exception
-   * - **2**: Verifying
-   * - **3**: Verification timed out
+   * - **1**: Usage exception
+   * - **2**: Validating
+   * - **3**: Validation timed out
    * 
    * @example
    * 0
@@ -155,7 +155,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   serviceStatus?: number;
   /**
    * @remarks
-   * The AccessKey status. Valid values:
+   * The status of the AK. Valid values:
    * - **0**: Enabled
    * - **1**: Disabled
    * 
@@ -188,8 +188,8 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   vendor?: string;
   /**
    * @remarks
-   * The name of the AccessKey account.
-   * > This parameter is used to identify the account to which the third-party host assets belong.
+   * The name of the AK account.
+   * >This parameter is used to identify the account to which the third-party host assets belong.
    * 
    * @example
    * test
@@ -240,7 +240,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
 export class AddCloudVendorAccountAKResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The added AccessKey information.
+   * The added AK information.
    */
   data?: AddCloudVendorAccountAKResponseBodyData;
   /**

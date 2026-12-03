@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOperationProcessDetailResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListOperationProcessDetailResponseBodyPageInfo extends $dara.Model 
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -142,7 +142,7 @@ export class ListOperationProcessDetailResponseBodyProcessDetails extends $dara.
   createTime?: number;
   /**
    * @remarks
-   * The operation subtask ID.
+   * The ID of the operation subtask.
    * 
    * @example
    * fb4bcd41-a916-46bc-ab1a-65fd383be***
@@ -166,10 +166,10 @@ export class ListOperationProcessDetailResponseBodyProcessDetails extends $dara.
   startTime?: number;
   /**
    * @remarks
-   * The operation subtask status code. Valid values:
+   * The status code of the operation subtask. Valid values:
    * - 0: Not started.
    * - 1: Checking.
-   * - 2: Succeeded.
+   * - 2: Successful.
    * - 3: Timed out.
    * - 4: Failed.
    * 
@@ -179,7 +179,7 @@ export class ListOperationProcessDetailResponseBodyProcessDetails extends $dara.
   statusCode?: number;
   /**
    * @remarks
-   * The operation subtask ID.
+   * The ID of the operation subtask.
    * 
    * @example
    * v34578b8-e567-47ec-2345-3e5b077ca***
@@ -240,7 +240,7 @@ export class ListOperationProcessDetailResponseBody extends $dara.Model {
   processDetails?: ListOperationProcessDetailResponseBodyProcessDetails[];
   /**
    * @remarks
-   * The request ID.
+   * The unique ID of the request.
    * 
    * @example
    * CE500770-42D3-442E-9DDD-156E0F9F3***

@@ -5,27 +5,35 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeContainerCriteriaResponseBodyCriteriaList extends $dara.Model {
   /**
    * @remarks
-   * The name of the query condition.
+   * The JSON string of multi-level filter values. The region filter returns available regions grouped by cloud provider ID (vendor) and region group (regionIds). This parameter can be empty if there are no multi-level filter values.
    * 
-   * - **instanceId**: container instance ID.
-   * - **clusterId**: cluster ID.
-   * - **regionId**: container region.
-   * - **clusterName**: cluster name.
-   * - **image**: image name.
-   * - **imageRepoName**: image repository name.
-   * - **imageRepoNamespace**: image repository namespace.
-   * - **imageRepoTag**: image repository tag.
-   * - **imageDigest**: image digest.
-   * - **clusterType**: cluster type.
-   * - **hostIp**: public IP address.
-   * - **pod**: pod.
-   * - **podIp**: pod IP address.
-   * - **containerId**: container ID.
-   * - **vulStatus**: whether the container has vulnerabilities.
-   * - **alarmStatus**: whether the container has security alerts.
-   * - **riskStatus**: whether the container has risks.
-   * - **riskLevel**: container risk level.
-   * - **containerScope**: container type.
+   * @example
+   * [{"vendor":7,"regionIds":{"default":["cn-north-1"]}}]
+   */
+  multiValues?: string;
+  /**
+   * @remarks
+   * The name of the search criterion. Valid values:
+   * 
+   * - **instanceId**: Container instance ID.
+   * - **clusterId**: Cluster ID.
+   * - **regionId**: Container region.
+   * - **clusterName**: Cluster name.
+   * - **image**: Image name.
+   * - **imageRepoName**: Image repository name.
+   * - **imageRepoNamespace**: Image repository namespace.
+   * - **imageRepoTag**: Image repository tag.
+   * - **imageDigest**: Image digest.
+   * - **clusterType**: Cluster type.
+   * - **hostIp**: Public IP address.
+   * - **pod**: Pod.
+   * - **podIp**: Pod IP address.
+   * - **containerId**: Container ID.
+   * - **vulStatus**: Whether the container has vulnerabilities.
+   * - **alarmStatus**: Whether the container has security alerts.
+   * - **riskStatus**: Whether the container has risks.
+   * - **riskLevel**: Container risk level.
+   * - **containerScope**: Container type.
    * 
    * @example
    * clusterId
@@ -33,10 +41,10 @@ export class DescribeContainerCriteriaResponseBodyCriteriaList extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The type of the query condition. Valid values:
+   * The type of the search criterion. Valid values:
    * 
-   * - **input**: You must manually enter the query field.
-   * - **select**: You must select a subtype of the query condition from a drop-down list.
+   * - **input**: Requires manual input for the search field.
+   * - **select**: Requires selecting the subtype of the search criterion from a drop-down list.
    * 
    * @example
    * input
@@ -44,8 +52,8 @@ export class DescribeContainerCriteriaResponseBodyCriteriaList extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The available options when **Type** (the type of the query condition) is **select**.
-   * > When **Type** (the type of the query condition) is **input**, this parameter returns an empty value.
+   * The available options when **Type** is **select**.
+   * > If **Type** is **input**, this parameter is empty.
    * 
    * @example
    * ManagedKubernetes,NotManagedKubernetes,PrivateKubernetes
@@ -53,6 +61,7 @@ export class DescribeContainerCriteriaResponseBodyCriteriaList extends $dara.Mod
   values?: string;
   static names(): { [key: string]: string } {
     return {
+      multiValues: 'MultiValues',
       name: 'Name',
       type: 'Type',
       values: 'Values',
@@ -61,6 +70,7 @@ export class DescribeContainerCriteriaResponseBodyCriteriaList extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      multiValues: 'string',
       name: 'string',
       type: 'string',
       values: 'string',

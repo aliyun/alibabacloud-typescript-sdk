@@ -19,7 +19,7 @@ export class CreateJenkinsImageRegistryRequest extends $dara.Model {
    * *   **authToken**: the authorization token
    * 
    * @example
-   * [{\\"namespace\\":\\"aa\\",\\"authToken\\":\\"aa\\"}]
+   * [{\"namespace\":\"aa\",\"authToken\":\"aa\"}]
    */
   extraParam?: string;
   /**

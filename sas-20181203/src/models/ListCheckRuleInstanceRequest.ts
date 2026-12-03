@@ -6,7 +6,7 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
   /**
    * @remarks
    * The instance ID of the asset.
-   * > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+   * > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
    * 
    * @example
    * i-wz9fdluqx20mp2x7****
@@ -15,7 +15,7 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
   /**
    * @remarks
    * The region where the asset resides.
-   * > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+   * > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
    * 
    * @example
    * cn-hongkong
@@ -47,7 +47,7 @@ export class ListCheckRuleInstanceRequestInstanceList extends $dara.Model {
 export class ListCheckRuleInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number to return when paging is used.
+   * The page number of the current page for a paged query.
    * 
    * @example
    * 1
@@ -60,16 +60,17 @@ export class ListCheckRuleInstanceRequest extends $dara.Model {
   instanceList?: ListCheckRuleInstanceRequestInstanceList[];
   /**
    * @remarks
-   * The maximum number of entries to return per page when paging is used. Default value: **20**.
+   * The maximum number of entries to return on each page for a paged query. Default value: **20**.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The rule ID.
-   * > Call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+   * The ID of the rule.
+   * > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -82,6 +83,7 @@ export class ListCheckRuleInstanceRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       instanceList: 'InstanceList',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
     };
   }
@@ -91,6 +93,7 @@ export class ListCheckRuleInstanceRequest extends $dara.Model {
       currentPage: 'number',
       instanceList: { 'type': 'array', 'itemType': ListCheckRuleInstanceRequestInstanceList },
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
     };
   }

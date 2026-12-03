@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The types of policies to be queried (default queries both custom and system predefined policies).
+   * The types of policies to query. By default, both custom and system predefined policies are queried.
    */
   checkTypes?: string[];
   /**
    * @remarks
-   * Specifies the page number from which to start displaying the query results. The starting value is **1**. The default value is **1**, indicating that the display starts from the **1st** page.
+   * The page number of the page to return. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -18,9 +18,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * ID of the associated parent policy.
-   * 
-   * (The specific dependency relationship from low to high is: Section -> Requirement -> Standard)
+   * The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
    * 
    * @example
    * 1000000000002
@@ -28,9 +26,9 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   dependentPolicyId?: number;
   /**
    * @remarks
-   * Language type for request and response messages, with a default value of **zh**. Possible values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -38,7 +36,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Number of check item information entries displayed per page during pagination. The default value is **50**, indicating 50 entries per page.
+   * The number of check item entries to return per page in a paging query. Default value: **50**.
    * 
    * @example
    * 20
@@ -46,7 +44,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * ID of the newly added classification setting.
+   * The ID of the classification setting.
    * 
    * @example
    * 1000000000001
@@ -54,7 +52,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * Name of the newly added classification setting.
+   * The name of the classification setting.
    * 
    * @example
    * testPolicyName
@@ -62,10 +60,10 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   policyShowName?: string;
   /**
    * @remarks
-   * Policy type of the custom check item rule:
-   * - **STANDARD**: New standard
-   * - **REQUIREMENT**: New requirement
-   * - **SECTION**: New section
+   * The policy type of the custom check item rule. Valid values:
+   * - **STANDARD**: Standard.
+   * - **REQUIREMENT**: Requirement.
+   * - **SECTION**: Section.
    * 
    * This parameter is required.
    * 
@@ -73,13 +71,14 @@ export class ListCheckPoliciesRequest extends $dara.Model {
    * STANDARD
    */
   policyType?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Name of the associated major policy category (required when PolicyType is STANDARD):
-   * - **AISPM**: AI Configuration Management (AI-SPM)
-   * - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM)
-   * - **RISK**: Security Risk
-   * - **COMPLIANCE**: Compliance Risk
+   * The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+   * - **AISPM**: AI configuration management (AI-SPM).
+   * - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
+   * - **RISK**: Security risk.
+   * - **COMPLIANCE**: Compliance risk.
    * 
    * @example
    * AISPM
@@ -95,6 +94,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
       policyId: 'PolicyId',
       policyShowName: 'PolicyShowName',
       policyType: 'PolicyType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -109,6 +109,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
       policyId: 'number',
       policyShowName: 'string',
       policyType: 'string',
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

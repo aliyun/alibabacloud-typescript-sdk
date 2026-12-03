@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotProbeResponseBodyListControlNode extends $dara.Model {
   /**
    * @remarks
-   * The ECS instance ID.
+   * The instance ID of the ECS instance.
    * 
    * @example
    * i-uf6eq0rlvu1mkh0p****
@@ -13,7 +13,7 @@ export class ListHoneypotProbeResponseBodyListControlNode extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the node.
    * 
    * @example
    * 8ec9da17-c0e7-4642-aad6-defc9722****
@@ -21,7 +21,7 @@ export class ListHoneypotProbeResponseBodyListControlNode extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The node name.
+   * The name of the node.
    * 
    * @example
    * HoneypotNode1
@@ -60,7 +60,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   controlNode?: ListHoneypotProbeResponseBodyListControlNode;
   /**
    * @remarks
-   * The deployment time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The deployment time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1669363825000
@@ -68,7 +68,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   deployTime?: number;
   /**
    * @remarks
-   * The probe name.
+   * The name of the probe.
    * 
    * @example
    * prod-pinpoint-hd1b
@@ -76,7 +76,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The local address bound to the probe.
+   * The local IP address bound to the probe.
    * 
    * @example
    * 33.53.XX.XX
@@ -86,8 +86,8 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
    * @remarks
    * The operating system type of the probe instance. Valid values:
    * 
-   * - windows: Windows.
-   * - linux: Linux.
+   * - windows: Windows
+   * - linux: Linux
    * 
    * @example
    * windows
@@ -95,7 +95,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The probe ID.
+   * The ID of the probe.
    * 
    * @example
    * 4d167bb3-dd09-4a6a-a179-d5d6a5b0****
@@ -103,7 +103,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   probeId?: string;
   /**
    * @remarks
-   * The probe type. Valid values:
+   * The type of the probe. Valid values:
    * 
    * - **host_probe**: host probe
    * - **vpc_black_hole_probe**: VPC blackhole probe
@@ -114,7 +114,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   probeType?: string;
   /**
    * @remarks
-   * The probe version.
+   * The version of the probe.
    * 
    * @example
    * 18060096
@@ -122,17 +122,17 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
   probeVersion?: string;
   /**
    * @remarks
-   * The probe status. Valid values:
-   * - **installed**: Installation succeeded.
-   * - **install_failed**: Installation failed.
-   * - **online**: Normal.
-   * - **offline**: Offline.
-   * - **unnormal**: Service exception.
-   * - **unprobe**: Unauthorized.
-   * - **uninstalling**: Uninstalling.
-   * - **uninstalled**: Uninstallation succeeded.
-   * - **uninstall_failed**: Uninstallation failed.
-   * - **not_exist**: Not installed.
+   * The status of the probe. Valid values:
+   * - **installed**: installed successfully
+   * - **install_failed**: installation failed
+   * - **online**: online
+   * - **offline**: offline
+   * - **unnormal**: service exception
+   * - **unprobe**: unauthorized
+   * - **uninstalling**: uninstalling
+   * - **uninstalled**: uninstalled successfully
+   * - **uninstall_failed**: uninstallation failed
+   * - **not_exist**: not installed
    * 
    * @example
    * online
@@ -201,7 +201,7 @@ export class ListHoneypotProbeResponseBodyList extends $dara.Model {
 export class ListHoneypotProbeResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of honeypot probes on the current page.
+   * The number of honeypot probes returned on the current page.
    * 
    * @example
    * 20
@@ -209,7 +209,7 @@ export class ListHoneypotProbeResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The current page number in a paging query.
    * 
    * @example
    * 1
@@ -217,7 +217,7 @@ export class ListHoneypotProbeResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of honeypot probes per page in a paged query. Default value: **20**, which indicates that 20 honeypot probes are displayed per page.
+   * The number of honeypot probes returned on each page in a paging query. Default value: **20**, which indicates that 20 honeypot probes are returned on each page.
    * 
    * @example
    * 20
@@ -261,7 +261,7 @@ export class ListHoneypotProbeResponseBodyPageInfo extends $dara.Model {
 export class ListHoneypotProbeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The status code. A value of **200** indicates that the request is successful. A value other than **200** indicates that the request failed. You can identify the cause of the failure based on this code.
    * 
    * @example
    * 200
@@ -277,12 +277,12 @@ export class ListHoneypotProbeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The list of honeypot probe data.
+   * The list of honeypot probes.
    */
   list?: ListHoneypotProbeResponseBodyList[];
   /**
    * @remarks
-   * The response message.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -295,7 +295,7 @@ export class ListHoneypotProbeResponseBody extends $dara.Model {
   pageInfo?: ListHoneypotProbeResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 4BC9E610-21BE-537F-82EF-144A60D5A970
@@ -303,9 +303,9 @@ export class ListHoneypotProbeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: successful
+   * - **false**: failed
    * 
    * @example
    * true

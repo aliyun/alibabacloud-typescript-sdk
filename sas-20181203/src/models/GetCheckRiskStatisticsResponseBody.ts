@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.Model {
   /**
    * @remarks
-   * The name of the baseline type.
+   * The name of the baseline category.
    * 
    * @example
    * weak_password
@@ -13,7 +13,7 @@ export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.M
   alias?: string;
   /**
    * @remarks
-   * The number of high-risk items.
+   * The number of high-risk check items.
    * 
    * @example
    * 3
@@ -21,7 +21,7 @@ export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.M
   highWarningCount?: number;
   /**
    * @remarks
-   * The number of low-risk items.
+   * The number of low-risk check items.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.M
   lowWarningCount?: number;
   /**
    * @remarks
-   * The number of medium-risk items.
+   * The number of medium-risk check items.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.M
   totalCount?: number;
   /**
    * @remarks
-   * The baseline type.
+   * The baseline category.
    * 
    * @example
    * weak_password
@@ -95,7 +95,7 @@ export class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends $dara.M
 export class GetCheckRiskStatisticsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of high-risk items.
+   * The number of high-risk check items.
    * 
    * @example
    * 43
@@ -103,7 +103,7 @@ export class GetCheckRiskStatisticsResponseBodyData extends $dara.Model {
   highWarningCount?: number;
   /**
    * @remarks
-   * The number of low-risk items.
+   * The number of low-risk check items.
    * 
    * @example
    * 3
@@ -111,7 +111,7 @@ export class GetCheckRiskStatisticsResponseBodyData extends $dara.Model {
   lowWarningCount?: number;
   /**
    * @remarks
-   * The number of medium-risk items.
+   * The number of medium-risk check items.
    * 
    * @example
    * 29
@@ -135,7 +135,7 @@ export class GetCheckRiskStatisticsResponseBodyData extends $dara.Model {
   sceneName?: string;
   /**
    * @remarks
-   * The statistics on check items that are used in the risk scenario by baseline type.
+   * The list of statistics information for baseline categorization check items in the risk scenario.
    */
   subStatistics?: GetCheckRiskStatisticsResponseBodyDataSubStatistics[];
   /**
@@ -185,7 +185,7 @@ export class GetCheckRiskStatisticsResponseBodyData extends $dara.Model {
 export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   /**
    * @remarks
-   * Check items handled today.
+   * The number of check items handled today.
    * 
    * @example
    * 0
@@ -193,7 +193,7 @@ export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   handledCheckToday?: number;
   /**
    * @remarks
-   * A risk item exists.
+   * The total number of historically handled check items.
    * 
    * @example
    * 3
@@ -201,7 +201,7 @@ export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   handledCheckTotal?: number;
   /**
    * @remarks
-   * Total days since check items were handled.
+   * The number of days for which historically handled check items are counted.
    * 
    * @example
    * 365
@@ -209,7 +209,7 @@ export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   handledDays?: number;
   /**
    * @remarks
-   * Check items that failed to pass the check.
+   * The number of failed check items.
    * 
    * @example
    * 1
@@ -217,7 +217,7 @@ export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   riskCheckCnt?: number;
   /**
    * @remarks
-   * Days since check items failed.
+   * The number of days for which failed check items are counted.
    * 
    * @example
    * 30
@@ -225,7 +225,7 @@ export class GetCheckRiskStatisticsResponseBodySummary extends $dara.Model {
   riskDays?: number;
   /**
    * @remarks
-   * Risks to be handled.
+   * The number of pending risks.
    * 
    * @example
    * 5
@@ -273,12 +273,12 @@ export class GetCheckRiskStatisticsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * An array consisting of the statistics on check items that are used in risk scenarios.
+   * The list of statistics information for check items in risk scenarios.
    */
   data?: GetCheckRiskStatisticsResponseBodyData[];
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 2C455672-2490-5211-84EC-420C7818****
@@ -286,7 +286,7 @@ export class GetCheckRiskStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Historical check item statistics.
+   * The historical statistics of check items.
    */
   summary?: GetCheckRiskStatisticsResponseBodySummary;
   static names(): { [key: string]: string } {

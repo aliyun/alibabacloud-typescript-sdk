@@ -2,6 +2,62 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeVersionConfigResponseBodyHybridPaidGrayStatus extends $dara.Model {
+  /**
+   * @remarks
+   * The canary release status of anti-ransomware elastic protection. Valid values:
+   * - 1: In canary release.
+   * - 0: Not in canary release.
+   * 
+   * @example
+   * 1
+   */
+  ANTI_RANSOMWARE?: number;
+  /**
+   * @remarks
+   * The canary release status of Cloud Security Posture Management (CSPM) elastic protection. Valid values:
+   * - 1: In canary release.
+   * - 0: Not in canary release.
+   * 
+   * @example
+   * 1
+   */
+  CSPM_INSTANCE?: number;
+  /**
+   * @remarks
+   * The canary release status of server elastic protection. Valid values:
+   * - 1: In canary release.
+   * - 0: Not in canary release.
+   * 
+   * @example
+   * 1
+   */
+  HOST?: number;
+  static names(): { [key: string]: string } {
+    return {
+      ANTI_RANSOMWARE: 'ANTI_RANSOMWARE',
+      CSPM_INSTANCE: 'CSPM_INSTANCE',
+      HOST: 'HOST',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      ANTI_RANSOMWARE: 'number',
+      CSPM_INSTANCE: 'number',
+      HOST: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeVersionConfigResponseBodyTrialModuleList extends $dara.Model {
   /**
    * @remarks
@@ -35,8 +91,8 @@ export class DescribeVersionConfigResponseBodyTrialModuleList extends $dara.Mode
 export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The agentless detection quota.
-   * > Agentless detection is not yet available for sale. You can ignore this field.
+   * The number of agentless detection licenses.
+   * > Agentless detection is not currently available for purchase. You can ignore this field.
    * 
    * @example
    * 10
@@ -62,8 +118,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   antiRansomwareCapacity?: number;
   /**
    * @remarks
-   * Indicates whether the anti-ransomware managed service is enabled. Valid values:
-   * - **0**: Not enabled.
+   * The status of the anti-ransomware managed service. Valid values:
+   * - **0**: Disabled.
    * - **1**: Enabled.
    * 
    * @example
@@ -72,8 +128,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   antiRansomwareService?: number;
   /**
    * @remarks
-   * Indicates whether the application whitelist feature is enabled. Valid values:
-   * - **0**: Not enabled.
+   * Indicates whether the application whitelist is enabled. Valid values:
+   * - **0**: Disabled.
    * - **2**: Enabled.
    * 
    * @example
@@ -82,8 +138,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   appWhiteList?: number;
   /**
    * @remarks
-   * The number of application whitelist authorizations.
-   * > One authorization allows you to apply a whitelist policy to one server. After you enable the application whitelist feature, your account is granted 20 authorizations by default.
+   * The number of application whitelist licenses.
+   * > One license allows you to apply a whitelist policy to one server. After you enable the application whitelist feature, your account is granted 20 licenses by default.
    * 
    * @example
    * 20
@@ -91,7 +147,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   appWhiteListAuthCount?: number;
   /**
    * @remarks
-   * The number of purchased server authorizations.
+   * The number of purchased server licenses.
    * 
    * @example
    * 30
@@ -117,7 +173,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   canTryPostPaidPackage?: number;
   /**
    * @remarks
-   * The number of purchased cloud platform configuration check scans. Unit: scans per month.
+   * The number of purchased Cloud Security Posture Management (CSPM) scans. Unit: scans per month.
    * 
    * @example
    * 10
@@ -134,13 +190,13 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The highest purchased edition of Security Center. Valid values:
-   * - **1**: Free Edition
-   * - **3**: Enterprise Edition
-   * - **5**: Advanced Edition
-   * - **6**: Anti-virus Edition
-   * - **7**: Ultimate Edition
-   * - **10**: Value-added services only
-   * > If a single edition is purchased, this value indicates the corresponding edition. If multiple editions are purchased, this value indicates the highest edition among the purchased editions of Security Center.
+   * - **1**: Free Edition.
+   * - **3**: Enterprise Edition.
+   * - **5**: Advanced Edition.
+   * - **6**: Anti-virus Edition.
+   * - **7**: Ultimate Edition.
+   * - **10**: Value-added service only.
+   * > If a single edition is purchased, this value indicates the corresponding edition. If multiple editions are purchased, this value indicates the highest edition among the purchased Security Center editions.
    * 
    * @example
    * 1
@@ -148,7 +204,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   highestVersion?: number;
   /**
    * @remarks
-   * The number of purchased honeypot authorizations.
+   * The number of purchased honeypot licenses.
    * 
    * @example
    * 20
@@ -161,7 +217,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
    * @example
    * {"CSPM_INSTANCE":1}
    */
-  hybridPaidGrayStatus?: string;
+  hybridPaidGrayStatus?: DescribeVersionConfigResponseBodyHybridPaidGrayStatus;
   /**
    * @remarks
    * The AI digital human analysis traffic.
@@ -169,10 +225,10 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
    * @example
    * 100
    */
-  hybridPaidModuleSwitchMap?: number;
+  hybridPaidModuleSwitchMap?: string;
   /**
    * @remarks
-   * The elastic billing switch status.
+   * The status of the elastic billing switch.
    * 
    * @example
    * 1
@@ -188,7 +244,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   hybridSwitch?: number;
   /**
    * @remarks
-   * The number of purchased image scan authorizations.
+   * The number of purchased image scan licenses.
    * 
    * @example
    * 8954
@@ -223,8 +279,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the instance is the latest Ultimate Edition. Valid values:
-   * - **true**: The instance is the latest version.
-   * - **false**: The instance is not the latest version.
+   * - **true**: Latest version.
+   * - **false**: Not the latest version.
    * 
    * @example
    * true
@@ -233,8 +289,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the instance is the latest multi-edition. Valid values:
-   * - **true**: The instance is the latest multi-edition.
-   * - **false**: The instance is not the latest multi-edition.
+   * - **true**: Latest multi-edition.
+   * - **false**: Not the latest multi-edition.
    * 
    * @example
    * true
@@ -242,10 +298,10 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   isNewMultiVersion?: boolean;
   /**
    * @remarks
-   * Indicates whether the number of existing servers exceeds the maximum number of purchased authorizations. Valid values:
+   * Indicates whether the current number of servers exceeds the maximum number of purchased licenses. Valid values:
    * - **false**: Not exceeded.
    * - **true**: Exceeded.
-   * >Notice: **[Deprecated]** This parameter is deprecated. You can ignore it.</notice>
+   * >Notice: **[Deprecated]** You can ignore this parameter.</notice>
    * 
    * @example
    * false
@@ -253,8 +309,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   isOverBalance?: boolean;
   /**
    * @remarks
-   * Indicates whether the pay-as-you-go billing method is enabled. Valid values:
-   * - **false**: Not enabled.
+   * Indicates whether pay-as-you-go is enabled. Valid values:
+   * - **false**: Disabled.
    * - **true**: Enabled.
    * 
    * @example
@@ -264,8 +320,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the current Security Center edition is a trial edition. Valid values:
-   * - **0**: No, it is not a trial edition.
-   * - **1**: Yes, it is a trial edition.
+   * - **0**: Non-trial edition.
+   * - **1**: Trial edition.
    * 
    * @example
    * 0
@@ -281,7 +337,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   lastTrailEndTime?: number;
   /**
    * @remarks
-   * The total number of authorizations for the multi-edition purchase.
+   * The total number of licenses for the multi-edition purchase.
    * 
    * @example
    * 5000
@@ -289,7 +345,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   MVAuthCount?: number;
   /**
    * @remarks
-   * The total number of remaining authorizations for the multi-edition purchase.
+   * The total number of remaining licenses for the multi-edition purchase.
    * 
    * @example
    * 40
@@ -298,11 +354,11 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The higher protection edition between the subscription and pay-as-you-go services when both are enabled for Security Center host and container security. Valid values:
-   * - **1**: Free Edition
-   * - **6**: Anti-virus Edition
-   * - **5**: Advanced Edition
-   * - **3**: Enterprise Edition
-   * - **7**: Ultimate Edition
+   * - **1**: Free Edition.
+   * - **6**: Anti-virus Edition.
+   * - **5**: Advanced Edition.
+   * - **3**: Enterprise Edition.
+   * - **7**: Ultimate Edition.
    * 
    * @example
    * 7
@@ -310,7 +366,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   mergedVersion?: number;
   /**
    * @remarks
-   * The multi-edition version numbers and authorization usage.
+   * The multi-edition version numbers and license usage.
    * 
    * @example
    * null
@@ -326,7 +382,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   newPostPaidCspm?: number;
   /**
    * @remarks
-   * Indicates whether the new version of Cloud Threat Detection and Response (CTDR) is enabled. The new version of CTDR supports the purchase of inbound traffic and log storage capacity. Valid values:
+   * Indicates whether the new version of Cloud Threat Detection and Response (CTDR) is enabled. The new version of CTDR supports purchasing inbound traffic and log storage capacity. Valid values:
    * - **0**: No.
    * - **1**: Yes.
    * 
@@ -352,7 +408,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   openTime?: number;
   /**
    * @remarks
-   * The first trial time for the pay-as-you-go billing method.
+   * The first trial time for pay-as-you-go.
    * 
    * @example
    * 1657244824669
@@ -360,7 +416,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   postPaidFirstTrialTime?: number;
   /**
    * @remarks
-   * The latest trial time for the pay-as-you-go billing method.
+   * The latest trial time for pay-as-you-go.
    * 
    * @example
    * 1657244824669
@@ -368,7 +424,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   postPaidLastTrialTime?: number;
   /**
    * @remarks
-   * The trial expiration time for the pay-as-you-go billing method.
+   * The trial expiration time for pay-as-you-go.
    * 
    * @example
    * 1657244824669
@@ -377,11 +433,11 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The highest protection edition for bound assets when the pay-as-you-go service for host and container security is enabled. Valid values:
-   * - **1**: Free Edition
-   * - **3**: Enterprise Edition
-   * - **5**: Advanced Edition
-   * - **6**: Anti-virus Edition
-   * - **7**: Ultimate Edition
+   * - **1**: Free Edition.
+   * - **3**: Enterprise Edition.
+   * - **5**: Advanced Edition.
+   * - **6**: Anti-virus Edition.
+   * - **7**: Ultimate Edition.
    * 
    * @example
    * 7
@@ -399,14 +455,14 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
    * @remarks
    * The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:
    * - Key:
-   *   - **VUL**: Vulnerability fixing module
-   *   - **CSPM**: Cloud Security Posture Management (CSPM) module
-   *   - **AGENTLESS**: Agentless detection module
-   *   - **SERVERLESS**: Serverless security module
-   *   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
-   *   - **POST_HOST**: Host and container security module
-   *   - **SDK**: Malicious file detection SDK module
-   *   - **RASP**: Application protection module
+   *   - **VUL**: Vulnerability fixing module.
+   *   - **CSPM**: Cloud Security Posture Management (CSPM) module.
+   *   - **AGENTLESS**: Agentless detection module.
+   *   - **SERVERLESS**: Serverless security module.
+   *   - **CTDR**: Cloud Threat Detection and Response (CTDR) module.
+   *   - **POST_HOST**: Host and container security module.
+   *   - **SDK**: Malicious file detection SDK module.
+   *   - **RASP**: Application protection module.
    * - Value: 0 indicates disabled, and 1 indicates enabled.
    * 
    * @example
@@ -415,7 +471,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   postPayModuleSwitch?: string;
   /**
    * @remarks
-   * The time when the pay-as-you-go billing method is enabled. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when pay-as-you-go is enabled. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1698915219000
@@ -433,7 +489,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   postPayStatus?: number;
   /**
    * @remarks
-   * The number of purchased application protection authorizations. Unit: authorizations per month.
+   * The number of purchased application protection licenses. Unit: licenses per month.
    * 
    * @example
    * 10
@@ -441,8 +497,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   raspCapacity?: number;
   /**
    * @remarks
-   * The expiration UNIX timestamp of the Security Center instance. Unit: milliseconds.
-   * > If you do not complete the renewal within 7 days after the instance expires, your paid instance is downgraded to the Free Edition. You cannot continue to use the features of the paid edition, and you cannot view your previous Security Center configuration data and historical alerting data, such as DDoS alerting. In this case, you must repurchase the paid edition of Security Center to enable the service. For more information, see [Purchase Security Center](https://help.aliyun.com/document_detail/42308.html).
+   * The UNIX timestamp when the instance expires. Unit: milliseconds.
+   * > If you do not complete a renewal within 7 days after the instance expires, your paid instance is downgraded to the Free Edition. You will no longer be able to use the paid features, and your previous Security Center configuration data and historical alerting data (such as DDoS alerting) will become inaccessible. In this case, you must repurchase the service to enable the paid edition of Security Center. For more information, see [Purchase Security Center](https://help.aliyun.com/document_detail/42308.html).
    * 
    * @example
    * 1625846400000
@@ -458,7 +514,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of machines purchased for EDR.
+   * The number of machines purchased for Endpoint Detection and Response (EDR).
    * 
    * @example
    * 10
@@ -466,7 +522,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   sasEdrClientAuthCount?: string;
   /**
    * @remarks
-   * The pay-as-you-go EDR instance ID.
+   * The instance ID of the pay-as-you-go EDR.
    * 
    * @example
    * sas-edr-postpaid-fadaf
@@ -498,7 +554,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   sasEdrVersion?: string;
   /**
    * @remarks
-   * Indicates whether the log analysis feature is purchased. Valid values:
+   * Indicates whether log analysis is purchased. Valid values:
    * - **0**: Not purchased.
    * - **1**: Purchased.
    * 
@@ -518,7 +574,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   sasScreen?: number;
   /**
    * @remarks
-   * The canary release status for the pay-as-you-go SDK.
+   * The canary release status of the pay-as-you-go SDK.
    * 
    * @example
    * 1
@@ -526,7 +582,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   sdkAiPostPaidGray?: number;
   /**
    * @remarks
-   * The number of malicious file detection SDK authorizations.
+   * The number of malicious file detection SDK licenses.
    * 
    * @example
    * 10
@@ -572,7 +628,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the custom alert feature is enabled. Valid values:
-   * - **0**: Not enabled.
+   * - **0**: Disabled.
    * - **2**: Enabled.
    * 
    * @example
@@ -582,13 +638,13 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The purchased Security Center edition. Valid values:  
-   * - **1**: Free Edition 
-   * - **3**: Enterprise Edition
-   * - **5**: Advanced Edition
-   * - **6**: Anti-virus Edition    
-   * - **7**: Ultimate Edition   
-   * - **8**: Multi-edition   
-   * - **10**: Value-added services only
+   * - **1**: Free Edition. 
+   * - **3**: Enterprise Edition.
+   * - **5**: Advanced Edition.
+   * - **6**: Anti-virus Edition.    
+   * - **7**: Ultimate Edition.   
+   * - **8**: Multi-edition.   
+   * - **10**: Value-added service only.
    * 
    * @example
    * 3
@@ -596,7 +652,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   version?: number;
   /**
    * @remarks
-   * The number of purchased authorized cores.
+   * The number of purchased licensed cores.
    * 
    * @example
    * 10
@@ -604,7 +660,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   vmCores?: number;
   /**
    * @remarks
-   * The number of purchased vulnerability fixing quotas. Unit: fixes per month.
+   * The number of purchased vulnerability fixing licenses. Unit: fixes per month.
    * 
    * @example
    * 10
@@ -613,7 +669,7 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the web tamper-proofing service is enabled. Valid values:
-   * - **0**: Not enabled.
+   * - **0**: Disabled.
    * - **1**: Enabled.
    * 
    * @example
@@ -715,8 +771,8 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
       cspmInstanceCapacity: 'number',
       highestVersion: 'number',
       honeypotCapacity: 'number',
-      hybridPaidGrayStatus: 'string',
-      hybridPaidModuleSwitchMap: 'number',
+      hybridPaidGrayStatus: DescribeVersionConfigResponseBodyHybridPaidGrayStatus,
+      hybridPaidModuleSwitchMap: 'string',
       hybridPaidStatus: 'number',
       hybridSwitch: 'number',
       imageScanCapacity: 'number',
@@ -772,6 +828,9 @@ export class DescribeVersionConfigResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.hybridPaidGrayStatus && typeof (this.hybridPaidGrayStatus as any).validate === 'function') {
+      (this.hybridPaidGrayStatus as any).validate();
+    }
     if(Array.isArray(this.trialModuleList)) {
       $dara.Model.validateArray(this.trialModuleList);
     }

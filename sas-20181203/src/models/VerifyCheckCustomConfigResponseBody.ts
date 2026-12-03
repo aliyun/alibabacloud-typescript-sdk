@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifyCheckCustomConfigResponseBodyErrorCheckConfigsLinkErrorConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the check item configuration. The name is unique within the check item.
+   * The name of the configuration item for the check item. The name is unique within the same check item.
    * 
    * @example
    * IpLists
@@ -21,9 +21,9 @@ export class VerifyCheckCustomConfigResponseBodyErrorCheckConfigsLinkErrorConfig
   showName?: string;
   /**
    * @remarks
-   * The type of the parameter that has an error. Valid values:
-   * - repair: repair parameter
-   * - custom: custom configuration parameter.
+   * The type of the parameter that caused the error. Valid values:
+   * - **repair**: repair parameter.
+   * - **custom**: custom configuration parameter.
    * 
    * @example
    * repair
@@ -73,12 +73,12 @@ export class VerifyCheckCustomConfigResponseBodyErrorCheckConfigs extends $dara.
   errorMsg?: string;
   /**
    * @remarks
-   * The related configurations that caused this error.
+   * The related configurations that caused the error.
    */
   linkErrorConfigs?: VerifyCheckCustomConfigResponseBodyErrorCheckConfigsLinkErrorConfigs[];
   /**
    * @remarks
-   * The name of the custom configuration item for the check item. The name is unique within the check item.
+   * The name of the custom configuration item for the check item. The name is unique within the same check item.
    * 
    * @example
    * IpList
@@ -86,8 +86,8 @@ export class VerifyCheckCustomConfigResponseBodyErrorCheckConfigs extends $dara.
   name?: string;
   /**
    * @remarks
-   * The type of the parameter that has an error. Valid values:
-   * - custom: custom configuration parameter.
+   * The type of the parameter that caused the error. Valid values:
+   * - **custom**: custom configuration parameter.
    * 
    * @example
    * custom
@@ -138,9 +138,9 @@ export class VerifyCheckCustomConfigResponseBodyErrorCheckConfigs extends $dara.
 export class VerifyCheckCustomConfigResponseBodyErrorCheckCustomConfig extends $dara.Model {
   /**
    * @remarks
-   * The error code returned upon failure. This parameter is not returned upon success. Valid values:
-   * - **CspmVerifyCheckCustomItemNoPass**: The asset did not pass the custom rule that was configured.
-   * - **CspmVerifyCheckCustomItemError**: A validation error occurred because the input rule has issues.
+   * The error code returned when the validation fails. This parameter is not returned when the validation succeeds. Valid values:
+   * - **CspmVerifyCheckCustomItemNoPass**: The asset failed the configured custom rule.
+   * - **CspmVerifyCheckCustomItemError**: A validation error occurred because the input rule is invalid.
    * 
    * @example
    * CspmVerifyCheckCustomItemNoPass
@@ -180,7 +180,7 @@ export class VerifyCheckCustomConfigResponseBodyErrorCheckCustomConfig extends $
 export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigsLinkErrorConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the check item configuration. The name is unique within the check item.
+   * The name of the configuration item for the check item. The name is unique within the same check item.
    * 
    * @example
    * IpList
@@ -196,9 +196,9 @@ export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigsLinkErrorConfi
   showName?: string;
   /**
    * @remarks
-   * The type of the parameter that has an error. Valid values:
-   * - repair: repair parameter
-   * - custom: custom configuration parameter.
+   * The type of the parameter that caused the error. Valid values:
+   * - **repair**: repair parameter.
+   * - **custom**: custom configuration parameter.
    * 
    * @example
    * custom
@@ -248,12 +248,12 @@ export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigs extends $dara
   errorMsg?: string;
   /**
    * @remarks
-   * The related configurations that caused this error.
+   * The related configurations that caused the error.
    */
   linkErrorConfigs?: VerifyCheckCustomConfigResponseBodyErrorRepairConfigsLinkErrorConfigs[];
   /**
    * @remarks
-   * The name of the repair configuration item for the check item. The name is unique within the check item.
+   * The name of the repair configuration item for the check item. The name is unique within the same check item.
    * 
    * @example
    * IpLists
@@ -261,8 +261,8 @@ export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigs extends $dara
   name?: string;
   /**
    * @remarks
-   * The type of the parameter that has an error. Valid values:
-   * - repair: repair parameter.
+   * The type of the parameter that caused the error. Valid values:
+   * - **repair**: repair parameter.
    * 
    * @example
    * repair
@@ -270,7 +270,7 @@ export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigs extends $dara
   type?: string;
   /**
    * @remarks
-   * The name of the repair parameter for the check item. The name is unique within the check item.
+   * The name of the repair parameter for the check item. The name is unique within the same check item.
    * 
    * @example
    * 172.26.49.XX
@@ -313,22 +313,22 @@ export class VerifyCheckCustomConfigResponseBodyErrorRepairConfigs extends $dara
 export class VerifyCheckCustomConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of check parameters that have configuration check errors.
+   * The list of check parameters that failed the configuration check.
    */
   errorCheckConfigs?: VerifyCheckCustomConfigResponseBodyErrorCheckConfigs[];
   /**
    * @remarks
-   * The error code returned for the custom check item validation.
+   * The error codes returned for the custom check item validation.
    */
   errorCheckCustomConfig?: VerifyCheckCustomConfigResponseBodyErrorCheckCustomConfig;
   /**
    * @remarks
-   * The list of repair parameters that have configuration check errors.
+   * The list of repair parameters that failed the configuration check.
    */
   errorRepairConfigs?: VerifyCheckCustomConfigResponseBodyErrorRepairConfigs[];
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 7532B7EE-7CE7-5F4D-BF04-B12447DD****

@@ -37,7 +37,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   baiduInstanceCount?: number;
   /**
    * @remarks
-   * The number of CPU cores of exposed assets.
+   * The number of compute cores for exposed assets.
    * 
    * @example
    * 30
@@ -101,7 +101,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   importantAssetCount?: number;
   /**
    * @remarks
-   * The total number of CPU cores of all assets of the specified type. If no asset type is specified, this value is the sum of the CPU cores of all servers and cloud services in your assets.
+   * The total number of compute cores for all assets under the specified asset type. If you do not specify an asset type, this value is the sum of compute cores for all servers and cloud services in your assets.
    * 
    * @example
    * 301
@@ -109,7 +109,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   instanceCoreCount?: number;
   /**
    * @remarks
-   * The total number of assets of the specified type. If no asset type is specified, this value is the sum of all servers and cloud services in your assets.
+   * The total number of assets under the specified asset type. If you do not specify an asset type, this value is the sum of all servers and cloud services in your assets.
    * 
    * @example
    * 100
@@ -117,7 +117,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   instanceCount?: number;
   /**
    * @remarks
-   * The number of tasks for the specified asset type. If no asset type is specified, this value is the sum of tasks for all servers and cloud services in your assets.
+   * The number of tasks under the specified asset type. If you do not specify an asset type, this value is the sum of all servers and cloud services in your assets.
    * 
    * @example
    * 10
@@ -133,7 +133,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   kingsoftInstanceCount?: number;
   /**
    * @remarks
-   * The number of CPU cores of newly added servers.
+   * The number of compute cores for new servers.
    * 
    * @example
    * 30
@@ -141,7 +141,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   newInstanceCoreCount?: number;
   /**
    * @remarks
-   * The number of newly added servers.
+   * The number of new servers.
    * 
    * @example
    * 10
@@ -157,7 +157,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   noRiskInstanceCount?: number;
   /**
    * @remarks
-   * The number of Asset Types that do not attach or have no authorization under the specified asset type.
+   * The number of unauthorized assets under the specified asset type.
    * 
    * @example
    * 10
@@ -165,7 +165,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   notBindMachineInstanceCount?: number;
   /**
    * @remarks
-   * The number of CPU cores of stopped servers.
+   * The number of compute cores for servers that are not running or powered on.
    * 
    * @example
    * 30
@@ -173,7 +173,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   notRunningStatusCoreCount?: number;
   /**
    * @remarks
-   * The number of stopped servers.
+   * The number of servers that are not running or powered on.
    * 
    * @example
    * 10
@@ -221,7 +221,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   regionCount?: number;
   /**
    * @remarks
-   * The number of CPU cores of assets with risks.
+   * The number of compute cores for assets with risks.
    * 
    * @example
    * 201
@@ -285,7 +285,7 @@ export class DescribeFieldStatisticsResponseBodyGroupedFields extends $dara.Mode
   unKnowStatusInstanceCount?: number;
   /**
    * @remarks
-   * The number of CPU cores of unprotected assets.
+   * The number of compute cores for unprotected assets.
    * 
    * @example
    * 30

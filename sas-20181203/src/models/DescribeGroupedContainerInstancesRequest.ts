@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
-   * > You can search for assets by instance ID, instance name, VPC ID, region, public IP address, and other conditions. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
+   * The conditions for searching assets. The value is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
+   * > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
    * 
    * @example
    * [{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]
@@ -14,7 +14,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -22,13 +22,13 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The search condition for the specified group type. Set the search condition based on the type specified by GroupField:
-   * - If **GroupField** is set to **pod**: specify the pod name to query.
-   * - If **GroupField** is set to **appName**: specify the application name to query.
-   * - If **GroupField** is set to **namespace**: specify the namespace to query.
-   * - If **GroupField** is set to **clusterId**: specify the cluster ID to query.
-   * - If **GroupField** is set to **image**: specify the image name to query.
-   * > All the preceding search conditions support fuzzy match.
+   * The search condition for different group types. Specify the search condition based on the value of GroupField:
+   * - If **GroupField** is set to **pod**, specify the name of the pod to query.
+   * - If **GroupField** is set to **appName**, specify the name of the application to query.
+   * - If **GroupField** is set to **namespace**, specify the namespace to query.
+   * - If **GroupField** is set to **clusterId**, specify the ID of the cluster to query.
+   * - If **GroupField** is set to **image**, specify the name of the image to query.
+   * > Fuzzy search is supported for all the preceding search conditions.
    * 
    * @example
    * cas-adad-qeqwe
@@ -37,10 +37,10 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The group type to query. Valid values:
-   * - **pod**: pod
-   * - **appName**: application name
-   * - **namespace**: namespace
-   * - **clusterId**: cluster ID
+   * - **pod**: pod.
+   * - **appName**: application name.
+   * - **namespace**: namespace.
+   * - **clusterId**: cluster ID.
    * - **image**: image.
    * 
    * This parameter is required.
@@ -51,9 +51,14 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   groupField?: string;
   /**
    * @remarks
+   * Specifies whether to enable the unified multi-cloud directory. This parameter takes effect only when GroupField is set to clusterId. If this parameter is omitted or set to false, the historical query logic is used.
+   */
+  includeMulticloud?: boolean;
+  /**
+   * @remarks
    * The logical relationship among multiple search conditions. Valid values:
-   * - **OR**: The search conditions are evaluated with a logical OR.
-   * - **AND**: The search conditions are evaluated with a logical AND.
+   * - **OR**: The logical relationship among multiple conditions is **OR**.
+   * - **AND**: The logical relationship among multiple conditions is **AND**.
    * 
    * @example
    * OR
@@ -61,7 +66,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The number of container assets to display on each page when paging is used. Default value: **20**, which indicates that 20 container assets are displayed on each page.
+   * Settings for paging in a paged query, specifying the number of container assets to return on each page. Default value: **20**, which indicates that 20 container asset entries are displayed on each page.
    * > Do not leave PageSize empty.
    * 
    * @example
@@ -74,6 +79,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       fieldValue: 'FieldValue',
       groupField: 'GroupField',
+      includeMulticloud: 'IncludeMulticloud',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
     };
@@ -85,6 +91,7 @@ export class DescribeGroupedContainerInstancesRequest extends $dara.Model {
       currentPage: 'number',
       fieldValue: 'string',
       groupField: 'string',
+      includeMulticloud: 'boolean',
       logicalExp: 'string',
       pageSize: 'number',
     };

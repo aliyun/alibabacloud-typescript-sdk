@@ -13,7 +13,7 @@ export class UpdateUnknownThreatDetectProcessRequest extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * The remark for the process.
+   * The remarks.
    * 
    * @example
    * remark

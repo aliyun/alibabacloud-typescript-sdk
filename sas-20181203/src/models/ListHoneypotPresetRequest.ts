@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotPresetRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -21,10 +21,9 @@ export class ListHoneypotPresetRequest extends $dara.Model {
   honeypotImageName?: string;
   /**
    * @remarks
-   * The language of the content within the request and response. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * en
@@ -32,7 +31,7 @@ export class ListHoneypotPresetRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the management node.
+   * The unique ID of the honeypot management node.
    * 
    * @example
    * d892b4fe-af0d-4486-ab2a-8a518045****
@@ -40,7 +39,7 @@ export class ListHoneypotPresetRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The name of the management node.
+   * The name of the honeypot management node.
    * 
    * @example
    * Node1
@@ -48,9 +47,8 @@ export class ListHoneypotPresetRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.
-   * 
-   * > We recommend that you do not leave this parameter empty.
+   * The maximum number of entries to return on each page in a paged query. The default number of entries per page in paging is 20. If the pagesize parameter is empty, 20 entries are returned by default.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 20

@@ -10,7 +10,7 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
   assistInfoShrink?: string;
   /**
    * @remarks
-   * The rule definition of the custom check item.
+   * The definition rule of the custom check item.
    * 
    * This parameter is required.
    * 
@@ -65,6 +65,15 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
+   * The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The risk level of the check item. Valid values:
    * - **HIGH**: High risk.
    * - **MEDIUM**: Medium risk.
@@ -78,7 +87,7 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The IDs of the sections associated with the check item.
+   * The array of section IDs associated with the check item.
    * 
    * This parameter is required.
    */
@@ -91,11 +100,11 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the check item. Valid values:
-   * - **EDIT**: Being edited.
+   * - **EDIT**: Editing.
    * - **RELEASE**: Published.
    * 
-   * > - Changing the status from **Published** to **Being edited** will purge all historical records.
-   * > - Only check items in the **Published** status can be used for checks.
+   * > - Changing the status from **Published** to **Editing** clears all historical records.
+   * > - You can use the check item to perform checks only when it is in the **Published** state.
    * 
    * This parameter is required.
    * 
@@ -123,6 +132,7 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
       instanceSubType: 'InstanceSubType',
       instanceType: 'InstanceType',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       sectionIds: 'SectionIds',
       solutionShrink: 'Solution',
@@ -140,6 +150,7 @@ export class CreateCheckItemShrinkRequest extends $dara.Model {
       instanceSubType: 'string',
       instanceType: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       sectionIds: { 'type': 'array', 'itemType': 'number' },
       solutionShrink: 'string',

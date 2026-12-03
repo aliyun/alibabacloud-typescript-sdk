@@ -29,9 +29,9 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
   assetType?: number;
   /**
    * @remarks
-   * The instance ID of the cloud service asset.
+   * Instance ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
    * 
    * This parameter is required.
    * 
@@ -95,14 +95,14 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
 export class UpdateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of cloud service assets for attack path analysis.
+   * The list of cloud service assets in the attack path.
    * 
    * This parameter is required.
    */
   attackPathAssetList?: UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList[];
   /**
    * @remarks
-   * The ID of the attack path sensitive asset configuration.
+   * The ID of the sensitive asset configuration for the attack path.
    * 
    * This parameter is required.
    * 

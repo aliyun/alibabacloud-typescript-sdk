@@ -7,13 +7,13 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: no alert
+   * - 0: No alert.
    * 
-   * - 1: reminder
+   * - 1: Reminder.
    * 
-   * - 2: suspicious
+   * - 2: Suspicious.
    * 
-   * - 3: high-risk
+   * - 3: High-risk.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   count?: number;
   /**
    * @remarks
-   * The file path.
+   * The path of the file.
    * 
    * @example
    * /data/*
@@ -45,7 +45,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   filePath?: string;
   /**
    * @remarks
-   * The timestamp when the event was first detected. Unit: milliseconds.
+   * The time when the event was first detected. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694576692000
@@ -53,7 +53,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   firstTime?: number;
   /**
    * @remarks
-   * The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+   * The time when the event was handled. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694576692000
@@ -61,7 +61,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   handleTime?: number;
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 3719
@@ -93,7 +93,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   intranetIp?: string;
   /**
    * @remarks
-   * The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+   * The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1694576692000
@@ -107,7 +107,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
    * - **WRITE**: File write.
    * - **READ**: File read.
    * - **RENAME**: File rename.
-   * - **CHOWN**: Setting the file owner and file group.
+   * - **CHOWN**: Change of file owner and group.
    * 
    * @example
    * DELETE
@@ -115,7 +115,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   operation?: string;
   /**
    * @remarks
-   * The operating system type. Valid values:
+   * The type of the operating system. Valid values:
    * 
    * - **windows**: Windows.
    * - **linux**: Linux.
@@ -126,7 +126,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   platform?: string;
   /**
    * @remarks
-   * The process path.
+   * The path of the process.
    * 
    * @example
    * c:/*Unity*
@@ -134,7 +134,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   procPath?: string;
   /**
    * @remarks
-   * The process permission.
+   * The permissions of the process.
    * 
    * @example
    * rwxr-xr-x
@@ -158,7 +158,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   remark?: string;
   /**
    * @remarks
-   * The rule action. Valid values:
+   * The action of the rule. Valid values:
    * 
    * - **block**: Block.
    * 
@@ -170,7 +170,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   ruleAction?: string;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * test-rule-1
@@ -178,7 +178,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   ruleName?: string;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * 
    * - 0: Unhandled. 
    * - 1: Handled.
@@ -260,7 +260,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
 export class ListFileProtectClientEventResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -268,7 +268,7 @@ export class ListFileProtectClientEventResponseBodyPageInfo extends $dara.Model 
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 20

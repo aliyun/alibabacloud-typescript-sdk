@@ -66,7 +66,7 @@ export class CreateUniRestorePlanRequest extends $dara.Model {
    * >Call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter.
    * 
    * @example
-   * {"files": {"qtc":"F:\\\\database\\\\qtc.mdf","qtc_log":"F:\\\\database\\\\qtc_0.ldf"},
+   * {"files": {"qtc":"F:\\database\\qtc.mdf","qtc_log":"F:\\database\\qtc_0.ldf"},
    * "name":"qtc"}
    */
   restoreInfo?: string;

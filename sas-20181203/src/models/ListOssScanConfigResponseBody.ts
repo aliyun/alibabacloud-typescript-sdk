@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOssScanConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether all prefixes are matched.
+   * Specifies whether to match all prefixes.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   allKeyPrefix?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically add new buckets to the scan policy. Valid values: 0 (disabled) and 1 (enabled).
+   * Specifies whether to automatically add new buckets to the scan policy. A value of 0 indicates that the feature is disabled, and a value of 1 indicates that the feature is enabled.
    * 
    * @example
    * 0
@@ -21,7 +21,10 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   autoAdd?: number;
   /**
    * @remarks
-   * The configuration name used when automatically adding buckets.
+   * The name of the configuration used when automatically adding buckets.
+   * 
+   * @example
+   * sas-oss-scan-demo
    */
   autoAddConfigName?: string;
   /**
@@ -39,7 +42,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   bucketNameList?: string[];
   /**
    * @remarks
-   * The maximum number of files to extract. The minimum value is 1 and the maximum value is 1000. If the maximum number of files is exceeded, the decompression operation stops immediately. Files that have already been extracted are still scanned.
+   * The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. If the maximum number of files is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.
    * 
    * @example
    * 100
@@ -47,7 +50,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   decompressMaxFileCount?: number;
   /**
    * @remarks
-   * The maximum number of decompression layers for nested compressed archives. The minimum value is 1 and the maximum value is 5. If the maximum number of layers is exceeded, the decompression operation stops immediately. Files that have already been extracted are still scanned.
+   * The maximum decompression depth for nested compressed files. The minimum value is 1 and the maximum value is 5. If the maximum decompression depth is exceeded, the decompression operation stops immediately, and the scan of the already decompressed files is not affected.
    * 
    * @example
    * 1
@@ -70,7 +73,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   enable?: number;
   /**
    * @remarks
-   * The detection end time in HH:mm:ss format.
+   * The end time of the scan, in the HH:mm:ss format.
    * 
    * @example
    * 06:00:00
@@ -78,7 +81,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The configuration ID.
+   * The ID of the configuration.
    * 
    * @example
    * 443496
@@ -91,12 +94,12 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   keyPrefixList?: string[];
   /**
    * @remarks
-   * The list of file suffixes to scan.
+   * The list of file name extensions to scan.
    */
   keySuffixList?: string[];
   /**
    * @remarks
-   * The timestamp in milliseconds. Only files whose last modification time is after this timestamp are scanned.
+   * The start timestamp in milliseconds for scanning files that were last modified after the specified time.
    * 
    * @example
    * 1724301769834
@@ -104,7 +107,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   lastModifiedStartTime?: number;
   /**
    * @remarks
-   * The last update timestamp.
+   * The timestamp of the last update.
    * 
    * @example
    * 1698388233883
@@ -112,7 +115,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   lastUpdateTime?: number;
   /**
    * @remarks
-   * The configuration name.
+   * The name of the configuration.
    * 
    * @example
    * test****
@@ -120,7 +123,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether real-time incremental detection is enabled. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
+   * Specifies whether to enable real-time incremental scanning. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
    * 
    * @example
    * true
@@ -128,14 +131,14 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   realTimeIncr?: boolean;
   /**
    * @remarks
-   * The scan days. Each number represents a day of the week.
+   * The scan days, where numbers represent the days of the week.
    */
   scanDayList?: number[];
   /**
    * @remarks
    * The business source. Valid values:
-   * - **OSS**: OSS
-   * - **NAS**: NAS
+   * - **OSS**: OSS.
+   * - **NAS**: NAS.
    * 
    * @example
    * OSS
@@ -143,7 +146,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The detection start time in HH:mm:ss format.
+   * The start time of the scan, in the HH:mm:ss format.
    * 
    * @example
    * 00:00:00
@@ -226,7 +229,7 @@ export class ListOssScanConfigResponseBodyData extends $dara.Model {
 export class ListOssScanConfigResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The current page number for paged queries.
+   * The current page number for the paging query.
    * 
    * @example
    * 1
@@ -234,7 +237,7 @@ export class ListOssScanConfigResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries displayed per page for paged queries.
+   * The maximum number of entries per page for the paging query.
    * 
    * @example
    * 20
@@ -286,7 +289,7 @@ export class ListOssScanConfigResponseBody extends $dara.Model {
   pageInfo?: ListOssScanConfigResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * E10BAF1C-A6C5-51E2-866C-76D5922E****

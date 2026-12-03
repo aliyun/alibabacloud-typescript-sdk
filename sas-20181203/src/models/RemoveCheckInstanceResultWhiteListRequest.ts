@@ -13,13 +13,15 @@ export class RemoveCheckInstanceResultWhiteListRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The instance ID to query. Separate multiple instance IDs with commas (,).
+   * The instance IDs to query. Separate multiple instance IDs with commas (,).
    */
   instanceIds?: string[];
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       checkId: 'CheckId',
       instanceIds: 'InstanceIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -27,6 +29,7 @@ export class RemoveCheckInstanceResultWhiteListRequest extends $dara.Model {
     return {
       checkId: 'number',
       instanceIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

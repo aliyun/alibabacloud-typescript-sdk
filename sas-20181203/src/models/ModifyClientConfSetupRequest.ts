@@ -5,10 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyClientConfSetupRequest extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the Security Center agent.
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
    * 
-   * *   cpu: the maximum CPU utilization that can be occupied by the Security Center agent on the server
-   * *   mem: the maximum memory usage that can be occupied by the Security Center agent on the server
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The client policy configuration specified by the user.
+   * - cpu: the maximum CPU percentage of host resources occupied by the client.
+   * - mem: the maximum memory size of host resources occupied by the client.
    * 
    * @example
    * {
@@ -18,7 +26,7 @@ export class ModifyClientConfSetupRequest extends $dara.Model {
   strategyConfig?: string;
   /**
    * @remarks
-   * The type of the tag.
+   * The policy tag type.
    * 
    * This parameter is required.
    * 
@@ -28,11 +36,10 @@ export class ModifyClientConfSetupRequest extends $dara.Model {
   strategyTag?: string;
   /**
    * @remarks
-   * The value of the tag. Valid values:
-   * 
-   * *   major
-   * *   advanced
-   * *   basic
+   * The client policy tag value. Valid values:
+   * - major
+   * - advanced
+   * - basic
    * 
    * This parameter is required.
    * 
@@ -42,6 +49,7 @@ export class ModifyClientConfSetupRequest extends $dara.Model {
   strategyTagValue?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       strategyConfig: 'StrategyConfig',
       strategyTag: 'StrategyTag',
       strategyTagValue: 'StrategyTagValue',
@@ -50,6 +58,7 @@ export class ModifyClientConfSetupRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       strategyConfig: 'string',
       strategyTag: 'string',
       strategyTagValue: 'string',

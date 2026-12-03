@@ -5,8 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitCheckRequest extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the member account in the resource directory.
-   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The policy ID. This parameter takes effect only when ScanRange is set to POLICY. You can obtain the value by calling the ListCheckConfigs operation. If this parameter is not specified or is set to default, the scan is triggered based on the system default policy. If the default policy does not exist, NoDefaultStrategy is returned. If another value is specified, the scan is triggered based on the check items of the specified policy. If the policy does not exist or does not belong to the current account, IllegalParam is returned. This parameter is ignored when ScanRange is set to FULL or FREE.
+   * 
+   * @example
+   * 22222f91-57af-4907-87f1-f9046da****
+   */
+  configId?: string;
+  /**
+   * @remarks
+   * The ID of the Alibaba Cloud account to which the member accounts of the resource folder belong.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****
@@ -15,8 +23,8 @@ export class SubmitCheckRequest extends $dara.Model {
   /**
    * @remarks
    * The check scope. Valid values:
-   * - **FULL**: scans all check items
-   * - **POLICY**: scans custom-configured check items
+   * - **FULL**: Scans all check items.
+   * - **POLICY**: Scans check items of custom configurations.
    * 
    * @example
    * POLICY
@@ -24,9 +32,9 @@ export class SubmitCheckRequest extends $dara.Model {
   scanRange?: string;
   /**
    * @remarks
-   * The task source. Valid values:
+   * The source of the task. Valid values:
    * 
-   * - **YAO_CHI**: Alibaba Cloud ApsaraDB console.
+   * - **YAO_CHI**: ApsaraDB console.
    * 
    * @example
    * YAO_CHI
@@ -34,6 +42,7 @@ export class SubmitCheckRequest extends $dara.Model {
   taskSource?: string;
   static names(): { [key: string]: string } {
     return {
+      configId: 'ConfigId',
       resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
       taskSource: 'TaskSource',
@@ -42,6 +51,7 @@ export class SubmitCheckRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      configId: 'string',
       resourceDirectoryAccountId: 'number',
       scanRange: 'string',
       taskSource: 'string',

@@ -47,7 +47,7 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
    * - **target**: The target content. Format: namespace/image repository.
    * 
    * @example
-   * {\\"type\\":\\"repo\\",\\"target\\":[\\"sas_test/script_0209\\",\\"sas_test/script\\"]}
+   * {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
    */
   target?: string;
   static names(): { [key: string]: string } {

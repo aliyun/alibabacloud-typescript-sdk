@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOperationProcessDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: 1.
+   * The current page number for paging in a paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -22,8 +22,8 @@ export class ListOperationProcessDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -39,6 +39,15 @@ export class ListOperationProcessDetailRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the Resource Directory member account (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The start time of the query based on the task creation time. Unit: milliseconds.
    * 
    * @example
@@ -47,12 +56,12 @@ export class ListOperationProcessDetailRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The list of operation subtask status codes.
+   * The list of status codes for the operation subtasks.
    */
   statusCodes?: number[];
   /**
    * @remarks
-   * The list of operation task IDs. You can call the ListOperationProcess operation to obtain valid values. This parameter is required. If this parameter is not specified, the API returns 400 CspmParamIllegal.
+   * The list of operation task IDs. You can obtain valid values by calling ListOperationProcess. This parameter is required. If it is not provided, the API returns a 400 CspmParamIllegal error.
    */
   taskIds?: string[];
   static names(): { [key: string]: string } {
@@ -61,6 +70,7 @@ export class ListOperationProcessDetailRequest extends $dara.Model {
       endTime: 'EndTime',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
       statusCodes: 'StatusCodes',
       taskIds: 'TaskIds',
@@ -73,6 +83,7 @@ export class ListOperationProcessDetailRequest extends $dara.Model {
       endTime: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
       statusCodes: { 'type': 'array', 'itemType': 'number' },
       taskIds: { 'type': 'array', 'itemType': 'string' },

@@ -7,13 +7,10 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: No alerts.
-   * 
-   * - 1: Reminder.
-   * 
-   * - 2: Suspicious.
-   * 
-   * - 3: High-risk.
+   * - 0: no alert
+   * - 1: reminder
+   * - 2: suspicious
+   * - 3: high-risk
    * 
    * @example
    * 0
@@ -26,15 +23,23 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
   excludeIdList?: number[];
   /**
    * @remarks
+   * The file name.
+   * 
+   * @example
+   * test
+   */
+  fileName?: string;
+  /**
+   * @remarks
    * The list of policy IDs.
    */
   idList?: number[];
   /**
    * @remarks
-   * The type of the operating system. Valid values:
+   * The operating system type. Valid values:
    * 
-   * - **windows**: Windows.
-   * - **linux**: Linux.
+   * - **windows**: Windows
+   * - **linux**: Linux
    * 
    * @example
    * linux
@@ -42,11 +47,11 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The action of the policy. Valid values:
+   * The action to be performed by the policy. Valid values:
    * 
-   * - **monitor**: Alert.
-   * - **block**: Block.
-   * - **pass**: Allow.
+   * - **monitor**: alert
+   * - **block**: block
+   * - **pass**: allow
    * 
    * @example
    * pass
@@ -62,7 +67,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * Specifies whether to select all.
+   * Specifies whether to select all items.
    * 
    * This parameter is required.
    * 
@@ -74,6 +79,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
     return {
       alertLevel: 'AlertLevel',
       excludeIdList: 'ExcludeIdList',
+      fileName: 'FileName',
       idList: 'IdList',
       platform: 'Platform',
       ruleAction: 'RuleAction',
@@ -86,6 +92,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
     return {
       alertLevel: 'number',
       excludeIdList: { 'type': 'array', 'itemType': 'number' },
+      fileName: 'string',
       idList: { 'type': 'array', 'itemType': 'number' },
       platform: 'string',
       ruleAction: 'string',

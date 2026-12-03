@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of days after the model is initially created before learning stops.
+   * Specifies the number of days the model continues to learn after initial creation.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   durationDaysAfterInit?: number;
   /**
    * @remarks
-   * The number of days after which the model ends if no new processes are added.
+   * Specifies the number of days without new processes before the model stops.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The policy name.
+   * The Policy Name.
    * 
    * @example
    * strategy****

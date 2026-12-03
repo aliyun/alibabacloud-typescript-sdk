@@ -25,7 +25,7 @@ export class DescribeCustomizedStrategyTargetsResponseBodyStartegyTargets extend
    * The name of the baseline check policy.
    * 
    * @example
-   * 白名单
+   * Whitelist
    */
   strategyName?: string;
   /**

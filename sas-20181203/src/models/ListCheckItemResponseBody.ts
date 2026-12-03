@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckItemResponseBodyCheckItemsCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The default value string of the custom configuration item for the check item.
+   * The default string value of the custom configuration item.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListCheckItemResponseBodyCheckItemsCustomConfigs extends $dara.Mode
   defaultValue?: string;
   /**
    * @remarks
-   * The name of the user-defined check configuration.
+   * The name of the custom check configuration.
    * 
    * @example
    * IPList
@@ -21,7 +21,7 @@ export class ListCheckItemResponseBodyCheckItemsCustomConfigs extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The display name of the user-defined check configuration.
+   * The display name of the custom check configuration.
    * 
    * @example
    * IP list
@@ -29,15 +29,15 @@ export class ListCheckItemResponseBodyCheckItemsCustomConfigs extends $dara.Mode
   showName?: string;
   /**
    * @remarks
-   * The JSON string that defines the type of the custom configuration item for the check item.
+   * The JSON string that defines the type of the custom configuration item.
    * 
    * @example
-   * {\\"type\\":\\"LIST\\",\\"range\\":[1,512],\\"listType\\":{\\"type\\":\\"STRING\\",\\"range\\":[0,22]}}
+   * {\"type\":\"LIST\",\"range\":[1,512],\"listType\":{\"type\":\"STRING\",\"range\":[0,22]}}
    */
   typeDefine?: string;
   /**
    * @remarks
-   * The user-configured value string of the custom configuration item for the check item.
+   * The user-configured string value of the custom configuration item.
    * 
    * @example
    * 1
@@ -75,9 +75,9 @@ export class ListCheckItemResponseBodyCheckItemsCustomConfigs extends $dara.Mode
 export class ListCheckItemResponseBodyCheckItemsDescription extends $dara.Model {
   /**
    * @remarks
-   * The type of the check description attribute. Valid values:
+   * The type of the check description property. Valid values:
    * 
-   * - **text**: text
+   * - **text**: Text.
    * 
    * @example
    * text
@@ -85,7 +85,7 @@ export class ListCheckItemResponseBodyCheckItemsDescription extends $dara.Model 
   type?: string;
   /**
    * @remarks
-   * The text content when the check item risk description type is text.
+   * The text content of the check item risk description when the type is text.
    * 
    * @example
    * Checks whether strict access control policies are configured. Requirements: 1. If no blacklists and whitelist are configured, configure a whitelist first. 2. If a blacklist is configured, find the blacklist in the list of access control policies. We recommend that you do not configure an empty blacklist. 3. If a whitelist is configured, find the whitelist in the list of access control policies. We recommend that you do not configure an empty whitelist. Make sure that the whitelist does not contain 0.0.0.0. You can add the following IP addresses to the whitelist: ${IPList}.
@@ -117,7 +117,7 @@ export class ListCheckItemResponseBodyCheckItemsDescription extends $dara.Model 
 export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   /**
    * @remarks
-   * The check item ID.
+   * The ID of the check item.
    * 
    * @example
    * 21
@@ -125,7 +125,7 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The check item name.
+   * The name of the check item.
    * 
    * @example
    * IPv4 Access Control
@@ -134,8 +134,8 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   /**
    * @remarks
    * The source type of the Threat Detection Service check item. Valid values:
-   *  - **CUSTOM**: user-defined
-   *  - **SYSTEM**: predefined by the Threat Detection Service platform
+   *  - **CUSTOM**: Custom.
+   *  - **SYSTEM**: Predefined by Threat Detection Service.
    * 
    * @example
    * SYSTEM
@@ -143,17 +143,17 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   checkType?: string;
   /**
    * @remarks
-   * The list of user-defined check configuration information.
+   * The list of custom check configurations.
    */
   customConfigs?: ListCheckItemResponseBodyCheckItemsCustomConfigs[];
   /**
    * @remarks
-   * The check item description.
+   * The description of the check item.
    */
   description?: ListCheckItemResponseBodyCheckItemsDescription;
   /**
    * @remarks
-   * The estimated number of licenses that the check item will consume.
+   * The estimated number of authorizations consumed by the check item.
    * 
    * @example
    * 30
@@ -171,21 +171,21 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
    * @remarks
    * The asset subtype of the cloud service. Valid values:
    * 
-   * - When **InstanceType** is set to **ECS**, valid values are:
+   * - If **InstanceType** is set to **ECS**, valid values:
    *     - **INSTANCE**
    *     - **DISK**
    *     - **SECURITY_GROUP**
-   * - When **InstanceType** is set to **ACR**, valid values are:
+   * - If **InstanceType** is set to **ACR**, valid values:
    *     - **REPOSITORY_ENTERPRISE**
    *     - **REPOSITORY_PERSON**
-   * - When **InstanceType** is set to **RAM**, valid values are:
+   * - If **InstanceType** is set to **RAM**, valid values:
    *     - **ALIAS**
    *     - **USER**
    *     - **POLICY**
    *     - **GROUP**
-   * - When **InstanceType** is set to **WAF**, valid values are:
+   * - If **InstanceType** is set to **WAF**, valid values:
    *     - **DOMAIN**
-   * - When **InstanceType** is set to other values, valid values are:
+   * - If **InstanceType** is set to other values, valid values:
    *     - **INSTANCE**
    * 
    * @example
@@ -196,28 +196,28 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
    * @remarks
    * The asset type of the cloud service. Valid values:
    * 
-   * - **ECS**: Elastic Compute Service server
-   * - **SLB**: load balancing
-   * - **RDS**: RDS database
-   * - **MONGODB**: MongoDB database
-   * - **KVSTORE**: Redis database
-   * - **ACR**: ACR
-   * - **CSK**: CSK
-   * - **VPC**: VPC
-   * - **ACTIONTRAIL**: ActionTrail
-   * - **CDN**: CDN
-   * - **CAS**: SSL Certificates Service (formerly Digital Certificate Management Service)
-   * - **RDC**: Yunxiao
-   * - **RAM**: RAM
-   * - **DDOS**: distributed denial of service
-   * - **WAF**: WAF
-   * - **OSS**: access control
-   * - **POLARDB**: PolarDB
-   * - **POSTGRESQL**: PostgreSQL
-   * - **MSE**: MSE
-   * - **NAS**: NAS
-   * - **SDDP**: SDDP
-   * - **EIP**: EIP
+   * - **ECS**: Elastic Compute Service.
+   * - **SLB**: Server Load Balancer.
+   * - **RDS**: ApsaraDB RDS.
+   * - **MONGODB**: ApsaraDB for MongoDB.
+   * - **KVSTORE**: ApsaraDB for Redis.
+   * - **ACR**: Container Registry.
+   * - **CSK**: Container Service for Kubernetes.
+   * - **VPC**: Virtual Private Cloud.
+   * - **ACTIONTRAIL**: ActionTrail.
+   * - **CDN**: Alibaba Cloud CDN.
+   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service).
+   * - **RDC**: Yunxiao.
+   * - **RAM**: Resource Access Management.
+   * - **DDOS**: Anti-DDoS.
+   * - **WAF**: Web Application Firewall.
+   * - **OSS**: Object Storage Service.
+   * - **POLARDB**: PolarDB.
+   * - **POSTGRESQL**: PostgreSQL.
+   * - **MSE**: Microservices Engine.
+   * - **NAS**: File Storage NAS.
+   * - **SDDP**: Sensitive Data Discovery and Protection.
+   * - **EIP**: Elastic IP Address.
    * 
    * @example
    * API_GATEWAY
@@ -226,9 +226,9 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   /**
    * @remarks
    * The risk level of the check item. Valid values:
-   * - **HIGH**: high risk
-   * - **MEDIUM**: medium risk
-   * - **LOW**: low risk
+   * - **HIGH**: High risk.
+   * - **MEDIUM**: Medium risk.
+   * - **LOW**: Low risk.
    * 
    * @example
    * HIGH
@@ -241,13 +241,13 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
   sectionIds?: number[];
   /**
    * @remarks
-   * The cloud asset vendor. Valid values:
+   * The vendor of the cloud asset. Valid values:
    * 
-   * - **0**: Alibaba Cloud asset
-   * - **1**: non-cloud asset
-   * - **2**: IDC asset
-   * - **3**, **4**, **5**, **7**: other cloud assets
-   * - **8**: simple application server
+   * - **0**: Alibaba Cloud assets.
+   * - **1**: Assets outside Alibaba Cloud.
+   * - **2**: IDC assets.
+   * - **3**, **4**, **5**, **7**: Other cloud assets.
+   * - **8**: Simple application servers.
    * 
    * @example
    * 0
@@ -308,7 +308,7 @@ export class ListCheckItemResponseBodyCheckItems extends $dara.Model {
 export class ListCheckItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries displayed on the current page in a paged query.
+   * The number of entries displayed on the current page during paging in a paged query.
    * 
    * @example
    * 10
@@ -316,7 +316,7 @@ export class ListCheckItemResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The current page number displayed during paging in a paged query.
    * 
    * @example
    * 1
@@ -324,7 +324,7 @@ export class ListCheckItemResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -332,7 +332,7 @@ export class ListCheckItemResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of query results.
+   * The total number of returned entries.
    * 
    * @example
    * 149
@@ -368,17 +368,17 @@ export class ListCheckItemResponseBodyPageInfo extends $dara.Model {
 export class ListCheckItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of check item information.
+   * The list of check items.
    */
   checkItems?: ListCheckItemResponseBodyCheckItems[];
   /**
    * @remarks
-   * The page information for a paged query.
+   * The paging information for a paged query.
    */
   pageInfo?: ListCheckItemResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID. This is a unique identifier generated by Alibaba Cloud for the request. You can use it to troubleshoot and locate issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 9F4E6157-9600-5588-86B9-38F09067****

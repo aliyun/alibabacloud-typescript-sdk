@@ -220,7 +220,7 @@ export class DescribeAssetDetailByUuidsResponseBodyAssetList extends $dara.Model
    * The name of the operating system of the server asset.
    * 
    * @example
-   * CentOS  7.6 64位
+   * CentOS  7.6 64-bit
    */
   osName?: string;
   /**

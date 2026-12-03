@@ -24,7 +24,7 @@ export class DescribeBackupFilesResponseBodyBackupFiles extends $dara.Model {
    * The path to the subdirectory of the backup file.
    * 
    * @example
-   * Python27\\
+   * Python27\
    */
   subtree?: string;
   /**

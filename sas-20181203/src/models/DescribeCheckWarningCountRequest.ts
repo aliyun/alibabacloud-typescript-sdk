@@ -5,17 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCheckWarningCountRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account.
-   * 
-   * @example
-   * 103784262032****
-   */
-  aliUid?: number;
-  /**
-   * @remarks
    * The ID of the check item.
    * 
-   * >  You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to query the IDs of check items.
+   * > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the ID of the check item.
    * 
    * @example
    * 926
@@ -25,7 +17,7 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
    * @remarks
    * The ID of the risk item.
    * 
-   * >  You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
+   * > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
    * 
    * @example
    * 43
@@ -33,12 +25,11 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
   riskId?: number;
   /**
    * @remarks
-   * The status of the check item. Valid values:
-   * 
-   * *   **1**: failed
-   * *   **2**: verifying
-   * *   **3**: passed
-   * *   **6**: ignored
+   * The status of the check item alert.
+   * - **1**: Failed.
+   * - **2**: Verifying.
+   * - **3**: Passed.
+   * - **6**: Ignored.
    * 
    * @example
    * 3
@@ -46,7 +37,6 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
   status?: number;
   static names(): { [key: string]: string } {
     return {
-      aliUid: 'AliUid',
       checkId: 'CheckId',
       riskId: 'RiskId',
       status: 'Status',
@@ -55,7 +45,6 @@ export class DescribeCheckWarningCountRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      aliUid: 'number',
       checkId: 'number',
       riskId: 'number',
       status: 'number',

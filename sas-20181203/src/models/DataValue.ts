@@ -13,7 +13,7 @@ export class DataValue extends $dara.Model {
   baselineCheckCount?: number;
   /**
    * @remarks
-   * The total number of system vulnerability items.
+   * The total number of system vulnerability records.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DataValue extends $dara.Model {
   cveVulCount?: number;
   /**
    * @remarks
-   * The estimated detection volume in GB. This field is not currently returned by the batch statistics operation.
+   * The estimated detection size, in GB. This field is not returned by the batch statistics operation.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class DataValue extends $dara.Model {
   estimateUsedSize?: number;
   /**
    * @remarks
-   * The timestamp of the last scan time, in milliseconds.
+   * The timestamp of the last scan, in milliseconds.
    * 
    * @example
    * 1682577532318
@@ -45,7 +45,7 @@ export class DataValue extends $dara.Model {
   maliciousFile?: number;
   /**
    * @remarks
-   * The number of vulnerable servers.
+   * The number of at-risk servers.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class DataValue extends $dara.Model {
   sensitiveFileCount?: number;
   /**
    * @remarks
-   * The total number of Windows system vulnerability items.
+   * The total number of Windows system vulnerability records.
    * 
    * @example
    * 1
@@ -85,7 +85,7 @@ export class DataValue extends $dara.Model {
   sysVulCount?: number;
   /**
    * @remarks
-   * The number of vulnerability risks.
+   * The number of vulnerabilities.
    * 
    * @example
    * 1
@@ -101,7 +101,7 @@ export class DataValue extends $dara.Model {
   cveNum?: number;
   /**
    * @remarks
-   * The number of emergency vulnerabilities. This field is 0 when ImageVul is set to true.
+   * The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.
    * 
    * @example
    * 0
@@ -109,7 +109,7 @@ export class DataValue extends $dara.Model {
   emgNum?: number;
   /**
    * @remarks
-   * The number of Windows system vulnerabilities. This field is 0 when ImageVul is set to true.
+   * The Windows system vulnerability count. If ImageVul is set to true, the value of this field is 0.
    * 
    * @example
    * 0
@@ -117,7 +117,7 @@ export class DataValue extends $dara.Model {
   sysNum?: number;
   /**
    * @remarks
-   * The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is set to true.
+   * The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.
    * 
    * @example
    * 0
@@ -125,7 +125,7 @@ export class DataValue extends $dara.Model {
   cmsNum?: number;
   /**
    * @remarks
-   * The number of application vulnerabilities. This field is 0 when ImageVul is set to true.
+   * The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.
    * 
    * @example
    * 0
@@ -133,7 +133,7 @@ export class DataValue extends $dara.Model {
   appNum?: number;
   /**
    * @remarks
-   * The number of software composition analysis (SCA) vulnerabilities.
+   * The number of software constituency parsing (SCA) vulnerabilities.
    * 
    * @example
    * 2
@@ -165,7 +165,7 @@ export class DataValue extends $dara.Model {
   vulNntfSum?: number;
   /**
    * @remarks
-   * The number of high-priority system vulnerabilities among Linux software vulnerabilities and Windows system vulnerabilities.
+   * The number of high-priority system vulnerability items, including Linux software vulnerabilities and Windows system vulnerabilities.
    * 
    * @example
    * 1

@@ -8,7 +8,7 @@ export class ModifyContainerScanConfigRequest extends $dara.Model {
    * The name of the container application.
    * 
    * @example
-   * [\\"logtail-ds\\",\\"alicloud-monitor-controller\\",\\"storage-snapshot-manager\\"]
+   * [\"logtail-ds\",\"alicloud-monitor-controller\",\"storage-snapshot-manager\"]
    */
   appNames?: string;
   /**

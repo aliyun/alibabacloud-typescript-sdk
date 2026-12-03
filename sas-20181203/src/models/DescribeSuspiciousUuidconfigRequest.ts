@@ -5,13 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSuspiciousUUIDConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of proactive defense. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * *   **auto_breaking**: virus defense
-   * *   **ransomware_breaking**: ransomware capture
-   * *   **webshell_cloud_breaking**: webshell defense
-   * *   **alinet**: malicious behavior defense
-   * *   **alisecguard**: client protection
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The type of proactive defense to query. Valid values:
+   * 
+   * - **auto_breaking**: anti-virus
+   * - **ransomware_breaking**: anti-ransomware (bait capture)
+   * - **webshell_cloud_breaking**: web shell connection defense
+   * - **alinet**: malicious network behavior defense
+   * - **alisecguard**: client self-protection
    * 
    * This parameter is required.
    * 
@@ -21,12 +29,14 @@ export class DescribeSuspiciousUUIDConfigRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

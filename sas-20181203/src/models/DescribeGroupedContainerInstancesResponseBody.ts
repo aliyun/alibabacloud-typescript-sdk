@@ -5,7 +5,29 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The number of alerts detected in the current pod, application, namespace, or cluster.
+   * The list of node deployment profiles verified by the server.
+   */
+  agentDeploymentProfiles?: string[];
+  /**
+   * @remarks
+   * The client detection status. Valid values:
+   * - **NOT_INSTALLED**: Not installed.
+   * - **DETECTED**: Client detected.
+   * - **UNKNOWN**: Unknown.
+   * - **UNSUPPORTED**: Not supported.
+   * 
+   * @example
+   * DETECTED
+   */
+  agentInstallState?: string;
+  /**
+   * @remarks
+   * Specifies whether the current version meets the verifiable agent deployment conditions.
+   */
+  agentInstallSupported?: boolean;
+  /**
+   * @remarks
+   * The number of alerts generated for the current pod, application, namespace, or cluster.
    * 
    * @example
    * 1
@@ -13,12 +35,35 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   alarmCount?: number;
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * oss-liveness-probe
    */
   appName?: string;
+  /**
+   * @remarks
+   * The audit status. For multi-cloud managed clusters, the value is **UNSUPPORTED** in the current phase. Valid values:
+   * - **DISABLED**: Disabled.
+   * - **SYNC_SUCCEEDED**: Synchronization succeeded.
+   * - **SYNC_FAILED**: Synchronization failed.
+   * - **UNSUPPORTED**: Not supported.
+   * - **UNKNOWN**: Unknown.
+   * 
+   * @example
+   * UNSUPPORTED
+   */
+  auditLogStatus?: string;
+  /**
+   * @remarks
+   * The audit capability. Valid values:
+   * - **SUPPORTED**: Supported.
+   * - **UNSUPPORTED_CURRENT_PHASE**: Not supported in the current phase.
+   * 
+   * @example
+   * UNSUPPORTED_CURRENT_PHASE
+   */
+  auditLogSupport?: string;
   /**
    * @remarks
    * The ID of the cluster.
@@ -29,6 +74,16 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   clusterId?: string;
   /**
    * @remarks
+   * The display category of the cluster. Valid values:
+   * - **MANAGED**: Managed cluster.
+   * - **SELF_MANAGED**: Self-managed cluster.
+   * 
+   * @example
+   * MANAGED
+   */
+  clusterKind?: string;
+  /**
+   * @remarks
    * The name of the cluster.
    * 
    * @example
@@ -37,10 +92,24 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   clusterName?: string;
   /**
    * @remarks
+   * The cluster product. Valid values:
+   * - **ACK**: Container Service for Kubernetes (ACK).
+   * - **EKS**: Amazon Elastic Kubernetes Service (EKS).
+   * - **AKS**: Azure Kubernetes Service (AKS).
+   * - **GKE**: Google Kubernetes Engine (GKE).
+   * - **TKE**: Tencent Kubernetes Engine (TKE).
+   * - **VKE**: Volcengine Kubernetes Engine (VKE).
+   * 
+   * @example
+   * EKS
+   */
+  clusterProduct?: string;
+  /**
+   * @remarks
    * The type of the cluster. Valid values:
-   * - **Kubernetes**: dedicated Kubernetes cluster
-   * - **ManagedKubernetes**: standard managed cluster (edge cluster)
-   * - **Ask**: standard serverless cluster.
+   * - **Kubernetes**: Dedicated Kubernetes cluster.
+   * - **ManagedKubernetes**: Standard managed cluster (edge cluster).
+   * - **Ask**: Standard serverless cluster.
    * 
    * @example
    * ManagedKubernetes
@@ -48,7 +117,7 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   clusterType?: string;
   /**
    * @remarks
-   * The timestamp when the cluster was created, in milliseconds.
+   * The timestamp when the cluster was created. Unit: milliseconds.
    * 
    * @example
    * 1600076893000
@@ -69,7 +138,7 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   custerState?: string;
   /**
    * @remarks
-   * The total number of baseline checks detected in the current pod, application, namespace, or cluster.
+   * The total number of baselines detected in the current pod, application, namespace, or cluster.
    * 
    * @example
    * 20
@@ -77,7 +146,15 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   hcCount?: number;
   /**
    * @remarks
-   * The host IP address of the container cluster.
+   * The number of unique host UUIDs in the union of hosts associated with the trusted cloud and the agent.
+   * 
+   * @example
+   * 1
+   */
+  hostCount?: number;
+  /**
+   * @remarks
+   * The IP address of the host in the container cluster.
    * 
    * @example
    * 172.114.XX.XX
@@ -133,6 +210,22 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   imageUuid?: string;
   /**
    * @remarks
+   * The reason why the agent cannot be installed or the deployment conditions are not verified. Credentials are not included.
+   * 
+   * @example
+   * PROFILE_UNSUPPORTED
+   */
+  installUnsupportedReason?: string;
+  /**
+   * @remarks
+   * The number of hosts that have trusted client evidence. If the number is unknown, the value is empty.
+   * 
+   * @example
+   * 1
+   */
+  installedHostCount?: number;
+  /**
+   * @remarks
    * The number of pods, applications, clusters, or namespaces returned.
    * 
    * @example
@@ -157,7 +250,15 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   namespace?: string;
   /**
    * @remarks
-   * The pod name.
+   * The number of independent cloud node directories. This does not represent the number of hosts or clients.
+   * 
+   * @example
+   * 2
+   */
+  nodeCount?: number;
+  /**
+   * @remarks
+   * The name of the pod.
    * 
    * @example
    * csi-plugin-2n****
@@ -173,7 +274,39 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   podIp?: string;
   /**
    * @remarks
-   * The ID of the region in which the instance resides.
+   * The stable account, subscription, or project identifier of the vendor. Credentials are not included.
+   * 
+   * @example
+   * 1234567890**
+   */
+  providerAccountId?: string;
+  /**
+   * @remarks
+   * The complete cluster resource identifier of the vendor.
+   * 
+   * @example
+   * arn:aws-cn:eks:cn-north-1:1234567890**:cluster/example-cluster
+   */
+  providerClusterId?: string;
+  /**
+   * @remarks
+   * The actual time when the cluster was created in the cloud. The value is a UNIX timestamp in milliseconds in UTC. If the time is unknown, the value is empty.
+   * 
+   * @example
+   * 1735689600000
+   */
+  providerCreatedAt?: number;
+  /**
+   * @remarks
+   * The region of the cloud vendor. This is different from the public RegionId of POP.
+   * 
+   * @example
+   * cn-north-1
+   */
+  providerRegionId?: string;
+  /**
+   * @remarks
+   * The region ID of the instance.
    * 
    * @example
    * cn-hangzhou
@@ -181,7 +314,17 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   regionId?: string;
   /**
    * @remarks
-   * The number of instances that are at risk.
+   * The risk assessment status. Valid values:
+   * - **ASSESSED**: Assessed.
+   * - **UNKNOWN**: Unknown.
+   * 
+   * @example
+   * UNKNOWN
+   */
+  riskAssessmentState?: string;
+  /**
+   * @remarks
+   * The number of at-risk instances.
    * 
    * @example
    * 1
@@ -191,9 +334,9 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **high**: high
-   * - **medium**: medium
-   * - **low**: low.
+   * - **high**: High risk.
+   * - **medium**: Medium risk.
+   * - **low**: Low risk.
    * 
    * @example
    * low
@@ -203,7 +346,7 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
    * @remarks
    * The risk status. Valid values:
    * - **NO**: No risk.
-   * - **YES**: At risk.
+   * - **YES**: Risk exists.
    * 
    * @example
    * NO
@@ -211,9 +354,20 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   riskStatus?: string;
   /**
    * @remarks
-   * The log audit synchronization switch for the cluster. Valid values:
-   * - **0**: disabled
-   * - **1**: enabled.
+   * The source of the cluster. The value is not inferred based on the host vendor. Valid values:
+   * - **ACK**: ACK cluster.
+   * - **SELF_MANAGED**: Self-managed cluster.
+   * - **MULTICLOUD**: Multi-cloud cluster.
+   * 
+   * @example
+   * MULTICLOUD
+   */
+  sourceType?: string;
+  /**
+   * @remarks
+   * Specifies whether log audit synchronization is enabled for the cluster. Valid values:
+   * - **0**: Disabled.
+   * - **1**: Enabled.
    * 
    * @example
    * 1
@@ -221,14 +375,22 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   syncOpen?: number;
   /**
    * @remarks
-   * The log audit synchronization status for the cluster. Valid values:
-   * - **0**: synchronization failed
-   * - **1**: synchronization succeeded.
+   * The log audit synchronization status of the cluster. Valid values:
+   * - **0**: Synchronization failed.
+   * - **1**: Synchronization succeeded.
    * 
    * @example
    * 1
    */
   syncStatus?: number;
+  /**
+   * @remarks
+   * The identifier of the cloud vendor. For multi-cloud clusters, the original identifier is used.
+   * 
+   * @example
+   * 7
+   */
+  vendor?: number;
   /**
    * @remarks
    * The number of vulnerabilities detected in the current pod, application, namespace, or cluster.
@@ -239,14 +401,22 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
   vulCount?: number;
   static names(): { [key: string]: string } {
     return {
+      agentDeploymentProfiles: 'AgentDeploymentProfiles',
+      agentInstallState: 'AgentInstallState',
+      agentInstallSupported: 'AgentInstallSupported',
       alarmCount: 'AlarmCount',
       appName: 'AppName',
+      auditLogStatus: 'AuditLogStatus',
+      auditLogSupport: 'AuditLogSupport',
       clusterId: 'ClusterId',
+      clusterKind: 'ClusterKind',
       clusterName: 'ClusterName',
+      clusterProduct: 'ClusterProduct',
       clusterType: 'ClusterType',
       createTime: 'CreateTime',
       custerState: 'CusterState',
       hcCount: 'HcCount',
+      hostCount: 'HostCount',
       hostIp: 'HostIp',
       image: 'Image',
       imageDigest: 'ImageDigest',
@@ -254,31 +424,49 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
       imageRepoNamespace: 'ImageRepoNamespace',
       imageRepoTag: 'ImageRepoTag',
       imageUuid: 'ImageUuid',
+      installUnsupportedReason: 'InstallUnsupportedReason',
+      installedHostCount: 'InstalledHostCount',
       instanceCount: 'InstanceCount',
       instanceId: 'InstanceId',
       namespace: 'Namespace',
+      nodeCount: 'NodeCount',
       pod: 'Pod',
       podIp: 'PodIp',
+      providerAccountId: 'ProviderAccountId',
+      providerClusterId: 'ProviderClusterId',
+      providerCreatedAt: 'ProviderCreatedAt',
+      providerRegionId: 'ProviderRegionId',
       regionId: 'RegionId',
+      riskAssessmentState: 'RiskAssessmentState',
       riskInstanceCount: 'RiskInstanceCount',
       riskLevel: 'RiskLevel',
       riskStatus: 'RiskStatus',
+      sourceType: 'SourceType',
       syncOpen: 'SyncOpen',
       syncStatus: 'SyncStatus',
+      vendor: 'Vendor',
       vulCount: 'VulCount',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      agentDeploymentProfiles: { 'type': 'array', 'itemType': 'string' },
+      agentInstallState: 'string',
+      agentInstallSupported: 'boolean',
       alarmCount: 'number',
       appName: 'string',
+      auditLogStatus: 'string',
+      auditLogSupport: 'string',
       clusterId: 'string',
+      clusterKind: 'string',
       clusterName: 'string',
+      clusterProduct: 'string',
       clusterType: 'string',
       createTime: 'number',
       custerState: 'string',
       hcCount: 'number',
+      hostCount: 'number',
       hostIp: 'string',
       image: 'string',
       imageDigest: 'string',
@@ -286,22 +474,35 @@ export class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstan
       imageRepoNamespace: 'string',
       imageRepoTag: 'string',
       imageUuid: 'string',
+      installUnsupportedReason: 'string',
+      installedHostCount: 'number',
       instanceCount: 'number',
       instanceId: 'string',
       namespace: 'string',
+      nodeCount: 'number',
       pod: 'string',
       podIp: 'string',
+      providerAccountId: 'string',
+      providerClusterId: 'string',
+      providerCreatedAt: 'number',
+      providerRegionId: 'string',
       regionId: 'string',
+      riskAssessmentState: 'string',
       riskInstanceCount: 'number',
       riskLevel: 'string',
       riskStatus: 'string',
+      sourceType: 'string',
       syncOpen: 'number',
       syncStatus: 'number',
+      vendor: 'number',
       vulCount: 'number',
     };
   }
 
   validate() {
+    if(Array.isArray(this.agentDeploymentProfiles)) {
+      $dara.Model.validateArray(this.agentDeploymentProfiles);
+    }
     super.validate();
   }
 
@@ -329,7 +530,7 @@ export class DescribeGroupedContainerInstancesResponseBodyPageInfo extends $dara
   currentPage?: number;
   /**
    * @remarks
-   * The number of container assets displayed on each page in a paging query. Default value: **20**, which indicates that 20 container assets are displayed on each page.
+   * The number of container assets displayed per page in a paging query. Default value: **20**, which indicates that 20 container assets are displayed on each page.
    * 
    * @example
    * 20
@@ -373,7 +574,7 @@ export class DescribeGroupedContainerInstancesResponseBodyPageInfo extends $dara
 export class DescribeGroupedContainerInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of container asset information returned.
+   * The list of container assets returned.
    */
   groupedContainerInstanceList?: DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstanceList[];
   /**
@@ -383,7 +584,7 @@ export class DescribeGroupedContainerInstancesResponseBody extends $dara.Model {
   pageInfo?: DescribeGroupedContainerInstancesResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 4E5BFDCF-B9DD-430D-9DA4-151BCB581C9D

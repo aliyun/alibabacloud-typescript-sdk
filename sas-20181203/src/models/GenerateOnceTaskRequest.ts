@@ -15,6 +15,15 @@ export class GenerateOnceTaskRequest extends $dara.Model {
   param?: string;
   /**
    * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 176618589410****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The source of the task.
    * 
    * @example
@@ -24,16 +33,16 @@ export class GenerateOnceTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The node name. Valid values:
-   * - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
-   * - **CLIENT_DEV_OPS**: Cloud O&M node.
-   * - **ASSET_SECURITY_CHECK**: Asset collection node.
-   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
-   * - **IMAGE_SCAN**: Container image scan node.
-   * - **AI_SECURITY_CHECK**: AI asset synchronization node.
-   * - **IDC_PROBE_SCAN**: IDC probe scan node.
-   * - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
-   * - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
-   * - **VUL_CHECK_TASK**: Vulnerability scanning node.
+   * - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+   * - **CLIENT_DEV_OPS**: cloud O&M node
+   * - **ASSET_SECURITY_CHECK**: asset collection node
+   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+   * - **IMAGE_SCAN**: container image scan node
+   * - **AI_SECURITY_CHECK**: AI asset synchronization node
+   * - **IDC_PROBE_SCAN**: IDC probe scan node
+   * - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+   * - **VUL_CHECK_TASK**: vulnerability scanning node
    * 
    * This parameter is required.
    * 
@@ -44,16 +53,16 @@ export class GenerateOnceTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The node type. Valid values:
-   * - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
-   * - **CLIENT_DEV_OPS**: Cloud O&M node.
-   * - **ASSET_SECURITY_CHECK**: Asset collection node.
-   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
-   * - **IMAGE_SCAN**: Container image scan node.
-   * - **AI_SECURITY_CHECK**: AI asset synchronization node.
-   * - **IDC_PROBE_SCAN**: IDC probe scan node.
-   * - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
-   * - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
-   * - **VUL_CHECK_TASK**: Vulnerability scanning node.
+   * - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
+   * - **CLIENT_DEV_OPS**: cloud O&M node
+   * - **ASSET_SECURITY_CHECK**: asset collection node
+   * - **ASSETS_COLLECTION**: Asset Fingerprints collection node
+   * - **IMAGE_SCAN**: container image scan node
+   * - **AI_SECURITY_CHECK**: AI asset synchronization node
+   * - **IDC_PROBE_SCAN**: IDC probe scan node
+   * - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
+   * - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
+   * - **VUL_CHECK_TASK**: vulnerability scanning node
    * 
    * This parameter is required.
    * 
@@ -64,6 +73,7 @@ export class GenerateOnceTaskRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       param: 'Param',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       taskName: 'TaskName',
       taskType: 'TaskType',
@@ -73,6 +83,7 @@ export class GenerateOnceTaskRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       param: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       taskName: 'string',
       taskType: 'string',

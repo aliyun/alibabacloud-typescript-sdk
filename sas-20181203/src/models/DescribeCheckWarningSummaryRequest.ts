@@ -6,7 +6,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the container cluster to query.
-   * > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this parameter.
    * 
    * @example
    * c80dae73bd1be442699766b14ffd0****
@@ -19,7 +19,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
    * - **clusterId**: cluster ID
    * - **image**: image name
    * - **imageId**: image ID
-   * - **namespace**: namespace.
+   * - **namespace**: namespace
    * 
    * @example
    * namespace
@@ -35,7 +35,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   containerFieldValue?: string;
   /**
    * @remarks
-   * The page number for a paged query.
+   * The page number for a paging query.
    * 
    * @example
    * 1
@@ -43,8 +43,8 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The group ID of the server to query.
-   * > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the group ID of the server.
+   * The ID of the server group to query.
+   * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
    * 
    * @example
    * 123
@@ -54,7 +54,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -62,7 +62,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 10
@@ -79,8 +79,8 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the baseline check. Valid values:
-   * - **1**: failed 
-   * - **3**: passed.
+   * - **1**: Failed 
+   * - **3**: Passed
    * 
    * @example
    * 1
@@ -88,7 +88,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   riskStatus?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 219.133.XX.XX
@@ -97,11 +97,11 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the check item. Valid values:
-   * - **1**: failed
-   * - **2**: verifying 
-   * - **3**: passed 
-   * - **5**: expired 
-   * - **6**: ignored.
+   * - **1**: Failed
+   * - **2**: Verifying 
+   * - **3**: Passed 
+   * - **5**: Invalid 
+   * - **6**: Ignored
    * 
    * @example
    * 1
@@ -118,7 +118,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   /**
    * @remarks
    * The query type. Valid values:
-   * - **uuid**: asset ID.
+   * - **uuid**: asset ID
    * 
    * @example
    * uuid
@@ -126,8 +126,8 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * The level-1 type of the baseline.
-   * > Call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain this parameter.
+   * The primary type of the baseline.
+   * > You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to query this parameter.
    * 
    * @example
    * database
@@ -136,7 +136,7 @@ export class DescribeCheckWarningSummaryRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the asset.
-   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query this parameter.
    * 
    * @example
    * f03259d8-1e81-4fae-bcbb-275fb5****

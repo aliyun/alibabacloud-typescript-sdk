@@ -8,7 +8,7 @@ export class DescribeTaskErrorLogResponseBodyLogs extends $dara.Model {
    * The text content of the log.
    * 
    * @example
-   * mv: cannot move \\"CentOS-Base.repo\\" to \\"CentOS-Base.repo.backup\\": Permission denied
+   * mv: cannot move \"CentOS-Base.repo\" to \"CentOS-Base.repo.backup\": Permission denied
    */
   text?: string;
   static names(): { [key: string]: string } {

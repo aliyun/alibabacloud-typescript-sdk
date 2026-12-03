@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
-   * The attack path whitelist ID.
-   * > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query attack path whitelist IDs.
+   * The ID of the attack path whitelist.
+   * > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the attack path whitelist ID.
    * 
    * This parameter is required.
    * 

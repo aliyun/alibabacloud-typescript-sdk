@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyTypeScaItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of middleware types returned on the current page.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class DescribePropertyTypeScaItemResponseBodyPageInfo extends $dara.Model
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribePropertyTypeScaItemResponseBodyPageInfo extends $dara.Model
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of middleware types returned per page for paging in a paged query.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribePropertyTypeScaItemResponseBodyPageInfo extends $dara.Model
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of middleware types returned.
    * 
    * @example
    * 69
@@ -73,15 +73,14 @@ export class DescribePropertyTypeScaItemResponseBodyPropertyTypeItems extends $d
   name?: string;
   /**
    * @remarks
-   * The type of the middleware. Valid values:
-   * 
-   * *   **system_service**: system service
-   * *   **software_library**: software library
-   * *   **docker_component**: container component
-   * *   **database**: database
-   * *   **web_container**: web container
-   * *   **jar**: JAR package
-   * *   **web_framework**: web framework
+   * The type of the middleware. Valid values:  
+   * - **system_service**: System service
+   * - **software_library**: Software library
+   * - **docker_component**: Container component
+   * - **database**: Database
+   * - **web_container**: Web container
+   * - **jar**: JAR package
+   * - **web_framework**: Web framework
    * 
    * @example
    * docker_component
@@ -118,7 +117,7 @@ export class DescribePropertyTypeScaItemResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyTypeScaItemResponseBodyPageInfo;
   /**
    * @remarks
-   * An array that consists of the middleware types.
+   * The middleware types.
    */
   propertyTypeItems?: DescribePropertyTypeScaItemResponseBodyPropertyTypeItems[];
   /**

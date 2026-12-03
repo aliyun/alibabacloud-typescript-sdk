@@ -13,7 +13,7 @@ export class AddUnknownThreatDetectProcessRequestProcessList extends $dara.Model
   md5?: string;
   /**
    * @remarks
-   * The path of the process.
+   * The process path.
    * 
    * @example
    * /bin/rm
@@ -21,7 +21,7 @@ export class AddUnknownThreatDetectProcessRequestProcessList extends $dara.Model
   processPath?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * 1330
@@ -65,12 +65,12 @@ export class AddUnknownThreatDetectProcessRequestProcessList extends $dara.Model
 export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of event IDs.
+   * The list of specified event IDs.
    */
   eventIdList?: number[];
   /**
    * @remarks
-   * The handling remarks.
+   * The handling remark.
    * 
    * @example
    * Confirmed
@@ -83,7 +83,7 @@ export class AddUnknownThreatDetectProcessRequest extends $dara.Model {
   processList?: AddUnknownThreatDetectProcessRequestProcessList[];
   /**
    * @remarks
-   * The list of asset UUIDs for which the process is to be added.
+   * The list of asset UUIDs to which the processes are to be added.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

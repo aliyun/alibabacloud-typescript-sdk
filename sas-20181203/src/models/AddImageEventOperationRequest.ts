@@ -11,7 +11,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
    * - **value**: The matching value.
    * 
    * @example
-   * [{\\"condition\\": \\"MD5\\", \\"type\\": \\"equals\\", \\"value\\": \\"0083a31cc0083a31ccf7c10367a6e783e\\"}]
+   * [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
    */
   conditions?: string;
   /**
@@ -64,7 +64,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
    * > This parameter and **Source** cannot be empty at the same time. If **Source** is set to **agentless**, this parameter does not take effect.
    * 
    * @example
-   * {\\"type\\": \\"repo\\", \\"value\\": \\"test-aaa/shenzhen-repo-01\\"}
+   * {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
    */
   scenarios?: string;
   /**

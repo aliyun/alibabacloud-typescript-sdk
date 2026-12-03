@@ -13,7 +13,7 @@ export class ListOperationTaskRequestOperationTaskInstances extends $dara.Model 
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the region where the instance is located.
+   * The region ID of the instance.
    * 
    * @example
    * cn-hangzhou
@@ -21,7 +21,7 @@ export class ListOperationTaskRequestOperationTaskInstances extends $dara.Model 
   regionId?: string;
   /**
    * @remarks
-   * Cloud asset vendor.
+   * The cloud asset vendor.
    * 
    * @example
    * ALIYUN
@@ -57,7 +57,7 @@ export class ListOperationTaskRequest extends $dara.Model {
    * @remarks
    * The ID of the check item.
    * 
-   * > You can call the [ListCheckResult](~~ListCheckResult~~) API to obtain the check item ID.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
    * 
    * @example
    * 76
@@ -65,7 +65,7 @@ export class ListOperationTaskRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The page number to display in a paginated query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -73,11 +73,10 @@ export class ListOperationTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Set the language type for the request and response messages. The default value is **zh**. Values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -85,65 +84,47 @@ export class ListOperationTaskRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The instance information of the operation tasks to be queried.
+   * The instance information of the operation tasks to query.
    */
   operationTaskInstances?: ListOperationTaskRequestOperationTaskInstances[];
   /**
    * @remarks
-   * The maximum number of items to display per page in a paginated query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * A list of task statuses. Multiple statuses should be separated by commas (,). Values:
+   * The list of task statuses. Separate multiple statuses with commas (,). Valid values:
    * 
-   * - **INIT**: Initialization
-   * 
-   * - **FAIL**: Processing failed
-   * 
-   * - **THROTTLING**: Repairing concurrently
-   * 
-   * - **IN_BACKUP**: Backing up
-   * 
-   * - **BACKED_UP**: Backed up
-   * 
-   * - **BACKUP_FAIL**: Backup failed
-   * 
-   * - **REPAIRING**: Repairing
-   * 
-   * - **REPAIR_SUCCESS**: Repair succeeded
-   * 
-   * - **REPAIR_FAIL**: Repair failed
-   * 
-   * - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success
-   * 
-   * - **REPAIR_SUCCESS_UNVERIFIED**: Repair success verification failed
-   * 
-   * - **REPAIR_SUCCESS_VERIFIED**: Repair success verified
-   * 
-   * - **REPAIR_RE_EXECUTE**: Re-executing repair
-   * 
-   * - **ROLL_BACKING**: Rolling back
-   * 
-   * - **ROLL_BACKED**: Rolled back
-   * 
-   * - **ROLL_BACK_FAIL**: Rollback failed
-   * 
-   * - **ROLL_BACK_INIT**: Rollback initiated
-   * 
-   * - **ROLL_BACK_VERIFYING**: Verifying rollback success
-   * 
-   * - **ROLL_BACK_UNVERIFIED**: Rollback success verification failed
-   * 
-   * - **ROLL_BACK_VERIFIED**: Rollback success verified
+   * - **INIT**: Initialized.
+   * - **FAIL**: Processing failed.
+   * - **THROTTLING**: Repairing concurrently.
+   * - **IN_BACKUP**: Backing up.
+   * - **BACKED_UP**: Backed up.
+   * - **BACKUP_FAIL**: Backup failed.
+   * - **REPAIRING**: Repairing.
+   * - **REPAIR_SUCCESS**: Repair succeeded.
+   * - **REPAIR_FAIL**: Repair failed.
+   * - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
+   * - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
+   * - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
+   * - **REPAIR_RE_EXECUTE**: Re-executing repair.
+   * - **ROLL_BACKING**: Rolling back.
+   * - **ROLL_BACKED**: Rolled back.
+   * - **ROLL_BACK_FAIL**: Rollback failed.
+   * - **ROLL_BACK_INIT**: Rollback initiated.
+   * - **ROLL_BACK_VERIFYING**: Verifying rollback success.
+   * - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
+   * - **ROLL_BACK_VERIFIED**: Rollback success verified.
    */
   statuses?: string[];
   /**
    * @remarks
-   * The ID of the task to be queried.
+   * The ID of the task to query.
    * 
    * @example
    * d7b2acf8d362742123e4a84e1bf8****
@@ -151,11 +132,9 @@ export class ListOperationTaskRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The type of operation task to be queried:
-   * 
-   * - REPAIR: Repair
-   * 
-   * - ROLLBACK: Rollback
+   * The type of the operation task to query. Valid values:
+   * - REPAIR: Repair.
+   * - ROLLBACK: Rollback.
    * 
    * @example
    * REPAIR
@@ -168,6 +147,7 @@ export class ListOperationTaskRequest extends $dara.Model {
       lang: 'Lang',
       operationTaskInstances: 'OperationTaskInstances',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statuses: 'Statuses',
       taskId: 'TaskId',
       type: 'Type',
@@ -181,6 +161,7 @@ export class ListOperationTaskRequest extends $dara.Model {
       lang: 'string',
       operationTaskInstances: { 'type': 'array', 'itemType': ListOperationTaskRequestOperationTaskInstances },
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       statuses: { 'type': 'array', 'itemType': 'string' },
       taskId: 'string',
       type: 'string',

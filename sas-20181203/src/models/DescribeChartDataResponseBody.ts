@@ -316,7 +316,7 @@ export class DescribeChartDataResponseBody extends $dara.Model {
    * The property value in the chart.
    * 
    * @example
-   * {\\"totalCount\\": \\"0\\"}
+   * {\"totalCount\": \"0\"}
    */
   propertyValue?: string;
   /**

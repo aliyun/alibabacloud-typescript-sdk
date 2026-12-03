@@ -13,7 +13,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
   count?: number;
   /**
    * @remarks
-   * The end vertex ID of the edge in the trace graph.
+   * The ID of the end vertex of the edge in the tracing graph.
    * 
    * @example
    * a1d1fa39e5345dcef3f9712172cxxxxx
@@ -21,7 +21,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
   endId?: string;
   /**
    * @remarks
-   * The start vertex ID of the edge in the trace graph.
+   * The ID of the start vertex of the edge in the tracing graph.
    * 
    * @example
    * 02b4bf933c8e3bb8b9465eee502xxxxx
@@ -29,7 +29,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
   startId?: string;
   /**
    * @remarks
-   * The point in time.
+   * The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-12-21 10:24:42
@@ -37,7 +37,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
   time?: string;
   /**
    * @remarks
-   * The type of the edge in the trace graph.
+   * The type of the edge in the tracing graph.
    * 
    * @example
    * trigger_file_alert
@@ -75,7 +75,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
 export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList extends $dara.Model {
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated
@@ -99,7 +99,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
   displayIcon?: string;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * [{"name":"${logtime}","value":"$!{time}"}]
@@ -131,7 +131,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
   id?: string;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated
@@ -155,7 +155,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
   namespace?: string;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated
@@ -207,8 +207,8 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList 
    * @remarks
    * Indicates whether the edge is directed. Valid values:
    * 
-   * - **1**: yes
-   * - **0**: no.
+   * - **1**: Yes
+   * - **0**: No
    * 
    * @example
    * 1
@@ -240,7 +240,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList 
   relationTypeId?: string;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated
@@ -286,7 +286,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighbo
   count?: number;
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether more pages are available.
    * 
    * @example
    * False
@@ -294,7 +294,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighbo
   hasMore?: boolean;
   /**
    * @remarks
-   * The type of the neighbor node. The value is fixed as **alert**.
+   * The type of the neighbor node. The value is fixed to **alert**.
    * 
    * @example
    * alert
@@ -336,7 +336,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
   count?: number;
   /**
    * @remarks
-   * The vertex ID.
+   * The ID of the vertex.
    * 
    * @example
    * a1d1fa39e5345dcef3f9712172xxxxxx
@@ -352,12 +352,12 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
   name?: string;
   /**
    * @remarks
-   * The information about neighbor nodes.
+   * The information about the neighbor nodes.
    */
   neighborList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList[];
   /**
    * @remarks
-   * The point in time.
+   * The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-12-21 10:24:42
@@ -408,22 +408,22 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
 export class DescribeTraceInfoDetailResponseBodyTraceInfoDetail extends $dara.Model {
   /**
    * @remarks
-   * The edge information in the trace graph.
+   * The edge information in the tracing graph.
    */
   edgeList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList[];
   /**
    * @remarks
-   * The metadata configuration of vertex types.
+   * The metadata configuration information of the vertex type.
    */
   entityTypeList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList[];
   /**
    * @remarks
-   * The metadata configuration of edge types.
+   * The metadata configuration information of the edge type.
    */
   relationTypeList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList[];
   /**
    * @remarks
-   * The information about all vertices in the trace graph.
+   * The information about all vertices in the tracing graph.
    */
   vertexList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList[];
   static names(): { [key: string]: string } {
@@ -476,9 +476,9 @@ export class DescribeTraceInfoDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * The status of the API call. Valid values:
+   * - **true**: The API call succeeded.
+   * - **false**: The API call failed.
    * 
    * @example
    * true
@@ -486,7 +486,7 @@ export class DescribeTraceInfoDetailResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The details of the trace graph.
+   * The details of the tracing graph.
    */
   traceInfoDetail?: DescribeTraceInfoDetailResponseBodyTraceInfoDetail;
   static names(): { [key: string]: string } {

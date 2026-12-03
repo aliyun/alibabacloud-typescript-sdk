@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUnknownThreatDetectProcessRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the processes to delete.
+   * The list of process IDs.
    */
   processIdList?: string[];
   static names(): { [key: string]: string } {

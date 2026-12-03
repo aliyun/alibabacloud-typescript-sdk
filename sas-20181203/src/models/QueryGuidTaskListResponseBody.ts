@@ -6,8 +6,8 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigListRewardData extends 
   /**
    * @remarks
    * The claim status. Valid values:
-   * - **1**: Unclaimed.
-   * - **2**: Claimed.
+   * - **1**: not claimed
+   * - **2**: claimed
    * 
    * @example
    * 1
@@ -16,11 +16,11 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigListRewardData extends 
   /**
    * @remarks
    * The reward name. Valid values:
-   * - **addTrialDay**: Add trial days
-   * - **addAntiRansomwareCapacity**: Add anti-ransomware capacity
-   * - **addImageScanAuthCount**: Add image scan authorizations
-   * - **addWebLockAuthCount**: Add web tamper-proofing authorizations
-   * - **addSlsCapacity**: Add log analysis storage space
+   * - **addTrialDay**: additional trial days
+   * - **addAntiRansomwareCapacity**: additional anti-ransomware capacity
+   * - **addImageScanAuthCount**: additional image security scan authorization quotas
+   * - **addWebLockAuthCount**: additional web tamper-proofing authorization quotas
+   * - **addSlsCapacity**: additional log analysis storage space
    * 
    * @example
    * addAntiRansomwareCapacity
@@ -29,13 +29,13 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigListRewardData extends 
   /**
    * @remarks
    * The reward configuration information. This parameter is in JSON format.
-   * > The JSON key indicates the reward content, and the value indicates the reward amount. Valid values for the key:
-   * - **webLockAuthCount**: Web tamper-proofing authorizations
-   * - **ransomwareCapacity**: Anti-ransomware capacity, in GB
-   * - **slsCapacity**: Log analysis capacity, in GB
-   * - **days**: Number of days
-   * - **imageScanAuthCount**: Image scan authorizations
-   * - **honeypotAuthCount**: Cloud honeypot authorizations
+   * > In the JSON string, the key indicates the reward content and the value indicates the reward value. Valid values for the key:
+   * - **webLockAuthCount**: web tamper-proofing authorization quotas
+   * - **ransomwareCapacity**: anti-ransomware capacity, in GB
+   * - **slsCapacity**: log analysis capacity, in GB
+   * - **days**: usage days
+   * - **imageScanAuthCount**: image scan authorization quotas
+   * - **honeypotAuthCount**: cloud honeypot authorization quotas
    * 
    * @example
    * {"days":60,"ransomwareCapacity":10}
@@ -69,12 +69,12 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigListRewardData extends 
 export class QueryGuidTaskListResponseBodyGuideTaskConfigList extends $dara.Model {
   /**
    * @remarks
-   * The reward information for task completion.
+   * The reward information for completing the task.
    */
   rewardData?: QueryGuidTaskListResponseBodyGuideTaskConfigListRewardData;
   /**
    * @remarks
-   * The points added to the security score upon task completion.
+   * The security score increase upon task completion.
    * 
    * @example
    * 80
@@ -83,9 +83,9 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigList extends $dara.Mode
   /**
    * @remarks
    * The task status. Valid values:
-   * - **0**: Closed.
-   * - **1**: In progress.
-   * - **2**: Completed.
+   * - **0**: closed
+   * - **1**: running
+   * - **2**: completed
    * 
    * @example
    * 0
@@ -96,26 +96,26 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigList extends $dara.Mode
    * The task ID.
    * 
    * @example
-   * t-000d8slfgx4p40kb64ad
+   * 123456
    */
   taskId?: number;
   /**
    * @remarks
    * The task name. Valid values:
    * 
-   * - **guid_task_security_score_promote_video**: Watch the quick start video task
-   * - **guide_sub_task_config_defence_hbr**: Server anti-ransomware configuration task
-   * - **guide_sub_task_config_uni_defence_hbr**: Database anti-ransomware configuration task
-   * - **guid_task_log_analysis_config**: Log analysis task
-   * - **guide_sub_task_web_lock_config**: Web tamper-proofing task
-   * - **guide_sub_task_config_anti_crack**: Anti-brute-force attacks task
-   * - **guid_task_container_security_video**: Container security video task
-   * - **guid_task_container_image_scan_config**: Container image scanning task
-   * - **guid_task_k8s_log_analysis_config**: Kubernetes threat detection task
-   * - **guid_task_container_network**: Container visualization task
-   * - **guide_sub_task_config_add_collection**: Add console to favorites task
-   * - **guide_sub_task_vul_scan**: Vulnerability scanning task
-   * - **guide_sub_task_virusKill**: Virus scan and removal task
+   * - **guid_task_security_score_promote_video**: the task of watching the quick start video
+   * - **guide_sub_task_config_defence_hbr**: the server anti-ransomware configuration task
+   * - **guide_sub_task_config_uni_defence_hbr**: the database anti-ransomware configuration task
+   * - **guid_task_log_analysis_config**: the log analysis task
+   * - **guide_sub_task_web_lock_config**: the tamper-proofing task
+   * - **guide_sub_task_config_anti_crack**: the brute-force attack prevention task
+   * - **guid_task_container_security_video**: the container security video task
+   * - **guid_task_container_image_scan_config**: the container image scan task
+   * - **guid_task_k8s_log_analysis_config**: the Kubernetes threat detection task
+   * - **guid_task_container_network**: the container visualization task
+   * - **guide_sub_task_config_add_collection**: the task of adding the console to favorites
+   * - **guide_sub_task_vul_scan**: the vulnerability scanning task
+   * - **guide_sub_task_virusKill**: the virus scan task
    * 
    * @example
    * guide_sub_task_config_add_collection
@@ -156,7 +156,7 @@ export class QueryGuidTaskListResponseBodyGuideTaskConfigList extends $dara.Mode
 export class QueryGuidTaskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of onboarding task information.
+   * The list of onboarding tasks.
    */
   guideTaskConfigList?: QueryGuidTaskListResponseBodyGuideTaskConfigList[];
   /**

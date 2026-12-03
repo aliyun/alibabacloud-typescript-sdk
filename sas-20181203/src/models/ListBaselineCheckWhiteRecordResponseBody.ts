@@ -95,7 +95,7 @@ export class ListBaselineCheckWhiteRecordResponseBodyList extends $dara.Model {
    * The reason for adding to the whitelist.
    * 
    * @example
-   * 暂时忽略
+   * Temporarily ignored
    */
   reason?: string;
   /**

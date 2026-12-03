@@ -45,7 +45,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   dstPort?: number;
   /**
    * @remarks
-   * The unique ID of the connection during the attack.
+   * The unique identifier of the connection in the attack.
    * 
    * @example
    * fd7f1ff4-0c4b-41cb-99ad-0724349d****
@@ -56,15 +56,15 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
    * The extended information of the attack payload.
    * 
    * @example
-   * {\\"payload\\":{\\"format\\":\\"line\\",\\"name\\":{\\"cn\\":\\"\\",\\"en\\":\\"payload\\"},\\"value\\":\\"\\"},\\"uid\\":{\\"format\\":\\"line\\",\\"name\\":{\\"cn\\":\\"\\",\\"en\\":\\"\\"},\\"uid\\":\\"5fa2ece9-aa08-4bbd-a272-5d27*********\\",\\"value\\":\\"\\"}}
+   * {\"payload\":{\"format\":\"line\",\"name\":{\"cn\":\"\",\"en\":\"payload\"},\"value\":\"\"},\"uid\":{\"format\":\"line\",\"name\":{\"cn\":\"\",\"en\":\"\"},\"uid\":\"5fa2ece9-aa08-4bbd-a272-5d27*********\",\"value\":\"\"}}
    */
   extra?: string;
   /**
    * @remarks
-   * The VPC extended information.
+   * The extended information of the VPC.
    * 
    * @example
-   * {\\"vpc_id\\":\\"\\",\\"vpc_dest_port\\":\\"\\",\\"vpc_dest_ip\\":\\"\\"}
+   * {\"vpc_id\":\"\",\"vpc_dest_port\":\"\",\"vpc_dest_ip\":\"\"}
    */
   extra1?: string;
   /**
@@ -77,7 +77,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   fileOssUrl?: string;
   /**
    * @remarks
-   * The first time when the attack event occurred, in UNIX timestamp format.
+   * The time when the attack event first occurred, in timestamp format.
    * 
    * @example
    * 1686621122000
@@ -85,7 +85,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   firstTime?: number;
   /**
    * @remarks
-   * The attack event ID in string format.
+   * The ID of the attack event, in string format.
    * 
    * @example
    * 19bec028-d98b-45c4-a4d9-cc3d593f****
@@ -109,7 +109,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   honeypotName?: string;
   /**
    * @remarks
-   * The most recent time when the attack event occurred, in UNIX timestamp format.
+   * The time when the attack event last occurred, in timestamp format.
    * 
    * @example
    * 1686622222000
@@ -119,9 +119,9 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **2**: Low.
-   * - **3**: Medium.
-   * - **4**: High.
+   * - **2**: Low risk.
+   * - **3**: Medium risk.
+   * - **4**: High risk.
    * 
    * @example
    * 4
@@ -137,7 +137,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   securityEventId?: number;
   /**
    * @remarks
-   * The attack source IP address.
+   * The attack source IP addresses.
    * 
    * @example
    * 121.41.48.***
@@ -161,7 +161,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   srcPort?: number;
   /**
    * @remarks
-   * The handling status of the attack event. Valid values:
+   * The processing status of the attack event. Valid values:
    * 
    * - **1**: Pending.
    * - **2**: Ignored.
@@ -181,7 +181,7 @@ export class ListHoneypotEventFlowsResponseBodyHoneypotEventFlows extends $dara.
   typeId?: string;
   /**
    * @remarks
-   * The unique ID of a single attack action within the attack event.
+   * The unique ID of a specific attack action within the attack event.
    * 
    * @example
    * 5fa2ece9-aa08-4bbd-a272-5d27d1c6*****
@@ -261,7 +261,7 @@ export class ListHoneypotEventFlowsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in the paged query.
+   * The page number of the current page for paging.
    * 
    * @example
    * 1
@@ -269,7 +269,7 @@ export class ListHoneypotEventFlowsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries displayed per page in the paged query.
+   * The maximum number of entries returned per page for paging.
    * 
    * @example
    * 20
@@ -313,7 +313,7 @@ export class ListHoneypotEventFlowsResponseBodyPageInfo extends $dara.Model {
 export class ListHoneypotEventFlowsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -321,7 +321,7 @@ export class ListHoneypotEventFlowsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of attack timeline entries.
+   * The list of attack timelines.
    */
   honeypotEventFlows?: ListHoneypotEventFlowsResponseBodyHoneypotEventFlows[];
   /**
@@ -342,12 +342,12 @@ export class ListHoneypotEventFlowsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The paging information for the query.
+   * The page information for paging.
    */
   pageInfo?: ListHoneypotEventFlowsResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The request ID. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.
    * 
    * @example
    * 9F4E6157-9600-5588-86B9-38F09067****
@@ -355,7 +355,7 @@ export class ListHoneypotEventFlowsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * - **true**: Successful.
    * - **false**: Failed.
    * 

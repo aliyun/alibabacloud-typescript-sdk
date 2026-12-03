@@ -13,9 +13,9 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   alarmCount?: number;
   /**
    * @remarks
-   * Indicates whether security alerts exist for the image. Valid values:
-   * - **YES**: security alerts exist.
-   * - **NO**: no security alerts exist.
+   * Specifies whether security alerts exist for the image. Valid values:
+   * - **YES**: Security alerts exist.
+   * - **NO**: No security alerts exist.
    * 
    * @example
    * NO
@@ -23,9 +23,9 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   alarmStatus?: string;
   /**
    * @remarks
-   * Indicates whether the image has been deployed. Valid values:
-   * - **0**: not deployed.
-   * - **1**: deployed.
+   * Specifies whether the image is deployed. Valid values:
+   * - **0**: The image is not deployed.
+   * - **1**: The image is deployed.
    * 
    * @example
    * 1
@@ -33,7 +33,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   deployed?: number;
   /**
    * @remarks
-   * The digest value of the image.
+   * The digest of the image.
    * 
    * @example
    * a5ccdd9b166b67e02954aa9b618fe19b7968bd56a15463d2ad7f2643ba5b****
@@ -41,7 +41,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   digest?: string;
   /**
    * @remarks
-   * The endpoint addresses of the image resource.
+   * The endpoint of the image resource.
    * 
    * @example
    * []
@@ -57,10 +57,10 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   hcCount?: number;
   /**
    * @remarks
-   * The baseline risk status. Valid values:
+   * Specifies whether baseline risks exist. Valid values:
    * 
-   * - **NO**: no baseline risk exists.
-   * - **YES**: baseline risk exists.
+   * - **NO**: No baseline risks exist.
+   * - **YES**: Baseline risks exist.
    * 
    * @example
    * NO
@@ -116,7 +116,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   lastScanTime?: number;
   /**
    * @remarks
-   * The ID of the region where the image is located.
+   * The region ID of the image.
    * 
    * @example
    * cn-hangzhou
@@ -124,11 +124,11 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   regionId?: string;
   /**
    * @remarks
-   * The registry type of the image. Valid values:
-   * - **acr**: ACR.
-   * - **harbor**: Harbor.
-   * - **quay**: Quay.
-   * - **CI/CD**: CI/CD repository type.
+   * The type of the image registry. Valid values:
+   * - **acr**: acr.
+   * - **harbor**: harbor.
+   * - **quay**: quay.
+   * - **CI/CD**: CI/CD repository.
    * 
    * @example
    * acr
@@ -155,15 +155,15 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
    * The namespace of the image repository.
    * 
    * @example
-   * N/A
+   * sas-demo
    */
   repoNamespace?: string;
   /**
    * @remarks
-   * The repository type. Valid values:
+   * The type of the repository. Valid values:
    * 
-   * - **private**: private repository.
-   * - **public**: public repository.
+   * - **private**: Private repository.
+   * - **public**: Public repository.
    * 
    * @example
    * private
@@ -171,10 +171,10 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   repoType?: string;
   /**
    * @remarks
-   * Indicates whether a risk exists. Valid values:
+   * Specifies whether risks exist. Valid values:
    * 
-   * - **NO**: no risk.
-   * - **YES**: risk exists.
+   * - **NO**: No risks exist.
+   * - **YES**: Risks exist.
    * 
    * @example
    * NO
@@ -182,7 +182,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   riskStatus?: string;
   /**
    * @remarks
-   * The scan progress of the image. Value range: 0 to 100.
+   * The scan progress of the image. Valid values: 0 to 100.
    * 
    * @example
    * 100
@@ -192,9 +192,9 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
    * @remarks
    * The error code of the image scan result. Valid values:
    * 
-   * - **TASK_NOT_EXISTS**: the task does not exist.
-   * - **TASK_NOT_SUPPORT_REGION**: the task does not support the region.
-   * - **forbid_create_repeat_task**: repeated tasks are not allowed.
+   * - **TASK_NOT_EXISTS**: The task does not exist.
+   * - **TASK_NOT_SUPPORT_REGION**: The task is not supported in the region.
+   * - **forbid_create_repeat_task**: Duplicate tasks are not allowed.
    * 
    * @example
    * TASK_NOT_SUPPORT_REGION
@@ -202,21 +202,21 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   scaResult?: string;
   /**
    * @remarks
-   * The image scan status. Valid values:
-   * - **INIT**: image scan pending.
-   * - **START**: image scan started.
-   * - **MESSAGE_SEND**: image scan message sent.
-   * - **START_RUN**: image analysis task started.
-   * - **DOWNLOAD**: image scan downloaded.
-   * - **PRE_ANALYZER**: image pre-analysis started.
-   * - **WEB_SHELL_ANALYZER**: image WebShell analysis completed.
-   * - **CVE_ANALYZER**: image CVE analysis completed.
-   * - **BIN_ANALYZER**: image binary analysis completed.
-   * - **OTHER_ANALYZER**: image extended analysis completed.
-   * - **SUCCESS**: image scan completed.
-   * - **PRE_ANALYZER_SUCCESS**: image pre-analysis completed.
-   * - **FAIL**: image scan failed.
-   * - **TIMEOUT**: image scan timed out.
+   * The scan status of the image. Valid values:
+   * - **INIT**: The image scan is pending.
+   * - **START**: The image scan has started.
+   * - **MESSAGE_SEND**: The image scan message has been sent.
+   * - **START_RUN**: The image analysis task has started.
+   * - **DOWNLOAD**: The image has been downloaded for scanning.
+   * - **PRE_ANALYZER**: The image pre-analysis has started.
+   * - **WEB_SHELL_ANALYZER**: The image WebShell analysis is complete.
+   * - **CVE_ANALYZER**: The image CVE analysis is complete.
+   * - **BIN_ANALYZER**: The image binary analysis is complete.
+   * - **OTHER_ANALYZER**: The image extended analysis is complete.
+   * - **SUCCESS**: The image scan is complete.
+   * - **PRE_ANALYZER_SUCCESS**: The image pre-analysis is complete.
+   * - **FAIL**: The image scan failed.
+   * - **TIMEOUT**: The image scan timed out.
    * 
    * @example
    * SUCCESS
@@ -224,7 +224,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   scaStatus?: string;
   /**
    * @remarks
-   * The business tag of the image.
+   * The tag for the business purpose of the image.
    * 
    * @example
    * PAI
@@ -232,8 +232,8 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   sourceBizTag?: string;
   /**
    * @remarks
-   * The image status. Valid values:
-   * - **NORMAL**: normal.
+   * The status of the image. Valid values:
+   * - **NORMAL**: Normal.
    * 
    * @example
    * NORMAL
@@ -265,9 +265,9 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
   vulCount?: number;
   /**
    * @remarks
-   * Indicates whether vulnerabilities exist in the image. Valid values:
-   * - **YES**: vulnerabilities exist.
-   * - **NO**: no vulnerabilities exist.
+   * Specifies whether vulnerabilities exist in the image. Valid values:
+   * - **YES**: Vulnerabilities exist.
+   * - **NO**: No vulnerabilities exist.
    * 
    * @example
    * NO
@@ -353,7 +353,7 @@ export class DescribeImageInstancesResponseBodyImageInstanceList extends $dara.M
 export class DescribeImageInstancesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of images displayed on the current page of the returned results.
+   * The number of images returned on the current page.
    * 
    * @example
    * 4
@@ -361,7 +361,7 @@ export class DescribeImageInstancesResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in the paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -369,7 +369,7 @@ export class DescribeImageInstancesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries of image information displayed on each page in the paged query.
+   * The number of images returned on each page in a paging query.
    * 
    * @example
    * 20
@@ -377,7 +377,7 @@ export class DescribeImageInstancesResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of images.
+   * The total number of images returned.
    * 
    * @example
    * 69
@@ -413,17 +413,17 @@ export class DescribeImageInstancesResponseBodyPageInfo extends $dara.Model {
 export class DescribeImageInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of image information.
+   * The list of images.
    */
   imageInstanceList?: DescribeImageInstancesResponseBodyImageInstanceList[];
   /**
    * @remarks
-   * The pagination information of the query result.
+   * The pagination information of the query results.
    */
   pageInfo?: DescribeImageInstancesResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * BE120DAB-F4E7-4C53-ADC3-A97578ABF384

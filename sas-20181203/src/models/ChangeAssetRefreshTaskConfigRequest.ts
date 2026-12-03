@@ -8,7 +8,7 @@ export class ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs extends $dar
    * The configuration type. Valid values:
    * - **0**: Host refresh task
    * - **1**: Cloud service refresh task
-   * - **2**: AccessKey scheduled check task
+   * - **2**: Scheduled AccessKey (AK) verification task
    * 
    * @example
    * 2
@@ -41,7 +41,7 @@ export class ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs extends $dar
   status?: number;
   /**
    * @remarks
-   * The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.
+   * The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.
    * 
    * @example
    * 2308
@@ -96,16 +96,26 @@ export class ChangeAssetRefreshTaskConfigRequest extends $dara.Model {
   assetRefreshConfigs?: ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs[];
   /**
    * @remarks
-   * The region of the Security Center instance.
+   * The region ID of the Security Center instance.
    * 
    * @example
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       assetRefreshConfigs: 'AssetRefreshConfigs',
       regionId: 'RegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -113,6 +123,7 @@ export class ChangeAssetRefreshTaskConfigRequest extends $dara.Model {
     return {
       assetRefreshConfigs: { 'type': 'array', 'itemType': ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs },
       regionId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

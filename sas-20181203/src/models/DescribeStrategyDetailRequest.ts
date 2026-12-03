@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrategyDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the baseline check policy.
+   * The ID of the baseline policy.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,10 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -26,7 +26,7 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 192.168.XX.XX

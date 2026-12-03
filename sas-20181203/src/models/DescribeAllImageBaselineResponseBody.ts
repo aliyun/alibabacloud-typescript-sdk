@@ -8,12 +8,12 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
    * The alias of the baseline sub-item.
    * 
    * @example
-   * 确保不存在相同密码Hash的账户
+   * Ensure that no accounts have the same password hash
    */
   alias?: string;
   /**
    * @remarks
-   * The type key of the baseline main item.
+   * The type key of the primary baseline item.
    * 
    * @example
    * identification
@@ -29,7 +29,7 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
   itemKey?: string;
   /**
    * @remarks
-   * The name key of the baseline main item.
+   * The name key of the primary baseline item.
    * 
    * @example
    * identification
@@ -65,10 +65,10 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
 export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList extends $dara.Model {
   /**
    * @remarks
-   * The alias of the baseline main item.
+   * The alias of the primary baseline item.
    * 
    * @example
-   * 身份鉴别
+   * Identity authentication
    */
   alias?: string;
   /**
@@ -78,7 +78,7 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
   baselineItemList?: DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameListBaselineItemList[];
   /**
    * @remarks
-   * The type key of the baseline main item.
+   * The type key of the primary baseline item.
    * 
    * @example
    * identification
@@ -86,7 +86,7 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
   classKey?: string;
   /**
    * @remarks
-   * The name key of the baseline main item.
+   * The name key of the primary baseline item.
    * 
    * @example
    * identification
@@ -128,12 +128,12 @@ export class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList
    * The alias of the baseline category.
    * 
    * @example
-   * 身份鉴别
+   * Identity authentication
    */
   alias?: string;
   /**
    * @remarks
-   * The list of baseline main items.
+   * The list of primary baseline items.
    */
   baselineNameList?: DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList[];
   /**
@@ -210,7 +210,7 @@ export class DescribeAllImageBaselineResponseBody extends $dara.Model {
   imageBaselines?: DescribeAllImageBaselineResponseBodyImageBaselines;
   /**
    * @remarks
-   * The ID of the request. The ID is used to locate logs and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 1A975D03-5F49-5354-B2CB-3918D5DA****

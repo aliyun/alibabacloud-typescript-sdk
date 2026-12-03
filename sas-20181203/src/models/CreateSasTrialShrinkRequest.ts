@@ -5,19 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSasTrialShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token used to ensure request idempotence. Use a different token for each request. Only ASCII characters are supported. The token can be up to 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * 
+   * @example
+   * 02fb3da4-130e-11e9-8e44-0016e04115b
    */
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run for this request. Valid values: true: performs only a dry run without executing the actual operation. false: executes the request normally. Default value: false.
+   * Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false. When DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, -501 may still be returned.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * Specifies whether the request originates from the ECS console. Valid values:
-   * - **true**: Yes
-   * - **false**: No
+   * Specifies whether the request is initiated from the ECS console. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -25,7 +28,7 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
   fromEcs?: boolean;
   /**
    * @remarks
-   * The language of the request and response messages. Valid values:
+   * The language of the request and response. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -35,7 +38,7 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The reason for applying for a trial. A reason is required for a second trial.
+   * The reason for applying for the trial. You must specify a reason for a second trial.
    */
   requestFormShrink?: string;
   /**
@@ -45,7 +48,8 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
    * - **1**: First-time trial.
    * - **2**: Second trial.
    * 
-   * > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to retrieve this parameter. You can start a trial only when this value is not 0.
+   * 
+   * > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter. You can enable the trial only when the value is not 0.
    * 
    * @example
    * 1
@@ -57,7 +61,7 @@ export class CreateSasTrialShrinkRequest extends $dara.Model {
    * - **3**: Enterprise Edition
    * - **7**: Ultimate Edition
    * 
-   * >Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to retrieve this parameter.
+   * > Call the [GetCanTrySas](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
    * @example
    * 7

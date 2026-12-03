@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckItemsResponseBodyCheckItemsAssistInfo extends $dara.Model {
   /**
    * @remarks
-   * The type of the help information for the check item risk. Values:
+   * The type of the help information for the check item risk. Valid values:
    * 
-   * - **text**:Text
+   * - **text**: text.
    * 
    * @example
    * text
@@ -79,7 +79,7 @@ export class ListCheckItemsResponseBodyCheckItemsCheckPolicies extends $dara.Mod
   sectionShowName?: string;
   /**
    * @remarks
-   * Standard ID of the inspection item.
+   * The ID of the standard for the check item.
    * 
    * @example
    * 10000000001
@@ -95,17 +95,12 @@ export class ListCheckItemsResponseBodyCheckItemsCheckPolicies extends $dara.Mod
   standardShowName?: string;
   /**
    * @remarks
-   * The name of the associated policy category:
-   * 
-   * - **AISPM**:AI Configuration Management (AI-SPM)
-   * 
-   * - **KISPM**:Kubernetes Configuration Management (KSPM)
-   * 
-   * - **IDENTITY_PERMISSION**:Identity and Permission Management (CIEM)
-   * 
-   * - **RISK**:Security Risk
-   * 
-   * - **COMPLIANCE**:Compliance Risk
+   * The name of the associated policy category. Valid values:
+   * - **AISPM**: AI configuration management (AI-SPM).
+   * - **KISPM**: Kubernetes configuration management (KSPM).
+   * - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+   * - **RISK**: security risk.
+   * - **COMPLIANCE**: compliance risk.
    * 
    * @example
    * AISPM
@@ -147,9 +142,9 @@ export class ListCheckItemsResponseBodyCheckItemsCheckPolicies extends $dara.Mod
 export class ListCheckItemsResponseBodyCheckItemsDescription extends $dara.Model {
   /**
    * @remarks
-   * The type of the check description attribute. Values:
+   * The type of the check description attribute. Valid values:
    * 
-   * - **text**:Text
+   * - **text**: text.
    * 
    * @example
    * text
@@ -189,9 +184,9 @@ export class ListCheckItemsResponseBodyCheckItemsDescription extends $dara.Model
 export class ListCheckItemsResponseBodyCheckItemsSolution extends $dara.Model {
   /**
    * @remarks
-   * The type of the check item solution information. Values:
+   * The type of the Solutions information for the check item. Valid values:
    * 
-   * - **text**:Text
+   * - **text**: text.
    * 
    * @example
    * text
@@ -199,7 +194,7 @@ export class ListCheckItemsResponseBodyCheckItemsSolution extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The content of the solution for the check item risk.
+   * The content of the Solutions for the check item risk.
    * 
    * @example
    * test solution.
@@ -244,12 +239,12 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * A list of standard, regulation, and section information associated with the check result.
+   * The list of standards, requirements, and sections associated with the check result.
    */
   checkPolicies?: ListCheckItemsResponseBodyCheckItemsCheckPolicies[];
   /**
    * @remarks
-   * Define rules for custom inspection items.
+   * The definition rule of the custom check item.
    * 
    * @example
    * {"AssociatedData":{"ToDataList":[{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","FromPropertyPath":"InstanceId"}]},"MatchProperty":{"Operator":"AND","MatchProperties":[{"DataName":"ACS_ECS_Disk","PropertyPath":"InstanceId","MatchOperator":"EQ","MatchPropertyValue":"testId"},{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","MatchOperator":"EQ","MatchPropertyValue":"testInstanceId"}]}}
@@ -265,11 +260,9 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   checkShowName?: string;
   /**
    * @remarks
-   * The source type of the Security Posture check item:
-   * 
-   * - **CUSTOM**: User-defined
-   * 
-   * - **SYSTEM**: Predefined by the Security Posture platform
+   * The source type of the Threat Detection Service check item. Valid values:
+   *  - **CUSTOM**: user-defined.
+   *  - **SYSTEM**: predefined by the Threat Detection Service platform.
    * 
    * @example
    * SYSTEM
@@ -277,12 +270,12 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   checkType?: string;
   /**
    * @remarks
-   * The description information of the check item.
+   * The description of the check item.
    */
   description?: ListCheckItemsResponseBodyCheckItemsDescription;
   /**
    * @remarks
-   * The sub-type of the cloud product\\"s asset.
+   * The asset subtype of the cloud service.
    * 
    * @example
    * DISK
@@ -290,7 +283,7 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   instanceSubType?: string;
   /**
    * @remarks
-   * The asset type of the cloud product.
+   * The asset type of the cloud service.
    * 
    * @example
    * ECS
@@ -298,7 +291,7 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Remark information.
+   * The remark information.
    * 
    * @example
    * remark.
@@ -306,13 +299,10 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The risk level of the check item. Values:
-   * 
-   * - **HIGH**: High risk
-   * 
-   * - **MEDIUM**: Medium risk
-   * 
-   * - **LOW**: Low risk
+   * The risk level of the check item. Valid values:
+   * - **HIGH**: high risk.
+   * - **MEDIUM**: medium risk.
+   * - **LOW**: low risk.
    * 
    * @example
    * HIGH
@@ -320,16 +310,14 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The solution information for the check item.
+   * The Solutions information for the check item.
    */
   solution?: ListCheckItemsResponseBodyCheckItemsSolution;
   /**
    * @remarks
-   * The status of the check item. Values:
-   * 
-   * - **EDIT**: In editing
-   * 
-   * - **RELEASE**: Released
+   * The status of the check item. Valid values:
+   * - **EDIT**: editing.
+   * - **RELEASE**: published.
    * 
    * @example
    * EDIT
@@ -405,7 +393,7 @@ export class ListCheckItemsResponseBodyCheckItems extends $dara.Model {
 export class ListCheckItemsResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * Number of data entries displayed on the current page in a paginated query.
+   * The number of entries returned on the current page during paging for a paged query.
    * 
    * @example
    * 20
@@ -413,7 +401,7 @@ export class ListCheckItemsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when performing a paginated query.
+   * The page number of the current page during paging for a paged query.
    * 
    * @example
    * 1
@@ -421,7 +409,7 @@ export class ListCheckItemsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of records displayed per page when performing a paginated query.
+   * The maximum number of entries returned per page during paging for a paged query.
    * 
    * @example
    * 20
@@ -429,7 +417,7 @@ export class ListCheckItemsResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Total number of data entries found.
+   * The total number of entries returned.
    * 
    * @example
    * 100
@@ -465,17 +453,17 @@ export class ListCheckItemsResponseBodyPageInfo extends $dara.Model {
 export class ListCheckItemsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Information about the check items.
+   * The check item information.
    */
   checkItems?: ListCheckItemsResponseBodyCheckItems[];
   /**
    * @remarks
-   * Page information for paginated queries.
+   * The paging information for a paged query.
    */
   pageInfo?: ListCheckItemsResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the current request, which is a unique identifier generated by Alibaba Cloud for this request and can be used for troubleshooting and problem localization.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

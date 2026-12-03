@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateK8sAccessInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * None
@@ -13,7 +13,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayApiName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * None
@@ -21,7 +21,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayPopName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * None
@@ -29,7 +29,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayProjectName?: string;
   /**
    * @remarks
-   * The SLS Logstore for audit logs.
+   * The SLS Logstore for the audit log.
    * 
    * @example
    * audit-cf6baf6afa106eca665296fdf68b65bf
@@ -37,7 +37,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   auditLogStore?: string;
   /**
    * @remarks
-   * The Simple Log Service (SLS) project for audit logs.
+   * The Simple Log Service (SLS) project for the audit log.
    * 
    * @example
    * k8s-log-custom-huxintest1018-2
@@ -53,9 +53,15 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   auditRegionId?: string;
   /**
    * @remarks
-   * The name of the Kubernetes cluster.
+   * The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
    * 
-   * This parameter is required.
+   * @example
+   * cf3824769c85441b4bf3****
+   */
+  clusterId?: string;
+  /**
+   * @remarks
+   * The name of the Kubernetes cluster.
    * 
    * @example
    * test
@@ -63,7 +69,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The CPU architecture, which can be ARM architecture or x86 architecture.
+   * The CPU architecture, which can be the ARM architecture or the x86 architecture.
    * 
    * @example
    * arm
@@ -71,7 +77,12 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   cpuArch?: string;
   /**
    * @remarks
-   * The expiration time for container access. This value is a UNIX timestamp in milliseconds.
+   * The expected deployment profiles. The server re-verifies the authorization, directory, and actual capabilities.
+   */
+  deploymentProfileCodes?: string[];
+  /**
+   * @remarks
+   * The expiration time for container access. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -81,9 +92,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   expireDate?: number;
   /**
    * @remarks
-   * The ID of the server group.
-   * 
-   * This parameter is required.
+   * The ID of the host group.
    * 
    * @example
    * 11341690
@@ -91,14 +100,20 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   groupId?: number;
   /**
    * @remarks
-   * The cloud asset vendor. Valid values:
+   * The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.
+   * 
+   * @example
+   * cloud-k8s-install-v2
+   */
+  installPolicyVersion?: string;
+  /**
+   * @remarks
+   * The cloud asset provider. Valid values:
    * - **Tencent**
    * - **HUAWEICLOUD**
    * - **Azure**
    * - **AWS** 
    * - **Other cloud assets**
-   * 
-   * This parameter is required.
    * 
    * @example
    * Tencent
@@ -112,10 +127,13 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
       auditLogStore: 'AuditLogStore',
       auditProject: 'AuditProject',
       auditRegionId: 'AuditRegionId',
+      clusterId: 'ClusterId',
       clusterName: 'ClusterName',
       cpuArch: 'CpuArch',
+      deploymentProfileCodes: 'DeploymentProfileCodes',
       expireDate: 'ExpireDate',
       groupId: 'GroupId',
+      installPolicyVersion: 'InstallPolicyVersion',
       vendor: 'Vendor',
     };
   }
@@ -128,15 +146,21 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
       auditLogStore: 'string',
       auditProject: 'string',
       auditRegionId: 'string',
+      clusterId: 'string',
       clusterName: 'string',
       cpuArch: 'string',
+      deploymentProfileCodes: { 'type': 'array', 'itemType': 'string' },
       expireDate: 'number',
       groupId: 'number',
+      installPolicyVersion: 'string',
       vendor: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.deploymentProfileCodes)) {
+      $dara.Model.validateArray(this.deploymentProfileCodes);
+    }
     super.validate();
   }
 

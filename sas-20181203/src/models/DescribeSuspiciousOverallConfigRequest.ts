@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSuspiciousOverallConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The source IP address of the request.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 39.161.XX.XX
@@ -13,14 +22,14 @@ export class DescribeSuspiciousOverallConfigRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The type of the feature. Valid values:
+   * The switch type. Valid values:
    * 
-   * *   **auto_breaking**: Anti-Virus
-   * *   **ransomware_breaking**: Anti-ransomware (Bait Capture)
-   * *   **webshell_cloud_breaking**: Webshell Protection
-   * *   **alinet**: Behavior prevention
-   * *   **k8s_log_analysis**: K8s Threat Detection
-   * *   **alisecguard**: Defense mode for Client Protection
+   * - **auto_breaking**: Anti-virus.
+   * - **ransomware_breaking**: Anti-ransomware (decoy capture).
+   * - **webshell_cloud_breaking**: Web shell connection defense.
+   * - **alinet**: Malicious network behavior defense.
+   * - **k8s_log_analysis**: Container K8s threat detection.
+   * - **alisecguard**: Client self-protection defense mode.
    * 
    * This parameter is required.
    * 
@@ -30,6 +39,7 @@ export class DescribeSuspiciousOverallConfigRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -37,6 +47,7 @@ export class DescribeSuspiciousOverallConfigRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
     };

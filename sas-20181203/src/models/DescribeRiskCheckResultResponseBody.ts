@@ -8,7 +8,7 @@ export class DescribeRiskCheckResultResponseBodyListRiskItemResources extends $d
    * The details about the check results.
    * 
    * @example
-   * {   "type": "link",   "value": "未开启多因素认证，存在风险\\n",   "url": "https://***.aliyun.com/#/secure\\n" }
+   * {   "type": "link",   "value": "未开启多因素认证，存在风险\n",   "url": "https://***.aliyun.com/#/secure\n" }
    */
   contentResource?: { [key: string]: any };
   /**

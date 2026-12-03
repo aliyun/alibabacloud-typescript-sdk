@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSecurityEventMarkMissListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 23AD0BD2-8771-5647-819E-6BA51E2XXXXX

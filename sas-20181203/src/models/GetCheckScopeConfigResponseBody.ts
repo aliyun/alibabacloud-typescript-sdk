@@ -5,25 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckScopeConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The automatic scan configuration as a JSON string. The fields are described as follows:
+   * The JSON string for the automatic scan configuration. The fields are described as follows:
    * 
-   * - **autoInclude**: specifies whether to enable automatic scan. Valid values: **true**: enabled. **false**: disabled.
-   * - **autoRule**: the enablement configuration.
-   * - **ruleOperator**: the enablement configuration rule. The value is **include**.
-   * - **operator**: the logical operator. The value is **or**.
-   * - **rule**: the rule.
-   * - **condition**: the rule condition. Valid values: **vendor**: vendor. **assetType**: level-1 asset type. **assetSubType**: level-2 asset type.
-   * > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+   * - **autoInclude**: Specifies whether to enable automatic scanning. Valid values: **true**: enabled. **false**: disabled.
+   * - **autoRule**: The enablement configuration.
+   * - **ruleOperator**: The rule for the enablement configuration. Set the value to **include**.
+   * - **operator**: The logical operator. Set the value to **or**.
+   * - **rule**: The rule.
+   * - **condition**: The rule condition. Valid values: **vendor**: vendor, **assetType**: level-1 asset type, **assetSubType**: level-2 asset type.
+   * > For more information, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
    * 
    * @example
-   * "{\\"autoInclude\\":true,\\"autoRule\\":{\\"ruleOperator\\":\\"include\\",\\"operator\\":\\"or\\",\\"rule\\":[{\\"condition\\":\\"assetSubType\\",\\"ruleOperator\\":\\"include\\",\\"value\\":[{\\"vendor\\":\\"0\\",\\"assetType\\":\\"0\\",\\"assetSubType\\":\\"100\\"}]}]}}"
+   * "{\"autoInclude\":true,\"autoRule\":{\"ruleOperator\":\"include\",\"operator\":\"or\",\"rule\":[{\"condition\":\"assetSubType\",\"ruleOperator\":\"include\",\"value\":[{\"vendor\":\"0\",\"assetType\":\"0\",\"assetSubType\":\"100\"}]}]}}"
    */
   autoConfig?: string;
   /**
    * @remarks
-   * The automatic scan configuration type. Valid values:
-   * - **0**: Automatic scan is disabled.
-   * - **1**: Automatically scan newly added cloud assets.
+   * The type of the automatic scan configuration. Valid values:
+   * - **0**: disable automatic scanning
+   * - **1**: automatically scan new cloud assets
    * 
    * @example
    * 1
@@ -55,9 +55,9 @@ export class GetCheckScopeConfigResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The scan scope configuration type. Valid values:
-   * - **1**: scan by instance.
-   * - **3**: scan all.
+   * The type of the scan scope configuration. Valid values:
+   * - **1**: scan by instance
+   * - **3**: scan all
    * 
    * @example
    * 1
@@ -110,7 +110,7 @@ export class GetCheckScopeConfigResponseBody extends $dara.Model {
   data?: GetCheckScopeConfigResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -118,7 +118,7 @@ export class GetCheckScopeConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****
@@ -126,10 +126,10 @@ export class GetCheckScopeConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: yes
+   * - **false**: no
    * 
    * @example
    * true

@@ -184,7 +184,7 @@ export class AdvanceSecurityEventOperationsResponseBodySecurityEventOperationsRe
    * The configuration of the sub-operation for the alert event handling method.
    * 
    * @example
-   * {\\"subOperation\\":\\"killByMd5andPath\\"}
+   * {\"subOperation\":\"killByMd5andPath\"}
    */
   operationParams?: string;
   /**

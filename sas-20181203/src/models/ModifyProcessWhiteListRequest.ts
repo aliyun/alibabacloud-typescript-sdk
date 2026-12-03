@@ -35,8 +35,8 @@ export class ModifyProcessWhiteListRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the whitelist status of the process. Valid values:
-   * - **1**: remove from the whitelist
-   * - **2**: add to the whitelist
+   * - **1**: remove from whitelist
+   * - **2**: add to whitelist
    * 
    * This parameter is required.
    * 
@@ -46,7 +46,7 @@ export class ModifyProcessWhiteListRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The ID of the policy.
+   * The policy ID.
    * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
    * 
    * This parameter is required.

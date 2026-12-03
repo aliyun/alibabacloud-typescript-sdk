@@ -22,13 +22,18 @@ export class ListCheckStandardRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of task sources.
@@ -37,11 +42,11 @@ export class ListCheckStandardRequest extends $dara.Model {
   /**
    * @remarks
    * The list of cloud vendors. Valid values:
-   * - **ALIYUN**: Alibaba Cloud.
-   * - **TENCENT**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
-   * - **MICROSOFT**: Azure.
-   * - **AWS**: Amazon Web Services (AWS).
+   * - **ALIYUN**: Alibaba Cloud
+   * - **TENCENT**: Tencent Cloud
+   * - **HUAWEICLOUD**: Huawei Cloud
+   * - **MICROSOFT**: Azure
+   * - **AWS**: Amazon Web Services (AWS)
    */
   vendors?: string[];
   static names(): { [key: string]: string } {
@@ -50,6 +55,7 @@ export class ListCheckStandardRequest extends $dara.Model {
       instanceSubTypes: 'InstanceSubTypes',
       instanceTypes: 'InstanceTypes',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskSources: 'TaskSources',
       vendors: 'Vendors',
     };
@@ -61,6 +67,7 @@ export class ListCheckStandardRequest extends $dara.Model {
       instanceSubTypes: { 'type': 'array', 'itemType': 'string' },
       instanceTypes: { 'type': 'array', 'itemType': 'string' },
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       taskSources: { 'type': 'array', 'itemType': 'string' },
       vendors: { 'type': 'array', 'itemType': 'string' },
     };

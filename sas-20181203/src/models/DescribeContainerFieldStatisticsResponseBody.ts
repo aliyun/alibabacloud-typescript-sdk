@@ -2,6 +2,56 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries extends $dara.Model {
+  /**
+   * @remarks
+   * The total number of eligible clusters.
+   * 
+   * @example
+   * 3
+   */
+  clusterCount?: number;
+  /**
+   * @remarks
+   * The number of clusters where no client is explicitly detected. Clusters with unknown status are not included.
+   * 
+   * @example
+   * 1
+   */
+  pendingInstallCount?: number;
+  /**
+   * @remarks
+   * The cloud vendor ID.
+   * 
+   * @example
+   * 7
+   */
+  vendor?: number;
+  static names(): { [key: string]: string } {
+    return {
+      clusterCount: 'ClusterCount',
+      pendingInstallCount: 'PendingInstallCount',
+      vendor: 'Vendor',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      clusterCount: 'number',
+      pendingInstallCount: 'number',
+      vendor: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields extends $dara.Model {
   /**
    * @remarks
@@ -37,6 +87,14 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   imageCount?: number;
   /**
    * @remarks
+   * The new installation policy version allowed by the server.
+   * 
+   * @example
+   * cloud-k8s-install-v2
+   */
+  installPolicyVersion?: string;
+  /**
+   * @remarks
    * The number of instances.
    * 
    * @example
@@ -61,7 +119,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   podCount?: number;
   /**
    * @remarks
-   * The number of the applications on which risks are detected.
+   * The number of at-risk applications.
    * 
    * @example
    * 1
@@ -69,7 +127,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   riskAppCount?: number;
   /**
    * @remarks
-   * The number of the clusters on which risks are detected.
+   * The number of at-risk clusters calculated based on the existing statistical criteria. Only clusters with a riskLevel of 0 are excluded, and clusters with an empty riskLevel are included. This count does not indicate that clusters with unknown risks have completed risk assessment.
    * 
    * @example
    * 1
@@ -77,7 +135,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   riskClusterCount?: number;
   /**
    * @remarks
-   * The number of the containers on which risks are detected.
+   * The number of at-risk containers.
    * 
    * @example
    * 1
@@ -85,7 +143,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   riskContainerCount?: number;
   /**
    * @remarks
-   * The number of the images on which risks are detected.
+   * The number of at-risk images.
    * 
    * @example
    * 1
@@ -93,7 +151,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   riskImageCount?: number;
   /**
    * @remarks
-   * The number of the instances on which risks are detected.
+   * The number of at-risk instances.
    * 
    * @example
    * 3
@@ -101,18 +159,29 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
   riskInstanceCount?: number;
   /**
    * @remarks
-   * The number of the pods on which risks are detected.
+   * The number of at-risk pods.
    * 
    * @example
    * 2
    */
   riskPodCount?: number;
+  /**
+   * @remarks
+   * Specifies whether the backend structure and unified directory capabilities are ready. If the value is false, the frontend uses the original entry point.
+   */
+  unifiedListSupported?: boolean;
+  /**
+   * @remarks
+   * The vendor cluster statistics aggregated by the same filter domain, which are not extrapolated from the current page.
+   */
+  vendorSummaries?: DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries[];
   static names(): { [key: string]: string } {
     return {
       appCount: 'AppCount',
       clusterCount: 'ClusterCount',
       containerCount: 'ContainerCount',
       imageCount: 'ImageCount',
+      installPolicyVersion: 'InstallPolicyVersion',
       instanceCount: 'InstanceCount',
       namespaceCount: 'NamespaceCount',
       podCount: 'PodCount',
@@ -122,6 +191,8 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
       riskImageCount: 'RiskImageCount',
       riskInstanceCount: 'RiskInstanceCount',
       riskPodCount: 'RiskPodCount',
+      unifiedListSupported: 'UnifiedListSupported',
+      vendorSummaries: 'VendorSummaries',
     };
   }
 
@@ -131,6 +202,7 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
       clusterCount: 'number',
       containerCount: 'number',
       imageCount: 'number',
+      installPolicyVersion: 'string',
       instanceCount: 'number',
       namespaceCount: 'number',
       podCount: 'number',
@@ -140,10 +212,15 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
       riskImageCount: 'number',
       riskInstanceCount: 'number',
       riskPodCount: 'number',
+      unifiedListSupported: 'boolean',
+      vendorSummaries: { 'type': 'array', 'itemType': DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries },
     };
   }
 
   validate() {
+    if(Array.isArray(this.vendorSummaries)) {
+      $dara.Model.validateArray(this.vendorSummaries);
+    }
     super.validate();
   }
 
@@ -155,12 +232,12 @@ export class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields 
 export class DescribeContainerFieldStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistical information about containers.
+   * The container statistics information.
    */
   containerGroupedFields?: DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F8B6F758-BCD4-597A-8A2C-DA5A552C****

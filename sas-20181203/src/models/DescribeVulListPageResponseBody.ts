@@ -16,7 +16,7 @@ export class DescribeVulListPageResponseBodyData extends $dara.Model {
    * The Server Guard extended field.
    * 
    * @example
-   * {\\"relatedType\\":[{\\"type\\":\\"sys\\"}]}
+   * {\"relatedType\":[{\"type\":\"sys\"}]}
    */
   extAegis?: string;
   /**

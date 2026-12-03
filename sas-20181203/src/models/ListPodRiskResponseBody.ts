@@ -24,7 +24,7 @@ export class ListPodRiskResponseBodyPageInfo extends $dara.Model {
    * The maximum number of entries per page when paging is used.
    * 
    * @example
-   * 2-
+   * 2
    */
   pageSize?: number;
   /**

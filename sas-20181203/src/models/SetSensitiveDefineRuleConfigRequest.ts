@@ -11,7 +11,7 @@ export class SetSensitiveDefineRuleConfigRequest extends $dara.Model {
    * *   **ruleList**: the keyword of the check rule.
    * 
    * @example
-   * [{\\"classKey\\": \\"password\\", \\"ruleList\\": [\\"huaweicloud_ak\\", \\"ak_leak\\"]}]
+   * [{\"classKey\": \"password\", \"ruleList\": [\"huaweicloud_ak\", \"ak_leak\"]}]
    */
   config?: string;
   /**

@@ -7,7 +7,7 @@ export class ListCheckRuleRequest extends $dara.Model {
    * @remarks
    * The ID of the check item.
    * 
-   * > You can call the [ListCheckResult](~~ListCheckResult~~) API to get the check item ID.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
    * 
    * @example
    * 58
@@ -23,7 +23,7 @@ export class ListCheckRuleRequest extends $dara.Model {
   checkName?: string;
   /**
    * @remarks
-   * The page number displayed in a paginated query.
+   * The page number of the current page returned for a paging query.
    * 
    * @example
    * 1
@@ -31,7 +31,15 @@ export class ListCheckRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Set the language type for the request and response messages. The default is **zh**. Values:
+   * The effective status of the whitelist.
+   * 
+   * @example
+   * EFFECTIVE
+   */
+  effectStatus?: string;
+  /**
+   * @remarks
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -42,16 +50,17 @@ export class ListCheckRuleRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of check items displayed per page in a paginated query. The default value is **20**, indicating 20 check items per page.
+   * The number of check items to return on each page for a paging query. Default value: **20**.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The type of rule. Default is **WHITE**. Values:
-   * - **WHITE**: Add to whitelist
+   * The rule type. Default value: **WHITE**. Valid values:
+   * - **WHITE**: whitelist
    * 
    * @example
    * WHITE
@@ -59,9 +68,9 @@ export class ListCheckRuleRequest extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * The scope where the rule applies. Values:
-   * - **INSTNACE**: Instance
-   * - **ITEM**: Check item
+   * The effective scope of the rule. Valid values:
+   * - **INSTNACE**: instance
+   * - **ITEM**: check item
    * 
    * @example
    * INSTANCE
@@ -69,7 +78,7 @@ export class ListCheckRuleRequest extends $dara.Model {
   scopeType?: string;
   /**
    * @remarks
-   * List of task sources.
+   * The list of task sources.
    */
   taskSources?: string[];
   static names(): { [key: string]: string } {
@@ -77,8 +86,10 @@ export class ListCheckRuleRequest extends $dara.Model {
       checkId: 'CheckId',
       checkName: 'CheckName',
       currentPage: 'CurrentPage',
+      effectStatus: 'EffectStatus',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleType: 'RuleType',
       scopeType: 'ScopeType',
       taskSources: 'TaskSources',
@@ -90,8 +101,10 @@ export class ListCheckRuleRequest extends $dara.Model {
       checkId: 'number',
       checkName: 'string',
       currentPage: 'number',
+      effectStatus: 'string',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       ruleType: 'string',
       scopeType: 'string',
       taskSources: { 'type': 'array', 'itemType': 'string' },

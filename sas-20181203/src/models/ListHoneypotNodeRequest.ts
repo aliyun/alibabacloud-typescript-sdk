@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number for the paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListHoneypotNodeRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The ID of the management node.
+   * The ID of the node.
    * 
    * @example
    * 7d110ca6-05ee-4149-8042-13ad1a41fd****
@@ -29,7 +29,7 @@ export class ListHoneypotNodeRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 20

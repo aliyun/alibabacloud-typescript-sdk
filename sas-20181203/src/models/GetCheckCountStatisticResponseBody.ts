@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems extends $dara.Model {
   /**
    * @remarks
-   * Check item display name
+   * The display name of the check item.
    * 
    * @example
-   * 开启公网访问
+   * Enable public network access
    */
   checkShowName?: string;
   /**
    * @remarks
-   * The number of the CPU cores used by the host instance.
+   * The number of CPU cores of the server instance.
    * 
    * @example
    * 2
@@ -47,37 +47,22 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
    * @remarks
    * The asset subtype of the cloud service. Valid values:
    * 
-   * - If **InstanceTypeName** is set to **ECS**, this parameter supports the following valid values:
-   * 
-   *   - **INSTANCE**
-   * 
-   *   - **DISK**
-   * 
-   *   - **SECURITY_GROUP**
-   * 
-   * - If **InstanceTypeName** is set to **ACR**, this parameter supports the following valid values:
-   * 
-   *   - **REPOSITORY_ENTERPRISE**
-   * 
-   *   - **REPOSITORY_PERSON**
-   * 
-   * - If **InstanceTypeName** is set to **RAM**, this parameter supports the following valid values:
-   * 
-   *   - **ALIAS**
-   * 
-   *   - **USER**
-   * 
-   *   - **POLICY**
-   * 
-   *   - **GROUP**
-   * 
-   * - If **InstanceTypeName** is set to **WAF**, this parameter supports the following valid value:
-   * 
-   *   - **DOMAIN**
-   * 
-   * - If **InstanceTypeName** is set to other values, this parameter supports the following valid values:
-   * 
-   *   - **INSTANCE**
+   * - If **InstanceType** is set to **ECS**, valid values of this parameter:
+   *     - **INSTANCE**
+   *     - **DISK**
+   *     - **SECURITY_GROUP**
+   * - If **InstanceType** is set to **ACR**, valid values of this parameter:
+   *     - **REPOSITORY_ENTERPRISE**
+   *     - **REPOSITORY_PERSON**
+   * - If **InstanceType** is set to **RAM**, valid values of this parameter:
+   *     - **ALIAS**
+   *     - **USER**
+   *     - **POLICY**
+   *     - **GROUP**
+   * - If **InstanceType** is set to **WAF**, valid values of this parameter:
+   *     - **DOMAIN**
+   * - If **InstanceType** is set to other values, valid values of this parameter:
+   *     - **INSTANCE**
    * 
    * @example
    * INSTANCE
@@ -85,23 +70,15 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   instanceSubTypeName?: string;
   /**
    * @remarks
-   * The asset type. Valid values:
-   * 
-   * - **0**: Elastic Compute Service (ECS) instance.
-   * 
-   * - **1**: Server Load Balancer (SLB) instance.
-   * 
-   * - **2**: NAT gateway.
-   * 
-   * - **3**: ApsaraDB RDS instance.
-   * 
-   * - **4**: ApsaraDB for MongoDB (MongoDB) instance.
-   * 
-   * - **5**: Tair (Redis OSS-compatible) (Tair) instance.
-   * 
-   * - **6**: container image.
-   * 
-   * - **7**: container.
+   * The asset type. Valid values:  
+   * - **0**: Cloud server
+   * - **1**: Load balancing
+   * - **2**: NAT gateway
+   * - **3**: RDS database
+   * - **4**: MongoDB database
+   * - **5**: Redis database
+   * - **6**: Container image
+   * - **7**: Container
    * 
    * @example
    * 0
@@ -111,49 +88,28 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
    * @remarks
    * The asset type of the cloud service. Valid values:
    * 
-   * - **ECS**: ECS.
-   * 
-   * - **SLB**: SLB.
-   * 
-   * - **RDS**: ApsaraDB RDS.
-   * 
-   * - **MONGODB**: ApsaraDB for MongoDB.
-   * 
-   * - **KVSTORE**: Tair.
-   * 
-   * - **ACR**: Container Registry.
-   * 
-   * - **CSK**: Container Service for Kubernetes (ACK).
-   * 
-   * - **VPC**: Virtual Private Cloud (VPC).
-   * 
-   * - **ACTIONTRAIL**: ActionTrail.
-   * 
-   * - **CDN**: Alibaba Cloud CDN (CDN).
-   * 
-   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service).
-   * 
-   * - **RDC**: Alibaba Cloud DevOps.
-   * 
-   * - **RAM**: Resource Access Management (RAM).
-   * 
-   * - **DDOS**: Anti-DDoS.
-   * 
-   * - **WAF**: Web Application Firewall (WAF).
-   * 
-   * - **OSS**: Object Storage Service (OSS).
-   * 
-   * - **POLARDB**: PolarDB.
-   * 
-   * - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL.
-   * 
-   * - **MSE**: Microservices Engine (MSE).
-   * 
-   * - **NAS**: File Storage NAS (NAS).
-   * 
-   * - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
-   * 
-   * - **EIP**: Elastic IP Address (EIP).
+   * - **ECS**: Elastic Compute Service
+   * - **SLB**: Server Load Balancer
+   * - **RDS**: ApsaraDB RDS
+   * - **MONGODB**: ApsaraDB for MongoDB
+   * - **KVSTORE**: ApsaraDB for Redis
+   * - **ACR**: Container Registry
+   * - **CSK**: Container Service for Kubernetes
+   * - **VPC**: Virtual Private Cloud
+   * - **ACTIONTRAIL**: ActionTrail
+   * - **CDN**: Content Delivery Network
+   * - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+   * - **RDC**: Apsara Devops
+   * - **RAM**: Resource Access Management
+   * - **DDOS**: Anti-DDoS
+   * - **WAF**: Web Application Firewall
+   * - **OSS**: Object Storage Service
+   * - **POLARDB**: PolarDB
+   * - **POSTGRESQL**: PostgreSQL
+   * - **MSE**: Microservices Engine
+   * - **NAS**: File Storage NAS
+   * - **SDDP**: Sensitive Data Discovery and Protection
+   * - **EIP**: Elastic IP Address
    * 
    * @example
    * ECS
@@ -161,7 +117,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   instanceTypeName?: string;
   /**
    * @remarks
-   * The public IP address of the host instance.
+   * The public IP address of the server instance.
    * 
    * @example
    * 1.2.XX.XX
@@ -169,7 +125,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the host instance.
+   * The private IP address of the server instance.
    * 
    * @example
    * 1.2.XX.XX
@@ -177,7 +133,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   intranetIp?: string;
   /**
    * @remarks
-   * The version of the operating system that the host instance runs.
+   * The kernel version of the instance.
    * 
    * @example
    * linux
@@ -185,7 +141,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   os?: string;
   /**
    * @remarks
-   * The region.
+   * The region ID.
    * 
    * @example
    * cn-shanghai
@@ -193,7 +149,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   regionId?: string;
   /**
    * @remarks
-   * The number of risk items.
+   * The number of risks.
    * 
    * @example
    * 22
@@ -201,7 +157,7 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   riskCount?: number;
   /**
    * @remarks
-   * The UUID of the host instance.
+   * The UUID of the server instance.
    * 
    * @example
    * c9107c04-942f-40c1-981a-f1c1****
@@ -209,15 +165,11 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   uuid?: string;
   /**
    * @remarks
-   * The cloud service provider. Valid values:
-   * 
-   * - **ALIYUN**: Alibaba Cloud.
-   * 
-   * - **TENCENT**: Tencent Cloud.
-   * 
-   * - **MICROSOFT**: Microsoft Azure.
-   * 
-   * - **AWS**: AWS.
+   * The cloud provider. Valid values:
+   * - **ALIYUN**: Alibaba Cloud
+   * - **TENCENT**: Tencent Cloud
+   * - **MICROSOFT**: Azure
+   * - **AWS**: Amazon Web Services (AWS)
    * 
    * @example
    * ALIYUN
@@ -225,15 +177,15 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
   vendor?: number;
   /**
    * @remarks
-   * Vendor name
+   * The name of the vendor.
    * 
    * @example
-   * 阿里云
+   * Alibaba Cloud
    */
   vendorShowName?: string;
   /**
    * @remarks
-   * The ID of the VPC to which the host instance belongs.
+   * The ID of the VPC to which the server instance belongs.
    * 
    * @example
    * vpc-uf60agqq65bs98zoo****
@@ -295,18 +247,16 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountS
 export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTO extends $dara.Model {
   /**
    * @remarks
-   * The risk item statistics.
+   * The statistical results for risk items.
    */
   checkCountStatisticItems?: GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems[];
   /**
    * @remarks
-   * The type of the statistics. Valid values:
-   * 
-   * - **user**: the top five users that are granted excessive permissions.
-   * 
-   * - **role**: the top five roles that are granted excessive permissions.
-   * 
-   * - **instance**: the top five cloud services on which risks are detected.
+   * The data statistics type. Valid values:
+   * - **user**: The top 5 over-authorized users.
+   * - **role**: The top 5 over-authorized roles.
+   * - **instance**: The top 5 risky cloud services.
+   * - **host**: The top 5 servers with baseline risks.
    * 
    * @example
    * instance
@@ -341,12 +291,12 @@ export class GetCheckCountStatisticResponseBodyCheckCountStatisticDTO extends $d
 export class GetCheckCountStatisticResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The risk item statistics.
+   * The list of statistical results for risk items.
    */
   checkCountStatisticDTO?: GetCheckCountStatisticResponseBodyCheckCountStatisticDTO;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 20456DD5-5CBF-5015-9173-12CA4246B***

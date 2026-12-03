@@ -13,7 +13,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The image registry ID. Call the [ListImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain this ID.
+   * The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
    * 
    * @example
    * 390103286
@@ -24,7 +24,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
    * The password.
    * 
    * @example
-   * ********************
+   * Demo****pwd
    */
   password?: string;
   /**
@@ -37,7 +37,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The registry IP address.
+   * The IP address of the registry.
    * 
    * @example
    * 192.168.0.1
@@ -45,7 +45,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
   registryHostIp?: string;
   /**
    * @remarks
-   * The number of images to scan per hour.
+   * The number of images scanned per hour.
    * 
    * @example
    * 10
@@ -56,7 +56,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
    * The username.
    * 
    * @example
-   * xxxx
+   * demo_user
    */
   userName?: string;
   static names(): { [key: string]: string } {

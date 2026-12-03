@@ -5,6 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCommonTargetResultListRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
+   * @example
+   * 1766185894104675
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The IP address of the access source to query.
    * 
    * @example
@@ -13,14 +22,14 @@ export class DescribeCommonTargetResultListRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The configuration rule type. Valid values:
+   * The type of the configuration rule. Valid values:
    * 
-   * - **webshell_timescan**: web shell scan.
-   * - **aliscriptengine**: deep detection engine.
-   * - **alidetect**: installation scope of the local file detection engine.
-   * - **alidetect-scan-enable**: detection scope of the local file detection engine.
+   * - **webshell_timescan**: Web shell scan and removal.
+   * - **aliscriptengine**: Deep detection engine.
+   * - **alidetect**: Installation scope of the local file detection engine.
+   * - **alidetect-scan-enable**: Detection scope of the local file detection engine.
    * 
-   * > You can call [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) to obtain more custom and system-configured rule types.
+   * > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) and [ListSystemClientRules](~~ListSystemClientRules~~) operations to obtain more custom and system configuration rule types.
    * 
    * This parameter is required.
    * 
@@ -30,6 +39,7 @@ export class DescribeCommonTargetResultListRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -37,6 +47,7 @@ export class DescribeCommonTargetResultListRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
     };

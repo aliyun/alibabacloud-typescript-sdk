@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainSecureRiskListRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. Set the value to sas.
+   * The source identifier of the request. Set the value to sas.
    * 
    * @example
    * sas
@@ -13,10 +13,10 @@ export class DescribeDomainSecureRiskListRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The language type of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -24,7 +24,7 @@ export class DescribeDomainSecureRiskListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 124.78.*.*

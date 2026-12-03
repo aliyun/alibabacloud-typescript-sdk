@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the domain name or website to query.
+   * The domain name or website name to query.
    * 
-   * > Fuzzy match is not supported. Enter the complete domain name or website name.
+   * > Fuzzy search is not supported. You must enter the complete domain name or website name.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeDomainDetailRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX

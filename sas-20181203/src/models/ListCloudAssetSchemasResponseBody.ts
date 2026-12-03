@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Model {
   /**
    * @remarks
-   * Subtype of the cloud product.
+   * The subtype of the cloud service asset.
+   * 
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtypes of cloud service assets.
    * 
    * @example
    * 1
@@ -13,33 +15,33 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
   assetSubType?: number;
   /**
    * @remarks
-   * The type of the cloud asset. Valid values:
+   * The cloud asset type. Valid values:
    * 
-   * *   **0**: Elastic Compute Service (ECS).
-   * *   **1**: Server Load Balancer (SLB).
-   * *   **3**: ApsaraDB RDS.
-   * *   **4**: ApsaraDB for MongoDB.
-   * *   **5**: ApsaraDB for Redis.
-   * *   **6**: Container Registry.
-   * *   **8**: Container Service for Kubernetes.
-   * *   **9**: Virtual Private Cloud (VPC).
-   * *   **11**: ActionTrail.
-   * *   **12**: Alibaba Cloud CDN (CDN).
-   * *   **13**: Certificate Management Service.
-   * *   **14**: Apsara Devops.
-   * *   **15**: Resource Access Management (RAM).
-   * *   **16**: Anti-DDoS.
-   * *   **17**: Web Application Firewall (WAF).
-   * *   **18**: Object Storage Service (OSS).
-   * *   **19**: PolarDB.
-   * *   **20**: ApsaraDB RDS for PostgreSQL.
-   * *   **21**: Microservices Engine (MSE).
-   * *   **22**: File Storage NAS (NAS).
-   * *   **23**: Data Security Center (DSC).
-   * *   **24**: Elastic IP Address (EIP).
-   * *   **25**: Identity as a Service (IDaaS)-Employee Identity and Access Management (EIAM).
-   * *   **26**: PolarDB-X.
-   * *   **27**: Elasticsearch.
+   * - **0**: ECS server
+   * - **1**: load balancing
+   * - **3**: ApsaraDB RDS
+   * - **4**: ApsaraDB for MongoDB
+   * - **5**: ApsaraDB for Redis
+   * - **6**: Container Registry
+   * - **8**: Container Service for Kubernetes
+   * - **9**: Virtual Private Cloud (VPC)
+   * - **11**: ActionTrail
+   * - **12**: Alibaba Cloud CDN
+   * - **13**: Certificate Management Service
+   * - **14**: Yunxiao
+   * - **15**: Resource Access Management (RAM)
+   * - **16**: Anti-DDoS
+   * - **17**: Web Application Firewall (WAF)
+   * - **18**: Object Storage Service (OSS)
+   * - **19**: PolarDB
+   * - **20**: ApsaraDB for PostgreSQL
+   * - **21**: Microservices Engine
+   * - **22**: File Storage NAS
+   * - **23**: Data Security Center
+   * - **24**: Elastic IP Address (EIP)
+   * - **25**: EIAM
+   * - **26**: PolarDB-X
+   * - **27**: Elasticsearch
    * 
    * @example
    * 0
@@ -47,7 +49,7 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
   assetType?: number;
   /**
    * @remarks
-   * Asset structure definition name
+   * The name of the asset schema definition.
    * 
    * @example
    * ACS_ECS_Disk
@@ -55,21 +57,21 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
   dataName?: string;
   /**
    * @remarks
-   * Current asset structure definition text.
+   * The text of the current asset schema definition.
    * 
    * @example
-   * [{\\"associatedData\\":[{\\"assetSubType\\":100,\\"assetType\\":0,\\"dataName\\":\\"ACS_ECS_Instance\\",\\"properties\\":[{\\"name\\":\\"InstanceId\\",\\"path\\":\\"InstanceId\\"}],\\"vendor\\":0}],\\"description\\":\\"The ID of the instance to which the disk is attached.\\",\\"example\\":\\"i-bp67acfmxazb4q****\\",\\"name\\":\\"InstanceId\\",\\"type\\":\\"STRING\\",\\"withAssociatedData\\":true},{\\"description\\":\\"Disk name\\",\\"example\\":\\"testDiskName\\",\\"name\\":\\"DiskName\\",\\"type\\":\\"STRING\\"},{\\"description\\":\\"Only encrypted disks\\",\\"example\\":\\"false\\",\\"name\\":\\"Encrypted\\",\\"type\\":\\"BOOLEAN\\"},{\\"description\\":\\"Disk status\\",\\"example\\":\\"In_use\\",\\"name\\":\\"Status\\",\\"type\\":\\"STRING\\"},{\\"description\\":\\"Disk category\\",\\"example\\":\\"cloud_ssd\\",\\"name\\":\\"Category\\",\\"type\\":\\"STRING\\"},{\\"description\\":\\"Disk type\\",\\"example\\":\\"system\\",\\"name\\":\\"Type\\",\\"type\\":\\"STRING\\"},{\\"description\\":\\"Specifies whether to set an automatic snapshot policy for the disk.\\",\\"example\\":\\"false\\",\\"name\\":\\"EnableAutomatedSnapshotPolicy\\",\\"type\\":\\"BOOLEAN\\"},{\\"description\\":\\"The ID of the automatic snapshot policy.\\",\\"example\\":\\"sp-bp67acfmxazb4p****\\",\\"name\\":\\"AutoSnapshotPolicyId\\",\\"type\\":\\"STRING\\"},{\\"description\\":\\"Disk, local disk, or elastic ephemeral disk ID\\",\\"example\\":\\"d-bp18um4r4f2fve24****\\",\\"name\\":\\"DiskId\\",\\"type\\":\\"STRING\\"}]
+   * [{\"associatedData\":[{\"assetSubType\":100,\"assetType\":0,\"dataName\":\"ACS_ECS_Instance\",\"properties\":[{\"name\":\"InstanceId\",\"path\":\"InstanceId\"}],\"vendor\":0}],\"description\":\"The ID of the instance to which the disk is attached.\",\"example\":\"i-bp67acfmxazb4q****\",\"name\":\"InstanceId\",\"type\":\"STRING\",\"withAssociatedData\":true},{\"description\":\"Disk name\",\"example\":\"testDiskName\",\"name\":\"DiskName\",\"type\":\"STRING\"},{\"description\":\"Only encrypted disks\",\"example\":\"false\",\"name\":\"Encrypted\",\"type\":\"BOOLEAN\"},{\"description\":\"Disk status\",\"example\":\"In_use\",\"name\":\"Status\",\"type\":\"STRING\"},{\"description\":\"Disk category\",\"example\":\"cloud_ssd\",\"name\":\"Category\",\"type\":\"STRING\"},{\"description\":\"Disk type\",\"example\":\"system\",\"name\":\"Type\",\"type\":\"STRING\"},{\"description\":\"Specifies whether to set an automatic snapshot policy for the disk.\",\"example\":\"false\",\"name\":\"EnableAutomatedSnapshotPolicy\",\"type\":\"BOOLEAN\"},{\"description\":\"The ID of the automatic snapshot policy.\",\"example\":\"sp-bp67acfmxazb4p****\",\"name\":\"AutoSnapshotPolicyId\",\"type\":\"STRING\"},{\"description\":\"Disk, local disk, or elastic ephemeral disk ID\",\"example\":\"d-bp18um4r4f2fve24****\",\"name\":\"DiskId\",\"type\":\"STRING\"}]
    */
   properties?: string;
   /**
    * @remarks
-   * The source of the server. Valid values:
+   * The server vendor. Valid values:
    * 
-   * *   **0**: an asset provided by Alibaba Cloud.
-   * *   **1**: a third-party cloud server
-   * *   **2**: a server in a data center
-   * *   **3**, **4**, **5**, and **7**: other cloud asset
-   * *   **8**: a lightweight asset
+   * - **0**: Alibaba Cloud
+   * - **1**: Off-cloud asset
+   * - **2**: IDC asset
+   * - **3**, **4**, **5**, **7**: Other cloud assets
+   * - **8**: Lightweight asset
    * 
    * @example
    * 0
@@ -107,7 +109,7 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
 export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of check items returned on the current page.
    * 
    * @example
    * 10
@@ -115,7 +117,7 @@ export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -123,7 +125,7 @@ export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of account asset fingerprint entries to display on each page in paging queries. Default value: **10**, which indicates that 10 account asset fingerprint entries are displayed on each page.
    * 
    * @example
    * 10
@@ -167,7 +169,7 @@ export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
 export class ListCloudAssetSchemasResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of asset structure definitions
+   * The list of asset schema definitions.
    */
   cloudAssetSchemas?: ListCloudAssetSchemasResponseBodyCloudAssetSchemas[];
   /**
@@ -177,7 +179,7 @@ export class ListCloudAssetSchemasResponseBody extends $dara.Model {
   pageInfo?: ListCloudAssetSchemasResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * F8B6F758-BCD4-597A-8A2C-DA5A552C****
@@ -185,8 +187,8 @@ export class ListCloudAssetSchemasResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Values: 
-   * - **true**: The call was successful. 
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
    * - **false**: The call failed.
    * 
    * @example

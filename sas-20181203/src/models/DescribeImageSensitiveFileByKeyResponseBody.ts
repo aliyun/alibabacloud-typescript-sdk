@@ -13,7 +13,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodyPageInfo extends $dara.M
   count?: number;
   /**
    * @remarks
-   * The current page number in a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodyPageInfo extends $dara.M
   lastRowKey?: string;
   /**
    * @remarks
-   * The maximum number of entries returned on each page in a paging query.
+   * The maximum number of entries returned on each page during paging in a paged query.
    * 
    * @example
    * 20
@@ -140,7 +140,6 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
   /**
    * @remarks
    * The risk level. Valid values:
-   * 
    * - **high**: high
    * - **medium**: medium
    * - **low**: low
@@ -151,8 +150,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
   riskLevel?: string;
   /**
    * @remarks
-   * The sensitive file alerting type. Valid values:
-   * 
+   * The Alarm Metric for sensitive file alerting. Valid values:
    * - **npm_token**: NPM access token
    * - **ftp_cfg**: FTP configuration
    * - **google_oauth_key**: Google OAuth key
@@ -169,8 +167,8 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **aws_access_key**: AWS access key
    * - **esmtp_cfg**: ESMTP mail server configuration
    * - **docker_registry_cfg**: Docker image repository configuration
-   * - **pem**: PEM file
-   * - **common_cred**: common credential
+   * - **pem**: PEM
+   * - **common_cred**: Common credential
    * - **sftp_cfg**: SFTP connection configuration
    * - **grafana_token**: Grafana token
    * - **slack_token**: Slack token
@@ -184,11 +182,11 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **openssh_private_key**: OpenSSH private key
    * - **square_oauth**: Square OAuth credential
    * - **typeform_token**: Typeform token
-   * - **common_database_cfg**: common database connection configuration
+   * - **common_database_cfg**: Common database connection configuration
    * - **wordpress_database_cfg**: WordPress database configuration
    * - **googlecloud_api_key**: Google Cloud API key
-   * - **vscode_sftp**: VSCode SFTP configuration
-   * - **apache_htpasswd**: Apache htpasswd file
+   * - **vscode_sftp**: VS Code SFTP configuration
+   * - **apache_htpasswd**: Apache htpasswd
    * - **planetscale_token**: PlanetScale token
    * - **contentful_preview_token**: Contentful preview token
    * - **php_database_cfg**: PHP application database password
@@ -202,7 +200,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **pgp**: PGP encrypted file
    * - **stripe_skpk**: Stripe secret key
    * - **square_token**: Square access token
-   * - **rails_carrierwave**: Rails Carrierwave file upload credential
+   * - **rails_carrierwave**: Rails CarrierWave file upload credential
    * - **dbeaver_database_cfg**: DBeaver database configuration
    * - **robomongo_cred**: Robomongo credential
    * - **github_oauth_token**: GitHub OAuth access token
@@ -215,7 +213,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **microsoft_sdf**: Microsoft SQL CE database
    * - **kubernetes_dashboard_cred**: Kubernetes Dashboard user credential
    * - **atlassian_token**: Atlassian token
-   * - **rdp**: Remote Desktop Protocol (RDP) connection
+   * - **rdp**: remote desktop connection RDP
    * - **mailgun_key**: Mailgun webhook signing key
    * - **mailchimp_api_key**: Mailchimp API key
    * - **netrc_cfg**: .netrc configuration file
@@ -229,7 +227,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **databricks_token**: Databricks token
    * - **gitLab_personal_token**: GitLab personal access token
    * - **rails_master_key**: Rails master key
-   * - **sqlite**: SQLite3/SQLite database
+   * - **sqlite**: SQLite3 or SQLite database
    * - **firefox_logins**: Firefox logon configuration
    * - **mailgun_private_token**: Mailgun private token
    * - **joomla_cfg**: Joomla configuration
@@ -244,7 +242,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **huaweicloud_ak**: Huawei Cloud Secret Access Key
    * - **aws_s3cmd**: AWS S3cmd configuration
    * - **php_config**: PHP configuration
-   * - **common_private_key**: common private key type
+   * - **common_private_key**: Common private key type
    * - **microsoft_mdf**: Microsoft SQL database
    * - **mediawiki_cfg**: MediaWiki configuration
    * - **jenkins_cred**: Jenkins credential
@@ -263,7 +261,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
    * - **rails_app_token**: Rails app token
    * - **git_cred**: Git user credential
    * - **newrelic_api_key**: New Relic user API key
-   * - **github_hub**: hub configuration that stores GitHub tokens
+   * - **github_hub**: Hub configuration that stores GitHub tokens
    * - **rubygem**: RubyGems token
    * 
    * @example
@@ -272,7 +270,7 @@ export class DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList extend
   sensitiveFileKey?: string;
   /**
    * @remarks
-   * The name of the sensitive file alerting type.
+   * The name of the Alarm Metric for sensitive file alerting.
    * 
    * @example
    * Google OAuth Key
@@ -346,12 +344,12 @@ export class DescribeImageSensitiveFileByKeyResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination information of the query results.
+   * The pagination information of the query result.
    */
   pageInfo?: DescribeImageSensitiveFileByKeyResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * CE500770-42D3-442E-9DDD-156E0F9F3B45
@@ -359,14 +357,14 @@ export class DescribeImageSensitiveFileByKeyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of sensitive files in the image.
+   * The list of sensitive file information in the image.
    */
   sensitiveFileList?: DescribeImageSensitiveFileByKeyResponseBodySensitiveFileList[];
   /**
    * @remarks
    * The status of the query result. Valid values:
-   * - **true**: success
-   * - **false**: failure
+   * - **true**: The request is successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

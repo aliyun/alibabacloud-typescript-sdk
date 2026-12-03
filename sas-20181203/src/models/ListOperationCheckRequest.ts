@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOperationCheckRequestOperationTaskInstances extends $dara.Model {
   /**
    * @remarks
-   * The cloud asset instance ID.
+   * The instance ID of the cloud asset.
    * 
    * @example
    * r-bp1642ib4bg2bm****
@@ -57,9 +57,9 @@ export class ListOperationCheckRequestOperationTaskInstances extends $dara.Model
 export class ListOperationCheckRequest extends $dara.Model {
   /**
    * @remarks
-   * The check item ID.
+   * The ID of the check item.
    * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
-   * This parameter is required. If you do not specify this parameter, the API returns a 400 error.
+   * This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
    * 
    * @example
    * 23
@@ -67,7 +67,7 @@ export class ListOperationCheckRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The timestamp of the task end time to query. Unit: milliseconds.
+   * The timestamp of the end time of the queried task, in milliseconds.
    * 
    * @example
    * 1719923175001
@@ -85,14 +85,17 @@ export class ListOperationCheckRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The information about the instances on which the operation is performed.
+   * The information about the instances to be operated.
+   * 
+   * > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
    * 
    * This parameter is required.
    */
   operationTaskInstances?: ListOperationCheckRequestOperationTaskInstances[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The timestamp of the task start time to query. Unit: milliseconds.
+   * The timestamp of the start time of the queried task, in milliseconds.
    * 
    * @example
    * 1719923175000
@@ -100,9 +103,11 @@ export class ListOperationCheckRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The task type. Valid values:
-   * - **REPAIR**: fix task
+   * The type of the task. Valid values:
+   * - **REPAIR**: repair task
    * - **ROLLBACK**: rollback task
+   * 
+   * > If the value is invalid, the default value REPAIR is used.
    * 
    * This parameter is required.
    * 
@@ -116,6 +121,7 @@ export class ListOperationCheckRequest extends $dara.Model {
       endTime: 'EndTime',
       lang: 'Lang',
       operationTaskInstances: 'OperationTaskInstances',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       startTime: 'StartTime',
       type: 'Type',
     };
@@ -127,6 +133,7 @@ export class ListOperationCheckRequest extends $dara.Model {
       endTime: 'number',
       lang: 'string',
       operationTaskInstances: { 'type': 'array', 'itemType': ListOperationCheckRequestOperationTaskInstances },
+      resourceDirectoryAccountId: 'number',
       startTime: 'number',
       type: 'string',
     };

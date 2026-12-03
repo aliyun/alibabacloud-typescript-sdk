@@ -10,7 +10,7 @@ export class DescribeCloudVendorTrialConfigResponseBodyData extends $dara.Model 
    * - *Tencent*: The response parameters kafkaUserName, kafkaBootstrapServers, and kafkaTopic.
    * 
    * @example
-   * {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+   * {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
    */
   authInfo?: string;
   /**

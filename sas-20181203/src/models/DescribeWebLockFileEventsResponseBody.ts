@@ -118,7 +118,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
    * The file path.
    * 
    * @example
-   * D:\\test-tamper-proofing\\123.html
+   * D:\test-tamper-proofing\123.html
    */
   path?: string;
   /**
@@ -134,7 +134,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
    * The path to the process.
    * 
    * @example
-   * C:\\Windows\\explorer.exe
+   * C:\Windows\explorer.exe
    */
   processPath?: string;
   /**

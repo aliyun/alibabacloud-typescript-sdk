@@ -28,7 +28,7 @@ export class GetFileDetectReportRequest extends $dara.Model {
    * - **Sandbox**: the cloud sandbox check report
    * 
    * @example
-   * Basic,,ThreatTypes,Intelligences,Sandbox
+   * Basic,ThreatTypes,Intelligences,Sandbox
    */
   field?: string;
   /**

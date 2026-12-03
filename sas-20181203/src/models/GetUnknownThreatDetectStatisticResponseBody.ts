@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUnknownThreatDetectStatisticResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of servers that have blocking events.
+   * The number of servers with blocking events.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class GetUnknownThreatDetectStatisticResponseBodyData extends $dara.Model
   blockEventMachineCount?: number;
   /**
    * @remarks
-   * The number of servers under control.
+   * The number of blocked servers.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class GetUnknownThreatDetectStatisticResponseBodyData extends $dara.Model
   machineCount?: number;
   /**
    * @remarks
-   * The number of servers in warning mode.
+   * The number of servers with alerts.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class GetUnknownThreatDetectStatisticResponseBodyData extends $dara.Model
   monitorMachineCount?: number;
   /**
    * @remarks
-   * The number of servers with the service enabled.
+   * The number of enabled servers.
    * 
    * @example
    * 1

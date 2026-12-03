@@ -24,7 +24,7 @@ export class ListPrivateK8sResponseBodyPrivateK8sInfos extends $dara.Model {
    * The cluster name.
    * 
    * @example
-   * xxx
+   * demo-cluster
    */
   clusterName?: string;
   /**

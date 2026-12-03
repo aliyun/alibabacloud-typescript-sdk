@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckInstanceResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The check item ID.
+   * The ID of the check item.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query. This parameter is used for paging.
+   * The page number of the current page returned for a paging query.
    * 
    * @example
    * 1
@@ -31,12 +31,12 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   instanceIdKey?: string;
   /**
    * @remarks
-   * The collection of cloud service instance IDs to query.
+   * The instance IDs of the cloud services to query.
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The instance name of the check item.
+   * The name of the instance for the check item.
    * 
    * @example
    * i-uf64w4q6p9jti5gl****
@@ -44,7 +44,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   instanceNameKey?: string;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -54,7 +54,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Maximum value: 100. This parameter is used for paging.
+   * The maximum number of entries to return on each page for a paging query. Maximum value: 100.
    * 
    * @example
    * 20
@@ -68,14 +68,15 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
    * cn-qingdao
    */
   regionIdKey?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of sort types for the check item.
+   * The sort types for the check items.
    */
   sortTypes?: string[];
   /**
    * @remarks
-   * The collection of check item statuses.
+   * The statuses of the check items.
    */
   statuses?: string[];
   static names(): { [key: string]: string } {
@@ -88,6 +89,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
       lang: 'Lang',
       pageSize: 'PageSize',
       regionIdKey: 'RegionIdKey',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sortTypes: 'SortTypes',
       statuses: 'Statuses',
     };
@@ -103,6 +105,7 @@ export class ListCheckInstanceResultRequest extends $dara.Model {
       lang: 'string',
       pageSize: 'number',
       regionIdKey: 'string',
+      resourceDirectoryAccountId: 'number',
       sortTypes: { 'type': 'array', 'itemType': 'string' },
       statuses: { 'type': 'array', 'itemType': 'string' },
     };

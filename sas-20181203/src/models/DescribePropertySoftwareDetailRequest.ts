@@ -47,7 +47,7 @@ export class DescribePropertySoftwareDetailRequest extends $dara.Model {
    * @remarks
    * Used to mark the starting position for reading. Leave it blank to start from the beginning.
    * 
-   * > For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\\"s response will contain the NextToken for the next call.
+   * > For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\"s response will contain the NextToken for the next call.
    * 
    * @example
    * E17B501887A2D3AA5E8360A6EFA3B***

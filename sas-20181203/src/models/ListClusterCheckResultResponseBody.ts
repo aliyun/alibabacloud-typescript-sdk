@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterCheckResultResponseBodyChecksCheckPolicies extends $dara.Model {
   /**
    * @remarks
-   * The ID of the regulation for the check item.
+   * The regulation ID of the check item.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class ListClusterCheckResultResponseBodyChecksCheckPolicies extends $dara
   requirementShowName?: string;
   /**
    * @remarks
-   * The ID of the section for the check item.
+   * The section ID of the check item.
    * 
    * @example
    * 3
@@ -37,7 +37,7 @@ export class ListClusterCheckResultResponseBodyChecksCheckPolicies extends $dara
   sectionShowName?: string;
   /**
    * @remarks
-   * The ID of the standard for the check item.
+   * The standard ID of the check item.
    * 
    * @example
    * 1
@@ -109,7 +109,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The standards, regulations, and sections associated with the check result.
+   * The standard, regulation, and section information associated with the check result.
    */
   checkPolicies?: ListClusterCheckResultResponseBodyChecksCheckPolicies[];
   /**
@@ -165,7 +165,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The timestamp of the latest check. Unit: milliseconds.
+   * The timestamp of the last check. Unit: milliseconds.
    * 
    * @example
    * 1657793398000
@@ -219,11 +219,11 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The vendor of the asset. Valid values:
    * 
-   * 0: Alibaba Cloud.
-   * 3: Other cloud.
-   * 4: Other cloud.
-   * 5: Other cloud.
-   * 7: Other cloud.
+   * 0: Alibaba Cloud
+   * 3: Third-party cloud
+   * 4: Third-party cloud
+   * 5: Third-party cloud
+   * 7: Third-party cloud
    * 
    * @example
    * 0
@@ -282,7 +282,7 @@ export class ListClusterCheckResultResponseBodyChecks extends $dara.Model {
 export class ListClusterCheckResultResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of data entries displayed on the current page during paging in a paged query.
+   * The number of data entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 20
@@ -298,7 +298,7 @@ export class ListClusterCheckResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of alerting events to display on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
+   * The number of alerting events to return on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
    * 
    * @example
    * 20

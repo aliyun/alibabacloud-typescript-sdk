@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The help information for the check item.
+   * The help information of the check item.
    */
   assistInfoShrink?: string;
   /**
    * @remarks
-   * The ID of the custom check item to update.
-   * > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
+   * The ID of the custom check item to be updated.
+   * > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The asset subtype of the cloud service.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
    * 
    * @example
    * DISK
@@ -52,7 +52,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The asset type of the cloud service.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
    * 
    * @example
    * ECS
@@ -60,18 +60,23 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * remark.
    */
   remark?: string;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The risk level of the check item. Valid values:
-   * - **HIGH**: High.
-   * - **MEDIUM**: Medium.
-   * - **LOW**: Low.
+   * - **HIGH**: High-risk.
+   * - **MEDIUM**: Medium-risk.
+   * - **LOW**: Low-risk.
    * 
    * @example
    * high
@@ -79,22 +84,22 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The IDs of the sections associated with the check item.
+   * The array of section IDs associated with the check item.
    */
   sectionIds?: number[];
   /**
    * @remarks
-   * The solution information for the check item.
+   * The solution information of the check item.
    */
   solutionShrink?: string;
   /**
    * @remarks
    * The status of the check item. Valid values:
-   * - **EDIT**: Being edited.
+   * - **EDIT**: Editing.
    * - **RELEASE**: Published.
    * 
-   * > - Changing the status from **Published** to **Being edited** purges all historical records.
-   * > - Only check items in the **Published** status can be used for checks.
+   * > - Changing the status from **RELEASE** to **EDIT** clears all history records.
+   * > - Only check items in the **RELEASE** status can be used for checks.
    * 
    * @example
    * RELEASE
@@ -103,7 +108,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain the available vendors.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
    * 
    * @example
    * ALIYUN
@@ -119,6 +124,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
       instanceSubType: 'InstanceSubType',
       instanceType: 'InstanceType',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskLevel: 'RiskLevel',
       sectionIds: 'SectionIds',
       solutionShrink: 'Solution',
@@ -137,6 +143,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
       instanceSubType: 'string',
       instanceType: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       riskLevel: 'string',
       sectionIds: { 'type': 'array', 'itemType': 'number' },
       solutionShrink: 'string',

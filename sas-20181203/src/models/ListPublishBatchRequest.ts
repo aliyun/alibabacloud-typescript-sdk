@@ -8,12 +8,12 @@ export class ListPublishBatchRequest extends $dara.Model {
    * The name of the release batch.
    * 
    * @example
-   * 批次1
+   * Batch 1
    */
   batchName?: string;
   /**
    * @remarks
-   * The page number of the current page when paging is used.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListPublishBatchRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page when paging is used.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * This parameter is required.
    * 

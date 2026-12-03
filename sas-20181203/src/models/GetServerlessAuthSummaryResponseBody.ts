@@ -21,7 +21,7 @@ export class GetServerlessAuthSummaryResponseBodyData extends $dara.Model {
    * - **1**: exists.
    * 
    * @example
-   * 1
+   * true
    */
   hasPreBindSetting?: boolean;
   /**

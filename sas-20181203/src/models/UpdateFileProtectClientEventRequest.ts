@@ -10,7 +10,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The end time. The value is a UNIX timestamp.
+   * The timestamp of the end time.
    * 
    * @example
    * 1650470399999
@@ -69,7 +69,6 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   /**
    * @remarks
    * The new status. Valid values:
-   * 
    * - **0**: Unhandled.
    * - **1**: Handled.
    * - **2**: Whitelisted.

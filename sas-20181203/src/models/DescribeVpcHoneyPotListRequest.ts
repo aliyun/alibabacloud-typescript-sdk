@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Pages start from page 1.
+   * Specifies the page number of the current page during paging for a paged query.
    * 
    * @example
    * 2
@@ -13,9 +13,9 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether the VPCs to query have cloud honeypot enabled. Valid values:
-   * - **true**: enabled
-   * - **false**: disabled
+   * Specifies whether the cloud honeypot feature is enabled for the VPCs to be queried. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -23,8 +23,8 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   honeyPotExistence?: boolean;
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > We recommend that you specify this parameter.
+   * Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
@@ -32,7 +32,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the VPC in which the honeypot instance that you want to query resides.
+   * The ID of the VPC where the honeypot instance resides.
    * > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
    * 
    * @example
@@ -41,7 +41,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The name of the VPC in which the honeypot instance that you want to query resides.
+   * The name of the VPC where the honeypot instance resides.
    * > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC name.
    * 
    * @example
@@ -50,7 +50,7 @@ export class DescribeVpcHoneyPotListRequest extends $dara.Model {
   vpcName?: string;
   /**
    * @remarks
-   * The region ID of the VPC in which the honeypot instance that you want to query resides.
+   * The region ID of the VPC where the honeypot instance resides.
    * > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the region ID of the VPC.
    * 
    * @example

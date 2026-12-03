@@ -69,7 +69,7 @@ export class ListAgentlessTaskResponseBodyList extends $dara.Model {
    * The execution progress of each check item.
    * 
    * @example
-   * "{\\"scaVul\\":100,\\"binary\\":100,\\"baseline\\":100,\\"vul\\":100,\\"webshell\\":100,\\"script\\":100,\\"sensitiveInfo\\":100}"
+   * "{\"scaVul\":100,\"binary\":100,\"baseline\":100,\"vul\":100,\"webshell\":100,\"script\":100,\"sensitiveInfo\":100}"
    */
   progressByProject?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublicCreateImageScanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The SHA256 digest values of the images. Separate multiple SHA256 values with commas (,).
+   * The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).
    * 
    * @example
    * 6a5e103187b31a94592a47a5858617f7a6c
@@ -13,7 +13,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   digests?: string;
   /**
    * @remarks
-   * The IDs of the Container Registry (ACR) instances. Separate multiple IDs with commas (,).
+   * The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).
    * 
    * @example
    * i-uf6j8vq9l4r5ntht****
@@ -29,11 +29,11 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   regionIds?: string;
   /**
    * @remarks
-   * The types of image registries. Separate multiple types with commas (,). Valid values:
+   * The types of image repositories. Separate multiple types with commas (,). Valid values:
    * 
    * - **acr**
    * - **harbor**
-   * - **quay**.
+   * - **quay**
    * 
    * @example
    * acr
@@ -41,7 +41,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   registryTypes?: string;
   /**
    * @remarks
-   * The IDs of the image registries. Separate multiple IDs with commas (,).
+   * The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
    * 
    * @example
    * crr-vridcl4****
@@ -49,7 +49,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   repoIds?: string;
   /**
    * @remarks
-   * The names of the image registries. Separate multiple names with commas (,).
+   * The names of the image repositories. Separate multiple image repository names with commas (,).
    * 
    * @example
    * centos
@@ -57,7 +57,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   repoNames?: string;
   /**
    * @remarks
-   * The namespaces of the image registries. Separate multiple namespaces with commas (,).
+   * The namespaces of the image repositories. Separate multiple namespaces with commas (,).
    * 
    * @example
    * hanghai-namespace

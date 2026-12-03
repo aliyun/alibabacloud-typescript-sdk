@@ -20,7 +20,7 @@ export class CheckTrialFixCountRequest extends $dara.Model {
    * >  You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.
    * 
    * @example
-   * [{\\"name\\":\\"oval:com.redhat.rhsa:def:20192143\\",\\"uuid\\":\\"80ee3226-1f96-4da0-a3ed-55c104e2****\\",\\"tag\\":\\"oval\\"}]
+   * [{\"name\":\"oval:com.redhat.rhsa:def:20192143\",\"uuid\":\"80ee3226-1f96-4da0-a3ed-55c104e2****\",\"tag\":\"oval\"}]
    */
   info?: string;
   /**

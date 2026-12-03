@@ -14,8 +14,8 @@ export class CreateBackupPolicyResponseBodyBackupPolicy extends $dara.Model {
   /**
    * @remarks
    * The status of the policy. Valid values:
-   * - **enabled**: Protection is enabled.
-   * - **disabled**: Protection is disabled.    
+   * - **enabled**: The protection is enabled.
+   * - **disabled**: The protection is disabled.    
    * 
    * > By default, the protection is enabled after the policy is created.
    * 

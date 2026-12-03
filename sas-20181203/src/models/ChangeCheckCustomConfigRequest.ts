@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeCheckCustomConfigRequestCustomConfigs extends $dara.Model {
   /**
    * @remarks
-   * The name of the custom configuration item, which is unique within the check item.
+   * The name of the custom configuration item for the check item. The name must be unique within the same check item.
    * 
    * @example
    * SessionTimeMax
@@ -13,7 +13,7 @@ export class ChangeCheckCustomConfigRequestCustomConfigs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
    * 
    * @example
    * DELETE
@@ -21,7 +21,7 @@ export class ChangeCheckCustomConfigRequestCustomConfigs extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The user-configured value string of the custom configuration item.
+   * The user-configured string value of the custom configuration item for the check item.
    * 
    * @example
    * 13
@@ -55,7 +55,7 @@ export class ChangeCheckCustomConfigRequestCustomConfigs extends $dara.Model {
 export class ChangeCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the repair flow used during the repair process.
+   * The ID of the repair flow corresponding to the repair operation.
    * 
    * @example
    * ascgrmscyjgs*********
@@ -63,7 +63,7 @@ export class ChangeCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The name of the repair parameter, which is unique within the check item.
+   * The name of the repair parameter for the check item. The name must be unique within the same check item.
    * 
    * @example
    * Port
@@ -71,7 +71,7 @@ export class ChangeCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+   * The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
    * 
    * @example
    * DELETE
@@ -79,7 +79,7 @@ export class ChangeCheckCustomConfigRequestRepairConfigs extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The user-configured value string of the repair configuration item.
+   * The user-configured string value of the repair configuration item for the check item.
    * 
    * @example
    * 80
@@ -132,8 +132,8 @@ export class ChangeCheckCustomConfigRequest extends $dara.Model {
    * @remarks
    * The region of the Security Center instance. Valid values:
    * 
-   * - **cn-hangzhou:** China
-   * - **ap-southeast-1:** Singapore
+   * - **cn-hangzhou**: China (Hangzhou)
+   * - **ap-southeast-1**: Singapore
    * 
    * @example
    * cn-hangzhou
@@ -141,15 +141,25 @@ export class ChangeCheckCustomConfigRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The repair parameters supported by the repair feature of the check item.
+   * The repair parameters supported by the check item repair feature.
    */
   repairConfigs?: ChangeCheckCustomConfigRequestRepairConfigs[];
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       checkId: 'CheckId',
       customConfigs: 'CustomConfigs',
       regionId: 'RegionId',
       repairConfigs: 'RepairConfigs',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -159,6 +169,7 @@ export class ChangeCheckCustomConfigRequest extends $dara.Model {
       customConfigs: { 'type': 'array', 'itemType': ChangeCheckCustomConfigRequestCustomConfigs },
       regionId: 'string',
       repairConfigs: { 'type': 'array', 'itemType': ChangeCheckCustomConfigRequestRepairConfigs },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

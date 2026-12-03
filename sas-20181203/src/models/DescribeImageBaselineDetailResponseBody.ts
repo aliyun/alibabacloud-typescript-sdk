@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara.Model {
   /**
    * @remarks
-   * The remediation suggestion for the baseline check risk item.
+   * The hardening suggestions for the baseline check risk items.
    * 
    * @example
-   * 删除泄漏的AK信息。
+   * Delete the leaked AccessKey information
    */
   advice?: string;
   /**
    * @remarks
-   * The alias of the baseline classification.
+   * The alias of the baseline main item category.
    * 
    * @example
    * ak_leak
@@ -24,7 +24,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The alias of the baseline sub-item.
    * 
    * @example
-   * Access Key泄露
+   * AccessKey leak
    */
   baselineItemAlias?: string;
   /**
@@ -37,10 +37,10 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
   baselineItemKey?: string;
   /**
    * @remarks
-   * The alias of the baseline name.
+   * The alias of the baseline main item name.
    * 
    * @example
-   * Access Key泄露
+   * AccessKey leak
    */
   baselineNameAlias?: string;
   /**
@@ -48,18 +48,18 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The description of the baseline risk item.
    * 
    * @example
-   * Access Key泄露，会导致Access Key被冒用的风险。
+   * An AccessKey leak may result in the unauthorized use of the AccessKey
    */
   description?: string;
   /**
    * @remarks
    * The risk level of the check item. Valid values:
    * 
-   * - **high**: High risk level.
+   * - **high**: High. Indicates a high risk level.
    * 
-   * - **medium**: Medium risk level.
+   * - **medium**: Medium. Indicates a medium risk level.
    * 
-   * - **low**: Low risk level.
+   * - **low**: Low. Indicates a low risk level.
    * 
    * @example
    * high
@@ -67,7 +67,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
   level?: string;
   /**
    * @remarks
-   * The baseline issue prompt.
+   * The prompt for the baseline issue.
    * 
    * @example
    * /usr/aksk.txt:yourAccessKeyID
@@ -75,7 +75,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
   prompt?: string;
   /**
    * @remarks
-   * The asynchronous request ID.
+   * The ID of the asynchronous request.
    * 
    * @example
    * async__c6f3b0b54613383b40bdce593ffe****
@@ -121,7 +121,7 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
 export class DescribeImageBaselineDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The image baseline details.
+   * The list of image baseline details.
    */
   baselineDetail?: DescribeImageBaselineDetailResponseBodyBaselineDetail;
   /**

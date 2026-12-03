@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The action type. Valid values:
+   * The operation type. Valid values:
    * 
-   * - **0**: allow
-   * - **1**: block.
+   * - **0**: whitelist
+   * - **1**: blacklist
    * 
    * This parameter is required.
    * 
@@ -24,6 +24,14 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * /usr/sbin/s****
    */
   cmdline?: string;
+  /**
+   * @remarks
+   * The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.
+   * 
+   * @example
+   * out
+   */
+  direction?: string;
   /**
    * @remarks
    * The domain name.
@@ -52,7 +60,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The ID of the custom rule.
    * 
-   * >Call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
+   * >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -71,14 +79,15 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule name.
+   * > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The custom rule name is too long."
    * 
    * @example
-   * 规则****
+   * Rule****
    */
   name?: string;
   /**
    * @remarks
-   * The new file path for file rename.
+   * The new file path for file renaming.
    * 
    * @example
    * /etc/pam****
@@ -86,7 +95,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   newFilePath?: string;
   /**
    * @remarks
-   * The parent process command line.
+   * The parent command line.
    * 
    * @example
    * /usr/sbin/s****
@@ -106,7 +115,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * 
    * - **windows**: Windows
    * - **linux**: Linux
-   * - **all**: all.
+   * - **all**: all
    * 
    * @example
    * linux
@@ -114,7 +123,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The port number. This parameter is deprecated.
+   * **[Deprecated]** The port number.
    * 
    * @example
    * 22
@@ -162,10 +171,12 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * - **1**: process hash
    * - **2**: command line
    * - **3**: process network
-   * - **4**: file read/write
+   * - **4**: file read and write
    * - **5**: registry operation
    * - **6**: dynamic-link library loading
-   * - **7**: file rename.
+   * - **7**: file renaming
+   * 
+   * This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value".
    * 
    * @example
    * 2
@@ -175,6 +186,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
     return {
       actionType: 'ActionType',
       cmdline: 'Cmdline',
+      direction: 'Direction',
       domain: 'Domain',
       filePath: 'FilePath',
       IP: 'IP',
@@ -198,6 +210,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
     return {
       actionType: 'number',
       cmdline: 'string',
+      direction: 'string',
       domain: 'string',
       filePath: 'string',
       IP: 'string',

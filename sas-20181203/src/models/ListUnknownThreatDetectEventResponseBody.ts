@@ -4,11 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The description of the analysis result.
+   * 
    * @example
-   * 检测结果为正常进程
+   * The detection result is a normal process
    */
   analyzeDesc?: string;
   /**
+   * @remarks
+   * The analysis result. Valid values:
+   * - **black**: Malicious process
+   * - **white**: Normal process
+   * - **abnormal**: Abnormal process
+   * 
    * @example
    * white
    */
@@ -23,7 +32,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   cmdChain?: string;
   /**
    * @remarks
-   * The process command line.
+   * The command line of the process.
    * 
    * @example
    * /usr/sbin/sshd -D
@@ -39,17 +48,27 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The timestamp of the first occurrence.
+   * The timestamp when the event first occurred.
    * 
    * @example
    * 1694576692000
    */
   firstTime?: number;
   /**
+   * @remarks
+   * The remarks on the handling.
+   * 
    * @example
-   * 确认处理
+   * Confirmed and handled
    */
   handleRemark?: string;
+  /**
+   * @remarks
+   * The type of action taken to handle the alert event.
+   * 
+   * @example
+   * AI
+   */
   handleType?: string;
   /**
    * @remarks
@@ -61,7 +80,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   hashKey?: string;
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 1
@@ -69,7 +88,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * centos****
@@ -93,7 +112,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The timestamp of the most recent occurrence.
+   * The timestamp when the event was last detected.
    * 
    * @example
    * 1694576692000
@@ -101,7 +120,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   lastTime?: number;
   /**
    * @remarks
-   * The MD5 hash of the file.
+   * The MD5 hash value of the file.
    * 
    * @example
    * 5b394b54ca632fe51c4ab4a6dbaf****
@@ -109,7 +128,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   md5?: string;
   /**
    * @remarks
-   * The parent command line.
+   * The command line of the parent process.
    * 
    * @example
    * /usr/sbin/sshd -D
@@ -117,7 +136,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   parentCmdline?: string;
   /**
    * @remarks
-   * The parent process ID.
+   * The ID of the parent process.
    * 
    * @example
    * 12
@@ -125,7 +144,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   parentPid?: string;
   /**
    * @remarks
-   * The parent process path.
+   * The path of the parent process.
    * 
    * @example
    * /usr/bin/tar
@@ -133,7 +152,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   parentProcessPath?: string;
   /**
    * @remarks
-   * The process ID.
+   * The ID of the process.
    * 
    * @example
    * 11
@@ -141,7 +160,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   pid?: string;
   /**
    * @remarks
-   * The process path.
+   * The path of the process.
    * 
    * @example
    * /usr/bin/tar
@@ -149,7 +168,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   processPath?: string;
   /**
    * @remarks
-   * The SHA-256 hash of the file.
+   * The SHA-256 hash value of the file.
    * 
    * @example
    * 3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****
@@ -157,7 +176,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   sha256?: string;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * 
    * - **1**: Unhandled.
    * - **2**: Blocked.
@@ -243,7 +262,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
 export class ListUnknownThreatDetectEventResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of alerting events displayed on the current page in a paging query.
+   * The number of alerting events returned on the current page for paging in a paged query.
    * 
    * @example
    * 2
@@ -251,7 +270,7 @@ export class ListUnknownThreatDetectEventResponseBodyPageInfo extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -259,7 +278,7 @@ export class ListUnknownThreatDetectEventResponseBodyPageInfo extends $dara.Mode
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries displayed on each page in a paging query.
+   * The maximum number of entries returned on each page for paging in a paged query.
    * 
    * @example
    * 20
@@ -303,7 +322,7 @@ export class ListUnknownThreatDetectEventResponseBodyPageInfo extends $dara.Mode
 export class ListUnknownThreatDetectEventResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data details.
+   * The details of the returned data.
    */
   data?: ListUnknownThreatDetectEventResponseBodyData[];
   /**

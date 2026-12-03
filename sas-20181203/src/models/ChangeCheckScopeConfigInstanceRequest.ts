@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeCheckScopeConfigInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of unique IDs of cloud assets to add.
+   * The list of UUIDs of the cloud assets to add.
    */
   addAssetUuids?: string[];
   /**
    * @remarks
    * The ID of the scan scope configuration.
-   * >Call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain this parameter.
+   * >You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -21,12 +21,21 @@ export class ChangeCheckScopeConfigInstanceRequest extends $dara.Model {
   configId?: string;
   /**
    * @remarks
-   * The list of unique IDs of cloud assets to delete.
+   * The list of UUIDs of the cloud assets to delete.
    */
   deleteAssetUuids?: string[];
   /**
    * @remarks
-   * The key for cross-page select-all.
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The cross-page select-all key.
    * 
    * @example
    * b6d1a39a-f020-4782-af2c-c4b6522*****
@@ -37,6 +46,7 @@ export class ChangeCheckScopeConfigInstanceRequest extends $dara.Model {
       addAssetUuids: 'AddAssetUuids',
       configId: 'ConfigId',
       deleteAssetUuids: 'DeleteAssetUuids',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selectionKey: 'SelectionKey',
     };
   }
@@ -46,6 +56,7 @@ export class ChangeCheckScopeConfigInstanceRequest extends $dara.Model {
       addAssetUuids: { 'type': 'array', 'itemType': 'string' },
       configId: 'string',
       deleteAssetUuids: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       selectionKey: 'string',
     };
   }

@@ -35,7 +35,7 @@ export class ConfirmVirusEventsRequest extends $dara.Model {
    * The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.
    * 
    * @example
-   * [{\\"type\\":\\"machine\\",\\"list\\":[\\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\\"]}]
+   * [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
    */
   operationRange?: string;
   static names(): { [key: string]: string } {

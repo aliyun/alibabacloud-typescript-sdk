@@ -85,26 +85,51 @@ export class ModifyCheckRuleRequestDeleteInstanceList extends $dara.Model {
 export class ModifyCheckRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of instances to add in this rule update. If no instances need to be added, you do not need to specify this parameter.
+   * The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
    */
   addInstanceList?: ModifyCheckRuleRequestAddInstanceList[];
   /**
    * @remarks
-   * The list of instances to delete in this rule update. If no instances need to be deleted, you do not need to specify this parameter.
+   * The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
    */
   deleteInstanceList?: ModifyCheckRuleRequestDeleteInstanceList[];
   /**
    * @remarks
-   * The remarks.
+   * The whitelist effective end time.
+   * 
+   * @example
+   * 1774915200000
+   */
+  effectEndTime?: number;
+  /**
+   * @remarks
+   * The whitelist effective start time.
+   * 
+   * @example
+   * 1767225600000
+   */
+  effectStartTime?: number;
+  /**
+   * @remarks
+   * The whitelist effective mode.
+   * 
+   * @example
+   * CUSTOM
+   */
+  effectType?: string;
+  /**
+   * @remarks
+   * The remark.
    * 
    * @example
    * testRemark
    */
   remark?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule ID.
-   * > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+   * > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -115,7 +140,7 @@ export class ModifyCheckRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule type. Default value: **WHITE**. Valid values:
-   * - **WHITE**: whitelist.
+   * - **WHITE**: Whitelist.
    * 
    * @example
    * WHITE
@@ -123,9 +148,9 @@ export class ModifyCheckRuleRequest extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * The scope of the rule. Valid values:
-   * - **INSTNACE**: instance
-   * - **ITEM**: check item.
+   * The effective scope of the rule. Valid values:
+   * - **INSTNACE**: Instance.
+   * - **ITEM**: Check item.
    * 
    * @example
    * INSTANCE
@@ -135,7 +160,11 @@ export class ModifyCheckRuleRequest extends $dara.Model {
     return {
       addInstanceList: 'AddInstanceList',
       deleteInstanceList: 'DeleteInstanceList',
+      effectEndTime: 'EffectEndTime',
+      effectStartTime: 'EffectStartTime',
+      effectType: 'EffectType',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
       ruleType: 'RuleType',
       scopeType: 'ScopeType',
@@ -146,7 +175,11 @@ export class ModifyCheckRuleRequest extends $dara.Model {
     return {
       addInstanceList: { 'type': 'array', 'itemType': ModifyCheckRuleRequestAddInstanceList },
       deleteInstanceList: { 'type': 'array', 'itemType': ModifyCheckRuleRequestDeleteInstanceList },
+      effectEndTime: 'number',
+      effectStartTime: 'number',
+      effectType: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
       ruleType: 'string',
       scopeType: 'string',

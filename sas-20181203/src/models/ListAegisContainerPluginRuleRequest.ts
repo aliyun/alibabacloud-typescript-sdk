@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The query conditions. The format is as follows:
+   * The query conditions. Format:
    * ```json
    * [
    *   {
@@ -14,18 +14,18 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
    *   }
    * ]
    * ```
-   * **- name**: The condition name. The following conditions are supported:
-   * - **ruleName**: The rule name.
+   * **- name**: the name of the condition. Valid values:
+   * - **ruleName**: the name of the rule
    * 
-   * **- value**: The condition value.
+   * **- value**: the value of the condition
    * 
    * @example
-   * [{\\"name\\": \\"name\\", \\"value\\": \\"test-1818\\"}]
+   * [{\"name\": \"name\", \"value\": \"test-1818\"}]
    */
   criteria?: string;
   /**
    * @remarks
-   * The page number of the current page in a paginated query.
+   * The page number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -35,9 +35,9 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -45,7 +45,7 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries to return on each page in a paginated query.
+   * The number of entries to return on each page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -55,9 +55,9 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The rule type. Valid values:
-   * - **0**: User-defined.
-   * - **1**: System built-in.
+   * The type of the rule. Valid values:
+   * - **0**: custom rule
+   * - **1**: built-in rule
    * 
    * @example
    * 0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   /**
    * @remarks
-   * This parameter is deprecated.
+   * **[Deprecated]**.
    * 
    * @example
    * Deprecated
@@ -13,19 +13,19 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   checkGroupId?: string;
   /**
    * @remarks
-   * The IDs of the check items.
+   * The list of check item IDs.
    */
   checkIds?: number[];
   /**
    * @remarks
-   * A set of cloud product instance IDs that require validation.
+   * The set of cloud service instance IDs to be verified.
    */
   instanceIds?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the whitelist rule.
-   * 
-   * >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of whitelist rules.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the whitelist rule ID.
    * 
    * @example
    * 22
@@ -33,7 +33,7 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * This parameter is deprecated.
+   * **[Deprecated]**.
    * 
    * @example
    * Deprecated
@@ -44,6 +44,7 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
       checkGroupId: 'CheckGroupId',
       checkIds: 'CheckIds',
       instanceIds: 'InstanceIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
       type: 'Type',
     };
@@ -54,6 +55,7 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
       checkGroupId: 'string',
       checkIds: { 'type': 'array', 'itemType': 'number' },
       instanceIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
       type: 'string',
     };

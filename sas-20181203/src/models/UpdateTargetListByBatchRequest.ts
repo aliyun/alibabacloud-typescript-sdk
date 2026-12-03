@@ -6,7 +6,7 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
   /**
    * @remarks
    * The ID of the server group.
-   * > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
+   * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
    * 
    * @example
    * 11883086
@@ -16,8 +16,8 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
    * @remarks
    * The operation type. Valid values:
    * 
-   * - **add**: increase.
-   * - **del**: delete.
+   * - **add**: Add.
+   * - **del**: Delete.
    * 
    * @example
    * add
@@ -26,7 +26,7 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server.
-   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * de393767-6fe1-4a8d-837d-927a2b******
@@ -34,7 +34,7 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The ID of the VPC-connected instance.
+   * The VPC-connected instance ID.
    * 
    * @example
    * vpc-bp1ow0rm9t92iza******

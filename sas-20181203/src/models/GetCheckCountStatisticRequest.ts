@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckCountStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * Language parameter
+   * The language parameter.
    * 
    * @example
    * zh
@@ -13,15 +13,20 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The type of the statistics. Valid values:
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * - **user**: the top five users that are granted excessive permissions.
-   * 
-   * - **role**: the top five roles that are granted excessive permissions.
-   * 
-   * - **instance**: the top five cloud services on which risks are detected.
-   * 
-   * - **host**: the top five servers on which baseline risks are detected.
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The data statistics type. Valid values:
+   * - **user**: The top 5 over-authorized users.
+   * - **role**: The top 5 over-authorized roles.
+   * - **instance**: The top 5 risky cloud services.
+   * - **host**: The top 5 servers with baseline risks.
    * 
    * @example
    * instance
@@ -29,7 +34,7 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   statisticType?: string;
   /**
    * @remarks
-   * Task source.
+   * The task sources.
    * 
    * @example
    * zh
@@ -37,12 +42,13 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   taskSources?: string[];
   /**
    * @remarks
-   * The cloud service providers.
+   * The list of cloud providers.
    */
   vendors?: string[];
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       statisticType: 'StatisticType',
       taskSources: 'TaskSources',
       vendors: 'Vendors',
@@ -52,6 +58,7 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       statisticType: 'string',
       taskSources: { 'type': 'array', 'itemType': 'string' },
       vendors: { 'type': 'array', 'itemType': 'string' },

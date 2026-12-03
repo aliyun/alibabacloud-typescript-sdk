@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListOperationProcessRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page to display in a paged query. This parameter is used for paging.
+   * The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+   * 
+   * @example
+   * 133
+   */
+  checkId?: number;
+  /**
+   * @remarks
+   * The page number of the current page returned for a paged query during paging.
    * 
    * @example
    * 1
@@ -21,12 +29,37 @@ export class ListOperationProcessRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+   * 
+   * @example
+   * i-example001
+   */
+  instanceId?: string;
+  /**
+   * @remarks
+   * The page size.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.
+   * 
+   * @example
+   * true
+   */
+  realtime?: boolean;
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.
+   * 
+   * @example
+   * Ecs
+   */
+  serviceName?: string;
   /**
    * @remarks
    * The start time of the query based on the task creation time. Unit: milliseconds.
@@ -52,19 +85,24 @@ export class ListOperationProcessRequest extends $dara.Model {
   taskSources?: string[];
   /**
    * @remarks
-   * The task type. Valid values:
-   * - CHECK_ALL: full check.
-   * - CHECK_POLICY: check performed based on check items in the configured policy.
-   * - CHECK_SCHEDULE: scheduled check.
-   * - CHECK_ITEM: check performed based on specified check items.
-   * - CHECK_INSTANCE: check performed based on specified check items and instances.
+   * The task types. Valid values:
+   * - CHECK_ALL: Full check.
+   * - CHECK_POLICY: Checks executed based on the check items in the configured policy.
+   * - CHECK_SCHEDULE: Scheduled checks.
+   * - CHECK_ITEM: Checks based on specified check items.
+   * - CHECK_INSTANCE: Checks based on specified check items and instances.
    */
   taskTypes?: string[];
   static names(): { [key: string]: string } {
     return {
+      checkId: 'CheckId',
       currentPage: 'CurrentPage',
       endTime: 'EndTime',
+      instanceId: 'InstanceId',
       pageSize: 'PageSize',
+      realtime: 'Realtime',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
+      serviceName: 'ServiceName',
       startTime: 'StartTime',
       statusCodes: 'StatusCodes',
       taskIds: 'TaskIds',
@@ -75,9 +113,14 @@ export class ListOperationProcessRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      checkId: 'number',
       currentPage: 'number',
       endTime: 'number',
+      instanceId: 'string',
       pageSize: 'number',
+      realtime: 'boolean',
+      resourceDirectoryAccountId: 'number',
+      serviceName: 'string',
       startTime: 'number',
       statusCodes: { 'type': 'array', 'itemType': 'number' },
       taskIds: { 'type': 'array', 'itemType': 'string' },

@@ -14,7 +14,7 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
   /**
    * @remarks
    * The unique ID of the honeypot template.
-   * >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
+   * >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -24,10 +24,10 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
   honeypotPresetId?: string;
   /**
    * @remarks
-   * The language of the content in the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -37,8 +37,8 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
    * @remarks
    * The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
    * - **portrait_option**: social tracing
-   * - **burp**: Burp countermeasure
-   * - **trojan_git**: Git countermeasure.
+   * - **burp**: Burp countermeasures
+   * - **trojan_git**: Git countermeasures
    * 
    * @example
    * {"portrait_option":true,"burp":"open"}

@@ -24,7 +24,7 @@ export class DescribeAccessKeyLeakDetailResponseBody extends $dara.Model {
    * The leaked code snippet.
    * 
    * @example
-   * \\n1231 \\nak=yourAccessKeyID \\n12311123 \\nsk1999 \\nsk1999sk1999 \\nsk1999sk1999 \\n\\n\\ntest001 ak hht \\nak=yourAccessKeyID \\nsk=yourAccessKeySecret
+   * \n1231 \nak=yourAccessKeyID \n12311123 \nsk1999 \nsk1999sk1999 \nsk1999sk1999 \n\n\ntest001 ak hht \nak=yourAccessKeyID \nsk=yourAccessKeySecret
    */
   code?: string;
   /**

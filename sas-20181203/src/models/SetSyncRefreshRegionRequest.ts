@@ -6,8 +6,8 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
   /**
    * @remarks
    * The access type of the multi-cloud site. Valid values:
-   * - **0**: no default site is configured, and you can select regions as needed.
-   * - **1**: the current site is already the default site.
+   * - **0**: No default site is configured. You can select this site.
+   * - **1**: The current site is already the default site.
    * 
    * @example
    * 0
@@ -15,17 +15,21 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
   defaultRegion?: number;
   /**
    * @remarks
-   * The list of regions to be synchronized for the current site.
+   * The list of regions to synchronize for the current site.
    */
   regionIds?: string[];
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * 
-   * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
-   * - **Azure**: Azure.
-   * - **AWS**: AWS.
+   * - **Tencent**: Tencent Cloud
+   * - **HUAWEICLOUD**: Huawei Cloud
+   * - **Azure**: Azure
+   * - **AWS**: AWS
    * 
    * @example
    * Tencent
@@ -35,6 +39,7 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
     return {
       defaultRegion: 'DefaultRegion',
       regionIds: 'RegionIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       vendor: 'Vendor',
     };
   }
@@ -43,6 +48,7 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
     return {
       defaultRegion: 'number',
       regionIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       vendor: 'string',
     };
   }

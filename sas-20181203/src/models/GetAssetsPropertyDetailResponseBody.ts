@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of Asset Fingerprints detail entries on the current page.
+   * The number of Asset Fingerprints details displayed on the current page.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during a paging query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The NextToken value returned when the NextToken method is used.
+   * The NextToken value returned when the NextToken pagination method is used.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k+AtdhNE3kgQEK36GujZ5on+tWdc+4WoaoMP/kUNxxxx
@@ -29,7 +29,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of Asset Fingerprints details displayed per page in a paging query.
+   * The number of Asset Fingerprints details displayed per page during a paging query.
    * 
    * @example
    * 20
@@ -37,7 +37,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of Asset Fingerprints detail entries returned.
+   * The total number of Asset Fingerprints details returned.
    * 
    * @example
    * 23
@@ -83,7 +83,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   agent?: string;
   /**
    * @remarks
-   * The container name.
+   * The name of the container.
    * 
    * @example
    * 5-rce_web_1
@@ -91,7 +91,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   containerName?: string;
   /**
    * @remarks
-   * The timestamp of the latest Asset Fingerprints scan, in milliseconds.
+   * The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
    * 
    * @example
    * 1649149566000
@@ -99,10 +99,10 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * The asset description.
+   * The description of the asset.
    * 
    * @example
-   * {\\"Type\\": \\"text\\", \\"Value\\": u\\"\\u786e\\u4fdd\\u7f51\\u5173\\u5b89\\u5168\\u9632\\u62a4\\u3002\\u8981\\u6c42\\uff1a\\u5f00\\u542fWAF\\u9632\\u706b\\u5899\\u9632\\u62a4\\u529f\\u80fd\\u3002\\"}
+   * {\"Type\": \"text\", \"Value\": u\"\u786e\u4fdd\u7f51\u5173\u5b89\u5168\u9632\u62a4\u3002\u8981\u6c42\uff1a\u5f00\u542fWAF\u9632\u706b\u5899\u9632\u62a4\u529f\u80fd\u3002\"}
    */
   description?: string;
   /**
@@ -116,7 +116,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The endpoint address of the large language model service.
+   * The endpoint URL of the large language model service.
    * 
    * @example
    * dashscope.aliyuncs.com
@@ -124,7 +124,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   endPoint?: string;
   /**
    * @remarks
-   * The file path for requesting the large language model service.
+   * The file path used to request the large language model service.
    * 
    * @example
    * /root/llm.py
@@ -149,7 +149,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   imageDigest?: string;
   /**
    * @remarks
-   * The image name.
+   * The name of the image.
    * 
    * @example
    * registry-vpc.cn-beijing.aliyuncs.com/acs/aliyun-ingress-controller****
@@ -214,7 +214,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   listenProtocol?: string;
   /**
    * @remarks
-   * The MCP name.
+   * The name of the MCP.
    * 
    * @example
    * @modelcontextprotocol/server-github
@@ -238,15 +238,15 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   middlewareVersion?: string;
   /**
    * @remarks
-   * The name of the large language model provider.
+   * The name of the large language model vendor.
    * 
    * @example
-   * 阿里云百炼
+   * Alibaba Cloud Model Studio
    */
   modelName?: string;
   /**
    * @remarks
-   * The module name.
+   * The name of the module.
    * > This parameter is returned only when **Biz** is set to **lkm**.
    * 
    * @example
@@ -255,9 +255,9 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   moduleName?: string;
   /**
    * @remarks
-   * The meaning of this parameter varies based on the value of **Biz**:
-   * - When **Biz** is set to **web_server**, this parameter indicates the web root path.
-   * - When **Biz** is set to **autorun**, this parameter indicates the startup item path.
+   * The meaning varies based on the value of **Biz**:
+   * - If **Biz** is set to **web_server**, this parameter indicates the web root path.
+   * - If **Biz** is set to **autorun**, this parameter indicates the startup item path.
    * 
    * @example
    * /lib/systemd/system****
@@ -292,7 +292,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The timestamp when the web site process started, in milliseconds.
+   * The timestamp when the web site process was started. Unit: milliseconds.
    * > This parameter is returned only when **Biz** is set to **web_server**.
    * 
    * @example
@@ -301,7 +301,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   processStarted?: number;
   /**
    * @remarks
-   * The region ID of the instance.
+   * The ID of the region where the instance resides.
    * 
    * @example
    * cn-hangzhou
@@ -309,7 +309,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The RepoName of the image.
+   * The repository name of the image.
    * 
    * @example
    * ACR-Example
@@ -317,7 +317,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   repoName?: string;
   /**
    * @remarks
-   * The repo namespace of the image.
+   * The repository namespace of the image.
    * 
    * @example
    * Default
@@ -343,7 +343,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * @example
    * Analytics and Data Analysis
@@ -359,7 +359,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The transport name.
+   * The name of the transport.
    * 
    * @example
    * test
@@ -367,7 +367,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   transportName?: string;
   /**
    * @remarks
-   * The number of dependencies on the kernel module.
+   * The number of dependencies for the kernel module.
    * > This parameter is returned only when **Biz** is set to **lkm**.
    * 
    * @example
@@ -500,7 +500,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
 export class GetAssetsPropertyDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging information displayed on the page.
+   * The paging information displayed during a paging query.
    */
   pageInfo?: GetAssetsPropertyDetailResponseBodyPageInfo;
   /**
@@ -510,7 +510,7 @@ export class GetAssetsPropertyDetailResponseBody extends $dara.Model {
   propertys?: GetAssetsPropertyDetailResponseBodyPropertys[];
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. This ID is generated by Alibaba Cloud to uniquely identify the request and can be used for troubleshooting.
    * 
    * @example
    * 4C1AE3F3-18FA-4108-BBB9-AFA1A032****

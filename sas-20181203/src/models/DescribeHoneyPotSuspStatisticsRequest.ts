@@ -35,7 +35,7 @@ export class DescribeHoneyPotSuspStatisticsRequest extends $dara.Model {
   statisticsDays?: number;
   /**
    * @remarks
-   * Specifies the asset type to query. Valid values:
+   * Specifies the Asset Type to query. Valid values:
    * - **vpcInstanceId**: VPC-connected instance
    * - **uuid**: server
    * 

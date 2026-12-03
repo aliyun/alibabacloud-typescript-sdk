@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetFileProtectClientRuleDashboardResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total number of web tamper-proofing licenses.
+   * The total number of file tamper-proofing authorizations.
    * 
    * @example
    * 5
@@ -13,7 +13,7 @@ export class GetFileProtectClientRuleDashboardResponseBodyData extends $dara.Mod
   authTotal?: string;
   /**
    * @remarks
-   * The number of bound tamper-proofing licenses.
+   * The number of bound tamper-proofing authorizations.
    * 
    * @example
    * 4
@@ -21,7 +21,7 @@ export class GetFileProtectClientRuleDashboardResponseBodyData extends $dara.Mod
   bindCount?: number;
   /**
    * @remarks
-   * The total number of web tamper-proofing rules.
+   * The total number of file tamper-proofing rules.
    * 
    * @example
    * 3
@@ -29,7 +29,7 @@ export class GetFileProtectClientRuleDashboardResponseBodyData extends $dara.Mod
   protectedDirectoriesCount?: number;
   /**
    * @remarks
-   * The total number of online web tamper-proofing clients.
+   * The total number of online file tamper-proofing clients.
    * 
    * @example
    * 12

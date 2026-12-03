@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePluginSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response.**** Valid values:
-   * 
-   * *   **zh** (default)
-   * *   **en**
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -18,9 +17,17 @@ export class DescribePluginSummaryRequest extends $dara.Model {
    * @remarks
    * The name of the plug-in. Valid values:
    * 
-   * *   alinet: AliNet.
-   * *   alisecguard: client protection.
-   * *   alihips: AliHips.
+   * - alinet: AliNet.
+   * 
+   * - alisecguard: Self-protection.
+   * 
+   * - alihips: AliHips.
+   * 
+   * - alidetect: AliDetect.
+   * 
+   * - yundunmonitor: YundunMonitor.
+   * 
+   * > This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
    * 
    * @example
    * alihips

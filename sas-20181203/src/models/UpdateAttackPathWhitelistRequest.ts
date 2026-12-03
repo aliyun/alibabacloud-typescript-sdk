@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.Model {
   /**
    * @remarks
-   * The subtype of the cloud asset.
+   * The subtype of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud asset.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
    * 
    * @example
    * 0
@@ -15,9 +15,9 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   assetSubType?: number;
   /**
    * @remarks
-   * The type of the cloud asset.
+   * The type of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud asset.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
    * 
    * @example
    * 0
@@ -25,9 +25,9 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   assetType?: number;
   /**
    * @remarks
-   * Instance ID of the cloud asset instance.
+   * Instance ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud asset instance.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
    * 
    * @example
    * i-8vb0e8qdaj0yyxjo****
@@ -36,8 +36,8 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   /**
    * @remarks
    * The node type. Valid values:
-   * - **start**: start node.
-   * - **end**: end node.
+   * - **start**: The start node.
+   * - **end**: The end node.
    * 
    * @example
    * start
@@ -45,9 +45,9 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   nodeType?: string;
   /**
    * @remarks
-   * The region ID of the cloud asset instance.
+   * The region ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud asset instance.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
    * 
    * @example
    * cn-shanghai
@@ -55,9 +55,9 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   regionId?: string;
   /**
    * @remarks
-   * The vendor of the cloud asset.
+   * The vendor of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud asset.
+   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
    * 
    * @example
    * 0
@@ -97,7 +97,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
 export class UpdateAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of cloud assets in the attack path.
+   * The list of cloud service assets in the attack path.
    */
   attackPathAssetList?: UpdateAttackPathWhitelistRequestAttackPathAssetList[];
   /**
@@ -150,8 +150,8 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
    * @remarks
    * The whitelist type. Valid values:
    * 
-   * - **ALL_ASSET**: all assets.
-   * - **PART_ASSET**: partial assets.
+   * - **ALL_ASSET**: All assets.
+   * - **PART_ASSET**: Partial assets.
    * 
    * @example
    * ALL_ASSET

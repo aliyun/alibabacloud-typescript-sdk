@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFileProtectBindMachineResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page for a paged query.
+   * The number of entries returned on the current page during paging in a paged query.
    * 
    * @example
    * 10
@@ -50,7 +50,7 @@ export class ListFileProtectBindMachineResponseBody extends $dara.Model {
   list?: string[];
   /**
    * @remarks
-   * The paging information for the paged query.
+   * The paging information for a paged query.
    */
   pageInfo?: ListFileProtectBindMachineResponseBodyPageInfo;
   /**

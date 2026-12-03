@@ -7,7 +7,7 @@ export class ChangeCheckConfigRequestAddedCheck extends $dara.Model {
    * @remarks
    * The ID of the check item.
    * 
-   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain check item IDs.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
    * 
    * @example
    * 5
@@ -47,12 +47,12 @@ export class ChangeCheckConfigRequestAddedCheck extends $dara.Model {
 export class ChangeCheckConfigRequestConfigRequirementIds extends $dara.Model {
   /**
    * @remarks
-   * The list of requirement IDs to add to the policy.
+   * The list of requirement IDs to be added to the policy.
    */
   addIds?: number[];
   /**
    * @remarks
-   * The list of requirement IDs to remove from the policy.
+   * The list of requirement IDs to be removed from the policy.
    */
   removeIds?: number[];
   static names(): { [key: string]: string } {
@@ -87,12 +87,12 @@ export class ChangeCheckConfigRequestConfigRequirementIds extends $dara.Model {
 export class ChangeCheckConfigRequestConfigStandardIds extends $dara.Model {
   /**
    * @remarks
-   * The list of standard IDs to add to the policy.
+   * The list of standard IDs to be added to the policy.
    */
   addIds?: number[];
   /**
    * @remarks
-   * The list of standard IDs to remove from the policy.
+   * The list of standard IDs to be removed from the policy.
    */
   removeIds?: number[];
   static names(): { [key: string]: string } {
@@ -129,7 +129,7 @@ export class ChangeCheckConfigRequestRemovedCheck extends $dara.Model {
    * @remarks
    * The ID of the check item.
    * 
-   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain check item IDs.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
    * 
    * @example
    * 19
@@ -169,34 +169,45 @@ export class ChangeCheckConfigRequestRemovedCheck extends $dara.Model {
 export class ChangeCheckConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of check items to add to the policy.
-   * <notice> If the ConfigStandardIds or ConfigRequirementIds parameter is specified, this parameter does not take effect.
+   * The list of check items to be added to the policy.
+   * <notice> If the ConfigStandardIds or ConfigRequirementIds parameter is configured, this parameter does not take effect. </notice>
    */
   addedCheck?: ChangeCheckConfigRequestAddedCheck[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Use a different token for each request. Only ASCII characters are supported. The token can be up to 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * 
+   * @example
+   * 02fb3da4-130e-11e9-8e44-0016e04115b
    */
   clientToken?: string;
   /**
    * @remarks
-   * Configures the check policy by specifying requirement IDs.
+   * The policy ID.
    * 
-   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain requirement IDs. If the ConfigStandardIds parameter is specified, this parameter does not take effect.
+   * @example
+   * 22222f91-57af-4907-87f1-f9046da*****
+   */
+  configId?: string;
+  /**
+   * @remarks
+   * Configures the check policy by using the IDs of the passed requirements.
+   * 
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the requirement IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.
    */
   configRequirementIds?: ChangeCheckConfigRequestConfigRequirementIds;
   /**
    * @remarks
-   * Configures the check policy by specifying standard IDs.
+   * Configures the check policy by using the IDs of the passed standards.
    * 
-   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain standard IDs.
+   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the standard IDs.
    */
   configStandardIds?: ChangeCheckConfigRequestConfigStandardIds;
   /**
    * @remarks
    * The field configuration. Valid values:
    * 
-   * - **all**: adds all check items.
+   * - **all**: Add all check items.
    * 
    * @example
    * all
@@ -204,20 +215,25 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   configure?: string;
   /**
    * @remarks
-   * The periodic check schedule.
+   * The periodic check time.
    */
   cycleDays?: number[];
   /**
    * @remarks
-   * Specifies whether to perform only a dry run, without performing the actual request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.
+   * The list of days of the month when the policy cycle is set to monthly.
+   */
+  daysOfMonth?: number[];
+  /**
+   * @remarks
+   * Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically check newly added check items in the selected requirements. Valid values:
+   * Specifies whether to check new check items by default when new check items are added to the selected requirements. Valid values:
    * 
-   * - **true:** Enabled.
-   * - **false:** Disabled.
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * false
@@ -227,8 +243,8 @@ export class ChangeCheckConfigRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable automatic periodic checks. Valid values:
    * 
-   * - **true:** Enabled.
-   * - **false:** Disabled.
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -236,12 +252,12 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   enableAutoCheck?: boolean;
   /**
    * @remarks
-   * The end hour of the check time window, indicating the hour of the day. The start time and end time must fall within one of the following time ranges. Valid values: 6, 12, 18, and 24.
+   * The end time of the check time period, which indicates the hour of the day. The start time and end time can only be selected from the following time intervals. Valid values: 6, 12, 18, and 24.
    * 
-   * - **0~6**: If the start time is 0, the end time must be set to 6 on the same day.
-   * - **6~12**: If the start time is 6, the end time must be set to 12 on the same day.
-   * - **12~18**: If the start time is 12, the end time must be set to 18 on the same day.
-   * - **18~24**: If the start time is 18, the end time must be set to 24 on the same day.
+   * - **0 to 6**: If the start time is 0, the end time must be set to 6 on the same day.
+   * - **6 to 12**: If the start time is 6, the end time must be set to 12 on the same day.
+   * - **12 to 18**: If the start time is 12, the end time must be set to 18 on the same day.
+   * - **18 to 24**: If the start time is 18, the end time must be set to 24 on the same day.
    * 
    * @example
    * 6
@@ -249,10 +265,26 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
+   * The end time of policy execution.
+   * 
+   * @example
+   * 32399
+   */
+  endTimeSeconds?: number;
+  /**
+   * @remarks
+   * The frequency type. Valid values: DAILY, WEEKLY, MONTHLY, and 6HOURLY (every 6 hours).
+   * 
+   * @example
+   * DAILY
+   */
+  frequency?: string;
+  /**
+   * @remarks
    * The region of the Security Center instance. Valid values:
    * 
-   * - **cn-hangzhou:** China
-   * - **ap-southeast-1:** Singapore
+   * - **cn-hangzhou**: Center
+   * - **ap-southeast-1**: Singapore
    * 
    * @example
    * cn-hangzhou
@@ -260,14 +292,14 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of check items to remove from the policy.
-   * <notice> If the ConfigStandardIds or ConfigRequirementIds parameter is specified, this parameter does not take effect.
+   * The list of check items to be removed from the policy.
+   * <notice> If the ConfigStandardIds or ConfigRequirementIds parameter is configured, this parameter does not take effect. </notice>
    */
   removedCheck?: ChangeCheckConfigRequestRemovedCheck[];
   /**
    * @remarks
-   * The ID of the member account in the resource directory (Alibaba Cloud account).
-   * >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 1232428423234****
@@ -275,17 +307,17 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * This parameter is deprecated and does not need to be specified.
+   * This parameter is deprecated and can be ignored.
    */
   standardIds?: number[];
   /**
    * @remarks
-   * The start hour of the check time window, indicating the hour of the day. The start time and end time must fall within one of the following time ranges. Valid values: 0, 6, 12, and 18.
+   * The start time of the check time period, which indicates the hour of the day. The start time and end time can only be selected from the following time intervals. Valid values: 0, 6, 12, and 18.
    * 
-   * - **0~6**: If the start time is 0, the end time must be set to 6 on the same day.
-   * - **6~12**: If the start time is 6, the end time must be set to 12 on the same day.
-   * - **12~18**: If the start time is 12, the end time must be set to 18 on the same day.
-   * - **18~24**: If the start time is 18, the end time must be set to 24 on the same day.
+   * - **0 to 6**: If the start time is 0, the end time must be set to 6 on the same day.
+   * - **6 to 12**: If the start time is 6, the end time must be set to 12 on the same day.
+   * - **12 to 18**: If the start time is 12, the end time must be set to 18 on the same day.
+   * - **18 to 24**: If the start time is 18, the end time must be set to 24 on the same day.
    * 
    * @example
    * 0
@@ -293,7 +325,23 @@ export class ChangeCheckConfigRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Specifies whether to use the system-generated configuration. Valid values:
+   * The start time of policy execution.
+   * 
+   * @example
+   * 25200
+   */
+  startTimeSeconds?: number;
+  /**
+   * @remarks
+   * The policy name.
+   * 
+   * @example
+   * sas-demo-strategy
+   */
+  strategyName?: string;
+  /**
+   * @remarks
+   * Specifies whether to use the automatically generated system configuration. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -310,19 +358,25 @@ export class ChangeCheckConfigRequest extends $dara.Model {
     return {
       addedCheck: 'AddedCheck',
       clientToken: 'ClientToken',
+      configId: 'ConfigId',
       configRequirementIds: 'ConfigRequirementIds',
       configStandardIds: 'ConfigStandardIds',
       configure: 'Configure',
       cycleDays: 'CycleDays',
+      daysOfMonth: 'DaysOfMonth',
       dryRun: 'DryRun',
       enableAddCheck: 'EnableAddCheck',
       enableAutoCheck: 'EnableAutoCheck',
       endTime: 'EndTime',
+      endTimeSeconds: 'EndTimeSeconds',
+      frequency: 'Frequency',
       regionId: 'RegionId',
       removedCheck: 'RemovedCheck',
       resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       standardIds: 'StandardIds',
       startTime: 'StartTime',
+      startTimeSeconds: 'StartTimeSeconds',
+      strategyName: 'StrategyName',
       systemConfig: 'SystemConfig',
       vendors: 'Vendors',
     };
@@ -332,19 +386,25 @@ export class ChangeCheckConfigRequest extends $dara.Model {
     return {
       addedCheck: { 'type': 'array', 'itemType': ChangeCheckConfigRequestAddedCheck },
       clientToken: 'string',
+      configId: 'string',
       configRequirementIds: ChangeCheckConfigRequestConfigRequirementIds,
       configStandardIds: ChangeCheckConfigRequestConfigStandardIds,
       configure: 'string',
       cycleDays: { 'type': 'array', 'itemType': 'number' },
+      daysOfMonth: { 'type': 'array', 'itemType': 'number' },
       dryRun: 'boolean',
       enableAddCheck: 'boolean',
       enableAutoCheck: 'boolean',
       endTime: 'number',
+      endTimeSeconds: 'number',
+      frequency: 'string',
       regionId: 'string',
       removedCheck: { 'type': 'array', 'itemType': ChangeCheckConfigRequestRemovedCheck },
       resourceDirectoryAccountId: 'number',
       standardIds: { 'type': 'array', 'itemType': 'number' },
       startTime: 'number',
+      startTimeSeconds: 'number',
+      strategyName: 'string',
       systemConfig: 'boolean',
       vendors: { 'type': 'array', 'itemType': 'string' },
     };
@@ -362,6 +422,9 @@ export class ChangeCheckConfigRequest extends $dara.Model {
     }
     if(Array.isArray(this.cycleDays)) {
       $dara.Model.validateArray(this.cycleDays);
+    }
+    if(Array.isArray(this.daysOfMonth)) {
+      $dara.Model.validateArray(this.daysOfMonth);
     }
     if(Array.isArray(this.removedCheck)) {
       $dara.Model.validateArray(this.removedCheck);

@@ -150,6 +150,7 @@ export class SubmitOperationTaskRequest extends $dara.Model {
    * The temporary parameters required for the remediation task.
    */
   repairTempParam?: SubmitOperationTaskRequestRepairTempParam[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The task type for the submitted task. Valid values:
@@ -169,6 +170,7 @@ export class SubmitOperationTaskRequest extends $dara.Model {
       operationTaskInstances: 'OperationTaskInstances',
       relationKey: 'RelationKey',
       repairTempParam: 'RepairTempParam',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -180,6 +182,7 @@ export class SubmitOperationTaskRequest extends $dara.Model {
       operationTaskInstances: { 'type': 'array', 'itemType': SubmitOperationTaskRequestOperationTaskInstances },
       relationKey: 'string',
       repairTempParam: { 'type': 'array', 'itemType': SubmitOperationTaskRequestRepairTempParam },
+      resourceDirectoryAccountId: 'number',
       type: 'string',
     };
   }

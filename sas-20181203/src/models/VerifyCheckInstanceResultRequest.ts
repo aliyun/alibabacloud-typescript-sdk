@@ -28,18 +28,22 @@ export class VerifyCheckInstanceResultRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run of the request. Valid values: true: checks the request without performing the actual operation. false: performs the actual operation after the request passes the check. Default value: false.
+   * Specifies whether to perform a dry run. Valid values:
+   * 
+   * - true: Performs a dry run without executing the actual operation.
+   * - false: Executes the actual operation.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The list of instance IDs of the affected assets for the check item.
+   * The list of instance IDs of the assets affected by the check item.
    * Note: This parameter is actually required. If it is not provided, the API returns a 400 error (Code: -101).
    */
   instanceIds?: string[];
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The task source. Valid values:
+   * The source of the task. Valid values:
    * 
    * - **YAO_CHI**: ApsaraDB console.
    * 
@@ -54,6 +58,7 @@ export class VerifyCheckInstanceResultRequest extends $dara.Model {
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
       instanceIds: 'InstanceIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskSource: 'TaskSource',
     };
   }
@@ -65,6 +70,7 @@ export class VerifyCheckInstanceResultRequest extends $dara.Model {
       clientToken: 'string',
       dryRun: 'boolean',
       instanceIds: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       taskSource: 'string',
     };
   }

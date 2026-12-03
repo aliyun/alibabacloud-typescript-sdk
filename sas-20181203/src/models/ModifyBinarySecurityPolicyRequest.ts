@@ -10,7 +10,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"Namespaces\\":[\\"default\\"],\\"ClusterId\\":\\"c9f5b93a8da8f4341b77***********\\"},{\\"Namespaces\\":[\\"default\\"],\\"ClusterId\\":\\"cc12429dbb8f644f690b0***********\\"}]
+   * [{\"Namespaces\":[\"default\"],\"ClusterId\":\"c9f5b93a8da8f4341b77***********\"},{\"Namespaces\":[\"default\"],\"ClusterId\":\"cc12429dbb8f644f690b0***********\"}]
    */
   clusters?: string;
   /**
@@ -30,7 +30,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"PolicyMode\\":\\"requireAttestor\\",\\"RequiredAttestors\\":[\\"test-xcs-04-11-****\\"]}
+   * {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-****\"]}
    */
   policy?: string;
   /**

@@ -5,36 +5,36 @@ import * as $dara from '@darabonba/typescript';
 export class ListKspmInstancesRequestCloudAssetTypes extends $dara.Model {
   /**
    * @remarks
-   * The subtype of the asset. The value is in the format of asset type - subtype. Valid values:
+   * The subtype of the product. The asset type and subtype. Valid values:
    * 
    * - **0**: Workload
-   *     *  **0**: Pod
-   *     *  **1**: DaemonSet
-   *     *  **2**: StatefulSet
+   *     * **0**: Pod
+   *     * **1**: DaemonSet
+   *     * **2**: StatefulSet
    * - **1**: Service
-   *     *  **0**: Service
+   *     * **0**: Service
    * - **2**: Namespace
-   *     *  **0**: Namespace
+   *     * **0**: Namespace
    * - **3**: Authorization
-   *     *  **0**: Role
-   *     *  **1**: ClusterRole
-   *     *  **2**: ClusterRoleBinding
-   *     *  **3**: RoleBinding
-   *     *  **4**: ServiceAccount
+   *     * **0**: Role
+   *     * **1**: ClusterRole
+   *     * **2**: ClusterRoleBinding
+   *     * **3**: RoleBinding
+   *     * **4**: ServiceAccount
    * - **4**: Storage
-   *     *  **0**: PersistentVolume
-   *     *  **1**: PersistentVolumeClaim
-   *     *  **2**: StorageClass
+   *     * **0**: PersistentVolume
+   *     * **1**: PersistentVolumeClaim
+   *     * **2**: StorageClass
    * - **5**: Container
-   *     *  **0**: Image
+   *     * **0**: Image
    * - **6**: Network
-   *     *  **0**: Route
-   *     *  **0**: Ingress
+   *     * **0**: Route
+   *     * **0**: Ingress
    * - **7**: Configuration
-   *     *  **0**: ConfigMap
+   *     * **0**: ConfigMap
    * - **8**: Policies
-   *     *  **0**: LimitRanges
-   *     *  **1**: ResourceQuota.
+   *     * **0**: LimitRanges
+   *     * **1**: ResourceQuota
    * 
    * @example
    * 0
@@ -52,7 +52,7 @@ export class ListKspmInstancesRequestCloudAssetTypes extends $dara.Model {
    * - **5**: Container
    * - **6**: Network
    * - **7**: Configuration
-   * - **8**: Policies.
+   * - **8**: Policies
    * 
    * @example
    * 0
@@ -60,7 +60,7 @@ export class ListKspmInstancesRequestCloudAssetTypes extends $dara.Model {
   assetType?: number;
   /**
    * @remarks
-   * The asset vendor. This parameter is fixed to **200**.
+   * The vendor of the asset. Set the value to **200**.
    * 
    * @example
    * 200
@@ -99,14 +99,14 @@ export class ListKspmInstancesRequest extends $dara.Model {
   cloudAssetTypes?: ListKspmInstancesRequestCloudAssetTypes[];
   /**
    * @remarks
-   * The search conditions for assets. This parameter is in JSON format. Pay attention to letter case when you specify this parameter. The following fields are included:
+   * Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
    * 
-   * - **name**: the search item.
-   * - **value**: the value of the search item.
+   * - **name**: the search field.
+   * - **value**: the value of the search field.
    * - **logicalExp**: the logical relationship between multiple conditions. Valid values:
-   *     - **OR**: The conditions are in an OR relationship.
-   *     - **AND**: The conditions are in an AND relationship.
-   * > You can search by region, instance name, instance ID, alert status, risk status, or tag.
+   *     - **OR**: The conditions have an **OR** logical relationship.
+   *     - **AND**: The conditions have an **AND** logical relationship.
+   * > You can search by region, instance name, instance ID, alert status, risk status, and tags.
    * 
    * @example
    * [{"name":"vulStatus","value":"YES","logicalExp":"AND"}]
@@ -114,7 +114,7 @@ export class ListKspmInstancesRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * The page number of the page to return in the query results. Default value: 1, which indicates that the results are returned starting from page 1.
+   * The page number of the page to return. Default value: 1.
    * 
    * @example
    * 1
@@ -122,10 +122,10 @@ export class ListKspmInstancesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The logical relationship between multiple search conditions. Valid values:
+   * Specifies the logical relationship between multiple search conditions. Valid values:
    * 
-   * - **OR**: The search conditions are in an OR relationship.
-   * - **AND**: The search conditions are in an AND relationship.
+   * - **OR**: The search conditions have an **OR** logical relationship.
+   * - **AND**: The search conditions have an **AND** logical relationship.
    * 
    * @example
    * OR
@@ -133,7 +133,7 @@ export class ListKspmInstancesRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: 20.
+   * The maximum number of entries to return on each page in a paged query. Default value: 20.
    * 
    * @example
    * 20

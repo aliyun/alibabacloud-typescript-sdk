@@ -32,7 +32,7 @@ export class ModifyImageFixCycleConfigRequest extends $dara.Model {
    * - **target**: The content of the image. The value is in the format of Namespace/Image repository.
    * 
    * @example
-   * {\\"type\\":\\"repo\\",\\"target\\":[\\"cdp-uat/zentao\\",\\"qa-dac/yyuan9\\",\\"cafdms-qa/xxl-job-admin\\"]}
+   * {\"type\":\"repo\",\"target\":[\"cdp-uat/zentao\",\"qa-dac/yyuan9\",\"cafdms-qa/xxl-job-admin\"]}
    */
   imageFixTarget?: string;
   /**

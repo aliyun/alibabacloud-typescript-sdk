@@ -7,8 +7,8 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
    * @remarks
    * The switch status. Valid values:
    * 
-   * - **on**: Enable
-   * - **off**: Disable
+   * - **on**: Enabled
+   * - **off**: Disabled
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,7 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -29,18 +29,19 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether asset configuration is required. Default value: **false**. Valid values:
-   * - **true**: Required
-   * - **false**: Not required
-   * > This value takes effect only when **config** is set to **on**.
+   * Specifies whether to configure assets. Default value: **false**. Valid values:
+   * - **true**: Yes
+   * - **false**: No
+   * > This value is valid only when **config** is set to **on**.
    * 
    * @example
    * true
    */
   noTargetAsOn?: boolean;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 222.178.XX.XX
@@ -52,9 +53,9 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
    * 
    * - **auto_breaking**: Anti-virus
    * - **ransomware_breaking**: Anti-ransomware (bait capture)
-   * - **webshell_cloud_breaking**: Website backdoor connection defense
+   * - **webshell_cloud_breaking**: Web shell connection defense
    * - **alinet**: Malicious network behavior defense
-   * - **k8s_log_analysis**: Container K8s threat detection
+   * - **k8s_log_analysis**: Container Kubernetes threat detection
    * - **alisecguard**: Client self-protection defense mode
    * 
    * This parameter is required.
@@ -68,6 +69,7 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
       config: 'Config',
       lang: 'Lang',
       noTargetAsOn: 'NoTargetAsOn',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -78,6 +80,7 @@ export class OperateSuspiciousOverallConfigRequest extends $dara.Model {
       config: 'string',
       lang: 'string',
       noTargetAsOn: 'boolean',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       type: 'string',
     };

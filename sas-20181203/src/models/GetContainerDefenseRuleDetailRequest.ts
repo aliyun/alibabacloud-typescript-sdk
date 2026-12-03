@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetContainerDefenseRuleDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English

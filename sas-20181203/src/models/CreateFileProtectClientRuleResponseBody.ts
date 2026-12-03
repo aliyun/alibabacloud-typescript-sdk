@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFileProtectClientRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The policy ID.
+   * The ID of the rule.
    * 
    * @example
    * 1

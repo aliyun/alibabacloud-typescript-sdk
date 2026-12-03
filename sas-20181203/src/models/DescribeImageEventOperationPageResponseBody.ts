@@ -11,7 +11,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
    * - **value**: the matching value.
    * 
    * @example
-   * [{\\"condition\\": \\"MD5\\", \\"type\\": \\"equals\\", \\"value\\": \\"0083a31cc0083a31ccf7c10367a6e783e\\"}]
+   * [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
    */
   conditions?: string;
   /**
@@ -52,7 +52,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
    * The remarks.
    * 
    * @example
-   * xxx
+   * 已检查该告警。
    */
   note?: string;
   /**
@@ -71,7 +71,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
    * - **value**: the scope value.
    * 
    * @example
-   * {\\"type\\": \\"repo\\", \\"value\\": \\"test-aaa/shenzhen-repo-01\\"}
+   * {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
    */
   scenarios?: string;
   /**

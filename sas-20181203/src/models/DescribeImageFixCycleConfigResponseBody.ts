@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The scheduled fix cycle. Unit: days.
+   * The scheduled repair cycle. Unit: days.
    * 
    * @example
    * 7
@@ -13,8 +13,7 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
   imageFixCycle?: number;
   /**
    * @remarks
-   * The scheduled image fix switch. Valid values:
-   * 
+   * The switch for scheduled image repair. Valid values:
    * - **on**: Enabled.
    * - **off**: Disabled.
    * 
@@ -24,13 +23,13 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
   imageFixSwitch?: string;
   /**
    * @remarks
-   * The scope of the scheduled image fix. This parameter is in JSON format and contains the following fields:
+   * The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:
    * 
-   * - **type**: The target type. The value is fixed as repo.
-   * - **target**: The target content. Format: namespace/image repository.
+   * - **type**: The target type, which is fixed to repo.
+   * - **target**: The target content, in the format of namespace/image repository.
    * 
    * @example
-   * {\\"type\\":\\"repo\\",\\"target\\":[\\"qa-dac/yyuan9\\",\\"cdp-uat/zentao\\",\\"cafdms-qa/xxl-job-admin\\",\\"cafdms-qa/utils/jdk\\",\\"cafmfbi/ui\\",\\"cdp-uat/tradingdesk-webapp\\"]}
+   * {\"type\":\"repo\",\"target\":[\"qa-dac/yyuan9\",\"cdp-uat/zentao\",\"cafdms-qa/xxl-job-admin\",\"cafdms-qa/utils/jdk\",\"cafmfbi/ui\",\"cdp-uat/tradingdesk-webapp\"]}
    */
   imageFixTarget?: string;
   /**
@@ -71,12 +70,12 @@ export class DescribeImageFixCycleConfigResponseBodyData extends $dara.Model {
 export class DescribeImageFixCycleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: DescribeImageFixCycleConfigResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * D65AADFC-1D20-5A6A-8F6A-9FA53C0D****

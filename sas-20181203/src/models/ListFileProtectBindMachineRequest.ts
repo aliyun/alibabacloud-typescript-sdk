@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFileProtectBindMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page for a paged query.
+   * The number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListFileProtectBindMachineRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries to return on each page during paging in a paged query.
    * 
    * @example
    * 10

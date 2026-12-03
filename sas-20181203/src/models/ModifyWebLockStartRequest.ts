@@ -99,7 +99,7 @@ export class ModifyWebLockStartRequest extends $dara.Model {
    * The local backup path used to securely back up the protection directories.  
    * The format of the protection directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. The following directory formats are provided for reference:
    *  - Linux server: /usr/local/aegis/bak
-   *  - Windows server: C:\\Program Files (x86)\\Alibaba\\Aegis\\bak
+   *  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
    * 
    * This parameter is required.
    * 

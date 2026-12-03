@@ -44,8 +44,8 @@ export class DescribeUniRecoverableListResponseBodyRecoverableInfoList extends $
    * @example
    * {
    *       "files": {
-   *             "qtc": "F:\\\\database\\\\qtc.mdf",
-   *             "qtc_log": "F:\\\\database\\\\qtc_0.ldf"
+   *             "qtc": "F:\\database\\qtc.mdf",
+   *             "qtc_log": "F:\\database\\qtc_0.ldf"
    *       },
    *       "name": "qtc"
    * }

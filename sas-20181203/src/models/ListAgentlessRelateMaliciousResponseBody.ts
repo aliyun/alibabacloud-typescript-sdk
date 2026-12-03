@@ -97,7 +97,7 @@ export class ListAgentlessRelateMaliciousResponseBodyList extends $dara.Model {
    * The highlighted text, in JSON string format.
    * 
    * @example
-   * {\\"highlight\\":{\\"ruleVersion\\":\\"20230223\\",\\"ruleId\\":600139,\\"events\\":[[207,284]]}}
+   * {\"highlight\":{\"ruleVersion\":\"20230223\",\"ruleId\":600139,\"events\":[[207,284]]}}
    */
   highLight?: string;
   /**
