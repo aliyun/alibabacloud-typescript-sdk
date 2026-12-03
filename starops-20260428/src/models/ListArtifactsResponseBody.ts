@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListArtifactsResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the item is a directory. A value of `true` indicates a directory and `false` indicates a file.
+   * Specifies whether the artifact is a directory.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class ListArtifactsResponseBodyArtifacts extends $dara.Model {
   isDirectory?: boolean;
   /**
    * @remarks
-   * The time the artifact was last modified, in UTC.
+   * The last modified time.
    * 
    * @example
    * 2026-04-30T16:03:54Z
@@ -21,7 +21,7 @@ export class ListArtifactsResponseBodyArtifacts extends $dara.Model {
   lastModified?: string;
   /**
    * @remarks
-   * The path of the artifact.
+   * The path.
    * 
    * @example
    * missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md
@@ -29,7 +29,7 @@ export class ListArtifactsResponseBodyArtifacts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The size of the artifact in bytes.
+   * The size.
    * 
    * @example
    * 21950
@@ -73,7 +73,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   artifacts?: ListArtifactsResponseBodyArtifacts[];
   /**
    * @remarks
-   * The maximum number of results returned on the current page.
+   * The maximum number of results to return.
    * 
    * @example
    * 10
@@ -81,10 +81,10 @@ export class ListArtifactsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of results. This parameter is returned only if more results are available. To retrieve the next page, use this token in the `nextToken` query parameter of your next request.
+   * The pagination token for the next page. An empty string indicates that no more results are available. To query the next page, pass this value as is in the request for the same directory.
    * 
    * @example
-   * xxx
+   * agents/1234567890123456/test/home/starops/missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md
    */
   nextToken?: string;
   /**

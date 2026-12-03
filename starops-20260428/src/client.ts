@@ -460,6 +460,140 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an environment agent.
+   * 
+   * @remarks
+   * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+   * 
+   * @param request - CreateSatelliteRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSatelliteResponse
+   */
+  async createSatelliteWithOptions(name: string, request: $_model.CreateSatelliteRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSatelliteResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.satelliteName)) {
+      body["satelliteName"] = request.satelliteName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSatellite",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSatelliteResponse>(await this.callApi(params, req, runtime), new $_model.CreateSatelliteResponse({}));
+  }
+
+  /**
+   * Creates an environment agent.
+   * 
+   * @remarks
+   * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+   * 
+   * @param request - CreateSatelliteRequest
+   * @returns CreateSatelliteResponse
+   */
+  async createSatellite(name: string, request: $_model.CreateSatelliteRequest): Promise<$_model.CreateSatelliteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSatelliteWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * Creates an environment agent extension.
+   * 
+   * @remarks
+   * Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+   * 
+   * @param request - CreateSatelliteExtensionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSatelliteExtensionResponse
+   */
+  async createSatelliteExtensionWithOptions(name: string, satelliteId: string, request: $_model.CreateSatelliteExtensionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSatelliteExtensionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.defaultToolMode)) {
+      body["defaultToolMode"] = request.defaultToolMode;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enabled)) {
+      body["enabled"] = request.enabled;
+    }
+
+    if (!$dara.isNull(request.extensionName)) {
+      body["extensionName"] = request.extensionName;
+    }
+
+    if (!$dara.isNull(request.mcp)) {
+      body["mcp"] = request.mcp;
+    }
+
+    if (!$dara.isNull(request.toolPolicies)) {
+      body["toolPolicies"] = request.toolPolicies;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      body["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSatelliteExtension",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extensions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSatelliteExtensionResponse>(await this.callApi(params, req, runtime), new $_model.CreateSatelliteExtensionResponse({}));
+  }
+
+  /**
+   * Creates an environment agent extension.
+   * 
+   * @remarks
+   * Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+   * 
+   * @param request - CreateSatelliteExtensionRequest
+   * @returns CreateSatelliteExtensionResponse
+   */
+  async createSatelliteExtension(name: string, satelliteId: string, request: $_model.CreateSatelliteExtensionRequest): Promise<$_model.CreateSatelliteExtensionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSatelliteExtensionWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
    * Creates a thread.
    * 
    * @remarks
@@ -736,6 +870,96 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes an environment agent.
+   * 
+   * @remarks
+   * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+   * 
+   * @param request - DeleteSatelliteRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSatelliteResponse
+   */
+  async deleteSatelliteWithOptions(name: string, satelliteId: string, request: $_model.DeleteSatelliteRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSatelliteResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSatellite",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSatelliteResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSatelliteResponse({}));
+  }
+
+  /**
+   * Deletes an environment agent.
+   * 
+   * @remarks
+   * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+   * 
+   * @param request - DeleteSatelliteRequest
+   * @returns DeleteSatelliteResponse
+   */
+  async deleteSatellite(name: string, satelliteId: string, request: $_model.DeleteSatelliteRequest): Promise<$_model.DeleteSatelliteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
+   * Deletes an environment agent extension.
+   * 
+   * @remarks
+   * Deletes the extension configuration and tool policies under a specified environment agent.
+   * 
+   * @param request - DeleteSatelliteExtensionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSatelliteExtensionResponse
+   */
+  async deleteSatelliteExtensionWithOptions(name: string, satelliteId: string, extensionName: string, request: $_model.DeleteSatelliteExtensionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSatelliteExtensionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSatelliteExtension",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extension/${$dara.URL.percentEncode(extensionName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSatelliteExtensionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSatelliteExtensionResponse({}));
+  }
+
+  /**
+   * Deletes an environment agent extension.
+   * 
+   * @remarks
+   * Deletes the extension configuration and tool policies under a specified environment agent.
+   * 
+   * @param request - DeleteSatelliteExtensionRequest
+   * @returns DeleteSatelliteExtensionResponse
+   */
+  async deleteSatelliteExtension(name: string, satelliteId: string, extensionName: string, request: $_model.DeleteSatelliteExtensionRequest): Promise<$_model.DeleteSatelliteExtensionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+  }
+
+  /**
    * This operation deletes a thread.
    * 
    * @remarks
@@ -833,6 +1057,61 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.fetchRemoteMcpToolsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+   * 
+   * @remarks
+   * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+   * 
+   * @param request - FetchSatelliteExtensionToolsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns FetchSatelliteExtensionToolsResponse
+   */
+  async fetchSatelliteExtensionToolsWithOptions(name: string, satelliteId: string, request: $_model.FetchSatelliteExtensionToolsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.FetchSatelliteExtensionToolsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mcp)) {
+      body["mcp"] = request.mcp;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      body["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "FetchSatelliteExtensionTools",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extensionTools`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.FetchSatelliteExtensionToolsResponse>(await this.callApi(params, req, runtime), new $_model.FetchSatelliteExtensionToolsResponse({}));
+  }
+
+  /**
+   * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+   * 
+   * @remarks
+   * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+   * 
+   * @param request - FetchSatelliteExtensionToolsRequest
+   * @returns FetchSatelliteExtensionToolsResponse
+   */
+  async fetchSatelliteExtensionTools(name: string, satelliteId: string, request: $_model.FetchSatelliteExtensionToolsRequest): Promise<$_model.FetchSatelliteExtensionToolsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.fetchSatelliteExtensionToolsWithOptions(name, satelliteId, request, headers, runtime);
   }
 
   /**
@@ -1194,6 +1473,96 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified environment agent.
+   * 
+   * @remarks
+   * Queries the configuration information and binding token of an environment agent under a specified digital worker.
+   * 
+   * @param request - GetSatelliteRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSatelliteResponse
+   */
+  async getSatelliteWithOptions(name: string, satelliteId: string, request: $_model.GetSatelliteRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSatelliteResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSatellite",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSatelliteResponse>(await this.callApi(params, req, runtime), new $_model.GetSatelliteResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified environment agent.
+   * 
+   * @remarks
+   * Queries the configuration information and binding token of an environment agent under a specified digital worker.
+   * 
+   * @param request - GetSatelliteRequest
+   * @returns GetSatelliteResponse
+   */
+  async getSatellite(name: string, satelliteId: string, request: $_model.GetSatelliteRequest): Promise<$_model.GetSatelliteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the details of a Satellite extension.
+   * 
+   * @remarks
+   * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+   * 
+   * @param request - GetSatelliteExtensionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSatelliteExtensionResponse
+   */
+  async getSatelliteExtensionWithOptions(name: string, satelliteId: string, extensionName: string, request: $_model.GetSatelliteExtensionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSatelliteExtensionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSatelliteExtension",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extension/${$dara.URL.percentEncode(extensionName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSatelliteExtensionResponse>(await this.callApi(params, req, runtime), new $_model.GetSatelliteExtensionResponse({}));
+  }
+
+  /**
+   * Retrieves the details of a Satellite extension.
+   * 
+   * @remarks
+   * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+   * 
+   * @param request - GetSatelliteExtensionRequest
+   * @returns GetSatelliteExtensionResponse
+   */
+  async getSatelliteExtension(name: string, satelliteId: string, extensionName: string, request: $_model.GetSatelliteExtensionRequest): Promise<$_model.GetSatelliteExtensionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+  }
+
+  /**
    * Retrieves a session.
    * 
    * @remarks
@@ -1294,10 +1663,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists artifacts.
+   * Lists the artifacts.
    * 
    * @remarks
-   * Lists the artifacts for a specified digital employee.
+   * Lists the artifacts.
    * 
    * @param request - ListArtifactsRequest
    * @param headers - map
@@ -1338,10 +1707,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists artifacts.
+   * Lists the artifacts.
    * 
    * @remarks
-   * Lists the artifacts for a specified digital employee.
+   * Lists the artifacts.
    * 
    * @param request - ListArtifactsRequest
    * @returns ListArtifactsResponse
@@ -1597,6 +1966,161 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists all extensions under the environment agent.
+   * 
+   * @remarks
+   * Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+   * 
+   * @param request - ListSatelliteExtensionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSatelliteExtensionsResponse
+   */
+  async listSatelliteExtensionsWithOptions(name: string, satelliteId: string, request: $_model.ListSatelliteExtensionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSatelliteExtensionsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSatelliteExtensions",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extensions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSatelliteExtensionsResponse>(await this.callApi(params, req, runtime), new $_model.ListSatelliteExtensionsResponse({}));
+  }
+
+  /**
+   * Lists all extensions under the environment agent.
+   * 
+   * @remarks
+   * Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+   * 
+   * @param request - ListSatelliteExtensionsRequest
+   * @returns ListSatelliteExtensionsResponse
+   */
+  async listSatelliteExtensions(name: string, satelliteId: string, request: $_model.ListSatelliteExtensionsRequest): Promise<$_model.ListSatelliteExtensionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSatelliteExtensionsWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
+   * Lists the machines bound to an environment agent.
+   * 
+   * @remarks
+   * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+   * 
+   * @param request - ListSatelliteMachinesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSatelliteMachinesResponse
+   */
+  async listSatelliteMachinesWithOptions(name: string, satelliteId: string, request: $_model.ListSatelliteMachinesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSatelliteMachinesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSatelliteMachines",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/machines`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSatelliteMachinesResponse>(await this.callApi(params, req, runtime), new $_model.ListSatelliteMachinesResponse({}));
+  }
+
+  /**
+   * Lists the machines bound to an environment agent.
+   * 
+   * @remarks
+   * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+   * 
+   * @param request - ListSatelliteMachinesRequest
+   * @returns ListSatelliteMachinesResponse
+   */
+  async listSatelliteMachines(name: string, satelliteId: string, request: $_model.ListSatelliteMachinesRequest): Promise<$_model.ListSatelliteMachinesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSatelliteMachinesWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
+   * Lists the environment agents of a digital worker.
+   * 
+   * @remarks
+   * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+   * 
+   * @param request - ListSatellitesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSatellitesResponse
+   */
+  async listSatellitesWithOptions(name: string, request: $_model.ListSatellitesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSatellitesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSatellites",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSatellitesResponse>(await this.callApi(params, req, runtime), new $_model.ListSatellitesResponse({}));
+  }
+
+  /**
+   * Lists the environment agents of a digital worker.
+   * 
+   * @remarks
+   * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+   * 
+   * @param request - ListSatellitesRequest
+   * @returns ListSatellitesResponse
+   */
+  async listSatellites(name: string, request: $_model.ListSatellitesRequest): Promise<$_model.ListSatellitesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSatellitesWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Lists sessions.
    * 
    * @remarks
@@ -1671,6 +2195,96 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listThreadsWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * Triggers a recheck of the environment agent extension.
+   * 
+   * @remarks
+   * Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+   * 
+   * @param request - RecheckSatelliteExtensionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RecheckSatelliteExtensionResponse
+   */
+  async recheckSatelliteExtensionWithOptions(name: string, satelliteId: string, extensionName: string, request: $_model.RecheckSatelliteExtensionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RecheckSatelliteExtensionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RecheckSatelliteExtension",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extension/${$dara.URL.percentEncode(extensionName)}/recheck`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RecheckSatelliteExtensionResponse>(await this.callApi(params, req, runtime), new $_model.RecheckSatelliteExtensionResponse({}));
+  }
+
+  /**
+   * Triggers a recheck of the environment agent extension.
+   * 
+   * @remarks
+   * Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+   * 
+   * @param request - RecheckSatelliteExtensionRequest
+   * @returns RecheckSatelliteExtensionResponse
+   */
+  async recheckSatelliteExtension(name: string, satelliteId: string, extensionName: string, request: $_model.RecheckSatelliteExtensionRequest): Promise<$_model.RecheckSatelliteExtensionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.recheckSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+  }
+
+  /**
+   * Dissociates a machine from an environment proxy.
+   * 
+   * @remarks
+   * Dissociates the specified machine from the environment proxy.
+   * 
+   * @param request - UnbindSatelliteMachineRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UnbindSatelliteMachineResponse
+   */
+  async unbindSatelliteMachineWithOptions(name: string, satelliteId: string, machineId: string, request: $_model.UnbindSatelliteMachineRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UnbindSatelliteMachineResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UnbindSatelliteMachine",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/machine/${$dara.URL.percentEncode(machineId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UnbindSatelliteMachineResponse>(await this.callApi(params, req, runtime), new $_model.UnbindSatelliteMachineResponse({}));
+  }
+
+  /**
+   * Dissociates a machine from an environment proxy.
+   * 
+   * @remarks
+   * Dissociates the specified machine from the environment proxy.
+   * 
+   * @param request - UnbindSatelliteMachineRequest
+   * @returns UnbindSatelliteMachineResponse
+   */
+  async unbindSatelliteMachine(name: string, satelliteId: string, machineId: string, request: $_model.UnbindSatelliteMachineRequest): Promise<$_model.UnbindSatelliteMachineResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.unbindSatelliteMachineWithOptions(name, satelliteId, machineId, request, headers, runtime);
   }
 
   /**
@@ -1933,6 +2547,140 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateMcpServiceWithOptions(name, mcpServiceName, request, headers, runtime);
+  }
+
+  /**
+   * Updates the name and description of an environment agent.
+   * 
+   * @remarks
+   * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+   * 
+   * @param request - UpdateSatelliteRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSatelliteResponse
+   */
+  async updateSatelliteWithOptions(name: string, satelliteId: string, request: $_model.UpdateSatelliteRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSatelliteResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.satelliteName)) {
+      body["satelliteName"] = request.satelliteName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSatellite",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSatelliteResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSatelliteResponse({}));
+  }
+
+  /**
+   * Updates the name and description of an environment agent.
+   * 
+   * @remarks
+   * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+   * 
+   * @param request - UpdateSatelliteRequest
+   * @returns UpdateSatelliteResponse
+   */
+  async updateSatellite(name: string, satelliteId: string, request: $_model.UpdateSatelliteRequest): Promise<$_model.UpdateSatelliteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+  }
+
+  /**
+   * Fully updates the configuration of an environment agent extension.
+   * 
+   * @remarks
+   * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+   * 
+   * @param request - UpdateSatelliteExtensionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSatelliteExtensionResponse
+   */
+  async updateSatelliteExtensionWithOptions(name: string, satelliteId: string, extensionName: string, request: $_model.UpdateSatelliteExtensionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSatelliteExtensionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.defaultToolMode)) {
+      body["defaultToolMode"] = request.defaultToolMode;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enabled)) {
+      body["enabled"] = request.enabled;
+    }
+
+    if (!$dara.isNull(request.extensionName)) {
+      body["extensionName"] = request.extensionName;
+    }
+
+    if (!$dara.isNull(request.mcp)) {
+      body["mcp"] = request.mcp;
+    }
+
+    if (!$dara.isNull(request.toolPolicies)) {
+      body["toolPolicies"] = request.toolPolicies;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      body["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSatelliteExtension",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/satellites/${$dara.URL.percentEncode(satelliteId)}/extension/${$dara.URL.percentEncode(extensionName)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSatelliteExtensionResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSatelliteExtensionResponse({}));
+  }
+
+  /**
+   * Fully updates the configuration of an environment agent extension.
+   * 
+   * @remarks
+   * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+   * 
+   * @param request - UpdateSatelliteExtensionRequest
+   * @returns UpdateSatelliteExtensionResponse
+   */
+  async updateSatelliteExtension(name: string, satelliteId: string, extensionName: string, request: $_model.UpdateSatelliteExtensionRequest): Promise<$_model.UpdateSatelliteExtensionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
   }
 
   /**

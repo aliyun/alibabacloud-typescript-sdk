@@ -20,7 +20,7 @@ export class GetDigitalEmployeeEntityDataRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * .entity with(type=\\"deployment\\", domain=\\"k8s\\") | limit 100
+   * .entity with(type=\"deployment\", domain=\"k8s\") | limit 100
    */
   query?: string;
   /**

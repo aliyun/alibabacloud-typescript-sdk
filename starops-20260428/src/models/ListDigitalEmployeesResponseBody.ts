@@ -14,7 +14,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledgesBailian e
   attributes?: string;
   /**
    * @remarks
-   * The Model Studio index ID.
+   * The ID of the Model Studio index.
    * 
    * @example
    * index-xxxx
@@ -30,7 +30,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledgesBailian e
   region?: string;
   /**
    * @remarks
-   * The Model Studio workspace ID.
+   * The ID of the Model Studio workspace.
    * 
    * @example
    * llm-xxxx
@@ -122,7 +122,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Mode
   channel?: string;
   /**
    * @remarks
-   * The creation time in RFC 3339 format. The time zone is UTC.
+   * The creation time, in RFC 3339 format. The time zone is UTC.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -177,7 +177,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-ae******ey
@@ -193,7 +193,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Mode
   roleArn?: string;
   /**
    * @remarks
-   * The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
+   * The status of the digital employee.
    * 
    * @example
    * 0
@@ -206,7 +206,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Mode
   tags?: Tag[];
   /**
    * @remarks
-   * The update time in RFC 3339 format. The time zone is UTC.
+   * The update time, in RFC 3339 format. The time zone is UTC.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -278,7 +278,7 @@ export class ListDigitalEmployeesResponseBody extends $dara.Model {
   digitalEmployees?: ListDigitalEmployeesResponseBodyDigitalEmployees[];
   /**
    * @remarks
-   * The maximum number of results returned.
+   * The maximum number of returned results.
    * 
    * @example
    * 10
@@ -289,7 +289,7 @@ export class ListDigitalEmployeesResponseBody extends $dara.Model {
    * The token for the next query.
    * 
    * @example
-   * xxxxx
+   * OPqV5N0bjgAu****
    */
   nextToken?: string;
   /**

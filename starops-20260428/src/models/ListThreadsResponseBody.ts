@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListThreadsResponseBodyThreadsVariables extends $dara.Model {
   /**
    * @remarks
-   * SLS project。
+   * The SLS project.
    * 
    * @example
    * project
@@ -50,7 +50,7 @@ export class ListThreadsResponseBodyThreads extends $dara.Model {
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * The creation time in RFC 3339 format, including the time zone offset.
+   * The creation time. The time follows the RFC 3339 standard and includes the time zone offset.
    * 
    * @example
    * 2025-12-19T15:19:55.040403272+08:00
@@ -74,7 +74,7 @@ export class ListThreadsResponseBodyThreads extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The session ID.
+   * The thread ID.
    * 
    * @example
    * thread-123123
@@ -90,7 +90,7 @@ export class ListThreadsResponseBodyThreads extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The update time in RFC 3339 format, including the time zone offset.
+   * The update time. The time follows the RFC 3339 standard and includes the time zone offset.
    * 
    * @example
    * 2025-12-19T15:19:55.040403272+08:00
@@ -98,7 +98,7 @@ export class ListThreadsResponseBodyThreads extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The session properties.
+   * The session variables.
    */
   variables?: ListThreadsResponseBodyThreadsVariables;
   /**
@@ -166,12 +166,12 @@ export class ListThreadsResponseBody extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxxx
+   * OPqV5N0bjgAuAaDs5yTUQ9XcQ0YC8o1Nj6An4XifSiTaGL2vv-GzKgQ74QQilG_q
    */
   nextToken?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * CD8BA7D6-995D-578D-9941-xxxx
@@ -179,7 +179,7 @@ export class ListThreadsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The session ID.
+   * The thread ID.
    * 
    * @example
    * thread-123123
@@ -192,7 +192,7 @@ export class ListThreadsResponseBody extends $dara.Model {
   threads?: ListThreadsResponseBodyThreads[];
   /**
    * @remarks
-   * The total number of sessions.
+   * The total number of entries.
    * 
    * @example
    * 1

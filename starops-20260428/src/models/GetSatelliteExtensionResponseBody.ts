@@ -1,0 +1,659 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class GetSatelliteExtensionResponseBodyExtensionMcpAuth extends $dara.Model {
+  /**
+   * @remarks
+   * The authentication information. The saved credentials are returned as-is.
+   * 
+   * @example
+   * {"token":"example-token"}
+   */
+  keyInfo?: { [key: string]: string };
+  /**
+   * @remarks
+   * The authentication method. Valid values: bearer and basic.
+   * 
+   * @example
+   * bearer
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      keyInfo: 'keyInfo',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      keyInfo: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      type: 'string',
+    };
+  }
+
+  validate() {
+    if(this.keyInfo) {
+      $dara.Model.validateMap(this.keyInfo);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionMcp extends $dara.Model {
+  /**
+   * @remarks
+   * The authentication configuration for accessing the MCP server.
+   */
+  auth?: GetSatelliteExtensionResponseBodyExtensionMcpAuth;
+  /**
+   * @remarks
+   * The additional request headers added when connecting to the MCP server. The key is the request header name.
+   * 
+   * @example
+   * {"X-Custom-Header":"example-value"}
+   */
+  headers?: { [key: string]: string };
+  /**
+   * @remarks
+   * The URL of the MCP server.
+   * 
+   * @example
+   * https://mcp.example.com/mcp
+   */
+  url?: string;
+  static names(): { [key: string]: string } {
+    return {
+      auth: 'auth',
+      headers: 'headers',
+      url: 'url',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      auth: GetSatelliteExtensionResponseBodyExtensionMcpAuth,
+      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      url: 'string',
+    };
+  }
+
+  validate() {
+    if(this.auth && typeof (this.auth as any).validate === 'function') {
+      (this.auth as any).validate();
+    }
+    if(this.headers) {
+      $dara.Model.validateMap(this.headers);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the MCP server.
+   * 
+   * @example
+   * jira-mcp
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The version of the MCP server.
+   * 
+   * @example
+   * 1.2.0
+   */
+  version?: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      version: 'version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      version: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionStateMcp extends $dara.Model {
+  /**
+   * @remarks
+   * The actual MCP protocol version used.
+   * 
+   * @example
+   * 2025-06-18
+   */
+  protocolVersion?: string;
+  /**
+   * @remarks
+   * The service information self-reported by the MCP server.
+   */
+  serverInfo?: GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo;
+  /**
+   * @remarks
+   * The actual transport method used. Valid values: streamable-http and sse.
+   * 
+   * @example
+   * streamable-http
+   */
+  transport?: string;
+  static names(): { [key: string]: string } {
+    return {
+      protocolVersion: 'protocolVersion',
+      serverInfo: 'serverInfo',
+      transport: 'transport',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      protocolVersion: 'string',
+      serverInfo: GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo,
+      transport: 'string',
+    };
+  }
+
+  validate() {
+    if(this.serverInfo && typeof (this.serverInfo as any).validate === 'function') {
+      (this.serverInfo as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionStateSkippedTools extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the tool.
+   * 
+   * @example
+   * long_export
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+   * 
+   * @example
+   * TASK_REQUIRED
+   */
+  reason?: string;
+  static names(): { [key: string]: string } {
+    return {
+      name: 'name',
+      reason: 'reason',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      name: 'string',
+      reason: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionStateTools extends $dara.Model {
+  /**
+   * @remarks
+   * The effective mode of the tool. Valid values: auto, hil, and disabled.
+   * 
+   * @example
+   * hil
+   */
+  effectiveMode?: string;
+  /**
+   * @remarks
+   * The name of the tool.
+   * 
+   * @example
+   * search_issues
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.
+   * 
+   * @example
+   * {"name":"search_issues","description":"Search issues.","inputSchema":{"type":"object"}}
+   */
+  toolJson?: string;
+  static names(): { [key: string]: string } {
+    return {
+      effectiveMode: 'effectiveMode',
+      name: 'name',
+      toolJson: 'toolJson',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      effectiveMode: 'string',
+      name: 'string',
+      toolJson: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model {
+  /**
+   * @remarks
+   * The time when the tool catalog was last successfully read. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if the catalog has never been successfully read.
+   * 
+   * @example
+   * 2026-10-13T08:04:58Z
+   */
+  catalogAt?: string;
+  /**
+   * @remarks
+   * The error code. The value is an empty string if no error occurs.
+   * 
+   * @example
+   * STARTUP_TIMEOUT
+   */
+  errorCode?: string;
+  /**
+   * @remarks
+   * The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.
+   * 
+   * @example
+   * failed to connect to the MCP server: connection refused
+   */
+  errorMessage?: string;
+  /**
+   * @remarks
+   * The connection information of the MCP server. This information is for display purposes only.
+   */
+  mcp?: GetSatelliteExtensionResponseBodyExtensionStateMcp;
+  /**
+   * @remarks
+   * The tools that are not provided.
+   */
+  skippedTools?: GetSatelliteExtensionResponseBodyExtensionStateSkippedTools[];
+  /**
+   * @remarks
+   * The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.
+   * 
+   * @example
+   * LIST_TOOLS
+   */
+  stage?: string;
+  /**
+   * @remarks
+   * The runtime status. Valid values:
+   * - STARTING: Connecting.
+   * - READY: Ready.
+   * - ERROR: An error occurred.
+   * - DISABLED: Disabled.
+   * - UNSUPPORTED_TYPE: The machine does not support the extension type.
+   * 
+   * @example
+   * READY
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+   */
+  tools?: GetSatelliteExtensionResponseBodyExtensionStateTools[];
+  static names(): { [key: string]: string } {
+    return {
+      catalogAt: 'catalogAt',
+      errorCode: 'errorCode',
+      errorMessage: 'errorMessage',
+      mcp: 'mcp',
+      skippedTools: 'skippedTools',
+      stage: 'stage',
+      status: 'status',
+      tools: 'tools',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      catalogAt: 'string',
+      errorCode: 'string',
+      errorMessage: 'string',
+      mcp: GetSatelliteExtensionResponseBodyExtensionStateMcp,
+      skippedTools: { 'type': 'array', 'itemType': GetSatelliteExtensionResponseBodyExtensionStateSkippedTools },
+      stage: 'string',
+      status: 'string',
+      tools: { 'type': 'array', 'itemType': GetSatelliteExtensionResponseBodyExtensionStateTools },
+    };
+  }
+
+  validate() {
+    if(this.mcp && typeof (this.mcp as any).validate === 'function') {
+      (this.mcp as any).validate();
+    }
+    if(Array.isArray(this.skippedTools)) {
+      $dara.Model.validateArray(this.skippedTools);
+    }
+    if(Array.isArray(this.tools)) {
+      $dara.Model.validateArray(this.tools);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtensionToolPolicies extends $dara.Model {
+  /**
+   * @remarks
+   * The target mode for the tool. Valid values: auto, hil, and disabled.
+   * 
+   * @example
+   * auto
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The name of the tool.
+   * 
+   * @example
+   * search_issues
+   */
+  toolName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'mode',
+      toolName: 'toolName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      toolName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBodyExtension extends $dara.Model {
+  /**
+   * @remarks
+   * The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
+   * 
+   * @example
+   * 2026-10-13T08:00:00Z
+   */
+  createTime?: string;
+  /**
+   * @remarks
+   * The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+   * 
+   * @example
+   * disabled
+   */
+  defaultToolMode?: string;
+  /**
+   * @remarks
+   * The description of the extension. The value is an empty string if it is not set.
+   * 
+   * @example
+   * Internal Jira MCP service
+   */
+  description?: string;
+  /**
+   * @remarks
+   * The display name. The value is an empty string if it is not set.
+   * 
+   * @example
+   * Jira
+   */
+  displayName?: string;
+  /**
+   * @remarks
+   * Specifies whether the extension is enabled.
+   * 
+   * @example
+   * true
+   */
+  enabled?: boolean;
+  /**
+   * @remarks
+   * The name of the extension.
+   * 
+   * @example
+   * jira
+   */
+  extensionName?: string;
+  /**
+   * @remarks
+   * The connection configuration of the MCP server, including the saved authentication credentials.
+   */
+  mcp?: GetSatelliteExtensionResponseBodyExtensionMcp;
+  /**
+   * @remarks
+   * The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+   */
+  state?: GetSatelliteExtensionResponseBodyExtensionState;
+  /**
+   * @remarks
+   * The mode settings for individual tools.
+   */
+  toolPolicies?: GetSatelliteExtensionResponseBodyExtensionToolPolicies[];
+  /**
+   * @remarks
+   * The type of the extension. The current valid value is mcp.
+   * 
+   * @example
+   * mcp
+   */
+  type?: string;
+  /**
+   * @remarks
+   * The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
+   * 
+   * @example
+   * 2026-10-13T08:00:00Z
+   */
+  updateTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      createTime: 'createTime',
+      defaultToolMode: 'defaultToolMode',
+      description: 'description',
+      displayName: 'displayName',
+      enabled: 'enabled',
+      extensionName: 'extensionName',
+      mcp: 'mcp',
+      state: 'state',
+      toolPolicies: 'toolPolicies',
+      type: 'type',
+      updateTime: 'updateTime',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      createTime: 'string',
+      defaultToolMode: 'string',
+      description: 'string',
+      displayName: 'string',
+      enabled: 'boolean',
+      extensionName: 'string',
+      mcp: GetSatelliteExtensionResponseBodyExtensionMcp,
+      state: GetSatelliteExtensionResponseBodyExtensionState,
+      toolPolicies: { 'type': 'array', 'itemType': GetSatelliteExtensionResponseBodyExtensionToolPolicies },
+      type: 'string',
+      updateTime: 'string',
+    };
+  }
+
+  validate() {
+    if(this.mcp && typeof (this.mcp as any).validate === 'function') {
+      (this.mcp as any).validate();
+    }
+    if(this.state && typeof (this.state as any).validate === 'function') {
+      (this.state as any).validate();
+    }
+    if(Array.isArray(this.toolPolicies)) {
+      $dara.Model.validateArray(this.toolPolicies);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSatelliteExtensionResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.
+   * 
+   * @example
+   * 6
+   */
+  appliedConfigRevision?: number;
+  /**
+   * @remarks
+   * The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.
+   * 
+   * @example
+   * 7
+   */
+  configRevision?: number;
+  /**
+   * @remarks
+   * The configuration and runtime status of the extension.
+   */
+  extension?: GetSatelliteExtensionResponseBodyExtension;
+  /**
+   * @remarks
+   * The ID of the currently bound machine. The value is an empty string if no machine is bound.
+   * 
+   * @example
+   * c-0123456789abcdef
+   */
+  machineId?: string;
+  /**
+   * @remarks
+   * Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.
+   * 
+   * @example
+   * ONLINE
+   */
+  machinePresence?: string;
+  /**
+   * @remarks
+   * The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.
+   * 
+   * @example
+   * 2026-10-13T08:05:00Z
+   */
+  reportedAt?: string;
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * 0E5B3C2A-1D4F-4A6B-8C9D-7E1F2A3B4C5D
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * The configuration synchronization status. Valid values:
+   * - SYNCED: The machine has applied the current configuration.
+   * - PENDING: Waiting for the machine to apply the configuration.
+   * - OFFLINE: The machine is offline.
+   * - NO_MACHINE: No machine is bound.
+   * 
+   * @example
+   * PENDING
+   */
+  syncStatus?: string;
+  static names(): { [key: string]: string } {
+    return {
+      appliedConfigRevision: 'appliedConfigRevision',
+      configRevision: 'configRevision',
+      extension: 'extension',
+      machineId: 'machineId',
+      machinePresence: 'machinePresence',
+      reportedAt: 'reportedAt',
+      requestId: 'requestId',
+      syncStatus: 'syncStatus',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      appliedConfigRevision: 'number',
+      configRevision: 'number',
+      extension: GetSatelliteExtensionResponseBodyExtension,
+      machineId: 'string',
+      machinePresence: 'string',
+      reportedAt: 'string',
+      requestId: 'string',
+      syncStatus: 'string',
+    };
+  }
+
+  validate() {
+    if(this.extension && typeof (this.extension as any).validate === 'function') {
+      (this.extension as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

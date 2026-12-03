@@ -30,7 +30,7 @@ export class ListDigitalEmployeesRequest extends $dara.Model {
   employeeType?: string;
   /**
    * @remarks
-   * The number of entries to return per page. Default value: 20. Maximum value: 100.
+   * The number of entries per page. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 10
@@ -49,12 +49,12 @@ export class ListDigitalEmployeesRequest extends $dara.Model {
    * The token for the next query.
    * 
    * @example
-   * xxxxxx
+   * OPqV5N0bjgAu****
    */
   nextToken?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-ae******ey

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetArtifactRequest extends $dara.Model {
   /**
    * @remarks
-   * The path to the artifact.
+   * The artifact path.
    * 
    * This parameter is required.
    * 

@@ -15,7 +15,7 @@ export class ListThreadsRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value to set.
+   * The filter value.
    * 
    * This parameter is required.
    * 
@@ -49,12 +49,12 @@ export class ListThreadsRequestFilter extends $dara.Model {
 export class ListThreadsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
+   * The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.
    */
   filter?: ListThreadsRequestFilter[];
   /**
    * @remarks
-   * Specifies whether to include threads created by mission.
+   * Specifies whether to include threads created by missions.
    */
   includeMission?: boolean;
   /**
@@ -70,7 +70,7 @@ export class ListThreadsRequest extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxx
+   * OPqV5N0bjgAu****
    */
   nextToken?: string;
   /**
@@ -83,7 +83,7 @@ export class ListThreadsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The session ID.
+   * The thread ID.
    * 
    * @example
    * thread-123123
