@@ -36,7 +36,7 @@ export class BeginDialogueRequest extends $dara.Model {
    * The session context.
    * 
    * @example
-   * {\\"channelId\\":\\"fe2559d3-5fc9-4fa5-8314-32b9f762791d\\"}
+   * {\"channelId\":\"fe2559d3-5fc9-4fa5-8314-32b9f762791d\"}
    */
   initialContext?: string;
   /**

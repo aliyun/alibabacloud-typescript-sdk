@@ -48,7 +48,7 @@ export class ModifyUnrecognizingConfigRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * I don\\"t understand what you mean, please say it again
+   * I don\"t understand what you mean, please say it again
    */
   prompt?: string;
   /**

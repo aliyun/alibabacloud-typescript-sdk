@@ -13,7 +13,7 @@ export class AuditTTSVoiceRequest extends $dara.Model {
   accessKey?: string;
   /**
    * @remarks
-   * The AppKey of the third-party voice configuration.
+   * The AppKey for the third-party speech configuration.
    * 
    * @example
    * be******
@@ -46,11 +46,17 @@ export class AuditTTSVoiceRequest extends $dara.Model {
    */
   instanceId?: string;
   /**
+   * @remarks
+   * The NLS service type.
+   * 
    * @example
    * Authorized
    */
   nlsServiceType?: string;
   /**
+   * @remarks
+   * The pitch.
+   * 
    * @example
    * 0
    */
@@ -75,7 +81,7 @@ export class AuditTTSVoiceRequest extends $dara.Model {
   speechRate?: string;
   /**
    * @remarks
-   * The audition text.
+   * The text to be previewed.
    * 
    * This parameter is required.
    * 

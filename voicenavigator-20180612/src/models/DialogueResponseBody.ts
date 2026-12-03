@@ -16,7 +16,7 @@ export class DialogueResponseBody extends $dara.Model {
    * The action parameters.
    * 
    * @example
-   * {\\"duration\\":2420,\\"endTime\\":1651717326805,\\"hangUpDirection\\":\\"client\\",\\"hasLastPlaybackCompleted\\":true,\\"startTime\\":1651717324385}
+   * {\"duration\":2420,\"endTime\":1651717326805,\"hangUpDirection\":\"client\",\"hasLastPlaybackCompleted\":true,\"startTime\":1651717324385}
    */
   actionParams?: string;
   /**

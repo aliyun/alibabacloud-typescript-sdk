@@ -21,23 +21,23 @@ export class ListInstancesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all types are selected. Valid values:
+   * The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:
    * 
-   *  * MANAGED: **[Deprecated]** Managed.
+   * - MANAGED: Managed. **[Deprecated]**
    * 
-   *  * AUTHORIZED: Authorized. Public cloud: Chatbot service.
+   * - AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.
    * 
-   *  * PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&M console.
-   * * CCC_AUTHORIZED: Uses Chatbot authorized by Cloud Call Center.
+   * - PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&M console.
    * 
-   * * CCC_FUNCTION: Uses Alibaba Cloud Function Compute.
+   * - CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.
    * 
-   * * SSE_FUNCTION: Uses streaming function services. Supports Function Compute with Server-Sent Events (SSE) for integrating third-party large language model chatbots.
+   * - CCC_FUNCTION: Alibaba Cloud Function Compute.
    * 
+   * - SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.
    * 
-   * * PROMPTS: Integrates with foundation models such as Qwen.
+   * - PROMPTS: Integrated with foundation models such as Qwen.
    * 
-   * * LOCAL: Apsara Stack. Local Chatbot.
+   * - LOCAL: Apsara Stack. Local Chatbot.
    * 
    * @example
    * ["CCC_AUTHORIZED"]
@@ -74,8 +74,8 @@ export class ListInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The filter condition for the current scenario status. If you do not specify this parameter, all statuses are selected by default. Valid values:
-   * * DISABLED: Offline.
-   * * PUBLISHED: Published.
+   * - DISABLED: Offline.
+   * - PUBLISHED: Published.
    * 
    * @example
    * PUBLISHED
@@ -83,9 +83,7 @@ export class ListInstancesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The instance ID.
-   * 
-   * > If UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.
+   * The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.
    * 
    * @example
    * zhyl
@@ -94,7 +92,7 @@ export class ListInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The source. Valid values:
-   * * CCC: Cloud Call Center.
+   * - CCC: Cloud Call Center.
    * 
    * @example
    * CCC

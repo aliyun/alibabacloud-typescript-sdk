@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyTTSConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The personalized custom voice ID.
+   * The custom voice ID.
    * 
    * @example
    * dc458bba-5a25-4cbc-b5c2
@@ -13,12 +13,19 @@ export class ModifyTTSConfigRequest extends $dara.Model {
   aliCustomizedVoice?: string;
   /**
    * @remarks
-   * The AppKey of the third-party voice configuration.
+   * The AppKey for the third-party voice configuration.
    * 
    * @example
    * 5b358afc
    */
   appKey?: string;
+  /**
+   * @remarks
+   * The background music name.
+   * 
+   * @example
+   * llgisdrn.wav
+   */
   backgroundMusicName?: string;
   /**
    * @remarks
@@ -33,9 +40,16 @@ export class ModifyTTSConfigRequest extends $dara.Model {
    * The iFLYTEK engine parameters.
    * 
    * @example
-   * {\\"Voice\\":\\"aisjinger\\"}
+   * {\"Voice\":\"aisjinger\"}
    */
   engineXunfei?: string;
+  /**
+   * @remarks
+   * The TTS extended parameters.
+   * 
+   * @example
+   * {"thirdVoiceConfigUuid":"4805535c5dda69d482a6134a831dbc38"}
+   */
   extParams?: string;
   /**
    * @remarks
@@ -49,7 +63,7 @@ export class ModifyTTSConfigRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The TTS service invoke type.
+   * The type used to invoke the TTS service.
    * 
    * @example
    * Managed
@@ -73,15 +87,15 @@ export class ModifyTTSConfigRequest extends $dara.Model {
   speechRate?: string;
   /**
    * @remarks
-   * The TTS error correction dictionary.
+   * The TTS correction dictionary.
    * 
    * @example
-   * [{\\"pronunciation\\":\\"huanqian\\",\\"word\\":\\"huaiqian\\"}]
+   * [{"pronunciation":"Huanqian","word":"repay money"}]
    */
   ttsOverrides?: string;
   /**
    * @remarks
-   * The TTS error correction dictionary ID.
+   * The TTS correction dictionary ID.
    * 
    * @example
    * 94001ae8-72fd-4f93-84dc-e58e2b20363b

@@ -28,6 +28,9 @@ export class ListChatbotInstancesResponseBodyBots extends $dara.Model {
    */
   instanceId?: string;
   /**
+   * @remarks
+   * The introduction of the chatbot.
+   * 
    * @example
    * ‘’
    */

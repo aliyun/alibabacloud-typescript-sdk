@@ -18,7 +18,7 @@ export class DescribeInstanceResponseBody extends $dara.Model {
   applicableOperations?: string[];
   /**
    * @remarks
-   * The concurrency of the instance.
+   * The instance concurrency.
    * 
    * @example
    * 10
@@ -34,12 +34,20 @@ export class DescribeInstanceResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * cd6fc91bc13445c2af7f2e3e31418520
    */
   instanceId?: string;
+  /**
+   * @remarks
+   * The configured concurrency upper limit of the navigation instance. This value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency, and does not represent the real-time remaining concurrency. A value of -1 is returned when the parent concurrency configuration is insufficient to cover the configured guaranteed concurrency.
+   * 
+   * @example
+   * 20
+   */
+  maxAvailableConcurrency?: number;
   /**
    * @remarks
    * The update time.
@@ -50,7 +58,7 @@ export class DescribeInstanceResponseBody extends $dara.Model {
   modifyTime?: number;
   /**
    * @remarks
-   * The name of the user who updated the instance.
+   * The updater.
    * 
    * @example
    * 2508711*******
@@ -58,21 +66,44 @@ export class DescribeInstanceResponseBody extends $dara.Model {
   modifyUserName?: string;
   /**
    * @remarks
-   * The name of the instance.
+   * The instance name.
    * 
    * @example
    * Navigation test instance
    */
   name?: string;
+  /**
+   * @remarks
+   * The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content corresponds to the service type used.
+   * 
+   * @example
+   * {"agentId":"3041140","agentLlm":"true","isCCCAgent":"false","agentKey":"cc57558e0186d57c3911fd9c6d67effd"}
+   */
   nluServiceParamsJson?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 790B5EA3-D251-1666-B1E0-4D1F4B33A592
    */
   requestId?: string;
+  /**
+   * @remarks
+   * Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. Valid values: true: Allowed. false: Not allowed.
+   * 
+   * @example
+   * true
+   */
+  sharedConcurrencyEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the navigation instance is allowed to use hybrid billing shared concurrency. A value of true is returned only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, false is returned.
+   * 
+   * @example
+   * false
+   */
+  sharedHybridConcurrencyEnabled?: boolean;
   /**
    * @remarks
    * The status.
@@ -82,11 +113,17 @@ export class DescribeInstanceResponseBody extends $dara.Model {
    */
   status?: string;
   /**
+   * @remarks
+   * The ID of the associated source instance.
+   * 
    * @example
    * demo-llm-test
    */
   unionInstanceId?: string;
   /**
+   * @remarks
+   * The source of the associated instance.
+   * 
    * @example
    * CCC
    */
@@ -98,11 +135,14 @@ export class DescribeInstanceResponseBody extends $dara.Model {
       concurrency: 'Concurrency',
       description: 'Description',
       instanceId: 'InstanceId',
+      maxAvailableConcurrency: 'MaxAvailableConcurrency',
       modifyTime: 'ModifyTime',
       modifyUserName: 'ModifyUserName',
       name: 'Name',
       nluServiceParamsJson: 'NluServiceParamsJson',
       requestId: 'RequestId',
+      sharedConcurrencyEnabled: 'SharedConcurrencyEnabled',
+      sharedHybridConcurrencyEnabled: 'SharedHybridConcurrencyEnabled',
       status: 'Status',
       unionInstanceId: 'UnionInstanceId',
       unionSource: 'UnionSource',
@@ -116,11 +156,14 @@ export class DescribeInstanceResponseBody extends $dara.Model {
       concurrency: 'number',
       description: 'string',
       instanceId: 'string',
+      maxAvailableConcurrency: 'number',
       modifyTime: 'number',
       modifyUserName: 'string',
       name: 'string',
       nluServiceParamsJson: 'string',
       requestId: 'string',
+      sharedConcurrencyEnabled: 'boolean',
+      sharedHybridConcurrencyEnabled: 'boolean',
       status: 'string',
       unionInstanceId: 'string',
       unionSource: 'string',

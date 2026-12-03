@@ -33,9 +33,13 @@ export class DescribeTTSConfigResponseBody extends $dara.Model {
    * The iFLYTEK engine parameters.
    * 
    * @example
-   * {\\"Voice\\":\\"aisjinger\\"}
+   * {\"Voice\":\"aisjinger\"}
    */
   engineXunfei?: string;
+  /**
+   * @example
+   * {"isVoiceStudio":"true","thirdVoiceConfigUuid":"6c876a0569c59fcbb08978c95cd895a9"}
+   */
   extParams?: string;
   /**
    * @remarks
@@ -74,7 +78,7 @@ export class DescribeTTSConfigResponseBody extends $dara.Model {
    * The TTS correction dictionary.
    * 
    * @example
-   * [{\\"pronunciation\\":\\"huanqian\\",\\"word\\":\\"huaiqian\\"}]
+   * [{\"pronunciation\":\"huanqian\",\"word\":\"huaiqian\"}]
    */
   ttsOverrides?: string;
   /**

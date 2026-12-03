@@ -96,7 +96,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Auditions a TTS voice.
+   * Previews the text-to-speech (TTS) voice.
    * 
    * @param request - AuditTTSVoiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -171,7 +171,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Auditions a TTS voice.
+   * Previews the text-to-speech (TTS) voice.
    * 
    * @param request - AuditTTSVoiceRequest
    * @returns AuditTTSVoiceResponse
@@ -1358,7 +1358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists instances.
+   * Queries a list of instances.
    * 
    * @param request - ListChatbotInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1385,7 +1385,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists instances.
+   * Queries a list of instances.
    * 
    * @param request - ListChatbotInstancesRequest
    * @returns ListChatbotInstancesResponse
@@ -1518,7 +1518,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of intelligent navigation instances for the current tenant.
+   * Retrieves a paginated list of intelligent navigation instances for the current tenant.
    * 
    * @param request - ListInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1545,7 +1545,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paginated list of intelligent navigation instances for the current tenant.
+   * Retrieves a paginated list of intelligent navigation instances for the current tenant.
    * 
    * @param request - ListInstancesRequest
    * @returns ListInstancesResponse
@@ -1723,6 +1723,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.name)) {
       query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.sharedConcurrencyEnabled)) {
+      query["SharedConcurrencyEnabled"] = request.sharedConcurrencyEnabled;
+    }
+
+    if (!$dara.isNull(request.sharedHybridConcurrencyEnabled)) {
+      query["SharedHybridConcurrencyEnabled"] = request.sharedHybridConcurrencyEnabled;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({

@@ -53,7 +53,7 @@ export class ListConversationDetailsResponseBodyConversationDetails extends $dar
   speaker?: string;
   /**
    * @remarks
-   * The speaker\\"s utterance.
+   * The speaker\"s utterance.
    * 
    * @example
    * 你好

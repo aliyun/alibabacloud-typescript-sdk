@@ -16,7 +16,7 @@ export class DebugBeginDialogueResponseBody extends $dara.Model {
    * The parameters of the action instruction.
    * 
    * @example
-   * {"predictStopLongPauseConfig":"{\\"NoSemantics\\":1800, \\"PauseIntent\\":2500, \\"IncompleteSemantics\\":2000}","predictStopNluResponseMinTime":400,"streamEnd":true,"predictStopNluResponseMiddleWaitTime":5000,"asrMaxEndSilence":600,"predictStopAsrDelay":250,"asrMaxBeginSilence":5000,"predictStopVad":300,"predictStopLongPause":1400,"enableStreamChat":true}
+   * {"predictStopLongPauseConfig":"{\"NoSemantics\":1800, \"PauseIntent\":2500, \"IncompleteSemantics\":2000}","predictStopNluResponseMinTime":400,"streamEnd":true,"predictStopNluResponseMiddleWaitTime":5000,"asrMaxEndSilence":600,"predictStopAsrDelay":250,"asrMaxBeginSilence":5000,"predictStopVad":300,"predictStopLongPause":1400,"enableStreamChat":true}
    */
   actionParams?: string;
   /**

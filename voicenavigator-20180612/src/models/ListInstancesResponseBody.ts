@@ -42,6 +42,14 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
+   * The configured concurrency upper limit for the navigation instance. The value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency. This value does not represent the real-time remaining concurrency. If the upper-level concurrency configuration is insufficient to cover the configured guaranteed concurrency, this parameter returns -1.
+   * 
+   * @example
+   * 20
+   */
+  maxAvailableConcurrency?: number;
+  /**
+   * @remarks
    * The update time.
    * 
    * @example
@@ -53,7 +61,7 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
    * The operator.
    * 
    * @example
-   * xxx
+   * Zhang San
    */
   modifyUserName?: string;
   /**
@@ -79,6 +87,22 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
   numbers?: string[];
   /**
    * @remarks
+   * Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. A value of true indicates that the navigation instance is allowed to use the shared concurrency. A value of false indicates that the navigation instance does not use the shared concurrency.
+   * 
+   * @example
+   * true
+   */
+  sharedConcurrencyEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether the navigation instance is allowed to use the hybrid billing shared concurrency. This parameter returns true only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, this parameter returns false.
+   * 
+   * @example
+   * false
+   */
+  sharedHybridConcurrencyEnabled?: boolean;
+  /**
+   * @remarks
    * The instance status.
    * 
    * @example
@@ -87,10 +111,7 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The instance ID.
-   * 
-   * 
-   * > If UnionSource is set to CCC, UnionInstanceId is the instance ID of Cloud Call Center.
+   * The instance ID. If UnionSource is set to CCC, this parameter indicates the ID of the Cloud Call Center instance.
    * 
    * @example
    * zhyl
@@ -113,11 +134,14 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
       createTime: 'CreateTime',
       description: 'Description',
       instanceId: 'InstanceId',
+      maxAvailableConcurrency: 'MaxAvailableConcurrency',
       modifyTime: 'ModifyTime',
       modifyUserName: 'ModifyUserName',
       name: 'Name',
       nluServiceParamsJson: 'NluServiceParamsJson',
       numbers: 'Numbers',
+      sharedConcurrencyEnabled: 'SharedConcurrencyEnabled',
+      sharedHybridConcurrencyEnabled: 'SharedHybridConcurrencyEnabled',
       status: 'Status',
       unionInstanceId: 'UnionInstanceId',
       unionSource: 'UnionSource',
@@ -131,11 +155,14 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
       createTime: 'number',
       description: 'string',
       instanceId: 'string',
+      maxAvailableConcurrency: 'number',
       modifyTime: 'number',
       modifyUserName: 'string',
       name: 'string',
       nluServiceParamsJson: 'string',
       numbers: { 'type': 'array', 'itemType': 'string' },
+      sharedConcurrencyEnabled: 'boolean',
+      sharedHybridConcurrencyEnabled: 'boolean',
       status: 'string',
       unionInstanceId: 'string',
       unionSource: 'string',
@@ -160,7 +187,7 @@ export class ListInstancesResponseBodyInstances extends $dara.Model {
 export class ListInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance array.
+   * The array of instances.
    */
   instances?: ListInstancesResponseBodyInstances[];
   /**

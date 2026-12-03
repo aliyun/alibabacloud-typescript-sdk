@@ -11,8 +11,18 @@ export class ListChatbotInstancesRequest extends $dara.Model {
    * af81a389-91f0-4157-8d82-720edd02b66a
    */
   instanceId?: string;
+  /**
+   * @remarks
+   * The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.
+   * 
+   * @example
+   * {"agentId":"1609032","agentLlm":"true","isCCCAgent":"false","agentKey":"930def31e0d7dd2f7e9bc0927781c93d"}
+   */
   nluServiceParamsJson?: string;
   /**
+   * @remarks
+   * The type of the Natural Language Understanding (NLU) service.
+   * 
    * @example
    * CCC_AUTHORIZED
    */
@@ -36,6 +46,9 @@ export class ListChatbotInstancesRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.
+   * 
    * @example
    * CCC
    */

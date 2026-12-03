@@ -168,7 +168,7 @@ export class DescribeNavigationConfigResponseBodyUnrecognizingConfig extends $da
    * The action parameters, such as the redirect target.
    * 
    * @example
-   * { \\"skillGroupId\\": \\"fallbackSkillGroup\\" }
+   * { \"skillGroupId\": \"fallbackSkillGroup\" }
    */
   finalActionParams?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AssociateChatbotInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 254EB995-DEDF-48A4-9101-9CA5B72FFBCC

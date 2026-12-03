@@ -18,7 +18,7 @@ export class EndDialogueRequest extends $dara.Model {
    * The hang-up parameters, in a JSON string.
    * 
    * @example
-   * {\\"duration\\":40,\\"endTime\\":1645082505345,\\"hangUpDirection\\":\\"ivr\\",\\"hasLastPlaybackCompleted\\":true,\\"startTime\\":1645082505305}
+   * {\"duration\":40,\"endTime\":1645082505345,\"hangUpDirection\":\"ivr\",\"hasLastPlaybackCompleted\":true,\"startTime\":1645082505305}
    */
   hangUpParams?: string;
   /**
