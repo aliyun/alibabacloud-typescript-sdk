@@ -48,7 +48,11 @@ export { DescribeResourceConstraintsResponseBodyDataCompactionServiceCuConstrain
 export { DescribeResourceConstraintsResponseBodyData } from './DescribeResourceConstraintsResponseBody';
 export { DescribeTimeTriggerScalingRulesResponseBodyDataScalingInRule } from './DescribeTimeTriggerScalingRulesResponseBody';
 export { DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule } from './DescribeTimeTriggerScalingRulesResponseBody';
+export { DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration } from './DescribeTimeTriggerScalingRulesResponseBody';
+export { DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart } from './DescribeTimeTriggerScalingRulesResponseBody';
+export { DescribeTimeTriggerScalingRulesResponseBodyDataSchedule } from './DescribeTimeTriggerScalingRulesResponseBody';
 export { DescribeTimeTriggerScalingRulesResponseBodyData } from './DescribeTimeTriggerScalingRulesResponseBody';
+export { DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows } from './DescribeTimeTriggerScalingRulesResponseBody';
 export { EnableMultiAzRequestObservers } from './EnableMultiAzRequest';
 export { EnableMultiAzResponseBodyData } from './EnableMultiAzResponseBody';
 export { GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets } from './GetInstanceFeatureGateResponseBody';

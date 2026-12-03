@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteScalingRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * c-b25e21e24388****
@@ -23,7 +23,7 @@ export class DeleteScalingRuleRequest extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The ID of the scaling rule that you want to delete.
+   * The ID of the scaling rule to be deleted.
    * 
    * This parameter is required.
    * 
@@ -41,12 +41,21 @@ export class DeleteScalingRuleRequest extends $dara.Model {
    * TIME_TRIGGER
    */
   triggerType?: string;
+  /**
+   * @remarks
+   * The protocol version of the scheduled scaling rule.
+   * 
+   * @example
+   * 4
+   */
+  schemaVersion?: number;
   static names(): { [key: string]: string } {
     return {
       instanceId: 'InstanceId',
       nodeGroupId: 'NodeGroupId',
       scalingRuleId: 'ScalingRuleId',
       triggerType: 'TriggerType',
+      schemaVersion: 'schemaVersion',
     };
   }
 
@@ -56,6 +65,7 @@ export class DeleteScalingRuleRequest extends $dara.Model {
       nodeGroupId: 'string',
       scalingRuleId: 'string',
       triggerType: 'string',
+      schemaVersion: 'number',
     };
   }
 
