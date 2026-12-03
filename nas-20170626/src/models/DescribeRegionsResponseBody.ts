@@ -68,7 +68,7 @@ export class DescribeRegionsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of regions per page.
+   * The number of regions returned on each page.
    * 
    * @example
    * 10

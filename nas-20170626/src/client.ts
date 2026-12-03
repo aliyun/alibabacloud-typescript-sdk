@@ -2083,13 +2083,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * <props="intl">
-   * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * 
    * @param request - CreateFileSystemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2204,13 +2204,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * <props="intl">
-   * - Before calling this operation, make sure that you fully understand the billing methods and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the service-linked role required for the operation is automatically created. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * 
    * @param request - CreateFileSystemRequest
    * @returns CreateFileSystemResponse
@@ -5566,10 +5566,102 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the price of a file system instance based on the selected configurations.
+   * 
+   * @remarks
+   * Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
+   * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
+   * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+   * 
+   * @param request - DescribePriceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribePriceResponse
+   */
+  async describePriceWithOptions(request: $_model.DescribePriceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribePriceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.capacity)) {
+      query["Capacity"] = request.capacity;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.enableLifecycleRules)) {
+      query["EnableLifecycleRules"] = request.enableLifecycleRules;
+    }
+
+    if (!$dara.isNull(request.enableRecycleBin)) {
+      query["EnableRecycleBin"] = request.enableRecycleBin;
+    }
+
+    if (!$dara.isNull(request.encryptType)) {
+      query["EncryptType"] = request.encryptType;
+    }
+
+    if (!$dara.isNull(request.fileSystemType)) {
+      query["FileSystemType"] = request.fileSystemType;
+    }
+
+    if (!$dara.isNull(request.hpnZone)) {
+      query["HpnZone"] = request.hpnZone;
+    }
+
+    if (!$dara.isNull(request.protocolType)) {
+      query["ProtocolType"] = request.protocolType;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.storageType)) {
+      query["StorageType"] = request.storageType;
+    }
+
+    if (!$dara.isNull(request.zoneId)) {
+      query["ZoneId"] = request.zoneId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribePrice",
+      version: "2017-06-26",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribePriceResponse>(await this.callApi(params, req, runtime), new $_model.DescribePriceResponse({}));
+  }
+
+  /**
+   * Queries the price of a file system instance based on the selected configurations.
+   * 
+   * @remarks
+   * Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
+   * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
+   * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+   * 
+   * @param request - DescribePriceRequest
+   * @returns DescribePriceResponse
+   */
+  async describePrice(request: $_model.DescribePriceRequest): Promise<$_model.DescribePriceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describePriceWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the export directories of a protocol service.
    * 
    * @remarks
-   * This operation applies only to CPFS file systems.
+   * This operation applies only to Cloud Parallel File Storage (CPFS) file systems.
    * 
    * @param request - DescribeProtocolMountTargetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5623,7 +5715,7 @@ export default class Client extends OpenApi {
    * Queries the export directories of a protocol service.
    * 
    * @remarks
-   * This operation applies only to CPFS file systems.
+   * This operation applies only to Cloud Parallel File Storage (CPFS) file systems.
    * 
    * @param request - DescribeProtocolMountTargetRequest
    * @returns DescribeProtocolMountTargetResponse
@@ -5887,6 +5979,86 @@ export default class Client extends OpenApi {
   async describeSnapshots(request: $_model.DescribeSnapshotsRequest): Promise<$_model.DescribeSnapshotsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSnapshotsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the available specification configurations and constraint relationships between modules for a file system.
+   * 
+   * @remarks
+   * Queries the available values of other optional modules and the constraint relationships between modules based on selected parameters such as region, zone, and file system type.
+   * This operation is used to query resource availability before creating a file system instance. After you select the region, zone, and file system type, call this operation to obtain the available values for subsequent optional modules.
+   * The query results are organized by configuration module (Config). Specifications.Specification is an array of configuration modules. Each module describes a type of optional attribute and has a unified structure:
+   * - Key: The driving dimension (selector), which includes Name (dimension name) and Option (array of optional values). If Key is absent, the configuration is not driven by other dimensions and directly exposes Value.
+   * - Value: The output dimension, which includes Name and Option (array of optional values). Capacity configurations additionally include Definition (array of capacity tier definitions). Each item contains OptionName (tier name) and Parameter (array of parameters). The parameters describe the Min/Max/Step capacity ranges as ParameterName/Value key-value pairs.
+   * - Relation: The mapping relationship from Key to Value. Configuration modules with a Key use Relation to control the display of optional values.
+   * - Override: Conditional override, which is used to narrow down Value.Option under specific dimension combinations. Configuration modules with only a Value (such as EncryptConfig) use Override to control the display.
+   * - Invisible: Visibility control. If the parameters selected by the user match all conditions of an Invisible item, the entire configuration module is hidden.
+   * Calling this operation does not create or modify any resources. It is only used to query available resource information.
+   * 
+   * @param request - DescribeSpecificationsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSpecificationsResponse
+   */
+  async describeSpecificationsWithOptions(request: $_model.DescribeSpecificationsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSpecificationsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.fileSystemType)) {
+      query["FileSystemType"] = request.fileSystemType;
+    }
+
+    if (!$dara.isNull(request.protocolType)) {
+      query["ProtocolType"] = request.protocolType;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.storageType)) {
+      query["StorageType"] = request.storageType;
+    }
+
+    if (!$dara.isNull(request.zoneId)) {
+      query["ZoneId"] = request.zoneId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSpecifications",
+      version: "2017-06-26",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSpecificationsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSpecificationsResponse({}));
+  }
+
+  /**
+   * Queries the available specification configurations and constraint relationships between modules for a file system.
+   * 
+   * @remarks
+   * Queries the available values of other optional modules and the constraint relationships between modules based on selected parameters such as region, zone, and file system type.
+   * This operation is used to query resource availability before creating a file system instance. After you select the region, zone, and file system type, call this operation to obtain the available values for subsequent optional modules.
+   * The query results are organized by configuration module (Config). Specifications.Specification is an array of configuration modules. Each module describes a type of optional attribute and has a unified structure:
+   * - Key: The driving dimension (selector), which includes Name (dimension name) and Option (array of optional values). If Key is absent, the configuration is not driven by other dimensions and directly exposes Value.
+   * - Value: The output dimension, which includes Name and Option (array of optional values). Capacity configurations additionally include Definition (array of capacity tier definitions). Each item contains OptionName (tier name) and Parameter (array of parameters). The parameters describe the Min/Max/Step capacity ranges as ParameterName/Value key-value pairs.
+   * - Relation: The mapping relationship from Key to Value. Configuration modules with a Key use Relation to control the display of optional values.
+   * - Override: Conditional override, which is used to narrow down Value.Option under specific dimension combinations. Configuration modules with only a Value (such as EncryptConfig) use Override to control the display.
+   * - Invisible: Visibility control. If the parameters selected by the user match all conditions of an Invisible item, the entire configuration module is hidden.
+   * Calling this operation does not create or modify any resources. It is only used to query available resource information.
+   * 
+   * @param request - DescribeSpecificationsRequest
+   * @returns DescribeSpecificationsResponse
+   */
+  async describeSpecifications(request: $_model.DescribeSpecificationsRequest): Promise<$_model.DescribeSpecificationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSpecificationsWithOptions(request, runtime);
   }
 
   /**

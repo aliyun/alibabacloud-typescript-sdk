@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProtocolMountTargetRequestFilters extends $dara.Model {
   /**
    * @remarks
-   * The name of the filter key. Valid values:
+   * The name of the filter key.
    * 
    * - ProtocolServiceIds: filters by protocol service ID.
    * 
@@ -13,9 +13,9 @@ export class DescribeProtocolMountTargetRequestFilters extends $dara.Model {
    * 
    * - VpcIds: filters by VPC ID.
    * 
-   * - FsetIds: filters by Fileset ID.
+   * - FsetIds: filters by fileset ID.
    * 
-   * - Paths: filters by the file system path corresponding to the mount target.
+   * - Paths: filters by the file system path that corresponds to the mount target.
    * 
    * - AccessGroupNames: filters by permission group name.
    * 
@@ -27,17 +27,17 @@ export class DescribeProtocolMountTargetRequestFilters extends $dara.Model {
    * @remarks
    * The value of the filter key. Wildcards are not supported.
    * 
-   * - If Key is set to ProtocolServiceIds, set Value to the protocol service IDs. You can specify up to 10 protocol service IDs. Example: `ptc-12345678` or `ptc-12345678,ptc-12345679`.
+   * - If Key is set to ProtocolServiceIds, set Value to a protocol service ID. You can specify up to 10 protocol service IDs. Example: `ptc-12345678` or `ptc-12345678,ptc-12345679`.
    * 
-   * - If Key is set to ExportIds, set Value to the export directory IDs. You can specify up to 10 export directory IDs. Example: `exp-12345678` or `exp-12345678,exp-12345679`.
+   * - If Key is set to ExportIds, set Value to an export directory ID. You can specify up to 10 export directory IDs. Example: `exp-12345678` or `exp-12345678,exp-12345679`.
    * 
-   * - If Key is set to VpcIds, set Value to the VPC IDs of the protocol service. You can specify up to 10 VPC IDs. Example: `vpc-12345678` or `vpc-12345678,vpc-12345679`.
+   * - If Key is set to VpcIds, set Value to the VPC ID of the protocol service. You can specify up to 10 VPC IDs. Example: `vpc-12345678` or `vpc-12345678,vpc-12345679`.
    * 
-   * - If Key is set to FsetIds, set Value to the Fileset IDs. You can specify up to 10 Fileset IDs. Example: `fset-12345678` or `fset-12345678,fset-12345679`.
+   * - If Key is set to FsetIds, set Value to a fileset ID. You can specify up to 10 fileset IDs. Example: `fset-12345678` or `fset-12345678,fset-12345679`.
    * 
-   * - If Key is set to Paths, set Value to the file system directories corresponding to the mount targets. You can specify up to 10 paths. Example: `/cpfs/mnt_1/` or `/cpfs/mnt_1/,/cpfs/mnt_2/`.
+   * - If Key is set to Paths, set Value to the file system directory that corresponds to the mount target. You can specify up to 10 paths. Example: `/cpfs/mnt_1/` or `/cpfs/mnt_1/,/cpfs/mnt_2/`.
    * 
-   * - If Key is set to AccessGroupNames, set Value to the permission group names of the protocol service. You can specify up to 10 permission group names. Example: `ag-12345678` or `ag-12345678,ag-12345679`.
+   * - If Key is set to AccessGroupNames, set Value to the permission group name of the protocol service. You can specify up to 10 permission group names. Example: `ag-12345678` or `ag-12345678,ag-12345679`.
    * 
    * @example
    * exp-19abf5beab8d****, exp-19acf6beaf7d****
@@ -69,9 +69,11 @@ export class DescribeProtocolMountTargetRequestFilters extends $dara.Model {
 export class DescribeProtocolMountTargetRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and make sure that the token is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * Ensures the idempotence of the request. Generate a unique parameter value from your client to ensure that the value is unique among different requests.
    * 
-   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
+   * ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * 
+   * > If you do not specify this parameter, the system uses the RequestId of the API request as the ClientToken. The RequestId may vary for each API request.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -79,7 +81,7 @@ export class DescribeProtocolMountTargetRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the file system.
+   * The file system ID.
    * 
    * This parameter is required.
    * 
@@ -89,12 +91,12 @@ export class DescribeProtocolMountTargetRequest extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * The filter keys used to query the export directories of the protocol service.
+   * The filter keys for querying protocol service export directories.
    */
   filters?: DescribeProtocolMountTargetRequestFilters[];
   /**
    * @remarks
-   * The maximum number of entries to return for a single request.
+   * The maximum number of results to return per query.
    * 
    *  - Valid values: 10 to 100.
    * 
@@ -107,7 +109,7 @@ export class DescribeProtocolMountTargetRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results when the returned results are truncated.
+   * The token used to initiate the next request when the response is truncated. You can use this token to retrieve the remaining results from where the truncation occurred.
    * 
    * @example
    * aBcdg==

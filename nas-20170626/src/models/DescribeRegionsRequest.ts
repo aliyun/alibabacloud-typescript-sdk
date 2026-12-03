@@ -8,10 +8,11 @@ export class DescribeRegionsRequest extends $dara.Model {
    * The file system type.
    * 
    * Valid values:
-   * - all: All types.
-   * - standard: General-purpose NAS. This is the default value.
-   * - extreme: Extreme NAS.
-   * - cpfs: Cloud Parallel File Storage.
+   * - all: all types
+   * - standard: General-purpose NAS (default)
+   * - extreme: Extreme NAS
+   * - cpfs: CPFS
+   * - bmcpfs: CPFS for Lingjun
    * 
    * @example
    * standard
@@ -19,9 +20,9 @@ export class DescribeRegionsRequest extends $dara.Model {
   fileSystemType?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number of the list.
    * 
-   * Default value: 1.
+   * Starting value (default value): 1.
    * 
    * @example
    * 1
@@ -29,7 +30,7 @@ export class DescribeRegionsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of regions per page for paging in a paged query.
+   * The number of regions per page in a paging query.
    * 
    * Valid values: 1 to 100.
    * 

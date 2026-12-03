@@ -11,6 +11,7 @@ export class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats extends 
   filesDone?: number;
   filesTotal?: number;
   remainTime?: number;
+  scanFinished?: boolean;
   static names(): { [key: string]: string } {
     return {
       actualBytes: 'ActualBytes',
@@ -21,6 +22,7 @@ export class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats extends 
       filesDone: 'FilesDone',
       filesTotal: 'FilesTotal',
       remainTime: 'RemainTime',
+      scanFinished: 'ScanFinished',
     };
   }
 
@@ -34,6 +36,7 @@ export class DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats extends 
       filesDone: 'number',
       filesTotal: 'number',
       remainTime: 'number',
+      scanFinished: 'boolean',
     };
   }
 
@@ -232,7 +235,7 @@ export class DescribeDataFlowTasksResponseBodyTaskInfo extends $dara.Model {
 export class DescribeDataFlowTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.
+   * The token used to retrieve the next page of results when the returned results are truncated.
    * 
    * @example
    * TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=
@@ -240,7 +243,7 @@ export class DescribeDataFlowTasksResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 2D69A58F-345C-4FDE-88E4-BF518948****

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZonesRequest extends $dara.Model {
   /**
    * @remarks
-   * The file system type. Valid values:
+   * The file system type.
+   * 
+   * Valid values:
+   * 
    * - standard: General-purpose NAS. This is the default value.
    * - extreme: Extreme NAS.
    * - cpfs: Cloud Parallel File Storage.
@@ -16,7 +19,9 @@ export class DescribeZonesRequest extends $dara.Model {
   fileSystemType?: string;
   /**
    * @remarks
-   * The ID of the region to which the zone belongs. You can call the DescribeRegions operation to query the latest region list.
+   * The region ID of the zone.
+   * 
+   * You can call the DescribeRegions operation to query the latest region list.
    * 
    * This parameter is required.
    * 
