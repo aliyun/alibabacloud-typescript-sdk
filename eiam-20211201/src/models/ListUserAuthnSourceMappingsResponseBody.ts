@@ -24,7 +24,7 @@ export class ListUserAuthnSourceMappingsResponseBodyUserAuthnSourceMappings exte
    * The third-party account association information.
    * 
    * @example
-   * {\\"userId\\":\\"xxxx\\",\\"name\\":\\"xxx\\",\\"bindTime\\":\\"1766050298872\\",\\"description\\":\\"bind request id: reqpre_xxx\\"}
+   * {\"userId\":\"xxxx\",\"name\":\"xxx\",\"bindTime\":\"1766050298872\",\"description\":\"bind request id: reqpre_xxx\"}
    */
   externalData?: string;
   /**

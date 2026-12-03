@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApplicationRequestApplicationOwner extends $dara.Model {
   /**
    * @remarks
-   * The list of group IDs.
+   * The list of user group IDs.
    */
   groupIds?: string[];
   /**
@@ -45,7 +45,7 @@ export class CreateApplicationRequestApplicationOwner extends $dara.Model {
 export class CreateApplicationRequestCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the application extension field.
+   * The identifier of the extended field.
    * 
    * @example
    * agent_type
@@ -53,7 +53,7 @@ export class CreateApplicationRequestCustomFields extends $dara.Model {
   fieldName?: string;
   /**
    * @remarks
-   * The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.
+   * The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.
    * 
    * @example
    * bailian
@@ -86,8 +86,8 @@ export class CreateApplicationRequest extends $dara.Model {
   /**
    * @remarks
    * The application identity type. Default value: application. Valid values:
-   * - application: application.
-   * - agent: agent.
+   * - application: application
+   * - agent: agent
    * 
    * @example
    * application
@@ -105,14 +105,22 @@ export class CreateApplicationRequest extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
-   * The application owner.
+   * The owner of the application.
    */
   applicationOwner?: CreateApplicationRequestApplicationOwner;
   /**
    * @remarks
+   * Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.
+   * 
+   * @example
+   * standard
+   */
+  applicationSceneType?: string;
+  /**
+   * @remarks
    * The source from which the application is created. Valid values:
-   * - urn:alibaba:idaas:app:source:template: application template.
-   * - urn:alibaba:idaas:app:source:standard: standard protocol.
+   * - urn:alibaba:idaas:app:source:template: application template
+   * - urn:alibaba:idaas:app:source:standard: standard protocol
    * 
    * This parameter is required.
    * 
@@ -122,7 +130,7 @@ export class CreateApplicationRequest extends $dara.Model {
   applicationSourceType?: string;
   /**
    * @remarks
-   * The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
+   * The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
    * 
    * @example
    * apt_ramuser_mjqrsi
@@ -130,7 +138,7 @@ export class CreateApplicationRequest extends $dara.Model {
   applicationTemplateId?: string;
   /**
    * @remarks
-   * The list of application extension fields.
+   * The list of extended fields for the application.
    */
   customFields?: CreateApplicationRequestCustomFields[];
   /**
@@ -161,9 +169,9 @@ export class CreateApplicationRequest extends $dara.Model {
   logoUrl?: string;
   /**
    * @remarks
-   * The single sign-on (SSO) protocol. Valid values:
-   * - saml2: SAML 2.0 protocol.
-   * - oidc: OpenID Connect protocol.
+   * The single sign-on protocol. Valid values:
+   * - saml2: SAML 2.0 protocol
+   * - oidc: OpenID Connect protocol
    * 
    * This parameter is required.
    * 
@@ -176,6 +184,7 @@ export class CreateApplicationRequest extends $dara.Model {
       applicationIdentityType: 'ApplicationIdentityType',
       applicationName: 'ApplicationName',
       applicationOwner: 'ApplicationOwner',
+      applicationSceneType: 'ApplicationSceneType',
       applicationSourceType: 'ApplicationSourceType',
       applicationTemplateId: 'ApplicationTemplateId',
       customFields: 'CustomFields',
@@ -191,6 +200,7 @@ export class CreateApplicationRequest extends $dara.Model {
       applicationIdentityType: 'string',
       applicationName: 'string',
       applicationOwner: CreateApplicationRequestApplicationOwner,
+      applicationSceneType: 'string',
       applicationSourceType: 'string',
       applicationTemplateId: 'string',
       customFields: { 'type': 'array', 'itemType': CreateApplicationRequestCustomFields },

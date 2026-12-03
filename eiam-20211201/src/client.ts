@@ -1128,10 +1128,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+   * Creates an application resource in a specified EIAM instance.
    * 
    * @remarks
-   * EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+   * EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
    * 
    * @param request - CreateApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1150,6 +1150,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.applicationOwner)) {
       query["ApplicationOwner"] = request.applicationOwner;
+    }
+
+    if (!$dara.isNull(request.applicationSceneType)) {
+      query["ApplicationSceneType"] = request.applicationSceneType;
     }
 
     if (!$dara.isNull(request.applicationSourceType)) {
@@ -1198,10 +1202,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+   * Creates an application resource in a specified EIAM instance.
    * 
    * @remarks
-   * EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+   * EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
    * 
    * @param request - CreateApplicationRequest
    * @returns CreateApplicationResponse
@@ -8067,7 +8071,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified EIAM application.
    * 
    * @remarks
-   * Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+   * Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
    * 
    * @param request - GetApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8105,7 +8109,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of a specified EIAM application.
    * 
    * @remarks
-   * Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+   * Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
    * 
    * @param request - GetApplicationRequest
    * @returns GetApplicationResponse
@@ -9607,7 +9611,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+   * Retrieves the IdP inbound synchronization configuration.
    * 
    * @param request - GetIdentityProviderUdPullConfigurationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9642,7 +9646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+   * Retrieves the IdP inbound synchronization configuration.
    * 
    * @param request - GetIdentityProviderUdPullConfigurationRequest
    * @returns GetIdentityProviderUdPullConfigurationResponse
@@ -9829,10 +9833,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the active license information of an instance.
+   * Queries the active license information for an instance.
    * 
    * @remarks
-   * Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+   * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
    * 
    * @param request - GetInstanceLicenseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9863,10 +9867,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the active license information of an instance.
+   * Queries the active license information for an instance.
    * 
    * @remarks
-   * Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+   * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
    * 
    * @param request - GetInstanceLicenseRequest
    * @returns GetInstanceLicenseResponse
@@ -11171,7 +11175,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more EIAM applications by using paging.
+   * Queries the details of one or more EIAM applications by using paging.
    * 
    * @param request - ListApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11262,7 +11266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more EIAM applications by using paging.
+   * Queries the details of one or more EIAM applications by using paging.
    * 
    * @param request - ListApplicationsRequest
    * @returns ListApplicationsResponse

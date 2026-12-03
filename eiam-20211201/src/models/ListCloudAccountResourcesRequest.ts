@@ -23,7 +23,7 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
   cloudAccountResourceEntityType?: string;
   /**
    * @remarks
-   * Fuzzy matches the resource name. This is equivalent to LIKE \\"%value%\\".
+   * Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
    * 
    * @example
    * sso

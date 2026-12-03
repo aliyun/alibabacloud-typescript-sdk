@@ -13,6 +13,14 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   conditionalAccessPolicyLicenseStatus?: string;
   /**
    * @remarks
+   * 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+   * 
+   * @example
+   * enabled
+   */
+  identityGatewayLicenseStatus?: string;
+  /**
+   * @remarks
    * The M2M license status.
    * 
    * @example
@@ -45,7 +53,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   networkAccessEndpointQuota?: number;
   /**
    * @remarks
-   * The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.
+   * The base quota of monthly active users for PAM.
    * 
    * @example
    * 50
@@ -53,7 +61,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamActiveUserBaseQuota?: number;
   /**
    * @remarks
-   * The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.
+   * The additional quota of monthly active users purchased for PAM.
    * 
    * @example
    * 10
@@ -61,7 +69,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamActiveUserPurchasedQuota?: number;
   /**
    * @remarks
-   * Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.
+   * Specifies whether elastic billing for PAM is enabled.
    * 
    * @example
    * true
@@ -77,7 +85,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   pamLicenseStatus?: string;
   /**
    * @remarks
-   * The number of active subscription users.
+   * The number of active users in the subscription plan.
    * 
    * @example
    * 100
@@ -94,6 +102,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   static names(): { [key: string]: string } {
     return {
       conditionalAccessPolicyLicenseStatus: 'ConditionalAccessPolicyLicenseStatus',
+      identityGatewayLicenseStatus: 'IdentityGatewayLicenseStatus',
       m2mApplicationLicenseStatus: 'M2mApplicationLicenseStatus',
       m2mApplicationQuota: 'M2mApplicationQuota',
       mimApplicationLicenseStatus: 'MimApplicationLicenseStatus',
@@ -110,6 +119,7 @@ export class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends 
   static types(): { [key: string]: any } {
     return {
       conditionalAccessPolicyLicenseStatus: 'string',
+      identityGatewayLicenseStatus: 'string',
       m2mApplicationLicenseStatus: 'string',
       m2mApplicationQuota: 'number',
       mimApplicationLicenseStatus: 'string',
@@ -188,7 +198,7 @@ export class GetInstanceLicenseResponseBodyLicense extends $dara.Model {
   licenseId?: string;
   /**
    * @remarks
-   * The license status.
+   * The status of the license.
    * 
    * @example
    * valid
@@ -204,7 +214,7 @@ export class GetInstanceLicenseResponseBodyLicense extends $dara.Model {
   purchaseChannel?: string;
   /**
    * @remarks
-   * The unique identifier of the external product corresponding to the license.
+   * The unique identifier of the external commodity corresponding to the license.
    * 
    * @example
    * eiam-cn-xxxxx
@@ -275,7 +285,7 @@ export class GetInstanceLicenseResponseBodyLicense extends $dara.Model {
 export class GetInstanceLicenseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The license information.
    */
   license?: GetInstanceLicenseResponseBodyLicense;
   /**

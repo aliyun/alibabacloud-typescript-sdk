@@ -6,7 +6,7 @@ export class ListApplicationsRequestCustomFields extends $dara.Model {
   /**
    * @remarks
    * The extended field identifier. Valid values:
-   * - agent_type: The agent type.
+   * - agent_type: Agent type.
    * 
    * @example
    * agent_type
@@ -70,7 +70,7 @@ export class ListApplicationsRequest extends $dara.Model {
   applicationIds?: string[];
   /**
    * @remarks
-   * The application name. Only left-fuzzy matching is supported.
+   * The application name. Only left-side fuzzy matching is supported.
    * 
    * @example
    * Ram Account SSO
@@ -86,7 +86,7 @@ export class ListApplicationsRequest extends $dara.Model {
   applicationTemplateId?: string;
   /**
    * @remarks
-   * The access authorization type of the application. Valid values:
+   * The application access authorization type. Valid values:
    * - authorize_required: Explicit authorization is required for access.
    * - default_all: All members have access permissions by default.
    * 
@@ -119,7 +119,7 @@ export class ListApplicationsRequest extends $dara.Model {
   m2MClientStatus?: string;
   /**
    * @remarks
-   * The service code of the cloud service that manages the application template.
+   * The ServiceCode of the cloud service that manages the application template.
    * 
    * @example
    * waf
@@ -135,7 +135,7 @@ export class ListApplicationsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -159,7 +159,7 @@ export class ListApplicationsRequest extends $dara.Model {
   serviceManaged?: boolean;
   /**
    * @remarks
-   * The SSO type search condition. You can specify multiple types separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
+   * The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
    * 
    * @example
    * oauth2/m2m

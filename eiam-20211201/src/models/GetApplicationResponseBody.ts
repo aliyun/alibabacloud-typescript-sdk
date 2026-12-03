@@ -45,7 +45,7 @@ export class GetApplicationResponseBodyApplicationApplicationOwner extends $dara
 export class GetApplicationResponseBodyApplicationCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the application custom field.
+   * The identifier of the extended field for the application.
    * 
    * @example
    * agent_source_id
@@ -53,7 +53,7 @@ export class GetApplicationResponseBodyApplicationCustomFields extends $dara.Mod
   fieldName?: string;
   /**
    * @remarks
-   * The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.
+   * The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.
    * 
    * @example
    * 38899
@@ -85,7 +85,7 @@ export class GetApplicationResponseBodyApplicationCustomFields extends $dara.Mod
 export class GetApplicationResponseBodyApplication extends $dara.Model {
   /**
    * @remarks
-   * The Developer API feature status of the application. Valid values:
+   * The status of the Developer API feature for the application. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -95,7 +95,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   apiInvokeStatus?: string;
   /**
    * @remarks
-   * The application creation type.
+   * The creation type of the application.
    * 
    * @example
    * user_custom
@@ -111,7 +111,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   applicationId?: string;
   /**
    * @remarks
-   * The application identity type. Valid values:
+   * The identity type of the application. Valid values:
    * - application: Application.
    * - agent: Agent.
    * 
@@ -121,20 +121,28 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   applicationIdentityType?: string;
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
-   * SAML Application
+   * SAML application
    */
   applicationName?: string;
   /**
    * @remarks
-   * The application owner.
+   * The owner of the application.
    */
   applicationOwner?: GetApplicationResponseBodyApplicationApplicationOwner;
   /**
    * @remarks
-   * The source from which the application was created. Valid values:
+   * The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+   * 
+   * @example
+   * standard
+   */
+  applicationSceneType?: string;
+  /**
+   * @remarks
+   * The source from which the application is created. Valid values:
    * - urn:alibaba:idaas:app:source:template: Application template.
    * - urn:alibaba:idaas:app:source:standard: Standard protocol.
    * 
@@ -144,7 +152,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   applicationSourceType?: string;
   /**
    * @remarks
-   * The application template ID associated during creation. This value is returned only when the application was created from an application template.
+   * The ID of the application template associated during creation. This value is returned only when the application is created from an application template.
    * 
    * @example
    * apt_rpa_tdsxxx
@@ -152,7 +160,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   applicationTemplateId?: string;
   /**
    * @remarks
-   * The application visibility.
+   * The visibility of the application.
    */
   applicationVisibility?: string[];
   /**
@@ -175,7 +183,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The time when the application was created, in UNIX timestamp format. Unit: milliseconds.
+   * The time when the application was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830226000
@@ -183,12 +191,12 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The list of application custom fields.
+   * The list of extended fields for the application.
    */
   customFields?: GetApplicationResponseBodyApplicationCustomFields[];
   /**
    * @remarks
-   * Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.
+   * Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.
    * 
    * @example
    * enabled
@@ -196,7 +204,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   customSubjectStatus?: string;
   /**
    * @remarks
-   * The application description.
+   * The description of the application.
    * 
    * @example
    * An application for the test environment
@@ -204,10 +212,10 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The features supported by the application, returned as a JSON array string. Valid values:
+   * The features supported by the application. The value is returned as a JSON array string. Valid values:
    * - sso: Single sign-on.
    * - provision: Account synchronization.
-   * - api_invoke: API access.
+   * - api_invoke: API publication.
    * 
    * @example
    * ["sso", "provision"]
@@ -231,7 +239,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   logoUrl?: string;
   /**
    * @remarks
-   * The M2MClient status.
+   * The status of the M2M client.
    * 
    * @example
    * enabled
@@ -239,7 +247,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   m2MClientStatus?: string;
   /**
    * @remarks
-   * The ServiceCode of the cloud service that manages the application template.
+   * The service code of the cloud service that manages the application template.
    * 
    * @example
    * rpa
@@ -247,7 +255,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   managedServiceCode?: string;
   /**
    * @remarks
-   * The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.
+   * The unique identifier of the resource server, which corresponds to the audience of the resource server.
    * 
    * @example
    * https://www.example.com
@@ -255,7 +263,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   resourceServerIdentifier?: string;
   /**
    * @remarks
-   * The resource server source type.
+   * The source type of the resource server.
    * 
    * @example
    * urn:cloud:idaas:resourceserver:source:custom
@@ -263,7 +271,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   resourceServerSourceType?: string;
   /**
    * @remarks
-   * The ResourceServer status.
+   * The status of the resource server.
    * 
    * @example
    * enabled
@@ -279,7 +287,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   serviceManaged?: boolean;
   /**
    * @remarks
-   * The list of capabilities configured through smart configuration.
+   * The list of smart configuration capabilities.
    */
   smartConfigCapabilities?: string[];
   /**
@@ -296,7 +304,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   ssoType?: string;
   /**
    * @remarks
-   * The application status. Valid values:
+   * The status of the application. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -306,7 +314,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.
+   * The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830226000
@@ -320,6 +328,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
       applicationIdentityType: 'ApplicationIdentityType',
       applicationName: 'ApplicationName',
       applicationOwner: 'ApplicationOwner',
+      applicationSceneType: 'ApplicationSceneType',
       applicationSourceType: 'ApplicationSourceType',
       applicationTemplateId: 'ApplicationTemplateId',
       applicationVisibility: 'ApplicationVisibility',
@@ -353,6 +362,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
       applicationIdentityType: 'string',
       applicationName: 'string',
       applicationOwner: GetApplicationResponseBodyApplicationApplicationOwner,
+      applicationSceneType: 'string',
       applicationSourceType: 'string',
       applicationTemplateId: 'string',
       applicationVisibility: { 'type': 'array', 'itemType': 'string' },
@@ -402,7 +412,7 @@ export class GetApplicationResponseBodyApplication extends $dara.Model {
 export class GetApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned application information.
+   * The application information.
    */
   application?: GetApplicationResponseBodyApplication;
   /**

@@ -37,9 +37,17 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   applicationName?: string;
   /**
    * @remarks
+   * The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+   * 
+   * @example
+   * standard
+   */
+  applicationSceneType?: string;
+  /**
+   * @remarks
    * The source from which the application is created. Valid values:
-   * - urn:alibaba:idaas:app:source:template: application template
-   * - urn:alibaba:idaas:app:source:standard: standard protocol
+   * - urn:alibaba:idaas:app:source:template: application template.
+   * - urn:alibaba:idaas:app:source:standard: standard protocol.
    * 
    * @example
    * urn:alibaba:idaas:app:source:standard
@@ -79,14 +87,14 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The features supported by the application, returned as a JSON array string. Valid values:
-   * - sso: single sign-on
-   * - slo: single logout
-   * - provision: account synchronization
-   * - api_invoke: API publication 
-   * - m2m_client: M2M client
-   * - resource_server: resource server
-   * - other: other
+   * The features supported by the application. The value is returned as a JSON array string. Valid values:
+   * - sso: single sign-on.
+   * - slo: single logout.
+   * - provision: account synchronization.
+   * - api_invoke: API publication. 
+   * - m2m_client: M2M client capability.
+   * - resource_server: API service capability.
+   * - other: fallback.
    * 
    * @example
    * ["sso", "provision"]
@@ -110,7 +118,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   logoUrl?: string;
   /**
    * @remarks
-   * The service code of the cloud service that manages the application template.
+   * The ServiceCode of the cloud service that manages the application template.
    * 
    * @example
    * rpa
@@ -151,10 +159,10 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   /**
    * @remarks
    * The single sign-on (SSO) protocol. Valid values:
-   * - saml2: SAML 2.0 protocol
-   * - oidc: OpenID Connect protocol
-   * - oauth2/m2m: OAuth 2.0 protocol
-   * - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols
+   * - saml2: SAML 2.0 protocol.
+   * - oidc: OpenID Connect protocol.
+   * - oauth2/m2m: OAuth 2.0 protocol.
+   * - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
    * 
    * @example
    * saml2
@@ -163,9 +171,9 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
   /**
    * @remarks
    * The status of the application. Valid values:
-   * - enabled: enabled
-   * - disabled: disabled
-   * - deleted: soft deleted
+   * - enabled: enabled.
+   * - disabled: disabled.
+   * - deleted: soft deleted.
    * 
    * @example
    * enabled
@@ -185,6 +193,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
       applicationId: 'ApplicationId',
       applicationIdentityType: 'ApplicationIdentityType',
       applicationName: 'ApplicationName',
+      applicationSceneType: 'ApplicationSceneType',
       applicationSourceType: 'ApplicationSourceType',
       applicationTemplateId: 'ApplicationTemplateId',
       clientId: 'ClientId',
@@ -210,6 +219,7 @@ export class ListApplicationsResponseBodyApplications extends $dara.Model {
       applicationId: 'string',
       applicationIdentityType: 'string',
       applicationName: 'string',
+      applicationSceneType: 'string',
       applicationSourceType: 'string',
       applicationTemplateId: 'string',
       clientId: 'string',
@@ -254,7 +264,7 @@ export class ListApplicationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of items in the list.
+   * The total number of entries in the list.
    * 
    * @example
    * 100

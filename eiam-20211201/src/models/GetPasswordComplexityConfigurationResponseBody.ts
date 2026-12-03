@@ -11,7 +11,7 @@ export class GetPasswordComplexityConfigurationResponseBodyPasswordComplexityCon
    * 
    * - inclusion_lower_case: The password must contain lowercase letters.
    * 
-   * - inclusion_special_case: The password must contain at least one of the following special characters: \\` @ % + \\ / \\" ! # $ ^ ? : , ( ) { } [ ] \\~ - _ . \\`.
+   * - inclusion_special_case: The password must contain at least one of the following special characters: \` @ % + \ / \" ! # $ ^ ? : , ( ) { } [ ] \~ - _ . \`.
    * 
    * - inclusion_number: The password must contain digits.
    * 

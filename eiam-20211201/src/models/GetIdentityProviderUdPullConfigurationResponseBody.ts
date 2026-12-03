@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapUdPullConfig extends $dara.Model {
   /**
    * @remarks
-   * The group member attribute name.
+   * The group member identifier.
    * 
    * @example
    * group
@@ -13,7 +13,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   groupMemberAttributeName?: string;
   /**
    * @remarks
-   * The group ObjectClass.
+   * The group object class.
    * 
    * @example
    * member
@@ -21,7 +21,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   groupObjectClass?: string;
   /**
    * @remarks
-   * The custom filter for groups.
+   * The custom group filter.
    * 
    * @example
    * (|(cn=test)(group=test@test.com))
@@ -29,7 +29,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   groupObjectClassCustomFilter?: string;
   /**
    * @remarks
-   * The organization ObjectClass.
+   * The organization object class.
    * 
    * @example
    * ou,top
@@ -37,7 +37,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   organizationUnitObjectClass?: string;
   /**
    * @remarks
-   * The user ObjectClass.
+   * The user object class.
    * 
    * @example
    * ou,top
@@ -45,7 +45,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   userObjectClass?: string;
   /**
    * @remarks
-   * The custom filter for users.
+   * The custom user filter.
    * 
    * @example
    * (|(cn=test)(mail=test@test.com))
@@ -93,15 +93,15 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   periodicSyncCron?: string;
   /**
    * @remarks
-   * The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.
+   * The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.
    * 
    * @example
-   * [3,5]
+   * 3
    */
   periodicSyncTimes?: number;
   /**
    * @remarks
-   * The periodic synchronization type.
+   * The type.
    * 
    * @example
    * cron
@@ -143,7 +143,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   groupDeletedThreshold?: number;
   /**
    * @remarks
-   * The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.
+   * The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.
    * 
    * @example
    * 10
@@ -185,12 +185,12 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
 export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyncScopeConfig extends $dara.Model {
   /**
    * @remarks
-   * The list of source scope nodes.
+   * The list of source synchronization nodes.
    */
   sourceScopes?: string[];
   /**
    * @remarks
-   * The target scope node.
+   * The target synchronization node.
    * 
    * @example
    * ou_asjdfhaskfhw213mnsj33sXXX
@@ -226,9 +226,7 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   /**
    * @remarks
    * The group synchronization status. Valid values:
-   * 
    * - disabled: Disabled.
-   * 
    * - enabled: Enabled.
    * 
    * @example
@@ -245,10 +243,8 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   identityProviderId?: string;
   /**
    * @remarks
-   * The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
-   * 
+   * The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:
    * - disabled: Disabled.
-   * 
    * - enabled: Enabled.
    * 
    * @example
@@ -275,10 +271,8 @@ export class GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurati
   periodicSyncConfig?: GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPeriodicSyncConfig;
   /**
    * @remarks
-   * The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
-   * 
+   * The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
    * - disabled: Disabled.
-   * 
    * - enabled: Enabled.
    * 
    * @example
