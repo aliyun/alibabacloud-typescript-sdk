@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetIdentitySkillAuthRequestIdentities extends $dara.Model {
   /**
    * @remarks
-   * The ID of the authorized object.
+   * The ID of the authorization object.
    * 
    * This parameter is required.
    * 
@@ -49,10 +49,7 @@ export class SetIdentitySkillAuthRequestIdentities extends $dara.Model {
 export class SetIdentitySkillAuthRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically install. Valid values:
-   * 
-   * - true: yes
-   * - false: no
+   * Specifies whether to enable automatic installation.
    * 
    * This parameter is required.
    * 
@@ -62,7 +59,7 @@ export class SetIdentitySkillAuthRequest extends $dara.Model {
   autoInstall?: boolean;
   /**
    * @remarks
-   * The list of authorized objects.
+   * The list of authorization objects.
    * 
    * This parameter is required.
    */
@@ -79,10 +76,7 @@ export class SetIdentitySkillAuthRequest extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The skill channel. Valid values:
-   * 
-   * - ENTERPRISE: enterprise edition
-   * - BUSINESS: business edition
+   * The skill channel.
    * 
    * This parameter is required.
    * 

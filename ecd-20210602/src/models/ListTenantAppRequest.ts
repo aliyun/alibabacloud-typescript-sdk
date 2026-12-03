@@ -13,6 +13,14 @@ export class ListTenantAppRequest extends $dara.Model {
   keyName?: string;
   /**
    * @remarks
+   * The operating system.
+   * 
+   * @example
+   * Windows
+   */
+  osType?: string;
+  /**
+   * @remarks
    * The page number, starting from 1. If this parameter is not specified or is set to a value less than or equal to 0, the value 1 is used.
    * 
    * @example
@@ -29,11 +37,7 @@ export class ListTenantAppRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The application source. Valid values:
-   * - MARKET: marketplace applications.
-   * - TENANT: applications uploaded by the current tenant.
-   * 
-   * If this parameter is not specified, both types of visible applications are queried.
+   * The application source. MARKET indicates a marketplace application, and TENANT indicates an application uploaded by the current tenant. If this parameter is not specified, both types of visible applications are queried.
    * 
    * @example
    * TENANT
@@ -42,6 +46,7 @@ export class ListTenantAppRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       keyName: 'KeyName',
+      osType: 'OsType',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
       sourceType: 'SourceType',
@@ -51,6 +56,7 @@ export class ListTenantAppRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       keyName: 'string',
+      osType: 'string',
       pageNumber: 'number',
       pageSize: 'number',
       sourceType: 'string',

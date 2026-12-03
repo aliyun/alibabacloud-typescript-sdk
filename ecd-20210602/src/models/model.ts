@@ -1,4 +1,5 @@
 export { GetParseProgressResponseBodyData } from './GetParseProgressResponseBody';
+export { ListGlobalDesktopRuleRelResponseBodyDesktops } from './ListGlobalDesktopRuleRelResponseBody';
 export { ListSkillAuthedIdentitiesResponseBodyIdentities } from './ListSkillAuthedIdentitiesResponseBody';
 export { ListSkillsResponseBodySkillsSkillVersions } from './ListSkillsResponseBody';
 export { ListSkillsResponseBodySkillsSupportAgentList } from './ListSkillsResponseBody';
@@ -19,6 +20,9 @@ export { GetOssStsTokenResponse } from './GetOssStsTokenResponse';
 export { GetParseProgressRequest } from './GetParseProgressRequest';
 export { GetParseProgressResponseBody } from './GetParseProgressResponseBody';
 export { GetParseProgressResponse } from './GetParseProgressResponse';
+export { ListGlobalDesktopRuleRelRequest } from './ListGlobalDesktopRuleRelRequest';
+export { ListGlobalDesktopRuleRelResponseBody } from './ListGlobalDesktopRuleRelResponseBody';
+export { ListGlobalDesktopRuleRelResponse } from './ListGlobalDesktopRuleRelResponse';
 export { ListSecureSkillIdentitiesRequest } from './ListSecureSkillIdentitiesRequest';
 export { ListSecureSkillIdentitiesResponseBody } from './ListSecureSkillIdentitiesResponseBody';
 export { ListSecureSkillIdentitiesResponse } from './ListSecureSkillIdentitiesResponse';

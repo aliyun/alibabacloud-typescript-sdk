@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteTenantSkillsRequest extends $dara.Model {
   /**
    * @remarks
-   * The skill channel. Valid values:
-   * - ENTERPRISE: Enterprise edition.
-   * - BUSINESS: Business edition.
+   * The skill channel.
    * 
    * @example
    * ENTERPRISE

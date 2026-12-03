@@ -3,12 +3,55 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
+  /**
+   * @remarks
+   * The changelog of the skill version.
+   * 
+   * @example
+   * 修复已知问题。
+   */
   changeLog?: string;
+  /**
+   * @remarks
+   * The creation time of the skill version.
+   * 
+   * @example
+   * 0
+   */
   createdAt?: number;
+  /**
+   * @remarks
+   * The publish status of the skill version.
+   */
   publishStatus?: string;
+  /**
+   * @remarks
+   * The reason for the security scan failure of the skill version.
+   * 
+   * @example
+   * 安全扫描未通过。
+   */
   securityScanFailReason?: string;
+  /**
+   * @remarks
+   * The security scan score of the skill version.
+   * 
+   * @example
+   * 0
+   */
   securityScanScore?: number;
+  /**
+   * @remarks
+   * The security scan status of the skill version.
+   */
   securityScanStatus?: string;
+  /**
+   * @remarks
+   * The skill version number.
+   * 
+   * @example
+   * 1.0.0
+   */
   version?: string;
   static names(): { [key: string]: string } {
     return {
@@ -44,7 +87,18 @@ export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
 }
 
 export class ListSkillsResponseBodySkillsSupportAgentList extends $dara.Model {
+  /**
+   * @remarks
+   * The agent tag ID.
+   */
   tagId?: string;
+  /**
+   * @remarks
+   * The agent tag value.
+   * 
+   * @example
+   * JVSClaw
+   */
   tagValue?: string;
   static names(): { [key: string]: string } {
     return {
@@ -88,7 +142,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   author?: string;
   /**
    * @remarks
-   * The currently effective version number. If no version is effective, an empty value is returned.
+   * The current effective version number. If no effective version is available, an empty value is returned.
    * 
    * @example
    * 1.0.0
@@ -96,7 +150,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   defaultVersion?: string;
   /**
    * @remarks
-   * The skill description.
+   * The detailed description of the skill.
    * 
    * @example
    * This skill is used for****
@@ -155,10 +209,14 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
    * name****
    */
   skillName?: string;
+  /**
+   * @remarks
+   * The list of skill versions.
+   */
   skillVersions?: ListSkillsResponseBodySkillsSkillVersions[];
   /**
    * @remarks
-   * The skill slug identifier, which is user-defined and unique within the tenant dimension.
+   * The slug identifier of the skill, which is user-defined and unique within a tenant.
    * 
    * @example
    * find-skills****
@@ -166,7 +224,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   slug?: string;
   /**
    * @remarks
-   * The source marketplace code.
+   * The code of the source market.
    * 
    * @example
    * CLAWHUB
@@ -174,7 +232,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   sourceMarket?: string;
   /**
    * @remarks
-   * The source marketplace name.
+   * The name of the source market.
    * 
    * @example
    * ClawHub
@@ -182,12 +240,16 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   sourceMarketName?: string;
   /**
    * @remarks
-   * The supply type.
+   * The supplier type.
    * 
    * @example
    * TENANT
    */
   supplierType?: string;
+  /**
+   * @remarks
+   * The list of agent tags that support this skill.
+   */
   supportAgentList?: ListSkillsResponseBodySkillsSupportAgentList[];
   static names(): { [key: string]: string } {
     return {
@@ -267,7 +329,7 @@ export class ListSkillsResponseBody extends $dara.Model {
   skills?: ListSkillsResponseBodySkills[];
   /**
    * @remarks
-   * The total number of query results.
+   * The total number of results.
    * 
    * @example
    * 15

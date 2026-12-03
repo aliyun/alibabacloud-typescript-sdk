@@ -13,7 +13,7 @@ export class CreateTenantSkillRequest extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The description of the skill. Maximum length: 500 characters.
+   * The detailed description of the skill. A maximum of 500 characters are supported.
    * 
    * @example
    * This skill is used for****
@@ -30,6 +30,9 @@ export class CreateTenantSkillRequest extends $dara.Model {
   /**
    * @remarks
    * The environment variables.
+   * 
+   * @example
+   * {"key":"value"}
    */
   envVars?: { [key: string]: string };
   /**
@@ -42,9 +45,7 @@ export class CreateTenantSkillRequest extends $dara.Model {
   iconETag?: string;
   /**
    * @remarks
-   * The skill channel. Valid values:
-   * - ENTERPRISE: Enterprise Edition.
-   * - BUSINESS: Business Edition.
+   * The skill channel.
    * 
    * @example
    * BUSINESS
@@ -65,7 +66,7 @@ export class CreateTenantSkillRequest extends $dara.Model {
   skillVersion?: string;
   /**
    * @remarks
-   * The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.
+   * The skill slug identifier, which is user-defined and unique at the tenant level.
    * 
    * @example
    * find-skills****
@@ -73,7 +74,7 @@ export class CreateTenantSkillRequest extends $dara.Model {
   slug?: string;
   /**
    * @remarks
-   * The file parsing task key.
+   * The key of the file parsing task.
    * 
    * @example
    * E1CF3D69-529D-****

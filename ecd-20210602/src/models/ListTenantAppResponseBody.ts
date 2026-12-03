@@ -69,10 +69,10 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   autoInstallType?: string;
   /**
    * @remarks
-   * The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
+   * The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
    * - 0: Automatically install for all visible users or resource groups.
    * - 1: Automatically install for some visible users or resource groups.
-   * - 2: Disable automatic installation.
+   * - 2: Disable auto-installation.
    * - 99: Unknown policy.
    * 
    * This field describes the configuration scope and does not indicate that the installation has been completed on the endpoint.
@@ -245,11 +245,11 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   installMode?: number;
   /**
    * @remarks
-   * Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.
+   * Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.
    * 
    * Valid values:
-   * - true: Elevated privilege installation is configured.
-   * - false: Elevated privilege installation is not configured.
+   * - true: Privileged installation is configured.
+   * - false: Privileged installation is not configured.
    * 
    * @example
    * false
@@ -354,6 +354,11 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   originalPrice?: number;
   /**
    * @remarks
+   * The distribution.
+   */
+  osDistributions?: string[];
+  /**
+   * @remarks
    * The operating system type of the application.
    * 
    * Valid values:
@@ -408,7 +413,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   publishDate?: string;
   /**
    * @remarks
-   * The customer scope of the application.
+   * The target customer scope of the application.
    * 
    * Valid values:
    * - ENT: Enterprise.
@@ -453,11 +458,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   silenceDeleteParam?: string;
   /**
    * @remarks
-   * Indicates whether silent installtion is supported. Valid values:
-   * - 0: Not supported.
-   * - 1: Supported.
-   * 
-   * This field indicates the application capability and does not represent the actual installation execute result.
+   * Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.
    * 
    * @example
    * 1
@@ -465,7 +466,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   silenceFlag?: number;
   /**
    * @remarks
-   * The silent installtion parameters, used by the corresponding installation flow.
+   * The silent installtion parameter, which is used in the corresponding installation flow.
    * 
    * @example
    * /quiet
@@ -481,10 +482,12 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The application source. Valid values:
-   * - MARKET: Alibaba Cloud Marketplace application.
-   * - TENANT: Tenant-uploaded application.
-   * - UNKNOWN: Unknown source.
+   * The application source.
+   * 
+   * Valid values:
+   * - MARKET: marketplace application.
+   * - TENANT: tenant-uploaded application.
+   * - UNKNOWN: unknown source.
    * 
    * @example
    * TENANT
@@ -492,7 +495,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
+   * The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
    * 
    * @example
    * 2026-09-07T00:00:00.000+0000
@@ -500,14 +503,16 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The application status. This field does not represent the installation status on the endpoint. Valid values:
+   * The application status. This field does not represent the installation status on the endpoint.
+   * 
+   * Valid values:
    * - NORMAL: Normal.
    * - DELETE: Deleted.
    * - UNCHECK: Not reviewed or not verified.
    * - DISABLE: All versions are unavailable.
    * - UNKNOWN: Unknown status.
    * 
-   * **The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
+   * **The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
    * 
    * @example
    * NORMAL
@@ -523,11 +528,13 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
   subAppType?: string;
   /**
    * @remarks
-   * The secondary source of the application. Valid values:
+   * The secondary source of the application.
+   * 
+   * Valid values:
    * - ALI_MARKET: Alibaba Cloud Marketplace.
-   * - ISV: Independent software vendor.
-   * - OPS: Operations channel.
-   * - UNKNOWN: Unknown source.
+   * - ISV: independent software vendor.
+   * - OPS: operations channel.
+   * - UNKNOWN: unknown source.
    * 
    * @example
    * ISV
@@ -647,6 +654,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
       name: 'Name',
       originAppType: 'OriginAppType',
       originalPrice: 'OriginalPrice',
+      osDistributions: 'OsDistributions',
       osType: 'OsType',
       ownerOs: 'OwnerOs',
       paymentType: 'PaymentType',
@@ -723,6 +731,7 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
       name: 'string',
       originAppType: 'string',
       originalPrice: 'number',
+      osDistributions: { 'type': 'array', 'itemType': 'string' },
       osType: 'string',
       ownerOs: 'string',
       paymentType: 'number',
@@ -760,6 +769,9 @@ export class ListTenantAppResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.appTag)) {
       $dara.Model.validateArray(this.appTag);
+    }
+    if(Array.isArray(this.osDistributions)) {
+      $dara.Model.validateArray(this.osDistributions);
     }
     if(Array.isArray(this.userTag)) {
       $dara.Model.validateArray(this.userTag);
@@ -804,7 +816,7 @@ export class ListTenantAppResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The actual page number of the query.
+   * The actual query page number.
    * 
    * @example
    * 1
@@ -828,11 +840,13 @@ export class ListTenantAppResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was processed successfully. Valid values:
-   * - true: Succeeded.
-   * - false: Failed.
+   * Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.
    * 
-   * Refer to the corresponding field descriptions for specific business meanings.
+   * Valid values:
+   * - true
+   * - false
+   * 
+   * For specific business meanings, refer to the corresponding field descriptions.
    * 
    * @example
    * true

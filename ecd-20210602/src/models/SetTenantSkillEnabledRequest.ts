@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetTenantSkillEnabledRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the skill.
+   * Specifies whether to enable the skills.
    * 
    * @example
    * true

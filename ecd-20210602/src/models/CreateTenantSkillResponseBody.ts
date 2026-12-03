@@ -13,7 +13,7 @@ export class CreateTenantSkillResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The unique ID of the skill.
+   * The unique identifier of the skill.
    * 
    * @example
    * s-04rj8mzqj1fu****

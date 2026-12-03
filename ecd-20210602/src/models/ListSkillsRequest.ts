@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSkillsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number for paging.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListSkillsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of rows per page in a paged query. Default value: 20.
+   * The maximum number of rows per page for paging. Default value: 20.
    * 
    * @example
    * 20
@@ -36,7 +36,7 @@ export class ListSkillsRequest extends $dara.Model {
   skillIds?: string[];
   /**
    * @remarks
-   * The supply type.
+   * The supplier type.
    * 
    * @example
    * WUYING

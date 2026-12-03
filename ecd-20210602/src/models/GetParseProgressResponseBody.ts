@@ -5,10 +5,17 @@ import * as $dara from '@darabonba/typescript';
 /**
  */
 export class GetParseProgressResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The skill description.
+   * 
+   * @example
+   * This skill is used for****
+   */
   description?: string;
   /**
    * @remarks
-   * The error code returned when an execution exception occurs.
+   * The error code returned when an exception occurs during execution.
    * 
    * @example
    * Package.ReadFailed
@@ -16,13 +23,24 @@ export class GetParseProgressResponseBodyData extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when an execution exception occurs.
+   * The error message returned when an exception occurs during execution.
    * 
    * @example
    * Failed to read skill package
    */
   errorMessage?: string;
+  /**
+   * @remarks
+   * The list of environment variable names required by the skill.
+   */
   requiredEnvVars?: string[];
+  /**
+   * @remarks
+   * Specifies whether the skill requires an API key.
+   * 
+   * @example
+   * true
+   */
   requiresApiKey?: boolean;
   /**
    * @remarks
@@ -34,7 +52,7 @@ export class GetParseProgressResponseBodyData extends $dara.Model {
   skillName?: string;
   /**
    * @remarks
-   * The skill slug identifier. This is user-defined and unique within the tenant dimension.
+   * The slug identifier of the skill. It is user-defined and unique within a tenant.
    * 
    * @example
    * admapix******
@@ -42,10 +60,7 @@ export class GetParseProgressResponseBodyData extends $dara.Model {
   slug?: string;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - PARSING_METADATA: parsing in progress.
-   * - COMPLETED: completed.
-   * - FAILED: failed.
+   * The task status.
    * 
    * @example
    * COMPLETED
@@ -53,7 +68,7 @@ export class GetParseProgressResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task key for parsing the skill package.
+   * The task key of the skill package parsing task.
    * 
    * @example
    * 2E7D8B71-2677-1B4C-9E25-A88B9C5******
@@ -112,7 +127,7 @@ export class GetParseProgressResponseBodyData extends $dara.Model {
 export class GetParseProgressResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data object for parsing the skill package.
+   * The response data object of the skill package parsing task.
    */
   data?: GetParseProgressResponseBodyData;
   /**

@@ -13,7 +13,7 @@ export class GetOssStsTokenResponseBody extends $dara.Model {
   accessKeyId?: string;
   /**
    * @remarks
-   * The STS temporary AccessKey secret.
+   * The temporary STS AccessKey Secret.
    * 
    * @example
    * 9EStV7fgkSQsPuBi576EmNQXLxJGddL2EGyX********
@@ -21,7 +21,7 @@ export class GetOssStsTokenResponseBody extends $dara.Model {
   accessKeySecret?: string;
   /**
    * @remarks
-   * The logical OSS bucket name.
+   * The name of the logical OSS bucket.
    * 
    * @example
    * prod-wy-*****
@@ -34,7 +34,7 @@ export class GetOssStsTokenResponseBody extends $dara.Model {
   objectKeyPrefix?: string;
   /**
    * @remarks
-   * The region to which the current OSS bucket belongs.
+   * The region of the current OSS bucket.
    * 
    * @example
    * oss-cn-hangzhou

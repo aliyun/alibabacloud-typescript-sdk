@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSecureSkillIdentitiesRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -21,10 +21,7 @@ export class ListSecureSkillIdentitiesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The skill channel. Valid values:
-   * 
-   * - ENTERPRISE: Enterprise edition.
-   * - BUSINESS: Business edition.
+   * The skill channel.
    * 
    * This parameter is required.
    * 

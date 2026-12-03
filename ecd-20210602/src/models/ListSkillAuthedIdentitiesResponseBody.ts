@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSkillAuthedIdentitiesResponseBodyIdentities extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic installation is enabled. Valid values:
-   * 
-   * - true: Automatic installation is enabled.
-   * - false: Automatic installation is disabled.
+   * Indicates whether automatic installation is enabled.
    * 
    * @example
    * true
@@ -61,7 +58,7 @@ export class ListSkillAuthedIdentitiesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 20
