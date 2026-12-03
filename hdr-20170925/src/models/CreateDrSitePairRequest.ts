@@ -10,7 +10,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   autoCreateDrVpc?: boolean;
   /**
    * @remarks
-   * The ID of the production cloud.
+   * The ID of the primary cloud.
    * 
    * @example
    * uniq
@@ -18,7 +18,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteCloudId?: string;
   /**
    * @remarks
-   * The name of the production site.
+   * The name of the primary site.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteName?: string;
   /**
    * @remarks
-   * The region of the production site.
+   * The region of the primary site.
    * 
    * @example
    * cn-hangzhou
@@ -36,7 +36,9 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteRegionId?: string;
   /**
    * @remarks
-   * on_premise, cloud
+   * The type of the primary site. Valid values:
+   * - cloud: Cloud.
+   * - on_premise: On-premises data center.
    * 
    * This parameter is required.
    * 
@@ -46,7 +48,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteType?: string;
   /**
    * @remarks
-   * The VPC ID of the production site.
+   * The VPC ID of the primary site.
    * 
    * @example
    * vpc-bp1yi846esc2y08m6ws
@@ -54,7 +56,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteVpcId?: string;
   /**
    * @remarks
-   * The zone ID of the production site.
+   * The zone ID of the primary site.
    * 
    * @example
    * cn-hangzhou-h
@@ -62,7 +64,9 @@ export class CreateDrSitePairRequest extends $dara.Model {
   primarySiteZoneId?: string;
   /**
    * @remarks
-   * hdr_cdp: CDP with agent, hdr_ebs: base on ebs block replication
+   * The replication technology type. Valid values:
+   * - hdr_ebs: Cloud disk asynchronous replication disaster recovery.
+   * - hdr_cdp: Continuous replication disaster recovery.
    * 
    * This parameter is required.
    * 
@@ -72,7 +76,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   replicationType?: string;
   /**
    * @remarks
-   * The ID of the disaster recovery cloud.
+   * The ID of the secondary cloud.
    * 
    * @example
    * uniq
@@ -80,7 +84,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteCloudId?: string;
   /**
    * @remarks
-   * The name of the disaster recovery site.
+   * The name of the secondary site.
    * 
    * This parameter is required.
    * 
@@ -90,7 +94,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteName?: string;
   /**
    * @remarks
-   * The region of the disaster recovery site.
+   * The region of the secondary site.
    * 
    * This parameter is required.
    * 
@@ -100,7 +104,9 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteRegionId?: string;
   /**
    * @remarks
-   * on_premise, cloud
+   * The type of the secondary site. Valid values:
+   * - cloud: Cloud.
+   * - on_premise: On-premises data center.
    * 
    * @example
    * cloud
@@ -108,7 +114,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteType?: string;
   /**
    * @remarks
-   * The VPC ID of the disaster recovery site.
+   * The VPC ID of the secondary site.
    * 
    * @example
    * vpc-j6c9tjfhp3nd9bjxh73
@@ -116,7 +122,7 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteVpcId?: string;
   /**
    * @remarks
-   * The zone ID of the disaster recovery site.
+   * The zone ID of the secondary site.
    * 
    * @example
    * cn-shanghai-b
@@ -124,7 +130,11 @@ export class CreateDrSitePairRequest extends $dara.Model {
   secondarySiteZoneId?: string;
   /**
    * @remarks
-   * onpremise2cloud: non-cloud to aliyun, cloud2cloud: means region2region actually, but i18n key is already released, just follow., cross2cloud, zone2zone
+   * The disaster recovery type. Valid values:
+   * - zone2zone: Cross-zone disaster recovery.
+   * - cloud2cloud: Cross-region disaster recovery.
+   * - cross2cloud: Cross-cloud disaster recovery.
+   * - onpremise2cloud: On-premises to Alibaba Cloud disaster recovery.
    * 
    * This parameter is required.
    * 

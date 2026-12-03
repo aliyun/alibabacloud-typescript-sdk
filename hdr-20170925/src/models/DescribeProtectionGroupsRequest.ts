@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProtectionGroupsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values: FORWARD: forward replication (from production to disaster recovery); REVERSED: reverse replication (from disaster recovery to production).
+   * Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+   * - FORWARD: forward replication (from production to disaster recovery)
+   * - REVERSED: reverse replication (from disaster recovery to production)
    * 
    * @example
    * FORWARD,REVERSED
@@ -29,7 +31,7 @@ export class DescribeProtectionGroupsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The current page number for paging query. Default value: 1.
+   * The page number of the current page in a paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -37,7 +39,7 @@ export class DescribeProtectionGroupsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging query. Default value: 10.
+   * The number of entries to return on each page in a paged query. Default value: 10.
    * 
    * @example
    * 10
@@ -53,7 +55,9 @@ export class DescribeProtectionGroupsRequest extends $dara.Model {
   remoteCloudId?: string;
   /**
    * @remarks
-   * Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values: hdr_ebs: cloud disk asynchronous replication disaster recovery; hdr_cdp: continuous replication disaster recovery.
+   * Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+   * - hdr_ebs: cloud disk asynchronous replication disaster recovery
+   * - hdr_cdp: continuous replication disaster recovery
    * 
    * @example
    * hdr_ebs,hdr_cdp
@@ -69,7 +73,11 @@ export class DescribeProtectionGroupsRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values: zone2zone: cross-zone disaster recovery; cloud2cloud: cross-region disaster recovery; cross2cloud: cross-cloud disaster recovery; onpremise2cloud: on-premises to Alibaba Cloud.
+   * Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+   * - zone2zone: cross-zone disaster recovery
+   * - cloud2cloud: cross-region disaster recovery
+   * - cross2cloud: cross-cloud disaster recovery
+   * - onpremise2cloud: on-premises to Alibaba Cloud
    * 
    * @example
    * zone2zone,cloud2cloud

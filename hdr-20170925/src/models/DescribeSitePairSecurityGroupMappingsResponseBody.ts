@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically synchronize security group rules. If set to true, changes to rules at the primary site trigger automatic synchronization to the secondary site. Only synchronization from the primary site to the secondary site is supported.
+   * Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the direction from the primary site to the secondary site is supported.
    */
   autoSyncRule?: boolean;
   /**
    * @remarks
-   * The error code returned when the mapping is inconsistent. The value is an i18n error code key. This query operation does not return this field.
+   * The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.
    * 
    * @example
    * hdr.securityGroupMapping.primarySecurityGroupNotExist
@@ -18,7 +18,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   errorCode?: string;
   /**
    * @remarks
-   * The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This query operation does not return this field.
+   * The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
    * 
    * @example
    * {"primarySecurityGroupName":"sg-A"}
@@ -26,7 +26,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   errorParams?: string;
   /**
    * @remarks
-   * The ID of the primary site infrastructure. Used for non-cloud disaster recovery.
+   * The infrastructure ID of the primary site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -34,7 +34,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   primaryInfrastructureId?: string;
   /**
    * @remarks
-   * The details of the primary site security group.
+   * The security group details of the primary site.
    * 
    * @example
    * {\"name\":\"abc\"}
@@ -42,7 +42,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   primarySecurityGroupDetail?: string;
   /**
    * @remarks
-   * The ID of the primary site security group.
+   * The security group ID of the primary site.
    * 
    * @example
    * sg-bp11lb79hvf513bp9z
@@ -50,7 +50,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   primarySecurityGroupId?: string;
   /**
    * @remarks
-   * The name of the primary site security group.
+   * The security group name of the primary site.
    * 
    * @example
    * sg-A
@@ -58,7 +58,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   primarySecurityGroupName?: string;
   /**
    * @remarks
-   * The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.
+   * The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1
@@ -66,7 +66,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   secondaryInfrastructureId?: string;
   /**
    * @remarks
-   * The details of the secondary site security group.
+   * The security group details of the secondary site.
    * 
    * @example
    * {\"name\":\"abc\"}
@@ -74,7 +74,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   secondarySecurityGroupDetail?: string;
   /**
    * @remarks
-   * The ID of the secondary site security group.
+   * The security group ID of the secondary site.
    * 
    * @example
    * sg-j6ccwmiks6qgcem0ka
@@ -82,7 +82,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   secondarySecurityGroupId?: string;
   /**
    * @remarks
-   * The name of the secondary site security group.
+   * The security group name of the secondary site.
    * 
    * @example
    * sg-B
@@ -90,7 +90,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   secondarySecurityGroupName?: string;
   /**
    * @remarks
-   * The ID of the security group mapping.
+   * The security group mapping ID.
    * 
    * @example
    * nm-000s6m4oayoga6446ago
@@ -98,7 +98,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   securityGroupMappingId?: string;
   /**
    * @remarks
-   * The ID of the site pair.
+   * The site pair ID.
    * 
    * @example
    * s-0007l1j3pd3vpljjlpv3
@@ -106,10 +106,10 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
   sitePairId?: string;
   /**
    * @remarks
-   * The consistency status of the mapping. Valid values:
-   * - compliant: Consistent.
-   * - notcompliant: Inconsistent.
-   * - creating: Creating.
+   * The mapping consistency status. Valid values:
+   * - compliant: consistent
+   * - notcompliant: inconsistent
+   * - creating: creating
    * 
    * @example
    * compliant
@@ -195,7 +195,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappi
 export class DescribeSitePairSecurityGroupMappingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+   * The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
    * 
    * @example
    * 200
@@ -203,7 +203,7 @@ export class DescribeSitePairSecurityGroupMappingsResponseBody extends $dara.Mod
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful for a successful call, or the error description for a failed call.
+   * The return message. The value is successful if the call is successful, or the error description if the call fails.
    * 
    * @example
    * successful

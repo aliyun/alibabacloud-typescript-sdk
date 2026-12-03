@@ -32,7 +32,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
    * The zone name of the production site.
    * 
    * @example
-   * China (Zhangjiakou) Zone A
+   * China North 3 Zone A
    */
   primaryZoneName?: string;
   /**
@@ -64,7 +64,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
    * The zone name of the disaster recovery site.
    * 
    * @example
-   * China (Hong Kong) Zone B
+   * Hong Kong Zone B
    */
   secondaryZoneName?: string;
   /**

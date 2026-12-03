@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo extends $dara.Model {
   /**
    * @remarks
-   * The total disk capacity of protected instances in bytes. The current site pair list query API does not return this statistical field.
+   * The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 42949672960
@@ -13,7 +13,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo ext
   diskSizeOfProtectedServers?: number;
   /**
    * @remarks
-   * The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
+   * The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
    * 
    * @example
    * 42949672960
@@ -21,7 +21,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo ext
   diskSizeOfShadowServers?: number;
   /**
    * @remarks
-   * The number of protected instances under the site pair.
+   * The number of protected instances in the site pair.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo ext
   numberOfShadowServers?: number;
   /**
    * @remarks
-   * The number of unprotected instances under the site pair. Only ECS instances that have been added to the site pair are counted.
+   * The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo ext
   numberOfUnProtectedServers?: number;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-bp1n7xtv3h1rnpxbvl
@@ -105,7 +105,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo ext
 export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo extends $dara.Model {
   /**
    * @remarks
-   * The total disk capacity of protected instances in bytes. The current site pair list query API does not return this statistical field.
+   * The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 42949672960
@@ -113,7 +113,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo e
   diskSizeOfProtectedServers?: number;
   /**
    * @remarks
-   * The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
+   * The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
    * 
    * @example
    * 42949672960
@@ -121,7 +121,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo e
   diskSizeOfShadowServers?: number;
   /**
    * @remarks
-   * The number of protected instances under the site pair.
+   * The number of protected instances in the site pair.
    * 
    * @example
    * 1
@@ -145,7 +145,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo e
   numberOfShadowServers?: number;
   /**
    * @remarks
-   * The number of unprotected instances under the site pair. Only ECS instances that have been added to the site pair are counted.
+   * The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
    * 
    * @example
    * 1
@@ -153,7 +153,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo e
   numberOfUnProtectedServers?: number;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-bp1n7xtv3h1rnpxbvl
@@ -205,7 +205,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo e
 export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends $dara.Model {
   /**
    * @remarks
-   * The number of disks of protected instances under the site pair. The current site pair list query API does not return this statistical field.
+   * The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 1
@@ -213,7 +213,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   diskCountOfProtectedServers?: number;
   /**
    * @remarks
-   * The number of disks of unprotected instances under the site pair. The current site pair list query API does not return this statistical field.
+   * The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 1
@@ -221,7 +221,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   diskCountOfUnprotectedServers?: number;
   /**
    * @remarks
-   * The total disk capacity of protected instances in bytes. The current site pair list query API does not return this statistical field.
+   * The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 42949672960
@@ -229,7 +229,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   diskSizeOfProtectedServers?: number;
   /**
    * @remarks
-   * The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
+   * The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
    * 
    * @example
    * 42949672960
@@ -237,7 +237,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   diskSizeOfShadowServers?: number;
   /**
    * @remarks
-   * The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query API does not return this statistical field.
+   * The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 42949672960
@@ -245,7 +245,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   diskSizeOfUnprotectedServers?: number;
   /**
    * @remarks
-   * The number of protected instances under the site pair.
+   * The number of protected instances in the site pair.
    * 
    * @example
    * 1
@@ -253,7 +253,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   numberOfProtectedServers?: number;
   /**
    * @remarks
-   * The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.
+   * The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.
    * 
    * @example
    * 1
@@ -277,7 +277,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
   numberOfShadowServers?: number;
   /**
    * @remarks
-   * The number of unprotected instances under the site pair. Only ECS instances that have been added to the site pair are counted.
+   * The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
    * 
    * @example
    * 1
@@ -325,12 +325,12 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics extends 
 export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Model {
   /**
    * @remarks
-   * The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.
+   * The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.
    */
   allowActions?: string[];
   /**
    * @remarks
-   * The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.
+   * The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.
    * 
    * @example
    * 1739155241
@@ -338,7 +338,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   createdTime?: number;
   /**
    * @remarks
-   * The ID of the organization.
+   * The organization ID.
    * 
    * @example
    * 11
@@ -362,7 +362,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   primaryRegionId?: string;
   /**
    * @remarks
-   * The brief statistics of the production site. The current site pair list query API returns a null object.
+   * The brief statistics information of the production site. The current site pair list query API returns a null object.
    */
   primarySiteInfo?: DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo;
   /**
@@ -391,7 +391,9 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   primaryVpcId?: string;
   /**
    * @remarks
-   * hdr_cdp: CDP with agent, hdr_ebs: base on ebs block replication
+   * The replication technology type. Valid values:
+   * - hdr_ebs: asynchronous cloud disk replication disaster recovery
+   * - hdr_cdp: continuous replication disaster recovery
    * 
    * @example
    * hdr_ebs
@@ -423,7 +425,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   secondaryRegionId?: string;
   /**
    * @remarks
-   * The brief statistics of the disaster recovery site. The current site pair list query API returns a null object.
+   * The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.
    */
   secondarySiteInfo?: DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo;
   /**
@@ -452,7 +454,7 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   secondaryVpcId?: string;
   /**
    * @remarks
-   * **[Deprecated]** The number of protected instances under the site pair.
+   * **[Deprecated]** The number of protected instances in the site pair.
    * 
    * @example
    * 1
@@ -468,7 +470,11 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   sitePairId?: string;
   /**
    * @remarks
-   * onpremise2cloud: non-cloud to aliyun, cloud2cloud: means region2region actually, but i18n key is already released, just follow., cross2cloud, zone2zone
+   * The disaster recovery type. Valid values:
+   * - zone2zone: cross-zone disaster recovery
+   * - cloud2cloud: cross-region disaster recovery
+   * - cross2cloud: cross-cloud disaster recovery
+   * - onpremise2cloud: on-premises to Alibaba Cloud
    * 
    * @example
    * zone2zone
@@ -476,12 +482,16 @@ export class DescribeDrSitePairsResponseBodySitePairsSitePair extends $dara.Mode
   sitePairType?: string;
   /**
    * @remarks
-   * The brief statistics of the site pair.
+   * The brief statistics information of the site pair.
    */
   statistics?: DescribeDrSitePairsResponseBodySitePairsSitePairStatistics;
   /**
    * @remarks
-   * The upgrade status of the site pair. Valid values: NonUpgradeable: Not upgradeable. Upgradeable: Upgradeable. UpgradeError: Upgrade error. WaitForRestart: Waiting for restart.
+   * The upgrade status of the site pair. Valid values:
+   * - NonUpgradeable: not upgradeable
+   * - Upgradeable: upgradeable
+   * - UpgradeError: upgrade error
+   * - WaitForRestart: waiting for restart
    * 
    * @example
    * NonUpgradeable
@@ -605,7 +615,7 @@ export class DescribeDrSitePairsResponseBodySitePairs extends $dara.Model {
 export class DescribeDrSitePairsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 for a successful call, or a numeric string representing the error code for a failed call.
+   * The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
    * 
    * @example
    * 200
@@ -613,7 +623,7 @@ export class DescribeDrSitePairsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful for a successful call, or the error description for a failed call.
+   * The return message. The value is successful if the call is successful, or the error description if the call fails.
    * 
    * @example
    * successful
@@ -629,7 +639,7 @@ export class DescribeDrSitePairsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: 10.
+   * The number of entries to return on each page in a paged query. Default value: 10.
    * 
    * @example
    * 10
@@ -650,7 +660,7 @@ export class DescribeDrSitePairsResponseBody extends $dara.Model {
   sitePairs?: DescribeDrSitePairsResponseBodySitePairs;
   /**
    * @remarks
-   * Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on Code and Message.
+   * Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
    */
   success?: boolean;
   /**

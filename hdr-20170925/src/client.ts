@@ -34,6 +34,68 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds instances to a protection group.
+   * 
+   * @param request - AddProtectionEntitiesIntoGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddProtectionEntitiesIntoGroupResponse
+   */
+  async addProtectionEntitiesIntoGroupWithOptions(request: $_model.AddProtectionEntitiesIntoGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddProtectionEntitiesIntoGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentPort)) {
+      body["AgentPort"] = request.agentPort;
+    }
+
+    if (!$dara.isNull(request.deletionProtection)) {
+      body["DeletionProtection"] = request.deletionProtection;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.instanceIds)) {
+      body["InstanceIds"] = request.instanceIds;
+    }
+
+    if (!$dara.isNull(request.storageSetId)) {
+      body["StorageSetId"] = request.storageSetId;
+    }
+
+    if (!$dara.isNull(request.storageSetPartitionNumber)) {
+      body["StorageSetPartitionNumber"] = request.storageSetPartitionNumber;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddProtectionEntitiesIntoGroup",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddProtectionEntitiesIntoGroupResponse>(await this.callApi(params, req, runtime), new $_model.AddProtectionEntitiesIntoGroupResponse({}));
+  }
+
+  /**
+   * Adds instances to a protection group.
+   * 
+   * @param request - AddProtectionEntitiesIntoGroupRequest
+   * @returns AddProtectionEntitiesIntoGroupResponse
+   */
+  async addProtectionEntitiesIntoGroup(request: $_model.AddProtectionEntitiesIntoGroupRequest): Promise<$_model.AddProtectionEntitiesIntoGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addProtectionEntitiesIntoGroupWithOptions(request, runtime);
+  }
+
+  /**
    * Replaces the recovery point.
    * 
    * @param request - ChangeRecoveryPointRequest
@@ -192,9 +254,6 @@ export default class Client extends OpenApi {
   /**
    * Creates a site pair.
    * 
-   * @remarks
-   * The disaster recovery site type.
-   * 
    * @param request - CreateDrSitePairRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateDrSitePairResponse
@@ -282,9 +341,6 @@ export default class Client extends OpenApi {
   /**
    * Creates a site pair.
    * 
-   * @remarks
-   * The disaster recovery site type.
-   * 
    * @param request - CreateDrSitePairRequest
    * @returns CreateDrSitePairResponse
    */
@@ -295,9 +351,6 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a network mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @param request - CreateNetworkMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -354,9 +407,6 @@ export default class Client extends OpenApi {
   /**
    * Creates a network mapping.
    * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-   * 
    * @param request - CreateNetworkMappingRequest
    * @returns CreateNetworkMappingResponse
    */
@@ -366,7 +416,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a protection group.
+   * Create a protection group.
    * 
    * @param request - CreateProtectionGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -433,7 +483,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a protection group.
+   * Create a protection group.
    * 
    * @param request - CreateProtectionGroupRequest
    * @returns CreateProtectionGroupResponse
@@ -499,13 +549,6 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a security group mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: production to disaster recovery
-   * - DRILL: production to drill
-   * - PRODUCT: non-cloud to Alibaba Cloud
-   * Default value: DR.
    * 
    * @param request - CreateSecurityGroupMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -573,13 +616,6 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a security group mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: production to disaster recovery
-   * - DRILL: production to drill
-   * - PRODUCT: non-cloud to Alibaba Cloud
-   * Default value: DR.
    * 
    * @param request - CreateSecurityGroupMappingRequest
    * @returns CreateSecurityGroupMappingResponse
@@ -678,9 +714,6 @@ export default class Client extends OpenApi {
   /**
    * Creates a zone mapping.
    * 
-   * @remarks
-   * The zone ID of the production site.
-   * 
    * @param request - CreateZoneMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateZoneMappingResponse
@@ -719,9 +752,6 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a zone mapping.
-   * 
-   * @remarks
-   * The zone ID of the production site.
    * 
    * @param request - CreateZoneMappingRequest
    * @returns CreateZoneMappingResponse
@@ -776,9 +806,6 @@ export default class Client extends OpenApi {
   /**
    * Deletes a network mapping.
    * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-   * 
    * @param request - DeleteNetworkMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteNetworkMappingResponse
@@ -817,9 +844,6 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a network mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @param request - DeleteNetworkMappingRequest
    * @returns DeleteNetworkMappingResponse
@@ -916,9 +940,6 @@ export default class Client extends OpenApi {
   /**
    * Deletes a security group mapping.
    * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-   * 
    * @param request - DeleteSecurityGroupMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteSecurityGroupMappingResponse
@@ -957,9 +978,6 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a security group mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @param request - DeleteSecurityGroupMappingRequest
    * @returns DeleteSecurityGroupMappingResponse
@@ -1152,10 +1170,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the disaster recovery site pairs.
-   * 
-   * @remarks
-   * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.
+   * Queries the list of disaster recovery site pairs.
    * 
    * @param request - DescribeDrSitePairsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1202,10 +1217,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the disaster recovery site pairs.
-   * 
-   * @remarks
-   * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.
+   * Queries the list of disaster recovery site pairs.
    * 
    * @param request - DescribeDrSitePairsRequest
    * @returns DescribeDrSitePairsResponse
@@ -1272,9 +1284,6 @@ export default class Client extends OpenApi {
   /**
    * Queries network mappings.
    * 
-   * @remarks
-   * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
-   * 
    * @param request - DescribeNetworkMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeNetworkMappingsResponse
@@ -1314,9 +1323,6 @@ export default class Client extends OpenApi {
   /**
    * Queries network mappings.
    * 
-   * @remarks
-   * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
-   * 
    * @param request - DescribeNetworkMappingsRequest
    * @returns DescribeNetworkMappingsResponse
    */
@@ -1326,10 +1332,78 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries protection groups.
+   * Queries a list of protected instances.
    * 
-   * @remarks
-   * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
+   * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+   * 
+   * @param request - DescribeProtectionEntitiesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeProtectionEntitiesResponse
+   */
+  async describeProtectionEntitiesWithOptions(request: $_model.DescribeProtectionEntitiesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeProtectionEntitiesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      body["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.instanceName)) {
+      body["InstanceName"] = request.instanceName;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.protectionInstanceId)) {
+      body["ProtectionInstanceId"] = request.protectionInstanceId;
+    }
+
+    if (!$dara.isNull(request.statuses)) {
+      body["Statuses"] = request.statuses;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeProtectionEntities",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeProtectionEntitiesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeProtectionEntitiesResponse({}));
+  }
+
+  /**
+   * Queries a list of protected instances.
+   * 
+   * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+   * 
+   * @param request - DescribeProtectionEntitiesRequest
+   * @returns DescribeProtectionEntitiesResponse
+   */
+  // Deprecated
+  async describeProtectionEntities(request: $_model.DescribeProtectionEntitiesRequest): Promise<$_model.DescribeProtectionEntitiesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeProtectionEntitiesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries protection groups.
    * 
    * @param request - DescribeProtectionGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1397,9 +1471,6 @@ export default class Client extends OpenApi {
 
   /**
    * Queries protection groups.
-   * 
-   * @remarks
-   * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
    * 
    * @param request - DescribeProtectionGroupsRequest
    * @returns DescribeProtectionGroupsResponse
@@ -1740,14 +1811,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the security group mappings of a site pair.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: Production to disaster recovery.
-   * - DRILL: Production to drill.
-   * - PRODUCT: Non-cloud to Alibaba Cloud.
-   * Default value: DR.
+   * Queries the list of security group mappings for a site pair.
    * 
    * @param request - DescribeSitePairSecurityGroupMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1782,14 +1846,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the security group mappings of a site pair.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: Production to disaster recovery.
-   * - DRILL: Production to drill.
-   * - PRODUCT: Non-cloud to Alibaba Cloud.
-   * Default value: DR.
+   * Queries the list of security group mappings for a site pair.
    * 
    * @param request - DescribeSitePairSecurityGroupMappingsRequest
    * @returns DescribeSitePairSecurityGroupMappingsResponse
@@ -2038,7 +2095,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of zone mappings.
+   * Queries the zone mapping list.
    * 
    * @param request - DescribeZoneMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2069,7 +2126,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of zone mappings.
+   * Queries the zone mapping list.
    * 
    * @param request - DescribeZoneMappingsRequest
    * @returns DescribeZoneMappingsResponse
@@ -2438,6 +2495,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Removes protected instances from a protection group.
+   * 
+   * @param request - RemoveProtectionEntitiesFromGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveProtectionEntitiesFromGroupResponse
+   */
+  async removeProtectionEntitiesFromGroupWithOptions(request: $_model.RemoveProtectionEntitiesFromGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveProtectionEntitiesFromGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.deletionProtection)) {
+      body["DeletionProtection"] = request.deletionProtection;
+    }
+
+    if (!$dara.isNull(request.entityIds)) {
+      body["EntityIds"] = request.entityIds;
+    }
+
+    if (!$dara.isNull(request.groupId)) {
+      body["GroupId"] = request.groupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveProtectionEntitiesFromGroup",
+      version: "2017-09-25",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveProtectionEntitiesFromGroupResponse>(await this.callApi(params, req, runtime), new $_model.RemoveProtectionEntitiesFromGroupResponse({}));
+  }
+
+  /**
+   * Removes protected instances from a protection group.
+   * 
+   * @param request - RemoveProtectionEntitiesFromGroupRequest
+   * @returns RemoveProtectionEntitiesFromGroupResponse
+   */
+  async removeProtectionEntitiesFromGroup(request: $_model.RemoveProtectionEntitiesFromGroupRequest): Promise<$_model.RemoveProtectionEntitiesFromGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.removeProtectionEntitiesFromGroupWithOptions(request, runtime);
+  }
+
+  /**
    * Stops reverse replication.
    * 
    * @param request - ReversedDisableReplicationRequest
@@ -2590,7 +2697,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reverse-registers a protected instance.
+   * Reverses the registration of a protected instance.
    * 
    * @param request - ReversedRegisterServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2673,7 +2780,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reverse-registers a protected instance.
+   * Reverses the registration of a protected instance.
    * 
    * @param request - ReversedRegisterServerRequest
    * @returns ReversedRegisterServerResponse
@@ -2928,7 +3035,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates site pair information.
+   * Updates the site pair information.
    * 
    * @param request - UpdateDrSitePairRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2967,7 +3074,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates site pair information.
+   * Updates the site pair information.
    * 
    * @param request - UpdateDrSitePairRequest
    * @returns UpdateDrSitePairResponse
@@ -2979,13 +3086,6 @@ export default class Client extends OpenApi {
 
   /**
    * Updates a network mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: production to disaster recovery
-   * - DRILL: production to drill
-   * - PRODUCT: non-cloud to Alibaba Cloud
-   * Default value: DR.
    * 
    * @param request - UpdateNetworkMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3041,13 +3141,6 @@ export default class Client extends OpenApi {
 
   /**
    * Updates a network mapping.
-   * 
-   * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: production to disaster recovery
-   * - DRILL: production to drill
-   * - PRODUCT: non-cloud to Alibaba Cloud
-   * Default value: DR.
    * 
    * @param request - UpdateNetworkMappingRequest
    * @returns UpdateNetworkMappingResponse
@@ -3170,10 +3263,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a security group mapping.
-   * 
-   * @remarks
-   * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * Updates the security group mapping.
    * 
    * @param request - UpdateSecurityGroupMappingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3240,10 +3330,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a security group mapping.
-   * 
-   * @remarks
-   * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+   * Updates the security group mapping.
    * 
    * @param request - UpdateSecurityGroupMappingRequest
    * @returns UpdateSecurityGroupMappingResponse

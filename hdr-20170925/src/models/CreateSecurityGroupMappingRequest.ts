@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSecurityGroupMappingRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to create the security group for the disaster recovery site by copying the security group from the production site.
+   * Specifies whether to create a secondary site security group by copying the primary site security group.
    */
   autoCreateSecurityGroup?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically synchronize security group rules. If set to true, changes to the rules at the production site are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.
+   * Specifies whether to automatically synchronize security group rules. If set to true, changes to the primary site rules are automatically synchronized to the secondary site. Only synchronization from the primary site to the secondary site is supported.
    */
   autoSyncRule?: boolean;
   /**
    * @remarks
-   * The name specified during the automatic creation of the security group for the disaster recovery site. If not specified, the name of the production site security group is used.
+   * The name specified for automatic creation of the secondary site security group. If not specified, the name of the primary site security group is used.
    * 
    * @example
    * newSG
@@ -23,7 +23,7 @@ export class CreateSecurityGroupMappingRequest extends $dara.Model {
   createSecurityGroupName?: string;
   /**
    * @remarks
-   * The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+   * The ID of the primary site infrastructure. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -31,7 +31,7 @@ export class CreateSecurityGroupMappingRequest extends $dara.Model {
   primaryInfrastructureId?: string;
   /**
    * @remarks
-   * The security group ID of the production site.
+   * The ID of the primary site security group.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class CreateSecurityGroupMappingRequest extends $dara.Model {
   primarySecurityGroupId?: string;
   /**
    * @remarks
-   * The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+   * The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1
@@ -49,7 +49,7 @@ export class CreateSecurityGroupMappingRequest extends $dara.Model {
   secondaryInfrastructureId?: string;
   /**
    * @remarks
-   * The security group ID of the disaster recovery site.
+   * The ID of the secondary site security group.
    * 
    * @example
    * sg-j6ccwmiks6qgcem0ka
@@ -67,7 +67,7 @@ export class CreateSecurityGroupMappingRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values: DR for primary to secondary, DRILL for primary to drill, and PRODUCT for non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @example
    * DR

@@ -15,7 +15,11 @@ export class DescribeNetworkMappingsRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values:
+   * - DR: Production to disaster recovery.
+   * - DRILL: Production to drill.
+   * - PRODUCT: Non-cloud to Alibaba Cloud.
+   * Default value: DR.
    * 
    * @example
    * DR

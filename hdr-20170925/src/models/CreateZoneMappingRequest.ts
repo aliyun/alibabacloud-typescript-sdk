@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateZoneMappingRequest extends $dara.Model {
   /**
    * @remarks
-   * idc_2_cloud may not have id yet.
+   * The zone ID of the production site. In non-cloud-to-Alibaba Cloud (onpremise2cloud) scenarios, the production site may not have a zone ID.
    * 
    * @example
    * cn-hongkong-d
@@ -23,7 +23,7 @@ export class CreateZoneMappingRequest extends $dara.Model {
   secondaryZoneId?: string;
   /**
    * @remarks
-   * The site pair ID.
+   * The ID of the site pair.
    * 
    * This parameter is required.
    * 

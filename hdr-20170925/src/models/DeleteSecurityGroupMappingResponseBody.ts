@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSecurityGroupMappingResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 for a successful call, or a numeric string representing the error code for a failed call.
+   * The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class DeleteSecurityGroupMappingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. If the value is false, the gateway maps the result to an API error based on the Code and Message values.
+   * Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

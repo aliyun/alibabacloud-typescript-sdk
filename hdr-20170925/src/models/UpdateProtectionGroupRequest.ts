@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateProtectionGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the production site storage set.
+   * The ID of the storage set at the production site.
    * 
    * @example
    * ss-000000000002
@@ -33,7 +33,7 @@ export class UpdateProtectionGroupRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the production site storage set.
+   * The ID of the storage set at the production site.
    * 
    * @example
    * ss-000000000001
@@ -49,7 +49,7 @@ export class UpdateProtectionGroupRequest extends $dara.Model {
   replicaBandwidth?: number;
   /**
    * @remarks
-   * The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for production.
+   * The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for the production site.
    * 
    * This parameter is required.
    * 

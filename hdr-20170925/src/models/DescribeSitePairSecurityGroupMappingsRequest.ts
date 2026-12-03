@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the site pair.
+   * The site pair ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,11 @@ export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
    * 
    * @example
    * DR

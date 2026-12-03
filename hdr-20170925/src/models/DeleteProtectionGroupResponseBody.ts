@@ -21,7 +21,7 @@ export class DeleteProtectionGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
+   * The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
    * 
    * @example
    * 01A20C92-85F8-8883-9741-74FFCEA51C9B
@@ -29,7 +29,7 @@ export class DeleteProtectionGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

@@ -10,7 +10,7 @@ export class UpdateSecurityGroupMappingRequest extends $dara.Model {
   autoCreateSecurityGroup?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically synchronize security group rules. If the value is true, changes to the production site rules are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.
+   * Specifies whether to automatically synchronize security group rules. If set to true, changes to the rules at the production site are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.
    */
   autoSyncRule?: boolean;
   /**
@@ -77,7 +77,11 @@ export class UpdateSecurityGroupMappingRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
    * 
    * @example
    * DR

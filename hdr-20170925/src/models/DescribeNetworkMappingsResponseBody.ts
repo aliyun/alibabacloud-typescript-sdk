@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.
+   * The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.
    * 
    * @example
    * hdr.networkMapping.primaryNetworkNotExist
@@ -13,7 +13,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   errorCode?: string;
   /**
    * @remarks
-   * The parameters attached to the error code in JSON string format, which are used to fill placeholders in the error message. This field is not returned by the current query operation.
+   * The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.
    * 
    * @example
    * {"primaryNetworkName":"vsw-A"}
@@ -29,7 +29,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   networkMappingId?: string;
   /**
    * @remarks
-   * The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+   * The infrastructure ID of the primary site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -37,7 +37,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   primaryInfrastructureId?: string;
   /**
    * @remarks
-   * The vSwitch details of the production site.
+   * The vSwitch details of the primary site.
    * 
    * @example
    * {\"name\":\"abc\"}
@@ -45,7 +45,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   primaryNetworkDetail?: string;
   /**
    * @remarks
-   * The vSwitch ID of the production site.
+   * The vSwitch ID of the primary site.
    * 
    * @example
    * vsw-bp1fzplnv9tjfhp3nd9
@@ -53,7 +53,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   primaryNetworkId?: string;
   /**
    * @remarks
-   * The vSwitch name of the production site.
+   * The vSwitch name of the primary site.
    * 
    * @example
    * vsw-A
@@ -61,7 +61,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   primaryNetworkName?: string;
   /**
    * @remarks
-   * The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+   * The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1
@@ -69,7 +69,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   secondaryInfrastructureId?: string;
   /**
    * @remarks
-   * The vSwitch details of the disaster recovery site.
+   * The vSwitch details of the secondary site.
    * 
    * @example
    * {\"name\":\"abc\"}
@@ -77,7 +77,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   secondaryNetworkDetail?: string;
   /**
    * @remarks
-   * The vSwitch ID of the disaster recovery site.
+   * The vSwitch ID of the secondary site.
    * 
    * @example
    * vsw-j6cqa0wy6k4uqs0eyok
@@ -85,7 +85,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   secondaryNetworkId?: string;
   /**
    * @remarks
-   * The vSwitch name of the disaster recovery site.
+   * The vSwitch name of the secondary site.
    * 
    * @example
    * vsw-B
@@ -101,7 +101,10 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   sitePairId?: string;
   /**
    * @remarks
-   * compliant, notcompliant, creating
+   * The mapping consistency status. Valid values:
+   * - compliant: Consistent.
+   * - notcompliant: Inconsistent.
+   * - creating: Creating.
    * 
    * @example
    * compliant
@@ -214,7 +217,7 @@ export class DescribeNetworkMappingsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

@@ -29,7 +29,7 @@ export class DeleteNetworkMappingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on Code and Message.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

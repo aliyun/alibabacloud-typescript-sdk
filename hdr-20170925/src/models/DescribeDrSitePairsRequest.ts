@@ -13,7 +13,7 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: 10.
+   * The number of entries to return on each page in a paged query. Default value: 10.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * format is JSON list String
+   * The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.
    * 
    * @example
    * s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a
@@ -29,7 +29,11 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   sitePairIds?: string;
   /**
    * @remarks
-   * filter by site pair type, split with ,
+   * Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:
+   * - zone2zone: cross-zone disaster recovery
+   * - cloud2cloud: cross-region disaster recovery
+   * - cross2cloud: cross-cloud disaster recovery
+   * - onpremise2cloud: on-premises to Alibaba Cloud
    * 
    * @example
    * zone2zone
@@ -37,7 +41,9 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   sitePairType?: string;
   /**
    * @remarks
-   * query statistics
+   * Specifies whether to return statistics information. Valid values:
+   * - true: returns statistics information such as the number of protection groups
+   * - false: does not return statistics information
    */
   statistics?: boolean;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNetworkMappingRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the network mapping.
+   * The network mapping ID.
    * 
    * @example
    * nm-000lzfxh3rh93zxxz39h
@@ -13,7 +13,7 @@ export class DeleteNetworkMappingRequest extends $dara.Model {
   networkMappingId?: string;
   /**
    * @remarks
-   * The ID of the site pair.
+   * The site pair ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,11 @@ export class DeleteNetworkMappingRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values:
+   * - DR: Production to disaster recovery.
+   * - DRILL: Production to drill.
+   * - PRODUCT: Non-cloud to Alibaba Cloud.
+   * Default value: DR.
    * 
    * @example
    * DR

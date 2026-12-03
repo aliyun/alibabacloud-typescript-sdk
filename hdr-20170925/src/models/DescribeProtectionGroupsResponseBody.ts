@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.
+   * The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   code?: string;
   /**
    * @remarks
-   * ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, SET_USER_AKSK
+   * The event type. Valid values: ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, and SET_USER_AKSK.
    * 
    * @example
    * ALARM
@@ -21,7 +21,10 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   eventType?: string;
   /**
    * @remarks
-   * CRITICAL, WARNING, INFO
+   * The level of the event. Valid values:
+   * - CRITICAL: critical
+   * - WARNING: warning
+   * - INFO: info
    * 
    * @example
    * CRITICAL
@@ -29,7 +32,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   level?: string;
   /**
    * @remarks
-   * The event detail parameters. The parameters are in JSON string format.
+   * The detailed parameters of the event in JSON string format.
    * 
    * @example
    * {}
@@ -75,12 +78,14 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
 export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup extends $dara.Model {
   /**
    * @remarks
-   * The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has active zone and secondary zone mappings, vSwitch mappings, and security group mappings at the same time. Otherwise, an empty array is returned.
+   * The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
    */
   allowActions?: string[];
   /**
    * @remarks
-   * The current replication direction. Valid values: FORWARD: forward replication; REVERSED: reverse replication.
+   * The current replication direction. Valid values:
+   * - FORWARD: forward replication
+   * - REVERSED: reverse replication
    * 
    * @example
    * FORWARD
@@ -112,7 +117,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   drillGroupId?: string;
   /**
    * @remarks
-   * The error code returned when an exception occurs in the protection group. The error code is in the format of an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+   * The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
    * 
    * @example
    * hdr.replicaGroup.ReplicaGroupInInvalidStatus
@@ -120,7 +125,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   errorCode?: string;
   /**
    * @remarks
-   * The parameters attached to the error code. The parameters are in JSON string format and are used to fill placeholders in the error message.
+   * The parameters attached to the error code in JSON string format. These parameters are used to fill placeholders in the error message.
    * 
    * @example
    * {"replicaGroupId":"pg-0007l1j3pd3vpljjlpv3","status":"invalid"}
@@ -128,7 +133,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   errorParams?: string;
   /**
    * @remarks
-   * The list of events for the protection group. The events are stored as JSON strings in the database and are deserialized upon output.
+   * The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.
    */
   events?: DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents[];
   /**
@@ -165,7 +170,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   groupId?: string;
   /**
    * @remarks
-   * The actual recovery time objective (RTO) of the most recent failover or failback, in seconds.
+   * The actual recovery time objective (RTO) of the last failover or failback, in seconds.
    * 
    * @example
    * 180
@@ -221,7 +226,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   productStorageSetName?: string;
   /**
    * @remarks
-   * The actual current RPO of the protection group, in seconds. The minimum value is 5.
+   * The actual RPO of the protection group, in seconds. The minimum value is 5.
    * 
    * @example
    * 300
@@ -261,7 +266,38 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   sitePairId?: string;
   /**
    * @remarks
-   * The status of the protection group. Valid values: initial: initializing; addingEntities: adding instances; addingEntitiesError: failed to add instances; removingEntities: removing instances; removingEntitiesError: failed to remove instances; enableReplicating: starting replication; enableReplicatingError: failed to start replication; disableReplicating: stopping replication; disableReplicatingError: failed to stop replication; fullReplicating: performing full replication; replicating: performing incremental replication; replicatingError: replication error; failovering: performing failover; failoverError: failover error; failovered: failover completed; committing: confirming failover; commitError: failover confirmation error; committed: failover confirmation completed; reversedRegistering: performing reverse registration (continuous replication only); reversedRegistered: reverse registration completed (continuous replication only); reversedRegisterError: reverse registration error (continuous replication only); reversedFullReplicating: performing reverse full replication; reversedReplicatingError: reverse replication error; reversedReplicating: performing reverse incremental replication; reversedEnableReplicating: starting reverse replication; reversedEnableReplicatingError: failed to start reverse replication; reversedDisableReplicating: stopping reverse replication; reversedDisableReplicatingError: failed to stop reverse replication; failbacking: performing failback; failbacked: failback completed; failbackError: failback failed.
+   * The status of the protection group. Valid values:
+   * - initial: initializing
+   * - addingEntities: adding instances
+   * - addingEntitiesError: failed to add instances
+   * - removingEntities: removing instances
+   * - removingEntitiesError: failed to remove instances
+   * - enableReplicating: enabling replication
+   * - enableReplicatingError: failed to enable replication
+   * - disableReplicating: disabling replication
+   * - disableReplicatingError: failed to disable replication
+   * - fullReplicating: performing full replication
+   * - replicating: performing incremental replication
+   * - replicatingError: replication error
+   * - failovering: performing failover
+   * - failoverError: failover error
+   * - failovered: failover completed
+   * - committing: committing failover
+   * - commitError: failover commit error
+   * - committed: failover committed
+   * - reversedRegistering: performing reverse registration (continuous replication only)
+   * - reversedRegistered: reverse registration completed (continuous replication only)
+   * - reversedRegisterError: reverse registration error (continuous replication only)
+   * - reversedFullReplicating: performing reverse full replication
+   * - reversedReplicatingError: reverse replication error
+   * - reversedReplicating: performing reverse incremental replication
+   * - reversedEnableReplicating: enabling reverse replication
+   * - reversedEnableReplicatingError: failed to enable reverse replication
+   * - reversedDisableReplicating: disabling reverse replication
+   * - reversedDisableReplicatingError: failed to disable reverse replication
+   * - failbacking: performing failback
+   * - failbacked: failback completed
+   * - failbackError: failback failed
    * 
    * @example
    * initial
@@ -395,7 +431,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroups extends $dara.
 export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.
+   * The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.
    * 
    * @example
    * 200
@@ -403,7 +439,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. A value of successful indicates success. A value of an error description indicates failure.
+   * The returned message. A value of successful indicates success. An error description indicates failure.
    * 
    * @example
    * successful
@@ -411,7 +447,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The current page number for paging query. Default value: 1.
+   * The page number of the current page in a paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -419,7 +455,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging query. Default value: 10.
+   * The number of entries to return on each page in a paged query. Default value: 10.
    * 
    * @example
    * 10
@@ -432,7 +468,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   protectionGroups?: DescribeProtectionGroupsResponseBodyProtectionGroups;
   /**
    * @remarks
-   * The ID of the request. The request ID is generated and passed through by the POP gateway for troubleshooting.
+   * The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.
    * 
    * @example
    * 01A20C92-85F8-8883-9741-74FFCEA51C9B
@@ -440,12 +476,12 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
    */
   success?: boolean;
   /**
    * @remarks
-   * The total number of records that meet the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 21

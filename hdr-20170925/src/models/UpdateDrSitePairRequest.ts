@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDrSitePairRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the primary site.
+   * The primary site name.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdateDrSitePairRequest extends $dara.Model {
   primarySiteName?: string;
   /**
    * @remarks
-   * The name of the secondary site.
+   * The secondary site name.
    * 
    * This parameter is required.
    * 

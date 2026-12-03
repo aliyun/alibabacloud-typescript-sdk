@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNetworkMappingRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the primary site infrastructure. Used for non-cloud disaster recovery.
+   * The ID of the production site infrastructure. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -13,7 +13,7 @@ export class CreateNetworkMappingRequest extends $dara.Model {
   primaryInfrastructureId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch at the primary site.
+   * The ID of the production site vSwitch.
    * 
    * @example
    * vsw-bp1fzplnv9tjfhp3nd9
@@ -21,7 +21,7 @@ export class CreateNetworkMappingRequest extends $dara.Model {
   primaryNetworkId?: string;
   /**
    * @remarks
-   * The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.
+   * The ID of the disaster recovery site infrastructure. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1
@@ -29,7 +29,7 @@ export class CreateNetworkMappingRequest extends $dara.Model {
   secondaryInfrastructureId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch at the secondary site.
+   * The ID of the disaster recovery site vSwitch.
    * 
    * @example
    * vsw-j6cqa0wy6k4uqs0eyok
@@ -47,7 +47,7 @@ export class CreateNetworkMappingRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values: DR: from production to disaster recovery; DRILL: from production to drill; PRODUCT: from non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @example
    * DR
@@ -55,7 +55,7 @@ export class CreateNetworkMappingRequest extends $dara.Model {
   siteScopeType?: string;
   /**
    * @remarks
-   * VSWITCH and SECURITY_GROUP
+   * The ID of the zone mapping to which the network mapping belongs. A vSwitch mapping must belong to an existing zone mapping.
    * 
    * @example
    * zm-000zdtbvh5vnhdbbdhnv

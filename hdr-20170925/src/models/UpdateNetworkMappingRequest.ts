@@ -13,7 +13,7 @@ export class UpdateNetworkMappingRequest extends $dara.Model {
   drInfrastructureId?: string;
   /**
    * @remarks
-   * The ID of the network mapping.
+   * The network mapping ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateNetworkMappingRequest extends $dara.Model {
   networkMappingId?: string;
   /**
    * @remarks
-   * The ID of the production site vSwitch.
+   * The vSwitch ID of the production site.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class UpdateNetworkMappingRequest extends $dara.Model {
   productInfrastructureId?: string;
   /**
    * @remarks
-   * The ID of the disaster recovery site vSwitch.
+   * The vSwitch ID of the disaster recovery site.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class UpdateNetworkMappingRequest extends $dara.Model {
   secondaryNetworkId?: string;
   /**
    * @remarks
-   * The ID of the site pair.
+   * The site pair ID.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,11 @@ export class UpdateNetworkMappingRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL
+   * The resource mapping type. Valid values:
+   * - DR: production to disaster recovery
+   * - DRILL: production to drill
+   * - PRODUCT: non-cloud to Alibaba Cloud
+   * Default value: DR.
    * 
    * @example
    * DR

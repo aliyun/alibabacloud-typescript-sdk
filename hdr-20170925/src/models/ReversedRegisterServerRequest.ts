@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReversedRegisterServerRequest extends $dara.Model {
   /**
    * @remarks
-   * The client version.
+   * The agent version.
    * 
    * @example
    * 3.7.3

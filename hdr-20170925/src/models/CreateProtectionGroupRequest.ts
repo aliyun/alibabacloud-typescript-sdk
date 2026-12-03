@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProtectionGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The storage set ID of the production site.
+   * The storage set ID of the disaster recovery site.
    * 
    * @example
    * ss-000000000002
@@ -23,7 +23,7 @@ export class CreateProtectionGroupRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The infrastructure ID of the production site. This parameter is used for non-cloud disaster recovery.
+   * The infrastructure ID of the production site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -57,7 +57,7 @@ export class CreateProtectionGroupRequest extends $dara.Model {
   replicaBandwidth?: number;
   /**
    * @remarks
-   * The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.
+   * The desired Recovery Point Objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900.
    * 
    * @example
    * 900
@@ -65,7 +65,7 @@ export class CreateProtectionGroupRequest extends $dara.Model {
   rpo?: number;
   /**
    * @remarks
-   * The infrastructure ID of the disaster recovery site. This parameter is used for non-cloud disaster recovery.
+   * The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1

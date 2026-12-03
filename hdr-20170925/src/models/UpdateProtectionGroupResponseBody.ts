@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateProtectionGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+   * The return code. The value is 200 if the call is successful. If the call fails, the value is a numeric string that corresponds to the error code.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class UpdateProtectionGroupResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful for a successful call, or the error description for a failed call.
+   * The return message. The value is successful if the call is successful. If the call fails, the value is the error description.
    * 
    * @example
    * successful
