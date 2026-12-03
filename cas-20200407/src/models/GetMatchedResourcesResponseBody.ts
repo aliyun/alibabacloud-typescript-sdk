@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMatchedResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 请求接口返回的数据。
+   * The data returned by the API operation.
    * 
    * @example
    * []
@@ -13,7 +13,7 @@ export class GetMatchedResourcesResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * 分页参数：结果集的最大数量，默认值为 20。
+   * The maximum number of entries in the result set. Default value: 20.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class GetMatchedResourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * 下一个查询开始 Token，NextToken 为空说明没有下一个。
+   * The token for the next query. If the value is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -29,7 +29,7 @@ export class GetMatchedResourcesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * 本次请求的 ID。
+   * The ID of the request.
    * 
    * @example
    * 26F62CED-1E0E-51AA-B8EB-BCD61C5B0C50

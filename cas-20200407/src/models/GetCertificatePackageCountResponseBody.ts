@@ -13,7 +13,7 @@ export class GetCertificatePackageCountResponseBody extends $dara.Model {
   noticeCountDetail?: string;
   /**
    * @remarks
-   * The product details of certificate brands.
+   * The product details for certificate brands.
    * 
    * @example
    * [
@@ -48,7 +48,7 @@ export class GetCertificatePackageCountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of domain names bound to the certificates.
+   * The total number of domain names bound to certificates.
    * 
    * @example
    * {TotalCount=573, RemainCount=243, FreeQuota=10, UsedCount=330}
@@ -56,7 +56,7 @@ export class GetCertificatePackageCountResponseBody extends $dara.Model {
   totalCountDetail?: string;
   /**
    * @remarks
-   * The usage of the hosting quota.
+   * The usage of the managed quota.
    * 
    * @example
    * {TotalCount=177, ValidCount=6, RemainCount=129, UsedCount=48}

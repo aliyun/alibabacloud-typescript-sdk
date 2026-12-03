@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateContactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The contact ID.
+   * The ID of the contact.
    * 
    * @example
    * 1352570
@@ -13,7 +13,7 @@ export class UpdateContactResponseBody extends $dara.Model {
   contactId?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 71CE8C5B-3737-52A9-97D0-2A9746059A45

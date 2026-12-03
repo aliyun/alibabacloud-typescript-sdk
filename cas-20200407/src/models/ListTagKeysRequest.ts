@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagKeysRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page displayed in a paged query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListTagKeysRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries in the result set. Default value: 20.
+   * The maximum number of results to return for a paged query. Default value: 20.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListTagKeysRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. An empty value of NextToken indicates that there is no next page.
+   * The token used to start the next query. An empty value indicates that no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -29,7 +29,7 @@ export class ListTagKeysRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query.
+   * The maximum number of entries to return on each page for paging in a paged query.
    * 
    * @example
    * 1000
@@ -50,12 +50,12 @@ export class ListTagKeysRequest extends $dara.Model {
    * The resource group ID.
    * 
    * @example
-   * rg-cd1f2g3h4i\\"\\"
+   * rg-cd1f2g3h4i\"\"
    */
   resourceGroupId?: string;
   /**
    * @remarks
-   * The resource type. The value is fixed as **instance**.
+   * The resource type. Set the value to **instance**.
    * 
    * This parameter is required.
    * 

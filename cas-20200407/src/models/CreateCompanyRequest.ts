@@ -30,7 +30,7 @@ export class CreateCompanyRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * 91330100MA00000000
    */
   companyCode?: string;
   /**

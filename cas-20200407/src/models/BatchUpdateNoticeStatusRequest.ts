@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchUpdateNoticeStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of primary key IDs to be synchronized to Certificate Service. Separate multiple IDs with commas (,).
+   * The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class BatchUpdateNoticeStatusRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The business code of the message notification. The value is fixed to ssl.
+   * The business code for message notifications. The value is fixed to ssl.
    * 
    * @example
    * ssl
@@ -33,7 +33,7 @@ export class BatchUpdateNoticeStatusRequest extends $dara.Model {
   noticeBiz?: string;
   /**
    * @remarks
-   * Specifies whether to enable message notification. Valid values:
+   * Specifies whether to enable message notifications. Valid values:
    * - --enable: Enabled.
    * - --disable: Disabled.
    * 

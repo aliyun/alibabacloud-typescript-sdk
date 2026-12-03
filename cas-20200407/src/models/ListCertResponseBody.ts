@@ -27,7 +27,7 @@ export class ListCertResponseBodyCertList extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * The start date of the certificate\\"s validity period. This value is a UNIX timestamp in milliseconds.
+   * The start date of the certificate\"s validity period. This value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1665819958000

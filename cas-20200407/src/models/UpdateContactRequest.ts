@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateContactRequest extends $dara.Model {
   /**
    * @remarks
-   * The contact ID.
+   * The ID of the contact.
    * 
    * This parameter is required.
    * 
@@ -47,10 +47,10 @@ export class UpdateContactRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+   * The webhook URLs for DingTalk, WeCom, or Lark bots, provided as a string in list format.
    * 
    * @example
-   * [\\"https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\\"]
+   * [\"https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\"]
    */
   webhooks?: string;
   static names(): { [key: string]: string } {

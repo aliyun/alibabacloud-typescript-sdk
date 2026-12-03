@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrusteeOrderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of results to return.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class ListTrusteeOrderResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. If NextToken is empty, no more results are available.
+   * The pagination token for the next query. If this parameter is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f

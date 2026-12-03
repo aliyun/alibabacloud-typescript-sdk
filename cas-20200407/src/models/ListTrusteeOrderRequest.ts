@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrusteeOrderRequest extends $dara.Model {
   /**
    * @remarks
-   * The certificate ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.
+   * The certificate ID. You must specify either CertificateId or OrderId.
    * 
    * @example
    * 23787679
@@ -13,7 +13,7 @@ export class ListTrusteeOrderRequest extends $dara.Model {
   certificateId?: number;
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of results to return.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListTrusteeOrderRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. If NextToken is empty, no more results are available.
+   * The pagination token for the next query. If this parameter is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -29,7 +29,7 @@ export class ListTrusteeOrderRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The order ID. You must specify either CertificateId or OrderId. Both cannot be empty at the same time.
+   * The order ID. You must specify either CertificateId or OrderId.
    * 
    * @example
    * 14933279

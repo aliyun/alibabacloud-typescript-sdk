@@ -214,7 +214,7 @@ export class ListDeploymentJobResourceResponseBodyData extends $dara.Model {
    * Other metadata about the cloud product resource.
    * 
    * @example
-   * {\\"camera_model\\":\\"GIFSHOW [1267087617][OnePlus
+   * {\"camera_model\":\"GIFSHOW [1267087617][OnePlus
    */
   remark?: string;
   /**

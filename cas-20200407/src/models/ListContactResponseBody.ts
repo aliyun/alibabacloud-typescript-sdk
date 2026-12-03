@@ -61,7 +61,7 @@ export class ListContactResponseBodyContactList extends $dara.Model {
    * The webhook URL.
    * 
    * @example
-   * [\\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\\",\\"https://oapi.dingtalk.com/robot/send?access_token=XXX\\",\\"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\\"]
+   * [\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\",\"https://oapi.dingtalk.com/robot/send?access_token=XXX\",\"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\"]
    */
   webhooks?: string;
   static names(): { [key: string]: string } {

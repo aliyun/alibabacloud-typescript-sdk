@@ -95,7 +95,7 @@ export class DescribeDeploymentJobResponseBody extends $dara.Model {
    * The configurations of the deployment task.
    * 
    * @example
-   * {\\"shareCertIds\\":[],\\"certIds\\":[12342649,12304338,12067351,9957285]}
+   * {\"shareCertIds\":[],\"certIds\":[12342649,12304338,12067351,9957285]}
    */
   config?: string;
   /**

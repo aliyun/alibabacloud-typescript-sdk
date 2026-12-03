@@ -45,7 +45,7 @@ export class UploadUserCertificateRequestTags extends $dara.Model {
 export class UploadUserCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the non-SM certificate in PEM format.
+   * The content of a non-ShangMi certificate in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----
@@ -53,15 +53,15 @@ export class UploadUserCertificateRequest extends $dara.Model {
   cert?: string;
   /**
    * @remarks
-   * The client token used to ensure the idempotence of the request.
+   * The client token that is used to ensure the idempotence of the request.
    * 
    * @example
-   * XXX
+   * upload-cert-20261110-9b7c4d2e
    */
   clientToken?: string;
   /**
    * @remarks
-   * The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+   * The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -71,7 +71,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   encryptCert?: string;
   /**
    * @remarks
-   * The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+   * The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -81,7 +81,15 @@ export class UploadUserCertificateRequest extends $dara.Model {
   encryptPrivateKey?: string;
   /**
    * @remarks
-   * The private key of the non-SM certificate in PEM format.
+   * The identifier of the upload instance after certificate upload hosting is enabled.
+   * 
+   * @example
+   * cas-upload-566ecc695fe349829e29
+   */
+  instanceId?: string;
+  /**
+   * @remarks
+   * The private key content of a non-ShangMi certificate in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -91,7 +99,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.
+   * The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
    * > Certificate names must be unique within the same account.
    * 
    * This parameter is required.
@@ -102,7 +110,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-ae****vty
@@ -110,7 +118,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+   * The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -120,7 +128,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   signCert?: string;
   /**
    * @remarks
-   * The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+   * The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -139,6 +147,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
       clientToken: 'ClientToken',
       encryptCert: 'EncryptCert',
       encryptPrivateKey: 'EncryptPrivateKey',
+      instanceId: 'InstanceId',
       key: 'Key',
       name: 'Name',
       resourceGroupId: 'ResourceGroupId',
@@ -154,6 +163,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
       clientToken: 'string',
       encryptCert: 'string',
       encryptPrivateKey: 'string',
+      instanceId: 'string',
       key: 'string',
       name: 'string',
       resourceGroupId: 'string',

@@ -27,7 +27,7 @@ export class ListDeploymentJobResponseBodyData extends $dara.Model {
    * The list of SSL certificates.
    * 
    * @example
-   * [{\\"Type\\": \\"Server\\", \\"Id\\": \\"22803164-cn-hangzhou\\"}]
+   * [{\"Type\": \"Server\", \"Id\": \"22803164-cn-hangzhou\"}]
    */
   certificates?: any;
   /**

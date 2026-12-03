@@ -41,10 +41,10 @@ export class CreateContactRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
+   * The webhook URLs for DingTalk, WeCom, or Lark chatbots. The value is a string in list format.
    * 
    * @example
-   * [\\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\\"]
+   * [\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\"]
    */
   webhooks?: string;
   static names(): { [key: string]: string } {

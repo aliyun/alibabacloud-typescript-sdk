@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetContactRequest extends $dara.Model {
   /**
    * @remarks
-   * The contact ID.
+   * The ID of the contact.
+   * This parameter is required. If this parameter is not specified, a MissingParameter (400) error is returned.
    * 
    * This parameter is required.
    * 

@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/cas20200407",
-  "version": "3.2.17",
+  "version": "3.2.18",
   "description": "",
   "main": "dist/client.js",
   "scripts": {
@@ -20,7 +20,8 @@
   },
   "dependencies": {
     "@darabonba/typescript": "^1.0.0",
-    "@alicloud/openapi-core": "^1.0.8"
+    "@alicloud/gateway-pop": "^0.0.8",
+    "@alicloud/openapi-core": "^1.0.10"
   },
   "files": [
     "dist",

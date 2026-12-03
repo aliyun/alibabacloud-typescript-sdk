@@ -13,7 +13,7 @@ export class ListCompaniesRequest extends $dara.Model {
   companyId?: number;
   /**
    * @remarks
-   * The page number of the current page. Default value: 1.
+   * The current page number. Default value: 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListCompaniesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The search keyword. For example, a keyword for the company name, province, country code, or city.
+   * The search keyword, such as the company name, province, country code, or city.
    * 
    * @example
    * test
@@ -29,7 +29,7 @@ export class ListCompaniesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The number of contacts to display per page in a paged query.
+   * The number of contacts to display on each page during paging.
    * 
    * @example
    * 20

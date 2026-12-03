@@ -21,17 +21,35 @@ export class UploadUserCertificateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The instance ID of the certificate to operate on.
+   * The instance ID of the certificate to be operated on.
    * 
    * @example
    * cas-upload-xki1d0
    */
   resourceId?: string;
+  /**
+   * @remarks
+   * The primary key of the upload instance.
+   * 
+   * @example
+   * 888
+   */
+  uploadInstanceId?: number;
+  /**
+   * @remarks
+   * The identifier of the upload instance.
+   * 
+   * @example
+   * cas-upload-566ecc695fe349829e29
+   */
+  uploadInstanceInstanceId?: string;
   static names(): { [key: string]: string } {
     return {
       certId: 'CertId',
       requestId: 'RequestId',
       resourceId: 'ResourceId',
+      uploadInstanceId: 'UploadInstanceId',
+      uploadInstanceInstanceId: 'UploadInstanceInstanceId',
     };
   }
 
@@ -40,6 +58,8 @@ export class UploadUserCertificateResponseBody extends $dara.Model {
       certId: 'number',
       requestId: 'string',
       resourceId: 'string',
+      uploadInstanceId: 'number',
+      uploadInstanceInstanceId: 'string',
     };
   }
 

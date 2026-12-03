@@ -15,7 +15,7 @@ export class UploadCsrRequest extends $dara.Model {
   csr?: string;
   /**
    * @remarks
-   * The content of the certificate\\"s private key in PEM format.
+   * The content of the certificate\"s private key in PEM format.
    * 
    * @example
    * -----BEGIN RSA PRIVATE KEY----- MII.... -----END RSA PRIVATE KEY-----

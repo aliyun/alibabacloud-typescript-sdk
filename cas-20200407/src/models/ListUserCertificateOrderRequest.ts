@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserCertificateOrderRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paginated query.
+   * The current page number for pagination.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The keyword for fuzzy search. Matches the domain name or the corresponding resource ID.
+   * The keyword for fuzzy search, which matches domain names or corresponding resource IDs.
    * 
    * @example
    * cert-instanceId
@@ -23,10 +23,10 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
    * @remarks
    * The resource type. Default value: **CPACK**. Valid values:
    * 
-   * - **CPACK**: resource virtual order. Only orders generated from quotas are returned.
-   * - **BUY**: purchase order. Only orders generated from purchases are returned. You can ignore this type in most cases.
-   * - **UPLOAD**: uploaded certificate. Only uploaded certificates are returned.
-   * - **CERT**: certificate. Both issued certificates and uploaded certificates are returned.
+   * - **CPACK**: Virtual resource order. Only orders generated from quotas are returned.
+   * - **BUY**: Sales order. Only orders generated from sales are returned. You can ignore this type in most cases.
+   * - **UPLOAD**: Uploaded certificate. Only uploaded certificates are returned.
+   * - **CERT**: Certificate. Both issued and uploaded certificates are returned.
    * 
    * @example
    * CPACK
@@ -34,7 +34,7 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
   orderType?: string;
   /**
    * @remarks
-   * The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+   * The resource group ID. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
    * 
    * @example
    * rg-ae******4wia
@@ -42,7 +42,7 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of entries per page in a paginated query. Default value: 50.
+   * The number of entries to return on each page. Default value: 50.
    * 
    * @example
    * 10
@@ -52,16 +52,16 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
    * @remarks
    * The order status. Valid values:
    * 
-   * - **PAYED**: Pending application. Valid when OrderType is set to CPACK or BUY.
-   * - **CHECKING**: Under review. Valid when OrderType is set to CPACK or BUY.
-   * - **CHECKED_FAIL**: Review failed. Valid when OrderType is set to CPACK or BUY.
+   * - **PAYED**: Pending application. This value is valid when OrderType is set to CPACK or BUY.
+   * - **CHECKING**: Under review. This value is valid when OrderType is set to CPACK or BUY.
+   * - **CHECKED_FAIL**: Review failed. This value is valid when OrderType is set to CPACK or BUY.
    * - **ISSUED**: Issued.
-   * - **WILLEXPIRED**: About to expire.
+   * - **WILLEXPIRED**: Expiring soon.
    * - **EXPIRED**: Expired.
-   * - **NOTACTIVATED**: Not activated. Valid when OrderType is set to CPACK or BUY.
-   * - **REVOKED**: Revoked. Valid when OrderType is set to CPACK or BUY.
+   * - **NOTACTIVATED**: Not activated. This value is valid when OrderType is set to CPACK or BUY.
+   * - **REVOKED**: Revoked. This value is valid when OrderType is set to CPACK or BUY.
    * 
-   * If OrderType is set to CERT or UPLOAD and Status is empty, valid certificates are returned by default, including issued and about-to-expire certificates. If OrderType is set to CPACK or BUY and Status is empty, all orders are returned by default.
+   * If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.
    * 
    * @example
    * ISSUED

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteContactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1F1E4D86-B70B-5352-A641-8CC80D13A37F

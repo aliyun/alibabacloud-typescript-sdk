@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateInstanceRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value cannot be an empty string.
+   * The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * test
@@ -15,9 +15,9 @@ export class UpdateInstanceRequestTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, the value can be an empty string.
+   * The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * test
@@ -58,6 +58,12 @@ export class UpdateInstanceRequest extends $dara.Model {
    */
   autoReissue?: string;
   /**
+   * @remarks
+   * The auto-renewal status. Valid values:
+   * 
+   * - **enable**: Automatic renewal.
+   * - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
+   * 
    * @example
    * enable
    */
@@ -72,7 +78,7 @@ export class UpdateInstanceRequest extends $dara.Model {
   certificateName?: string;
   /**
    * @remarks
-   * The city where the company or organization of the certificate purchaser is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+   * The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
    * 
    * @example
    * Beijing
@@ -80,7 +86,7 @@ export class UpdateInstanceRequest extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The company information ID. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+   * The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
    * 
    * @example
    * 44211
@@ -88,12 +94,12 @@ export class UpdateInstanceRequest extends $dara.Model {
   companyId?: number;
   /**
    * @remarks
-   * The list of contact IDs. If a contact already exists, you do not need to specify this parameter. If no contact has been configured, specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+   * The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
    */
   contactIdList?: number[];
   /**
    * @remarks
-   * The country or region code of the certificate organization. For example, CN indicates China and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+   * The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
    * 
    * @example
    * CN
@@ -101,7 +107,7 @@ export class UpdateInstanceRequest extends $dara.Model {
   countryCode?: string;
   /**
    * @remarks
-   * The CSR content. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How do I create a CSR file?](https://help.aliyun.com/document_detail/42218.html).
+   * The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
    * 
    * @example
    * -----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----
@@ -109,14 +115,14 @@ export class UpdateInstanceRequest extends $dara.Model {
   csr?: string;
   /**
    * @remarks
-   * The domain name to which the certificate is bound. Requirements:
+   * The domain name to be bound to the certificate. Requirements:
    * 
-   * - You can specify a single domain name or a wildcard domain name (for example, `*.aliyundoc.com`).
-   * - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is included is determined based on the first domain name.
+   * - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
+   * - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
    * 
    * >Notice:  
    * 
-   * When the certificate is bound to multiple domain names, this parameter is required. This parameter and the **Csr** parameter cannot both be empty. If you specify both this parameter and the **Csr** parameter, the **CN** field value in the **Csr** parameter is used as the domain name to which the certificate is bound.
+   * When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr** parameter cannot be empty at the same time. If you specify both this parameter and the **Csr** parameter, the value of the **CN** field in the **Csr** parameter is used as the domain name bound to the certificate.
    * 
    * @example
    * test.com
@@ -125,8 +131,8 @@ export class UpdateInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
-   * - online: The system generates the CSR. The Csr parameter is ignored.
-   * - upload: You upload the CSR. The Csr parameter is required.
+   * - online: The system generates the CSR. In this case, the Csr parameter is ignored.
+   * - upload: You upload the CSR. In this case, the Csr parameter is required.
    * 
    * @example
    * online
@@ -134,7 +140,7 @@ export class UpdateInstanceRequest extends $dara.Model {
   generateCsrMethod?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
    * 
    * This parameter is required.
    * 
@@ -178,9 +184,9 @@ export class UpdateInstanceRequest extends $dara.Model {
   tags?: UpdateInstanceRequestTags[];
   /**
    * @remarks
-   * The validation method for the certificate application. Valid values:
-   * - DNS: DNS validation, which uses TXT or CNAME records.
-   * - HTTP: File validation.
+   * The verification method for the certificate application. Valid values:
+   * - DNS: DNS verification, which uses TXT or CNAME records.
+   * - HTTP: File verification.
    * 
    * @example
    * DNS

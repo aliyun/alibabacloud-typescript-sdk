@@ -13,7 +13,7 @@ export class GetCompanyResponseBody extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The address of the company.
+   * The company address.
    * 
    * @example
    * test
@@ -24,12 +24,12 @@ export class GetCompanyResponseBody extends $dara.Model {
    * The company code.
    * 
    * @example
-   * xxx
+   * 91330100MA00000000
    */
   companyCode?: string;
   /**
    * @remarks
-   * The email address of the company.
+   * The company email address.
    * 
    * @example
    * test@163.com
@@ -53,7 +53,7 @@ export class GetCompanyResponseBody extends $dara.Model {
   companyName?: string;
   /**
    * @remarks
-   * The phone number of the company.
+   * The company phone number.
    * 
    * @example
    * 1511

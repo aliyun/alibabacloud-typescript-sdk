@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RefundInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID.
+   * The instance ID. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
    * 
    * This parameter is required.
    * 

@@ -67,7 +67,7 @@ export class GetInstanceDetailResponseBodyDingGroupList extends $dara.Model {
 export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Model {
   /**
    * @remarks
-   * The CNAME record value for verification-free authorization. This parameter may be empty.
+   * The CNAME record value for validation-free authorization. This value may be empty.
    * 
    * @example
    * 123.com
@@ -75,7 +75,7 @@ export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Mod
   cname?: string;
   /**
    * @remarks
-   * The prefix used for CNAME validation.
+   * The prefix for CNAME validation.
    * 
    * @example
    * abc
@@ -207,7 +207,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   autoReissue?: string;
   /**
    * @remarks
-   * Specifies whether the current version includes automatic hosting. Valid values:
+   * Indicates whether the current version includes automatic hosting. Valid values:
    * - 1: Included.
    * - 0: Not included.
    * 
@@ -216,6 +216,12 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
    */
   autoReissueFlag?: number;
   /**
+   * @remarks
+   * The auto-renewal status. Valid values:
+   * 
+   * - **enable**: Auto-renewal.
+   * - **disable**: Manual renewal. An internal message is sent to remind you before the instance expires.
+   * 
    * @example
    * enable
    */
@@ -238,10 +244,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   brand?: string;
   /**
    * @remarks
-   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across Alibaba Cloud services.
-   * - For the Chinese site, the format is Certificate ID + "-cn-hangzhou".
-   * - For the international site, the format is Certificate ID + "-ap-southeast-1".
-   * For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + "-cn-hangzhou". For the international site, the format is Certificate ID + "-ap-southeast-1". For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
    * 
    * @example
    * 22783111-cn-hangzhou
@@ -265,7 +268,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateName?: string;
   /**
    * @remarks
-   * The expiration time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+   * The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
    * 
    * @example
    * 1801324800000
@@ -273,7 +276,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateNotAfter?: number;
   /**
    * @remarks
-   * The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+   * The start time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
    * 
    * @example
    * 1781568000000
@@ -281,7 +284,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateNotBefore?: number;
   /**
    * @remarks
-   * The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.
+   * The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
    * 
    * @example
    * 1801324800000
@@ -354,7 +357,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   deploymentResourceCount?: number;
   /**
    * @remarks
-   * The used quota for deployment to cloud servers.
+   * The used quota for cloud server deployment.
    * 
    * @example
    * 30
@@ -398,7 +401,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   generateCsrMethod?: string;
   /**
    * @remarks
-   * The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+   * The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
    * 
    * @example
    * 1801324800000
@@ -414,7 +417,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+   * The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
    * 
    * @example
    * 1801324800000
@@ -445,7 +448,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   keyAlgorithm?: string;
   /**
    * @remarks
-   * Specifies whether the quota for domain name monitoring can be expanded. Valid values:
+   * Indicates whether the domain name monitoring quota can be expanded. Valid values:
    * - 1: Yes.
    * - 0: No.
    * 
@@ -463,7 +466,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   monitorUseCount?: number;
   /**
    * @remarks
-   * The end time of the instance purchase. The value is a UNIX timestamp used to determine the purchase duration of the instance.
+   * The end time of the instance purchase. The value is a timestamp used to determine the purchase duration of the instance.
    * 
    * @example
    * 1801324800000
@@ -493,7 +496,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   orderProgress?: string;
   /**
    * @remarks
-   * The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds, used to determine the time limit for refunds.
+   * The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.
    * 
    * @example
    * 1801324800000
@@ -501,7 +504,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   orderStartTime?: number;
   /**
    * @remarks
-   * The result returned by the CA during the last operation on the certificate.
+   * The result returned by the CA during the last certificate operation.
    * 
    * @example
    * pending
@@ -517,7 +520,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   province?: string;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * B2CE1D02-6D5E-56E5-A9BD-EE288255C7F9
@@ -544,8 +547,8 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
    * The instance status. Valid values:
    * - **inactive**: Pending use.
    * - **pending**: Under review. The latest certificate is committed for review.
-   * - **willExpire**: Expiring soon.
-   * - **expired**: Expired.
+   * - **willExpire**: The instance is expiring soon.
+   * - **expired**: The instance has expired.
    * - **refund**: Refunded.
    * - **normal**: Normal.
    * - **closed**: Shutdown and unavailable.
@@ -561,7 +564,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   tags?: GetInstanceDetailResponseBodyTags[];
   /**
    * @remarks
-   * The total quota for deployment to cloud servers.
+   * The total quota for cloud server deployment.
    * 
    * @example
    * 60
@@ -578,9 +581,12 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * The upgrade status of the instance. Valid values:
+   * 
    * - none: The instance is not upgraded.
-   * - payed: The instance upgrade is paid.
-   * - issued: The latest certificate is issued for the instance upgrade.
+   * 
+   * - payed: The instance upgrade has been paid.
+   * 
+   * - issued: The latest certificate has been issued for the instance upgrade.
    * 
    * @example
    * none

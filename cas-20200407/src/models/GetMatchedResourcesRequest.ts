@@ -15,7 +15,7 @@ export class GetMatchedResourcesRequest extends $dara.Model {
   certIds?: string;
   /**
    * @remarks
-   * Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.
+   * The maximum number of entries to return. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.
    * 
    * @example
    * 2000
@@ -23,7 +23,7 @@ export class GetMatchedResourcesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved.
+   * The pagination token. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved.
    * 
    * @example
    * 666
@@ -31,10 +31,10 @@ export class GetMatchedResourcesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The resource match scope. This parameter can be empty.
+   * The resource matching scope. This parameter can be left empty.
    * 
    * @example
-   * 目前支持全部云产品
+   * All cloud services are currently supported
    */
   resourceScope?: string;
   static names(): { [key: string]: string } {

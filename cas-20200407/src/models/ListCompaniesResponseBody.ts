@@ -24,7 +24,7 @@ export class ListCompaniesResponseBodyCompanyList extends $dara.Model {
    * The company code.
    * 
    * @example
-   * xxx
+   * 91330100MA00000000
    */
   companyCode?: string;
   /**
@@ -45,7 +45,7 @@ export class ListCompaniesResponseBodyCompanyList extends $dara.Model {
   companyId?: number;
   /**
    * @remarks
-   * The name of the company or organization.
+   * The company or organization name.
    * 
    * @example
    * testYanwen045
@@ -61,10 +61,10 @@ export class ListCompaniesResponseBodyCompanyList extends $dara.Model {
   companyPhone?: string;
   /**
    * @remarks
-   * The company code.
+   * The company type.
    * 
    * @example
-   * xxx
+   * 1
    */
   companyType?: number;
   /**
@@ -160,7 +160,7 @@ export class ListCompaniesResponseBody extends $dara.Model {
   companyList?: ListCompaniesResponseBodyCompanyList[];
   /**
    * @remarks
-   * Settings the page number of the current page in a paged query for paging. Default value: 1.
+   * The current page number during paging. Default value: 1.
    * 
    * @example
    * 1
@@ -176,7 +176,7 @@ export class ListCompaniesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of certificates to display per page in a paged query. Default value: 10.
+   * The number of certificates to display on each page during paging. Default value: 10.
    * 
    * @example
    * 10
