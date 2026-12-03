@@ -7,7 +7,7 @@ export class GetAuthTokenResponseBodyTokenInfo extends $dara.Model {
    * @remarks
    * The business authentication token.
    * 
-   * >  AccessToken is valid for 10 minutes and can be used repeatedly within its validity period.
+   * > The AccessToken is valid for 10 minutes and can be reused within the validity period.
    * 
    * @example
    * agag****
@@ -17,7 +17,7 @@ export class GetAuthTokenResponseBodyTokenInfo extends $dara.Model {
    * @remarks
    * The API authentication token.
    * 
-   * >  JwtToken is valid for 1 hour and can be used repeatedly within its validity period.
+   * > The JwtToken is valid for 1 hour and can be reused within the validity period.
    * 
    * @example
    * aweghd****
@@ -49,10 +49,11 @@ export class GetAuthTokenResponseBodyTokenInfo extends $dara.Model {
 export class GetAuthTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -60,10 +61,10 @@ export class GetAuthTokenResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * The request is successful
    */
   message?: string;
   /**
@@ -76,7 +77,7 @@ export class GetAuthTokenResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   tokenInfo?: GetAuthTokenResponseBodyTokenInfo;
   static names(): { [key: string]: string } {

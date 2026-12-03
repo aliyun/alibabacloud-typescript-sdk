@@ -5,7 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVerifySchemeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request is successful. For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * The status code.
+   * 
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -13,7 +17,7 @@ export class DeleteVerifySchemeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -29,10 +33,10 @@ export class DeleteVerifySchemeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result of the operation. Valid values:
+   * The result. Valid values:
    * 
-   * *   **true**: The verification service is deleted.
-   * *   **false**: The verification service failed to be deleted.
+   * - **true**: The scheme is deleted.
+   * - **false**: The scheme fails to be deleted.
    * 
    * @example
    * true

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetMobileRequest extends $dara.Model {
   /**
    * @remarks
-   * The logon token obtained by the SDK for your app.
+   * The logon token obtained by the client SDK. The validity period and usage limits of the token are as follows:
+   * - China Telecom: 10 minutes, can be used only once.
+   * - China Unicom: 30 minutes, can be used only once.
+   * - China Mobile: 2 minutes, can be used only once.
    * 
    * This parameter is required.
    * 
@@ -15,7 +18,7 @@ export class GetMobileRequest extends $dara.Model {
   accessToken?: string;
   /**
    * @remarks
-   * The external ID.
+   * The external serial number.
    * 
    * @example
    * 22345****

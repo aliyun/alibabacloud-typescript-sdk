@@ -13,7 +13,7 @@ export class GetFusionAuthTokenRequest extends $dara.Model {
   bundleId?: string;
   /**
    * @remarks
-   * The validity period of the token. Unit: seconds. Valid values: 900 to 43200.
+   * The validity period of the token. Unit: seconds. Minimum value: 900. Maximum value: 43200.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class GetFusionAuthTokenRequest extends $dara.Model {
   packageSign?: string;
   /**
    * @remarks
-   * The platform type. Valid values: Android and iOS.
+   * The platform. Valid values: Android and iOS.
    * 
    * This parameter is required.
    * 
@@ -52,7 +52,7 @@ export class GetFusionAuthTokenRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The service code.
+   * The scheme code.
    * 
    * This parameter is required.
    * 

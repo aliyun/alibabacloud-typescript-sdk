@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class QueryGateVerifyStatisticPublicRequest extends $dara.Model {
   /**
    * @remarks
-   * The verification method. Valid values:
+   * The authentication method. Valid values:
    * 
-   * *   **1**: one-click logon
-   * *   **2**: phone number verification, including the verification of the phone number used in HTML5 pages
-   * *   **3**: SMS verification
-   * *   **4**: facial recognition
+   * - **1**: One-click logon.
+   * 
+   * - **2**: Local phone number verification (including H5 local phone number verification).
+   * 
+   * - **3**: SMS authentication.
+   * 
+   * - **4**: Liveness detection.
    * 
    * This parameter is required.
    * 
@@ -20,7 +23,7 @@ export class QueryGateVerifyStatisticPublicRequest extends $dara.Model {
   authenticationType?: number;
   /**
    * @remarks
-   * The end date. Specify this parameter in the YYYYMMDD format. Example: 20220106.
+   * The end date. The format is YYYYMMDD, such as 20220106.
    * 
    * This parameter is required.
    * 
@@ -30,10 +33,11 @@ export class QueryGateVerifyStatisticPublicRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The type of the operating system. Valid values:
+   * The operating system type. Valid values:
    * 
-   * *   **Android**
-   * *   **iOS**
+   * - **Android**
+   * 
+   * - **iOS**
    * 
    * @example
    * Android
@@ -43,7 +47,7 @@ export class QueryGateVerifyStatisticPublicRequest extends $dara.Model {
   resourceOwnerAccount?: string;
   /**
    * @remarks
-   * The service code.
+   * The solution code.
    * 
    * @example
    * FC100000038194004
@@ -51,7 +55,7 @@ export class QueryGateVerifyStatisticPublicRequest extends $dara.Model {
   sceneCode?: string;
   /**
    * @remarks
-   * The start date. Specify this parameter in the YYYYMMDD format. Example: 20220101.
+   * The start date. The format is YYYYMMDD, such as 20220101.
    * 
    * This parameter is required.
    * 

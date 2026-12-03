@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends $dara.Model {
   /**
    * @remarks
-   * The date. This field is accurate to the day. The value of this field is in the YYYYMMDD format. Example: 20220103.
+   * The date, accurate to the day. The format is YYYYMMDD, such as 20220103.
    * 
    * @example
    * 20220103
@@ -13,7 +13,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends 
   statisticDateStr?: string;
   /**
    * @remarks
-   * The failed calls on the day.
+   * The number of failed calls on the date.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends 
   totalFail?: number;
   /**
    * @remarks
-   * The successful calls on the day.
+   * The number of successful calls on the date.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends 
   totalSuccess?: number;
   /**
    * @remarks
-   * The unknown calls on the day.
+   * The number of unknown calls on the date.
    * 
    * @example
    * 0
@@ -65,12 +65,12 @@ export class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends 
 export class QueryGateVerifyStatisticPublicResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The information about the daily calls.
+   * The daily call details.
    */
   dayStatistic?: QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic[];
   /**
    * @remarks
-   * The total calls.
+   * The total number of calls within the date range.
    * 
    * @example
    * 20
@@ -78,7 +78,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyData extends $dara.Model 
   total?: number;
   /**
    * @remarks
-   * The failed calls.
+   * The number of failed calls within the date range.
    * 
    * @example
    * 20
@@ -86,7 +86,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyData extends $dara.Model 
   totalFail?: number;
   /**
    * @remarks
-   * The successful calls.
+   * The number of successful calls within the date range.
    * 
    * @example
    * 0
@@ -94,7 +94,7 @@ export class QueryGateVerifyStatisticPublicResponseBodyData extends $dara.Model 
   totalSuccess?: number;
   /**
    * @remarks
-   * The unknown calls.
+   * The number of unknown calls within the date range.
    * 
    * @example
    * 0
@@ -135,10 +135,11 @@ export class QueryGateVerifyStatisticPublicResponseBodyData extends $dara.Model 
 export class QueryGateVerifyStatisticPublicResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. Valid values:
+   * The status code. Valid values:
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - OK: The request succeeded.
+   * 
+   * - Other error codes: For more information, see [Server API error codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -146,15 +147,15 @@ export class QueryGateVerifyStatisticPublicResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The information about the calls of Phone Number Verification Service, including the total calls, the successful calls, failed calls, unknown calls, and daily calls within the statistical date range.
+   * The data that includes the total call volume, successful calls, failed calls, and unknown calls within the specified date range, along with daily usage statistics.
    */
   data?: QueryGateVerifyStatisticPublicResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * successful
+   * The request succeeded
    */
   message?: string;
   /**

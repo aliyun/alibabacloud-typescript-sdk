@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetMobileResponseBodyGetMobileResultDTO extends $dara.Model {
   /**
    * @remarks
-   * The phone number,
+   * The retrieved mobile phone number.
+   * >Notice: The example value of this field is desensitized. An 11-digit plaintext mobile phone number is returned when the number is successfully retrieved.
    * 
    * @example
-   * 13900001234
+   * 139****1234
    */
   mobile?: string;
   static names(): { [key: string]: string } {
@@ -35,10 +36,10 @@ export class GetMobileResponseBodyGetMobileResultDTO extends $dara.Model {
 export class GetMobileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - A value of OK indicates that the request is successful.
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -46,15 +47,15 @@ export class GetMobileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   getMobileResultDTO?: GetMobileResponseBodyGetMobileResultDTO;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * Request succeeded
    */
   message?: string;
   /**

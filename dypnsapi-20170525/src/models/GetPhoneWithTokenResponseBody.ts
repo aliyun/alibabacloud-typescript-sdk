@@ -54,7 +54,7 @@ export class GetPhoneWithTokenResponseBody extends $dara.Model {
    * The returned message.
    * 
    * @example
-   * Success
+   * 请求成功
    */
   message?: string;
   /**

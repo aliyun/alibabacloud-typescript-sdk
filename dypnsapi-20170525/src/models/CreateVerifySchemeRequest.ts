@@ -5,20 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVerifySchemeRequest extends $dara.Model {
   /**
    * @remarks
-   * The app name.
+   * The name of the app.
    * 
    * This parameter is required.
    * 
    * @example
-   * Alibaba Cloud Communications
+   * Alibaba Cloud Communication
    */
   appName?: string;
   /**
    * @remarks
-   * The verification type. You can select multiple types only when the phone number verification is supported. Separate multiple types with commas (,).
+   * The authentication type. By default, this parameter is left empty. You can specify multiple values separated by commas (,) only when phone number authentication is supported. Valid values:
    * 
-   * *   **1**: phone number verification
-   * *   **2**: SMS verification
+   * - **1**: Phone number authentication.
+   * 
+   * - **2**: SMS authentication.
    * 
    * @example
    * 1,2
@@ -26,7 +27,7 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+   * The bundle ID. This parameter is required when OsType is set to iOS. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
    * 
    * @example
    * example.aliyundoc.com
@@ -34,7 +35,7 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   bundleId?: string;
   /**
    * @remarks
-   * The channel code of China Mobile.
+   * The code for the China Mobile channel. By default, this parameter is left empty.
    * 
    * @example
    * 1
@@ -42,7 +43,7 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   cmApiCode?: number;
   /**
    * @remarks
-   * The channel code of China Telecom.
+   * The code for the China Telecom channel. By default, this parameter is left empty.
    * 
    * @example
    * 3
@@ -50,7 +51,7 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   ctApiCode?: number;
   /**
    * @remarks
-   * The channel code of China Unicom.
+   * The code for the China Unicom channel. By default, this parameter is left empty.
    * 
    * @example
    * 2
@@ -58,28 +59,49 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   cuApiCode?: number;
   /**
    * @remarks
-   * The email address that receives the key.
+   * The email address used to receive the key. By default, this parameter is left empty.
    * 
    * @example
    * username@aliyundoc.com
    */
   email?: string;
+  /**
+   * @remarks
+   * The app ID. This parameter is required when OsType is set to `Harmony`. The value must be a 19-digit number.
+   * 
+   * @example
+   * 57658*********34905
+   */
   hmAppIdentifier?: string;
+  /**
+   * @remarks
+   * The package name. This parameter is required when OsType is set to `Harmony`. The value must be 7 to 127 characters in length, start with a letter, and can contain digits, letters, underscores (_), and periods (.).
+   * 
+   * @example
+   * com.aliyun.harmonydemo
+   */
   hmPackageName?: string;
+  /**
+   * @remarks
+   * The package signature. This parameter is required when OsType is set to `Harmony`. The value must be 64 characters in length and can contain digits and letters.
+   * 
+   * @example
+   * 65C0B**********D4E80A135636F9A17AFFB540E4E9D2520DC095B68120EA812
+   */
   hmSignName?: string;
   /**
    * @remarks
-   * The IP address whitelist.
+   * The IP address whitelist. By default, this parameter is left empty.
    * 
    * @example
-   * 139.9.167.181
-   * 122.112.210.205
-   * 139.9.172.0/24
+   * 139.9.xx.xx
+   * 122.112.xx.xx
+   * 139.9.xx.xx/24
    */
   ipWhiteList?: string;
   /**
    * @remarks
-   * The source URL of the HTML5 app page. We recommend that you specify this parameter as a domain name.
+   * The origin address of the H5 scheme page. We recommend that you specify a domain name.
    * 
    * @example
    * https://h5.minexiot.com
@@ -87,7 +109,12 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   origin?: string;
   /**
    * @remarks
-   * The type of the operating system for the terminal. Valid values: iOS and Android.
+   * The type of the terminal operating system. Valid values:
+   * 
+   * - iOS
+   * - Android
+   * - Harmony
+   * - Web
    * 
    * This parameter is required.
    * 
@@ -98,7 +125,7 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The package name. This parameter is required when OsType is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+   * The package name. This parameter is required when OsType is set to Android. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
    * 
    * @example
    * com.aliyun
@@ -106,17 +133,17 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   packName?: string;
   /**
    * @remarks
-   * The package signature. This parameter is required when OsType is set to Android. The signature must be 32 characters in length and can contain digits and letters.
+   * The package signature. This parameter is required when OsType is set to Android. The value must be 32 characters in length and can contain digits and letters.
    * 
    * @example
-   * 123aliyun
+   * ecf65**********8ea68eda4c4a084cb
    */
   packSign?: string;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The service type.
+   * The scheme type. By default, this parameter is left empty.
    * 
    * @example
    * 0
@@ -124,28 +151,28 @@ export class CreateVerifySchemeRequest extends $dara.Model {
   sceneType?: string;
   /**
    * @remarks
-   * The service name.
+   * The name of the scheme.
    * 
    * This parameter is required.
    * 
    * @example
-   * Aliyun
+   * One-tap logon authentication scheme
    */
   schemeName?: string;
   /**
    * @remarks
-   * The bound SMS signature. This parameter is valid only when AuthType is set to 2. The signature must be approved.
+   * The bound SMS signature. This parameter takes effect only when AuthType includes 2 (SMS authentication). The signature must be created under the Phone Number Authentication product and approved.
    * 
    * @example
-   * Aliyun Test
+   * Alibaba Cloud SMS test dedicated
    */
   smsSignName?: string;
   /**
    * @remarks
-   * The URL of the HTML5 app page.
+   * The URL of the page used for the H5 scheme.
    * 
    * @example
-   * https://h5.minexiot.com/index.html
+   * https://h5.minexiot.com/
    */
   url?: string;
   static names(): { [key: string]: string } {

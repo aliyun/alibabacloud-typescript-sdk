@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSchemeConfigResponseBodyModel extends $dara.Model {
   /**
    * @remarks
-   * The service code.
+   * The scheme code.
    * 
    * @example
    * FA100000168468035
@@ -35,10 +35,11 @@ export class CreateSchemeConfigResponseBodyModel extends $dara.Model {
 export class CreateSchemeConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11186623.0.0.5c3a662fbgeAuk).
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [API return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
    * 
    * @example
    * OK
@@ -46,7 +47,7 @@ export class CreateSchemeConfigResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * Success
@@ -54,7 +55,7 @@ export class CreateSchemeConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The returned results.
+   * The returned result.
    */
   model?: CreateSchemeConfigResponseBodyModel;
   /**
@@ -67,10 +68,11 @@ export class CreateSchemeConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request is successful.
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request is successful.
+   * 
+   * - **false**: The request fails.
    * 
    * @example
    * false

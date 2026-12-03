@@ -13,7 +13,7 @@ export class SendSmsVerifyCodeResponseBodyModel extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The external ID.
+   * The external serial number.
    * 
    * @example
    * 1231231313
@@ -24,7 +24,7 @@ export class SendSmsVerifyCodeResponseBodyModel extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * API-reqelekrqkllkkewrlwrjlsdfsdf
+   * a3671ccf-0102-4c8e-8797-a3678e091d09
    */
   requestId?: string;
   /**
@@ -32,7 +32,7 @@ export class SendSmsVerifyCodeResponseBodyModel extends $dara.Model {
    * The verification code.
    * 
    * @example
-   * 42324
+   * 4232
    */
   verifyCode?: string;
   static names(): { [key: string]: string } {
@@ -65,7 +65,7 @@ export class SendSmsVerifyCodeResponseBodyModel extends $dara.Model {
 export class SendSmsVerifyCodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -73,7 +73,7 @@ export class SendSmsVerifyCodeResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The response code. If OK is returned, the request is successful. For more information, see [Response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa).
+   * The request status code. A value of OK indicates that the request is successful. For other error codes, refer to [List of return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
    * 
    * @example
    * OK
@@ -81,7 +81,7 @@ export class SendSmsVerifyCodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * Success
@@ -89,16 +89,24 @@ export class SendSmsVerifyCodeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The returned data.
+   * The request result data.
    */
   model?: SendSmsVerifyCodeResponseBodyModel;
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * CC3BB6D2-2FDF-4321-9DCE-B38165CE4C47
+   */
   requestId?: string;
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The request is successful.
+   * 
+   * - **false**: The request fails.
    * 
    * @example
    * true

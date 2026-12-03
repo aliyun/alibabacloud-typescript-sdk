@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifyPhoneWithTokenResponseBodyGateVerify extends $dara.Model {
   /**
    * @remarks
-   * The external ID.
+   * The serial number.
    * 
    * @example
    * 12134****
@@ -13,11 +13,13 @@ export class VerifyPhoneWithTokenResponseBodyGateVerify extends $dara.Model {
   verifyId?: string;
   /**
    * @remarks
-   * The verification results. Valid values:
+   * The verification result. Valid values:
    * 
-   * *   PASS: The input phone number is consistent with the phone number used in HTML5 pages.
-   * *   REJECT: The input phone number is different from the phone number used in HTML5 pages.
-   * *   UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number used in HTML5 pages.
+   * - PASS: Consistent.
+   * 
+   * - REJECT: Inconsistent.
+   * 
+   * - UNKNOWN: Unable to determine.
    * 
    * @example
    * PASS
@@ -49,10 +51,11 @@ export class VerifyPhoneWithTokenResponseBodyGateVerify extends $dara.Model {
 export class VerifyPhoneWithTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - If OK is returned, the request is successful.
+   * 
+   * - For other error codes, see [Server-side API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -60,15 +63,15 @@ export class VerifyPhoneWithTokenResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   gateVerify?: VerifyPhoneWithTokenResponseBodyGateVerify;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * Request successful
    */
   message?: string;
   /**

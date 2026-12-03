@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifyMobileResponseBodyGateVerifyResultDTO extends $dara.Model {
   /**
    * @remarks
-   * The verification ID.
+   * The serial number.
    * 
    * @example
    * 121343241
@@ -13,11 +13,13 @@ export class VerifyMobileResponseBodyGateVerifyResultDTO extends $dara.Model {
   verifyId?: string;
   /**
    * @remarks
-   * The verification results. Valid values:
+   * The verification result. Valid values:
    * 
-   * *   **PASS: The input phone number is consistent with the phone number that you use.**
-   * *   **REJECT: The input phone number is different from the phone number that you use.**
-   * *   **UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number that you use.
+   * - **PASS**: Consistent.
+   * 
+   * - **REJECT**: Inconsistent.
+   *  
+   * - **UNKNOWN**: Unable to determine.
    * 
    * @example
    * PASS
@@ -49,10 +51,11 @@ export class VerifyMobileResponseBodyGateVerifyResultDTO extends $dara.Model {
 export class VerifyMobileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API return codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -60,15 +63,15 @@ export class VerifyMobileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   gateVerifyResultDTO?: VerifyMobileResponseBodyGateVerifyResultDTO;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * The request is successful
    */
   message?: string;
   /**

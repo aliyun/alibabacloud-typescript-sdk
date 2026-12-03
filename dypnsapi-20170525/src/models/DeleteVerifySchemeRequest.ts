@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVerifySchemeRequest extends $dara.Model {
   /**
    * @remarks
-   * The user ID.
+   * The customer ID.
    * 
    * @example
    * 12345678
@@ -16,7 +16,7 @@ export class DeleteVerifySchemeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The service code.
+   * The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the [CreateVerifyScheme](~~CreateVerifyScheme~~) operation.
    * 
    * This parameter is required.
    * 

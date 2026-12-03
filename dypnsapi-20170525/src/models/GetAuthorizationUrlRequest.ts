@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAuthorizationUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The authorization end date, which is in the yyyy-MM-dd format. This parameter is required for services of contract type.
+   * The end date of the authorization. This parameter is required for contract-based schemes. Format: yyyy-MM-dd.
    * 
    * @example
    * 2020–12–28
@@ -26,7 +26,7 @@ export class GetAuthorizationUrlRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the authorization scenario. You can view the ID of the authorization scenario on the **Authorization Scenario Management** page in the **Phone Number Verification Service console**.
+   * The ID of the authorization scenario. You can view the authorization scenario ID on the **Authorization Scenario Management** page in the **Phone  Number Verification Service** console.
    * 
    * This parameter is required.
    * 

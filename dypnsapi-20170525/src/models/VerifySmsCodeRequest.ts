@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class VerifySmsCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The phone number, which is used to receive SMS verification codes.
+   * The mobile phone number. This parameter is returned when the SMS verification code is obtained.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class VerifySmsCodeRequest extends $dara.Model {
   phoneNumber?: string;
   /**
    * @remarks
-   * The SMS verification code.
+   * The verification code.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,8 @@ export class VerifySmsCodeRequest extends $dara.Model {
   smsCode?: string;
   /**
    * @remarks
-   * The text message verification code. After you successfully call the corresponding API operation to send the SMS verification code, the end users receive the SMS verification code. SmsToken is returned by the SDK for SMS verification for you to verify the text message verification code. For an Android client, sendVerifyCode is called to send the verification code. For an iOS client, sendVerifyCodeWithTimeout is called to send the verification code. For more information, see [Overview](https://help.aliyun.com/document_detail/400434.html).
+   * The SMS token.
+   * When you successfully call the operation for sending verification codes in the SMS verification code SDK, the end user receives an SMS verification code, and the SDK returns an SmsToken for SMS verification code validation. For Android clients, call the sendVerifyCode operation to send the verification code. For iOS clients, call the sendVerifyCodeWithTimeout operation to send the verification code. For more information, see [Integration overview](https://help.aliyun.com/document_detail/400434.html).
    * 
    * This parameter is required.
    * 

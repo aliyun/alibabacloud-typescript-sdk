@@ -4,13 +4,20 @@ import * as $dara from '@darabonba/typescript';
 
 export class SendSmsVerifyCodeRequest extends $dara.Model {
   /**
+   * @remarks
+   * Specifies whether to automatically replace the signature and retry. This feature is enabled by default. Valid values:
+   * 
+   * - 1: Enable automatic retry. After this feature is enabled, if the carrier returns a clear failure status within the validity period of the verification code, Alibaba Cloud tries to use other methods to send the verification code to improve the delivery success rate. Other methods include but are not limited to retrying through other carriers and replacing the signature.
+   * 
+   * - 0: Disable automatic retry.
+   * 
    * @example
-   * 是否自动重试
+   * 1
    */
   autoRetry?: number;
   /**
    * @remarks
-   * The length of the verification code. Default value: 4. Valid values: 4 to 8.
+   * The length of the verification code. Valid values: 4 to 8. Default value: 4.
    * 
    * @example
    * 4
@@ -18,15 +25,14 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   codeLength?: number;
   /**
    * @remarks
-   * The type of the generated verification code. Default value: 1. Valid values:
-   * 
-   * *   1: digits only
-   * *   2: uppercase letters only
-   * *   3: lowercase letters only
-   * *   4: uppercase and lowercase letters
-   * *   5: digits and uppercase letters
-   * *   6: digits and lowercase letters
-   * *   7: digits and uppercase and lowercase letters
+   * The type of the generated verification code. This parameter is required when a placeholder is passed for the TemplateParam parameter. The system generates the verification code based on the specified rule. Valid values:
+   * - 1: Digits only (default).
+   * - 2: Uppercase letters only.
+   * - 3: Lowercase letters only.
+   * - 4: Mixed uppercase and lowercase letters.
+   * - 5: Mixed digits and uppercase letters.
+   * - 6: Mixed digits and lowercase letters.
+   * - 7: Mixed digits, uppercase letters, and lowercase letters.
    * 
    * @example
    * 1
@@ -34,7 +40,7 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   codeType?: number;
   /**
    * @remarks
-   * The country code of the phone number. SMS verification codes can be sent only by using phone numbers in the Chinese mainland. Default value: 86.
+   * The country code of the phone number. Default value: 86. Currently, only domestic phone numbers are supported.
    * 
    * @example
    * 86
@@ -42,10 +48,11 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   countryCode?: string;
   /**
    * @remarks
-   * Specifies how to handle the verification codes received earlier in a case where verification codes are sent to the same phone number for the same scenario within the validity period.
+   * The verification rule that specifies how to handle old verification codes when duplicate verification codes are sent to the same phone number in the same scenario within the validity period. Valid values:
    * 
-   * *   1 (default): The latest verification code overwrites the verification codes received earlier. In this case, verification codes received earlier expire.
-   * *   2: Verification codes within their validity period are valid and can be used for verification.
+   * - 1: Overwrite (default). The old verification code becomes invalid.
+   * 
+   * - 2: Retain. Multiple verification codes remain valid and can be verified within their validity periods.
    * 
    * @example
    * 1
@@ -53,7 +60,7 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   duplicatePolicy?: number;
   /**
    * @remarks
-   * The time interval. Unit: seconds. Default value: 60. This parameter specifies how often you can send a verification code.
+   * The time interval for sending verification codes. Unit: seconds. This parameter is used for frequency control. Default value: 60.
    * 
    * @example
    * 60
@@ -61,59 +68,58 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The external ID.
+   * The external serial number.
    * 
    * @example
-   * 12358794Aqzaq
+   * External serial number (pass-through)
    */
   outId?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The phone number.
+   * The phone number of the SMS recipient.
    * 
    * This parameter is required.
    * 
    * @example
-   * 86130****0000
+   * 130****0000
    */
   phoneNumber?: string;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * Specifies whether to return a verification code.
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether to return the verification code. Valid values:
+   * - **true**: Return the verification code.
+   * - **false**: Do not return the verification code.
    * 
    * @example
-   * false
+   * true
    */
   returnVerifyCode?: boolean;
   /**
    * @remarks
-   * The verification service name. If this parameter is not specified, the default service is used. The name can be up to 20 characters in length.
+   * The scheme name. If you do not specify this parameter, the default value "Default Scheme" is used. The name can be up to 20 characters in length.
    * 
    * @example
-   * Aliyun
+   * Test scheme
    */
   schemeName?: string;
   /**
    * @remarks
-   * The signature.
+   * The signature name. Custom signatures are not supported. Use a complimentary signature provided by the system. You can select the signature to be delivered on the [Complimentary Signature Configuration](https://dypns.console.aliyun.com/smsCertParamsConfig/sign) page.
    * 
    * This parameter is required.
    * 
    * @example
-   * Aliyun Test
+   * Hengchuanglianzhong
    */
   signName?: string;
   /**
    * @remarks
-   * The extension code of the upstream text message. Upstream text messages are text messages sent to the communication service provider. Upstream text messages are used to customize a service, complete an inquiry, or send a request. You are charged for sending upstream text messages based on the billing standards of the service provider.
+   * The extension code for upstream SMS messages. Upstream SMS messages are sent to communication service providers to customize services, complete queries, or handle business operations. These messages are charged based on the standard SMS rates of carriers.
    * 
-   * >  The extension code is automatically generated by the system when the signature is generated. You do not need to specify the extension code. You can skip this parameter based on your business requirements. If you want to use custom extension codes, contact your account manager.
+   * > The extension code is automatically generated by the system when a signature is created and cannot be manually specified. Ignore this field unless you have special requirements. To use this field, contact your account manager.
    * 
    * @example
    * 1213123
@@ -121,36 +127,37 @@ export class SendSmsVerifyCodeRequest extends $dara.Model {
   smsUpExtendCode?: string;
   /**
    * @remarks
-   * The code of the text message template.
-   * 
-   * Log on to the [SMS console](https://dysms.console.aliyun.com/dysms.htm?spm=5176.12818093.categories-n-products.ddysms.3b2816d0xml2NA#/overview). In the left-side navigation pane, click **Go China** or **Go Globe**. You can view the text message template code in the **Template Code** column on the **Message Templates** tab.
-   * 
-   * >  The text message templates must be created on the Go Globe page and approved.
+   * The SMS template code. If you select a complimentary signature for the `SignName` parameter, you must use a complimentary template to send the SMS. You can select a template that suits your business scenario on the [Complimentary Template Configuration](https://dypns.console.aliyun.com/smsCertParamsConfig/template) page.
    * 
    * This parameter is required.
    * 
    * @example
-   * azsq_*****
+   * 100001
    */
   templateCode?: string;
   /**
    * @remarks
-   * The value of the variable in the text message template. The verification code is replaced with "##code##".
+   * The SMS template parameters. You can pass values for the verification code position in two ways:
    * 
-   * Example 1: For a system-defined template that contains variables, if the template content is "Your verification code is ${code} and valid for 5 minutes. Do not disclose the verification code to others.", specify the value of this parameter as {"code":"##code##"}
+   * - Use "##code##" as a placeholder and specify the verification code generation rule by using the CodeType parameter.
+   * - Pass a specific verification code value to send it directly to the recipient.
    * 
-   * Example 2: For a custom template, if the template content is ${content}, specify the value of this parameter as {"content":"Your verification code is ##code## and must be used within 5 minutes."}.
+   * Example: If the template content is "Your verification code is ${code}. It is valid for ${min} minutes. Do not disclose it to others.".
+   * <notice>Replace code in the preceding text with the actual parameter name in your applied verification code template.</notice>
+   * - You can pass `{"code":"##code##","min":"5"}` for this field to let the system generate a verification code based on the rule.
    * 
-   * > 
+   * - Alternatively, you can pass a specific verification code value such as `{"code":"123456","min":"5"}`.
    * 
-   * *   If line breaks are required in JSON-formatted data, they must meet the relevant requirements that are specified in the standard JSON protocol.
+   * > - For `{"code":"##code##","min":"5"}`, the verification code is dynamically generated by the API and can be verified by Alibaba Cloud API operations.
+   * > - For `{"code":"123456","min":"5"}`, the verification code is configured by the user and not dynamically generated by the API. Alibaba Cloud API operations cannot verify it.
    * 
-   * *   For more information about template variables, see [SMS template specifications](https://help.aliyun.com/document_detail/108253.html).
+   * > - If you need to include line breaks in the JSON string, handle them according to the standard JSON protocol.
+   * > - For template variable specifications, refer to [SMS template specifications](https://help.aliyun.com/document_detail/108253.html).
    * 
    * This parameter is required.
    * 
    * @example
-   * {"code":"##code##"}
+   * {"code":"##code##","min":"5"}
    */
   templateParam?: string;
   /**

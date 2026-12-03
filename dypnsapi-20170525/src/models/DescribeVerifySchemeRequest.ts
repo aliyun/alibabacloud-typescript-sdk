@@ -16,7 +16,7 @@ export class DescribeVerifySchemeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The service code.
+   * The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the [CreateVerifyScheme](~~CreateVerifyScheme~~) API operation.
    * 
    * This parameter is required.
    * 

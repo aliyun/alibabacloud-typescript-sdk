@@ -6,7 +6,7 @@ export class VerifyPhoneWithTokenRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The phone number.
+   * The phone number to be verified.
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,10 @@ export class VerifyPhoneWithTokenRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The token for phone number verification that is obtained by the JavaScript SDK.
+   * The phone number verification token obtained from JSSDK. The validity period and usage limits of the token are as follows:
+   * - China Telecom: 10 minutes, can be used only once.
+   * - China Unicom: 30 minutes, can be used only once.
+   * - China Mobile: 2 minutes, can be used only once.
    * 
    * This parameter is required.
    * 

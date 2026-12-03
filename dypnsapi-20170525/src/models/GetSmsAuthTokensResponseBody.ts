@@ -13,7 +13,7 @@ export class GetSmsAuthTokensResponseBodyData extends $dara.Model {
   bizToken?: string;
   /**
    * @remarks
-   * The time when the token expired. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The expiration time. The value is a timestamp.
    * 
    * @example
    * 1631526326000
@@ -21,7 +21,7 @@ export class GetSmsAuthTokensResponseBodyData extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The AccessKey ID.
+   * The access key ID.
    * 
    * @example
    * STS.NSqC****
@@ -29,7 +29,7 @@ export class GetSmsAuthTokensResponseBodyData extends $dara.Model {
   stsAccessKeyId?: string;
   /**
    * @remarks
-   * The AccessKey secret.
+   * The access key secret.
    * 
    * @example
    * VboZ4xbZ****
@@ -75,10 +75,11 @@ export class GetSmsAuthTokensResponseBodyData extends $dara.Model {
 export class GetSmsAuthTokensResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The request status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -86,15 +87,15 @@ export class GetSmsAuthTokensResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   data?: GetSmsAuthTokensResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * Request succeeded
    */
   message?: string;
   /**

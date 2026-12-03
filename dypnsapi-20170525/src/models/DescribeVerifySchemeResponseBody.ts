@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVerifySchemeResponseBodySchemeQueryResultDTO extends $dara.Model {
   /**
    * @remarks
-   * The key generated when you create a service in the console.
+   * The key generated when you create a scheme code in the console.
    * 
    * @example
    * ZDMARqPkyQzWVJjB/sB/+fCp5TA4lNsRnY7rEC+HfGsOIOk1Brj8UyXFW2RBYIWqLieCSo8ZypEaEj+h9rLd3FgpXAjGYDfmOperod6jPUUwFHhBObxK+HuKVoi2jOqN7aDOlyPyGcATyq3BDdlf922JmnFLT8Hvnu4qgzzCZk0LXWTb0XVPnm5/fHUGHEA2Q+aTrGkaWcHjmTDqQ7BtvrAIIcJJkCJu4i1aeU++/0EzGWap4mcb2VhKROBs****
@@ -35,7 +35,11 @@ export class DescribeVerifySchemeResponseBodySchemeQueryResultDTO extends $dara.
 export class DescribeVerifySchemeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. OK indicates that the request is successful. For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * The status code.
+   * 
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -43,7 +47,7 @@ export class DescribeVerifySchemeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -59,7 +63,7 @@ export class DescribeVerifySchemeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   schemeQueryResultDTO?: DescribeVerifySchemeResponseBodySchemeQueryResultDTO;
   static names(): { [key: string]: string } {

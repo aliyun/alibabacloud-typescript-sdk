@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class VerifySmsCodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - If OK is returned, the request is successful.
+   * 
+   * - For other error codes, see [Server-side API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -16,10 +17,11 @@ export class VerifySmsCodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Specifies whether the verification is successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The verification is successful.
+   * 
+   * - **false**: The verification failed.
    * 
    * @example
    * true
@@ -27,10 +29,10 @@ export class VerifySmsCodeResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * Request succeeded
    */
   message?: string;
   /**

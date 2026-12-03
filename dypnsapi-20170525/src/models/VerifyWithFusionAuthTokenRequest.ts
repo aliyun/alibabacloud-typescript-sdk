@@ -8,7 +8,7 @@ export class VerifyWithFusionAuthTokenRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The unified verification token that is returned by the client SDKs.
+   * The unified authentication token returned by the client SDK.
    * 
    * This parameter is required.
    * 

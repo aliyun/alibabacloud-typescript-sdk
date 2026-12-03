@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList extends $dara.Model {
   /**
    * @remarks
-   * The billable items.
+   * The billable quantity.
    * 
    * @example
    * 74
@@ -13,7 +13,7 @@ export class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList extend
   add?: string;
   /**
    * @remarks
-   * The fees generated for the verification service. Unitrogen: CNY.
+   * The total billing amount for the solution. Unit: CNY.
    * 
    * @example
    * 1.48
@@ -21,23 +21,23 @@ export class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList extend
   amount?: string;
   /**
    * @remarks
-   * The application name.
+   * The app name.
    * 
    * @example
-   * Aliyun
+   * Alibaba Cloud
    */
   appName?: string;
   /**
    * @remarks
-   * The verification method.
+   * The authentication method.
    * 
    * @example
-   * Verification of local phone number
+   * Local phone number verification
    */
   itemName?: string;
   /**
    * @remarks
-   * The service code.
+   * The solution code.
    * 
    * @example
    * FC100000038194004
@@ -45,7 +45,7 @@ export class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList extend
   sceneCode?: string;
   /**
    * @remarks
-   * The service name.
+   * The solution name.
    * 
    * @example
    * Alibaba Cloud Communications
@@ -95,7 +95,7 @@ export class QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList extend
 export class QueryGateVerifyBillingPublicResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The fees generated for all verification services. Unitrogen: CNY.
+   * The total billing amount for the solution. Unit: CNY.
    * 
    * @example
    * 1234
@@ -103,7 +103,7 @@ export class QueryGateVerifyBillingPublicResponseBodyData extends $dara.Model {
   amountSum?: string;
   /**
    * @remarks
-   * The details of fees.
+   * The list of billing details.
    */
   sceneBillingList?: QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList[];
   static names(): { [key: string]: string } {
@@ -135,10 +135,11 @@ export class QueryGateVerifyBillingPublicResponseBodyData extends $dara.Model {
 export class QueryGateVerifyBillingPublicResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. Valid values:
+   * The status code. Valid values:
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - OK: The request is successful.
+   * 
+   * - Other error codes: For more information, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -146,12 +147,12 @@ export class QueryGateVerifyBillingPublicResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The billing information about each verification service.
+   * The billable quantity and amount for each solution code.
    */
   data?: QueryGateVerifyBillingPublicResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * successful

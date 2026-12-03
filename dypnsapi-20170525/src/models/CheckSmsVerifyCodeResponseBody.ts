@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckSmsVerifyCodeResponseBodyModel extends $dara.Model {
   /**
    * @remarks
-   * The external ID.
+   * The external serial number.
    * 
    * @example
    * 1212312
@@ -15,10 +15,11 @@ export class CheckSmsVerifyCodeResponseBodyModel extends $dara.Model {
   outId?: string;
   /**
    * @remarks
-   * The verification results. Valid values:
+   * The SMS verification code verification result. Valid values:
    * 
-   * *   PASS: The verification is successful.
-   * *   UNKNOWN: The verification failed.
+   * - PASS: The SMS verification code verification succeeded.
+   * 
+   * - UNKNOWN: The SMS verification code verification failed.
    * 
    * @example
    * PASS
@@ -50,7 +51,7 @@ export class CheckSmsVerifyCodeResponseBodyModel extends $dara.Model {
 export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -58,10 +59,12 @@ export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The response code.
+   * The status code of the API request.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [Response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa).
+   * - A value of OK indicates that the request succeeded.
+   * 
+   * - For other error codes, see [Return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
+   * <notice>A successful API request does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the `Model.VerifyResult` parameter.</notice>
    * 
    * @example
    * OK
@@ -69,7 +72,7 @@ export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
    * Success
@@ -77,18 +80,28 @@ export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The returned data.
+   * The request result data.
    */
   model?: CheckSmsVerifyCodeResponseBodyModel;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   true
-   * *   false
+   * The request ID.
    * 
    * @example
-   * false
+   * CF8854E5-DB21-3E5D-A9B1-DDC752FD7384
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the API call succeeded. Valid values:
+   * 
+   * - true: The API call succeeded.
+   * 
+   * - false: The API call failed.
+   * <notice>A successful API call does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the `Model.VerifyResult` parameter.</notice>
+   * 
+   * @example
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {
@@ -97,6 +110,7 @@ export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
       code: 'Code',
       message: 'Message',
       model: 'Model',
+      requestId: 'RequestId',
       success: 'Success',
     };
   }
@@ -107,6 +121,7 @@ export class CheckSmsVerifyCodeResponseBody extends $dara.Model {
       code: 'string',
       message: 'string',
       model: CheckSmsVerifyCodeResponseBodyModel,
+      requestId: 'string',
       success: 'boolean',
     };
   }

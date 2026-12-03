@@ -11,7 +11,6 @@ export { QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList } from './
 export { QueryGateVerifyBillingPublicResponseBodyData } from './QueryGateVerifyBillingPublicResponseBody';
 export { QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic } from './QueryGateVerifyStatisticPublicResponseBody';
 export { QueryGateVerifyStatisticPublicResponseBodyData } from './QueryGateVerifyStatisticPublicResponseBody';
-export { QuerySendDetailsResponseBodyModel } from './QuerySendDetailsResponseBody';
 export { SendSmsVerifyCodeResponseBodyModel } from './SendSmsVerifyCodeResponseBody';
 export { VerifyMobileResponseBodyGateVerifyResultDTO } from './VerifyMobileResponseBody';
 export { VerifyPhoneWithTokenResponseBodyGateVerify } from './VerifyPhoneWithTokenResponseBody';
@@ -55,9 +54,6 @@ export { QueryGateVerifyBillingPublicResponse } from './QueryGateVerifyBillingPu
 export { QueryGateVerifyStatisticPublicRequest } from './QueryGateVerifyStatisticPublicRequest';
 export { QueryGateVerifyStatisticPublicResponseBody } from './QueryGateVerifyStatisticPublicResponseBody';
 export { QueryGateVerifyStatisticPublicResponse } from './QueryGateVerifyStatisticPublicResponse';
-export { QuerySendDetailsRequest } from './QuerySendDetailsRequest';
-export { QuerySendDetailsResponseBody } from './QuerySendDetailsResponseBody';
-export { QuerySendDetailsResponse } from './QuerySendDetailsResponse';
 export { SendSmsVerifyCodeRequest } from './SendSmsVerifyCodeRequest';
 export { SendSmsVerifyCodeResponseBody } from './SendSmsVerifyCodeResponseBody';
 export { SendSmsVerifyCodeResponse } from './SendSmsVerifyCodeResponse';

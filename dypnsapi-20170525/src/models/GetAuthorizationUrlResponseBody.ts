@@ -35,10 +35,11 @@ export class GetAuthorizationUrlResponseBodyData extends $dara.Model {
 export class GetAuthorizationUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * *   If OK is returned, the request is successful.
-   * *   For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+   * - A value of OK indicates that the request is successful.
+   * 
+   * - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
    * 
    * @example
    * OK
@@ -46,15 +47,15 @@ export class GetAuthorizationUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response parameters.
+   * The struct.
    */
   data?: GetAuthorizationUrlResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The description of the status code.
    * 
    * @example
-   * Success
+   * Request successful
    */
   message?: string;
   /**
