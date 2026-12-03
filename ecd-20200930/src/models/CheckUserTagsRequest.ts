@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckUserTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID of the instance.
+   * The region ID.
    * 
    * This parameter is required.
    * 

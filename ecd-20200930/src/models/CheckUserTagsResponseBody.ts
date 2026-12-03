@@ -3,13 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CheckUserTagsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether user instances have the specified tags.
+   */
   data?: boolean;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
-   * 93214CBA-D297-5420-A4C0-34895CD8B6E4
+   * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
    */
   requestId?: string;
   static names(): { [key: string]: string } {

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ApproveFotaImageUpdateRequest extends $dara.Model {
   /**
    * @remarks
+   * The image ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class ApproveFotaImageUpdateRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +25,8 @@ export class ApproveFotaImageUpdateRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
+   * The ID of the image FOTA upgrade task.
+   * 
    * This parameter is required.
    * 
    * @example

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class StopPostUserAuditLogRequest extends $dara.Model {
   /**
    * @remarks
+   * The region ID of Simple Log Service (SLS) used for user audit log delivery.
+   * 
    * This parameter is required.
    * 
    * @example

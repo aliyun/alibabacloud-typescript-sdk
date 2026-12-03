@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class MigratePolicyGroupRequest extends $dara.Model {
   /**
    * @remarks
+   * The policy ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class MigratePolicyGroupRequest extends $dara.Model {
   policyGroupId?: string;
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
    * 
    * @example

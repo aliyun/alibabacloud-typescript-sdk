@@ -634,7 +634,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 进行镜像fota升级
+   * Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
    * 
    * @param request - ApproveFotaImageUpdateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -673,7 +673,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 进行镜像fota升级
+   * Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
    * 
    * @param request - ApproveFotaImageUpdateRequest
    * @returns ApproveFotaImageUpdateResponse
@@ -1356,7 +1356,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a user\\"s instance has the specified tag.
+   * Checks whether user instances have the specified tags.
    * 
    * @param request - CheckUserTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1391,7 +1391,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a user\\"s instance has the specified tag.
+   * Checks whether user instances have the specified tags.
    * 
    * @param request - CheckUserTagsRequest
    * @returns CheckUserTagsResponse
@@ -2264,6 +2264,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+   * 
    * @param request - CreateBlindWatermarkBucketRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateBlindWatermarkBucketResponse
@@ -2293,6 +2295,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+   * 
    * @param request - CreateBlindWatermarkBucketRequest
    * @returns CreateBlindWatermarkBucketResponse
    */
@@ -5180,7 +5184,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建文件传输导出sls配置
+   * Creates a Simple Log Service configuration for exporting file transfer logs.
    * 
    * @param request - CreatePostTransferLogToSlsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5223,7 +5227,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建文件传输导出sls配置
+   * Creates a Simple Log Service configuration for exporting file transfer logs.
    * 
    * @param request - CreatePostTransferLogToSlsRequest
    * @returns CreatePostTransferLogToSlsResponse
@@ -5502,6 +5506,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates the service-linked role (SLR) authorization for WUYING Workspace.
+   * 
    * @param request - CreateServiceLinkedRoleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateServiceLinkedRoleResponse
@@ -5531,6 +5537,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates the service-linked role (SLR) authorization for WUYING Workspace.
+   * 
    * @param request - CreateServiceLinkedRoleRequest
    * @returns CreateServiceLinkedRoleResponse
    */
@@ -5992,6 +6000,52 @@ export default class Client extends OpenApi {
   async createTemplate(request: $_model.CreateTemplateRequest): Promise<$_model.CreateTemplateResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createTemplateWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates user tags based on the region ID and tag list.
+   * 
+   * @param request - CreateUserTagsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserTagsResponse
+   */
+  async createUserTagsWithOptions(request: $_model.CreateUserTagsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserTagsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      query["Tags"] = request.tags;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserTags",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserTagsResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserTagsResponse({}));
+  }
+
+  /**
+   * Creates user tags based on the region ID and tag list.
+   * 
+   * @param request - CreateUserTagsRequest
+   * @returns CreateUserTagsResponse
+   */
+  async createUserTags(request: $_model.CreateUserTagsRequest): Promise<$_model.CreateUserTagsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserTagsWithOptions(request, runtime);
   }
 
   /**
@@ -7247,7 +7301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除录屏文件
+   * Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
    * 
    * @param request - DeleteRecordFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7282,7 +7336,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除录屏文件
+   * Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
    * 
    * @param request - DeleteRecordFileRequest
    * @returns DeleteRecordFileResponse
@@ -7597,7 +7651,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除用户标签
+   * Deletes the specified user tags based on the region ID and tag list.
    * 
    * @param request - DeleteUserTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7632,7 +7686,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除用户标签
+   * Deletes the specified user tags based on the region ID and tag list.
    * 
    * @param request - DeleteUserTagsRequest
    * @returns DeleteUserTagsResponse
@@ -10239,6 +10293,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+   * 
    * @param request - DescribeEndUserApplyCoordinateRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeEndUserApplyCoordinateResponse
@@ -10268,6 +10324,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+   * 
    * @param request - DescribeEndUserApplyCoordinateRequest
    * @returns DescribeEndUserApplyCoordinateResponse
    */
@@ -13703,6 +13761,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+   * 
    * @param request - DescribeUserSlsProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeUserSlsProjectResponse
@@ -13736,6 +13796,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+   * 
    * @param request - DescribeUserSlsProjectRequest
    * @returns DescribeUserSlsProjectResponse
    */
@@ -14591,6 +14653,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the delivery configuration for user logs in Wuying Workspace.
+   * 
    * @param request - EnableDeliveryUserLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns EnableDeliveryUserLogResponse
@@ -14620,6 +14684,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the delivery configuration for user logs in Wuying Workspace.
+   * 
    * @param request - EnableDeliveryUserLogRequest
    * @returns EnableDeliveryUserLogResponse
    */
@@ -16329,6 +16395,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+   * 
    * @param request - MigratePolicyGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns MigratePolicyGroupResponse
@@ -16362,6 +16430,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+   * 
    * @param request - MigratePolicyGroupRequest
    * @returns MigratePolicyGroupResponse
    */
@@ -21296,7 +21366,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量重启桌面组桌面
+   * Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
    * 
    * @param request - RebootDesktopsInGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21331,7 +21401,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量重启桌面组桌面
+   * Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
    * 
    * @param request - RebootDesktopsInGroupRequest
    * @returns RebootDesktopsInGroupResponse
@@ -22924,7 +22994,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量开启桌面组桌面
+   * Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
    * 
    * @param request - StartDesktopsInGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22959,7 +23029,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量开启桌面组桌面
+   * Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
    * 
    * @param request - StartDesktopsInGroupRequest
    * @returns StartDesktopsInGroupResponse
@@ -23038,7 +23108,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量关闭桌面组桌面
+   * Stops cloud computers in a specified cloud computer pool within a specified region in batches.
    * 
    * @param request - StopDesktopsInGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23073,7 +23143,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量关闭桌面组桌面
+   * Stops cloud computers in a specified cloud computer pool within a specified region in batches.
    * 
    * @param request - StopDesktopsInGroupRequest
    * @returns StopDesktopsInGroupResponse
@@ -23140,6 +23210,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+   * 
    * @param request - StopPostUserAuditLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns StopPostUserAuditLogResponse
@@ -23169,6 +23241,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+   * 
    * @param request - StopPostUserAuditLogRequest
    * @returns StopPostUserAuditLogResponse
    */
@@ -23568,7 +23642,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置驱动可用状态
+   * Sets the enabling status of peripheral drivers for a specified driver ownership type.
    * 
    * @param request - UpdatePeripheralDriverSwitchStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23603,7 +23677,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 设置驱动可用状态
+   * Sets the enabling status of peripheral drivers for a specified driver ownership type.
    * 
    * @param request - UpdatePeripheralDriverSwitchStatusRequest
    * @returns UpdatePeripheralDriverSwitchStatusResponse

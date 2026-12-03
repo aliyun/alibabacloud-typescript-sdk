@@ -5,11 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteRecordFileRequest extends $dara.Model {
   /**
    * @remarks
+   * The list of screen recording file names to delete.
+   * 
    * This parameter is required.
    */
   fileNames?: string[];
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
    * 
    * @example

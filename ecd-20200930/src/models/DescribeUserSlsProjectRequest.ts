@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserSlsProjectRequest extends $dara.Model {
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class DescribeUserSlsProjectRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
+   * The ID of the Simple Log Service (SLS) region where the project to query is located.
+   * 
    * This parameter is required.
    * 
    * @example

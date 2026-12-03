@@ -3,8 +3,15 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeUserSlsProjectResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of Simple Log Service project names that match the conditions.
+   */
   projectName?: string[];
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
    * A87DBB05-653A-5E4B-B72B-5F4A1E07****
    */
