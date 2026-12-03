@@ -14,10 +14,10 @@ export class ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf extends $dara
   /**
    * @remarks
    * The authentication type. Valid values:
-   * - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write permissions.
-   * - private_same_account: private within the same account. Used when the origin server is an OSS origin server and the authentication type is private authentication within the same account.
-   * - private_cross_account: private across accounts. Used when the origin server is an OSS origin server and the authentication type is private authentication across accounts.
-   * - private: private. Used when the origin server is an S3 origin server and the authentication type is private.
+   * - public: Public read/write. Used when the origin is an OSS or S3 origin with public read/write permissions.
+   * - private_same_account: Private same-account. Used when the origin is an OSS origin and the authentication type is same-account private authentication.
+   * - private_cross_account: Private cross-account. Used when the origin is an OSS origin and the authentication type is cross-account private authentication.
+   * - private: Private. Used when the origin is an S3 origin and the authentication type is private.
    * 
    * @example
    * public
@@ -25,7 +25,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf extends $dara
   authType?: string;
   /**
    * @remarks
-   * The region of the origin server required when the origin server is an AWS S3 origin server.
+   * The region of the origin required when the origin is an AWS S3 origin.
    * 
    * @example
    * us-east-1
@@ -41,7 +41,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf extends $dara
   secretKey?: string;
   /**
    * @remarks
-   * The signature version required when the origin server is an AWS S3 origin server.
+   * The signature version required when the origin is an AWS S3 origin.
    * 
    * @example
    * v2
@@ -76,10 +76,100 @@ export class ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf extends $dara
   }
 }
 
+export class ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The identifier of the cloud resource for the tunnel route, such as the instance ID, bucket name, IP address, or domain name.
+   * 
+   * @example
+   * i-bp1xxxxxxxx
+   */
+  endpoint?: string;
+  /**
+   * @remarks
+   * The region where the cloud resource of the tunnel route is located.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  region?: string;
+  /**
+   * @remarks
+   * The ID of the referenced tunnel route.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
+  /**
+   * @remarks
+   * The cloud resource type of the tunnel route, such as ECS or NLB. This value is different from the tunnel_route value of the origin Type.
+   * 
+   * @example
+   * ECS
+   */
+  type?: string;
+  /**
+   * @remarks
+   * The list of vSwitch IDs specified for the tunnel route. This field is empty if no vSwitch is specified.
+   */
+  vSwitchIds?: string[];
+  /**
+   * @remarks
+   * The ID of the VPC instance specified for the tunnel route. This parameter is empty if no VPC instance is specified.
+   * 
+   * @example
+   * vpc-bp1xxxxxxxx
+   */
+  vpcId?: string;
+  /**
+   * @remarks
+   * The ID of the VPC tunnel to which the tunnel route belongs.
+   * 
+   * @example
+   * 1234567890
+   */
+  vpcTunnelId?: number;
+  static names(): { [key: string]: string } {
+    return {
+      endpoint: 'Endpoint',
+      region: 'Region',
+      tunnelRouteId: 'TunnelRouteId',
+      type: 'Type',
+      vSwitchIds: 'VSwitchIds',
+      vpcId: 'VpcId',
+      vpcTunnelId: 'VpcTunnelId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      endpoint: 'string',
+      region: 'string',
+      tunnelRouteId: 'number',
+      type: 'string',
+      vSwitchIds: { 'type': 'array', 'itemType': 'string' },
+      vpcId: 'string',
+      vpcTunnelId: 'number',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.vSwitchIds)) {
+      $dara.Model.validateArray(this.vSwitchIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   /**
    * @remarks
-   * The addresses of the origin server, such as www.example.com.
+   * The address of the origin server, such as www.example.com. If Type is set to tunnel_route, this parameter indicates the ID of the referenced tunnel route.
    * 
    * @example
    * www.example.com
@@ -87,14 +177,14 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must provide the authentication configuration information.
+   * The authentication information. If the origin is an OSS or S3 origin that requires authentication, you must provide the authentication configuration.
    */
   authConf?: ListOriginPoolsResponseBodyOriginPoolsOriginsAuthConf;
   /**
    * @remarks
-   * Indicates whether the origin server is enabled. Valid values:
-   * - true: enabled.
-   * - false: disabled.
+   * Indicates whether the origin is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -114,7 +204,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   header?: any;
   /**
    * @remarks
-   * The origin server ID.
+   * The ID of the origin.
    * 
    * @example
    * 997502094872132
@@ -122,11 +212,19 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   id?: number;
   /**
    * @remarks
+   * The internal type of the origin. This field is read-only and generated by the server. If Type is set to tunnel_route, tunnel_route is returned.
+   * 
+   * @example
+   * tunnel_route
+   */
+  innerType?: string;
+  /**
+   * @remarks
    * The IP protocol version used for back-to-origin requests. Valid values:
-   * - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
-   * - ipv4_first: prioritizes IPv4 origin servers.
-   * - ipv6_first: prioritizes IPv6 origin servers.
-   * - follow: prioritizes the IP version used by the client.
+   * - round_robin: The default policy. Randomly polls IPv4 or IPv6 origins.
+   * - ipv4_first: Prioritizes IPv4 origins.
+   * - ipv6_first: Prioritizes IPv6 origins.
+   * - follow: Prioritizes the IP version used by the client.
    * 
    * @example
    * round_robin
@@ -134,7 +232,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   ipVersionPolicy?: string;
   /**
    * @remarks
-   * The origin server name.
+   * The name of the origin.
    * 
    * @example
    * origin1
@@ -142,10 +240,16 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The origin server type. Valid values:
-   * - ip_domain: an origin server that uses an IP address or a domain name.
-   * - OSS: an OSS origin server.
-   * - S3: an AWS S3 origin server.
+   * The source information of the origin. This field is read-only. If Type is set to tunnel_route, the server queries and populates this field based on the tunnel route ID in Address. You do not need to specify this field when creating or updating an origin.
+   */
+  sourceInfo?: ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo;
+  /**
+   * @remarks
+   * The type of the origin. Valid values:
+   * - ip_domain: An origin that uses an IP address or a domain name.
+   * - OSS: An OSS origin.
+   * - S3: An AWS S3 origin.
+   * - tunnel_route: A tunnel route origin. For the actual cloud resource type, see SourceInfo.Type.
    * 
    * @example
    * S3
@@ -166,8 +270,10 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
       enabled: 'Enabled',
       header: 'Header',
       id: 'Id',
+      innerType: 'InnerType',
       ipVersionPolicy: 'IpVersionPolicy',
       name: 'Name',
+      sourceInfo: 'SourceInfo',
       type: 'Type',
       weight: 'Weight',
     };
@@ -180,8 +286,10 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
       enabled: 'boolean',
       header: 'any',
       id: 'number',
+      innerType: 'string',
       ipVersionPolicy: 'string',
       name: 'string',
+      sourceInfo: ListOriginPoolsResponseBodyOriginPoolsOriginsSourceInfo,
       type: 'string',
       weight: 'number',
     };
@@ -190,6 +298,9 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
   validate() {
     if(this.authConf && typeof (this.authConf as any).validate === 'function') {
       (this.authConf as any).validate();
+    }
+    if(this.sourceInfo && typeof (this.sourceInfo as any).validate === 'function') {
+      (this.sourceInfo as any).validate();
     }
     super.validate();
   }
@@ -202,7 +313,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsOrigins extends $dara.Model {
 export class ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords extends $dara.Model {
   /**
    * @remarks
-   * The record ID.
+   * The ID of the record.
    * 
    * @example
    * 1042852886352704
@@ -210,7 +321,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords extends 
   id?: number;
   /**
    * @remarks
-   * The record name.
+   * The name of the record.
    * 
    * @example
    * www.example.com
@@ -242,7 +353,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords extends 
 export class ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords extends $dara.Model {
   /**
    * @remarks
-   * The record ID.
+   * The ID of the record.
    * 
    * @example
    * 1042852886352704
@@ -250,7 +361,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords extends 
   id?: number;
   /**
    * @remarks
-   * The record name.
+   * The name of the record.
    * 
    * @example
    * ipa.example.com
@@ -282,7 +393,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords extends 
 export class ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers extends $dara.Model {
   /**
    * @remarks
-   * The load balancing instance ID.
+   * The ID of the load balancer.
    * 
    * @example
    * 998740660522624
@@ -290,7 +401,7 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers exten
   id?: number;
   /**
    * @remarks
-   * The name of the load balancing instance.
+   * The name of the load balancer.
    * 
    * @example
    * lb1.example.com
@@ -322,17 +433,17 @@ export class ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers exten
 export class ListOriginPoolsResponseBodyOriginPoolsReferences extends $dara.Model {
   /**
    * @remarks
-   * The list of Layer 7 records that use this origin address pool as the origin server.
+   * The list of Layer 7 records that use this origin address pool as the origin.
    */
   dnsRecords?: ListOriginPoolsResponseBodyOriginPoolsReferencesDnsRecords[];
   /**
    * @remarks
-   * The list of Layer 4 records that use this origin address pool as the origin server.
+   * The list of Layer 4 records that use this origin address pool as the origin.
    */
   IPARecords?: ListOriginPoolsResponseBodyOriginPoolsReferencesIPARecords[];
   /**
    * @remarks
-   * The list of load balancing instances that use this origin IPAM pool.
+   * The list of load balancers that use this origin address pool.
    */
   loadBalancers?: ListOriginPoolsResponseBodyOriginPoolsReferencesLoadBalancers[];
   static names(): { [key: string]: string } {
@@ -373,8 +484,8 @@ export class ListOriginPoolsResponseBodyOriginPools extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the origin address pool is enabled. Valid values:
-   * - true: enabled.
-   * - false: disabled.
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * false
@@ -382,7 +493,7 @@ export class ListOriginPoolsResponseBodyOriginPools extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The origin address pool ID.
+   * The ID of the origin address pool.
    * 
    * @example
    * 1038520525196928
@@ -398,12 +509,12 @@ export class ListOriginPoolsResponseBodyOriginPools extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The origin server information added to the origin address pool.
+   * The information about the origins added to the origin address pool.
    */
   origins?: ListOriginPoolsResponseBodyOriginPoolsOrigins[];
   /**
    * @remarks
-   * The domain name allocated to the origin IPAM pool. It can be used as the addresses of the origin server for records under the site.
+   * The domain name allocated to the origin address pool. This domain name can be used as the origin address for records under the site.
    * 
    * @example
    * pool1.example.com
@@ -411,7 +522,7 @@ export class ListOriginPoolsResponseBodyOriginPools extends $dara.Model {
   recordName?: string;
   /**
    * @remarks
-   * The number of load balancing instances that reference this origin IPAM pool.
+   * The number of load balancers that reference the origin address pool.
    * 
    * @example
    * 5
@@ -419,7 +530,7 @@ export class ListOriginPoolsResponseBodyOriginPools extends $dara.Model {
   referenceLBCount?: number;
   /**
    * @remarks
-   * The reference information of the origin IPAM pool. An origin IPAM pool is considered referenced when it is configured for load balancing or configured as an origin server in a record.
+   * The reference information of the origin address pool. An origin address pool is considered referenced when it is configured in a load balancer or configured as an origin for a record.
    */
   references?: ListOriginPoolsResponseBodyOriginPoolsReferences;
   /**

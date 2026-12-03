@@ -7,7 +7,7 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to check for remaining site quotas. Valid values:
    * 
-   * - true: Queries instances that have remaining site quotas.
+   * - true: Queries instances with remaining site quotas.
    * 
    * - false: Does not filter by this condition.
    * 
@@ -17,7 +17,7 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   checkRemainingSiteQuota?: string;
   /**
    * @remarks
-   * The instance ID, which is used to query a specific instance.
+   * The instance ID, used to precisely query a single instance.
    * 
    * @example
    * sp-dps-xxxxxx
@@ -25,7 +25,7 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number Settings for paging in a paged query. The value must be greater than or equal to 1.
+   * The page number for a paged query. The value must be greater than or equal to 1.
    * 
    * @example
    * 1
@@ -33,18 +33,25 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging in a paged query. Valid values: 1 to 500.
+   * The number of entries per page for a paged query. Valid values: 1 to 500.
    * 
    * @example
    * 12
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.
+   * 
+   * @example
+   * 122********801267
+   */
   resourceOwner?: number;
   /**
    * @remarks
    * Specifies the field by which to sort the results. Valid values:
    * 
-   * - CreateTime: Sorts the results by creation time.
+   * - CreateTime: Sorts by creation time.
    * 
    * @example
    * CreateTime
@@ -52,11 +59,11 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * Specifies the sort order. Valid values:
+   * The sort order. Valid values:
    * 
-   *  * asc: Ascending order.
+   * * asc: Ascending order.
    * 
-   *  * desc: Descending order.
+   * * desc: Descending order.
    * 
    * @example
    * desc
@@ -64,13 +71,13 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   sortOrder?: string;
   /**
    * @remarks
-   * Specifies the instance status. Valid values:
+   * The instance status. Valid values:
    * 
-   *  * online: Normal.
+   * * online: Normal.
    * 
-   *  * overdue: Overdue payment.
+   * * overdue: Overdue payment.
    * 
-   *  * disable: Released.
+   * * disable: Released.
    * 
    * @example
    * online
@@ -78,7 +85,7 @@ export class ListPostpaidRatePlanInstancesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether the instance has the Bot or DDoS add-on.
+   * Specifies whether Bot or DDoS protection is added to the instance.
    * 
    * @example
    * bot

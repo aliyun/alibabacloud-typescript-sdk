@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRoutineBuildRequest extends $dara.Model {
   /**
    * @remarks
-   * The URL of the OSS object. This parameter is required in upload mode but is not required in git mode.
+   * The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.
    * 
    * @example
    * https://bucket.oss-.aliyuncs.com/key
@@ -13,7 +13,7 @@ export class CreateRoutineBuildRequest extends $dara.Model {
   artifactUrl?: string;
   /**
    * @remarks
-   * The name of the branch to build. This parameter is not required in upload mode but is required in git mode.
+   * The name of the branch to build. This parameter is required in Git mode and not required in upload mode.
    * 
    * @example
    * main
@@ -21,7 +21,7 @@ export class CreateRoutineBuildRequest extends $dara.Model {
   branch?: string;
   /**
    * @remarks
-   * The ER name.
+   * The name of the ER.
    * 
    * This parameter is required.
    * 

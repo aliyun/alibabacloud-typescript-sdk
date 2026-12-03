@@ -65,8 +65,8 @@ export class ListErrorPagesRedirectRulesResponseBodyConfigs extends $dara.Model 
   /**
    * @remarks
    * The configuration type. Valid values:
-   * - global: global configuration
-   * - rule: rule configuration
+   * - global: Global configuration.
+   * - rule: Rule configuration.
    * 
    * @example
    * global
@@ -74,24 +74,24 @@ export class ListErrorPagesRedirectRulesResponseBodyConfigs extends $dara.Model 
   configType?: string;
   /**
    * @remarks
-   * The error code redirect.
+   * The error code redirection.
    */
   errorPagesRedirect?: ListErrorPagesRedirectRulesResponseBodyConfigsErrorPagesRedirect[];
   /**
    * @remarks
-   * The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
+   * The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are available:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
    * @remarks
    * The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
-   * - on: Enables the rule.
-   * - off: Disables the rule.
+   * - on: Enabled.
+   * - off: Disabled.
    * 
    * @example
    * on
@@ -107,7 +107,7 @@ export class ListErrorPagesRedirectRulesResponseBodyConfigs extends $dara.Model 
   ruleName?: string;
   /**
    * @remarks
-   * The execution sequence of the rule. A smaller value indicates a higher priority.
+   * The execution order of the rule. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -162,7 +162,7 @@ export class ListErrorPagesRedirectRulesResponseBodyConfigs extends $dara.Model 
 export class ListErrorPagesRedirectRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code redirect configurations.
+   * The error code redirection configurations.
    */
   configs?: ListErrorPagesRedirectRulesResponseBodyConfigs[];
   /**

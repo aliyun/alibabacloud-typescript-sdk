@@ -13,7 +13,7 @@ export class UploadFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the file upload task. You can use this ID to submit or query the task.
+   * The ID of the file upload task. You can use this ID to submit or query the task later.
    * 
    * @example
    * 159253299357****

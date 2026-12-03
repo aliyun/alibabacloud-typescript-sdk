@@ -48,7 +48,7 @@ export class TraceSiteResponseBodyTraceTrace extends $dara.Model {
    * The rule expression.
    * 
    * @example
-   * (ip.geoip.country eq \\"CN\\")
+   * (ip.geoip.country eq \"CN\")
    */
   expression?: string;
   /**

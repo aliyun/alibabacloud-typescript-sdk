@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceFeaturesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The failed site feature information.
+   * The site features that failed to be modified.
    * 
    * @example
    * loadbalance

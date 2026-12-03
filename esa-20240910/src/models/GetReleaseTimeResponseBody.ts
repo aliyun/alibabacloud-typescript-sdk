@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetReleaseTimeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The scheduled release time. Format: yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\".
+   * The scheduled release time. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
    * 
    * @example
    * 2026-01-02T06:00:00Z

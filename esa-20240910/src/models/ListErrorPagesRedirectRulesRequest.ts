@@ -13,7 +13,7 @@ export class ListErrorPagesRedirectRulesRequest extends $dara.Model {
   configId?: number;
   /**
    * @remarks
-   * The configuration type. You can use this parameter to query global configurations or rule configurations. Valid values:
+   * The configuration type. You can use this parameter to query global or rule configurations. Valid values:
    * 
    * - global: Queries global configurations.
    * - rule: Queries rule configurations.

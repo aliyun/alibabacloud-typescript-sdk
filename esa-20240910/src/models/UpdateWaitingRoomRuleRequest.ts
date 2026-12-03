@@ -7,7 +7,7 @@ export class UpdateWaitingRoomRuleRequest extends $dara.Model {
    * @remarks
    * The rule content. A conditional expression is used to match user requests. You do not need to specify this parameter when adding global Settings. Two scenarios are supported:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * For the complete syntax of rule expressions, refer to
    * <props="china">https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/user-guide/work-with-rules-engine/
@@ -16,7 +16,7 @@ export class UpdateWaitingRoomRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * (http.request.uri.path.file_name eq \\"jpg\\")
+   * (http.request.uri.path.file_name eq \"jpg\")
    */
   rule?: string;
   /**

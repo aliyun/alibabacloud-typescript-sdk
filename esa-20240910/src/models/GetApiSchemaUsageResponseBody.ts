@@ -55,7 +55,7 @@ export class GetApiSchemaUsageResponseBodyUsages extends $dara.Model {
 export class GetApiSchemaUsageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The plan\\"s instance ID.
+   * The plan\"s instance ID.
    * 
    * @example
    * esa-site-agknce3n****

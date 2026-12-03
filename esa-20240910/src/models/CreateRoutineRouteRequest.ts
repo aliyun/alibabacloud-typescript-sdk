@@ -62,7 +62,7 @@ export class CreateRoutineRouteRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

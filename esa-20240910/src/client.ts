@@ -328,6 +328,10 @@ export default class Client extends OpenApi {
   /**
    * Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
    * 
+   * @remarks
+   * Reapplies for a free certificate for a SaaS domain name.
+   * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+   * 
    * @param request - ApplyCustomHostnameCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ApplyCustomHostnameCertificateResponse
@@ -359,6 +363,10 @@ export default class Client extends OpenApi {
   /**
    * Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
    * 
+   * @remarks
+   * Reapplies for a free certificate for a SaaS domain name.
+   * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+   * 
    * @param request - ApplyCustomHostnameCertificateRequest
    * @returns ApplyCustomHostnameCertificateResponse
    */
@@ -368,11 +376,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds DNS records in batches and supports multiple record types.
+   * Creates multiple DNS records in batches and supports various record types.
    * 
    * @remarks
-   * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-   * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+   * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
    * 
    * @param tmpReq - BatchCreateRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -413,11 +420,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds DNS records in batches and supports multiple record types.
+   * Creates multiple DNS records in batches and supports various record types.
    * 
    * @remarks
-   * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-   * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+   * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
    * 
    * @param request - BatchCreateRecordsRequest
    * @returns BatchCreateRecordsResponse
@@ -751,7 +757,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -759,7 +765,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       batchDeleteKvWithHighCapacityReq.url = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -1099,7 +1105,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -1107,7 +1113,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       batchPutKvWithHighCapacityReq.url = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -2189,7 +2195,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+   * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+   * 
+   * @remarks
+   * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+   * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
    * 
    * @param request - CreateEdgeContainerAppRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2228,7 +2238,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+   * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+   * 
+   * @remarks
+   * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+   * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
    * 
    * @param request - CreateEdgeContainerAppRecordRequest
    * @returns CreateEdgeContainerAppRecordResponse
@@ -2309,6 +2323,10 @@ export default class Client extends OpenApi {
   /**
    * Creates a new site environment.
    * 
+   * @remarks
+   * Creates a new site environment.
+   * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
+   * 
    * @param request - CreateEnvironmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreateEnvironmentResponse
@@ -2351,6 +2369,10 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a new site environment.
+   * 
+   * @remarks
+   * Creates a new site environment.
+   * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
    * 
    * @param request - CreateEnvironmentRequest
    * @returns CreateEnvironmentResponse
@@ -2835,10 +2857,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create HTTPS basic configuration for a site.
+   * Creates the basic HTTPS configuration for a site.
    * 
    * @remarks
-   * A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+   * A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
    * 
    * @param request - CreateHttpsBasicConfigurationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2925,10 +2947,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create HTTPS basic configuration for a site.
+   * Creates the basic HTTPS configuration for a site.
    * 
    * @remarks
-   * A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+   * A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
    * 
    * @param request - CreateHttpsBasicConfigurationRequest
    * @returns CreateHttpsBasicConfigurationResponse
@@ -3250,7 +3272,8 @@ export default class Client extends OpenApi {
    * Creates a network optimization configuration for a site.
    * 
    * @remarks
-   * The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+   * The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+   * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
    * 
    * @param request - CreateNetworkOptimizationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3324,7 +3347,8 @@ export default class Client extends OpenApi {
    * Creates a network optimization configuration for a site.
    * 
    * @remarks
-   * The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+   * The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+   * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
    * 
    * @param request - CreateNetworkOptimizationRequest
    * @returns CreateNetworkOptimizationResponse
@@ -3335,10 +3359,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+   * Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
    * 
    * @remarks
-   * You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+   * You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
    * 
    * @param tmpReq - CreateOriginPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3387,10 +3411,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+   * Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
    * 
    * @remarks
-   * You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+   * You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
    * 
    * @param request - CreateOriginPoolRequest
    * @returns CreateOriginPoolResponse
@@ -3637,7 +3661,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a DNS record under a site.
+   * Creates a DNS record for a site.
+   * 
+   * @remarks
+   * Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
    * 
    * @param tmpReq - CreateRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3726,7 +3753,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a DNS record under a site.
+   * Creates a DNS record for a site.
+   * 
+   * @remarks
+   * Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
    * 
    * @param request - CreateRecordRequest
    * @returns CreateRecordResponse
@@ -4474,9 +4504,9 @@ export default class Client extends OpenApi {
    * Creates a site.
    * 
    * @remarks
-   * - Before you create a site, you must have an available plan instance.
-   * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
-   * - Each user can call this API operation up to 100 times per hour.
+   * - You must have an available plan instance before you create a site.
+   * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+   * - You can call this operation up to 100 times per hour.
    * 
    * @param request - CreateSiteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4530,9 +4560,9 @@ export default class Client extends OpenApi {
    * Creates a site.
    * 
    * @remarks
-   * - Before you create a site, you must have an available plan instance.
-   * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
-   * - Each user can call this API operation up to 100 times per hour.
+   * - You must have an available plan instance before you create a site.
+   * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+   * - You can call this operation up to 100 times per hour.
    * 
    * @param request - CreateSiteRequest
    * @returns CreateSiteResponse
@@ -4920,6 +4950,84 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+   * 
+   * @remarks
+   * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+   * 
+   * @param tmpReq - CreateTunnelRouteRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateTunnelRouteResponse
+   */
+  async createTunnelRouteWithOptions(tmpReq: $_model.CreateTunnelRouteRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateTunnelRouteResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateTunnelRouteShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.vSwitchIds)) {
+      request.vSwitchIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.vSwitchIds, "VSwitchIds", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.endpoint)) {
+      query["Endpoint"] = request.endpoint;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    if (!$dara.isNull(request.vSwitchIdsShrink)) {
+      query["VSwitchIds"] = request.vSwitchIdsShrink;
+    }
+
+    if (!$dara.isNull(request.vpcId)) {
+      query["VpcId"] = request.vpcId;
+    }
+
+    if (!$dara.isNull(request.vpcTunnelId)) {
+      query["VpcTunnelId"] = request.vpcTunnelId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateTunnelRoute",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateTunnelRouteResponse>(await this.callApi(params, req, runtime), new $_model.CreateTunnelRouteResponse({}));
+  }
+
+  /**
+   * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+   * 
+   * @remarks
+   * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+   * 
+   * @param request - CreateTunnelRouteRequest
+   * @returns CreateTunnelRouteResponse
+   */
+  async createTunnelRoute(request: $_model.CreateTunnelRouteRequest): Promise<$_model.CreateTunnelRouteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createTunnelRouteWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a web monitoring configuration.
    * 
    * @param request - CreateUrlObservationRequest
@@ -5291,6 +5399,68 @@ export default class Client extends OpenApi {
   async createVideoProcessing(request: $_model.CreateVideoProcessingRequest): Promise<$_model.CreateVideoProcessingResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createVideoProcessingWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+   * 
+   * @remarks
+   * A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+   * 
+   * @param tmpReq - CreateVpcTunnelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateVpcTunnelResponse
+   */
+  async createVpcTunnelWithOptions(tmpReq: $_model.CreateVpcTunnelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateVpcTunnelResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateVpcTunnelShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.routes)) {
+      request.routesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.routes, "Routes", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.routesShrink)) {
+      query["Routes"] = request.routesShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateVpcTunnel",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateVpcTunnelResponse>(await this.callApi(params, req, runtime), new $_model.CreateVpcTunnelResponse({}));
+  }
+
+  /**
+   * Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+   * 
+   * @remarks
+   * A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+   * 
+   * @param request - CreateVpcTunnelRequest
+   * @returns CreateVpcTunnelResponse
+   */
+  async createVpcTunnel(request: $_model.CreateVpcTunnelRequest): Promise<$_model.CreateVpcTunnelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createVpcTunnelWithOptions(request, runtime);
   }
 
   /**
@@ -7096,7 +7266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete Origin Address Pool
+   * Deletes a specified origin pool.
    * 
    * @param request - DeleteOriginPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7131,7 +7301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Delete Origin Address Pool
+   * Deletes a specified origin pool.
    * 
    * @param request - DeleteOriginPoolRequest
    * @returns DeleteOriginPoolResponse
@@ -7272,7 +7442,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DNS record based on its RecordId.
+   * Deletes a single DNS record for a site based on the record ID.
    * 
    * @param request - DeleteRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7307,7 +7477,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DNS record based on its RecordId.
+   * Deletes a single DNS record for a site based on the record ID.
    * 
    * @param request - DeleteRecordRequest
    * @returns DeleteRecordResponse
@@ -8010,6 +8180,54 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+   * 
+   * @remarks
+   * Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+   * 
+   * @param request - DeleteTunnelRouteRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteTunnelRouteResponse
+   */
+  async deleteTunnelRouteWithOptions(request: $_model.DeleteTunnelRouteRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTunnelRouteResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.tunnelRouteId)) {
+      query["TunnelRouteId"] = request.tunnelRouteId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteTunnelRoute",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteTunnelRouteResponse>(await this.callApi(params, req, runtime), new $_model.DeleteTunnelRouteResponse({}));
+  }
+
+  /**
+   * Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+   * 
+   * @remarks
+   * Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+   * 
+   * @param request - DeleteTunnelRouteRequest
+   * @returns DeleteTunnelRouteResponse
+   */
+  async deleteTunnelRoute(request: $_model.DeleteTunnelRouteRequest): Promise<$_model.DeleteTunnelRouteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteTunnelRouteWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes page monitoring configurations.
    * 
    * @param request - DeleteUrlObservationRequest
@@ -8257,6 +8475,54 @@ export default class Client extends OpenApi {
   async deleteVideoProcessing(request: $_model.DeleteVideoProcessingRequest): Promise<$_model.DeleteVideoProcessingResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteVideoProcessingWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+   * 
+   * @remarks
+   * Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+   * 
+   * @param request - DeleteVpcTunnelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteVpcTunnelResponse
+   */
+  async deleteVpcTunnelWithOptions(request: $_model.DeleteVpcTunnelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteVpcTunnelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.vpcTunnelId)) {
+      query["VpcTunnelId"] = request.vpcTunnelId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteVpcTunnel",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteVpcTunnelResponse>(await this.callApi(params, req, runtime), new $_model.DeleteVpcTunnelResponse({}));
+  }
+
+  /**
+   * Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+   * 
+   * @remarks
+   * Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+   * 
+   * @param request - DeleteVpcTunnelRequest
+   * @returns DeleteVpcTunnelResponse
+   */
+  async deleteVpcTunnel(request: $_model.DeleteVpcTunnelRequest): Promise<$_model.DeleteVpcTunnelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteVpcTunnelWithOptions(request, runtime);
   }
 
   /**
@@ -8640,7 +8906,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).
+   * Queries the region information supported by the rule engine, including countries, regions, and ISPs.
    * 
    * @param request - DescribeConditionIPBInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8667,7 +8933,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).
+   * Queries the region information supported by the rule engine, including countries, regions, and ISPs.
    * 
    * @param request - DescribeConditionIPBInfoRequest
    * @returns DescribeConditionIPBInfoResponse
@@ -8828,7 +9094,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the peak BPS and PPS data of DDoS network-layer attacks.
+   * Queries the peak BPS and PPS data for network-layer DDoS attacks.
    * 
    * @param request - DescribeDDoSBpsMaxRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8855,7 +9121,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the peak BPS and PPS data of DDoS network-layer attacks.
+   * Queries the peak BPS and PPS data for network-layer DDoS attacks.
    * 
    * @param request - DescribeDDoSBpsMaxRequest
    * @returns DescribeDDoSBpsMaxResponse
@@ -9012,7 +9278,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pricing of Anti-DDoS instances.
+   * Queries the pricing of a DDoS instance.
    * 
    * @param request - DescribeDDoSPriceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9051,7 +9317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pricing of Anti-DDoS instances.
+   * Queries the pricing of a DDoS instance.
    * 
    * @param request - DescribeDDoSPriceRequest
    * @returns DescribeDDoSPriceResponse
@@ -9272,7 +9538,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the accurate access control rules delivered by deep learning and mitigation.
+   * Queries the accurate access control rules delivered by deep learning and protection.
    * 
    * @param request - DescribeHttpDDoSIntelligentAclRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9315,7 +9581,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the accurate access control rules delivered by deep learning and mitigation.
+   * Queries the accurate access control rules delivered by deep learning and protection.
    * 
    * @param request - DescribeHttpDDoSIntelligentAclRulesRequest
    * @returns DescribeHttpDDoSIntelligentAclRulesResponse
@@ -10080,6 +10346,41 @@ export default class Client extends OpenApi {
   async describeSiteWafTopData(request: $_model.DescribeSiteWafTopDataRequest): Promise<$_model.DescribeSiteWafTopDataResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeSiteWafTopDataWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the pricing of a static IP instance.
+   * 
+   * @param request - DescribeStaticIPPriceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeStaticIPPriceResponse
+   */
+  async describeStaticIPPriceWithOptions(request: $_model.DescribeStaticIPPriceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeStaticIPPriceResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeStaticIPPrice",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeStaticIPPriceResponse>(await this.callApi(params, req, runtime), new $_model.DescribeStaticIPPriceResponse({}));
+  }
+
+  /**
+   * Queries the pricing of a static IP instance.
+   * 
+   * @param request - DescribeStaticIPPriceRequest
+   * @returns DescribeStaticIPPriceResponse
+   */
+  async describeStaticIPPrice(request: $_model.DescribeStaticIPPriceRequest): Promise<$_model.DescribeStaticIPPriceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeStaticIPPriceWithOptions(request, runtime);
   }
 
   /**
@@ -12647,10 +12948,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters www.test.example.com and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
+   * Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
    * 
    * @remarks
-   * Automatically matches an active site when the Edge Routine (ER) feature is used.
+   * Used with the Edge Routine (ER) feature to automatically match an active site.
+   * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
    * 
    * @param request - GetMatchSiteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12677,10 +12979,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters www.test.example.com and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
+   * Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
    * 
    * @remarks
-   * Automatically matches an active site when the Edge Routine (ER) feature is used.
+   * Used with the Edge Routine (ER) feature to automatically match an active site.
+   * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
    * 
    * @param request - GetMatchSiteRequest
    * @returns GetMatchSiteResponse
@@ -12767,7 +13070,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the back-to-origin client certificate information at the domain name granularity.
+   * Retrieves the origin client certificate information at the domain name level.
    * 
    * @param request - GetOriginClientCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12794,7 +13097,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the back-to-origin client certificate information at the domain name granularity.
+   * Retrieves the origin client certificate information at the domain name level.
    * 
    * @param request - GetOriginClientCertificateRequest
    * @returns GetOriginClientCertificateResponse
@@ -12843,7 +13146,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a specific source address pool by its source address pool ID.
+   * Retrieves the information of a single origin address pool by origin address pool ID.
+   * 
+   * @remarks
+   * Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
    * 
    * @param request - GetOriginPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12870,7 +13176,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a specific source address pool by its source address pool ID.
+   * Retrieves the information of a single origin address pool by origin address pool ID.
+   * 
+   * @remarks
+   * Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
    * 
    * @param request - GetOriginPoolRequest
    * @returns GetOriginPoolResponse
@@ -13173,6 +13482,9 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
    * 
+   * @remarks
+   * Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
+   * 
    * @param request - GetRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetRecordResponse
@@ -13199,6 +13511,9 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
+   * 
+   * @remarks
+   * Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
    * 
    * @param request - GetRecordRequest
    * @returns GetRecordResponse
@@ -14087,7 +14402,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the back-to-origin client certificate information at the site level.
+   * Retrieves the site-level origin client certificate information.
    * 
    * @param request - GetSiteOriginClientCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14114,7 +14429,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the back-to-origin client certificate information at the site level.
+   * Retrieves the site-level origin client certificate information.
    * 
    * @param request - GetSiteOriginClientCertificateRequest
    * @returns GetSiteOriginClientCertificateResponse
@@ -14375,6 +14690,54 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+   * 
+   * @remarks
+   * Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+   * 
+   * @param request - GetTunnelRouteRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTunnelRouteResponse
+   */
+  async getTunnelRouteWithOptions(request: $_model.GetTunnelRouteRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetTunnelRouteResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.tunnelRouteId)) {
+      query["TunnelRouteId"] = request.tunnelRouteId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTunnelRoute",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTunnelRouteResponse>(await this.callApi(params, req, runtime), new $_model.GetTunnelRouteResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+   * 
+   * @remarks
+   * Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+   * 
+   * @param request - GetTunnelRouteRequest
+   * @returns GetTunnelRouteResponse
+   */
+  async getTunnelRoute(request: $_model.GetTunnelRouteRequest): Promise<$_model.GetTunnelRouteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getTunnelRouteWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the execution status and runtime information of a file upload task by task ID.
    * 
    * @param request - GetUploadTaskRequest
@@ -14503,7 +14866,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the maximum value of a numeric quota across all plans under a user.
+   * Queries the maximum value of a numeric quota across all plans of the user.
    * 
    * @remarks
    * This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
@@ -14537,7 +14900,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the maximum value of a numeric quota across all plans under a user.
+   * Queries the maximum value of a numeric quota across all plans of the user.
    * 
    * @remarks
    * This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
@@ -14651,6 +15014,54 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+   * 
+   * @remarks
+   * Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+   * 
+   * @param request - GetVpcTunnelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetVpcTunnelResponse
+   */
+  async getVpcTunnelWithOptions(request: $_model.GetVpcTunnelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetVpcTunnelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.vpcTunnelId)) {
+      query["VpcTunnelId"] = request.vpcTunnelId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetVpcTunnel",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetVpcTunnelResponse>(await this.callApi(params, req, runtime), new $_model.GetVpcTunnelResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+   * 
+   * @remarks
+   * Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+   * 
+   * @param request - GetVpcTunnelRequest
+   * @returns GetVpcTunnelResponse
+   */
+  async getVpcTunnel(request: $_model.GetVpcTunnelRequest): Promise<$_model.GetVpcTunnelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getVpcTunnelWithOptions(request, runtime);
+  }
+
+  /**
    * This interface is used to obtain the application key (AppKey) for the BOT behavior detection feature in the site\\"s Web Application Firewall (WAF). The key is typically used for authentication and data exchange with the WAF service.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14736,7 +15147,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+   * Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
    * 
    * @param request - GetWafQuotaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14767,7 +15178,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+   * Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
    * 
    * @param request - GetWafQuotaRequest
    * @returns GetWafQuotaResponse
@@ -14874,7 +15285,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the preview page URL of the waiting room.
+   * Queries the preview page URL for a waiting room.
    * 
    * @param request - GetWaitingRoomPreviewPageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14901,7 +15312,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the preview page URL of the waiting room.
+   * Queries the preview page URL for a waiting room.
    * 
    * @param request - GetWaitingRoomPreviewPageRequest
    * @returns GetWaitingRoomPreviewPageResponse
@@ -16021,7 +16432,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the error code redirect configurations.
+   * Queries the error code redirection configurations.
    * 
    * @param request - ListErrorPagesRedirectRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16076,7 +16487,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the error code redirect configurations.
+   * Queries the error code redirection configurations.
    * 
    * @param request - ListErrorPagesRedirectRulesRequest
    * @returns ListErrorPagesRedirectRulesResponse
@@ -16621,14 +17032,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the status of origins in load balancers
+   * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
    * 
    * @remarks
-   * Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
-   * - Healthy(healthy): The probe result is available.
-   * - Unhealthy(unhealthy): The probe result is unavailable.
-   * - Unknown(unknown): Unknown, the monitor has not yet probed.
-   * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+   * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+   * - healthy: The probe result indicates that the origin server is active.
+   * - unhealthy: The probe result indicates that the origin server is unavailable.
+   * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+   * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+   * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
    * 
    * @param request - ListLoadBalancerOriginStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16655,14 +17067,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the status of origins in load balancers
+   * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
    * 
    * @remarks
-   * Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
-   * - Healthy(healthy): The probe result is available.
-   * - Unhealthy(unhealthy): The probe result is unavailable.
-   * - Unknown(unknown): Unknown, the monitor has not yet probed.
-   * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+   * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+   * - healthy: The probe result indicates that the origin server is active.
+   * - unhealthy: The probe result indicates that the origin server is unavailable.
+   * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+   * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+   * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
    * 
    * @param request - ListLoadBalancerOriginStatusRequest
    * @returns ListLoadBalancerOriginStatusResponse
@@ -16915,7 +17328,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+   * Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+   * 
+   * @remarks
+   * Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
    * 
    * @param request - ListOriginPoolsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16942,7 +17358,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+   * Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+   * 
+   * @remarks
+   * Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
    * 
    * @param request - ListOriginPoolsRequest
    * @returns ListOriginPoolsResponse
@@ -17047,10 +17466,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries pay-as-you-go plan instances.
+   * Queries a list of pay-as-you-go plan instances.
    * 
    * @remarks
-   * Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.
+   * This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
    * 
    * @param request - ListPostpaidRatePlanInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17077,10 +17496,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries pay-as-you-go plan instances.
+   * Queries a list of pay-as-you-go plan instances.
    * 
    * @remarks
-   * Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.
+   * This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
    * 
    * @param request - ListPostpaidRatePlanInstancesRequest
    * @returns ListPostpaidRatePlanInstancesResponse
@@ -17132,7 +17551,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.
+   * Queries the minimum plan version required for a site plan quota to take effect.
    * 
    * @param request - ListQuotasMinEffectPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17159,7 +17578,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.
+   * Queries the minimum plan version required for a site plan quota to take effect.
    * 
    * @param request - ListQuotasMinEffectPlanRequest
    * @returns ListQuotasMinEffectPlanResponse
@@ -17173,7 +17592,7 @@ export default class Client extends OpenApi {
    * Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
    * 
    * @remarks
-   * DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+   * DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
    * 
    * @param request - ListRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17203,7 +17622,7 @@ export default class Client extends OpenApi {
    * Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
    * 
    * @remarks
-   * DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+   * DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
    * 
    * @param request - ListRecordsRequest
    * @returns ListRecordsResponse
@@ -18191,6 +18610,82 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+   * 
+   * @remarks
+   * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+   * 
+   * @param request - ListTunnelRoutesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTunnelRoutesResponse
+   */
+  async listTunnelRoutesWithOptions(request: $_model.ListTunnelRoutesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListTunnelRoutesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.sortBy)) {
+      query["SortBy"] = request.sortBy;
+    }
+
+    if (!$dara.isNull(request.sortOrder)) {
+      query["SortOrder"] = request.sortOrder;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["Type"] = request.type;
+    }
+
+    if (!$dara.isNull(request.vpcTunnelId)) {
+      query["VpcTunnelId"] = request.vpcTunnelId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTunnelRoutes",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTunnelRoutesResponse>(await this.callApi(params, req, runtime), new $_model.ListTunnelRoutesResponse({}));
+  }
+
+  /**
+   * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+   * 
+   * @remarks
+   * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+   * 
+   * @param request - ListTunnelRoutesRequest
+   * @returns ListTunnelRoutesResponse
+   */
+  async listTunnelRoutes(request: $_model.ListTunnelRoutesRequest): Promise<$_model.ListTunnelRoutesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listTunnelRoutesWithOptions(request, runtime);
+  }
+
+  /**
    * Lists the execution status and runtime information of file upload tasks by time and type.
    * 
    * @param request - ListUploadTasksRequest
@@ -18321,7 +18816,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the plan instances purchased by the user.
+   * Queries the plan instances purchased by the user and their details.
    * 
    * @param request - ListUserRatePlanInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18348,7 +18843,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the plan instances purchased by the user.
+   * Queries the plan instances purchased by the user and their details.
    * 
    * @param request - ListUserRatePlanInstancesRequest
    * @returns ListUserRatePlanInstancesResponse
@@ -18599,7 +19094,75 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+   * Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+   * 
+   * @remarks
+   * Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+   * 
+   * @param request - ListVpcTunnelsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListVpcTunnelsResponse
+   */
+  async listVpcTunnelsWithOptions(request: $_model.ListVpcTunnelsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListVpcTunnelsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortBy)) {
+      query["SortBy"] = request.sortBy;
+    }
+
+    if (!$dara.isNull(request.sortOrder)) {
+      query["SortOrder"] = request.sortOrder;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListVpcTunnels",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListVpcTunnelsResponse>(await this.callApi(params, req, runtime), new $_model.ListVpcTunnelsResponse({}));
+  }
+
+  /**
+   * Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+   * 
+   * @remarks
+   * Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+   * 
+   * @param request - ListVpcTunnelsRequest
+   * @returns ListVpcTunnelsResponse
+   */
+  async listVpcTunnels(request: $_model.ListVpcTunnelsRequest): Promise<$_model.ListVpcTunnelsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listVpcTunnelsWithOptions(request, runtime);
+  }
+
+  /**
+   * Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
    * 
    * @param tmpReq - ListWafManagedRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18676,7 +19239,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+   * Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
    * 
    * @param request - ListWafManagedRulesRequest
    * @returns ListWafManagedRulesResponse
@@ -19755,6 +20318,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Purchases a static IP instance.
+   * 
+   * @param request - PurchaseStaticIPInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PurchaseStaticIPInstanceResponse
+   */
+  async purchaseStaticIPInstanceWithOptions(request: $_model.PurchaseStaticIPInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.PurchaseStaticIPInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.siteInstanceId)) {
+      query["SiteInstanceId"] = request.siteInstanceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PurchaseStaticIPInstance",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PurchaseStaticIPInstanceResponse>(await this.callApi(params, req, runtime), new $_model.PurchaseStaticIPInstanceResponse({}));
+  }
+
+  /**
+   * Purchases a static IP instance.
+   * 
+   * @param request - PurchaseStaticIPInstanceRequest
+   * @returns PurchaseStaticIPInstanceResponse
+   */
+  async purchaseStaticIPInstance(request: $_model.PurchaseStaticIPInstanceRequest): Promise<$_model.PurchaseStaticIPInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.purchaseStaticIPInstanceWithOptions(request, runtime);
+  }
+
+  /**
    * Refreshes file content on nodes. Supports refreshing by file, directory, cache tag, ignored parameters, hostname, and entire site.
    * 
    * @param tmpReq - PurgeCachesRequest
@@ -20080,7 +20685,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -20088,7 +20693,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       putKvWithHighCapacityReq.url = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -20407,6 +21012,10 @@ export default class Client extends OpenApi {
   /**
    * Rolls back the deployment version of an environment.
    * 
+   * @remarks
+   * 回滚环境的部署版本。
+   * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
+   * 
    * @param request - RollbackEnvironmentVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns RollbackEnvironmentVersionResponse
@@ -20441,6 +21050,10 @@ export default class Client extends OpenApi {
 
   /**
    * Rolls back the deployment version of an environment.
+   * 
+   * @remarks
+   * 回滚环境的部署版本。
+   * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
    * 
    * @param request - RollbackEnvironmentVersionRequest
    * @returns RollbackEnvironmentVersionResponse
@@ -20753,6 +21366,10 @@ export default class Client extends OpenApi {
   /**
    * Configures HTTP DDoS deep learning and protection settings.
    * 
+   * @remarks
+   * 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+   * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
+   * 
    * @param request - SetHttpDDoSAttackIntelligentProtectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetHttpDDoSAttackIntelligentProtectionResponse
@@ -20791,6 +21408,10 @@ export default class Client extends OpenApi {
 
   /**
    * Configures HTTP DDoS deep learning and protection settings.
+   * 
+   * @remarks
+   * 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+   * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
    * 
    * @param request - SetHttpDDoSAttackIntelligentProtectionRequest
    * @returns SetHttpDDoSAttackIntelligentProtectionResponse
@@ -20897,7 +21518,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+   * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+   * 
+   * @remarks
+   * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
    * 
    * @param request - SetHttpDDoSAttackRuleStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20936,7 +21560,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+   * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+   * 
+   * @remarks
+   * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
    * 
    * @param request - SetHttpDDoSAttackRuleStatusRequest
    * @returns SetHttpDDoSAttackRuleStatusResponse
@@ -23465,10 +24092,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+   * Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
    * 
    * @remarks
-   * This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+   * This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+   * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+   * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
    * 
    * @param tmpReq - UpdateLoadBalancerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23577,10 +24206,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+   * Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
    * 
    * @remarks
-   * This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+   * This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+   * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+   * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
    * 
    * @param request - UpdateLoadBalancerRequest
    * @returns UpdateLoadBalancerResponse
@@ -23731,7 +24362,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a single origin address pool specified by the origin address pool ID.
+   * Modifies a single origin address pool by specifying the origin address pool ID.
+   * 
+   * @remarks
+   * Modifies the enabled status and the list of origin servers for an origin address pool.
    * 
    * @param tmpReq - UpdateOriginPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23780,7 +24414,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a single origin address pool specified by the origin address pool ID.
+   * Modifies a single origin address pool by specifying the origin address pool ID.
+   * 
+   * @remarks
+   * Modifies the enabled status and the list of origin servers for an origin address pool.
    * 
    * @param request - UpdateOriginPoolRequest
    * @returns UpdateOriginPoolResponse
@@ -24185,10 +24822,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a DNS record and supports multiple record types and origin server authentication configurations.
+   * Updates a DNS record, supporting multiple record types and origin authentication configurations.
    * 
    * @remarks
-   * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+   * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
    * ### Precautions
    * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
    * - You must specify the priority for certain record types, such as MX and SRV.
@@ -24279,10 +24916,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a DNS record and supports multiple record types and origin server authentication configurations.
+   * Updates a DNS record, supporting multiple record types and origin authentication configurations.
    * 
    * @remarks
-   * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+   * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
    * ### Precautions
    * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
    * - You must specify the priority for certain record types, such as MX and SRV.
@@ -25203,10 +25840,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the custom NS names for a single site.
+   * Modifies the custom name server names for a single site.
    * 
    * @remarks
-   * The custom NS feature is available only for sites on the Enterprise edition plan.
+   * The custom name server feature is available only for sites on the Enterprise plan.
    * 
    * @param request - UpdateSiteVanityNSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25241,10 +25878,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the custom NS names for a single site.
+   * Modifies the custom name server names for a single site.
    * 
    * @remarks
-   * The custom NS feature is available only for sites on the Enterprise edition plan.
+   * The custom name server feature is available only for sites on the Enterprise plan.
    * 
    * @param request - UpdateSiteVanityNSRequest
    * @returns UpdateSiteVanityNSResponse
@@ -25457,6 +26094,58 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+   * 
+   * @remarks
+   * Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+   * 
+   * @param request - UpdateTunnelRouteRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTunnelRouteResponse
+   */
+  async updateTunnelRouteWithOptions(request: $_model.UpdateTunnelRouteRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTunnelRouteResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.tunnelRouteId)) {
+      query["TunnelRouteId"] = request.tunnelRouteId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTunnelRoute",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTunnelRouteResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTunnelRouteResponse({}));
+  }
+
+  /**
+   * Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+   * 
+   * @remarks
+   * Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+   * 
+   * @param request - UpdateTunnelRouteRequest
+   * @returns UpdateTunnelRouteResponse
+   */
+  async updateTunnelRoute(request: $_model.UpdateTunnelRouteRequest): Promise<$_model.UpdateTunnelRouteResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateTunnelRouteWithOptions(request, runtime);
+  }
+
+  /**
    * Updates the URL observation configuration.
    * 
    * @param request - UpdateUrlObservationRequest
@@ -25578,7 +26267,8 @@ export default class Client extends OpenApi {
    * Enables or disables a user task delivery.
    * 
    * @remarks
-   * This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+   * This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+   * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
    * 
    * @param request - UpdateUserDeliveryTaskStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25608,7 +26298,8 @@ export default class Client extends OpenApi {
    * Enables or disables a user task delivery.
    * 
    * @remarks
-   * This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+   * This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+   * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
    * 
    * @param request - UpdateUserDeliveryTaskStatusRequest
    * @returns UpdateUserDeliveryTaskStatusResponse
@@ -25850,6 +26541,58 @@ export default class Client extends OpenApi {
   async updateVideoProcessing(request: $_model.UpdateVideoProcessingRequest): Promise<$_model.UpdateVideoProcessingResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateVideoProcessingWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+   * 
+   * @remarks
+   * Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+   * 
+   * @param request - UpdateVpcTunnelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateVpcTunnelResponse
+   */
+  async updateVpcTunnelWithOptions(request: $_model.UpdateVpcTunnelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateVpcTunnelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.vpcTunnelId)) {
+      query["VpcTunnelId"] = request.vpcTunnelId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateVpcTunnel",
+      version: "2024-09-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateVpcTunnelResponse>(await this.callApi(params, req, runtime), new $_model.UpdateVpcTunnelResponse({}));
+  }
+
+  /**
+   * Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+   * 
+   * @remarks
+   * Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+   * 
+   * @param request - UpdateVpcTunnelRequest
+   * @returns UpdateVpcTunnelResponse
+   */
+  async updateVpcTunnel(request: $_model.UpdateVpcTunnelRequest): Promise<$_model.UpdateVpcTunnelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateVpcTunnelWithOptions(request, runtime);
   }
 
   /**
@@ -26279,6 +27022,10 @@ export default class Client extends OpenApi {
   /**
    * Upgrades the deployment version of an environment.
    * 
+   * @remarks
+   * Upgrades the deployment version of an environment.
+   * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
+   * 
    * @param request - UpgradeEnvironmentVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpgradeEnvironmentVersionResponse
@@ -26313,6 +27060,10 @@ export default class Client extends OpenApi {
 
   /**
    * Upgrades the deployment version of an environment.
+   * 
+   * @remarks
+   * Upgrades the deployment version of an environment.
+   * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
    * 
    * @param request - UpgradeEnvironmentVersionRequest
    * @returns UpgradeEnvironmentVersionResponse
@@ -26375,7 +27126,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a refresh or prefetch file to improve access speed.
+   * Uploads a file for refresh or prefetching to improve access speed.
    * 
    * @remarks
    * > 
@@ -26422,7 +27173,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a refresh or prefetch file to improve access speed.
+   * Uploads a file for refresh or prefetching to improve access speed.
    * 
    * @remarks
    * > 
@@ -26506,7 +27257,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -26514,7 +27265,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       uploadFileReq.url = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -26780,6 +27531,16 @@ export default class Client extends OpenApi {
   async verifySite(request: $_model.VerifySiteRequest): Promise<$_model.VerifySiteResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.verifySiteWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

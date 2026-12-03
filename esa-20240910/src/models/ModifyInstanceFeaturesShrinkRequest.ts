@@ -15,7 +15,7 @@ export class ModifyInstanceFeaturesShrinkRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The list of site feature information.
+   * The list of site features.
    * 
    * This parameter is required.
    */

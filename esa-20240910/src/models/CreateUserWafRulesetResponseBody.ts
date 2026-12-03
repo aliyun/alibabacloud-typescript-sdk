@@ -8,7 +8,7 @@ export class CreateUserWafRulesetResponseBody extends $dara.Model {
    * The ID of the WAF ruleset.
    * 
    * @example
-   * 665d3af3621bccf3fe29e1a4
+   * 13778504
    */
   id?: number;
   /**

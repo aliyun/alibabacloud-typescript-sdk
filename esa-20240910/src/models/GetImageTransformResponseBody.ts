@@ -66,7 +66,7 @@ export class GetImageTransformResponseBody extends $dara.Model {
    * - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
    * 
    * @example
-   * (http.request.uri.path.file_name eq \\"jpg\\")
+   * (http.request.uri.path.file_name eq \"jpg\")
    */
   rule?: string;
   /**

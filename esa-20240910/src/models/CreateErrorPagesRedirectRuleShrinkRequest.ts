@@ -5,16 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class CreateErrorPagesRedirectRuleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The error code redirection settings.
+   * The error code redirection.
    * 
    * This parameter is required.
    */
   errorPagesRedirectShrink?: string;
   /**
    * @remarks
-   * The content of the rule, which uses a conditional expression to match user requests. You do not need to specify this parameter when adding a global configuration. This parameter applies to the following scenarios:
+   * The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
    * (http.host eq "video.example.com")
@@ -22,7 +22,7 @@ export class CreateErrorPagesRedirectRuleShrinkRequest extends $dara.Model {
   rule?: string;
   /**
    * @remarks
-   * Specifies whether the rule is enabled. You do not need to specify this parameter when adding a global configuration. Valid values:
+   * The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
    * - on: Enabled.
    * - off: Disabled.
    * 
@@ -32,7 +32,7 @@ export class CreateErrorPagesRedirectRuleShrinkRequest extends $dara.Model {
   ruleEnable?: string;
   /**
    * @remarks
-   * The name of the rule. You do not need to specify this parameter when adding a global configuration.
+   * The rule name. You do not need to set this parameter when adding a global configuration.
    * 
    * @example
    * rule_example

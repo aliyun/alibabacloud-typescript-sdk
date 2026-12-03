@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateLoadBalancerRequestAdaptiveRouting extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable cross-pool back-to-origin routing.
+   * Specifies whether to route back-to-origin traffic across origin pools. Valid values:
    * 
    * - true: Yes.
    * - false: No.
@@ -14,6 +14,13 @@ export class UpdateLoadBalancerRequestAdaptiveRouting extends $dara.Model {
    * false
    */
   failoverAcrossPools?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.
+   * 
+   * @example
+   * false
+   */
   originLevelRetry?: boolean;
   static names(): { [key: string]: string } {
     return {
@@ -41,7 +48,7 @@ export class UpdateLoadBalancerRequestAdaptiveRouting extends $dara.Model {
 export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   /**
    * @remarks
-   * The number of consecutive failed probes required to consider the target unhealthy, such as 5.
+   * The number of consecutive failed probes required to determine a failed health check, such as 5.
    * 
    * @example
    * 5
@@ -49,7 +56,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   consecutiveDown?: number;
   /**
    * @remarks
-   * The number of consecutive successful probes required to consider the target healthy, such as 3.
+   * The number of consecutive successful probes required to determine a successful health check, such as 3.
    * 
    * @example
    * 3
@@ -57,7 +64,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   consecutiveUp?: number;
   /**
    * @remarks
-   * The expected status codes for a successful HTTP response, such as 200 and 202.
+   * The expected status codes, such as 200 and 202, which indicate successful HTTP responses.
    * 
    * @example
    * 200,202
@@ -65,7 +72,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   expectedCodes?: string;
   /**
    * @remarks
-   * Specifies whether to follow redirects.
+   * Specifies whether to follow redirects. Valid values:
    * 
    * - true: Yes.
    * - false: No.
@@ -89,7 +96,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   header?: any;
   /**
    * @remarks
-   * The monitor interval, such as 60 seconds. This parameter specifies the check frequency.
+   * The monitor interval, such as 60 seconds, which specifies the check frequency.
    * 
    * @example
    * 100
@@ -97,7 +104,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The monitor request method, such as GET in the HTTP protocol.
+   * The monitor request method, such as GET, which is an HTTP method.
    * 
    * @example
    * GET
@@ -117,7 +124,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   monitoringRegion?: string;
   /**
    * @remarks
-   * The health check path of the monitor, such as /healthcheck, which is the URI of the request.
+   * The monitor health check path, such as /healthcheck, which is the URI of the request.
    * 
    * @example
    * /health
@@ -141,7 +148,15 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The monitor protocol type for health checks, such as HTTP. A value of off indicates that health checks are disabled.
+   * The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:
+   * 
+   * - TCP
+   * - UDP
+   * - SMTP
+   * - HTTPS
+   * - HTTP
+   * - ICMP Ping
+   * - off
    * 
    * @example
    * HTTP
@@ -193,7 +208,7 @@ export class UpdateLoadBalancerRequestMonitor extends $dara.Model {
 export class UpdateLoadBalancerRequestRandomSteering extends $dara.Model {
   /**
    * @remarks
-   * The default round-robin weight for all pools that do not have a specific weight configured. Valid values: integers from 0 to 100.
+   * The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.
    * 
    * @example
    * 50
@@ -293,12 +308,12 @@ export class UpdateLoadBalancerRequestRulesFixedResponse extends $dara.Model {
 export class UpdateLoadBalancerRequestRules extends $dara.Model {
   /**
    * @remarks
-   * The specified content to return in the response after a rule is matched.
+   * The specified content to be returned in the response after a rule is matched.
    */
   fixedResponse?: UpdateLoadBalancerRequestRulesFixedResponse;
   /**
    * @remarks
-   * The load balancing configuration to modify for request rewriting after a rule is matched. The configured fields overwrite the corresponding fields in the load balancing instance configuration.
+   * The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.
    * 
    * @example
    * {
@@ -347,9 +362,9 @@ export class UpdateLoadBalancerRequestRules extends $dara.Model {
   overrides?: any;
   /**
    * @remarks
-   * The rule content. This parameter uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+   * The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
    * 
    * @example
    * http.request.method eq "GET"
@@ -375,7 +390,7 @@ export class UpdateLoadBalancerRequestRules extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they appear in the list. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
+   * The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
    * 
    * @example
    * 1
@@ -383,7 +398,7 @@ export class UpdateLoadBalancerRequestRules extends $dara.Model {
   sequence?: number;
   /**
    * @remarks
-   * Specifies whether to stop executing subsequent rules.
+   * Specifies whether to stop executing subsequent rules. Valid values:
    * - true: Yes.
    * - false: No. This is the default value.
    * 
@@ -430,25 +445,31 @@ export class UpdateLoadBalancerRequestRules extends $dara.Model {
 export class UpdateLoadBalancerRequest extends $dara.Model {
   /**
    * @remarks
-   * The cross-pool back-to-origin configuration.
+   * The back-to-origin configuration across origin address pools.
+   * 
+   * @example
+   * {\"FailoverAcrossPools\":false,\"OriginLevelRetry\":false}
    */
   adaptiveRouting?: UpdateLoadBalancerRequestAdaptiveRouting;
   /**
    * @remarks
-   * The list of default pool IDs.
+   * The list of default address pool IDs.
+   * 
+   * @example
+   * [3663464047454144,3663468184021312]
    */
   defaultPools?: number[];
   /**
    * @remarks
-   * The detailed description of the load balancing instance. This description facilitates management and identification.
+   * The detailed description of the load balancer, which facilitates management and identification.
    * 
    * @example
-   * Load balancer description
+   * Load Balancer Description
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether the load balancing instance is enabled.
+   * Specifies whether the load balancer is enabled. Valid values:
    * 
    * - true: Enabled.
    * - false: Disabled.
@@ -459,7 +480,7 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+   * The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
    * 
    * @example
    * 96228666776****
@@ -467,7 +488,7 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   fallbackPool?: number;
   /**
    * @remarks
-   * The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+   * The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
    * 
    * This parameter is required.
    * 
@@ -477,17 +498,20 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The monitor configuration for health checks.
+   * The monitor configuration, which is used for health checks.
    */
   monitor?: UpdateLoadBalancerRequestMonitor;
   /**
    * @remarks
-   * The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+   * The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
+   * 
+   * @example
+   * {\"PoolWeights\":{},\"DefaultWeight\":50}
    */
   randomSteering?: UpdateLoadBalancerRequestRandomSteering;
   /**
    * @remarks
-   * The pools that correspond to the primary regions.
+   * The address pools corresponding to the primary regions.
    * 
    * @example
    * {
@@ -503,7 +527,7 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   regionPools?: any;
   /**
    * @remarks
-   * The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+   * The list of rule configurations, which is used to define behavior overrides under specific conditions.
    * 
    * **if can be null:**
    * false
@@ -511,10 +535,11 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   rules?: UpdateLoadBalancerRequestRules[];
   /**
    * @remarks
-   * The session persistence policy. Valid values:
+   * The session persistence configuration. Valid values:
    * - off: Disabled.
    * - ip: Session persistence based on IP address.
    * - cookie: Session persistence based on cookie.
+   * - http_header: Session persistence based on HTTP header.
    * 
    * @example
    * ip
@@ -532,7 +557,11 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The load balancing policy.
+   * The load balancing policy. Valid values:
+   * 
+   * - geo: Geographic routing policy.
+   * - random: Weighted round-robin policy.
+   * - order: Active/standby policy.
    * 
    * @example
    * order
@@ -540,7 +569,7 @@ export class UpdateLoadBalancerRequest extends $dara.Model {
   steeringPolicy?: string;
   /**
    * @remarks
-   * The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+   * The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
    * 
    * @example
    * {"AL,MO": [92298024898****],"CN-SH,CN-SX,CN-SC":[92304347804****,92843536908****]}

@@ -8,7 +8,7 @@ export class UpdateOriginPoolShrinkRequest extends $dara.Model {
    * Specifies whether the origin address pool is enabled. Valid values:
    * 
    * - true: Enabled.
-   * - false: Not enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -16,7 +16,7 @@ export class UpdateOriginPoolShrinkRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+   * The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
    * 
    * This parameter is required.
    * 
@@ -26,12 +26,12 @@ export class UpdateOriginPoolShrinkRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+   * The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
    */
   originsShrink?: string;
   /**
    * @remarks
-   * The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+   * The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
    * 
    * This parameter is required.
    * 

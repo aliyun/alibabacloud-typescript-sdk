@@ -82,7 +82,7 @@ export class CreateUserDeliveryTaskRequestHttpDelivery extends $dara.Model {
    * The trailing separator.
    * 
    * @example
-   * \\n
+   * \n
    */
   lastLogSplit?: boolean;
   /**
@@ -114,7 +114,7 @@ export class CreateUserDeliveryTaskRequestHttpDelivery extends $dara.Model {
    * The log separator.
    * 
    * @example
-   * \\n
+   * \n
    */
   logSplitWords?: string;
   /**

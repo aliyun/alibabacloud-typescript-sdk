@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReDoRoutineBuildResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Yunxiao build task.
+   * The ID of the build task in Yunxiao.
    * 
    * @example
    * 70
@@ -29,7 +29,7 @@ export class ReDoRoutineBuildResponseBody extends $dara.Model {
   routineBuildId?: number;
   /**
    * @remarks
-   * The status of the build task. Valid values: building: The build is in progress. pending: The build is queued. A successful submission does not indicate that the pipeline has been created. The run ID is 0 when the task is queued.
+   * The status of the build task.
    * 
    * @example
    * pending

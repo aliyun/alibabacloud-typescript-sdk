@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOriginPoolRequest extends $dara.Model {
   /**
    * @remarks
-   * The origin pool ID. To get it, call [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html).
+   * The origin address pool ID. You can call the [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html) operation to obtain the ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetOriginPoolRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The site ID. To get it, call [ListSites](https://help.aliyun.com/document_detail/2850189.html).
+   * The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
    * 
    * This parameter is required.
    * 

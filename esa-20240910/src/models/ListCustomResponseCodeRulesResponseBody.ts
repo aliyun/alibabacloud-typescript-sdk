@@ -41,7 +41,7 @@ export class ListCustomResponseCodeRulesResponseBodyConfigs extends $dara.Model 
    * @remarks
    * The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are supported:
    * - Match all incoming requests: set the value to true.
-   * - Match specific requests: set the value to a custom expression, for example: (http.host eq \\"video.example.com\\").
+   * - Match specific requests: set the value to a custom expression, for example: (http.host eq \"video.example.com\").
    * 
    * @example
    * (http.host eq "video.example.com")

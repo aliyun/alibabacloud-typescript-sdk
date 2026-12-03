@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetWaitingRoomPreviewPageRequest extends $dara.Model {
   /**
    * @remarks
-   * The custom content of the waiting room page. This parameter is required when the waiting room type is set to custom. The content must be URL-encoded.
+   * The custom content of the waiting room page. This parameter is required when the waiting room type is custom. The content must use Base64 encoding.
    * 
    * This parameter is required.
    * 
    * @example
-   * Hello%20world!
+   * SGVsbG8gd29ybGQ=
    */
   customPageHtml?: string;
   static names(): { [key: string]: string } {

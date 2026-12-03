@@ -160,7 +160,7 @@ export class CreateHttpsApplicationConfigurationRequest extends $dara.Model {
    * - To match specific requests, use a custom expression. For example: `(http.host eq "video.example.com")`.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -203,7 +203,7 @@ export class CreateHttpsApplicationConfigurationRequest extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The Site\\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
+   * The Site\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
    * 
    * @example
    * 1

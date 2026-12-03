@@ -29,7 +29,7 @@ export class CreateRoutineBuildResponseBody extends $dara.Model {
   routineBuildId?: number;
   /**
    * @remarks
-   * The status of the build task. A value of building indicates that the task is being built. A value of pending indicates that the task is queued. When the task is queued, the run ID is 0.
+   * The status of the build task.
    * 
    * @example
    * pending

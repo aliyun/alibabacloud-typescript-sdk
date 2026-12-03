@@ -55,10 +55,10 @@ export class GetNetworkOptimizationResponseBody extends $dara.Model {
    * @remarks
    * Rule content, using conditional expressions to match user requests. This parameter is not required when adding a global configuration. There are two usage scenarios:
    * - Match all incoming requests: Set the value to true
-   * - Match specific requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+   * - Match specific requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

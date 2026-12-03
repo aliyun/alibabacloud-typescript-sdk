@@ -8,7 +8,7 @@ export class WafQuotaString extends $dara.Model {
    * The regular expression.
    * 
    * @example
-   * ^\\d+$
+   * ^\d+$
    */
   regexp?: string;
   static names(): { [key: string]: string } {

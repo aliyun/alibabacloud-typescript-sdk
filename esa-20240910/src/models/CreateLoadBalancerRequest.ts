@@ -445,9 +445,6 @@ export class CreateLoadBalancerRequest extends $dara.Model {
   /**
    * @remarks
    * The back-to-origin configuration across origin address pools.
-   * 
-   * @example
-   * true
    */
   adaptiveRouting?: CreateLoadBalancerRequestAdaptiveRouting;
   /**
@@ -455,9 +452,6 @@ export class CreateLoadBalancerRequest extends $dara.Model {
    * The list of default address pools.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 123
    */
   defaultPools?: number[];
   /**
@@ -493,9 +487,6 @@ export class CreateLoadBalancerRequest extends $dara.Model {
    * The monitor configuration for health checks.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * order
    */
   monitor?: CreateLoadBalancerRequestMonitor;
   /**
@@ -511,9 +502,6 @@ export class CreateLoadBalancerRequest extends $dara.Model {
   /**
    * @remarks
    * The weighted round-robin configuration used to control the traffic distribution weights of different address pools.
-   * 
-   * @example
-   * 123
    */
   randomSteering?: CreateLoadBalancerRequestRandomSteering;
   /**
@@ -535,17 +523,6 @@ export class CreateLoadBalancerRequest extends $dara.Model {
   /**
    * @remarks
    * The rule information.
-   * 
-   * @example
-   * {
-   *   "ENAM": [
-   *     12345678****
-   *   ],
-   *   "WNAM": [
-   *     23456789****,
-   *     23456789****
-   *   ]
-   * }
    */
   rules?: CreateLoadBalancerRequestRules[];
   /**

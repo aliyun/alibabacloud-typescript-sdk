@@ -15,10 +15,10 @@ export class UpdateOriginPoolRequestOriginsAuthConf extends $dara.Model {
    * @remarks
    * The authentication type. Valid values:
    * 
-   * - public: public read/write. Use this value when the origin server is OSS or S3 with public read/write access.
-   * - private_same_account: private same-account. Use this value when the origin server is OSS with same-account private authentication.
-   * - private_cross_account: private cross-account. Use this value when the origin server is OSS with cross-account private authentication.
-   * - private: Use this value when the origin server is S3 with private authentication.
+   * - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.
+   * - private_same_account: private same-account. Used when the origin server is an OSS origin server and the authentication type is same-account private authentication.
+   * - private_cross_account: private cross-account. Used when the origin server is an OSS origin server and the authentication type is cross-account private authentication.
+   * - private: private. Used when the origin server is an S3 origin server and the authentication type is private.
    * 
    * @example
    * public
@@ -80,7 +80,7 @@ export class UpdateOriginPoolRequestOriginsAuthConf extends $dara.Model {
 export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   /**
    * @remarks
-   * The addresses of the origin server, such as www.example.com.
+   * The addresses of the origin server, such as www.example.com. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.
    * 
    * @example
    * www.example.com
@@ -88,7 +88,7 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The authentication information. This parameter is required when the origin server is OSS, S3, or another origin server that requires authentication.
+   * The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.
    */
   authConf?: UpdateOriginPoolRequestOriginsAuthConf;
   /**
@@ -96,7 +96,7 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
    * Specifies whether the origin server is enabled. Valid values:
    * 
    * - true: Enabled.
-   * - false: Not enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -117,10 +117,11 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   /**
    * @remarks
    * The IP protocol version used for back-to-origin requests. Valid values:
-   * - round_robin: default policy. Randomly polls IPv4 or IPv6 origin servers.
-   * - ipv4_first: preferentially uses IPv4 origin servers.
-   * - ipv6_first: preferentially uses IPv6 origin servers.
-   * - follow: preferentially follows the IP version used by the client.
+   * 
+   * - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
+   * - ipv4_first: prioritizes IPv4 origin servers.
+   * - ipv6_first: prioritizes IPv6 origin servers.
+   * - follow: follows the IP version used by the client.
    * 
    * @example
    * round_robin
@@ -128,7 +129,7 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   ipVersionPolicy?: string;
   /**
    * @remarks
-   * The origin server name. The name must be unique within an origin address pool.
+   * The name of the origin server. The name must be unique within an origin address pool.
    * 
    * @example
    * origin1
@@ -136,11 +137,12 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The origin server type. Valid values:
+   * The type of the origin server. Valid values:
    * 
-   * - ip_domain: an IP address or domain name-based origin server.
-   * - OSS: an OSS address-based origin server.
-   * - S3: an AWS S3 origin server.
+   * - ip_domain: IP address or domain name origin server.
+   * - OSS: OSS origin server.
+   * - S3: AWS S3 origin server.
+   * - tunnel_route: tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType or SourceInfo.
    * 
    * @example
    * OSS
@@ -148,7 +150,7 @@ export class UpdateOriginPoolRequestOrigins extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The weight. The value is an integer from 0 to 100.
+   * The weight. Valid values: integers from 0 to 100.
    * 
    * @example
    * 50
@@ -198,7 +200,7 @@ export class UpdateOriginPoolRequest extends $dara.Model {
    * Specifies whether the origin address pool is enabled. Valid values:
    * 
    * - true: Enabled.
-   * - false: Not enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -206,7 +208,7 @@ export class UpdateOriginPoolRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+   * The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
    * 
    * This parameter is required.
    * 
@@ -216,12 +218,12 @@ export class UpdateOriginPoolRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+   * The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
    */
   origins?: UpdateOriginPoolRequestOrigins[];
   /**
    * @remarks
-   * The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+   * The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
    * 
    * This parameter is required.
    * 

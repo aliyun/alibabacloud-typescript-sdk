@@ -5,25 +5,31 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cross-pool back-to-origin configuration.
+   * The back-to-origin configuration across origin address pools.
+   * 
+   * @example
+   * {\"FailoverAcrossPools\":false,\"OriginLevelRetry\":false}
    */
   adaptiveRoutingShrink?: string;
   /**
    * @remarks
-   * The list of default pool IDs.
+   * The list of default address pool IDs.
+   * 
+   * @example
+   * [3663464047454144,3663468184021312]
    */
   defaultPoolsShrink?: string;
   /**
    * @remarks
-   * The detailed description of the load balancing instance. This description facilitates management and identification.
+   * The detailed description of the load balancer, which facilitates management and identification.
    * 
    * @example
-   * Load balancer description
+   * Load Balancer Description
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether the load balancing instance is enabled.
+   * Specifies whether the load balancer is enabled. Valid values:
    * 
    * - true: Enabled.
    * - false: Disabled.
@@ -34,7 +40,7 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+   * The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
    * 
    * @example
    * 96228666776****
@@ -42,7 +48,7 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   fallbackPool?: number;
   /**
    * @remarks
-   * The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+   * The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
    * 
    * This parameter is required.
    * 
@@ -52,17 +58,20 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The monitor configuration for health checks.
+   * The monitor configuration, which is used for health checks.
    */
   monitorShrink?: string;
   /**
    * @remarks
-   * The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+   * The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
+   * 
+   * @example
+   * {\"PoolWeights\":{},\"DefaultWeight\":50}
    */
   randomSteeringShrink?: string;
   /**
    * @remarks
-   * The pools that correspond to the primary regions.
+   * The address pools corresponding to the primary regions.
    * 
    * @example
    * {
@@ -78,7 +87,7 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   regionPools?: any;
   /**
    * @remarks
-   * The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+   * The list of rule configurations, which is used to define behavior overrides under specific conditions.
    * 
    * **if can be null:**
    * false
@@ -86,10 +95,11 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   rulesShrink?: string;
   /**
    * @remarks
-   * The session persistence policy. Valid values:
+   * The session persistence configuration. Valid values:
    * - off: Disabled.
    * - ip: Session persistence based on IP address.
    * - cookie: Session persistence based on cookie.
+   * - http_header: Session persistence based on HTTP header.
    * 
    * @example
    * ip
@@ -107,7 +117,11 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The load balancing policy.
+   * The load balancing policy. Valid values:
+   * 
+   * - geo: Geographic routing policy.
+   * - random: Weighted round-robin policy.
+   * - order: Active/standby policy.
    * 
    * @example
    * order
@@ -115,7 +129,7 @@ export class UpdateLoadBalancerShrinkRequest extends $dara.Model {
   steeringPolicy?: string;
   /**
    * @remarks
-   * The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+   * The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
    * 
    * @example
    * {"AL,MO": [92298024898****],"CN-SH,CN-SX,CN-SC":[92304347804****,92843536908****]}

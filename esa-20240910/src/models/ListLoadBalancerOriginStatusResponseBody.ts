@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.Model {
   /**
    * @remarks
-   * ID of the load balancer.
+   * The ID of the load balancing instance.
    * 
    * @example
    * 99874066052****
@@ -13,7 +13,7 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
   loadBalancerId?: number;
   /**
    * @remarks
-   * ID of the origin.
+   * The origin server ID.
    * 
    * @example
    * 99750209487****
@@ -21,7 +21,7 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
   originId?: number;
   /**
    * @remarks
-   * ID of the source address pool.
+   * The origin address pool ID.
    * 
    * @example
    * 99750209487****
@@ -29,7 +29,7 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
   poolId?: number;
   /**
    * @remarks
-   * The origin pool to which the source belongs, under this load balancer. Only \\"default_pool\\" (default address pool) will be displayed; other types will return an empty string.
+   * The type of the origin IPAM pool to which the origin server belongs under the load balancing instance. Only default_pool (default IPAM pool) is displayed. For other types, an empty string is returned.
    * 
    * @example
    * default_pool
@@ -37,7 +37,7 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
   poolType?: string;
   /**
    * @remarks
-   * Reason for the probe failure.
+   * The reason for the probe failure.
    * 
    * @example
    * TCP connection error
@@ -45,11 +45,11 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
   reason?: string;
   /**
    * @remarks
-   * Status of the origin:
-   * - Healthy(healthy): The probe result is available.
-   * - Unhealthy(unhealthy): The probe result is unavailable.
-   * - Unknown(unknown): Unknown, the monitor has not yet probed.
-   * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+   * The origin server status. Valid values:
+   * - healthy: The probe result indicates that the origin server is active.
+   * - unhealthy: The probe result indicates that the origin server is unavailable.
+   * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+   * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
    * 
    * @example
    * healthy
@@ -89,12 +89,12 @@ export class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends $dara.
 export class ListLoadBalancerOriginStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of origin statuses under the load balancer.
+   * The list of origin server statuses under the load balancing instance.
    */
   originStatus?: ListLoadBalancerOriginStatusResponseBodyOriginStatus[];
   /**
    * @remarks
-   * Request ID, used for tracking the request.
+   * The request ID, which is used to track the request.
    * 
    * @example
    * 0AEDAF20-4DDF-4165-8750-47FF9C1929C9

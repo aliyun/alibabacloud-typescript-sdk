@@ -26,7 +26,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfoSites extends $dar
    * - **pending**: The site is pending configuration.
    * - **active**: The site is activated.
    * - **offline**: The site is offline.
-   * - **moved**: The site has been replaced.
+   * - **moved**: The site is replaced.
    * 
    * @example
    * pending
@@ -71,7 +71,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   billingMode?: string;
   /**
    * @remarks
-   * If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
+   * The level of the bot protection instance. If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
    * 
    * - enterprise_bot: Web edition.
    * - enterprise_bot_with_app: App edition.
@@ -82,7 +82,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   botInstanceLevel?: string;
   /**
    * @remarks
-   * The prepaid number of bot requests in the plan. Unit: 10,000 requests.
+   * The prepaid bot requests in the plan. Unit: 10,000 requests.
    * 
    * @example
    * 100
@@ -90,11 +90,11 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   botRequest?: string;
   /**
    * @remarks
-   * The acceleration regions where the site can be bound. Multiple regions are separated by commas (,). Valid values:
+   * The acceleration areas where sites can be attached to this plan instance. Multiple areas are separated by commas (,). Valid values:
    * 
-   * - **domestic**: The Chinese mainland.
-   * - **overseas**: Global (excluding the Chinese mainland).
-   * - **global**: Global (including the Chinese mainland).
+   * - **domestic**: China or the Chinese mainland.
+   * - **overseas**: Global (excluding China or the Chinese mainland).
+   * - **global**: Global (including China or the Chinese mainland).
    * 
    * @example
    * domestic,overseas
@@ -102,7 +102,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   coverages?: string;
   /**
    * @remarks
-   * The creation time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The creation time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2026-04-19T11:15:20Z
@@ -118,7 +118,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   crossborderTraffic?: string;
   /**
    * @remarks
-   * The specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
+   * The burstable protection specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
    * 
    * @example
    * cn_300
@@ -126,7 +126,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   ddosBurstableDomesticProtection?: string;
   /**
    * @remarks
-   * The specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
+   * The burstable protection specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
    * 
    * @example
    * overseas_300
@@ -134,7 +134,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   ddosBurstableOverseasProtection?: string;
   /**
    * @remarks
-   * If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
+   * The level of the Anti-DDoS instance. If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
    * 
    * @example
    * esa_ddos_instance
@@ -150,7 +150,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   duration?: number;
   /**
    * @remarks
-   * The prepaid number of Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
+   * The prepaid Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
    * 
    * @example
    * 100
@@ -158,7 +158,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   edgeRoutineRquest?: string;
   /**
    * @remarks
-   * The prepaid number of WAF requests in the plan. Unit: 10,000 requests.
+   * The prepaid WAF requests in the plan. Unit: 10,000 requests.
    * 
    * @example
    * 100
@@ -166,7 +166,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   edgeWafRequest?: string;
   /**
    * @remarks
-   * The expiration time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The expiration time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2026-04-19T11:15:20Z
@@ -174,7 +174,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   expireTime?: string;
   /**
    * @remarks
-   * The instance ID of the plan.
+   * The instance ID.
    * 
    * @example
    * sp-xcdn-96wblslz****
@@ -197,6 +197,9 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
    */
   layer4TrafficIntl?: string;
   /**
+   * @remarks
+   * The ID of the resource ownership.
+   * 
    * @example
    * 1234567890123456
    */
@@ -247,11 +250,29 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
    * nomal
    */
   renewalStatus?: string;
+  /**
+   * @remarks
+   * The account ID of the owner of the site plan. If the plan instance is shared by another account to the current account, the account ID of the sharing party is returned. Otherwise, this parameter is empty.
+   * 
+   * @example
+   * 122********801267
+   */
   resourceOwner?: number;
+  /**
+   * @remarks
+   * The sharing type. Valid values:
+   * 
+   * - `sharing`: The current account has shared the plan instance with other accounts.
+   * - `shared`: Another account has shared the plan instance with the current account.
+   * - Empty: No sharing relationship.
+   * 
+   * @example
+   * sharing
+   */
   shareType?: string;
   /**
    * @remarks
-   * The site quota under the plan instance.
+   * The site quota of the plan instance.
    * 
    * @example
    * 1
@@ -264,7 +285,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   sites?: ListUserRatePlanInstancesResponseBodyInstanceInfoSites[];
   /**
    * @remarks
-   * The prepaid number of smart routing requests in the plan. Unit: 10,000 requests.
+   * The prepaid smart routing requests in the plan. Unit: 10,000 requests.
    * 
    * @example
    * 100
@@ -272,7 +293,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   smartRoutingRequest?: string;
   /**
    * @remarks
-   * The prepaid number of HTTP requests in the plan. Unit: 10,000 requests.
+   * The prepaid HTTP requests in the plan. Unit: 10,000 requests.
    * 
    * @example
    * 100
@@ -280,10 +301,10 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
   staticRequest?: string;
   /**
    * @remarks
-   * The instance status of the plan. Valid values:
-   * - **online**: The normal service status.
-   * - **offline**: The instance has expired but not overdue, and is in an inactive state.
-   * - **disable**: The released status.
+   * The instance status. Valid values:
+   * - **online**: The instance is in normal service.
+   * - **offline**: The instance is expired but not overdue and is inactive.
+   * - **disable**: The instance is released.
    * 
    * @example
    * online
@@ -293,12 +314,12 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
    * @remarks
    * The subscription type of the plan. Valid values:
    * 
-   * - entranceplan: Free Edition (Chinese mainland).
-   * - entranceplan_intl: Free Edition (International).
-   * - basicplan: Basic Edition.
-   * - standardplan: Standard Edition.
-   * - advancedplan: Advanced Edition.
-   * - enterpriseplan: Enterprise Edition.
+   * - entranceplan: Free Edition (Chinese mainland)
+   * - entranceplan_intl: Free Edition (International)
+   * - basicplan: Basic Edition
+   * - standardplan: Standard Edition
+   * - advancedplan: Advanced Edition
+   * - enterpriseplan: Enterprise Edition
    * 
    * @example
    * basicplan
@@ -389,7 +410,7 @@ export class ListUserRatePlanInstancesResponseBodyInstanceInfo extends $dara.Mod
 export class ListUserRatePlanInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The plan instances that meet the conditions under the user.
+   * The plan instances that meet the query conditions under the user.
    */
   instanceInfo?: ListUserRatePlanInstancesResponseBodyInstanceInfo[];
   /**

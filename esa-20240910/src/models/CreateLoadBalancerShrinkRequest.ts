@@ -6,9 +6,6 @@ export class CreateLoadBalancerShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The back-to-origin configuration across origin address pools.
-   * 
-   * @example
-   * true
    */
   adaptiveRoutingShrink?: string;
   /**
@@ -16,9 +13,6 @@ export class CreateLoadBalancerShrinkRequest extends $dara.Model {
    * The list of default address pools.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 123
    */
   defaultPoolsShrink?: string;
   /**
@@ -54,9 +48,6 @@ export class CreateLoadBalancerShrinkRequest extends $dara.Model {
    * The monitor configuration for health checks.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * order
    */
   monitorShrink?: string;
   /**
@@ -72,9 +63,6 @@ export class CreateLoadBalancerShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The weighted round-robin configuration used to control the traffic distribution weights of different address pools.
-   * 
-   * @example
-   * 123
    */
   randomSteeringShrink?: string;
   /**
@@ -96,17 +84,6 @@ export class CreateLoadBalancerShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The rule information.
-   * 
-   * @example
-   * {
-   *   "ENAM": [
-   *     12345678****
-   *   ],
-   *   "WNAM": [
-   *     23456789****,
-   *     23456789****
-   *   ]
-   * }
    */
   rulesShrink?: string;
   /**

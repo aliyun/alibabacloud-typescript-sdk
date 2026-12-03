@@ -229,7 +229,7 @@ export class ListSiteFunctionsResponseBodyConfigsCacheRules extends $dara.Model 
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -531,7 +531,7 @@ export class ListSiteFunctionsResponseBodyConfigsCompressionRules extends $dara.
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -1284,7 +1284,7 @@ export class ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRu
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -1422,7 +1422,7 @@ export class ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationR
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -1602,7 +1602,7 @@ export class ListSiteFunctionsResponseBodyConfigsHttpsApplicationConfiguration e
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -1755,7 +1755,7 @@ export class ListSiteFunctionsResponseBodyConfigsHttpsBasicConfiguration extends
    * The matching rule content.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -2208,7 +2208,7 @@ export class ListSiteFunctionsResponseBodyConfigsNetworkOptimization extends $da
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -2420,7 +2420,7 @@ export class ListSiteFunctionsResponseBodyConfigsOriginRules extends $dara.Model
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -2524,7 +2524,7 @@ export class ListSiteFunctionsResponseBodyConfigsRedirectRules extends $dara.Mod
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -2660,7 +2660,7 @@ export class ListSiteFunctionsResponseBodyConfigsRewriteUrlRules extends $dara.M
    * The content of the rule.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -2932,6 +2932,110 @@ export class ListSiteFunctionsResponseBodyConfigsTieredCache extends $dara.Model
       cacheArchitectureMode: 'string',
       configId: 'number',
       sequence: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListSiteFunctionsResponseBodyConfigsURLAuthRules extends $dara.Model {
+  /**
+   * @example
+   * type_f
+   */
+  authType?: string;
+  /**
+   * @example
+   * example
+   */
+  backupKey?: string;
+  /**
+   * @example
+   * 5678
+   */
+  configId?: number;
+  /**
+   * @example
+   * 60
+   */
+  expirationTime?: string;
+  /**
+   * @example
+   * example
+   */
+  mainKey?: string;
+  /**
+   * @example
+   * (http.host eq "video.example.com")
+   */
+  rule?: string;
+  /**
+   * @example
+   * on
+   */
+  ruleEnable?: string;
+  /**
+   * @example
+   * rule_example
+   */
+  ruleName?: string;
+  /**
+   * @example
+   * 1
+   */
+  sequence?: string;
+  /**
+   * @example
+   * dec
+   */
+  timestampFormat?: string;
+  /**
+   * @example
+   * timestamp
+   */
+  timestampName?: string;
+  /**
+   * @example
+   * token
+   */
+  tokenName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      authType: 'AuthType',
+      backupKey: 'BackupKey',
+      configId: 'ConfigId',
+      expirationTime: 'ExpirationTime',
+      mainKey: 'MainKey',
+      rule: 'Rule',
+      ruleEnable: 'RuleEnable',
+      ruleName: 'RuleName',
+      sequence: 'Sequence',
+      timestampFormat: 'TimestampFormat',
+      timestampName: 'TimestampName',
+      tokenName: 'TokenName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      authType: 'string',
+      backupKey: 'string',
+      configId: 'number',
+      expirationTime: 'string',
+      mainKey: 'string',
+      rule: 'string',
+      ruleEnable: 'string',
+      ruleName: 'string',
+      sequence: 'string',
+      timestampFormat: 'string',
+      timestampName: 'string',
+      tokenName: 'string',
     };
   }
 
@@ -3218,6 +3322,7 @@ export class ListSiteFunctionsResponseBodyConfigs extends $dara.Model {
    * The tiered cache.
    */
   tieredCache?: ListSiteFunctionsResponseBodyConfigsTieredCache[];
+  URLAuthRules?: ListSiteFunctionsResponseBodyConfigsURLAuthRules[];
   /**
    * @remarks
    * The video processing configurations.
@@ -3252,6 +3357,7 @@ export class ListSiteFunctionsResponseBodyConfigs extends $dara.Model {
       siteNameExclusive: 'SiteNameExclusive',
       sitePause: 'SitePause',
       tieredCache: 'TieredCache',
+      URLAuthRules: 'URLAuthRules',
       videoProcessing: 'VideoProcessing',
     };
   }
@@ -3285,6 +3391,7 @@ export class ListSiteFunctionsResponseBodyConfigs extends $dara.Model {
       siteNameExclusive: { 'type': 'array', 'itemType': ListSiteFunctionsResponseBodyConfigsSiteNameExclusive },
       sitePause: { 'type': 'array', 'itemType': ListSiteFunctionsResponseBodyConfigsSitePause },
       tieredCache: { 'type': 'array', 'itemType': ListSiteFunctionsResponseBodyConfigsTieredCache },
+      URLAuthRules: { 'type': 'array', 'itemType': ListSiteFunctionsResponseBodyConfigsURLAuthRules },
       videoProcessing: { 'type': 'array', 'itemType': ListSiteFunctionsResponseBodyConfigsVideoProcessing },
     };
   }
@@ -3370,6 +3477,9 @@ export class ListSiteFunctionsResponseBodyConfigs extends $dara.Model {
     }
     if(Array.isArray(this.tieredCache)) {
       $dara.Model.validateArray(this.tieredCache);
+    }
+    if(Array.isArray(this.URLAuthRules)) {
+      $dara.Model.validateArray(this.URLAuthRules);
     }
     if(Array.isArray(this.videoProcessing)) {
       $dara.Model.validateArray(this.videoProcessing);

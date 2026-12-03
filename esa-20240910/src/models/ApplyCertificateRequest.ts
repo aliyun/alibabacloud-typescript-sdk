@@ -33,10 +33,7 @@ export class ApplyCertificateRequest extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The certificate type. Valid values:
-   * - lets_encrypt: Let\\"s Encrypt certificate
-   * - digicert_single: DigiCert single-domain certificate
-   * - digicert_wildcard: DigiCert wildcard certificate
+   * The certificate type. Valid values: lets_encrypt: Let\"s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.
    * 
    * @example
    * lets_encrypt

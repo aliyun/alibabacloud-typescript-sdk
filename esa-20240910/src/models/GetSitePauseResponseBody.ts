@@ -7,7 +7,7 @@ export class GetSitePauseResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether site acceleration is paused. Valid values:
    * 
-   * - true: The site\\"s acceleration is paused.
+   * - true: The site\"s acceleration is paused.
    * 
    * - false: The site is accelerating normally.
    * 

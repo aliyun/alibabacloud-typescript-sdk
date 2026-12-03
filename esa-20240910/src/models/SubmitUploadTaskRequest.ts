@@ -20,7 +20,7 @@ export class SubmitUploadTaskRequest extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The ID of the file upload task. The ID is generated when you call the [UploadTask](~~UploadTask~~) operation.
+   * The file upload task ID. This ID is generated when you call the [UploadFile](~~UploadFile~~) operation.
    * 
    * @example
    * 1593805857882113

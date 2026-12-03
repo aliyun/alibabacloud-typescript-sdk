@@ -45,7 +45,7 @@ export class UpdateListShrinkRequest extends $dara.Model {
    * @remarks
    * The updated name of the custom list. This parameter is required if you want to update the name. If you do not specify this parameter, the original name is retained.
    * 
-   * **Naming rules**: The name can contain only letters, digits, and underscores (`^\\w{1,64}$`) and must be 1 to 64 characters in length.
+   * **Naming rules**: The name can contain only letters, digits, and underscores (`^\w{1,64}$`) and must be 1 to 64 characters in length.
    * 
    * This parameter is required.
    * 

@@ -48,7 +48,7 @@ export class UpdateRewriteUrlRuleRequest extends $dara.Model {
    * @remarks
    * The rule content. A conditional expression is used to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
    * - Match all incoming requests: Set the value to true.
-   * - Match specified requests: Set the value to a custom expression, for example, (http.host eq \\"video.example.com\\").
+   * - Match specified requests: Set the value to a custom expression, for example, (http.host eq \"video.example.com\").
    * 
    * @example
    * (http.host eq "video.example.com")

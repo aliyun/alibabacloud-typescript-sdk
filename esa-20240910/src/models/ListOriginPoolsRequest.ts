@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListOriginPoolsRequest extends $dara.Model {
   /**
    * @remarks
-   * The match type for name-based queries. Valid values:
-   * - fuzzy: fuzzy search.
-   * - exact: exact search.
-   * Default value: exact.
+   * The match type for name-based queries. Default value: exact. Valid values:
+   * - fuzzy: Fuzzy search.
+   * - exact: Exact search.
    * 
    * @example
    * exact
@@ -24,9 +23,9 @@ export class ListOriginPoolsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The sort order. Supports ascending or descending order by ID. The ID is positively correlated with the creation time. Default value: descending order by ID. Valid values:
-   * - id: descending order by ID.
-   * - id: ascending order by ID.
+   * The sort order. Supports ascending or descending order by ID. Default value: descending order by ID. The ID is positively correlated with the creation time. Valid values:
+   * - id: Descending order by ID.
+   * - id: Ascending order by ID.
    * 
    * @example
    * id
@@ -50,7 +49,7 @@ export class ListOriginPoolsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+   * The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
    * 
    * This parameter is required.
    * 

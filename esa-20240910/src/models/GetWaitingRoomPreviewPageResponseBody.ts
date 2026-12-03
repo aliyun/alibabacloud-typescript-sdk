@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWaitingRoomPreviewPageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The preview page URL of the waiting room.
+   * The URL of the waiting room preview page.
    * 
    * @example
    * http://waitingroom.myalicdn.com/testxxxx

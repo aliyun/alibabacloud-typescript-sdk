@@ -29,14 +29,14 @@ export class CreateEdgeContainerAppVersionShrinkRequest extends $dara.Model {
    *             "Command": "/bin/sh",
    *             "Args": "-c hello",
    *             "ProbeType": "tcpSocket",
-   *             "ProbeContent": "{\\"Port\\":8080}"
+   *             "ProbeContent": "{\"Port\":8080}"
    *       },
    *       {
    *             "Name": "container2",
    *             "Image": "image2",
    *             "Spec": "2C4G",
    *             "ProbeType": "httpGet",
-   *             "ProbeContent": "{\\"Path\\":\\"/\\",\\"Port\\":80,\\"InitialDelaySeconds\\":10}"
+   *             "ProbeContent": "{\"Path\":\"/\",\"Port\":80,\"InitialDelaySeconds\":10}"
    *       }
    * ]
    */

@@ -115,7 +115,7 @@ export class CreateSiteDeliveryTaskRequestHttpDelivery extends $dara.Model {
    * The log separator.
    * 
    * @example
-   * \\n
+   * \n
    */
   logSplitWords?: string;
   /**

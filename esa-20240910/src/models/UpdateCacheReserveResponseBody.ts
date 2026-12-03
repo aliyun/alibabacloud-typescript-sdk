@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCacheReserveResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EDBD3EB3-97DA-5465-AEF5-8DCA5DC5E395

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOriginPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The origin pool ID.
+   * The ID of the newly created origin pool.
    * 
    * @example
    * 103852052519****

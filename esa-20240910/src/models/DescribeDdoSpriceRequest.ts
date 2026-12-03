@@ -25,7 +25,7 @@ export class DescribeDDoSPriceRequest extends $dara.Model {
   DDoSBurstableDomesticProtection?: string;
   /**
    * @remarks
-   * The instance specifications outside China.
+   * The instance specifications outside the Chinese mainland.
    * 
    * This parameter is required.
    * 

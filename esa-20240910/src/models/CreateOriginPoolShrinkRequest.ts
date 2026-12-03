@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOriginPoolShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the origin pool is enabled.
+   * Specifies whether the origin pool is enabled. Valid values:
    * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -27,12 +26,12 @@ export class CreateOriginPoolShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of origins to add to the origin pool. Use an array to specify multiple origins.
+   * The origin servers added to the origin pool. Specify multiple origin servers as an array.
    */
   originsShrink?: string;
   /**
    * @remarks
-   * The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+   * The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
    * 
    * This parameter is required.
    * 

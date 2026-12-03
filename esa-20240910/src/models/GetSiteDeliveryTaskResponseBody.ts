@@ -110,7 +110,7 @@ export class GetSiteDeliveryTaskResponseBody extends $dara.Model {
    * The delivery configuration.
    * 
    * @example
-   * {\\"Region\\": \\"cn-hangzhou\\", \\"Endpoint\\": \\"https://***.oss-cn-hangzhou.aliyuncs.com\\", \\"BucketPath\\": \\"hjy-test002/online-logs\\"}
+   * {\"Region\": \"cn-hangzhou\", \"Endpoint\": \"https://***.oss-cn-hangzhou.aliyuncs.com\", \"BucketPath\": \"hjy-test002/online-logs\"}
    */
   sinkConfig?: any;
   /**

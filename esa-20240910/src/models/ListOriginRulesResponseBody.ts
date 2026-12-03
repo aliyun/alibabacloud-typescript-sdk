@@ -170,10 +170,10 @@ export class ListOriginRulesResponseBodyConfigs extends $dara.Model {
    * @remarks
    * The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. There are two usage scenarios:
    * - Match all incoming requests: Set the value to true.
-   * - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+   * - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

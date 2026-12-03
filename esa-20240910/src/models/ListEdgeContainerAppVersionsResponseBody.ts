@@ -32,7 +32,7 @@ export class ListEdgeContainerAppVersionsResponseBodyVersionsContainersProbeCont
    * The request headers carried in the container health check.
    * 
    * @example
-   * {\\"Content-Type\\":\\"application/json\\"}
+   * {\"Content-Type\":\"application/json\"}
    */
   httpHeaders?: string;
   /**
@@ -146,7 +146,7 @@ export class ListEdgeContainerAppVersionsResponseBodyVersionsContainers extends 
    * The container startup command.
    * 
    * @example
-   * openresty -g \\"daemon off;\\"
+   * openresty -g \"daemon off;\"
    */
   command?: string;
   /**

@@ -364,7 +364,7 @@ export class GetLoadBalancerResponseBodyRules extends $dara.Model {
    * @remarks
    * The rule content, which uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
    * http.request.uri.path contains "/testing"

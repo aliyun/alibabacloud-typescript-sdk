@@ -7,8 +7,8 @@ export class CheckSiteProjectNameResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the project name can be added. Valid values:
    * 
-   * - **true**: The name can be added.
-   * - **false**: The name cannot be added.
+   * - **true**: The project name can be added.
+   * - **false**: The project name cannot be added.
    * 
    * @example
    * true
@@ -24,7 +24,7 @@ export class CheckSiteProjectNameResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the real-time log project.
+   * The project name of the real-time log task.
    * 
    * @example
    * dcdn_waf_userAccount_log

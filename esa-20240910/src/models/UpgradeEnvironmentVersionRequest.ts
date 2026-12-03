@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeEnvironmentVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The environment name. The version of this environment is upgraded and deployed to the environment at the next priority level.
+   * The name of the environment. The version of this environment is upgraded and deployed to the environment at the next priority level.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpgradeEnvironmentVersionRequest extends $dara.Model {
   environmentName?: string;
   /**
    * @remarks
-   * The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+   * The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
    * 
    * This parameter is required.
    * 

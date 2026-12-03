@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEnvironmentRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the environment.
+   * The environment name.
    * 
    * This parameter is required.
    * 
@@ -30,12 +30,12 @@ export class CreateEnvironmentRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ("ip" eq "1.1.1.1")
+   * (http.host eq "video.example.com")
    */
   rule?: string;
   /**
    * @remarks
-   * The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+   * The site ID. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
    * 
    * This parameter is required.
    * 

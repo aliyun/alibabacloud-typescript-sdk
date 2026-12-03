@@ -29,7 +29,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   fingerprint?: string;
   /**
    * @remarks
-   * The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+   * The flag of the record. It indicates the priority and processing method, and applies to CAA records.
    * 
    * @example
    * 128
@@ -45,7 +45,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   keyTag?: number;
   /**
    * @remarks
-   * The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+   * The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   matchingType?: number;
   /**
    * @remarks
-   * The port number of the record. This parameter is associated with SRV records and applies only to SRV records.
+   * The port number of the record, which is associated with SRV records. This parameter applies only to SRV records.
    * 
    * @example
    * 0
@@ -61,7 +61,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   port?: number;
   /**
    * @remarks
-   * The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+   * The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
    * 
    * @example
    * 10
@@ -77,7 +77,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   selector?: number;
   /**
    * @remarks
-   * The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+   * The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
    * 
    * @example
    * issue
@@ -85,7 +85,15 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   tag?: string;
   /**
    * @remarks
-   * The certificate type for CERT records or the public key type for SSHFP records.
+   * The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
+  /**
+   * @remarks
+   * The certificate type for a CERT record or the public key type for an SSHFP record.
    * 
    * @example
    * 0
@@ -101,20 +109,29 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
   usage?: number;
   /**
    * @remarks
-   * The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
-   * - **A/AAAA**: The target IP address. Separate multiple IP addresses with half-width commas (,). At least one IPv4 address is required.
+   * The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
+   * 
+   * - **A/AAAA**: The target IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
    * - **CNAME**: The target domain name.
    * - **NS**: The name server of the specified domain name.
-   * - **MX**: The valid domain name of the target mail server.
+   * - **MX**: The domain name of the valid target mail server.
    * - **TXT**: The valid text character string.
-   * - **CAA**: The valid domain name of the certificate issuing authority.
-   * - **SRV**: The valid domain name of the target host.
+   * - **CAA**: The domain name of the valid certificate issuing authority.
+   * - **SRV**: The domain name of the valid target host.
    * - **URI**: The valid URI string.
    * 
    * @example
    * example.com
    */
   value?: string;
+  /**
+   * @remarks
+   * The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567890
+   */
+  vpcTunnelId?: number;
   /**
    * @remarks
    * The weight of the record. This parameter applies to SRV and URI records.
@@ -135,9 +152,11 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
       priority: 'Priority',
       selector: 'Selector',
       tag: 'Tag',
+      tunnelRouteId: 'TunnelRouteId',
       type: 'Type',
       usage: 'Usage',
       value: 'Value',
+      vpcTunnelId: 'VpcTunnelId',
       weight: 'Weight',
     };
   }
@@ -154,9 +173,11 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailedData extends $d
       priority: 'number',
       selector: 'number',
       tag: 'string',
+      tunnelRouteId: 'number',
       type: 'number',
       usage: 'number',
       value: 'string',
+      vpcTunnelId: 'number',
       weight: 'number',
     };
   }
@@ -174,7 +195,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailed extends $dara.
   /**
    * @remarks
    * The business scenario for record acceleration. Valid values:
-   * - **image_video**: images and videos.
+   * - **image_video**: videos and images.
    * - **api**: API operations.
    * - **web**: web pages.
    * 
@@ -217,8 +238,9 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailed extends $dara.
   /**
    * @remarks
    * Specifies whether proxy acceleration is enabled for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * 
+   * - **true**: Proxy acceleration is enabled.
+   * - **false**: Proxy acceleration is disabled.
    * 
    * @example
    * true
@@ -234,7 +256,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailed extends $dara.
   recordId?: number;
   /**
    * @remarks
-   * The record name.
+   * The name of the record.
    * 
    * @example
    * a.example.com
@@ -242,7 +264,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailed extends $dara.
   recordName?: string;
   /**
    * @remarks
-   * The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+   * The DNS record type, such as **A/AAAA, CNAME, or TXT**.
    * 
    * @example
    * A/AAAA
@@ -256,6 +278,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListFailed extends $dara.
    * - **LB**: Load balancing origin server.
    * - **OP**: Source IPAM pool origin server.
    * - **Domain**: Common domain name origin server.
+   * - **tunnel_route**: Tunnel routing origin server.
    * 
    * @example
    * OSS
@@ -340,7 +363,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   fingerprint?: string;
   /**
    * @remarks
-   * The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+   * The flag of the record. It indicates the priority and processing method, and applies to CAA records.
    * 
    * @example
    * 128
@@ -356,7 +379,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   keyTag?: number;
   /**
    * @remarks
-   * The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+   * The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -372,7 +395,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   port?: number;
   /**
    * @remarks
-   * The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+   * The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
    * 
    * @example
    * 10
@@ -388,7 +411,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   selector?: number;
   /**
    * @remarks
-   * The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+   * The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
    * 
    * @example
    * issue
@@ -396,7 +419,15 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   tag?: string;
   /**
    * @remarks
-   * The certificate type for CERT records or the public key type for SSHFP records.
+   * The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
+  /**
+   * @remarks
+   * The certificate type for a CERT record or the public key type for an SSHFP record.
    * 
    * @example
    * 0
@@ -412,20 +443,29 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
   usage?: number;
   /**
    * @remarks
-   * The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
-   * - **A/AAAA**: The IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
+   * The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
+   * 
+   * - **A/AAAA**: The IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
    * - **CNAME**: The target domain name.
    * - **NS**: The name server of the specified domain name.
-   * - **MX**: The valid domain name of the target mail server.
+   * - **MX**: The domain name of the valid target mail server.
    * - **TXT**: The valid text character string.
-   * - **CAA**: The valid domain name of the certificate issuing authority.
-   * - **SRV**: The valid domain name of the target host.
+   * - **CAA**: The domain name of the valid certificate issuing authority.
+   * - **SRV**: The domain name of the valid target host.
    * - **URI**: The valid URI string.
    * 
    * @example
    * example.com
    */
   value?: string;
+  /**
+   * @remarks
+   * The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567890
+   */
+  vpcTunnelId?: number;
   /**
    * @remarks
    * The weight of the record. Valid values: **0** to **65535**. This parameter applies to SRV and URI records.
@@ -446,9 +486,11 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
       priority: 'Priority',
       selector: 'Selector',
       tag: 'Tag',
+      tunnelRouteId: 'TunnelRouteId',
       type: 'Type',
       usage: 'Usage',
       value: 'Value',
+      vpcTunnelId: 'VpcTunnelId',
       weight: 'Weight',
     };
   }
@@ -465,9 +507,11 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccessData extends $
       priority: 'number',
       selector: 'number',
       tag: 'string',
+      tunnelRouteId: 'number',
       type: 'number',
       usage: 'number',
       value: 'string',
+      vpcTunnelId: 'number',
       weight: 'number',
     };
   }
@@ -485,7 +529,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
   /**
    * @remarks
    * The business scenario for record acceleration. Valid values:
-   * - **image_video**: images and videos.
+   * - **image_video**: videos and images.
    * - **api**: API operations.
    * - **web**: web pages.
    * 
@@ -527,7 +571,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
   httpsPorts?: string;
   /**
    * @remarks
-   * Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+   * Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
    * - **true**: enables proxy acceleration.
    * - **false**: disables proxy acceleration.
    * 
@@ -545,7 +589,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
   recordId?: number;
   /**
    * @remarks
-   * The record name.
+   * The name of the record.
    * 
    * @example
    * www.example.com
@@ -553,7 +597,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
   recordName?: string;
   /**
    * @remarks
-   * The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+   * The DNS record type, such as **A/AAAA, CNAME, or TXT**.
    * 
    * @example
    * A/AAAA
@@ -567,6 +611,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
    * - **LB**: Load balancing origin server.
    * - **OP**: Source IPAM pool origin server.
    * - **Domain**: Common domain name origin server.
+   * - **tunnel_route**: Tunnel routing origin server.
    * 
    * @example
    * OSS
@@ -627,7 +672,7 @@ export class BatchCreateRecordsResponseBodyRecordResultListSuccess extends $dara
 export class BatchCreateRecordsResponseBodyRecordResultList extends $dara.Model {
   /**
    * @remarks
-   * The list of failed records.
+   * The list of records that failed to be created. If the validation of the tunnel route origin server fails, the Description element returns VpcTunnel.FeatureNotEnabled, Record.TunnelRouteNotFound, Record.TunnelRouteStatusInvalid, or Record.TunnelRouteRegionUnmapped.
    */
   failed?: BatchCreateRecordsResponseBodyRecordResultListFailed[];
   /**

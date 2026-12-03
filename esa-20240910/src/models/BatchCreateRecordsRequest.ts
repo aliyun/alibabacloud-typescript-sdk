@@ -13,11 +13,11 @@ export class BatchCreateRecordsRequestRecordListAuthConf extends $dara.Model {
   accessKey?: string;
   /**
    * @remarks
-   * The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, this parameter is required. Valid values:
-   * - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server is publicly readable.
-   * - **private**: private read. Select this value when the origin server type is S3 and the origin server is privately readable.
-   * - **private_same_account**: private same-account read. Select this value when the origin server type is OSS, the origin server is under the same Alibaba Cloud account, and the origin server is privately readable.
-   * - **private_cross_account**: private cross-account read. Select this value when the origin server type is OSS, the origin server is under a different Alibaba Cloud account, and the origin server is privately readable.
+   * The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:
+   * - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
+   * - **private**: private read. Select this value when the origin server type is S3 and the origin server allows private read access.
+   * - **private_same_account**: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
+   * - **private_cross_account**: private read across accounts. Select this value when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
    * 
    * @example
    * private
@@ -25,7 +25,7 @@ export class BatchCreateRecordsRequestRecordListAuthConf extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
+   * The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region from the official website of S3.
    * 
    * @example
    * us-east-1
@@ -41,7 +41,7 @@ export class BatchCreateRecordsRequestRecordListAuthConf extends $dara.Model {
   secretKey?: string;
   /**
    * @remarks
-   * The signature algorithm version. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
+   * The version of the signature algorithm. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
    * - **v2**
    * - **v4**
    * 
@@ -107,7 +107,7 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
   fingerprint?: string;
   /**
    * @remarks
-   * The flag of the CAA record, which indicates its priority and processing method. Valid values: **0** to **255**.
+   * The flag of a CAA record, which indicates its priority and processing method. Valid values: **0** to **255**.
    * 
    * @example
    * 128
@@ -123,7 +123,7 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
   keyTag?: number;
   /**
    * @remarks
-   * The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
+   * The algorithm policy used by the record to match or verify certificates. Valid values: **0** to **255**. This parameter applies to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -155,7 +155,7 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
   selector?: number;
   /**
    * @remarks
-   * The tag of the CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
+   * The tag of a CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
    * 
    * @example
    * issue
@@ -163,7 +163,15 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The certificate type for CERT records or the public key type for SSHFP records.
+   * The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME and Proxied must be set to true.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
+  /**
+   * @remarks
+   * The certificate type for a CERT record or the public key type for an SSHFP record.
    * 
    * @example
    * 0
@@ -180,13 +188,15 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
   /**
    * @remarks
    * The record value or partial content.
-   * - **A/AAAA**: the IP address.
+   * - **A/AAAA**: an IP address.
    * - **CNAME**: the target domain name.
-   * - **MX**: the valid target mail server domain name.
-   * - **TXT**: the valid character string.
-   * - **CAA**: the valid domain name of the certification authority to issue certificates.
-   * - **SRV**: the valid target host domain name.
-   * - **URI**: the valid URI string.
+   * - **MX**: a valid target mail server domain name.
+   * - **TXT**: a valid text character string.
+   * - **CAA**: a valid certification authority domain name to issue certificates.
+   * - **SRV**: a valid target host domain name.
+   * - **URI**: a valid URI string.
+   * 
+   * This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel for padding.
    * 
    * @example
    * example.com
@@ -212,6 +222,7 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
       priority: 'Priority',
       selector: 'Selector',
       tag: 'Tag',
+      tunnelRouteId: 'TunnelRouteId',
       type: 'Type',
       usage: 'Usage',
       value: 'Value',
@@ -231,6 +242,7 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
       priority: 'number',
       selector: 'number',
       tag: 'string',
+      tunnelRouteId: 'number',
       type: 'number',
       usage: 'number',
       value: 'string',
@@ -250,13 +262,13 @@ export class BatchCreateRecordsRequestRecordListData extends $dara.Model {
 export class BatchCreateRecordsRequestRecordList extends $dara.Model {
   /**
    * @remarks
-   * The origin server authentication information for the CNAME record.
+   * The origin server authentication information for a CNAME record.
    */
   authConf?: BatchCreateRecordsRequestRecordListAuthConf;
   /**
    * @remarks
    * The business scenario for record acceleration. Valid values:
-   * - **image_video**: images and videos.
+   * - **image_video**: videos and images.
    * - **api**: API operations.
    * - **web**: web pages.
    * 
@@ -294,11 +306,9 @@ export class BatchCreateRecordsRequestRecordList extends $dara.Model {
   httpsPorts?: string;
   /**
    * @remarks
-   * Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+   * Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
    * - **true**: enables proxy acceleration.
    * - **false**: disables proxy acceleration.
-   * 
-   * This parameter is required.
    * 
    * @example
    * true
@@ -306,7 +316,7 @@ export class BatchCreateRecordsRequestRecordList extends $dara.Model {
   proxied?: boolean;
   /**
    * @remarks
-   * The record name.
+   * The name of the record.
    * 
    * This parameter is required.
    * 
@@ -316,15 +326,16 @@ export class BatchCreateRecordsRequestRecordList extends $dara.Model {
   recordName?: string;
   /**
    * @remarks
-   * The origin server type for the CNAME record. This parameter is required when you add a CNAME record. Valid values:
+   * The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:
    * 
    * - **OSS**: an OSS origin server.
    * - **S3**: an S3 origin server.
    * - **LB**: a load balancing origin server.
-   * - **OP**: an IPAM pool origin server.
+   * - **OP**: an origin IPAM pool origin server.
    * - **Domain**: a common domain name origin server.
+   * - **tunnel_route**: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.
    * 
-   * If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server type.
+   * If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
    * 
    * @example
    * OSS
@@ -342,7 +353,7 @@ export class BatchCreateRecordsRequestRecordList extends $dara.Model {
   ttl?: number;
   /**
    * @remarks
-   * The DNS record type.
+   * The DNS type of the record.
    * 
    * This parameter is required.
    * 

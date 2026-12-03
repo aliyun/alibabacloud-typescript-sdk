@@ -194,7 +194,7 @@ export class GetOriginRuleResponseBody extends $dara.Model {
    * *   Set the value to a custom expression, for example, (http.host eq "video.example.com"): Match the specified request.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

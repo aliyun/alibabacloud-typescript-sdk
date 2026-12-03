@@ -6,12 +6,12 @@ import { WafQuotaInteger } from "./WafQuotaInteger";
 export class QuotaPageContentTypesValue extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the corresponding Content-Type for custom response pages is enabled.
+   * The switch for the corresponding custom response page Content-Type.
    */
   enable?: boolean;
   /**
    * @remarks
-   * The content length quota for the corresponding Content-Type in custom response pages.
+   * The content length quota for the corresponding custom response page Content-Type.
    */
   contentLength?: WafQuotaInteger;
   static names(): { [key: string]: string } {

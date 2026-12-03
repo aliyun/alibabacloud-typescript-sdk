@@ -77,7 +77,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * @remarks
    * Specifies cookies whose presence is checked when generating a cache key. If a specified cookie exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -91,7 +91,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * @remarks
    * Specifies headers whose presence is checked when generating a cache key. If a specified header exists in the request, its name (case-insensitive) is added to the cache key. Separate multiple header names with spaces. Header names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -125,15 +125,15 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * @remarks
    * The edge cache mode. Valid values:
    * 
-   * - `follow_origin`: Uses the origin server\\"s cache policy. If none is provided, the default policy applies.
+   * - `follow_origin`: Uses the origin server\"s cache policy. If none is provided, the default policy applies.
    * 
    * - `no_cache`: Does not cache content.
    * 
    * - `override_origin`: Overrides the origin cache policy.
    * 
-   * - `follow_origin_bypass`: Uses the origin server\\"s cache policy. If none is provided, content is not cached.
+   * - `follow_origin_bypass`: Uses the origin server\"s cache policy. If none is provided, content is not cached.
    * 
-   * - `follow_origin_override`: Uses the origin server\\"s cache policy. If none is provided, a custom cache TTL applies.
+   * - `follow_origin_override`: Uses the origin server\"s cache policy. If none is provided, a custom cache TTL applies.
    * 
    * @example
    * follow_origin
@@ -165,7 +165,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * @remarks
    * Specifies the cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are added to the key. Separate multiple cookie names with spaces. Cookie names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -179,7 +179,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * @remarks
    * Specifies the headers to include in the cache key. Both the header names (case-insensitive) and their values are added to the key. Separate multiple header names with spaces. Header names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -258,7 +258,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
    * - To match specific requests, use a custom expression, such as `(http.host eq "video.example.com")`.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -323,7 +323,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
   sortQueryStringForCache?: string;
   /**
    * @remarks
-   * Specifies whether to include the client\\"s device type in the cache key. Valid values:
+   * Specifies whether to include the client\"s device type in the cache key. Valid values:
    * 
    * - `on`: Enabled.
    * 
@@ -335,7 +335,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
   userDeviceType?: string;
   /**
    * @remarks
-   * Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+   * Specifies whether to include the client\"s geographic location in the cache key. Valid values:
    * 
    * - `on`: Enabled.
    * 
@@ -347,7 +347,7 @@ export class GetCacheRuleResponseBody extends $dara.Model {
   userGeo?: string;
   /**
    * @remarks
-   * Specifies whether to include the client\\"s language in the cache key. Valid values:
+   * Specifies whether to include the client\"s language in the cache key. Valid values:
    * 
    * - `on`: Enabled.
    * 

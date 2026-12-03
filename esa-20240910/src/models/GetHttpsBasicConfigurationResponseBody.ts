@@ -97,7 +97,7 @@ export class GetHttpsBasicConfigurationResponseBody extends $dara.Model {
    * Matching rule content.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

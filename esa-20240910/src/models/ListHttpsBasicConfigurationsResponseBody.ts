@@ -87,10 +87,10 @@ export class ListHttpsBasicConfigurationsResponseBodyConfigs extends $dara.Model
    * @remarks
    * The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
    * - Match all incoming requests: set the value to true.
-   * - Match specified requests: set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specified requests: set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

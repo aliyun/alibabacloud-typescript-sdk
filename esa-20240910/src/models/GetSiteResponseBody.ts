@@ -153,7 +153,7 @@ export class GetSiteResponseBodySiteModel extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * Each key is a custom name server, and its value is a comma-separated list of the server\\"s IP addresses.
+   * Each key is a custom name server, and its value is a comma-separated list of the server\"s IP addresses.
    */
   vanityNSList?: { [key: string]: string };
   /**

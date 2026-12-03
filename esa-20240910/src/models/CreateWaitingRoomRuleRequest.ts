@@ -14,7 +14,7 @@ export class CreateWaitingRoomRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * (http.request.uri.path.file_name eq \\"jpg\\")
+   * (http.request.uri.path.file_name eq \"jpg\")
    */
   rule?: string;
   /**

@@ -13,7 +13,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   commonName?: string;
   /**
    * @remarks
-   * The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The creation time. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
    * 
    * @example
    * 2024-06-24 07:48:51
@@ -37,7 +37,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   id?: string;
   /**
    * @remarks
-   * The certification authority that issued the certificate.
+   * The certification authority of the certificate.
    * 
    * @example
    * DigiCert
@@ -53,7 +53,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The expiration time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
    * 
    * @example
    * 2024-03-31 02:08:00
@@ -61,7 +61,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   notAfter?: string;
   /**
    * @remarks
-   * The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
    * 
    * @example
    * 2023-03-31 02:08:00
@@ -77,7 +77,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   pubkeyAlgorithm?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN) of the certificate.
+   * The subject alternative name of the certificate.
    * 
    * @example
    * www.example.com,*.example.com
@@ -117,7 +117,7 @@ export class GetSiteOriginClientCertificateResponseBodyResult extends $dara.Mode
   type?: string;
   /**
    * @remarks
-   * The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The update time. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
    * 
    * @example
    * 2024-07-20 06:18:42

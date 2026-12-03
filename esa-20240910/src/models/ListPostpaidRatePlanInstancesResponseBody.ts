@@ -60,8 +60,8 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfoSites extends 
 export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara.Model {
   /**
    * @remarks
-   * The Billable methods. Valid values:
-   * - dps_month95: Monthly 95th percentile billing.
+   * The billing method. Valid values:
+   * - dps_month95: Monthly 95th Percentile.
    * 
    * @example
    * SUBSCRIBE
@@ -71,7 +71,7 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
    * @remarks
    * The billing mode. Valid values:
    * 
-   *  * POSTPAY: Pay-as-you-go.
+   * * POSTPAY: Pay-as-you-go.
    * 
    * @example
    * POSTPAY
@@ -79,7 +79,7 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
   billingMode?: string;
   /**
    * @remarks
-   * The acceleration regions for sites that can be bound to the instance. Multiple regions are separated by commas (,). Valid values:
+   * The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:
    * 
    * - domestic: The Chinese mainland.
    * - overseas: Global (excluding the Chinese mainland).
@@ -91,7 +91,7 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
   coverages?: string;
   /**
    * @remarks
-   * The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+   * The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2026-04-19T11:15:20Z
@@ -99,7 +99,7 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
   createTime?: string;
   /**
    * @remarks
-   * The scheduled time for specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+   * The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2026-04-19T11:15:20Z
@@ -114,6 +114,9 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
    */
   instanceId?: string;
   /**
+   * @remarks
+   * The resource ownership owner ID.
+   * 
    * @example
    * 1234567890123456
    */
@@ -136,15 +139,22 @@ export class ListPostpaidRatePlanInstancesResponseBodyInstanceInfo extends $dara
   planNameCn?: string;
   /**
    * @remarks
-   * The plan type of the plan instance. Valid values:
-   * - normal: Fixed edition plan.
-   * - enterprise: Enterprise edition plan.
+   * The plan type corresponding to the plan instance. Valid values:
+   * - normal: Fixed plan.
+   * - enterprise: Enterprise plan.
    * 
    * @example
    * normal
    */
   planType?: string;
   /**
+   * @remarks
+   * The sharing type. Valid values:
+   * 
+   * - sharing: The current account has shared the plan instance with other accounts.
+   * - shared: Another account has shared the plan instance with the current account.
+   * - Empty: No sharing relationship.
+   * 
    * @example
    * sharing
    */
@@ -252,7 +262,7 @@ export class ListPostpaidRatePlanInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 1

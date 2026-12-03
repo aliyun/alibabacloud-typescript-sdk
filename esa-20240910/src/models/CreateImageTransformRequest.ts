@@ -37,10 +37,10 @@ export class CreateImageTransformRequest extends $dara.Model {
    * @remarks
    * The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
    * - Match all incoming requests: Set the value to true.
-   * - Match specified requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
-   * (http.request.uri.path.file_name eq \\"jpg\\")
+   * (http.request.uri.path.file_name eq \"jpg\")
    */
   rule?: string;
   /**

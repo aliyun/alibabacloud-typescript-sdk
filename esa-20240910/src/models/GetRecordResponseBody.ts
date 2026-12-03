@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRecordResponseBodyRecordModelAuthConf extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey of the account to which the origin server belongs.
+   * The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
    * 
    * @example
    * VIxuvJSA2S03f******kp208dy5w7
@@ -33,7 +33,7 @@ export class GetRecordResponseBodyRecordModelAuthConf extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The AccessKey of the account to which the origin server belongs.
+   * The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
    * 
    * @example
    * u0Nkg5gBK*******QF5wvKMM504JUHt
@@ -45,7 +45,7 @@ export class GetRecordResponseBodyRecordModelAuthConf extends $dara.Model {
    * - **v2**
    * - **v4**
    * 
-   * If this parameter is not specified, the default value is **v4**.
+   * If this parameter is not specified, the default value is v4.
    * 
    * @example
    * v2
@@ -97,6 +97,14 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
    * dGVzdGFkYWxrcw==
    */
   certificate?: string;
+  /**
+   * @remarks
+   * The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * i-bp1xxxxxxxx
+   */
+  endpoint?: string;
   /**
    * @remarks
    * The public key fingerprint of the record.
@@ -166,9 +174,17 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
    * The tags of the record.
    * 
    * @example
-   * {\\"test\\": \\"test val1\\"}
+   * {"test":"test val1"}
    */
   tags?: { [key: string]: any };
+  /**
+   * @remarks
+   * The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
   /**
    * @remarks
    * The certificate type for a CERT record, or the public key type for an SSHFP record.
@@ -187,21 +203,29 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
   usage?: number;
   /**
    * @remarks
-   * The record value or partial content. This field indicates different meanings for different record types:
+   * The record value or partial content. This field has different meanings for different record types:
    * 
-   * - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
+   * - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.
    * - **CNAME**: The destination domain name.
    * - **NS**: The name server of the domain name.
-   * - **MX**: The domain name of the destination mail server.
-   * - **TXT**: The text string.
-   * - **CAA**: The domain name of the certification authority (CA).
-   * - **SRV**: The domain name of the destination host.
-   * - **URI**: The URI string.
+   * - **MX**: The domain name of a valid destination mail server.
+   * - **TXT**: A valid text character string.
+   * - **CAA**: The domain name of a valid certification authority that issues certificates.
+   * - **SRV**: The domain name of a valid destination host.
+   * - **URI**: A valid URI character string.
    * 
    * @example
    * example.com
    */
   value?: string;
+  /**
+   * @remarks
+   * The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567890
+   */
+  vpcTunnelId?: number;
   /**
    * @remarks
    * The weight of the record. Valid values: **0** to **65535**.
@@ -214,6 +238,7 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
     return {
       algorithm: 'Algorithm',
       certificate: 'Certificate',
+      endpoint: 'Endpoint',
       fingerprint: 'Fingerprint',
       flag: 'Flag',
       keyTag: 'KeyTag',
@@ -223,9 +248,11 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
       selector: 'Selector',
       tag: 'Tag',
       tags: 'Tags',
+      tunnelRouteId: 'TunnelRouteId',
       type: 'Type',
       usage: 'Usage',
       value: 'Value',
+      vpcTunnelId: 'VpcTunnelId',
       weight: 'Weight',
     };
   }
@@ -234,6 +261,7 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
     return {
       algorithm: 'number',
       certificate: 'string',
+      endpoint: 'string',
       fingerprint: 'string',
       flag: 'number',
       keyTag: 'number',
@@ -243,9 +271,11 @@ export class GetRecordResponseBodyRecordModelData extends $dara.Model {
       selector: 'number',
       tag: 'string',
       tags: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tunnelRouteId: 'number',
       type: 'number',
       usage: 'number',
       value: 'string',
+      vpcTunnelId: 'number',
       weight: 'number',
     };
   }
@@ -298,10 +328,10 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates whether a custom port is enabled for the record. Valid values:
+   * Specifies whether a custom port is enabled for the record. Valid values:
    * 
-   * - **on**: Enabled.
-   * - **off**: Disabled.
+   * - on: Enabled.
+   * - off: Disabled.
    * 
    * @example
    * off
@@ -344,7 +374,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   httpsPorts?: string;
   /**
    * @remarks
-   * Indicates whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
+   * Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
    * 
    * - **true**: Proxy acceleration is enabled.
    * - **false**: Proxy acceleration is disabled.
@@ -363,7 +393,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   recordCname?: string;
   /**
    * @remarks
-   * The ID of the record.
+   * The record ID.
    * 
    * @example
    * 1234567890123
@@ -371,7 +401,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The name of the record.
+   * The record name.
    * 
    * @example
    * a.example.com
@@ -381,13 +411,14 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
    * @remarks
    * The origin server type of the CNAME record. Valid values:
    * 
-   * - **OSS**: An OSS origin server.
-   * - **S3**: An S3 origin server.
-   * - **LB**: A load balancing origin server.
-   * - **OP**: An IPAM pool origin server.
-   * - **Domain**: A common domain name origin server.
+   * - **OSS**: OSS origin server.
+   * - **S3**: S3 origin server.
+   * - **LB**: Load balancing origin server.
+   * - **OP**: IPAM pool origin server.
+   * - **Domain**: Common domain name origin server.
+   * - **tunnel_route**: Tunnel routing origin server.
    * 
-   * If this parameter is not specified or is left empty, the default value is **Domain**, which indicates a common domain name origin server.
+   * If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
    * 
    * @example
    * OSS
@@ -403,7 +434,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   recordType?: string;
   /**
    * @remarks
-   * The ID of the site.
+   * The site ID.
    * 
    * @example
    * 1234567890123
@@ -411,7 +442,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   siteId?: number;
   /**
    * @remarks
-   * The name of the site.
+   * The site name.
    * 
    * @example
    * example.com
@@ -419,7 +450,7 @@ export class GetRecordResponseBodyRecordModel extends $dara.Model {
   siteName?: string;
   /**
    * @remarks
-   * The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
+   * The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.
    * 
    * @example
    * 20

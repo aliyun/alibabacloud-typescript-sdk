@@ -96,7 +96,7 @@ export class ListHttpIncomingRequestHeaderModificationRulesResponseBodyConfigs e
    * @remarks
    * The rule content, which uses a conditional expression to match user requests. This parameter does not need to be set when adding a global configuration. Two usage scenarios exist:
    * - Match all incoming requests: Set the value to true.
-   * - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\").
+   * - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\").
    * 
    * @example
    * (http.host eq "video.example.com")

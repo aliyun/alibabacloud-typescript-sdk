@@ -85,7 +85,7 @@ export class ListRoutineCodeVersionsResponseBodyCodeVersions extends $dara.Model
    * The additional information about the code version.
    * 
    * @example
-   * {\\"approver\\":[\\"348678\\",\\"111133\\",\\"411544\\"]}
+   * {\"approver\":[\"348678\",\"111133\",\"411544\"]}
    */
   extraInfo?: string;
   /**

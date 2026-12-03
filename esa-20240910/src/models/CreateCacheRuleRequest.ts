@@ -77,7 +77,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
    * @remarks
    * Specifies the cookies to check for presence when generating a cache key. If a specified cookie is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple cookies, separate their names with spaces. The cookie names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -91,7 +91,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
    * @remarks
    * Specifies the headers to check for presence when generating a cache key. If a specified header is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple headers, separate their names with spaces. The header names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -145,7 +145,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
    * @remarks
    * The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are included. Separate multiple cookie names with spaces. The cookie names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -159,7 +159,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
    * @remarks
    * The headers to include in the cache key. Both the header names (case-insensitive) and their values are included. Separate multiple header names with spaces. The header names can contain the following characters:
    * 
-   * - Symbols: ! # $ % & \\" \\* + - . ^ _ | \\~
+   * - Symbols: ! # $ % & \" \* + - . ^ _ | \~
    * 
    * - Digits: 0-9
    * 
@@ -230,7 +230,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
    * - To match specific requests, set the value to a custom expression, such as `(http.host eq "video.example.com")`.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
@@ -317,7 +317,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
   userDeviceType?: string;
   /**
    * @remarks
-   * Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+   * Specifies whether to include the client\"s geographic location in the cache key. Valid values:
    * 
    * - `on`: Includes the geographic location.
    * 
@@ -329,7 +329,7 @@ export class CreateCacheRuleRequest extends $dara.Model {
   userGeo?: string;
   /**
    * @remarks
-   * Specifies whether to include the client\\"s language in the cache key. Valid values:
+   * Specifies whether to include the client\"s language in the cache key. Valid values:
    * 
    * - `on`: Includes the language.
    * 

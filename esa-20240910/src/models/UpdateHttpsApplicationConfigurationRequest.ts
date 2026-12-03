@@ -146,7 +146,7 @@ export class UpdateHttpsApplicationConfigurationRequest extends $dara.Model {
    * - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

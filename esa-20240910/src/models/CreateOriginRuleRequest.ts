@@ -180,7 +180,7 @@ export class CreateOriginRuleRequest extends $dara.Model {
    * - To match specific requests, set the value to a custom expression. Example: `(http.host eq "video.example.com")`.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

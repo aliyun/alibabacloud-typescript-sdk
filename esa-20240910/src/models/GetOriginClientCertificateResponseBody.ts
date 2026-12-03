@@ -13,7 +13,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   commonName?: string;
   /**
    * @remarks
-   * The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The creation time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
    * 
    * @example
    * 2020-05-12 02:00:53
@@ -29,7 +29,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   fingerprintSha256?: string;
   /**
    * @remarks
-   * The list of associated domain names.
+   * The list of bound domain names.
    */
   hostnames?: string[];
   /**
@@ -42,7 +42,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The certificate issue authority.
+   * The certificate issuer.
    * 
    * @example
    * DigiCert
@@ -58,7 +58,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The end time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
    * 
    * @example
    * 2024-03-31 02:08:00
@@ -66,7 +66,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   notAfter?: string;
   /**
    * @remarks
-   * The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The start time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
    * 
    * @example
    * 2023-03-31 02:08:00
@@ -82,7 +82,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   pubkeyAlgorithm?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN) of the certificate.
+   * The subject alternative name (SAN) of the certificate.
    * 
    * @example
    * www.example.com,*.example.com
@@ -122,7 +122,7 @@ export class GetOriginClientCertificateResponseBodyResult extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+   * The update time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
    * 
    * @example
    * 2024-03-05 18:24:04
@@ -206,7 +206,7 @@ export class GetOriginClientCertificateResponseBody extends $dara.Model {
   result?: GetOriginClientCertificateResponseBodyResult;
   /**
    * @remarks
-   * The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+   * The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
    * 
    * @example
    * 123456789****

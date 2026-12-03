@@ -56,7 +56,7 @@ export class ListESAIPInfoResponseBody extends $dara.Model {
    * @remarks
    * The request ID.
    * 
-   * Example D03F9502-6653-127C-8A5F-0647197\\*\\*\\*\\*\\*
+   * Example D03F9502-6653-127C-8A5F-0647197\*\*\*\*\*
    * 
    * @example
    * 36af3fcc-43d0-441c-86b1-428951dc8225

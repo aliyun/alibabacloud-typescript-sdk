@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteOriginPoolRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the origin address pool, which can be obtained by calling the [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html) API.
+   * The ID of the origin pool. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteOriginPoolRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) API.
+   * The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
    * 
    * This parameter is required.
    * 

@@ -6,7 +6,7 @@ import * as $dara from '@darabonba/typescript';
 export class UploadFileAdvanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+   * The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class UploadFileAdvanceRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the refresh or prefetch task. Valid values:
-   * - **file** (default): file refresh.
+   * - **file**: file refresh. This is the default value.
    * - **preload**: file prefetch.
    * - **directory**: directory refresh.
    * - **ignoreParams**: parameter-ignored refresh.
@@ -40,11 +40,13 @@ export class UploadFileAdvanceRequest extends $dara.Model {
   uploadTaskName?: string;
   /**
    * @remarks
-   * The URL of the refresh or prefetch file stored in OSS. The Url parameter accepts URLs in two formats:
+   * The URL of the file stored in OSS for refresh or prefetch. The Url parameter accepts URLs in the following formats:
    * 
-   * - Transit URL (recommended): automatically generated through the file transfer feature of the ESA console or SDK.
+   * - Transit URL (recommended): automatically generated through the file transfer feature in the ESA console or SDK.
    * 
-   * - OSS pre-signed HTTPS URL: generated after you upload the file to an authorized OSS bucket. The isFileTransferUrl field specifies whether to use the transit URL mode.
+   * - OSS pre-signed HTTPS URL: generated after you upload the file to an authorized OSS bucket. The isFileTransferUrl field indicates whether the transit URL mode is used.
+   * 
+   * - Any publicly accessible HTTP(S) URL: in non-SDK scenarios, you can upload the file to any publicly accessible HTTP service and enter the URL. The URL is not limited to an OSS address.
    * 
    * This parameter is required.
    * 

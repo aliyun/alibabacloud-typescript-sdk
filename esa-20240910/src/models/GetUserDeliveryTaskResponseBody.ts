@@ -116,7 +116,7 @@ export class GetUserDeliveryTaskResponseBody extends $dara.Model {
    * The delivery configuration.
    * 
    * @example
-   * {\\"Project\\": \\"er-online-hjy-pro\\", \\"Logstore\\": \\"er-online-hjy-log\\", \\"Region\\": \\"cn-hangzhou\\", \\"Endpoint\\": \\"cn-hangzhou.log.aliyuncs.com\\", \\"Aliuid\\": \\"1077912128805410\\"}
+   * {\"Project\": \"er-online-hjy-pro\", \"Logstore\": \"er-online-hjy-log\", \"Region\": \"cn-hangzhou\", \"Endpoint\": \"cn-hangzhou.log.aliyuncs.com\", \"Aliuid\": \"1077912128805410\"}
    */
   sinkConfig?: any;
   /**

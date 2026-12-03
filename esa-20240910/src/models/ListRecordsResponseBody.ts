@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRecordsResponseBodyRecordsAuthConf extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey ID of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
+   * The AccessKey of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
    * 
    * @example
    * u0Nkg5gBK***QF5wvKMM504JUHt
@@ -16,8 +16,8 @@ export class ListRecordsResponseBodyRecordsAuthConf extends $dara.Model {
    * The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, you must specify the origin server authentication type. Valid values:
    * - **public**: Public read. This value is used when the origin server type is OSS or S3 and the origin server allows public read access.
    * - **private**: Private read. This value is used when the origin server type is S3 and the origin server allows private read access.
-   * - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current service are within the same Alibaba Cloud account, and the origin server allows private read access.
-   * - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current service are within different Alibaba Cloud accounts, and the origin server allows private read access.
+   * - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
+   * - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
    * 
    * @example
    * private
@@ -25,7 +25,7 @@ export class ListRecordsResponseBodyRecordsAuthConf extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region information from the official website of S3.
+   * The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
    * 
    * @example
    * us-east-1
@@ -83,7 +83,7 @@ export class ListRecordsResponseBodyRecordsAuthConf extends $dara.Model {
 export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   /**
    * @remarks
-   * The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter is exclusive to CERT and SSHFP records.
+   * The encryption algorithm used by the record. Valid values: **0** to **255**. This parameter is specific to CERT and SSHFP records.
    * 
    * @example
    * 0
@@ -91,7 +91,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   algorithm?: number;
   /**
    * @remarks
-   * The public key certificate information of the record. This parameter is exclusive to CERT, SMIMEA, and TLSA records.
+   * The public key certificate information of the record. This parameter is specific to CERT, SMIMEA, and TLSA records.
    * 
    * @example
    * dGVzdGFkYWxrcw==
@@ -99,7 +99,15 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   certificate?: string;
   /**
    * @remarks
-   * The public key fingerprint value of the record. This parameter is exclusive to SSHFP records.
+   * The cloud resource identifier of the referenced tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * i-bp1xxxxxxxx
+   */
+  endpoint?: string;
+  /**
+   * @remarks
+   * The public key fingerprint value of the record. This parameter is specific to SSHFP records.
    * 
    * @example
    * abcdef1234567890
@@ -107,7 +115,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   fingerprint?: string;
   /**
    * @remarks
-   * The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0** to **255**. This parameter is exclusive to CAA records.
+   * The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0** to **255**. This parameter is specific to CAA records.
    * 
    * @example
    * 128
@@ -115,7 +123,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   flag?: number;
   /**
    * @remarks
-   * The public key tag of the record. Valid values: **0** to **65535**. This parameter is exclusive to CERT records.
+   * The public key tag of the record. Valid values: **0** to **65535**. This parameter is specific to CERT records.
    * 
    * @example
    * 0
@@ -123,7 +131,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   keyTag?: number;
   /**
    * @remarks
-   * The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+   * The algorithm policy used by the record to match or verify the certificate. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -131,7 +139,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   matchingType?: number;
   /**
    * @remarks
-   * The port of the record. Valid values: **0** to **65535**. This parameter is exclusive to SRV records.
+   * The port of the record. Valid values: **0** to **65535**. This parameter is specific to SRV records.
    * 
    * @example
    * 80
@@ -139,7 +147,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter is exclusive to MX, SRV, and URI records.
+   * The priority of the record. Valid values: **0** to **65535**. A smaller value indicates a higher priority. This parameter is specific to MX, SRV, and URI records.
    * 
    * @example
    * 0
@@ -147,7 +155,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+   * The type of the certificate or public key used by the record. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -155,7 +163,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   selector?: number;
   /**
    * @remarks
-   * The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is exclusive to CAA records.
+   * The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is specific to CAA records.
    * 
    * @example
    * issue
@@ -166,9 +174,17 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
    * The tags of the record.
    * 
    * @example
-   * {\\"Name\\":\\"PARAMETER\\"}
+   * {"Name":"PARAMETER"}
    */
   tags?: { [key: string]: any };
+  /**
+   * @remarks
+   * The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567891
+   */
+  tunnelRouteId?: number;
   /**
    * @remarks
    * The certificate type of the record in CERT records, or the public key type in SSHFP records.
@@ -179,7 +195,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * The usage identifier of the record. Valid values: **0** to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+   * The usage identifier of the record. Valid values: **0** to **255**. This parameter is specific to SMIMEA and TLSA records.
    * 
    * @example
    * 0
@@ -187,11 +203,11 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   usage?: number;
   /**
    * @remarks
-   * The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different types of records:
+   * The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different types of records:
    * 
    * - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
    * - **CNAME**: The destination domain name.
-   * - **NS**: The name server of the specified domain name.
+   * - **NS**: The name server of the domain name.
    * - **MX**: The valid destination mail server domain name.
    * - **TXT**: The valid text string.
    * - **CAA**: The valid certification authority domain name.
@@ -204,7 +220,15 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The weight of the record. Valid values: **0** to **65535**. This parameter is exclusive to SRV and URI records.
+   * The parent VPC tunnel ID of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+   * 
+   * @example
+   * 1234567890
+   */
+  vpcTunnelId?: number;
+  /**
+   * @remarks
+   * The weight of the record. Valid values: **0** to **65535**. This parameter is specific to SRV and URI records.
    * 
    * @example
    * 0
@@ -214,6 +238,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
     return {
       algorithm: 'Algorithm',
       certificate: 'Certificate',
+      endpoint: 'Endpoint',
       fingerprint: 'Fingerprint',
       flag: 'Flag',
       keyTag: 'KeyTag',
@@ -223,9 +248,11 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
       selector: 'Selector',
       tag: 'Tag',
       tags: 'Tags',
+      tunnelRouteId: 'TunnelRouteId',
       type: 'Type',
       usage: 'Usage',
       value: 'Value',
+      vpcTunnelId: 'VpcTunnelId',
       weight: 'Weight',
     };
   }
@@ -234,6 +261,7 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
     return {
       algorithm: 'number',
       certificate: 'string',
+      endpoint: 'string',
       fingerprint: 'string',
       flag: 'number',
       keyTag: 'number',
@@ -243,9 +271,11 @@ export class ListRecordsResponseBodyRecordsData extends $dara.Model {
       selector: 'number',
       tag: 'string',
       tags: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tunnelRouteId: 'number',
       type: 'number',
       usage: 'number',
       value: 'string',
+      vpcTunnelId: 'number',
       weight: 'number',
     };
   }
@@ -271,9 +301,9 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   /**
    * @remarks
    * The business scenario for record acceleration. Valid values:
-   * - **image_video**: images and videos
-   * - **api**: APIs
-   * - **web**: web pages
+   * - **image_video**: video and image
+   * - **api**: API
+   * - **web**: web page
    * 
    * @example
    * web
@@ -281,7 +311,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   bizName?: string;
   /**
    * @remarks
-   * The description of the record.
+   * The comment of the record.
    * 
    * @example
    * this is a remark.
@@ -289,7 +319,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The creation time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2023-12-24T02:01:11Z
@@ -297,10 +327,10 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Specifies whether a custom port is enabled for the record. Valid values:
+   * Specifies whether custom ports are enabled for the record. Valid values:
    * 
-   * - on: enabled
-   * - off: disabled
+   * - **on**: Custom ports are enabled.
+   * - **off**: Custom ports are disabled.
    * 
    * @example
    * off
@@ -316,10 +346,10 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   data?: ListRecordsResponseBodyRecordsData;
   /**
    * @remarks
-   * The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests include two patterns:
+   * The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the Settings for the host header in back-to-origin requests. Valid pattern values:
    * 
-   * - **follow_hostname**: follow the request host
-   * - **follow_origin_domain**: follow the Origin Domain Name
+   * - **follow_hostname**: Follow the request host.
+   * - **follow_origin_domain**: Follow the Origin Domain Name.
    * 
    * @example
    * follow_origin_domain
@@ -354,7 +384,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   proxied?: boolean;
   /**
    * @remarks
-   * The CNAME of the record. If the site is onboarded by using CNAME access, you must configure this CNAME value for the record.
+   * The CNAME of the record. When the site is accessed by using CNAME access, you must configure the CNAME value for the record.
    * 
    * @example
    * a.example.com.cnamezone.com
@@ -383,10 +413,11 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
    * - **OSS**: OSS origin server
    * - **S3**: S3 origin server
    * - **LB**: load balancing origin server
-   * - **OP**: IPAM pool origin server
-   * - **Domain**: regular domain name origin server
+   * - **OP**: origin IPAM pool
+   * - **Domain**: common domain name origin server
+   * - **tunnel_route**: tunnel routing origin server
    * 
-   * If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.
+   * If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
    * 
    * @example
    * OSS
@@ -394,7 +425,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   recordSourceType?: string;
   /**
    * @remarks
-   * The DNS type of the record, such as **A/AAAA**, **CNAME**, or **TXT**.
+   * The DNS type of the record, such as **A**, **AAAA**, **CNAME**, or **TXT**.
    * 
    * @example
    * A/AAAA
@@ -426,7 +457,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
   ttl?: number;
   /**
    * @remarks
-   * The update time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2023-06-07T10:02:59Z
@@ -498,7 +529,7 @@ export class ListRecordsResponseBodyRecords extends $dara.Model {
 export class ListRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number. The value is the same as the PageNumber request parameter.
+   * The current page number, which is the same as the PageNumber request parameter.
    * 
    * @example
    * 1

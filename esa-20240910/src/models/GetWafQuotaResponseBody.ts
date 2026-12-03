@@ -13,7 +13,7 @@ export class GetWafQuotaResponseBodyQuotaCaptcha extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The total quantity quota for CAPTCHA rules.
+   * The total quantity quota of allowed CAPTCHA rules.
    */
   numberTotal?: WafQuotaInteger;
   static names(): { [key: string]: string } {
@@ -50,22 +50,22 @@ export class GetWafQuotaResponseBodyQuotaList extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The object that contains quota information for each item type in custom lists.
+   * The object that contains the quota information for each item type in custom lists.
    */
   items?: { [key: string]: QuotaListItemsValue };
   /**
    * @remarks
-   * The quantity quota for items in each custom list.
+   * The quantity quota of allowed items in each custom list.
    */
   numberItemsPerList?: WafQuotaInteger;
   /**
    * @remarks
-   * The total quantity quota for items across all custom lists.
+   * The total quantity quota of allowed items across all custom lists.
    */
   numberItemsTotal?: WafQuotaInteger;
   /**
    * @remarks
-   * The total quantity quota for custom lists.
+   * The total quantity quota of allowed custom lists.
    */
   numberTotal?: WafQuotaInteger;
   static names(): { [key: string]: string } {
@@ -117,7 +117,7 @@ export class GetWafQuotaResponseBodyQuotaManagedRulesGroup extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The total quantity quota for WAF managed rule groups.
+   * The total quantity quota of allowed WAF managed rule groups.
    */
   numberTotal?: WafQuotaInteger;
   static names(): { [key: string]: string } {
@@ -149,7 +149,7 @@ export class GetWafQuotaResponseBodyQuotaManagedRulesGroup extends $dara.Model {
 export class GetWafQuotaResponseBodyQuotaPage extends $dara.Model {
   /**
    * @remarks
-   * The object that contains quota information for each Content-Type in custom response pages.
+   * The object that contains the quota information for each Content-Type in custom response pages.
    */
   contentTypes?: { [key: string]: QuotaPageContentTypesValue };
   /**
@@ -159,7 +159,7 @@ export class GetWafQuotaResponseBodyQuotaPage extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The total quantity quota for custom response pages.
+   * The total quantity quota of allowed custom response pages.
    */
   numberTotal?: WafQuotaInteger;
   static names(): { [key: string]: string } {
@@ -201,7 +201,7 @@ export class GetWafQuotaResponseBodyQuotaScenePolicy extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The total quantity quota for scenario-specific protection rules.
+   * The total quantity quota of allowed scenario-specific protection rules.
    */
   numberTotal?: WafQuotaInteger;
   static names(): { [key: string]: string } {
@@ -233,7 +233,7 @@ export class GetWafQuotaResponseBodyQuotaScenePolicy extends $dara.Model {
 export class GetWafQuotaResponseBodyQuotaSliderCaptchaPage extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether slider CAPTCHA pages are enabled.
+   * The switch for slider CAPTCHA pages.
    */
   enable?: boolean;
   /**
@@ -290,7 +290,7 @@ export class GetWafQuotaResponseBodyQuota extends $dara.Model {
   page?: GetWafQuotaResponseBodyQuotaPage;
   /**
    * @remarks
-   * The quota information for scenario-specific protection rules.
+   * The quota information for scenario-specific protection.
    */
   scenePolicy?: GetWafQuotaResponseBodyQuotaScenePolicy;
   /**

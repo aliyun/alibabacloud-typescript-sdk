@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEdgeContainerAppImageSecretRequest extends $dara.Model {
   /**
    * @remarks
-   * The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to retrieve the application ID.
+   * The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to obtain the application ID.
    * 
    * This parameter is required.
    * 
@@ -20,12 +20,12 @@ export class CreateEdgeContainerAppImageSecretRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ***
+   * password***
    */
   password?: string;
   /**
    * @remarks
-   * The address of the image registry.
+   * The image registry address.
    * 
    * This parameter is required.
    * 

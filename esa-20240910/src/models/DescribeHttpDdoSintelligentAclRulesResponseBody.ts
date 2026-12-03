@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $dara.Model {
   /**
    * @remarks
-   * The mitigation action.
+   * The protection action.
    * 
    * @example
    * deny
@@ -13,7 +13,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   action?: string;
   /**
    * @remarks
-   * The trigger condition of the rule.
+   * The rule trigger condition.
    * 
    * @example
    * {"$and":[{"key":"URI","opValue":"prefix-match","values":"/"}]}
@@ -21,7 +21,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   condition?: string;
   /**
    * @remarks
-   * The ID of the mitigation rule used for log records.
+   * The protection rule ID used for log records.
    * 
    * @example
    * 1000030
@@ -29,7 +29,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   logRuleId?: number;
   /**
    * @remarks
-   * The punishment duration. Unit: seconds.
+   * The block duration. Unit: seconds.
    * 
    * @example
    * 1800
@@ -37,7 +37,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   punishTime?: number;
   /**
    * @remarks
-   * The name of the record.
+   * The record name.
    * 
    * @example
    * test.example.com
@@ -45,7 +45,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   recordName?: string;
   /**
    * @remarks
-   * The ID of the rule.
+   * The rule ID.
    * 
    * @example
    * 20569929
@@ -53,7 +53,7 @@ export class DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos extends $d
   ruleId?: number;
   /**
    * @remarks
-   * The name of the rule.
+   * The rule name.
    * 
    * @example
    * smart_cc_***

@@ -24,7 +24,7 @@ export class GetErrorPagesRedirectRuleResponseBodyErrorPagesRedirect extends $da
   statusCode?: string;
   /**
    * @remarks
-   * The target URL after redirection.
+   * The target URL address after redirection.
    * 
    * @example
    * http://example.com/test
@@ -68,7 +68,7 @@ export class GetErrorPagesRedirectRuleResponseBody extends $dara.Model {
    * - global: Queries global configurations.
    * - rule: Queries rule configurations.
    * 
-   * If this parameter is not specified, global and rule configurations are not distinguished. This parameter takes effect only when the functionName parameter is specified.
+   * This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the functionName parameter is specified.
    * 
    * @example
    * rule
@@ -89,17 +89,17 @@ export class GetErrorPagesRedirectRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The rule content. A conditional expression is used to match user requests. You do not need to specify this parameter when adding a global configuration. Two scenarios are supported:
+   * The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are available:
    * - Match all incoming requests: Set the value to true.
-   * - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+   * - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**
    * @remarks
-   * The rule switch. You do not need to specify this parameter when adding a global configuration. Valid values:
+   * The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
    * - on: Enabled.
    * - off: Disabled.
    * 
@@ -109,7 +109,7 @@ export class GetErrorPagesRedirectRuleResponseBody extends $dara.Model {
   ruleEnable?: string;
   /**
    * @remarks
-   * The rule name. You do not need to specify this parameter when adding a global configuration.
+   * The rule name. You do not need to set this parameter when adding a global configuration.
    * 
    * @example
    * rule_example

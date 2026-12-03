@@ -6,12 +6,12 @@ import { WafQuotaString } from "./WafQuotaString";
 export class QuotaListItemsValue extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the corresponding custom list item type is enabled.
+   * The switch for the corresponding custom list item type.
    */
   enable?: boolean;
   /**
    * @remarks
-   * The format restriction for the corresponding item type in custom lists.
+   * The format limits for the corresponding custom list item type.
    */
   value?: WafQuotaString;
   static names(): { [key: string]: string } {

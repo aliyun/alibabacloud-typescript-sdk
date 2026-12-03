@@ -142,7 +142,7 @@ export class GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent
    * The HTTP request headers.
    * 
    * @example
-   * [{\\"Content-Type\\":\\"application/json
+   * [{\"Content-Type\":\"application/json
    */
   httpHeaders?: string;
   /**

@@ -64,7 +64,7 @@ export class UpdateRoutineRouteRequest extends $dara.Model {
    * The rule content.
    * 
    * @example
-   * (http.host eq \\"video.example.com\\")
+   * (http.host eq \"video.example.com\")
    */
   rule?: string;
   /**

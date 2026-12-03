@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyCertificateResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The domain name of the certificate.
+   * The certificate domain name.
    * 
    * @example
    * *.example.com
@@ -63,7 +63,7 @@ export class ApplyCertificateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of details for the free certificate applications.
+   * The list of free certificate application details.
    */
   result?: ApplyCertificateResponseBodyResult[];
   /**
@@ -76,7 +76,7 @@ export class ApplyCertificateResponseBody extends $dara.Model {
   siteName?: string;
   /**
    * @remarks
-   * The number of certificates applied for, which is the same as the number of specified domain names.
+   * The number of certificates applied for, which is equal to the number of domain names specified.
    * 
    * @example
    * 2
