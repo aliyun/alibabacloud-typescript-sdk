@@ -48,6 +48,9 @@ export { ListAlgorithmVersionsResponseBodyAlgorithmVersions } from './ListAlgori
 export { ListAlgorithmsResponseBodyAlgorithms } from './ListAlgorithmsResponseBody';
 export { ListNodesRequestHealthCount } from './ListNodesRequest';
 export { ListNodesRequestHealthRate } from './ListNodesRequest';
+export { ListStorageAccessPointsResponseBodyAccessPointsRootDirectory } from './ListStorageAccessPointsResponseBody';
+export { ListStorageAccessPointsResponseBodyAccessPointsTags } from './ListStorageAccessPointsResponseBody';
+export { ListStorageAccessPointsResponseBodyAccessPoints } from './ListStorageAccessPointsResponseBody';
 export { ListTagResourcesRequestTag } from './ListTagResourcesRequest';
 export { ListTagResourcesResponseBodyTagResources } from './ListTagResourcesResponseBody';
 export { ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics } from './ListTrainingJobInstanceMetricsResponseBody';
@@ -286,6 +289,9 @@ export { ListResourceGroupMachineGroupsResponse } from './ListResourceGroupMachi
 export { ListResourceGroupsRequest } from './ListResourceGroupsRequest';
 export { ListResourceGroupsResponseBody } from './ListResourceGroupsResponseBody';
 export { ListResourceGroupsResponse } from './ListResourceGroupsResponse';
+export { ListStorageAccessPointsRequest } from './ListStorageAccessPointsRequest';
+export { ListStorageAccessPointsResponseBody } from './ListStorageAccessPointsResponseBody';
+export { ListStorageAccessPointsResponse } from './ListStorageAccessPointsResponse';
 export { ListTagResourcesRequest } from './ListTagResourcesRequest';
 export { ListTagResourcesShrinkRequest } from './ListTagResourcesShrinkRequest';
 export { ListTagResourcesResponseBody } from './ListTagResourcesResponseBody';

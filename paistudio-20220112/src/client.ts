@@ -2532,6 +2532,73 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the storage access points that a specified role can mount.
+   * 
+   * @remarks
+   * Queries the storage access points for which a specified RAM role has the nas:ClientMount permission in a target BMCPFS file system. Returns the access point details and uses CanWrite to indicate whether the role has the nas:ClientWrite permission. Checks whether the caller has the pai:ListStorageAccessPoints permission. The RoleArn must belong to the current authenticated account. For each request, including cache hits and pagination, the system checks whether the caller has the ram:PassRole permission for the selected role. If the caller does not have the permission, a 403 error is returned. The AccessPointName parameter performs a case-insensitive literal inclusion match on both Description and AccessPointId. The results are filtered first and then paginated and sorted by AccessPointId. The default page number is 1 and the default page size is 100. The region is determined by the service configuration and the RegionId parameter is not accepted. The response contains only the defined NAS detail fields and write permissions, and does not contain role credentials.\\n\\nAfter an access point is created, deleted, or modified, the old access point list can be reused for up to 10 minutes by default from the time the changes are visible in NAS. The service refreshes the list of active file systems in the background approximately every 5 minutes. After the list content changes, the next query recalculates the access points visible to the role.\\n\\nAfter the nas:ClientMount or nas:ClientWrite permission of the selected role is adjusted, the old mountable list or CanWrite value can be reused for up to 3 minutes by default from the time the RAM authentication result is updated. This cache expires with the access point list, and the two cache periods do not stack. You can send a new request to obtain the updates. Actual permissions are still verified during mounting or writing.
+   * 
+   * @param request - ListStorageAccessPointsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListStorageAccessPointsResponse
+   */
+  async listStorageAccessPointsWithOptions(request: $_model.ListStorageAccessPointsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListStorageAccessPointsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessPointName)) {
+      query["AccessPointName"] = request.accessPointName;
+    }
+
+    if (!$dara.isNull(request.fileSystemId)) {
+      query["FileSystemId"] = request.fileSystemId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.roleArn)) {
+      query["RoleArn"] = request.roleArn;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListStorageAccessPoints",
+      version: "2022-01-12",
+      protocol: "HTTPS",
+      pathname: `/api/v1/storageaccesspoints`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListStorageAccessPointsResponse>(await this.callApi(params, req, runtime), new $_model.ListStorageAccessPointsResponse({}));
+  }
+
+  /**
+   * Queries the storage access points that a specified role can mount.
+   * 
+   * @remarks
+   * Queries the storage access points for which a specified RAM role has the nas:ClientMount permission in a target BMCPFS file system. Returns the access point details and uses CanWrite to indicate whether the role has the nas:ClientWrite permission. Checks whether the caller has the pai:ListStorageAccessPoints permission. The RoleArn must belong to the current authenticated account. For each request, including cache hits and pagination, the system checks whether the caller has the ram:PassRole permission for the selected role. If the caller does not have the permission, a 403 error is returned. The AccessPointName parameter performs a case-insensitive literal inclusion match on both Description and AccessPointId. The results are filtered first and then paginated and sorted by AccessPointId. The default page number is 1 and the default page size is 100. The region is determined by the service configuration and the RegionId parameter is not accepted. The response contains only the defined NAS detail fields and write permissions, and does not contain role credentials.\\n\\nAfter an access point is created, deleted, or modified, the old access point list can be reused for up to 10 minutes by default from the time the changes are visible in NAS. The service refreshes the list of active file systems in the background approximately every 5 minutes. After the list content changes, the next query recalculates the access points visible to the role.\\n\\nAfter the nas:ClientMount or nas:ClientWrite permission of the selected role is adjusted, the old mountable list or CanWrite value can be reused for up to 3 minutes by default from the time the RAM authentication result is updated. This cache expires with the access point list, and the two cache periods do not stack. You can send a new request to obtain the updates. Actual permissions are still verified during mounting or writing.
+   * 
+   * @param request - ListStorageAccessPointsRequest
+   * @returns ListStorageAccessPointsResponse
+   */
+  async listStorageAccessPoints(request: $_model.ListStorageAccessPointsRequest): Promise<$_model.ListStorageAccessPointsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listStorageAccessPointsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Tag query API.
    * 
    * @remarks

@@ -7,6 +7,9 @@ export class CredentialRole extends $dara.Model {
   /**
    * @remarks
    * The entity that uses the role credentials.
+   * 
+   * @example
+   * 123456***
    */
   assumeRoleFor?: string;
   /**
@@ -17,6 +20,9 @@ export class CredentialRole extends $dara.Model {
   /**
    * @remarks
    * The access policy.
+   * 
+   * @example
+   * {"Version":"1","Statement":[{"Effect":"Allow","Action":"oss:GetObject","Resource":"*"}]}
    */
   policy?: string;
   /**

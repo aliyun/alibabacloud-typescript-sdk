@@ -14,6 +14,9 @@ export class AssumeUserInfo extends $dara.Model {
   /**
    * @remarks
    * The ID of the assumed user.
+   * 
+   * @example
+   * 123456***
    */
   id?: string;
   /**
@@ -21,12 +24,15 @@ export class AssumeUserInfo extends $dara.Model {
    * The temporary security token.
    * 
    * @example
-   * ********
+   * CAISggJ1q6Ft5B2yf***************aAaDf+bmceH2MNtNe9XtmTXJytadQ2T0RT8uOA+4kSypOPxSHjdjmnQjbdA/Q9MyNtTErQ/m45RNsg==
    */
   securityToken?: string;
   /**
    * @remarks
    * The identity type of the assumed user.
+   * 
+   * @example
+   * C
    */
   type?: string;
   static names(): { [key: string]: string } {
