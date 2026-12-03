@@ -5,10 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateResourceInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * Updates the schedulable behavior of the machine instance in the dedicated resource group. Valid values:
+   * Updates the scheduling behavior of machine instances in a dedicated resource group. Valid values:
    * - Uncordon: Allows services to be scheduled to this instance.
    * - Cordon: Prevents services from being scheduled to this instance.
    * - Drain: Evicts service instances that are already scheduled to this instance.
+   * - ResizeDisk: Expands the system cloud disk.
+   * - UpgradeDiskPerformanceLevel: Upgrades the performance level (PL) of the system cloud disk.
    * 
    * This parameter is required.
    * 
@@ -18,7 +20,15 @@ export class UpdateResourceInstanceRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The size of the system cloud disk after scaling, in GiB.
+   * The performance level (PL) of the system cloud disk after the upgrade. This parameter takes effect only when Action is set to UpgradeDiskPerformanceLevel.
+   * 
+   * @example
+   * PL2
+   */
+  newDiskPerformanceLevel?: string;
+  /**
+   * @remarks
+   * The size of the system cloud disk after expansion. Unit: GiB. This parameter takes effect only when Action is set to ResizeDisk.
    * 
    * @example
    * 500
@@ -26,7 +36,7 @@ export class UpdateResourceInstanceRequest extends $dara.Model {
   newDiskSize?: string;
   /**
    * @remarks
-   * Takes effect when Action is set to Cordon or Drain. Records the reason for the operation.
+   * The reason for the operation. This parameter takes effect only when Action is set to Cordon or Drain.
    * 
    * @example
    * Node maintenance
@@ -35,6 +45,7 @@ export class UpdateResourceInstanceRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       action: 'Action',
+      newDiskPerformanceLevel: 'NewDiskPerformanceLevel',
       newDiskSize: 'NewDiskSize',
       reason: 'Reason',
     };
@@ -43,6 +54,7 @@ export class UpdateResourceInstanceRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       action: 'string',
+      newDiskPerformanceLevel: 'string',
       newDiskSize: 'string',
       reason: 'string',
     };

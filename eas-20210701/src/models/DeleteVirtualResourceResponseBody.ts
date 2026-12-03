@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVirtualResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the operation result.
+   * The operation result message.
    * 
    * @example
    * Successfully deleted virtual resource eas-vr-npovr28onap1xxxxxx
@@ -13,7 +13,7 @@ export class DeleteVirtualResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 40325405-579C-4D82***

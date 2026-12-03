@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVirtualResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned message.
+   * The response message.
    * 
    * @example
    * Successfully created virtual resource eas-vr-npovr28onap1xxxxxx
@@ -13,7 +13,7 @@ export class CreateVirtualResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 40325405-579C-4D82***

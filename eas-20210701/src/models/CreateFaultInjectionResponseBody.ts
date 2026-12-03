@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFaultInjectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response message.
+   * The message returned in the response.
    * 
    * @example
    * Addon prometheus_discovery is successfully reinstalled

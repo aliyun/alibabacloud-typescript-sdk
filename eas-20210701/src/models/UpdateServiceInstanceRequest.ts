@@ -14,7 +14,7 @@ export class UpdateServiceInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:
-   * - true: The instance is isolated.
+   * - true: Isolates the instance.
    * 
    * @example
    * true
@@ -25,14 +25,14 @@ export class UpdateServiceInstanceRequest extends $dara.Model {
    * >This parameter is in invitational preview and is not supported.
    * 
    * @example
-   * 0
+   * false
    */
   hibernate?: boolean;
   /**
    * @remarks
-   * Specifies whether the instance receives traffic. Valid values:
-   * - true: The instance receives traffic.
-   * - false: The instance does not receive traffic.
+   * Specifies whether to receive traffic. Valid values:
+   * - true: Receives traffic.
+   * - false: Does not receive traffic.
    * 
    * @example
    * true

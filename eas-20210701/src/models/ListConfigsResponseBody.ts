@@ -68,7 +68,7 @@ export class ListConfigsResponseBody extends $dara.Model {
    * The list of dynamic parameters.
    * 
    * @example
-   * [{"Key": "rate_limit", "Value": "{\\"limit\\": 100}", "CreatedAt": "2024-01-15T10:30:00Z", "UpdatedAt": "2024-01-15T10:30:00Z"}]
+   * [{"Key": "rate_limit", "Value": "{\"limit\": 100}", "CreatedAt": "2024-01-15T10:30:00Z", "UpdatedAt": "2024-01-15T10:30:00Z"}]
    */
   configs?: ListConfigsResponseBodyConfigs[];
   /**

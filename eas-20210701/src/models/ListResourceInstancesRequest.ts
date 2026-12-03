@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResourceInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The billing method of the machines to filter. Valid values:
+   * Filters machines by billing method. Valid values:
    * - PrePaid: Subscription.
    * - PostPaid: Pay-as-you-go.
    * 
@@ -15,7 +15,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The search keyword. You can search by machine ID or IP address.
+   * The keyword used for search. You can search by machine ID or IP address.
    * 
    * @example
    * 10.224.xx.xx
@@ -31,7 +31,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   instanceIP?: string;
   /**
    * @remarks
-   * Filters the results by instance ID. For information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
+   * Filters instances by ID. For more information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
    * 
    * @example
    * i-bp1jd6x3uots****a
@@ -39,7 +39,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Filters the results by instance name.
+   * Filters instances by name.
    * 
    * @example
    * e-xxxx***
@@ -55,7 +55,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * Filters the results by label.
+   * Filters by label.
    * 
    * @example
    * {"key1":"value1","key2":null}
@@ -71,7 +71,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.
+   * The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -79,7 +79,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.
+   * The paging settings for the number of machines to display on each page during a paged query. Default value: 100.
    * 
    * @example
    * 20
@@ -93,6 +93,14 @@ export class ListResourceInstancesRequest extends $dara.Model {
    * CreateTime
    */
   sort?: string;
+  /**
+   * @remarks
+   * The performance level (PL) of the system cloud disk.
+   * 
+   * @example
+   * PL1
+   */
+  systemDiskPerformanceLevel?: string;
   /**
    * @remarks
    * The zone of the machine.
@@ -114,6 +122,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
       sort: 'Sort',
+      systemDiskPerformanceLevel: 'SystemDiskPerformanceLevel',
       zone: 'Zone',
     };
   }
@@ -131,6 +140,7 @@ export class ListResourceInstancesRequest extends $dara.Model {
       pageNumber: 'number',
       pageSize: 'number',
       sort: 'string',
+      systemDiskPerformanceLevel: 'string',
       zone: 'string',
     };
   }

@@ -13,7 +13,7 @@ export class UpdateServiceCronScalerRequestScaleJobs extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The cron expression for the scaling job. For more information about how to configure a cron expression, see **Supplementary description of request parameters**.
+   * The Cron expression for the scaling job. For more information about how to configure a Cron expression, see **Supplementary request parameter descriptions**.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class UpdateServiceCronScalerRequestScaleJobs extends $dara.Model {
   schedule?: string;
   /**
    * @remarks
-   * The target number of instances for the scaling job.
+   * The number of target instances to execute the scaling job.
    * 
    * This parameter is required.
    * 
@@ -69,7 +69,7 @@ export class UpdateServiceCronScalerRequestScaleJobs extends $dara.Model {
 export class UpdateServiceCronScalerRequest extends $dara.Model {
   /**
    * @remarks
-   * The cron expressions for the dates to be excluded.
+   * The Cron expressions for the times to be excluded.
    */
   excludeDates?: string[];
   /**

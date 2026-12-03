@@ -452,7 +452,7 @@ export default class Client extends OpenApi {
    * Creates a fault injection task.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
    * 
    * @param request - CreateFaultInjectionRequest
    * @param headers - map
@@ -492,7 +492,7 @@ export default class Client extends OpenApi {
    * Creates a fault injection task.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
    * 
    * @param request - CreateFaultInjectionRequest
    * @returns CreateFaultInjectionResponse
@@ -771,7 +771,7 @@ export default class Client extends OpenApi {
    * Creates a resource group.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - CreateResourceRequest
    * @param headers - map
@@ -813,6 +813,10 @@ export default class Client extends OpenApi {
       body["SelfManagedResourceOptions"] = request.selfManagedResourceOptions;
     }
 
+    if (!$dara.isNull(request.systemDiskPerformanceLevel)) {
+      body["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel;
+    }
+
     if (!$dara.isNull(request.systemDiskSize)) {
       body["SystemDiskSize"] = request.systemDiskSize;
     }
@@ -847,7 +851,7 @@ export default class Client extends OpenApi {
    * Creates a resource group.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - CreateResourceRequest
    * @returns CreateResourceResponse
@@ -862,7 +866,7 @@ export default class Client extends OpenApi {
    * Creates a new machine instance in a dedicated resource group.
    * 
    * @remarks
-   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - CreateResourceInstancesRequest
    * @param headers - map
@@ -890,6 +894,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.labels)) {
       body["Labels"] = request.labels;
+    }
+
+    if (!$dara.isNull(request.systemDiskPerformanceLevel)) {
+      body["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel;
     }
 
     if (!$dara.isNull(request.systemDiskSize)) {
@@ -926,7 +934,7 @@ export default class Client extends OpenApi {
    * Creates a new machine instance in a dedicated resource group.
    * 
    * @remarks
-   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - CreateResourceInstancesRequest
    * @returns CreateResourceInstancesResponse
@@ -1269,11 +1277,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
-   * - **Request rate limit**: A maximum of 100 requests per second.
-   * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+   * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+   * - **Rate limit**: Up to 100 requests per second.
+   * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
    * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
-   * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+   * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
    * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
    * 
    * @param request - CreateServiceRolloutRequest
@@ -1319,11 +1327,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
-   * - **Request rate limit**: A maximum of 100 requests per second.
-   * - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+   * - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
+   * - **Rate limit**: Up to 100 requests per second.
+   * - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
    * - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
-   * - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+   * - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
    * - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
    * 
    * @param request - CreateServiceRolloutRequest
@@ -1487,7 +1495,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+   * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
    * 
    * @param request - DeleteConfigRequest
    * @param headers - map
@@ -1518,7 +1526,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+   * This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
    * 
    * @param request - DeleteConfigRequest
    * @returns DeleteConfigResponse
@@ -1533,7 +1541,7 @@ export default class Client extends OpenApi {
    * Deletes a fault injection task.
    * 
    * @remarks
-   * *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
    * 
    * @param request - DeleteFaultInjectionRequest
    * @param headers - map
@@ -1563,7 +1571,7 @@ export default class Client extends OpenApi {
    * Deletes a fault injection task.
    * 
    * @remarks
-   * *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
    * 
    * @param request - DeleteFaultInjectionRequest
    * @returns DeleteFaultInjectionResponse
@@ -1721,7 +1729,7 @@ export default class Client extends OpenApi {
    * Deletes gateway labels.
    * 
    * @remarks
-   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param tmpReq - DeleteGatewayLabelRequest
    * @param headers - map
@@ -1763,7 +1771,7 @@ export default class Client extends OpenApi {
    * Deletes gateway labels.
    * 
    * @remarks
-   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - DeleteGatewayLabelRequest
    * @returns DeleteGatewayLabelResponse
@@ -2390,7 +2398,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a virtual resource group that contains no resources or instances.
+   * Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
    * 
    * @param request - DeleteVirtualResourceRequest
    * @param headers - map
@@ -2417,7 +2425,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a virtual resource group that contains no resources or instances.
+   * Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
    * 
    * @param request - DeleteVirtualResourceRequest
    * @returns DeleteVirtualResourceResponse
@@ -2468,7 +2476,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details about the configurations of a stress testing task.
+   * Retrieves the detailed configuration of a specified stress testing task.
    * 
    * @param request - DescribeBenchmarkTaskRequest
    * @param headers - map
@@ -2495,7 +2503,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details about the configurations of a stress testing task.
+   * Retrieves the detailed configuration of a specified stress testing task.
    * 
    * @param request - DescribeBenchmarkTaskRequest
    * @returns DescribeBenchmarkTaskResponse
@@ -2507,7 +2515,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the report of a stress testing task.
+   * Retrieves the report of a specified stress testing task.
    * 
    * @param request - DescribeBenchmarkTaskReportRequest
    * @param headers - map
@@ -2540,7 +2548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the report of a stress testing task.
+   * Retrieves the report of a specified stress testing task.
    * 
    * @param request - DescribeBenchmarkTaskReportRequest
    * @returns DescribeBenchmarkTaskReportResponse
@@ -2630,7 +2638,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of endpoints of service groups.
+   * Retrieves a list of group endpoints.
    * 
    * @param request - DescribeGroupEndpointsRequest
    * @param headers - map
@@ -2657,7 +2665,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a list of endpoints of service groups.
+   * Retrieves a list of group endpoints.
    * 
    * @param request - DescribeGroupEndpointsRequest
    * @returns DescribeGroupEndpointsResponse
@@ -3544,7 +3552,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches a container service to development mode or exits development mode.
+   * Enables or disables development mode for a container service.
    * 
    * @param request - DevelopServiceRequest
    * @param headers - map
@@ -3577,7 +3585,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches a container service to development mode or exits development mode.
+   * Enables or disables development mode for a container service.
    * 
    * @param request - DevelopServiceRequest
    * @returns DevelopServiceResponse
@@ -4203,7 +4211,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the machine instances in a specified dedicated resource group.
+   * Retrieves a list of machine instances in a specified dedicated resource group.
    * 
    * @param tmpReq - ListResourceInstancesRequest
    * @param headers - map
@@ -4263,6 +4271,10 @@ export default class Client extends OpenApi {
       query["Sort"] = request.sort;
     }
 
+    if (!$dara.isNull(request.systemDiskPerformanceLevel)) {
+      query["SystemDiskPerformanceLevel"] = request.systemDiskPerformanceLevel;
+    }
+
     if (!$dara.isNull(request.zone)) {
       query["Zone"] = request.zone;
     }
@@ -4286,7 +4298,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the machine instances in a specified dedicated resource group.
+   * Retrieves a list of machine instances in a specified dedicated resource group.
    * 
    * @param request - ListResourceInstancesRequest
    * @returns ListResourceInstancesResponse
@@ -4471,7 +4483,7 @@ export default class Client extends OpenApi {
    * Retrieves fault injection information.
    * 
    * @remarks
-   * *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - ListServiceInstanceFaultInjectionInfoRequest
    * @param headers - map
@@ -4501,7 +4513,7 @@ export default class Client extends OpenApi {
    * Retrieves fault injection information.
    * 
    * @remarks
-   * *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - ListServiceInstanceFaultInjectionInfoRequest
    * @returns ListServiceInstanceFaultInjectionInfoResponse
@@ -5263,7 +5275,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a specified stress testing task.
+   * Stops the specified stress testing task.
    * 
    * @param request - StopBenchmarkTaskRequest
    * @param headers - map
@@ -5290,7 +5302,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a specified stress testing task.
+   * Stops the specified stress testing task.
    * 
    * @param request - StopBenchmarkTaskRequest
    * @returns StopBenchmarkTaskResponse
@@ -5820,7 +5832,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the scheduling status of a machine instance in a dedicated resource group.
+   * Updates the scheduling status of machine instances in a dedicated resource group.
    * 
    * @param request - UpdateResourceInstanceRequest
    * @param headers - map
@@ -5832,6 +5844,10 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.action)) {
       body["Action"] = request.action;
+    }
+
+    if (!$dara.isNull(request.newDiskPerformanceLevel)) {
+      body["NewDiskPerformanceLevel"] = request.newDiskPerformanceLevel;
     }
 
     if (!$dara.isNull(request.newDiskSize)) {
@@ -5861,7 +5877,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the scheduling status of a machine instance in a dedicated resource group.
+   * Updates the scheduling status of machine instances in a dedicated resource group.
    * 
    * @param request - UpdateResourceInstanceRequest
    * @returns UpdateResourceInstanceResponse
@@ -6098,10 +6114,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+   * Updates the attributes of a service instance. Currently, only isolating service instances is supported.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - UpdateServiceInstanceRequest
    * @param headers - map
@@ -6148,10 +6164,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+   * Updates the attributes of a service instance. Currently, only isolating service instances is supported.
    * 
    * @remarks
-   * *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
    * 
    * @param request - UpdateServiceInstanceRequest
    * @returns UpdateServiceInstanceResponse
@@ -6263,15 +6279,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a service rollout plan.
+   * Updates the service rollout plan.
    * 
    * @remarks
    * ## Request description
    * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
    * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
    * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
-   * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
-   * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+   * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+   * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
    * 
    * @param request - UpdateServiceRolloutRequest
    * @param headers - map
@@ -6312,15 +6328,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a service rollout plan.
+   * Updates the service rollout plan.
    * 
    * @remarks
    * ## Request description
    * - **Provide at least one parameter**: You must specify at least one of the Partition, Batch, or Paused parameters in the request.
    * - **Mutually exclusive policies**: You cannot provide both Partition and Batch configurations at the same time.
    * - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
-   * - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
-   * - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+   * - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
+   * - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
    * 
    * @param request - UpdateServiceRolloutRequest
    * @returns UpdateServiceRolloutResponse
@@ -6425,7 +6441,7 @@ export default class Client extends OpenApi {
    * Updates the remarks for a service version.
    * 
    * @remarks
-   * Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+   * Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
    * 
    * @param request - UpdateServiceVersionRemarkRequest
    * @param headers - map
@@ -6461,7 +6477,7 @@ export default class Client extends OpenApi {
    * Updates the remarks for a service version.
    * 
    * @remarks
-   * Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+   * Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
    * 
    * @param request - UpdateServiceVersionRemarkRequest
    * @returns UpdateServiceVersionRemarkResponse

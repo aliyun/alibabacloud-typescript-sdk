@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of instances that you can test.
+   * The number of available stress testing instances.
    * 
    * @example
    * 4
@@ -13,7 +13,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   availableAgent?: number;
   /**
    * @remarks
-   * The ID of the operation caller.
+   * The ID of the current caller.
    * 
    * @example
    * 1640133467****
@@ -21,7 +21,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   callerUid?: string;
   /**
    * @remarks
-   * The number of instances that you want to test.
+   * The expected number of stress testing instances.
    * 
    * @example
    * 4
@@ -37,7 +37,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The returned message.
+   * The summary of the execution status of the stress testing task.
    * 
    * @example
    * Benchmar task is Running
@@ -45,7 +45,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that is used to call the operation.
+   * The Alibaba Cloud account of the current caller.
    * 
    * @example
    * 1029728669****
@@ -53,7 +53,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   parentUid?: string;
   /**
    * @remarks
-   * The event or reason that causes the current state of the stress testing task.
+   * The event or reason for the current status of the stress testing task.
    * 
    * @example
    * RUNNING
@@ -69,7 +69,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The name of the service that you want to test.
+   * The service name for stress testing.
    * 
    * @example
    * foo
@@ -77,81 +77,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The state of the stress testing task.
-   * 
-   * Valid values:
-   * 
-   * *   Creating
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Starting
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   DeleteFailed
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Running
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Stopping
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Error
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Updating
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   Deleting
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   * *   CreateFailed
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
-   * 
-   *     <!-- -->
+   * The execution status of the stress testing task.
    * 
    * @example
    * Running
@@ -175,7 +101,7 @@ export class DescribeBenchmarkTaskResponseBody extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The token for authentication when a stress testing task is created.
+   * The authentication credential for creating the stress testing task.
    * 
    * @example
    * 6062787a-9301****

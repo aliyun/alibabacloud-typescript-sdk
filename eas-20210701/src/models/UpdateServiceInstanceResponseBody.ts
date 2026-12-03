@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServiceInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The success message.
+   * The success message of the operation.
    * 
    * @example
    * instance xxxx isolation updated to true。

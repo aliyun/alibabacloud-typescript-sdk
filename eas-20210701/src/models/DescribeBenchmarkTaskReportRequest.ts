@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBenchmarkTaskReportRequest extends $dara.Model {
   /**
    * @remarks
-   * The report type of the stress testing task. Valid values: RAW and Report.
+   * The type of the report. Valid values: RAW and Report.
    * 
    * @example
    * report

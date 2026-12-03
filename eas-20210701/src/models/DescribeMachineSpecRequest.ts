@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMachineSpecRequest extends $dara.Model {
   /**
    * @remarks
-   * The billing method. The default value is \\`PostPaid\\`.
+   * The billing method. The default value is \`PostPaid\`.
    * 
    * @example
    * PostPaid
@@ -23,7 +23,7 @@ export class DescribeMachineSpecRequest extends $dara.Model {
   instanceTypes?: string[];
   /**
    * @remarks
-   * The resource type. The default value is \\`Public\\`.
+   * The resource type. The default value is \`Public\`.
    * 
    * @example
    * Public

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to which the resource group belongs.
+   * The ID of the cluster where the resource group resides.
    * 
    * @example
    * cn-shanghai

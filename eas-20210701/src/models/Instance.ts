@@ -21,7 +21,7 @@ export class Instance extends $dara.Model {
   currentAmount?: number;
   /**
    * @remarks
-   * Indicates whether the instance is removed from active service rotation.
+   * Indicates whether the instance is isolated.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class Instance extends $dara.Model {
   detached?: boolean;
   /**
    * @remarks
-   * The IP address of the instance in your VPC.
+   * The IP address of the instance in the user VPC.
    * 
    * @example
    * 192.168.1.100
@@ -37,7 +37,7 @@ export class Instance extends $dara.Model {
   externalIP?: string;
   /**
    * @remarks
-   * The port number of the instance in your VPC.
+   * The port number of the instance in the user VPC.
    * 
    * @example
    * 8080
@@ -45,7 +45,7 @@ export class Instance extends $dara.Model {
   externalInstancePort?: number;
   /**
    * @remarks
-   * The IP address of the instance\\"s host.
+   * The host IP address of the instance.
    * 
    * @example
    * 11.0.XX.XX
@@ -53,7 +53,7 @@ export class Instance extends $dara.Model {
   hostIP?: string;
   /**
    * @remarks
-   * The name of the instance\\"s host.
+   * The hostname of the host where the instance resides.
    * 
    * @example
    * smart-scene-cls-854dbdc99d-****
@@ -93,7 +93,7 @@ export class Instance extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Indicates whether the instance is running the latest version.
+   * Indicates whether the instance is the latest version.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class Instance extends $dara.Model {
   isSpot?: boolean;
   /**
    * @remarks
-   * Indicates whether the instance accepts traffic.
+   * Indicates whether the instance receives traffic.
    * 
    * @example
    * false
@@ -125,7 +125,7 @@ export class Instance extends $dara.Model {
   isolated?: boolean;
   /**
    * @remarks
-   * The status of the instance when it last exited.
+   * The last exit state of the instance.
    */
   lastState?: { [key: string]: any }[];
   /**
@@ -138,7 +138,7 @@ export class Instance extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The original price of the spot instance before discounts.
+   * The original price of the spot instance before discount.
    * 
    * @example
    * 2.2
@@ -146,7 +146,7 @@ export class Instance extends $dara.Model {
   originalAmount?: number;
   /**
    * @remarks
-   * The number of processes that have started in the instance.
+   * The number of processes that have been started in the instance.
    * 
    * @example
    * 1
@@ -154,7 +154,7 @@ export class Instance extends $dara.Model {
   readyProcesses?: number;
   /**
    * @remarks
-   * The identifier for the current status of the instance.
+   * The reason for the current state of the instance.
    * 
    * @example
    * RUNNING
@@ -170,7 +170,7 @@ export class Instance extends $dara.Model {
   replicaName?: string;
   /**
    * @remarks
-   * The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.
+   * The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.
    * 
    * @example
    * PublicResource
@@ -186,7 +186,7 @@ export class Instance extends $dara.Model {
   restartCount?: number;
   /**
    * @remarks
-   * The server role of the instance. Valid values include Queue, DataLoader, and Standard.
+   * The service role to which the instance belongs, such as Queue, DataLoader, and Standard.
    * 
    * @example
    * Standard
@@ -194,7 +194,7 @@ export class Instance extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The start time of the instance. (Deprecated. Use StartTime instead.)
+   * The start time of the instance. **[Deprecated]** Use StartTime instead.
    * 
    * @example
    * 2021-05-27T09:46:05Z
@@ -212,7 +212,7 @@ export class Instance extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The status of the instance.
+   * The instance status.
    * 
    * @example
    * Running
@@ -220,7 +220,7 @@ export class Instance extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The IP address of the host in the dedicated network.
+   * The IP address of the VPC where the host resides.
    * 
    * @example
    * 192.168.xx.xx
@@ -228,7 +228,7 @@ export class Instance extends $dara.Model {
   tenantHostIP?: string;
   /**
    * @remarks
-   * The IP address of the instance in the dedicated network.
+   * The IP address of the VPC where the instance resides.
    * 
    * @example
    * 192.168.xx.xx
@@ -236,7 +236,7 @@ export class Instance extends $dara.Model {
   tenantInstanceIP?: string;
   /**
    * @remarks
-   * The total number of processes for the instance.
+   * The total number of processes in the instance.
    * 
    * @example
    * 1
@@ -244,7 +244,7 @@ export class Instance extends $dara.Model {
   totalProcesses?: number;
   /**
    * @remarks
-   * The zone where the instance is located.
+   * The zone to which the instance belongs.
    * 
    * @example
    * cn-shanghai-a

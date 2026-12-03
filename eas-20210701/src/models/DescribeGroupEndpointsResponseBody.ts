@@ -5,15 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupEndpointsResponseBodyEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The backend access ID, which varies based on the value of the EndpointType parameter.
-   * 
-   * - If you set EndpointType to DefaultGateway, the value of this parameter is default.
-   * 
-   * - If you set EndpointType to PrivateGateway, the value of this parameter is the ID of the dedicated gateway.
-   * 
-   * - If you set EndpointType to Nlb, the value of this parameter is the ID of the NLB instance.
-   * 
-   * - If you set EndpointType to Nacos, the value of this parameter is the ID of the Nacos instance.
+   * The backend access ID, which depends on the EndpointType:
+   * - DefaultGateway: default
+   * - PrivateGateway: the dedicated gateway ID
+   * - Nlb: the NLB instance ID
+   * - Nacos: the Nacos instance ID
    * 
    * @example
    * gw-26340kjxjx8l3r****
@@ -21,15 +17,11 @@ export class DescribeGroupEndpointsResponseBodyEndpoints extends $dara.Model {
   backendId?: string;
   /**
    * @remarks
-   * The service endpoint type. Valid values:
-   * 
-   * - DefaultGateway: the shared gateway.
-   * 
-   * - PrivateGateway: the dedicated gateway.
-   * 
-   * - Nlb: Associate the service with the Network Load Balancer (NLB) instance.
-   * 
-   * - Nacos: Associate the service with the Nacos instance.
+   * The access method for the service endpoint. Valid values:
+   * - DefaultGateway: shared gateway
+   * - PrivateGateway: dedicated gateway
+   * - Nlb: attached NLB
+   * - Nacos: attached Nacos
    * 
    * @example
    * PrivateGateway
@@ -37,19 +29,18 @@ export class DescribeGroupEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointType?: string;
   /**
    * @remarks
-   * The full endpoint.
+   * The complete access address.
    */
   internetEndpoints?: string[];
   /**
    * @remarks
-   * The full endpoint.
+   * The complete access address.
    */
   intranetEndpoints?: string[];
   /**
    * @remarks
-   * The path type. Valid values:
-   * 
-   * - Group: the path of the service group.
+   * The address type. Valid values:
+   * - Group: service group address
    * 
    * @example
    * Group
@@ -57,7 +48,7 @@ export class DescribeGroupEndpointsResponseBodyEndpoints extends $dara.Model {
   pathType?: string;
   /**
    * @remarks
-   * The port number. This parameter takes effect only when you associate the service with an NLB or Nacos instance.
+   * The port. This parameter has a value only when NLB or Nacos is attached.
    * 
    * @example
    * 8080
@@ -111,15 +102,15 @@ export class DescribeGroupEndpointsResponseBody extends $dara.Model {
   accessToken?: string;
   /**
    * @remarks
-   * The endpoints of the service group.
+   * The list of group endpoints.
    */
   endpoints?: DescribeGroupEndpointsResponseBodyEndpoints[];
   /**
    * @remarks
-   * The response message.
+   * The response description.
    * 
    * @example
-   * Execution succeeded.
+   * Execution succeeded
    */
   message?: string;
   /**

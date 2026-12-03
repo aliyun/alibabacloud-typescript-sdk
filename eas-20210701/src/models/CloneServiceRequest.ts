@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CloneServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * The labels for the copied service.
+   * The labels of the copied service.
    * 
    * @example
    * {"key":"value"}

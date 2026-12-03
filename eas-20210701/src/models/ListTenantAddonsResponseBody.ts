@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTenantAddonsResponseBodyAddons extends $dara.Model {
   /**
    * @remarks
-   * The plugin attributes.
+   * The plugin properties.
    * 
    * @example
    * {

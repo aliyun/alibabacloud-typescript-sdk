@@ -6,7 +6,7 @@ export class UpdateVirtualResourceRequestResources extends $dara.Model {
   /**
    * @remarks
    * The instance type of the public resource group.
-   * >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+   * >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
    * 
    * @example
    * ecs.s6-c1m2.xlarge
@@ -14,7 +14,7 @@ export class UpdateVirtualResourceRequestResources extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The scheduling priority of the resource. A larger value indicates a higher scheduling priority.
+   * The resource scheduling priority. A larger value indicates a higher scheduling priority.
    * 
    * @example
    * 6
@@ -23,7 +23,7 @@ export class UpdateVirtualResourceRequestResources extends $dara.Model {
   /**
    * @remarks
    * The Lingjun resource quota ID.
-   * >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+   * >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
    * 
    * @example
    * quota185lqf994k6
@@ -40,7 +40,7 @@ export class UpdateVirtualResourceRequestResources extends $dara.Model {
   /**
    * @remarks
    * The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
-   * >Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+   * >Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
    * 
    * @example
    * eas-r-g55ieatgg3butwrn7a
@@ -49,7 +49,7 @@ export class UpdateVirtualResourceRequestResources extends $dara.Model {
   /**
    * @remarks
    * The maximum price for spot instances in the public resource group.
-   * <notice>If not specified, spot instances are not used.
+   * <notice>If this parameter is not specified, spot instances are not used.</notice>
    * 
    * @example
    * 10.05
@@ -98,7 +98,7 @@ export class UpdateVirtualResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The list of resources contained in the virtual resource group.
-   * >Notice: If specified, the previous data is overwritten.
+   * >Notice: If specified, the previous data will be overwritten.</notice>
    */
   resources?: UpdateVirtualResourceRequestResources[];
   /**

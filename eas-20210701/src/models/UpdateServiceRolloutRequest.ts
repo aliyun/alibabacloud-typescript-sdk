@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServiceRolloutRequestBatch extends $dara.Model {
   /**
    * @remarks
-   * The batch size. The number of replicas updated per batch. Integer or percentage formats are supported. Default value: "25%".
+   * The batch size. The number of replicas to update in each batch. Supports integer or percentage format. Default value: "25%".
    * 
    * @example
    * 25%
@@ -48,10 +48,10 @@ export class UpdateServiceRolloutRequestPartition extends $dara.Model {
    * **Partition**  
    * * Type: string
    * * Required: yes
-   * * Description: The partition value. Two formats are supported:
-   *   1. Integer format: such as "5", which means retaining 5 old replicas.
-   *   2. Percentage format: such as "50%", which means retaining 50% of the old replicas.
-   *   Adjustment policy:
+   * * Description: The partition value. Supports two formats:
+   *   1. Integer format: such as "5", which indicates that 5 old replicas are retained.
+   *   2. Percentage format: such as "50%", which indicates that 50% of the old replicas are retained.
+   *   Adjustment strategies:
    *   - Increase the value: Roll back to the old version and increase the proportion of old replicas.
    *   - Decrease the value: Proceed to the new version and decrease the proportion of old replicas.
    *   - Set to "0%": Complete the full update and switch all replicas to the new version.

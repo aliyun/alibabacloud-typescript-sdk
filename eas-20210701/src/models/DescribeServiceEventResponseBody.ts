@@ -8,7 +8,7 @@ export class DescribeServiceEventResponseBodyEvents extends $dara.Model {
    * The event information (a formatted JSON string).
    * 
    * @example
-   * {\\"versionId\\":1,\\"message\\":\\"Stage scale complete\\",\\"availableInstance\\":1,\\"unavailableInstance\\":0}
+   * {\"versionId\":1,\"message\":\"Stage scale complete\",\"availableInstance\":1,\"unavailableInstance\":0}
    */
   message?: string;
   /**

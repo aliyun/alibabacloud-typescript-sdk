@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DevelopServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to exit development mode. Valid values:
-   * 
-   * *   true: exits development mode.
-   * *   false (default): enters development mode.
+   * Specifies whether to exit development mode.
    * 
    * @example
    * true

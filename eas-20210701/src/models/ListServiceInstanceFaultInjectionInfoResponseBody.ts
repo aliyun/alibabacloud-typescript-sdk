@@ -6,9 +6,9 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoListFault
   /**
    * @remarks
    * The fault status. Valid values:
-   * - FaultNotInjected: The task is created but the fault is not injected.
+   * - FaultNotInjected: The task is created but the fault is not successfully injected.
    * - FaultInjectedSuccess: The fault is successfully injected.
-   * - FaultInjectedFailure: The fault injection failed, which may be caused by parameter errors or system issues.
+   * - FaultInjectedFailure: The fault injection fails, which may be caused by parameter errors or system issues.
    * 
    * @example
    * FaultInjectedSuccess
@@ -48,8 +48,8 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoListFault
 export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList extends $dara.Model {
   /**
    * @remarks
-   * Detailed parameters for each fault type:
-   * 1. CpuFullloadTask (CPU full load fault)
+   * The detailed parameters for each fault type:
+   * 1. CpuFullloadTask (CPU full-load fault)
    * `
    * {
    *   "FaultType": "CpuFullloadTask",
@@ -59,7 +59,7 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 2. MemLoadTask (memory load fault)
+   * 2. MemLoadTask (Memory load fault)
    * `
    * {
    *   "FaultType": "MemLoadTask",
@@ -69,8 +69,8 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 3. NetworkTask (network fault)
-   * 3.a. NetworkDelayAction (network delay)
+   * 3. NetworkTask (Network fault)
+   * 3.a. NetworkDelayAction (Network delay)
    * `
    * {
    *   "FaultType": "NetworkTask",
@@ -81,7 +81,7 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 3.b. NetworkCorruptAction (network packet corruption)
+   * 3.b. NetworkCorruptAction (Network packet corruption)
    * `
    * {
    *   "FaultType": "NetworkTask",
@@ -91,7 +91,7 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 3.c. NetworkLossAction (network packet loss)
+   * 3.c. NetworkLossAction (Network packet loss)
    * `
    * {
    *   "FaultType": "NetworkTask",
@@ -101,7 +101,7 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 4. DiskBurnTask (disk read/write fault)
+   * 4. DiskBurnTask (Disk read/write fault)
    * `
    * {
    *   "FaultType": "DiskBurnTask",
@@ -113,7 +113,7 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
    *   }
    * }
    * `
-   * 5. DiskFillTask (disk fill fault)
+   * 5. DiskFillTask (Disk fill fault)
    * `
    * {
    *   "FaultType": "DiskFillTask",
@@ -144,11 +144,11 @@ export class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList exte
   /**
    * @remarks
    * The fault type. Valid values:
-   * - CpuFullloadTask: CPU full load fault.
-   * - MemLoadTask: memory load fault.
-   * - NetworkTask: network fault.
-   * - DiskBurnTask: disk read/write fault.
-   * - DiskFillTask: disk fill fault.
+   * - CpuFullloadTask: CPU full-load fault.
+   * - MemLoadTask: Memory load fault.
+   * - NetworkTask: Network fault.
+   * - DiskBurnTask: Disk read/write fault.
+   * - DiskFillTask: Disk fill fault.
    * 
    * @example
    * DiskFillTask

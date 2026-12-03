@@ -21,7 +21,7 @@ export class CreateResourceRequestSelfManagedResourceOptionsNodeTolerations exte
   key?: string;
   /**
    * @remarks
-   * The operator that defines the relationship between the key and the value.
+   * The operator that specifies the relationship between the key and the value.
    * 
    * @example
    * Equal
@@ -73,10 +73,7 @@ export class CreateResourceRequestSelfManagedResourceOptions extends $dara.Model
   externalClusterId?: string;
   /**
    * @remarks
-   * The label key-value pairs for nodes.
-   * 
-   * @example
-   * "key1": "value1"
+   * The collection of label key-value pairs for nodes.
    */
   nodeMatchLabels?: { [key: string]: string };
   /**
@@ -86,7 +83,7 @@ export class CreateResourceRequestSelfManagedResourceOptions extends $dara.Model
   nodeTolerations?: CreateResourceRequestSelfManagedResourceOptionsNodeTolerations[];
   /**
    * @remarks
-   * The name of the RAM role to which PAI-EAS-related permissions are granted.
+   * The name of the RAM role that is granted permissions related to PAI-EAS.
    * 
    * @example
    * clusterrole
@@ -141,7 +138,7 @@ export class CreateResourceRequest extends $dara.Model {
    * The billing method. Valid values:
    * - PrePaid: subscription.
    * - PostPaid: pay-as-you-go.
-   * > This parameter is required when ResourceType is set to Dedicated.
+   * This parameter is required when ResourceType is set to Dedicated.
    * 
    * @example
    * PostPaid
@@ -149,8 +146,7 @@ export class CreateResourceRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The number of instances.
-   * > This parameter is required when ResourceType is set to Dedicated.
+   * The number of instances. This parameter is required when ResourceType is set to Dedicated.
    * 
    * @example
    * 5
@@ -158,8 +154,7 @@ export class CreateResourceRequest extends $dara.Model {
   ecsInstanceCount?: number;
   /**
    * @remarks
-   * The ECS instance type.
-   * > This parameter is required when ResourceType is set to Dedicated.
+   * The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.
    * 
    * @example
    * ecs.c6.8xlarge
@@ -167,7 +162,7 @@ export class CreateResourceRequest extends $dara.Model {
   ecsInstanceType?: string;
   /**
    * @remarks
-   * The user-defined labels.
+   * The custom labels.
    * 
    * @example
    * {"key":"value"}
@@ -184,9 +179,10 @@ export class CreateResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the resource group. Valid values:
+   * 
    * - Dedicated: dedicated resource group.
    * - SelfManaged: self-managed resource group.
-   * > To use a self-managed resource group, you must apply to be added to the whitelist.
+   * To use a self-managed resource group, you must apply to be added to the whitelist.
    * 
    * @example
    * Dedicated
@@ -197,6 +193,14 @@ export class CreateResourceRequest extends $dara.Model {
    * The configuration options for the self-managed resource group.
    */
   selfManagedResourceOptions?: CreateResourceRequestSelfManagedResourceOptions;
+  /**
+   * @remarks
+   * The performance level (PL) of the system cloud disk for the instance.
+   * 
+   * @example
+   * PL1
+   */
+  systemDiskPerformanceLevel?: string;
   /**
    * @remarks
    * The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
@@ -215,7 +219,7 @@ export class CreateResourceRequest extends $dara.Model {
   usageMode?: string;
   /**
    * @remarks
-   * The zone to which the instance belongs.
+   * The zone where the instance resides.
    * 
    * @example
    * cn-shanghai-f
@@ -231,6 +235,7 @@ export class CreateResourceRequest extends $dara.Model {
       resourceName: 'ResourceName',
       resourceType: 'ResourceType',
       selfManagedResourceOptions: 'SelfManagedResourceOptions',
+      systemDiskPerformanceLevel: 'SystemDiskPerformanceLevel',
       systemDiskSize: 'SystemDiskSize',
       usageMode: 'UsageMode',
       zone: 'Zone',
@@ -247,6 +252,7 @@ export class CreateResourceRequest extends $dara.Model {
       resourceName: 'string',
       resourceType: 'string',
       selfManagedResourceOptions: CreateResourceRequestSelfManagedResourceOptions,
+      systemDiskPerformanceLevel: 'string',
       systemDiskSize: 'number',
       usageMode: 'string',
       zone: 'string',

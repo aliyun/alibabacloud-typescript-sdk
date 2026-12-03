@@ -6,7 +6,7 @@ export class CreateFaultInjectionRequest extends $dara.Model {
   /**
    * @remarks
    * Detailed parameters for each fault type:
-   * 1. CpuFullloadTask (CPU full-load fault)
+   * 1. CpuFullloadTask (CPU full load)
    * `
    * {
    *   "FaultType": "CpuFullloadTask",
@@ -16,7 +16,7 @@ export class CreateFaultInjectionRequest extends $dara.Model {
    *   }
    * }
    * `
-   * 2. MemLoadTask (Memory load fault)
+   * 2. MemLoadTask (Memory load)
    * `
    * {
    *   "FaultType": "MemLoadTask",
@@ -93,7 +93,8 @@ export class CreateFaultInjectionRequest extends $dara.Model {
   faultArgs?: any;
   /**
    * @remarks
-   * The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.
+   * The fault type.
+   * Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.
    * 
    * @example
    * CpuFullloadTask

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteServiceInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the container in which to restart the process. This parameter is valid only when \\`SoftRestart\\` is set to \\`true\\`.
+   * The name of the container in which to restart the process. This parameter is valid only when \`SoftRestart\` is set to \`true\`.
    * 
    * @example
    * worker0

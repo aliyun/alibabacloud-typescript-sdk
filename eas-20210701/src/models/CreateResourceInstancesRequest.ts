@@ -27,7 +27,7 @@ export class CreateResourceInstancesRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The number of instances to create. Valid values: 1 to 100.
+   * The number of new instances to create. Valid values: 1 to 100.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,15 @@ export class CreateResourceInstancesRequest extends $dara.Model {
   labels?: { [key: string]: string };
   /**
    * @remarks
-   * The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
+   * The performance level (PL) of the system disk.
+   * 
+   * @example
+   * PL1
+   */
+  systemDiskPerformanceLevel?: string;
+  /**
+   * @remarks
+   * The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
    * 
    * @example
    * 200
@@ -86,6 +94,7 @@ export class CreateResourceInstancesRequest extends $dara.Model {
       ecsInstanceCount: 'EcsInstanceCount',
       ecsInstanceType: 'EcsInstanceType',
       labels: 'Labels',
+      systemDiskPerformanceLevel: 'SystemDiskPerformanceLevel',
       systemDiskSize: 'SystemDiskSize',
       userData: 'UserData',
       zone: 'Zone',
@@ -99,6 +108,7 @@ export class CreateResourceInstancesRequest extends $dara.Model {
       ecsInstanceCount: 'number',
       ecsInstanceType: 'string',
       labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      systemDiskPerformanceLevel: 'string',
       systemDiskSize: 'number',
       userData: 'string',
       zone: 'string',

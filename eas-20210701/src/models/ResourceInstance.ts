@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResourceInstanceLabels extends $dara.Model {
   /**
    * @remarks
-   * The label key.
+   * The key of the instance label.
    * 
    * @example
    * key
@@ -13,7 +13,7 @@ export class ResourceInstanceLabels extends $dara.Model {
   labelKey?: string;
   /**
    * @remarks
-   * The label value.
+   * The value of the instance label.
    * 
    * @example
    * value
@@ -61,7 +61,7 @@ export class ResourceInstance extends $dara.Model {
   autoRenewal?: boolean;
   /**
    * @remarks
-   * The billing method for the instance.
+   * The billing method of the instance.
    * 
    * @example
    * PrePaid
@@ -69,7 +69,7 @@ export class ResourceInstance extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The time when the instance was created.
+   * The creation time of the instance.
    * 
    * @example
    * 2020-07-05T22:51:32Z
@@ -77,7 +77,7 @@ export class ResourceInstance extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the instance expires.
+   * The expiration time of the instance.
    * 
    * @example
    * 2020-08-05T22:51:32Z
@@ -101,7 +101,7 @@ export class ResourceInstance extends $dara.Model {
   instanceGpuCount?: number;
   /**
    * @remarks
-   * The VRAM size of the instance.
+   * The GPU memory size of the instance.
    * 
    * @example
    * 0G
@@ -117,7 +117,7 @@ export class ResourceInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The IP address of the instance.
+   * The instance IP address.
    * 
    * @example
    * 11.227.XX.XX
@@ -141,7 +141,7 @@ export class ResourceInstance extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The lifecycle phase of the instance.
+   * The instance phase status.
    * 
    * @example
    * succeeded
@@ -149,7 +149,7 @@ export class ResourceInstance extends $dara.Model {
   instancePhase?: string;
   /**
    * @remarks
-   * The status of the instance.
+   * The instance status.
    * 
    * @example
    * Ready
@@ -157,7 +157,15 @@ export class ResourceInstance extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * The system disk size of the instance.
+   * The performance level (PL) of the system cloud disk for the instance.
+   * 
+   * @example
+   * PL1
+   */
+  instanceSystemDiskPerformanceLevel?: string;
+  /**
+   * @remarks
+   * The system cloud disk size of the instance.
    * 
    * @example
    * 200
@@ -165,10 +173,10 @@ export class ResourceInstance extends $dara.Model {
   instanceSystemDiskSize?: number;
   /**
    * @remarks
-   * The IP address of the instance in a dedicated network.
+   * The tenant network IP address of the instance.
    * 
    * @example
-   * 192.168.xx.xx
+   * 192.168.XX.XX
    */
   instanceTenantIp?: string;
   /**
@@ -181,7 +189,7 @@ export class ResourceInstance extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The number of CPUs in use.
+   * The number of CPUs used by the instance.
    * 
    * @example
    * 2.4
@@ -189,7 +197,7 @@ export class ResourceInstance extends $dara.Model {
   instanceUsedCpu?: number;
   /**
    * @remarks
-   * The number of GPUs in use.
+   * The number of GPUs used by the instance.
    * 
    * @example
    * 0
@@ -197,7 +205,7 @@ export class ResourceInstance extends $dara.Model {
   instanceUsedGpu?: number;
   /**
    * @remarks
-   * The amount of VRAM in use.
+   * The size of GPU memory used by the instance.
    * 
    * @example
    * 470M
@@ -205,7 +213,7 @@ export class ResourceInstance extends $dara.Model {
   instanceUsedGpuMemory?: string;
   /**
    * @remarks
-   * The amount of memory in use.
+   * The size of memory used by the instance.
    * 
    * @example
    * 1000M
@@ -213,12 +221,12 @@ export class ResourceInstance extends $dara.Model {
   instanceUsedMemory?: string;
   /**
    * @remarks
-   * The labels of the instance.
+   * The instance labels.
    */
   labels?: ResourceInstanceLabels[];
   /**
    * @remarks
-   * The operator who performed the last cordon.
+   * The operator who last cordoned the instance.
    * 
    * @example
    * 24340xxxxxxxx
@@ -226,7 +234,7 @@ export class ResourceInstance extends $dara.Model {
   lastCordonOperator?: string;
   /**
    * @remarks
-   * The reason for the last cordon.
+   * The reason why the instance was last cordoned.
    * 
    * @example
    * operating
@@ -234,7 +242,7 @@ export class ResourceInstance extends $dara.Model {
   lastCordonReason?: string;
   /**
    * @remarks
-   * The region of the instance.
+   * The region to which the instance belongs.
    * 
    * @example
    * cn-hangzhou
@@ -250,7 +258,7 @@ export class ResourceInstance extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The zone of the instance.
+   * The zone to which the instance belongs.
    * 
    * @example
    * cn-hangzhou-b
@@ -272,6 +280,7 @@ export class ResourceInstance extends $dara.Model {
       instanceName: 'InstanceName',
       instancePhase: 'InstancePhase',
       instanceStatus: 'InstanceStatus',
+      instanceSystemDiskPerformanceLevel: 'InstanceSystemDiskPerformanceLevel',
       instanceSystemDiskSize: 'InstanceSystemDiskSize',
       instanceTenantIp: 'InstanceTenantIp',
       instanceType: 'InstanceType',
@@ -304,6 +313,7 @@ export class ResourceInstance extends $dara.Model {
       instanceName: 'string',
       instancePhase: 'string',
       instanceStatus: 'string',
+      instanceSystemDiskPerformanceLevel: 'string',
       instanceSystemDiskSize: 'number',
       instanceTenantIp: 'string',
       instanceType: 'string',

@@ -130,7 +130,7 @@ export class DescribeServiceRolloutResponseBodyRolloutStrategyBatch extends $dar
 export class DescribeServiceRolloutResponseBodyRolloutStrategyPartition extends $dara.Model {
   /**
    * @remarks
-   * The partition value. Indicates the number or percentage of old replicas to retain. For example, \\"50%\\" indicates that 50% of the old replicas are retained.
+   * The partition value. Indicates the number or percentage of old replicas to retain. For example, \"50%\" indicates that 50% of the old replicas are retained.
    * 
    * @example
    * 50%
