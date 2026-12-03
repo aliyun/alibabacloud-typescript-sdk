@@ -1,0 +1,74 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class DeleteCustomRoleResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
+   * 
+   * @example
+   * ""
+   */
+  errorCode?: string;
+  /**
+   * @remarks
+   * The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
+   * 
+   * @example
+   * ""
+   */
+  errorMessage?: string;
+  /**
+   * @remarks
+   * The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
+   * 
+   * @example
+   * 200
+   */
+  httpCode?: number;
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * CBC799F0-AS7S-1D30-8A4F-882ED4DD****
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
+   * @example
+   * true
+   */
+  success?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      errorCode: 'errorCode',
+      errorMessage: 'errorMessage',
+      httpCode: 'httpCode',
+      requestId: 'requestId',
+      success: 'success',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      errorCode: 'string',
+      errorMessage: 'string',
+      httpCode: 'number',
+      requestId: 'string',
+      success: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

@@ -6,12 +6,12 @@ import { GetPreSignedUrlForObjectResult } from "./GetPreSignedUrlForObjectResult
 export class GetPreSignedUrlForPutObjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The file upload URL.
+   * The information about the file upload URL.
    */
   data?: GetPreSignedUrlForObjectResult;
   /**
    * @remarks
-   * The business error code. This parameter is not empty when success is false, and is empty when success is true.
+   * The error code. This parameter is not empty if success is false, and is empty if success is true.
    * 
    * @example
    * 990301
@@ -19,7 +19,7 @@ export class GetPreSignedUrlForPutObjectResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The business error message. This parameter is not empty when success is false, and is empty when success is true.
+   * The error message. This parameter is not empty if success is false, and is empty if success is true.
    * 
    * @example
    * The file does not exist
@@ -27,7 +27,7 @@ export class GetPreSignedUrlForPutObjectResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The business status code, which is always 200. The success parameter indicates whether the request is successful.
+   * The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
    * 
    * @example
    * 200

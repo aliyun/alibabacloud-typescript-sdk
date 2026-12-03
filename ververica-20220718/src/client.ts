@@ -286,6 +286,80 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+   * 
+   * @remarks
+   * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - CreateCustomRoleRequest
+   * @param headers - CreateCustomRoleHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCustomRoleResponse
+   */
+  async createCustomRoleWithOptions(namespace: string, request: $_model.CreateCustomRoleRequest, headers: $_model.CreateCustomRoleHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCustomRoleResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.deniedPolicyIds)) {
+      body["deniedPolicyIds"] = request.deniedPolicyIds;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.policyIds)) {
+      body["policyIds"] = request.policyIds;
+    }
+
+    if (!$dara.isNull(request.roleName)) {
+      body["roleName"] = request.roleName;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCustomRole",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/namespaces/${$dara.URL.percentEncode(namespace)}/rbac/custom-role/full`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCustomRoleResponse>(await this.callApi(params, req, runtime), new $_model.CreateCustomRoleResponse({}));
+  }
+
+  /**
+   * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+   * 
+   * @remarks
+   * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - CreateCustomRoleRequest
+   * @returns CreateCustomRoleResponse
+   */
+  async createCustomRole(namespace: string, request: $_model.CreateCustomRoleRequest): Promise<$_model.CreateCustomRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.CreateCustomRoleHeaders({ });
+    return await this.createCustomRoleWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
    * Creates a deployed job.
    * 
    * @remarks
@@ -1029,6 +1103,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified custom role.
+   * 
+   * @remarks
+   * Deletes a specified custom role.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - DeleteCustomRoleRequest
+   * @param headers - DeleteCustomRoleHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteCustomRoleResponse
+   */
+  async deleteCustomRoleWithOptions(namespace: string, roleId: string, request: $_model.DeleteCustomRoleRequest, headers: $_model.DeleteCustomRoleHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteCustomRoleResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteCustomRole",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/namespaces/${$dara.URL.percentEncode(namespace)}/rbac/custom-role/${$dara.URL.percentEncode(roleId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteCustomRoleResponse>(await this.callApi(params, req, runtime), new $_model.DeleteCustomRoleResponse({}));
+  }
+
+  /**
+   * Deletes a specified custom role.
+   * 
+   * @remarks
+   * Deletes a specified custom role.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - DeleteCustomRoleRequest
+   * @returns DeleteCustomRoleResponse
+   */
+  async deleteCustomRole(namespace: string, roleId: string, request: $_model.DeleteCustomRoleRequest): Promise<$_model.DeleteCustomRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.DeleteCustomRoleHeaders({ });
+    return await this.deleteCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
+  }
+
+  /**
    * Deletes a deployed job by job ID.
    * 
    * @remarks
@@ -1348,6 +1478,62 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.DeleteJobHeaders({ });
     return await this.deleteJobWithOptions(namespace, jobId, headers, runtime);
+  }
+
+  /**
+   * Deletes the most recently started job instance of a deployment.
+   * 
+   * @remarks
+   * You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+   * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+   * 
+   * @param request - DeleteLatestJobRequest
+   * @param headers - DeleteLatestJobHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteLatestJobResponse
+   */
+  async deleteLatestJobWithOptions(namespace: string, deploymentId: string, request: $_model.DeleteLatestJobRequest, headers: $_model.DeleteLatestJobHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteLatestJobResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteLatestJob",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/deployments/${$dara.URL.percentEncode(deploymentId)}/latest-job`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteLatestJobResponse>(await this.callApi(params, req, runtime), new $_model.DeleteLatestJobResponse({}));
+  }
+
+  /**
+   * Deletes the most recently started job instance of a deployment.
+   * 
+   * @remarks
+   * You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+   * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+   * 
+   * @param request - DeleteLatestJobRequest
+   * @returns DeleteLatestJobResponse
+   */
+  async deleteLatestJob(namespace: string, deploymentId: string, request: $_model.DeleteLatestJobRequest): Promise<$_model.DeleteLatestJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.DeleteLatestJobHeaders({ });
+    return await this.deleteLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
   }
 
   /**
@@ -1832,6 +2018,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a specified custom role, including the effective permission view.
+   * 
+   * @remarks
+   * Queries the details of a specified custom role, including the effective permission view.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - DescribeCustomRoleRequest
+   * @param headers - DescribeCustomRoleHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeCustomRoleResponse
+   */
+  async describeCustomRoleWithOptions(namespace: string, roleId: string, request: $_model.DescribeCustomRoleRequest, headers: $_model.DescribeCustomRoleHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeCustomRoleResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeCustomRole",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/namespaces/${$dara.URL.percentEncode(namespace)}/rbac/custom-role/${$dara.URL.percentEncode(roleId)}/full`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeCustomRoleResponse>(await this.callApi(params, req, runtime), new $_model.DescribeCustomRoleResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified custom role, including the effective permission view.
+   * 
+   * @remarks
+   * Queries the details of a specified custom role, including the effective permission view.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - DescribeCustomRoleRequest
+   * @returns DescribeCustomRoleResponse
+   */
+  async describeCustomRole(namespace: string, roleId: string, request: $_model.DescribeCustomRoleRequest): Promise<$_model.DescribeCustomRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.DescribeCustomRoleHeaders({ });
+    return await this.describeCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
+  }
+
+  /**
    * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
    * 
    * @remarks
@@ -1886,6 +2128,62 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.ExecuteSqlStatementHeaders({ });
     return await this.executeSqlStatementWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+   * 
+   * @remarks
+   * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - FetchGitRequest
+   * @param headers - FetchGitHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns FetchGitResponse
+   */
+  async fetchGitWithOptions(namespace: string, request: $_model.FetchGitRequest, headers: $_model.FetchGitHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.FetchGitResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "FetchGit",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/fetch`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.FetchGitResponse>(await this.callApi(params, req, runtime), new $_model.FetchGitResponse({}));
+  }
+
+  /**
+   * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+   * 
+   * @remarks
+   * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - FetchGitRequest
+   * @returns FetchGitResponse
+   */
+  async fetchGit(namespace: string, request: $_model.FetchGitRequest): Promise<$_model.FetchGitResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.FetchGitHeaders({ });
+    return await this.fetchGitWithOptions(namespace, request, headers, runtime);
   }
 
   /**
@@ -2135,6 +2433,66 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.GenerateResourcePlanWithFlinkConfAsyncHeaders({ });
     return await this.generateResourcePlanWithFlinkConfAsyncWithOptions(namespace, deploymentId, request, headers, runtime);
+  }
+
+  /**
+   * 查询 AI Function 执行结果
+   * 
+   * @remarks
+   * 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+   * 
+   * @param request - GetAiFunctionResultRequest
+   * @param headers - GetAiFunctionResultHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAiFunctionResultResponse
+   */
+  async getAiFunctionResultWithOptions(namespace: string, functionName: string, requestId: string, request: $_model.GetAiFunctionResultRequest, headers: $_model.GetAiFunctionResultHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetAiFunctionResultResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dt)) {
+      query["dt"] = request.dt;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAiFunctionResult",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/aifunction/${$dara.URL.percentEncode(functionName)}/results/${$dara.URL.percentEncode(requestId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAiFunctionResultResponse>(await this.callApi(params, req, runtime), new $_model.GetAiFunctionResultResponse({}));
+  }
+
+  /**
+   * 查询 AI Function 执行结果
+   * 
+   * @remarks
+   * 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+   * 
+   * @param request - GetAiFunctionResultRequest
+   * @returns GetAiFunctionResultResponse
+   */
+  async getAiFunctionResult(namespace: string, functionName: string, requestId: string, request: $_model.GetAiFunctionResultRequest): Promise<$_model.GetAiFunctionResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetAiFunctionResultHeaders({ });
+    return await this.getAiFunctionResultWithOptions(namespace, functionName, requestId, request, headers, runtime);
   }
 
   /**
@@ -2996,6 +3354,118 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+   * 
+   * @remarks
+   * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetGitStatusAsyncRequest
+   * @param headers - GetGitStatusAsyncHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGitStatusAsyncResponse
+   */
+  async getGitStatusAsyncWithOptions(namespace: string, request: $_model.GetGitStatusAsyncRequest, headers: $_model.GetGitStatusAsyncHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetGitStatusAsyncResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGitStatusAsync",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-status`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGitStatusAsyncResponse>(await this.callApi(params, req, runtime), new $_model.GetGitStatusAsyncResponse({}));
+  }
+
+  /**
+   * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+   * 
+   * @remarks
+   * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+   * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetGitStatusAsyncRequest
+   * @returns GetGitStatusAsyncResponse
+   */
+  async getGitStatusAsync(namespace: string, request: $_model.GetGitStatusAsyncRequest): Promise<$_model.GetGitStatusAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetGitStatusAsyncHeaders({ });
+    return await this.getGitStatusAsyncWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+   * 
+   * @remarks
+   * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetGitStatusResultRequest
+   * @param headers - GetGitStatusResultHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGitStatusResultResponse
+   */
+  async getGitStatusResultWithOptions(namespace: string, ticketId: string, request: $_model.GetGitStatusResultRequest, headers: $_model.GetGitStatusResultHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetGitStatusResultResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGitStatusResult",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-status/tickets/${$dara.URL.percentEncode(ticketId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGitStatusResultResponse>(await this.callApi(params, req, runtime), new $_model.GetGitStatusResultResponse({}));
+  }
+
+  /**
+   * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+   * 
+   * @remarks
+   * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetGitStatusResultRequest
+   * @returns GetGitStatusResultResponse
+   */
+  async getGitStatusResult(namespace: string, ticketId: string, request: $_model.GetGitStatusResultRequest): Promise<$_model.GetGitStatusResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetGitStatusResultHeaders({ });
+    return await this.getGitStatusResultWithOptions(namespace, ticketId, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the result of a dynamic update for a job.
    * 
    * @remarks
@@ -3149,6 +3619,64 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.GetJobDiagnosisHeaders({ });
     return await this.getJobDiagnosisWithOptions(namespace, deploymentId, jobId, headers, runtime);
+  }
+
+  /**
+   * Queries the details of the most recently started job instance for a deployment.
+   * 
+   * @remarks
+   * Retrieves the details of the most recently started job instance for a deployment.
+   * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+   * 
+   * @param request - GetLatestJobRequest
+   * @param headers - GetLatestJobHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLatestJobResponse
+   */
+  async getLatestJobWithOptions(namespace: string, deploymentId: string, request: $_model.GetLatestJobRequest, headers: $_model.GetLatestJobHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetLatestJobResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLatestJob",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/deployments/${$dara.URL.percentEncode(deploymentId)}/latest-job`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLatestJobResponse>(await this.callApi(params, req, runtime), new $_model.GetLatestJobResponse({}));
+  }
+
+  /**
+   * Queries the details of the most recently started job instance for a deployment.
+   * 
+   * @remarks
+   * Retrieves the details of the most recently started job instance for a deployment.
+   * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+   * 
+   * @param request - GetLatestJobRequest
+   * @returns GetLatestJobResponse
+   */
+  async getLatestJob(namespace: string, deploymentId: string, request: $_model.GetLatestJobRequest): Promise<$_model.GetLatestJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetLatestJobHeaders({ });
+    return await this.getLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
   }
 
   /**
@@ -3439,7 +3967,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+   * Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+   * 
+   * @remarks
+   * After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+   * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+   * ```java
+   * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+   * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+   *     "<namespace>",
+   *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+   *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+   *     new RuntimeOptions());
+   * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+   * String jarUrl = response.getBody().getData().getJarUrl();
+   * // Step 2: Directly upload the local file to the pre-signed URL.
+   * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+   *     HttpPut putRequest = new HttpPut(preSignedUrl);
+   *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+   *     httpClient.execute(putRequest);
+   * }
+   * // After the upload is complete, use the jarUrl to reference the file.
+   * ```
    * 
    * @param request - GetPreSignedUrlForPutObjectRequest
    * @param headers - GetPreSignedUrlForPutObjectHeaders
@@ -3481,7 +4030,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+   * Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+   * 
+   * @remarks
+   * After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+   * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+   * ```java
+   * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+   * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+   *     "<namespace>",
+   *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+   *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+   *     new RuntimeOptions());
+   * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+   * String jarUrl = response.getBody().getData().getJarUrl();
+   * // Step 2: Directly upload the local file to the pre-signed URL.
+   * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+   *     HttpPut putRequest = new HttpPut(preSignedUrl);
+   *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+   *     httpClient.execute(putRequest);
+   * }
+   * // After the upload is complete, use the jarUrl to reference the file.
+   * ```
    * 
    * @param request - GetPreSignedUrlForPutObjectRequest
    * @returns GetPreSignedUrlForPutObjectResponse
@@ -3490,6 +4060,174 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.GetPreSignedUrlForPutObjectHeaders({ });
     return await this.getPreSignedUrlForPutObjectWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+   * 
+   * @remarks
+   * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+   * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetPullGitResultRequest
+   * @param headers - GetPullGitResultHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPullGitResultResponse
+   */
+  async getPullGitResultWithOptions(namespace: string, ticketId: string, request: $_model.GetPullGitResultRequest, headers: $_model.GetPullGitResultHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetPullGitResultResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPullGitResult",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-pull/tickets/${$dara.URL.percentEncode(ticketId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPullGitResultResponse>(await this.callApi(params, req, runtime), new $_model.GetPullGitResultResponse({}));
+  }
+
+  /**
+   * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+   * 
+   * @remarks
+   * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+   * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetPullGitResultRequest
+   * @returns GetPullGitResultResponse
+   */
+  async getPullGitResult(namespace: string, ticketId: string, request: $_model.GetPullGitResultRequest): Promise<$_model.GetPullGitResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetPullGitResultHeaders({ });
+    return await this.getPullGitResultWithOptions(namespace, ticketId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+   * 
+   * @remarks
+   * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - GetPushGitResultRequest
+   * @param headers - GetPushGitResultHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPushGitResultResponse
+   */
+  async getPushGitResultWithOptions(namespace: string, ticketId: string, request: $_model.GetPushGitResultRequest, headers: $_model.GetPushGitResultHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetPushGitResultResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPushGitResult",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-push/tickets/${$dara.URL.percentEncode(ticketId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPushGitResultResponse>(await this.callApi(params, req, runtime), new $_model.GetPushGitResultResponse({}));
+  }
+
+  /**
+   * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+   * 
+   * @remarks
+   * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - GetPushGitResultRequest
+   * @returns GetPushGitResultResponse
+   */
+  async getPushGitResult(namespace: string, ticketId: string, request: $_model.GetPushGitResultRequest): Promise<$_model.GetPushGitResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetPushGitResultHeaders({ });
+    return await this.getPushGitResultWithOptions(namespace, ticketId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+   * 
+   * @remarks
+   * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+   * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetResolveGitConflictResultRequest
+   * @param headers - GetResolveGitConflictResultHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetResolveGitConflictResultResponse
+   */
+  async getResolveGitConflictResultWithOptions(namespace: string, ticketId: string, request: $_model.GetResolveGitConflictResultRequest, headers: $_model.GetResolveGitConflictResultHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.GetResolveGitConflictResultResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetResolveGitConflictResult",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-resolve-conflict/tickets/${$dara.URL.percentEncode(ticketId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetResolveGitConflictResultResponse>(await this.callApi(params, req, runtime), new $_model.GetResolveGitConflictResultResponse({}));
+  }
+
+  /**
+   * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+   * 
+   * @remarks
+   * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+   * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - GetResolveGitConflictResultRequest
+   * @returns GetResolveGitConflictResultResponse
+   */
+  async getResolveGitConflictResult(namespace: string, ticketId: string, request: $_model.GetResolveGitConflictResultRequest): Promise<$_model.GetResolveGitConflictResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.GetResolveGitConflictResultHeaders({ });
+    return await this.getResolveGitConflictResultWithOptions(namespace, ticketId, request, headers, runtime);
   }
 
   /**
@@ -3873,6 +4611,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 提交 AI Function 执行请求
+   * 
+   * @remarks
+   * 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+   * 
+   * @param request - InvokeAiFunctionAsyncRequest
+   * @param headers - InvokeAiFunctionAsyncHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InvokeAiFunctionAsyncResponse
+   */
+  async invokeAiFunctionAsyncWithOptions(namespace: string, functionName: string, request: $_model.InvokeAiFunctionAsyncRequest, headers: $_model.InvokeAiFunctionAsyncHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.InvokeAiFunctionAsyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.functionVersion)) {
+      body["functionVersion"] = request.functionVersion;
+    }
+
+    if (!$dara.isNull(request.inputs)) {
+      body["inputs"] = request.inputs;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InvokeAiFunctionAsync",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/aifunction/${$dara.URL.percentEncode(functionName)}/async-invoke`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InvokeAiFunctionAsyncResponse>(await this.callApi(params, req, runtime), new $_model.InvokeAiFunctionAsyncResponse({}));
+  }
+
+  /**
+   * 提交 AI Function 执行请求
+   * 
+   * @remarks
+   * 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+   * 
+   * @param request - InvokeAiFunctionAsyncRequest
+   * @returns InvokeAiFunctionAsyncResponse
+   */
+  async invokeAiFunctionAsync(namespace: string, functionName: string, request: $_model.InvokeAiFunctionAsyncRequest): Promise<$_model.InvokeAiFunctionAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.InvokeAiFunctionAsyncHeaders({ });
+    return await this.invokeAiFunctionAsyncWithOptions(namespace, functionName, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the Autopilot tuning history records.
    * 
    * @param request - ListAutopilotTuningHistoriesRequest
@@ -3992,6 +4794,62 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.ListCustomConnectorsHeaders({ });
     return await this.listCustomConnectorsWithOptions(namespace, headers, runtime);
+  }
+
+  /**
+   * Retrieves a list of custom roles in the specified project, excluding permission information.
+   * 
+   * @remarks
+   * Retrieves a list of custom roles in the specified project, excluding permission information.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - ListCustomRolesRequest
+   * @param headers - ListCustomRolesHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCustomRolesResponse
+   */
+  async listCustomRolesWithOptions(namespace: string, request: $_model.ListCustomRolesRequest, headers: $_model.ListCustomRolesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ListCustomRolesResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCustomRoles",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/namespaces/${$dara.URL.percentEncode(namespace)}/rbac/custom-role`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCustomRolesResponse>(await this.callApi(params, req, runtime), new $_model.ListCustomRolesResponse({}));
+  }
+
+  /**
+   * Retrieves a list of custom roles in the specified project, excluding permission information.
+   * 
+   * @remarks
+   * Retrieves a list of custom roles in the specified project, excluding permission information.
+   * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - ListCustomRolesRequest
+   * @returns ListCustomRolesResponse
+   */
+  async listCustomRoles(namespace: string, request: $_model.ListCustomRolesRequest): Promise<$_model.ListCustomRolesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ListCustomRolesHeaders({ });
+    return await this.listCustomRolesWithOptions(namespace, request, headers, runtime);
   }
 
   /**
@@ -4568,6 +5426,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the list of all active access policy items in the current workspace.
+   * 
+   * @remarks
+   * Retrieves the list of all active access policy items in the current workspace.
+   * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - ListPoliciesRequest
+   * @param headers - ListPoliciesHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListPoliciesResponse
+   */
+  async listPoliciesWithOptions(request: $_model.ListPoliciesRequest, headers: $_model.ListPoliciesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ListPoliciesResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListPolicies",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/rbac/policies`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListPoliciesResponse>(await this.callApi(params, req, runtime), new $_model.ListPoliciesResponse({}));
+  }
+
+  /**
+   * Retrieves the list of all active access policy items in the current workspace.
+   * 
+   * @remarks
+   * Retrieves the list of all active access policy items in the current workspace.
+   * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - ListPoliciesRequest
+   * @returns ListPoliciesResponse
+   */
+  async listPolicies(request: $_model.ListPoliciesRequest): Promise<$_model.ListPoliciesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ListPoliciesHeaders({ });
+    return await this.listPoliciesWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves a list of job snapshots.
    * 
    * @remarks
@@ -4814,7 +5728,65 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+   * Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+   * 
+   * @param request - ListSqlFilesRequest
+   * @param headers - ListSqlFilesHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSqlFilesResponse
+   */
+  async listSqlFilesWithOptions(namespace: string, request: $_model.ListSqlFilesRequest, headers: $_model.ListSqlFilesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ListSqlFilesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.fuzzySqlFileName)) {
+      query["fuzzySqlFileName"] = request.fuzzySqlFileName;
+    }
+
+    if (!$dara.isNull(request.parentId)) {
+      query["parentId"] = request.parentId;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSqlFiles",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/sql-file`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSqlFilesResponse>(await this.callApi(params, req, runtime), new $_model.ListSqlFilesResponse({}));
+  }
+
+  /**
+   * Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+   * 
+   * @param request - ListSqlFilesRequest
+   * @returns ListSqlFilesResponse
+   */
+  async listSqlFiles(namespace: string, request: $_model.ListSqlFilesRequest): Promise<$_model.ListSqlFilesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ListSqlFilesHeaders({ });
+    return await this.listSqlFilesWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
    * 
    * @param request - ListUploadedArtifactsRequest
    * @param headers - ListUploadedArtifactsHeaders
@@ -4850,7 +5822,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+   * Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
    * 
    * @param request - ListUploadedArtifactsRequest
    * @returns ListUploadedArtifactsResponse
@@ -4925,6 +5897,124 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.ListVariablesHeaders({ });
     return await this.listVariablesWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+   * 
+   * @remarks
+   * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - PullGitAsyncRequest
+   * @param headers - PullGitAsyncHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PullGitAsyncResponse
+   */
+  async pullGitAsyncWithOptions(namespace: string, request: $_model.PullGitAsyncRequest, headers: $_model.PullGitAsyncHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.PullGitAsyncResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PullGitAsync",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-pull`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PullGitAsyncResponse>(await this.callApi(params, req, runtime), new $_model.PullGitAsyncResponse({}));
+  }
+
+  /**
+   * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+   * 
+   * @remarks
+   * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - PullGitAsyncRequest
+   * @returns PullGitAsyncResponse
+   */
+  async pullGitAsync(namespace: string, request: $_model.PullGitAsyncRequest): Promise<$_model.PullGitAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.PullGitAsyncHeaders({ });
+    return await this.pullGitAsyncWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+   * 
+   * @remarks
+   * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - PushGitAsyncRequest
+   * @param headers - PushGitAsyncHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PushGitAsyncResponse
+   */
+  async pushGitAsyncWithOptions(namespace: string, request: $_model.PushGitAsyncRequest, headers: $_model.PushGitAsyncHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.PushGitAsyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.commitMessage)) {
+      body["commitMessage"] = request.commitMessage;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PushGitAsync",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-push`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PushGitAsyncResponse>(await this.callApi(params, req, runtime), new $_model.PushGitAsyncResponse({}));
+  }
+
+  /**
+   * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+   * 
+   * @remarks
+   * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * 
+   * @param request - PushGitAsyncRequest
+   * @returns PushGitAsyncResponse
+   */
+  async pushGitAsync(namespace: string, request: $_model.PushGitAsyncRequest): Promise<$_model.PushGitAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.PushGitAsyncHeaders({ });
+    return await this.pushGitAsyncWithOptions(namespace, request, headers, runtime);
   }
 
   /**
@@ -5057,6 +6147,72 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.RegisterUdfFunctionHeaders({ });
     return await this.registerUdfFunctionWithOptions(namespace, request, headers, runtime);
+  }
+
+  /**
+   * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+   * 
+   * @remarks
+   * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - ResolveGitConflictAsyncRequest
+   * @param headers - ResolveGitConflictAsyncHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ResolveGitConflictAsyncResponse
+   */
+  async resolveGitConflictAsyncWithOptions(namespace: string, request: $_model.ResolveGitConflictAsyncRequest, headers: $_model.ResolveGitConflictAsyncHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ResolveGitConflictAsyncResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.conflicts)) {
+      body["conflicts"] = request.conflicts;
+    }
+
+    if (!$dara.isNull(request.latestCommitId)) {
+      body["latestCommitId"] = request.latestCommitId;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ResolveGitConflictAsync",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/git-operations/async-resolve-conflict`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ResolveGitConflictAsyncResponse>(await this.callApi(params, req, runtime), new $_model.ResolveGitConflictAsyncResponse({}));
+  }
+
+  /**
+   * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+   * 
+   * @remarks
+   * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+   * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - ResolveGitConflictAsyncRequest
+   * @returns ResolveGitConflictAsyncResponse
+   */
+  async resolveGitConflictAsync(namespace: string, request: $_model.ResolveGitConflictAsyncRequest): Promise<$_model.ResolveGitConflictAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ResolveGitConflictAsyncHeaders({ });
+    return await this.resolveGitConflictAsyncWithOptions(namespace, request, headers, runtime);
   }
 
   /**
@@ -5373,6 +6529,65 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Stops the most recently started job instance of a deployment.
+   * 
+   * @remarks
+   * Stops the most recently started job instance of a deployment.
+   * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+   * 
+   * @param request - StopLatestJobRequest
+   * @param headers - StopLatestJobHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StopLatestJobResponse
+   */
+  async stopLatestJobWithOptions(namespace: string, deploymentId: string, request: $_model.StopLatestJobRequest, headers: $_model.StopLatestJobHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.StopLatestJobResponse> {
+    request.validate();
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StopLatestJob",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/api/v2/namespaces/${$dara.URL.percentEncode(namespace)}/deployments/${$dara.URL.percentEncode(deploymentId)}/latest-job/stop`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StopLatestJobResponse>(await this.callApi(params, req, runtime), new $_model.StopLatestJobResponse({}));
+  }
+
+  /**
+   * Stops the most recently started job instance of a deployment.
+   * 
+   * @remarks
+   * Stops the most recently started job instance of a deployment.
+   * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+   * 
+   * @param request - StopLatestJobRequest
+   * @returns StopLatestJobResponse
+   */
+  async stopLatestJob(namespace: string, deploymentId: string, request: $_model.StopLatestJobRequest): Promise<$_model.StopLatestJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.StopLatestJobHeaders({ });
+    return await this.stopLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
+  }
+
+  /**
    * Stops a session cluster.
    * 
    * @remarks
@@ -5649,6 +6864,76 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.UpdateAutopilotPolicyHeaders({ });
     return await this.updateAutopilotPolicyWithOptions(namespace, deploymentId, request, headers, runtime);
+  }
+
+  /**
+   * Updates the description of a specified custom role and its directly granted and denied permissions.
+   * 
+   * @remarks
+   * Updates the description of a specified custom role and its directly granted and denied permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - UpdateCustomRoleRequest
+   * @param headers - UpdateCustomRoleHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateCustomRoleResponse
+   */
+  async updateCustomRoleWithOptions(namespace: string, roleId: string, request: $_model.UpdateCustomRoleRequest, headers: $_model.UpdateCustomRoleHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCustomRoleResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.deniedPolicyIds)) {
+      body["deniedPolicyIds"] = request.deniedPolicyIds;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.policyIds)) {
+      body["policyIds"] = request.policyIds;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.workspace)) {
+      realHeaders["workspace"] = String(headers.workspace);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateCustomRole",
+      version: "2022-07-18",
+      protocol: "HTTPS",
+      pathname: `/gateway/v2/namespaces/${$dara.URL.percentEncode(namespace)}/rbac/custom-role/${$dara.URL.percentEncode(roleId)}/full`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateCustomRoleResponse>(await this.callApi(params, req, runtime), new $_model.UpdateCustomRoleResponse({}));
+  }
+
+  /**
+   * Updates the description of a specified custom role and its directly granted and denied permissions.
+   * 
+   * @remarks
+   * Updates the description of a specified custom role and its directly granted and denied permissions.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+   * 
+   * @param request - UpdateCustomRoleRequest
+   * @returns UpdateCustomRoleResponse
+   */
+  async updateCustomRole(namespace: string, roleId: string, request: $_model.UpdateCustomRoleRequest): Promise<$_model.UpdateCustomRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.UpdateCustomRoleHeaders({ });
+    return await this.updateCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
   }
 
   /**
