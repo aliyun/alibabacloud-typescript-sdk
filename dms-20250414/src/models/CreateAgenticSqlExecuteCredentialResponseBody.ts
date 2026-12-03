@@ -8,15 +8,15 @@ export class CreateAgenticSqlExecuteCredentialResponseBodyData extends $dara.Mod
    * The AccessKey of the credential.
    * 
    * @example
-   * ak_xxxxxxxx
+   * 0AHZ****
    */
   accessKey?: string;
   /**
    * @remarks
-   * The AccessSecret of the credential. This value is returned only once when the credential is created. Keep it secure.
+   * The AccessKey secret of the credential. This value is returned only once when the credential is created. Keep it secure.
    * 
    * @example
-   * xxxxxxxx
+   * 4nG8R****
    */
   accessSecret?: string;
   /**
@@ -126,7 +126,7 @@ export class CreateAgenticSqlExecuteCredentialResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 34E01EDD-6A16-4CF0-9541-C644D1BE01AA

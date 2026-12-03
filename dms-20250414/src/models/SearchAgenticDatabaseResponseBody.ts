@@ -11,7 +11,7 @@ export class SearchAgenticDatabaseResponseBody extends $dara.Model {
   data?: AgenticDatabase[];
   /**
    * @remarks
-   * The error code. This parameter is returned when a request exception occurs.
+   * The error code. This parameter is returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -27,7 +27,7 @@ export class SearchAgenticDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The maximum number of entries returned per page in the current query.
+   * The maximum number of entries returned per page in this query.
    * 
    * @example
    * 20
@@ -51,10 +51,10 @@ export class SearchAgenticDatabaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

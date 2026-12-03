@@ -5,19 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class AgenticCatalog extends $dara.Model {
   /**
    * @remarks
-   * The business attributes of the catalog, returned as key-value pairs. The following keys may be included:
+   * The business property of the catalog, returned as key-value pairs. The following keys may be included:
    * 
-   * - **ALIAS**: the alias of the data source
-   * - **HOST**: the endpoint of the data source
-   * - **PORT**: the connection port of the data source
-   * - **ENV_TYPE**: the environment type of the data source
-   * - **VERSION**: the database version of the data source
-   * - **SYNC_ALIAS**: whether automatic synchronization of instance aliases is enabled
+   * - **ALIAS**: The alias of the data source.
+   * - **HOST**: The endpoint of the data source.
+   * - **PORT**: The connection port of the data source.
+   * - **ENV_TYPE**: The environment type of the data source.
+   * - **VERSION**: The database version of the data source.
+   * - **SYNC_ALIAS**: Specifies whether automatic synchronization of the instance alias is enabled.
+   * 
+   * @example
+   * {"ALIAS":"prod","SYNC_ALIAS":1}
    */
   catalogBizAttrs?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the catalog. Valid values:
+   * The catalog type. Valid values:
    * 
    * - **JDBC**: relational database catalog
    * - **DataLake**: data lake catalog
@@ -70,6 +73,9 @@ export class AgenticCatalog extends $dara.Model {
   /**
    * @remarks
    * The extended properties of the catalog, returned as key-value pairs.
+   * 
+   * @example
+   * {"env":"prod"}
    */
   properties?: { [key: string]: any };
   /**
@@ -82,12 +88,12 @@ export class AgenticCatalog extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status of the catalog. Valid values:
+   * The catalog state. Valid values:
    * 
    * - **0**: Normal. This value is set when the data source is created.
    * - **-1**: Deleted. This value is set when the data source is deleted.
    * 
-   * Disabling a data source does not change the status of the catalog.
+   * Disabling the data source does not change the catalog state.
    * 
    * @example
    * 0

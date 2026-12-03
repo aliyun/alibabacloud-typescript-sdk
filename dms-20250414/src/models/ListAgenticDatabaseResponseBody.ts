@@ -11,7 +11,7 @@ export class ListAgenticDatabaseResponseBody extends $dara.Model {
   data?: AgenticDatabase[];
   /**
    * @remarks
-   * The error code returned when a request exception occurs.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -27,7 +27,7 @@ export class ListAgenticDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The maximum number of entries returned per page in the current query.
+   * The maximum number of entries returned per page in this query.
    * 
    * @example
    * 20

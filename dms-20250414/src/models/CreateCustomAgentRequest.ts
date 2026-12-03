@@ -75,6 +75,21 @@ export class CreateCustomAgentRequestCallbackConfig extends $dara.Model {
 export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
   /**
    * @remarks
+   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+   * 
+   * The following are descriptions of some tendency values:
+   * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+   * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+   * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+   * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+   * 
+   * @example
+   * 1.0
+   */
+  clarificationTendency?: number;
+  /**
+   * @remarks
    * Specifies whether to prohibit appending data sources in the session.
    * 
    * @example
@@ -115,6 +130,7 @@ export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
   skipWebReportConfirm?: boolean;
   static names(): { [key: string]: string } {
     return {
+      clarificationTendency: 'ClarificationTendency',
       forbiddenAppendDataSource: 'ForbiddenAppendDataSource',
       skipAskHuman: 'SkipAskHuman',
       skipPlan: 'SkipPlan',
@@ -125,6 +141,7 @@ export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      clarificationTendency: 'number',
       forbiddenAppendDataSource: 'boolean',
       skipAskHuman: 'boolean',
       skipPlan: 'boolean',

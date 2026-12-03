@@ -6,12 +6,12 @@ import { AgenticDatabase } from "./AgenticDatabase";
 export class GetAgenticDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The database details.
+   * The details of the database.
    */
   data?: AgenticDatabase;
   /**
    * @remarks
-   * The error code returned when an exception occurs during the request.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -19,7 +19,7 @@ export class GetAgenticDatabaseResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the API call fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -27,7 +27,7 @@ export class GetAgenticDatabaseResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 67E910F2-4B62-5B0C-ACA3-7547695C****
@@ -35,9 +35,9 @@ export class GetAgenticDatabaseResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
+   * - **true**: The request is successful.
    * - **false**: The request failed.
    * 
    * @example
