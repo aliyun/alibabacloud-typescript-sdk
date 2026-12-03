@@ -16,12 +16,12 @@ export class SumBillsResponseBodyDataItemBills extends $dara.Model {
    * The currency.
    * 
    * @example
-   * CNY
+   * RMB
    */
   currency?: string;
   /**
    * @remarks
-   * The item name. When the request\\"s `statsType` is `PROJECT`, this is the instance name. When `statsType` is `FEE_ITEM`, this is the billable item type (for example, `DRStorage`, `ComputationSql`, or `Storage`).
+   * The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.
    * 
    * @example
    * projectName
@@ -29,7 +29,7 @@ export class SumBillsResponseBodyDataItemBills extends $dara.Model {
   itemName?: string;
   /**
    * @remarks
-   * The percentage of the total cost that this item represents. The value does not include a percent sign (%).
+   * The percentage of the cost relative to the total cost. The value does not include the percent sign.
    * 
    * @example
    * 56.12
@@ -65,20 +65,20 @@ export class SumBillsResponseBodyDataItemBills extends $dara.Model {
 export class SumBillsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The currency used for all cost values.
+   * The currency. This is a fixed value.
    * 
    * @example
-   * CNY
+   * RMB
    */
   currency?: string;
   /**
    * @remarks
-   * A list of billable items.
+   * The list of billable items.
    */
   itemBills?: SumBillsResponseBodyDataItemBills[];
   /**
    * @remarks
-   * The total cost of all returned billable items.
+   * The total cost of the billable items.
    * 
    * @example
    * 123.56
@@ -115,7 +115,7 @@ export class SumBillsResponseBodyData extends $dara.Model {
 export class SumBillsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    */
   data?: SumBillsResponseBodyData;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateProjectModelTierResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    * 
    * @example
    * "data":{
@@ -16,9 +16,9 @@ export class UpdateProjectModelTierResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * - If the request fails, an error code is returned.
-   * 
-   * - If the request is successful, this parameter is empty.
+   * - The business error code returned when success is false.
+   *  
+   * - An empty value returned when success is true.
    * 
    * @example
    * OBJECT_NOT_EXIST
@@ -34,7 +34,7 @@ export class UpdateProjectModelTierResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.
+   * Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
    * 
    * @example
    * 200
@@ -42,7 +42,7 @@ export class UpdateProjectModelTierResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 73207140-0FD5-588A-B11A-3CE093924196

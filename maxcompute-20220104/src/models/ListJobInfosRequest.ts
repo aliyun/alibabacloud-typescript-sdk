@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListJobInfosRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to sort the results in ascending order.
+   * The sort order.
    * 
    * @example
    * true
@@ -33,12 +33,12 @@ export class ListJobInfosRequest extends $dara.Model {
   from?: number;
   /**
    * @remarks
-   * The job instance Id.
+   * The job instance IDs.
    */
   instanceIdList?: string[];
   /**
    * @remarks
-   * The list of job owners.
+   * The job owners.
    */
   jobOwnerList?: string[];
   /**
@@ -61,7 +61,7 @@ export class ListJobInfosRequest extends $dara.Model {
   quotaNickname?: string;
   /**
    * @remarks
-   * The intelligent diagnostics tags.
+   * The intelligent diagnosis tags.
    */
   sceneTagList?: string[];
   /**
@@ -122,7 +122,7 @@ export class ListJobInfosRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10

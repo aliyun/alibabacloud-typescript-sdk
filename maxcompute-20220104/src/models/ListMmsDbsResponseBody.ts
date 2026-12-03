@@ -29,7 +29,7 @@ export class ListMmsDbsResponseBodyDataObjectList extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
+   * The MaxCompute schema corresponding to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. The default value is the same as the source database name.
    * 
    * @example
    * default
@@ -308,7 +308,7 @@ export class ListMmsDbsResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10

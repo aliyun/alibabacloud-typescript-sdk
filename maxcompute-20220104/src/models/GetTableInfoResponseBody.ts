@@ -189,7 +189,7 @@ export class GetTableInfoResponseBodyDataPartitionColumns extends $dara.Model {
    * The partition name.
    * 
    * @example
-   * ds=\\"20190130\\"
+   * ds=\"20190130\"
    */
   name?: string;
   /**
@@ -230,7 +230,7 @@ export class GetTableInfoResponseBodyDataPartitionColumns extends $dara.Model {
 export class GetTableInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic refresh of the materialized view is enabled. This parameter is returned only when the type is materialized view.
+   * Specifies whether automatic refresh is enabled for the materialized view. This parameter is returned only for materialized views.
    * 
    * @example
    * false
@@ -238,7 +238,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   autoRefreshEnabled?: boolean;
   /**
    * @remarks
-   * The clustering properties. This parameter is returned only when the table type is clustered table.
+   * The clustering properties. This parameter is returned only for clustered tables.
    */
   clusterInfo?: GetTableInfoResponseBodyDataClusterInfo;
   /**
@@ -259,10 +259,10 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   createTableDDL?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format and in the UTC time zone.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-01-17T07:07:47Z
+   * 1782409156000
    */
   creationTime?: number;
   /**
@@ -283,7 +283,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   fileNum?: number;
   /**
    * @remarks
-   * Indicates whether the table is an external table. This parameter is returned only when the type is table.
+   * Indicates whether the object is an external table. This parameter is returned only for tables.
    * 
    * @example
    * false
@@ -291,7 +291,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   isExternalTable?: boolean;
   /**
    * @remarks
-   * Indicates whether the data in the materialized view is invalid due to changes in the source table data. This parameter is returned only when the type is materialized view.
+   * Indicates whether the data of the materialized view is invalid due to changes in the source table data. This parameter is returned only for materialized views.
    * 
    * @example
    * false
@@ -299,32 +299,32 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   isOutdated?: boolean;
   /**
    * @remarks
-   * The time when the data of the table or view was last accessed. This parameter is returned only when the table is a non-partitioned table.
-   * > This data has been gradually collected since July 2023. If the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
+   * The last data access time of the table or view. This parameter is returned only for non-partitioned tables.
+   * > This data has been collected gradually since July 2023. The last_access_time cannot be collected if the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct reads.
    * 
    * @example
-   * 2023-11-21T02:05:56Z
+   * 1782409157000
    */
   lastAccessTime?: number;
   /**
    * @remarks
-   * The time when the DDL statement of the table or view was last modified.
+   * The last DDL modification time of the table or view.
    * 
    * @example
-   * 2023-11-21T02:05:56Z
+   * 1782409157000
    */
   lastDDLTime?: number;
   /**
    * @remarks
-   * The time when the data of the table or view was last modified. The time is in ISO 8601 format and in the UTC time zone.
+   * The last data modification time of the table or view. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2023-11-21T02:05:56Z
+   * 1782409156000
    */
   lastModifiedTime?: number;
   /**
    * @remarks
-   * The lifecycle in days.
+   * The lifecycle, in days.
    * 
    * @example
    * -1
@@ -332,7 +332,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   lifecycle?: string;
   /**
    * @remarks
-   * The external table location. This parameter is returned only when the type is external table.
+   * The external table location. This parameter is returned only for external tables.
    * 
    * @example
    * oss://oss-cn-hangzhou-internal.aliyuncs.com/oss-mc-test/Demo1/
@@ -340,7 +340,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * Indicates whether the table is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
+   * Indicates whether the object is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
    * <props="intl">[materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
    * 
    * @example
@@ -362,7 +362,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   nativeColumns?: GetTableInfoResponseBodyDataNativeColumns[];
   /**
    * @remarks
-   * The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only when the type is external table.
+   * The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only for external tables.
    * 
    * @example
    * acs:ram::xxxxx:role/aliyunodpsdefaultrole
@@ -370,7 +370,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   odpsPropertiesRolearn?: string;
   /**
    * @remarks
-   * Indicates whether to ignore the header. This parameter is returned only when the type is external table.
+   * Specifies whether to ignore the header. This parameter is returned only for external tables.
    * 
    * @example
    * true
@@ -378,7 +378,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   odpsSqlTextOptionFlushHeader?: boolean;
   /**
    * @remarks
-   * The number of header lines to ignore. This parameter is returned only when the type is external table.
+   * The number of header lines to ignore. This parameter is returned only for external tables.
    * 
    * @example
    * 1
@@ -386,7 +386,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   odpsTextOptionHeaderLinesCount?: number;
   /**
    * @remarks
-   * The account information of the owner of the table or view.
+   * The owner account of the table or view.
    * 
    * @example
    * ALIYUN$odps****@aliyunid.com
@@ -415,7 +415,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * Indicates whether query rewrite through the materialized view is allowed. This parameter is returned only when the type is materialized view.
+   * Specifies whether query rewrite through the materialized view is allowed. This parameter is returned only for materialized views.
    * 
    * @example
    * false
@@ -431,7 +431,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   schema?: string;
   /**
    * @remarks
-   * The data size of the table. If the table is a non-partitioned table, the value is the data size of the table. If the table is a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in the partitioned table. Unit: bytes.
+   * The data size of the table. For a non-partitioned table, the value is the data size of the table. For a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in a partitioned table. Unit: bytes.
    * 
    * @example
    * 5372
@@ -439,7 +439,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The external table parser. This parameter is returned only when the type is external table.
+   * The external table parser. This parameter is returned only for external tables.
    * 
    * @example
    * com.aliyun.odps.CsvStorageHandler
@@ -456,7 +456,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   tableLabel?: string;
   /**
    * @remarks
-   * The name of the Tablestore table to be accessed. This parameter is returned only when the type is external table.
+   * The name of the Tablestore table to be accessed. This parameter is returned only for external tables.
    * 
    * @example
    * ots_tpch_orders
@@ -464,7 +464,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   tablesotreTableName?: string;
   /**
    * @remarks
-   * The columns of the Tablestore table to be accessed by MaxCompute, including the primary key columns and attribute columns. This parameter is returned only when the type is external table.
+   * The columns of the Tablestore table to be accessed by MaxCompute, including primary key columns and attribute columns. This parameter is returned only for external tables.
    * 
    * @example
    * o_orderkey,o_orderdate,o_custkey,o_orderstatus,o_totalprice
@@ -475,7 +475,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
    * The type of the table or view. Valid values:
    * - **internal**: Internal table.
    * - **external**: External table.
-   * - **view**: View.
+   * - **virtualView**: View.
    * - **materializedView**: <props="china">[Materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
    * <props="intl">[Materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
    * 
@@ -485,7 +485,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The statement used to create the view. This parameter is returned only when the type is view.
+   * The statement used to create the view. This parameter is returned only for views.
    * 
    * @example
    * select shop_name, sum(total_price) from sale_detail group by shop_name
@@ -588,7 +588,7 @@ export class GetTableInfoResponseBodyData extends $dara.Model {
 export class GetTableInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response result.
+   * The response data.
    */
   data?: GetTableInfoResponseBodyData;
   /**

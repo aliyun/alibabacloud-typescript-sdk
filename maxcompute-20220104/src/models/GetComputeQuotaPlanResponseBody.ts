@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Model {
   /**
    * @remarks
-   * The value of elastic Reserved CUs.
+   * The auto-scaling upper limit for general-purpose CPU compute level-1 quotas, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit of a general-purpose CPU compute level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all general-purpose CPU compute level-2 quotas that originally had a positive upper limit.
+   * 
+   * @example
+   * 10
+   */
+  autoScaleCPULimit?: number;
+  /**
+   * @remarks
+   * The number of elastic reserved CUs.
    * 
    * @example
    * 50
@@ -13,7 +21,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Mod
   elasticReservedCU?: number;
   /**
    * @remarks
-   * The value of maxCU in Reserved CUs.
+   * The upper limit of reserved CUs.
    * 
    * @example
    * 50
@@ -21,7 +29,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Mod
   maxCU?: number;
   /**
    * @remarks
-   * The value of minCU in Reserved CUs.
+   * The minimum number of reserved CUs.
    * 
    * @example
    * 50
@@ -29,6 +37,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Mod
   minCU?: number;
   static names(): { [key: string]: string } {
     return {
+      autoScaleCPULimit: 'autoScaleCPULimit',
       elasticReservedCU: 'elasticReservedCU',
       maxCU: 'maxCU',
       minCU: 'minCU',
@@ -37,6 +46,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      autoScaleCPULimit: 'number',
       elasticReservedCU: 'number',
       maxCU: 'number',
       minCU: 'number',
@@ -55,7 +65,15 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends $dara.Mod
 export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter extends $dara.Model {
   /**
    * @remarks
-   * The value of elastic Reserved CUs.
+   * The auto-scaling upper limit for general-purpose CPU compute level-2 quotas, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit of a general-purpose CPU compute level-2 quota cannot be a positive number.
+   * 
+   * @example
+   * 5
+   */
+  autoScaleCPULimit?: number;
+  /**
+   * @remarks
+   * The number of elastic reserved CUs.
    * 
    * @example
    * 50
@@ -63,7 +81,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   elasticReservedCU?: number;
   /**
    * @remarks
-   * whether to enable the priority feature.
+   * Specifies whether priority is enabled.
    * 
    * @example
    * true/false
@@ -71,7 +89,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   enablePriority?: boolean;
   /**
    * @remarks
-   * Whether it is exclusive.
+   * Specifies whether the quota is exclusive.
    * 
    * @example
    * true/false
@@ -79,7 +97,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   forceReservedMin?: boolean;
   /**
    * @remarks
-   * The value of maxCU in Reserved CUs.
+   * The upper limit of reserved CUs.
    * 
    * @example
    * 50
@@ -87,7 +105,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   maxCU?: number;
   /**
    * @remarks
-   * The value of minCU in Reserved CUs.
+   * The minimum number of reserved CUs.
    * 
    * @example
    * 50
@@ -95,7 +113,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   minCU?: number;
   /**
    * @remarks
-   * Scheduling policy.
+   * The scheduling policy.
    * 
    * @example
    * Fifo/Fair
@@ -103,7 +121,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   schedulerType?: string;
   /**
    * @remarks
-   * The upper limit for CUs that can be concurrently used by a job scheduled to the quota.
+   * The CU upper limit for a single job.
    * 
    * @example
    * 50
@@ -111,6 +129,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
   singleJobCULimit?: number;
   static names(): { [key: string]: string } {
     return {
+      autoScaleCPULimit: 'autoScaleCPULimit',
       elasticReservedCU: 'elasticReservedCU',
       enablePriority: 'enablePriority',
       forceReservedMin: 'forceReservedMin',
@@ -123,6 +142,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
 
   static types(): { [key: string]: any } {
     return {
+      autoScaleCPULimit: 'number',
       elasticReservedCU: 'number',
       enablePriority: 'boolean',
       forceReservedMin: 'boolean',
@@ -145,7 +165,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter e
 export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Model {
   /**
    * @remarks
-   * Cluster ID.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -153,7 +173,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   cluster?: string;
   /**
    * @remarks
-   * Creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1718155201628
@@ -161,7 +181,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   createTime?: number;
   /**
    * @remarks
-   * Creator cloud account UID.
+   * The UID of the Alibaba Cloud account that created the quota.
    * 
    * @example
    * 672863518
@@ -193,12 +213,12 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   nickName?: string;
   /**
    * @remarks
-   * The parameters of the level-2 quota.
+   * The CU parameters.
    */
   parameter?: GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * @example
    * cn-beijing
@@ -206,7 +226,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   regionId?: string;
   /**
    * @remarks
-   * Resource status.
+   * The resource status.
    * 
    * @example
    * ON
@@ -214,7 +234,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   status?: string;
   /**
    * @remarks
-   * Tenant ID.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -222,7 +242,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   tenantId?: string;
   /**
    * @remarks
-   * The type of quota.
+   * The resourceSystemType field of the corresponding control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -230,7 +250,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
   type?: string;
   /**
    * @remarks
-   * Version number.
+   * The version number.
    * 
    * @example
    * 1386
@@ -285,7 +305,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $d
 export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   /**
    * @remarks
-   * Cluster ID.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -293,7 +313,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * Creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1719886322347
@@ -301,7 +321,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Creator\\"s cloud account UID.
+   * The UID of the Alibaba Cloud account that created the quota.
    * 
    * @example
    * 672863518
@@ -333,12 +353,12 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   nickName?: string;
   /**
    * @remarks
-   * CU value parameters for the level-1 quota.
+   * The compute unit (CU) parameters of the level-1 quota.
    */
   parameter?: GetComputeQuotaPlanResponseBodyDataQuotaParameter;
   /**
    * @remarks
-   * Region ID.
+   * The region ID.
    * 
    * @example
    * cn-beijing
@@ -346,7 +366,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Resource status.
+   * The resource status.
    * 
    * @example
    * ON
@@ -359,7 +379,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   subQuotaInfoList?: GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList[];
   /**
    * @remarks
-   * Tenant ID.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -367,7 +387,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * Corresponds to the `resourceSystemType` field of the control cluster.
+   * The resourceSystemType field of the corresponding control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -375,7 +395,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Version number.
+   * The version number.
    * 
    * @example
    * 1964
@@ -435,7 +455,7 @@ export class GetComputeQuotaPlanResponseBodyDataQuota extends $dara.Model {
 export class GetComputeQuotaPlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the quota plan was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1730946421757
@@ -443,9 +463,9 @@ export class GetComputeQuotaPlanResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Whether it is currently effective.
-   * 
-   * > - A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+   * Specifies whether the quota plan is currently in effect.
+   * > 
+   * > - An effective quota plan cannot be deleted, meaning isEffective is true.
    * 
    * @example
    * true/false
@@ -461,7 +481,7 @@ export class GetComputeQuotaPlanResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The details of the quota.
+   * The quota attributes.
    */
   quota?: GetComputeQuotaPlanResponseBodyDataQuota;
   static names(): { [key: string]: string } {
@@ -497,7 +517,7 @@ export class GetComputeQuotaPlanResponseBodyData extends $dara.Model {
 export class GetComputeQuotaPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetComputeQuotaPlanResponseBodyData;
   /**
@@ -513,22 +533,17 @@ export class GetComputeQuotaPlanResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * plan \\"***\\" does not exist
+   * plan \"***\" does not exist
    */
   errorMsg?: string;
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: informational response. The request is received and is being processed.
-   * 
-   * - 2xx: success. The request is successfully received, understood, and accepted by the server.
-   * 
-   * - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-   * 
-   * - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-   * 
-   * - 5xx: server error. The server cannot meet requirements due to other reasons.
+   * - 1xx: Informational - The request has been received and is being processed.
+   * - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
+   * - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error - The server failed to fulfill the request due to other reasons.
    * 
    * @example
    * 200

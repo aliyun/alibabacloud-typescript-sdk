@@ -5,15 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTunnelMetricDetailResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The metric metadata.
+   * The metric metadata information.
+   * 
+   * @example
+   * {"project":"prjName"}
    */
   metric?: { [key: string]: string };
   /**
    * @remarks
-   * The metric\\"s numerical values.
+   * The metric value information.
    * 
    * @example
-   * "avgValue":"11.5"
+   * {"avgValue":"11.5"}
    */
   value?: { [key: string]: any };
   static names(): { [key: string]: string } {
@@ -53,7 +56,7 @@ export class QueryTunnelMetricDetailResponseBodyData extends $dara.Model {
   metrics?: QueryTunnelMetricDetailResponseBodyDataMetrics[];
   /**
    * @remarks
-   * The metric name.
+   * The name of the observation metric.
    * 
    * @example
    * tableA
@@ -88,7 +91,7 @@ export class QueryTunnelMetricDetailResponseBodyData extends $dara.Model {
 export class QueryTunnelMetricDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: QueryTunnelMetricDetailResponseBodyData;
   /**
@@ -104,12 +107,12 @@ export class QueryTunnelMetricDetailResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * plan \\"***\\" does not exist
+   * plan \"***\" does not exist
    */
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code.
+   * The HTTP status code returned.
    * 
    * @example
    * 200

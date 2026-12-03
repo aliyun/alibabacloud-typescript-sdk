@@ -35,7 +35,7 @@ export class ListUsersByRoleResponseBodyDataUsers extends $dara.Model {
 export class ListUsersByRoleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The users.
+   * The list of users.
    */
   users?: ListUsersByRoleResponseBodyDataUsers[];
   static names(): { [key: string]: string } {
@@ -70,7 +70,7 @@ export class ListUsersByRoleResponseBody extends $dara.Model {
   data?: ListUsersByRoleResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0be3e0bb16654558425251398e27a9

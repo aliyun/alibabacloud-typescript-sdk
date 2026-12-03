@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the task.
+   * The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
    * 
    * @example
    * 2024-10-25 04:21:01
@@ -45,7 +45,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   dstTableName?: string;
   /**
    * @remarks
-   * The end time of the task.
+   * The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
    * 
    * @example
    * 2024-10-25 07:21:01
@@ -77,7 +77,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   jobName?: string;
   /**
    * @remarks
-   * The number of times the task has been retried.
+   * The number of retries.
    * 
    * @example
    * 1
@@ -85,7 +85,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   retriedTimes?: number;
   /**
    * @remarks
-   * Indicates if the task is running.
+   * Indicates whether the task is running.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   srcDbName?: string;
   /**
    * @remarks
-   * The name of the source schema. This refers to the schema in a Layer 3 namespace.
+   * The source schema name in the three-level namespace.
    * 
    * @example
    * default
@@ -133,7 +133,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   srcTableName?: string;
   /**
    * @remarks
-   * The start time of the task.
+   * The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
    * 
    * @example
    * 2024-10-25 06:21:01
@@ -149,7 +149,7 @@ export class GetMmsTaskResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates if the task is stopped.
+   * Indicates whether the task is stopped.
    * 
    * @example
    * false

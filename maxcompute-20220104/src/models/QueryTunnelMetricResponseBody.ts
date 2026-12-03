@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTunnelMetricResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The metadata of the metric.
+   * The metadata information of the metric.
+   * 
+   * @example
+   * {"project":"prjName"}
    */
   metric?: { [key: string]: string };
   /**
    * @remarks
-   * A list of metric values.
+   * The list of metric values.
    */
   values?: number[][];
   static names(): { [key: string]: string } {
@@ -45,7 +48,7 @@ export class QueryTunnelMetricResponseBodyDataMetrics extends $dara.Model {
 export class QueryTunnelMetricResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The category of the metric.
+   * The category to which the observation metric belongs.
    * 
    * @example
    * tunnel
@@ -58,7 +61,7 @@ export class QueryTunnelMetricResponseBodyData extends $dara.Model {
   metrics?: QueryTunnelMetricResponseBodyDataMetrics[];
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the observation metric.
    * 
    * @example
    * slot_usage
@@ -126,7 +129,7 @@ export class QueryTunnelMetricResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.
+   * Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.
    * 
    * @example
    * 200

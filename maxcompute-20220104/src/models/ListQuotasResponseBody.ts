@@ -46,8 +46,8 @@ export class ListQuotasResponseBodyDataQuotaInfoListBillingPolicy extends $dara.
   /**
    * @remarks
    * The billing method. Valid values:
-   * - subscription: subscription quota.
-   * - payasyougo: pay-as-you-go quota.
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -145,7 +145,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListScheduleInfo extends $dara.M
   currPlan?: string;
   /**
    * @remarks
-   * The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 0800
@@ -161,7 +161,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListScheduleInfo extends $dara.M
   nextPlan?: string;
   /**
    * @remarks
-   * The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1700
@@ -169,7 +169,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListScheduleInfo extends $dara.M
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+   * The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
    * 
    * @example
    * planC
@@ -177,7 +177,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListScheduleInfo extends $dara.M
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1500
@@ -238,8 +238,8 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListBillingPolic
   /**
    * @remarks
    * The billing method. Valid values:
-   * - subscription: indicates a subscription quota.
-   * - payasyougo: indicates a pay-as-you-go quota.
+   * - subscription: subscription quota
+   * - payasyougo: pay-as-you-go quota
    * 
    * @example
    * subscription
@@ -287,7 +287,21 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListBillingPolic
 }
 
 export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter extends $dara.Model {
+  /**
+   * @remarks
+   * The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.
+   * 
+   * @example
+   * 0
+   */
   adhocSlot?: number;
+  /**
+   * @remarks
+   * The CPU upper limit for automatic scaling.
+   * 
+   * @example
+   * 0
+   */
   autoScaleCPULimit?: number;
   /**
    * @remarks
@@ -299,7 +313,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter ex
   elasticReservedCU?: number;
   /**
    * @remarks
-   * Specifies whether priority is enabled.
+   * Specifies whether to enable priority.
    * 
    * @example
    * true
@@ -307,7 +321,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter ex
   enablePriority?: boolean;
   /**
    * @remarks
-   * Specifies whether the quota is exclusive.
+   * Specifies whether the resources are exclusive.
    * 
    * @example
    * true
@@ -323,10 +337,17 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter ex
    * 50
    */
   maxCU?: number;
+  /**
+   * @remarks
+   * The upper limit of GPU resources for the secondary compute resource group, in GU.
+   * 
+   * @example
+   * 0
+   */
   maxGu?: number;
   /**
    * @remarks
-   * The minimum number of reserved CUs.
+   * The guaranteed amount of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -334,6 +355,13 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter ex
    * 50
    */
   minCU?: number;
+  /**
+   * @remarks
+   * The guaranteed amount of GPU resources for the secondary compute resource group, in GU.
+   * 
+   * @example
+   * 0
+   */
   minGu?: number;
   /**
    * @remarks
@@ -345,12 +373,19 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter ex
   schedulerType?: string;
   /**
    * @remarks
-   * The CU limit for a single job.
+   * The CU upper limit for a single job.
    * 
    * @example
    * 10
    */
   singleJobCULimit?: number;
+  /**
+   * @remarks
+   * The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.
+   * 
+   * @example
+   * 0
+   */
   slotNum?: number;
   static names(): { [key: string]: string } {
     return {
@@ -446,7 +481,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo
   currPlan?: string;
   /**
    * @remarks
-   * The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 0800
@@ -462,7 +497,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo
   nextPlan?: string;
   /**
    * @remarks
-   * The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1700
@@ -470,7 +505,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+   * The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
    * 
    * @example
    * planC
@@ -478,7 +513,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1500
@@ -551,10 +586,10 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+   * The time when the resource was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1768900730582
    */
   createTime?: number;
   /**
@@ -567,7 +602,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   creatorId?: string;
   /**
    * @remarks
-   * The ID of the secondary quota.
+   * The secondary quota ID.
    * 
    * @example
    * 1000048
@@ -575,7 +610,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   id?: string;
   /**
    * @remarks
-   * The name of the secondary quota.
+   * The secondary quota name.
    * 
    * @example
    * subquotaA
@@ -583,7 +618,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   name?: string;
   /**
    * @remarks
-   * The nickname of the secondary quota.
+   * The nickname of the sub-quota.
    * 
    * @example
    * subquotaA
@@ -594,16 +629,12 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
    */
   parameter?: ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter;
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The parent resource ID.
    * 
    * @example
    * 0
@@ -624,7 +655,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   saleTag?: ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListSaleTag;
   /**
    * @remarks
-   * The time-sharing information.
+   * The schedule information.
    */
   scheduleInfo?: ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo;
   /**
@@ -653,7 +684,7 @@ export class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList extends $da
   tenantId?: string;
   /**
    * @remarks
-   * Corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -753,10 +784,10 @@ export class ListQuotasResponseBodyDataQuotaInfoList extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+   * The time when the resource was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1768900730582
    */
   createTime?: number;
   /**
@@ -796,11 +827,7 @@ export class ListQuotasResponseBodyDataQuotaInfoList extends $dara.Model {
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
    */
   parameter?: { [key: string]: any };
   /**
@@ -826,7 +853,7 @@ export class ListQuotasResponseBodyDataQuotaInfoList extends $dara.Model {
   saleTag?: ListQuotasResponseBodyDataQuotaInfoListSaleTag;
   /**
    * @remarks
-   * The time-sharing information.
+   * The schedule information.
    */
   scheduleInfo?: ListQuotasResponseBodyDataQuotaInfoListScheduleInfo;
   /**
@@ -860,7 +887,7 @@ export class ListQuotasResponseBodyDataQuotaInfoList extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * Corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -952,7 +979,7 @@ export class ListQuotasResponseBodyDataQuotaInfoList extends $dara.Model {
 export class ListQuotasResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+   * The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
    * 
    * @example
    * "abcde"
@@ -960,7 +987,7 @@ export class ListQuotasResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The marker after which the results are returned in alphabetical order.
+   * Specifies the marker after which results are returned in alphabetical order.
    * 
    * @example
    * cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
@@ -1053,8 +1080,8 @@ export class ListQuotasResponseBodyQuotaInfoListBillingPolicy extends $dara.Mode
   /**
    * @remarks
    * The billing method. Valid values:
-   * - subscription: subscription quota.
-   * - payasyougo: pay-as-you-go quota.
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -1152,7 +1179,7 @@ export class ListQuotasResponseBodyQuotaInfoListScheduleInfo extends $dara.Model
   currPlan?: string;
   /**
    * @remarks
-   * The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 0800
@@ -1168,7 +1195,7 @@ export class ListQuotasResponseBodyQuotaInfoListScheduleInfo extends $dara.Model
   nextPlan?: string;
   /**
    * @remarks
-   * The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1700
@@ -1176,7 +1203,7 @@ export class ListQuotasResponseBodyQuotaInfoListScheduleInfo extends $dara.Model
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+   * The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
    * 
    * @example
    * planC
@@ -1184,7 +1211,7 @@ export class ListQuotasResponseBodyQuotaInfoListScheduleInfo extends $dara.Model
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1500
@@ -1245,8 +1272,8 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListBillingPolicy ex
   /**
    * @remarks
    * The billing method. Valid values:
-   * - subscription: subscription quota.
-   * - payasyougo: pay-as-you-go quota.
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -1294,7 +1321,21 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListBillingPolicy ex
 }
 
 export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extends $dara.Model {
+  /**
+   * @remarks
+   * The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.
+   * 
+   * @example
+   * 0
+   */
   adhocSlot?: number;
+  /**
+   * @remarks
+   * The CPU upper limit for automatic scaling.
+   * 
+   * @example
+   * 0
+   */
   autoScaleCPULimit?: number;
   /**
    * @remarks
@@ -1306,7 +1347,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extend
   elasticReservedCU?: number;
   /**
    * @remarks
-   * Specifies whether priority is enabled.
+   * Specifies whether to enable priority.
    * 
    * @example
    * true
@@ -1314,7 +1355,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extend
   enablePriority?: boolean;
   /**
    * @remarks
-   * Specifies whether the quota is exclusive.
+   * Specifies whether the resources are exclusive.
    * 
    * @example
    * true
@@ -1330,10 +1371,17 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extend
    * 50
    */
   maxCU?: number;
+  /**
+   * @remarks
+   * The upper limit of GPU resources in the secondary compute resource group. Unit: GU.
+   * 
+   * @example
+   * 0
+   */
   maxGu?: number;
   /**
    * @remarks
-   * The minimum number of reserved CUs.
+   * The guaranteed amount of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -1341,6 +1389,13 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extend
    * 50
    */
   minCU?: number;
+  /**
+   * @remarks
+   * The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.
+   * 
+   * @example
+   * 0
+   */
   minGu?: number;
   /**
    * @remarks
@@ -1352,12 +1407,19 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extend
   schedulerType?: string;
   /**
    * @remarks
-   * The CU limit for a single job.
+   * The CU upper limit for a single job.
    * 
    * @example
    * 10
    */
   singleJobCULimit?: number;
+  /**
+   * @remarks
+   * The total number of concurrent slots in the secondary data transfer EPS resource group.
+   * 
+   * @example
+   * 0
+   */
   slotNum?: number;
   static names(): { [key: string]: string } {
     return {
@@ -1453,7 +1515,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo ext
   currPlan?: string;
   /**
    * @remarks
-   * The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 0800
@@ -1469,7 +1531,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo ext
   nextPlan?: string;
   /**
    * @remarks
-   * The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1700
@@ -1477,7 +1539,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo ext
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+   * The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
    * 
    * @example
    * planC
@@ -1485,7 +1547,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo ext
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+   * The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
    * 
    * @example
    * 1500
@@ -1561,7 +1623,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
    * The time when the resource was created. The time follows the ISO 8601 standard in UTC.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
@@ -1574,7 +1636,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
   creatorId?: string;
   /**
    * @remarks
-   * The ID of the secondary quota.
+   * The secondary quota ID.
    * 
    * @example
    * 1000048
@@ -1582,7 +1644,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
   id?: string;
   /**
    * @remarks
-   * The name of the secondary quota.
+   * The secondary quota name.
    * 
    * @example
    * subquotaA
@@ -1590,7 +1652,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The alias of the secondary quota.
+   * The secondary quota alias.
    * 
    * @example
    * subquotaA
@@ -1601,16 +1663,12 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
    */
   parameter?: ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter;
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The parent resource ID.
    * 
    * @example
    * 0
@@ -1660,7 +1718,7 @@ export class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList extends $dara.M
   tenantId?: string;
   /**
    * @remarks
-   * Corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -1763,7 +1821,7 @@ export class ListQuotasResponseBodyQuotaInfoList extends $dara.Model {
    * The time when the resource was created. The time follows the ISO 8601 standard in UTC.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
@@ -1803,16 +1861,12 @@ export class ListQuotasResponseBodyQuotaInfoList extends $dara.Model {
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
    */
   parameter?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The parent resource ID.
    * 
    * @example
    * null
@@ -1867,7 +1921,7 @@ export class ListQuotasResponseBodyQuotaInfoList extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * Corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -1959,7 +2013,7 @@ export class ListQuotasResponseBodyQuotaInfoList extends $dara.Model {
 export class ListQuotasResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+   * The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
    * 
    * @example
    * AAAAAdDWBF2w6Olxc+cMPjUtUMo/CvPe4IK7f7kIQFrIZjyc
@@ -1972,7 +2026,7 @@ export class ListQuotasResponseBody extends $dara.Model {
   data?: ListQuotasResponseBodyData;
   /**
    * @remarks
-   * The marker after which the results are returned in alphabetical order.
+   * Specifies the marker after which results are returned in alphabetical order.
    * 
    * @example
    * cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==

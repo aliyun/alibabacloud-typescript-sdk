@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerMmsTimerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the timer.
+   * timer id
    * 
    * @example
    * 1

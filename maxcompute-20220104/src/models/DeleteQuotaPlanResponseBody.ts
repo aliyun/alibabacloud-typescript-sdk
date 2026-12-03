@@ -13,7 +13,7 @@ export class DeleteQuotaPlanResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0b57ff7616612271051086500ea3ce

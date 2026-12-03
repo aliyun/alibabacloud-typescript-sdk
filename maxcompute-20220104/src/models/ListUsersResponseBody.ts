@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUsersResponseBodyDataUsers extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account.
+   * The account ID.
    * 
    * @example
    * 16783562****
@@ -13,7 +13,7 @@ export class ListUsersResponseBodyDataUsers extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The username of the account.
+   * The account name.
    * 
    * @example
    * Bob@
@@ -21,7 +21,7 @@ export class ListUsersResponseBodyDataUsers extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * The type of the account.
+   * The account type.
    * 
    * @example
    * ALIYUN
@@ -37,7 +37,7 @@ export class ListUsersResponseBodyDataUsers extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 1567253789
@@ -75,7 +75,7 @@ export class ListUsersResponseBodyDataUsers extends $dara.Model {
 export class ListUsersResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number.
    * 
    * @example
    * 2
@@ -83,7 +83,7 @@ export class ListUsersResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries displayed on each page.
    * 
    * @example
    * 10
@@ -91,7 +91,7 @@ export class ListUsersResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of returned results.
    * 
    * @example
    * 64
@@ -99,7 +99,7 @@ export class ListUsersResponseBodyData extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The users.
+   * The list of users.
    */
   users?: ListUsersResponseBodyDataUsers[];
   static names(): { [key: string]: string } {
@@ -140,7 +140,7 @@ export class ListUsersResponseBody extends $dara.Model {
   data?: ListUsersResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0a06dd4816687424611405643e3730

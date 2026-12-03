@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListComputeMetricsBySignatureRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time for the query. This value is a UNIX timestamp representing milliseconds.
+   * The end date. The value is a UNIX timestamp in milliseconds. This parameter is required.
    * 
    * @example
    * 1718590596556
@@ -29,7 +29,7 @@ export class ListComputeMetricsBySignatureRequest extends $dara.Model {
   jobOwner?: string;
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class ListComputeMetricsBySignatureRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The project names.
+   * The list of instance names.
    */
   projectNames?: string[];
   /**
@@ -58,7 +58,7 @@ export class ListComputeMetricsBySignatureRequest extends $dara.Model {
   signature?: string;
   /**
    * @remarks
-   * The start time for the query. This value is a UNIX timestamp representing milliseconds.
+   * The start date. The value is a UNIX timestamp in milliseconds. This parameter is required.
    * 
    * @example
    * 1715393576201
@@ -66,9 +66,8 @@ export class ListComputeMetricsBySignatureRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * The metering type.
-   * 
-   * - `ComputationSql`: the metering data of SQL jobs that are performed on internal tables.
+   * The metering type. Valid values:
+   * - ComputationSql: the metering data of SQL jobs that operate on internal tables.
    */
   types?: string[];
   static names(): { [key: string]: string } {

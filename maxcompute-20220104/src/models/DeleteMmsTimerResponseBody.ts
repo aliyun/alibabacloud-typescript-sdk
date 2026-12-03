@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteMmsTimerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the deleted timer.
+   * The ID of the deleted data source.
    * 
    * @example
-   * success
+   * 123456
    */
   data?: number;
   /**

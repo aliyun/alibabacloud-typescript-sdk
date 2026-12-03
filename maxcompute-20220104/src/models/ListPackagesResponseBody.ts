@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListPackagesResponseBodyDataCreatedPackages extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The format is ISO 8601 and the time zone is UTC.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-08-02T02:30:34Z
+   * 1789616106000
    */
   createTime?: number;
   /**
@@ -45,10 +45,10 @@ export class ListPackagesResponseBodyDataCreatedPackages extends $dara.Model {
 export class ListPackagesResponseBodyDataInstalledPackages extends $dara.Model {
   /**
    * @remarks
-   * The installation time. The format is ISO 8601 and the time zone is UTC.
+   * The installation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-02T02:30:34Z
+   * 1655262766000
    */
   installTime?: number;
   /**
@@ -61,7 +61,7 @@ export class ListPackagesResponseBodyDataInstalledPackages extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The project to which the package belongs. This parameter is required if the package is installed.
+   * The project to which the package belongs. If the package is installed, this parameter is required.
    * 
    * @example
    * projectB

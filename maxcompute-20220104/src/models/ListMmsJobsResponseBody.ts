@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   /**
    * @remarks
-   * The mapping from source column names to destination column names.
+   * The mapping between the source column name and the destination column name in the format of {source column name: destination column name}.
+   * 
+   * @example
+   * {"c-1":"c_1"}
    */
   columnMapping?: { [key: string]: string };
   /**
    * @remarks
-   * Enable verification. The current method runs SELECT COUNT on both the source and destination and compares the row counts.
+   * Specifies whether to enable verification. Currently, the verification method is to execute the SELECT COUNT statement on the source and destination to compare the number of rows.
    * 
    * @example
    * true
@@ -18,7 +21,7 @@ export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   enableVerification?: boolean;
   /**
    * @remarks
-   * Enable incremental migration. Only new or modified partitions are migrated. Modified partitions are re-migrated.
+   * Incremental migration: Only new or changed partitions are migrated. Note that changed partitions are migrated again.
    * 
    * @example
    * true
@@ -26,7 +29,7 @@ export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   increment?: boolean;
   /**
    * @remarks
-   * Other configuration settings.
+   * Other configuration information.
    * 
    * @example
    * {"spark.executor.mem": "2g"}
@@ -34,17 +37,23 @@ export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   others?: { [key: string]: any };
   /**
    * @remarks
-   * The partition filter expression. Specify the partition filter expression for each table.
+   * The partition filter expression. This parameter specifies the partition filter expression for a table.
+   * 
+   * @example
+   * {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
    */
   partitionFilters?: { [key: string]: string };
   /**
    * @remarks
-   * When type is set to Partitions, specify the partition IDs of the tables to migrate.
+   * The list of partition IDs of the tables to be migrated. This parameter is valid when type is set to Partitions.
+   * 
+   * @example
+   * [123,132]
    */
   partitions?: number[];
   /**
    * @remarks
-   * Deprecated.
+   * Depcreated
    * 
    * @example
    * false
@@ -52,27 +61,30 @@ export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   schemaOnly?: boolean;
   /**
    * @remarks
-   * When type is set to Database, specify the tables to exclude from migration.
+   * The list of tables to be excluded from migration. This parameter is valid when type is set to Database.
    */
   tableBlackList?: string[];
   /**
    * @remarks
-   * The mapping from source table names to destination table names.
+   * The mapping between the source table name and the destination table name.
+   * 
+   * @example
+   * {"a":"a1"}
    */
   tableMapping?: { [key: string]: string };
   /**
    * @remarks
-   * When type is set to Database, specify the tables to migrate. If you do not specify tableWhiteList, all tables in the specified database are migrated.
+   * The list of tables to be migrated. This parameter is valid when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.
    */
   tableWhiteList?: string[];
   /**
    * @remarks
-   * When type is set to Tables, specify the names of the tables to migrate.
+   * The list of names of the tables to be migrated. This parameter is valid when type is set to Tables.
    */
   tables?: string[];
   /**
    * @remarks
-   * Deprecated. Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
+   * **[Deprecated]** The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
    * 
    * @example
    * BIGQUERY
@@ -80,7 +92,7 @@ export class ListMmsJobsResponseBodyDataObjectListConfig extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * Deprecated.
+   * Depcreated
    * 
    * @example
    * Depcreated
@@ -163,7 +175,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   config?: ListMmsJobsResponseBodyDataObjectListConfig;
   /**
    * @remarks
-   * Indicates whether the migration job is stopped.
+   * Specifies whether the migration job is stopped.
    * 
    * @example
    * 2024-12-17 15:44:17
@@ -195,7 +207,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   dstSchemaName?: string;
   /**
    * @remarks
-   * The estimated completion time of the migration. A smaller eta value increases the priority of the migration job.
+   * The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
    * 
    * @example
    * 2025-05-06
@@ -211,7 +223,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the migration job.
+   * The migration job name.
    * 
    * @example
    * migrate_db_1
@@ -227,7 +239,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The name of the data source.
+   * The data source name.
    * 
    * @example
    * demo
@@ -235,7 +247,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   sourceName?: string;
   /**
    * @remarks
-   * The name of the source database.
+   * The source database name.
    * 
    * @example
    * test_db_1
@@ -243,7 +255,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   srcDbName?: string;
   /**
    * @remarks
-   * The source schema name. This is the schema in a Layer 3 namespace.
+   * The source schema name, which is the schema in the three-level namespace.
    * 
    * @example
    * test_table_1
@@ -251,7 +263,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   srcSchemaName?: string;
   /**
    * @remarks
-   * The status of the migration job.
+   * The migration job status.
    * 
    * @example
    * DONE
@@ -259,7 +271,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the migration job is stopped.
+   * Specifies whether the migration job is stopped.
    * 
    * @example
    * false
@@ -275,7 +287,7 @@ export class ListMmsJobsResponseBodyDataObjectList extends $dara.Model {
   taskDone?: number;
   /**
    * @remarks
-   * The number of migration tasks in the job.
+   * The number of migration tasks included.
    * 
    * @example
    * 10
@@ -361,7 +373,7 @@ export class ListMmsJobsResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The page size.
    * 
    * @example
    * 10
@@ -408,7 +420,7 @@ export class ListMmsJobsResponseBodyData extends $dara.Model {
 export class ListMmsJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the returned data.
+   * The detailed response data.
    */
   data?: ListMmsJobsResponseBodyData;
   /**

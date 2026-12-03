@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetJobInfoResponseBodyDataJobSubStatusList extends $dara.Model {
   /**
    * @remarks
-   * The substatus code.
+   * The code of the sub-status.
    * 
    * @example
    * 1010
@@ -13,7 +13,7 @@ export class GetJobInfoResponseBodyDataJobSubStatusList extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The description of the substatus.
+   * The description of the sub-status.
    * 
    * @example
    * Waiting for scheduling
@@ -21,7 +21,7 @@ export class GetJobInfoResponseBodyDataJobSubStatusList extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The start time of the substatus.
+   * The start time of the sub-status. The time is displayed in years, months, days, hours, minutes, and seconds, including six decimal places for seconds and a numeric time zone offset relative to UTC, such as +0800.
    * 
    * @example
    * 2025-03-05 00:04:15.717364 +0800
@@ -55,7 +55,7 @@ export class GetJobInfoResponseBodyDataJobSubStatusList extends $dara.Model {
 export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
   /**
    * @remarks
-   * The intelligent diagnostics result description.
+   * The details of the intelligent diagnostics result.
    * 
    * @example
    * This job uses annual and monthly computing resources. It may be that the job is waiting for resources due to the large amount of overall job running data, many resources requested, and low job priority. Please go to Resource Consumption to view the specific situation. You can also go to Cost Optimization to see if you need to adjust resource configuration.
@@ -63,12 +63,15 @@ export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Node information for data skew or data expansion diagnostics. Returned only when the scenario is data skew or data expansion.
+   * The node information for data skew and data bloat. This parameter is returned only when the diagnostics scenario is data skew or data bloat.
+   * 
+   * @example
+   * {"jobinsight_data_skew_node":"M8_6_7"}
    */
   params?: { [key: string]: string };
   /**
    * @remarks
-   * The intelligent diagnostics scenario.
+   * The scenario of the intelligent diagnostics result.
    * 
    * @example
    * LackResource
@@ -76,7 +79,7 @@ export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
   scene?: string;
   /**
    * @remarks
-   * The intelligent diagnostics result tag.
+   * The tag of the intelligent diagnostics result.
    * 
    * @example
    * SubscriptionLackResource
@@ -84,7 +87,7 @@ export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
   sceneTag?: string;
   /**
    * @remarks
-   * The intelligent diagnostics result summary.
+   * The brief description of the intelligent diagnostics result.
    * 
    * @example
    * Insufficient computing resources available for the job. Click to view details.
@@ -92,7 +95,7 @@ export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
   summary?: string;
   /**
    * @remarks
-   * The intelligent diagnostics result type.
+   * The type of the intelligent diagnostics result.
    * 
    * @example
    * warning
@@ -135,7 +138,7 @@ export class GetJobInfoResponseBodyDataSceneResults extends $dara.Model {
 export class GetJobInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The resources consumed by the job. Returned only for completed jobs. Unit: 100\\*Core\\*s.
+   * The compute unit (CU) hours consumed by the job. This value is available only for completed jobs.
    * 
    * @example
    * 10
@@ -143,7 +146,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   cuUsage?: number;
   /**
    * @remarks
-   * The end time of the job.
+   * The time when the job finished running. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1672112913
@@ -151,7 +154,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   endAtTime?: number;
   /**
    * @remarks
-   * The ID of the ancestor node.
+   * The upstream node ID.
    * 
    * @example
    * node_4
@@ -159,7 +162,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   extNodeId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the task owner.
+   * The account ID of the task owner.
    * 
    * @example
    * duty_2
@@ -199,7 +202,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   jobOwner?: string;
   /**
    * @remarks
-   * The job lifecycle substatuses.
+   * The list of sub-statuses in the job lifecycle.
    */
   jobSubStatusList?: GetJobInfoResponseBodyDataJobSubStatusList[];
   /**
@@ -212,7 +215,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * The memory consumed by the job. Returned only for completed jobs. Unit: MB\\*s.
+   * The memory hours consumed by the job. This value is available only for completed jobs.
    * 
    * @example
    * 40
@@ -236,7 +239,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The nickname of the computing quota used by the job.
+   * The nickname of the compute quota used by the job.
    * 
    * @example
    * os_bigdata
@@ -260,7 +263,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The time when the job received its first computing resources. For short-lived or resource-free jobs (such as DDL jobs), the submission time is used instead.
+   * The time when the job started running, specifically when it obtained the first compute resource. For jobs with a very short running time or those that do not consume compute resources, such as DDL statements, the job submission time is used instead.
    * 
    * @example
    * 1672112113
@@ -268,7 +271,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   runningAtTime?: number;
   /**
    * @remarks
-   * The duration from job start to job end.
+   * The running duration from job execution start to completion. Unit: seconds.
    * 
    * @example
    * 800
@@ -281,7 +284,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   sceneResults?: GetJobInfoResponseBodyDataSceneResults[];
   /**
    * @remarks
-   * The SQL job signature. Use this value to locate all instances where an SQL statement was executed.
+   * The SQL job signature. You can use this signature to query the instances of each SQL execution.
    * 
    * @example
    * 20c1efb4a7caca1865f4aa784bb500efae74af04
@@ -297,7 +300,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the job was submitted.
+   * The time when the job was submitted. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1672112013
@@ -313,7 +316,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The total duration from job submission to termination.
+   * The total running duration from job submission to completion. Unit: seconds.
    * 
    * @example
    * 900
@@ -321,7 +324,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
   totalTime?: number;
   /**
    * @remarks
-   * The duration from job submission to execution start.
+   * The waiting duration from job submission to execution start. Unit: seconds.
    * 
    * @example
    * 100
@@ -405,7 +408,7 @@ export class GetJobInfoResponseBodyData extends $dara.Model {
 export class GetJobInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetJobInfoResponseBodyData;
   /**
@@ -427,16 +430,11 @@ export class GetJobInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: informational. The request is received and being processed.
-   * 
-   * - 2xx: success. The request was received, understood, and accepted.
-   * 
-   * - 3xx: redirection. Further action is required to complete the request.
-   * 
-   * - 4xx: client error. The request contains invalid parameters or syntax, or a precondition cannot be met.
-   * 
-   * - 5xx: server error. The server failed to fulfill the request.
+   * - 1xx: Informational response. The request was received and is being processed.
+   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request was redirected and further action is required to complete it.
+   * - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
+   * - 5xx: Server error. The server failed to fulfill the request for other reasons.
    * 
    * @example
    * 200

@@ -1,16 +1,19 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
-import { ListTunnelQuotaTimerResponseBody } from "./ListTunnelQuotaTimerResponseBody";
 
 
-export class ListTunnelQuotaTimerResponse extends $dara.Model {
+export class ChatSseResponse extends $dara.Model {
   headers?: { [key: string]: string };
   statusCode?: number;
-  body?: ListTunnelQuotaTimerResponseBody;
+  id?: string;
+  event?: string;
+  body?: string;
   static names(): { [key: string]: string } {
     return {
       headers: 'headers',
       statusCode: 'statusCode',
+      id: 'id',
+      event: 'event',
       body: 'body',
     };
   }
@@ -19,16 +22,15 @@ export class ListTunnelQuotaTimerResponse extends $dara.Model {
     return {
       headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       statusCode: 'number',
-      body: ListTunnelQuotaTimerResponseBody,
+      id: 'string',
+      event: 'string',
+      body: 'string',
     };
   }
 
   validate() {
     if(this.headers) {
       $dara.Model.validateMap(this.headers);
-    }
-    if(this.body && typeof (this.body as any).validate === 'function') {
-      (this.body as any).validate();
     }
     super.validate();
   }

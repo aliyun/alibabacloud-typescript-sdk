@@ -21,7 +21,7 @@ export class SumBillsByDateResponseBodyDataItemBills extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The name of the item. The value of this parameter depends on the `statsType` parameter in the request. If `statsType` is `PROJECT`, this parameter indicates the instance name. If `statsType` is `FEE_ITEM`, this parameter can be a value such as `DRStorage`, `ComputationSql`, or `Storage`.
+   * The name of the billing item. If the billing item type is PROJECT, this parameter indicates the instance name. If the billing item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or similar.
    * 
    * @example
    * projectName
@@ -29,7 +29,7 @@ export class SumBillsByDateResponseBodyDataItemBills extends $dara.Model {
   itemName?: string;
   /**
    * @remarks
-   * The item\\"s cost as a percentage of the total daily cost. This value does not include a percent sign (%).
+   * The percentage of the cost in the current total cost. The value does not include the percent sign.
    * 
    * @example
    * 50
@@ -65,7 +65,7 @@ export class SumBillsByDateResponseBodyDataItemBills extends $dara.Model {
 export class SumBillsByDateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total cost for the specified `dateTime`.
+   * The total cost of the billing items under the current dateTime dimension.
    * 
    * @example
    * 2000
@@ -81,7 +81,7 @@ export class SumBillsByDateResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The date of the statistics, in `yyyyMMdd` format.
+   * The statistical date. The format is yyyyMMdd.
    * 
    * @example
    * 20250719
@@ -89,7 +89,7 @@ export class SumBillsByDateResponseBodyData extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * A list of billable items.
+   * The list of billing items.
    */
   itemBills?: SumBillsByDateResponseBodyDataItemBills[];
   static names(): { [key: string]: string } {
@@ -125,7 +125,7 @@ export class SumBillsByDateResponseBodyData extends $dara.Model {
 export class SumBillsByDateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of results.
+   * The list of returned results.
    */
   data?: SumBillsByDateResponseBodyData[];
   /**

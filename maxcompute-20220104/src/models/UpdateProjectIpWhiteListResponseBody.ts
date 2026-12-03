@@ -13,7 +13,7 @@ export class UpdateProjectIpWhiteListResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0bc12e4316675560945192024e1044

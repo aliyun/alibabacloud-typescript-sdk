@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStorageTablesInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to sort data in ascending order.
+   * Specifies whether to sort the results in ascending order when orderColumn is specified. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.
    * 
    * @example
    * false
@@ -13,25 +13,25 @@ export class ListStorageTablesInfoRequest extends $dara.Model {
   ascOrder?: boolean;
   /**
    * @remarks
-   * The date on which the statistics are collected, in days. Set this parameter to a value in the `YYYYMMdd` format.
+   * The statistical snapshot date. The format is yyyyMMdd. The date must be earlier than the current day.
    * 
    * This parameter is required.
    * 
    * @example
-   * 20241205
+   * 20251125
    */
   date?: string;
   /**
    * @remarks
-   * The sorting column.
+   * The field used for sorting. Valid values: totalStorageFileCount, totalStorage, standardStorageFileCount, standardStorage, longTermStorageFileCount, longTermStorage, lowFreqStorageFileCount, lowFreqStorage, totalFrequency, and totalInputAmount. If this parameter is not specified, no sorting is applied.
    * 
    * @example
-   * totalFrequency
+   * totalStorage
    */
   orderColumn?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class ListStorageTablesInfoRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The number of entries per page. Default value: 10. Maximum value: 100. If the value exceeds 100, it is processed as 100.
    * 
    * @example
    * 10
@@ -47,10 +47,10 @@ export class ListStorageTablesInfoRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The number of recent days for comparison.
+   * The number of days to look back for calculating the total storage change rate. The value must be greater than 0. Default value: 1. For example, a value of 7 indicates that the storage usage on the statistical date is compared with the snapshot from 7 days ago.
    * 
    * @example
-   * 1
+   * 7
    */
   recentDays?: number;
   /**
@@ -63,23 +63,23 @@ export class ListStorageTablesInfoRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The name of the schema.
+   * The name of the schema to query. If this parameter is not specified, the default schema is queried.
    * 
    * @example
-   * schema
+   * default
    */
   schema?: string;
   /**
    * @remarks
-   * The name of the table that you want to use for fuzzy match.
+   * The table name prefix used to filter tables by name. For example, sales matches tables whose names start with sales.
    * 
    * @example
-   * bank
+   * sales
    */
   tablePrefix?: string;
   /**
    * @remarks
-   * The ID of the tenant. You can log on to the MaxCompute console, and choose **Tenants** > **Tenant Property** from the left-side navigation pane to view the tenant ID.
+   * The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management** > **Tenant Properties** in the left-side navigation pane.
    * 
    * @example
    * 28074710977****
@@ -87,7 +87,12 @@ export class ListStorageTablesInfoRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The storage types.
+   * The storage type filter. Valid values:
+   * - standardStorage: standard storage
+   * - lowFreqStorage: infrequent access storage
+   * - longTermStorage: long-term storage
+   * - mixedStorage: mixed storage
+   * If this parameter is not specified, tables are not filtered by storage type.
    */
   types?: string[];
   static names(): { [key: string]: string } {

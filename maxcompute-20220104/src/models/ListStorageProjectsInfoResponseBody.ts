@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList extends $dara.Model {
   /**
    * @remarks
-   * The statistical date. Data is collected on a daily basis. Specify the date in the YYYYMMDD format.
+   * The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
    * 
    * @example
    * 20250528
@@ -21,7 +21,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   longTermStorage?: number;
   /**
    * @remarks
-   * The unit of the long-term storage usage.
+   * The unit of long-term storage usage.
    * 
    * @example
    * GB
@@ -37,7 +37,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   lowFreqStorage?: number;
   /**
    * @remarks
-   * The unit of the low-frequency storage usage.
+   * The unit of low-frequency storage usage.
    * 
    * @example
    * GB
@@ -53,7 +53,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   projectName?: string;
   /**
    * @remarks
-   * The rate of change in the total storage usage compared with {$recentDays} days ago.
+   * The year-over-year comparison of the total storage usage over the recent {$recentDays} days.
    * 
    * @example
    * 0.011872406445069006
@@ -69,7 +69,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   recycleBinStorage?: number;
   /**
    * @remarks
-   * The unit of the recycle bin storage usage.
+   * The unit of recycle bin storage usage.
    * 
    * @example
    * B
@@ -85,7 +85,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   standardStorage?: number;
   /**
    * @remarks
-   * The unit of the standard storage usage.
+   * The unit of standard storage usage.
    * 
    * @example
    * GB
@@ -93,7 +93,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   standardStorageUnit?: string;
   /**
    * @remarks
-   * The timestamp of the last data update.
+   * The timestamp when the data was last updated.
    * 
    * @example
    * 1749105045512
@@ -109,7 +109,7 @@ export class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList exten
   totalStorage?: number;
   /**
    * @remarks
-   * The unit of the total storage usage.
+   * The unit of total storage usage.
    * 
    * @example
    * TB
@@ -257,11 +257,11 @@ export class ListStorageProjectsInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * - 1xx: Informational. The request was received and is being processed.
-   * - 2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.
-   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-   * - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
-   * - 5xx: Server error. The server failed to fulfill the request.
+   * - 1xx: Informational responses - The request was received and is being processed.
+   * - 2xx: Success - The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection - The request was redirected, and further action is required to complete the request.
+   * - 4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
+   * - 5xx: Server error - The server failed to fulfill the request due to other reasons.
    * 
    * @example
    * 200

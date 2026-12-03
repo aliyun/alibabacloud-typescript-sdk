@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStorageAmountSummaryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date for statistics collection, in the YYYYMMdd format.
+   * The statistical date in the YYYYMMdd format.
    * 
    * @example
    * 20241205
@@ -13,24 +13,30 @@ export class GetStorageAmountSummaryResponseBodyData extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The timestamp. This API operation does not return this field.
+   * The timestamp. This API does not return this data.
    * 
    * @example
-   * -
+   * 1749090705919
    */
   timestamp?: number;
   /**
    * @remarks
-   * The unit of the storage metric. This API operation does not return this field.
+   * The unit of the storage metric. This API does not return this data.
+   * 
+   * @example
+   * {}
    */
   unit?: { [key: string]: string };
   /**
    * @remarks
-   * The storage metrics. Valid values:
+   * The storage metrics, including:
    * - projectAmount
    * - schemaAmount
    * - tableAmount
    * - partitionAmount
+   * 
+   * @example
+   * {"projectAmount":16}
    */
   value?: { [key: string]: number };
   static names(): { [key: string]: string } {
@@ -74,10 +80,10 @@ export class GetStorageAmountSummaryResponseBody extends $dara.Model {
   data?: GetStorageAmountSummaryResponseBodyData;
   /**
    * @remarks
-   * The business error code, or an empty value.
+   * The business error code or a null value.
    * - If success is false, a business error code is returned.
    *  
-   * - If success is true, an empty value is returned.
+   * - If success is true, a null value is returned.
    * 
    * @example
    * success
@@ -93,7 +99,7 @@ export class GetStorageAmountSummaryResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.
+   * Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
    * 
    * @example
    * 200

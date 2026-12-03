@@ -5,13 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListJobMetricRequest extends $dara.Model {
   /**
    * @remarks
-   * The grouping basis.
-   * 
-   * > Valid values:
-   * > - project: grouping and aggregation by project
-   * > - quota: grouping and aggregation by quota
-   * > - type: grouping and aggregation by job type
-   * > - status: grouping and aggregation by job status
+   * The grouping criterion. Valid values:
+   * - project: grouping and aggregation by project
+   * - quota: grouping and aggregation by quota
+   * - type: grouping and aggregation by job type
+   * - status: grouping and aggregation by job status
    * 
    * @example
    * project
@@ -40,7 +38,7 @@ export class ListJobMetricRequest extends $dara.Model {
   project?: string[];
   /**
    * @remarks
-   * The list of compute quota nicknames used for filtering.
+   * The list of compute quota nicknames used for filtering jobs.
    */
   quota?: string[];
   /**

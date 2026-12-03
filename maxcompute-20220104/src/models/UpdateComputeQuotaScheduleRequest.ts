@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateComputeQuotaScheduleRequestBodyCondition extends $dara.Model {
   /**
    * @remarks
-   * The time when the plan takes effect.
+   * The effective period.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class UpdateComputeQuotaScheduleRequestBodyCondition extends $dara.Model 
 export class UpdateComputeQuotaScheduleRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The condition for the plan to take effect.
+   * The effective condition value.
    */
   condition?: UpdateComputeQuotaScheduleRequestBodyCondition;
   /**
@@ -53,10 +53,7 @@ export class UpdateComputeQuotaScheduleRequestBody extends $dara.Model {
   /**
    * @remarks
    * The type.
-   * 
-   * >Notice: 
-   * 
-   * Only daily is supported.
+   * >Notice: Currently, only daily is supported.</notice>
    * 
    * This parameter is required.
    * 
@@ -101,8 +98,7 @@ export class UpdateComputeQuotaScheduleRequest extends $dara.Model {
   /**
    * @remarks
    * The time zone.
-   * 
-   * > The default value is UTC+8.
+   * > Default value: UTC+8.
    * 
    * @example
    * UTC+8

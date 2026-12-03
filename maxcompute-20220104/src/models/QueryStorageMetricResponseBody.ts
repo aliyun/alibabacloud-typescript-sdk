@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class QueryStorageMetricResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The metadata of the metric.
+   * The metric metadata.
+   * 
+   * @example
+   * {"type":"standardStorage","project":"example_project","unit":"GB"}
    */
   metric?: { [key: string]: string };
   /**
    * @remarks
-   * The time series data.
+   * The observability time series data.
    */
   values?: number[][];
   static names(): { [key: string]: string } {
@@ -45,7 +48,7 @@ export class QueryStorageMetricResponseBodyDataMetrics extends $dara.Model {
 export class QueryStorageMetricResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The category of the metric.
+   * The category of the observability metric.
    * 
    * @example
    * storage
@@ -58,7 +61,7 @@ export class QueryStorageMetricResponseBodyData extends $dara.Model {
   metrics?: QueryStorageMetricResponseBodyDataMetrics[];
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the observability metric.
    * 
    * @example
    * summary
@@ -105,7 +108,7 @@ export class QueryStorageMetricResponseBodyData extends $dara.Model {
 export class QueryStorageMetricResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: QueryStorageMetricResponseBodyData;
   /**
@@ -127,16 +130,11 @@ export class QueryStorageMetricResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: Informational - The request was received and is being processed.
-   * 
-   * - 2xx: Success - The request was successfully received, understood, and accepted by the server.
-   * 
-   * - 3xx: Redirection - The request was redirected. Further action is needed to complete the request.
-   * 
-   * - 4xx: Client error - The request contains incorrect parameters or syntax, or cannot be fulfilled.
-   * 
-   * - 5xx: Server error - The server failed to fulfill the request for other reasons.
+   * - 1xx: Informational response. The request was received and is being processed.
+   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+   * - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
+   * - 5xx: Server error. The server failed to fulfill the request due to other reasons.
    * 
    * @example
    * 200

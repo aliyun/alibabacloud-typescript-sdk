@@ -13,7 +13,7 @@ export class ListMmsPartitionsRequestSorter extends $dara.Model {
   lastDdlTime?: string;
   /**
    * @remarks
-   * Sorts by number of rows.
+   * Sorts by the number of rows.
    * 
    * @example
    * desc
@@ -72,7 +72,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The maximum lastDdlTime value.
+   * The maximum value of lastDdlTime.
    * 
    * @example
    * 2024-12-17 19:44:42
@@ -80,7 +80,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   lastDdlTimeEnd?: string;
   /**
    * @remarks
-   * The minimum lastDdlTime value.
+   * The minimum value of lastDdlTime.
    * 
    * @example
    * 2024-12-17 15:44:42
@@ -88,7 +88,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   lastDdlTimeStart?: string;
   /**
    * @remarks
-   * The page number to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -96,7 +96,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries to return per page.
+   * The page size.
    * 
    * @example
    * 100
@@ -109,7 +109,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   status?: string[];
   /**
    * @remarks
-   * The ID of the table that contains the partition.
+   * The ID of the table to which the partition belongs.
    * 
    * @example
    * 20323
@@ -125,7 +125,7 @@ export class ListMmsPartitionsRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * Filters partitions whose metadata has been updated.
+   * Filters partitions with updated metadata.
    * 
    * @example
    * false

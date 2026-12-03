@@ -9,17 +9,25 @@ export class GetQuotaRequest extends $dara.Model {
   akProven?: string;
   /**
    * @remarks
-   * Specifies whether to include submodules. Valid values: -true: includes submodules. -false (default): does not include submodules.
+   * Specifies whether to include submodules. Valid values:
+   * - true: Includes submodules.
+   * - false: Does not include submodules. This is the default value.
    * 
    * @example
    * false
    */
   mock?: boolean;
   /**
+   * @remarks
+   * The region.
+   * 
    * @deprecated
    */
   region?: string;
   /**
+   * @remarks
+   * The tenant ID.
+   * 
    * @deprecated
    */
   tenantId?: string;

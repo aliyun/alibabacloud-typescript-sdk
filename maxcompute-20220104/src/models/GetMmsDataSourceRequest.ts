@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the description for the configuration items.
+   * Specifies the description language for the configuration items.
    * 
    * @example
    * en_US
@@ -13,7 +13,7 @@ export class GetMmsDataSourceRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether to obtain the specific configuration items of the data source.
+   * Specifies whether to retrieve the specific configuration items of the data source.
    * 
    * @example
    * true

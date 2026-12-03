@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsPartitionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+   * The ID of the database where the partition resides. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
    * 
    * @example
    * 12
@@ -13,7 +13,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+   * The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
    * 
    * @example
    * d1
@@ -21,7 +21,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The name of the destination MaxCompute project.
+   * The destination MaxCompute project name.
    * 
    * @example
    * mms_test
@@ -29,7 +29,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   dstProjectName?: string;
   /**
    * @remarks
-   * The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.
+   * The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.
    * 
    * @example
    * default
@@ -37,7 +37,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   dstSchemaName?: string;
   /**
    * @remarks
-   * The name of the destination MaxCompute table.
+   * The destination MaxCompute table.
    * 
    * @example
    * test
@@ -45,7 +45,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   dstTableName?: string;
   /**
    * @remarks
-   * The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.
+   * The destination MaxCompute partition value. By default, this value is the same as the source partition value.
    * 
    * @example
    * p1=1/p2=abc
@@ -61,7 +61,7 @@ export class GetMmsPartitionResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The time of the last DDL operation.
+   * lastDdlTime
    * 
    * @example
    * 2024-12-17 15:44:42

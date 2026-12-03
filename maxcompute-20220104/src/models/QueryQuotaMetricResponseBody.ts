@@ -6,6 +6,9 @@ export class QueryQuotaMetricResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
    * The metric metadata information.
+   * 
+   * @example
+   * {"unit":"Core","type":"totalUsedCpu"}
    */
   metric?: { [key: string]: string };
   /**
@@ -58,7 +61,7 @@ export class QueryQuotaMetricResponseBodyData extends $dara.Model {
   metrics?: QueryQuotaMetricResponseBodyDataMetrics[];
   /**
    * @remarks
-   * The name of the observed metric.
+   * The name of the monitoring metric.
    * 
    * @example
    * cpu
@@ -121,7 +124,7 @@ export class QueryQuotaMetricResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * plan \\"***\\" does not exist
+   * plan \"***\" does not exist
    */
   errorMsg?: string;
   /**
@@ -130,8 +133,8 @@ export class QueryQuotaMetricResponseBody extends $dara.Model {
    * - 1xx: Informational. The request was received and is being processed.
    * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
    * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-   * - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
-   * - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+   * - 4xx: Client error. The request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error. The server cannot fulfill the request due to other reasons.
    * 
    * @example
    * 200

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances extends $dara.Model {
   /**
    * @remarks
-   * The end time of the instance.
+   * The end time of the job execution. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1766780295000
@@ -21,7 +21,7 @@ export class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetric
   instanceId?: string;
   /**
    * @remarks
-   * The start time of the instance.
+   * The start time of the job execution. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1765765291000
@@ -55,17 +55,17 @@ export class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetric
 export class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics extends $dara.Model {
   /**
    * @remarks
-   * A list of instances.
+   * The list of instances.
    */
   instances?: ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances[];
   /**
    * @remarks
-   * A list of project names.
+   * The list of instance names.
    */
   projectNames?: string[];
   /**
    * @remarks
-   * The signature of the SQL job.
+   * The SQL job signature.
    * 
    * @example
    * YF3JMiEXEvZVmGzUXz6G4MtWVJk=
@@ -81,7 +81,7 @@ export class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetric
   unit?: string;
   /**
    * @remarks
-   * The compute usage.
+   * The usage.
    * 
    * @example
    * 32.67767215706408
@@ -133,7 +133,7 @@ export class ListComputeMetricsBySignatureResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -141,12 +141,12 @@ export class ListComputeMetricsBySignatureResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * An array containing the compute metrics for each signature.
+   * The list of signature-level statistics.
    */
   signatureComputeMetrics?: ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics[];
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of returned entries.
    * 
    * @example
    * 60
@@ -185,22 +185,17 @@ export class ListComputeMetricsBySignatureResponseBodyData extends $dara.Model {
 export class ListComputeMetricsBySignatureResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data payload of the response.
+   * The response data.
    */
   data?: ListComputeMetricsBySignatureResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code.
-   * 
-   * - `1xx`: Informational - The server has received the request and is processing it.
-   * 
-   * - `2xx`: Success - The server successfully received, understood, and accepted the request.
-   * 
-   * - `3xx`: Redirection - Further action is required to complete the request.
-   * 
-   * - `4xx`: Client Error - The request contains invalid syntax or cannot be fulfilled.
-   * 
-   * - `5xx`: Server Error - The server failed to fulfill a valid request.
+   * The HTTP status code. Valid values:
+   * - 1xx: Informational response. The request was received and is being processed.
+   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+   * - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
+   * - 5xx: Server error. The server failed to fulfill the request.
    * 
    * @example
    * 200

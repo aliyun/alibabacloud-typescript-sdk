@@ -13,7 +13,7 @@ export class DeleteMmsDataSourceResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * EA1320AB-7766-5EC7-B0F6-8B20E2298567

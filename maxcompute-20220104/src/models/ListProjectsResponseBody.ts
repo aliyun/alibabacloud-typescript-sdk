@@ -56,8 +56,7 @@ export class ListProjectsResponseBodyDataProjectsPropertiesEncryption extends $d
   algorithm?: string;
   /**
    * @remarks
-   * Specifies whether to enable data encryption for the project. For more information about data encryption, see 
-   * <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
+   * Specifies whether the data encryption feature is enabled for the project. For more information about data encryption, see <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
    * <props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
    * 
    * @example
@@ -66,7 +65,7 @@ export class ListProjectsResponseBodyDataProjectsPropertiesEncryption extends $d
   enable?: boolean;
   /**
    * @remarks
-   * The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key is a default key created internally by MaxCompute.
+   * The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a default key created internally by MaxCompute.
    * 
    * @example
    * dafault
@@ -134,7 +133,7 @@ export class ListProjectsResponseBodyDataProjectsPropertiesTableLifecycle extend
    * The lifecycle type. Valid values:
    * - **mandatory**: The LIFECYCLE clause is required. You must specify a lifecycle for the table.
    * - **optional**: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table never expires.
-   * - **inherit**: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of the odps.table.lifecycle.value parameter.
+   * - **inherit**: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is the value of the odps.table.lifecycle.value property.
    * 
    * @example
    * optional
@@ -174,7 +173,7 @@ export class ListProjectsResponseBodyDataProjectsPropertiesTableLifecycle extend
 export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow full table scans in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.
+   * Specifies whether full table scans are allowed in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.
    * 
    * @example
    * false
@@ -182,7 +181,7 @@ export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model 
   allowFullScan?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the DECIMAL data type of MaxCompute V2.0 for the project.
+   * Specifies whether the DECIMAL data type of MaxCompute V2.0 is enabled for the project.
    * 
    * @example
    * true
@@ -191,8 +190,8 @@ export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model 
   /**
    * @remarks
    * Specifies whether to enable EPS resource group routing for the data transfer service.
-   * - true: Data transfer tasks submitted by default in the project use the bound EPS resource group for the data transfer service.
-   * - false: Data transfer tasks submitted by default in the project use the shared EPS resource group for the data transfer service.
+   * - true: Data transfer tasks submitted by default in this project use the attached EPS resource group for the data transfer service.
+   * - false: Data transfer tasks submitted by default in this project use the shared EPS resource group for the data transfer service.
    * 
    * @example
    * true
@@ -231,7 +230,7 @@ export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model 
   tableLifecycle?: ListProjectsResponseBodyDataProjectsPropertiesTableLifecycle;
   /**
    * @remarks
-   * The time zone of the project, which is the odps.sql.timezone property.
+   * The time zone of the project, which corresponds to the `odps.sql.timezone` property.
    * 
    * @example
    * Asia/Shanghai
@@ -240,11 +239,11 @@ export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model 
   /**
    * @remarks
    * The EPS resource group of the <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
-   * <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) bound to the project.
+   * <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) attached to the project.
    * 
-   * - Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription EPS resource group for the data transfer service. Regardless of the default EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.
+   * - Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription data transfer EPS resource group. Regardless of the default data transfer EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.
    * 
-   * - Subscription EPS resource group for the data transfer service: The project is allowed to use the subscription EPS resource group for the data transfer service.
+   * - Subscription data transfer EPS resource group: The project is allowed to use the subscription data transfer EPS resource group.
    * 
    * @example
    * Default
@@ -252,12 +251,12 @@ export class ListProjectsResponseBodyDataProjectsProperties extends $dara.Model 
   tunnelQuota?: string;
   /**
    * @remarks
-   * The data type edition. Valid values:
-   * - **1**: MaxCompute V1.0 data type edition
-   * - **2**: MaxCompute V2.0 data type edition
-   * - **hive**: Hive-compatible data type edition
+   * The data type version. Valid values:
+   * - **1**: version 1.0
+   * - **2**: version 2.0
+   * - **hive**: Hive-compatible data types
    * 
-   * For more information about the differences among the three data type editions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
+   * For more information about the differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
    * <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
    * 
    * @example
@@ -357,7 +356,7 @@ export class ListProjectsResponseBodyDataProjectsSaleTag extends $dara.Model {
 export class ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtection extends $dara.Model {
   /**
    * @remarks
-   * If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
+   * If the data protection mechanism is enabled for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
    * 
    * @example
    * {
@@ -385,7 +384,7 @@ export class ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtec
   /**
    * @remarks
    * Specifies whether to enable the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
-   * <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) for the project to prohibit or allow data stream out of the project. The default enabling status is disabled.
+   * <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) for the project to prohibit or allow data streams to flow out of the project. The default enabling status is disabled.
    * 
    * @example
    * true
@@ -443,7 +442,7 @@ export class ListProjectsResponseBodyDataProjectsSecurityProperties extends $dar
   objectCreatorHasAccessPermission?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.
+   * Specifies whether to allow object creators to grant permissions on the objects. By default, this is allowed.
    * 
    * @example
    * true
@@ -520,7 +519,7 @@ export class ListProjectsResponseBodyDataProjects extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The total storage size. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after data compression at the project level.
+   * The total storage usage. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after compression at the project level.
    * 
    * @example
    * 16489027
@@ -528,7 +527,7 @@ export class ListProjectsResponseBodyDataProjects extends $dara.Model {
   costStorage?: string;
   /**
    * @remarks
-   * The creation time. The time is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1704380838000
@@ -536,9 +535,8 @@ export class ListProjectsResponseBodyDataProjects extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The default compute quota.
-   * This is used to allocate compute resources. If no compute quota is specified, jobs initiated in the project consume resources from the default quota. For more information about how to use compute resources, see <props="china">[Use of computing resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
-   * <props="intl">[Use of computing resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
+   * The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume resources from the default quota. For more information about how to use compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
+   * <props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
    * 
    * @example
    * os_PayAsYouGoQuota
@@ -602,8 +600,7 @@ export class ListProjectsResponseBodyDataProjects extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether to support schema-based storage.
-   * MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema-related operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+   * Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema-related operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
    * <props="intl">[Schema-related operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
    * 
    * @example
@@ -682,7 +679,7 @@ export class ListProjectsResponseBodyDataProjects extends $dara.Model {
 export class ListProjectsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The pagination token. The current operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.
+   * The pagination token. This operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kvikyUl3ChyRxN+qLPvtOb
@@ -690,7 +687,7 @@ export class ListProjectsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.
+   * The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.
    * 
    * @example
    * cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
@@ -742,7 +739,7 @@ export class ListProjectsResponseBodyData extends $dara.Model {
 export class ListProjectsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned results.
+   * The response data.
    */
   data?: ListProjectsResponseBodyData;
   /**

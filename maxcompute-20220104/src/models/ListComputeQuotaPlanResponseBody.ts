@@ -3,11 +3,41 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter extends $dara.Model {
+  /**
+   * @remarks
+   * The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.
+   * 
+   * @example
+   * 10
+   */
+  autoScaleCPULimit?: number;
+  /**
+   * @remarks
+   * The number of elastic reserved CUs.
+   * 
+   * @example
+   * 0
+   */
   elasticReservedCU?: number;
+  /**
+   * @remarks
+   * The maximum number of CUs.
+   * 
+   * @example
+   * 0
+   */
   maxCU?: number;
+  /**
+   * @remarks
+   * The minimum number of CUs.
+   * 
+   * @example
+   * 0
+   */
   minCU?: number;
   static names(): { [key: string]: string } {
     return {
+      autoScaleCPULimit: 'autoScaleCPULimit',
       elasticReservedCU: 'elasticReservedCU',
       maxCU: 'maxCU',
       minCU: 'minCU',
@@ -16,6 +46,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter extends 
 
   static types(): { [key: string]: any } {
     return {
+      autoScaleCPULimit: 'number',
       elasticReservedCU: 'number',
       maxCU: 'number',
       minCU: 'number',
@@ -32,11 +63,41 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter extends 
 }
 
 export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter extends $dara.Model {
+  /**
+   * @remarks
+   * The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.
+   * 
+   * @example
+   * 5
+   */
+  autoScaleCPULimit?: number;
+  /**
+   * @remarks
+   * The number of elastic reserved CUs.
+   * 
+   * @example
+   * 0
+   */
   elasticReservedCU?: number;
+  /**
+   * @remarks
+   * The maximum number of CUs.
+   * 
+   * @example
+   * 0
+   */
   maxCU?: number;
+  /**
+   * @remarks
+   * The minimum number of CUs.
+   * 
+   * @example
+   * 0
+   */
   minCU?: number;
   static names(): { [key: string]: string } {
     return {
+      autoScaleCPULimit: 'autoScaleCPULimit',
       elasticReservedCU: 'elasticReservedCU',
       maxCU: 'maxCU',
       minCU: 'minCU',
@@ -45,6 +106,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListPa
 
   static types(): { [key: string]: any } {
     return {
+      autoScaleCPULimit: 'number',
       elasticReservedCU: 'number',
       maxCU: 'number',
       minCU: 'number',
@@ -71,7 +133,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList e
   cluster?: string;
   /**
    * @remarks
-   * The time when the quota was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1730946421757
@@ -79,7 +141,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList e
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This is the UID of an Alibaba Cloud account.
+   * The UID of the Alibaba Cloud account that created the resource.
    * 
    * @example
    * 672863518
@@ -222,7 +284,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuota extends $dara.Mod
   cluster?: string;
   /**
    * @remarks
-   * The time when the quota was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1730247361356
@@ -230,7 +292,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuota extends $dara.Mod
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This is the UID of an Alibaba Cloud account.
+   * The UID of the Alibaba Cloud account that created the resource.
    * 
    * @example
    * 672863518
@@ -307,7 +369,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuota extends $dara.Mod
   tenantId?: string;
   /**
    * @remarks
-   * This corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the corresponding control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -375,7 +437,7 @@ export class ListComputeQuotaPlanResponseBodyDataPlanListQuota extends $dara.Mod
 export class ListComputeQuotaPlanResponseBodyDataPlanList extends $dara.Model {
   /**
    * @remarks
-   * The time when the plan was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1731394621890

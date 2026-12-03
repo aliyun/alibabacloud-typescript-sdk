@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRolesResponseBodyDataRolesAclFunction extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the function.
+   * The operations on the function.
    */
   actions?: string[];
   /**
@@ -45,7 +45,7 @@ export class ListRolesResponseBodyDataRolesAclFunction extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAclInstance extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the instance.
+   * The operations on the instance.
    */
   actions?: string[];
   /**
@@ -85,7 +85,7 @@ export class ListRolesResponseBodyDataRolesAclInstance extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAclPackage extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the package.
+   * The operations on the package.
    */
   actions?: string[];
   /**
@@ -125,7 +125,7 @@ export class ListRolesResponseBodyDataRolesAclPackage extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAclProject extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the project.
+   * The operations on the project.
    */
   actions?: string[];
   /**
@@ -165,7 +165,7 @@ export class ListRolesResponseBodyDataRolesAclProject extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAclResource extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the resource.
+   * The operations on the resource.
    */
   actions?: string[];
   /**
@@ -205,7 +205,7 @@ export class ListRolesResponseBodyDataRolesAclResource extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAclTable extends $dara.Model {
   /**
    * @remarks
-   * The operations that were performed on the table.
+   * The operations on the table.
    */
   actions?: string[];
   /**
@@ -245,32 +245,32 @@ export class ListRolesResponseBodyDataRolesAclTable extends $dara.Model {
 export class ListRolesResponseBodyDataRolesAcl extends $dara.Model {
   /**
    * @remarks
-   * The function.
+   * The functions.
    */
   function?: ListRolesResponseBodyDataRolesAclFunction[];
   /**
    * @remarks
-   * The instance.
+   * The instances.
    */
   instance?: ListRolesResponseBodyDataRolesAclInstance[];
   /**
    * @remarks
-   * The package.
+   * Package
    */
   package?: ListRolesResponseBodyDataRolesAclPackage[];
   /**
    * @remarks
-   * The project.
+   * The projects.
    */
   project?: ListRolesResponseBodyDataRolesAclProject[];
   /**
    * @remarks
-   * The resource.
+   * The resources.
    */
   resource?: ListRolesResponseBodyDataRolesAclResource[];
   /**
    * @remarks
-   * The table.
+   * The tables.
    */
   table?: ListRolesResponseBodyDataRolesAclTable[];
   static names(): { [key: string]: string } {
@@ -325,7 +325,7 @@ export class ListRolesResponseBodyDataRolesAcl extends $dara.Model {
 export class ListRolesResponseBodyDataRoles extends $dara.Model {
   /**
    * @remarks
-   * The ACL-based permissions that are granted to the role.
+   * The ACL authorization information of the role.
    */
   acl?: ListRolesResponseBodyDataRolesAcl;
   /**
@@ -338,7 +338,7 @@ export class ListRolesResponseBodyDataRoles extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The policy that is attached to the role.
+   * The policy authorization information of the role.
    * 
    * @example
    * {
@@ -398,7 +398,7 @@ export class ListRolesResponseBodyDataRoles extends $dara.Model {
 export class ListRolesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The MaxCompute project-level roles.
+   * The list of roles.
    */
   roles?: ListRolesResponseBodyDataRoles[];
   static names(): { [key: string]: string } {
@@ -433,7 +433,7 @@ export class ListRolesResponseBody extends $dara.Model {
   data?: ListRolesResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0a06dfe716686526652451361e80ae

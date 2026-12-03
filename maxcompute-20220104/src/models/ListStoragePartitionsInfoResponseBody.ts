@@ -29,7 +29,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   fileSizeUnit?: string;
   /**
    * @remarks
-   * Indicates whether the table is partitioned. This API operation returns only partition information. You can ignore this field.
+   * Specifies whether the table is partitioned. This operation returns only partition information. You can ignore this field.
    * 
    * @example
    * false
@@ -37,8 +37,8 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   isPartitioned?: boolean;
   /**
    * @remarks
-   * The last access time of the data in the partition.
-   * > The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected if the partition has not been accessed after the upgrade or if it is accessed through ALGO jobs or Hologres direct read.
+   * The last access time of the partition data.
+   * > The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected for partitions that have not been accessed since the upgrade, or for accesses made through ALGO jobs or Hologres direct read.
    * 
    * @example
    * 1694589365
@@ -46,7 +46,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   lastAccessTime?: number;
   /**
    * @remarks
-   * The partition name.
+   * The name of the partition.
    * 
    * @example
    * ds=20241201
@@ -54,7 +54,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   partition?: string;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * odps_project
@@ -62,15 +62,15 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   projectName?: string;
   /**
    * @remarks
-   * The year-over-year comparison of the total storage capacity over the recent {$recentDays} days. This API operation does not return this value.
+   * The period-over-period comparison of the total storage volume over the recent {$recentDays} days. This operation does not return this value.
    * 
    * @example
-   * 1%
+   * 0.01
    */
   rate?: number;
   /**
    * @remarks
-   * The schema name.
+   * The name of the schema.
    * 
    * @example
    * schema
@@ -79,9 +79,9 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   /**
    * @remarks
    * The storage type. Valid values:
-   * - standard: Standard storage.
-   * - lowfrequency: Low-frequency storage.
-   * - longterm: Long-term storage.
+   * - standard: standard storage
+   * - lowfrequency: low-frequency storage
+   * - longterm: long-term storage
    * 
    * @example
    * standard
@@ -89,7 +89,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   storageType?: string;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * bank_data
@@ -102,7 +102,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
    * >> - The table is used as an input table in SQL computing tasks.
    * >> - The table is downloaded by using Tunnel.
    * >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is currently unavailable). The access frequency increases by 1 for each additional access.
-   * > - The statistics for this data have been gradually upgraded since July 2023. Accesses that did not occur after the upgrade or accesses made through ALGO jobs or Hologres direct read cannot be counted in the access frequency.
+   * > - The statistics for this data have been gradually upgraded since July 2023. Accesses that occurred before the upgrade, or accesses made through ALGO jobs or Hologres direct read, are not included in the access frequency.
    * 
    * @example
    * 10
@@ -111,7 +111,7 @@ export class ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList e
   /**
    * @remarks
    * The total amount of accessed data.
-   * > The amount of data read by all access behaviors.
+   * > The total volume of data read by all access behaviors.
    * 
    * @example
    * 1
@@ -277,10 +277,10 @@ export class ListStoragePartitionsInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code. Valid values:
-   * - 1xx: Informational response. The request was received and is being processed.
-   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
-   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-   * - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+   * - 1xx: Informational response. The request has been received and is being processed.
+   * - 2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
+   * - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
    * - 5xx: Server error. The server failed to fulfill the request due to other reasons.
    * 
    * @example

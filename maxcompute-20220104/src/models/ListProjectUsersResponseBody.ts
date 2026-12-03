@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProjectUsersResponseBodyDataUsers extends $dara.Model {
   /**
    * @remarks
-   * The name of the user.
+   * The username.
    * 
    * @example
    * userA
@@ -35,7 +35,7 @@ export class ListProjectUsersResponseBodyDataUsers extends $dara.Model {
 export class ListProjectUsersResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * An array that contains users.
+   * The list of users.
    */
   users?: ListProjectUsersResponseBodyDataUsers[];
   static names(): { [key: string]: string } {

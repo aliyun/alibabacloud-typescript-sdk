@@ -5,64 +5,34 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateQuotaPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The request body parameters.
+   * The JSON object that contains the plan name and quota configurations. Each item in quota.subQuotaInfoList must include the nickName of the secondary quota. If the request body contains a tenant ID or region ID, it must match the tenant ID and region ID of the current request. Replace the quota and CU values in the example with the current configurations of the target plan.
    * 
    * @example
    * {
-   *   "name": "planA",
-   *   // The following is a level-1 quota. You can select only the fields related to the plan.
-   *   "quota": {
-   *     "name": "a",
-   *     "nickName": "aaa_nick",
-   *     "tenantId": "10001",
-   *     "regionId": "cn-hangzhou",
-   *     "parentId": "0",
-   *     "cluster": "AT-ODPS-TEST3",
-   *     "parameter": {
-   *         "minCU": 40,
-   *         "maxCU": 40,
-   *         "adhocCU": 0,
-   *         "elasticMinCU": 40,
-   *         "elasticMaxCU": 40,
-   *         "enablePreemptiveScheduling": false,
-   *         "forceReservedMin": true,
-   *         "enablePriority": false,
-   *         "singleJobCULimit": 100,
-   *         "adhocQuotaBeginTimeInSec": 1345,
-   *         "adhocQuotaEndTimeInSec": 1234,
-   *         "ignoreAdhocQuota": false
-   *     },
-   *     "subQuotaInfoList": [
-   *         {
-   *             "nickName": "WlmFuxiSecondaryOnlineQuotaTest",
-   *             "name": "WlmFuxiSecondaryOnlineQuotaTest",
-   *             "type": "FUXI_ONLINE",
-   *             "tenantId": "10001",
-   *             "regionId": "cn-hangzhou",
-   *             "cluster": "AT-ODPS-TEST3",
-   *             "parameter": {
-   *                 "minCU": 40,
-   *                 "maxCU": 40,
-   *                 "adhocCU": 0,
-   *                 "elasticMinCU": 40,
-   *                 "elasticMaxCU": 40,
-   *                 "enablePreemptiveScheduling": false,
-   *                 "forceReservedMin": true,
-   *                 "enablePriority": false,
-   *                 "singleJobCULimit": 100,
-   *                 "adhocQuotaBeginTimeInSec": 1345,
-   *                 "adhocQuotaEndTimeInSec": 1234,
-   *                 "ignoreAdhocQuota": false
-   *             }
-   *         }
-   *     ]
-   *   }
+   *   "name": "business_hours",
+   *   "quota": {
+   *     "nickName": "example_compute_p",
+   *     "parameter": {
+   *       "minCU": 40,
+   *       "maxCU": 40
+   *     },
+   *     "subQuotaInfoList": [
+   *       {
+   *         "nickName": "example_compute_batch",
+   *         "type": "FUXI_ONLINE",
+   *         "parameter": {
+   *           "minCU": 40,
+   *           "maxCU": 40
+   *         }
+   *       }
+   *     ]
+   *   }
    * }
    */
   body?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -70,7 +40,7 @@ export class UpdateQuotaPlanRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249

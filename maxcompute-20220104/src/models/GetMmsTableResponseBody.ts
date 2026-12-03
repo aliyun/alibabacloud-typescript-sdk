@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsTableResponseBodyDataSchemaColumns extends $dara.Model {
   /**
    * @remarks
-   * The comment of the column.
+   * The column comment.
    * 
    * @example
    * user id
@@ -29,7 +29,7 @@ export class GetMmsTableResponseBodyDataSchemaColumns extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the column can be null.
+   * Specifies whether the column is nullable.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class GetMmsTableResponseBodyDataSchemaColumns extends $dara.Model {
   nullable?: boolean;
   /**
    * @remarks
-   * The data type of the column.
+   * The column type.
    * 
    * @example
    * bigint
@@ -75,7 +75,7 @@ export class GetMmsTableResponseBodyDataSchemaColumns extends $dara.Model {
 export class GetMmsTableResponseBodyDataSchemaPartitions extends $dara.Model {
   /**
    * @remarks
-   * The comment of the column.
+   * The column comment.
    * 
    * @example
    * first partition level
@@ -99,7 +99,7 @@ export class GetMmsTableResponseBodyDataSchemaPartitions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the column can be null.
+   * Specifies whether the column is nullable.
    * 
    * @example
    * false
@@ -107,7 +107,7 @@ export class GetMmsTableResponseBodyDataSchemaPartitions extends $dara.Model {
   nullable?: boolean;
   /**
    * @remarks
-   * The data type of the column.
+   * The column type.
    * 
    * @example
    * string
@@ -145,12 +145,12 @@ export class GetMmsTableResponseBodyDataSchemaPartitions extends $dara.Model {
 export class GetMmsTableResponseBodyDataSchema extends $dara.Model {
   /**
    * @remarks
-   * All common columns.
+   * All regular columns.
    */
   columns?: GetMmsTableResponseBodyDataSchemaColumns[];
   /**
    * @remarks
-   * The comment of the table.
+   * The table comment.
    * 
    * @example
    * for mms test
@@ -166,7 +166,7 @@ export class GetMmsTableResponseBodyDataSchema extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * All partition key columns.
+   * All partition columns.
    */
   partitions?: GetMmsTableResponseBodyDataSchemaPartitions[];
   static names(): { [key: string]: string } {
@@ -221,7 +221,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The destination MaxCompute table name. By default, this name matches the original table name.
+   * The name of the destination MaxCompute table. By default, this name is the same as the source table name.
    * 
    * @example
    * test
@@ -229,7 +229,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   dstName?: string;
   /**
    * @remarks
-   * The destination MaxCompute project name.
+   * The name of the destination MaxCompute project.
    * 
    * @example
    * mms_test
@@ -237,7 +237,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   dstProjectName?: string;
   /**
    * @remarks
-   * The destination MaxCompute schema name. This value is null if the destination MaxCompute project does not enable the schema layer.
+   * The name of the destination MaxCompute schema. If the schema layer is not enabled for the destination MaxCompute project, this value is null.
    * 
    * @example
    * default
@@ -253,7 +253,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * Indicates whether the table is a partitioned table.
+   * Specifies whether the table is a partitioned table.
    * 
    * @example
    * true
@@ -261,7 +261,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   hasPartitions?: boolean;
   /**
    * @remarks
-   * The table ID.
+   * table ID
    * 
    * @example
    * 22
@@ -269,7 +269,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The input format.
+   * inputFormat
    * 
    * @example
    * org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
@@ -277,7 +277,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   inputFormat?: string;
   /**
    * @remarks
-   * The last DDL time.
+   * lastDdlTime
    * 
    * @example
    * 2024-12-17 15:44:42
@@ -309,7 +309,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   numRows?: number;
   /**
    * @remarks
-   * The output format.
+   * outputFormat
    * 
    * @example
    * org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
@@ -317,7 +317,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   outputFormat?: string;
   /**
    * @remarks
-   * The owner of the table.
+   * The table owner.
    * 
    * @example
    * Hive
@@ -333,7 +333,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   partitions?: number;
   /**
    * @remarks
-   * The number of partitions that are being migrated.
+   * The number of partitions being migrated.
    * 
    * @example
    * 20
@@ -341,7 +341,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   partitionsDoing?: number;
   /**
    * @remarks
-   * The number of partitions that are migrated.
+   * The number of partitions that have been migrated.
    * 
    * @example
    * 80
@@ -362,7 +362,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   schema?: GetMmsTableResponseBodyDataSchema;
   /**
    * @remarks
-   * The serializer/deserializer (SerDe).
+   * serde
    * 
    * @example
    * org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
@@ -410,7 +410,7 @@ export class GetMmsTableResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Indicates whether the metadata is updated.
+   * Specifies whether the metadata is updated.
    * 
    * @example
    * false

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMmsFetchMetadataJobRequest extends $dara.Model {
   /**
    * @remarks
-   * Updates metadata for the specified source database, schema, or dataset.
+   * Updates the metadata of the specified source database, schema, or dataset.
    * 
    * @example
    * default
@@ -13,7 +13,7 @@ export class CreateMmsFetchMetadataJobRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * Updates metadata for the specified source tables.
+   * Specifies the source tables whose metadata you want to update.
    */
   tableNames?: string[];
   static names(): { [key: string]: string } {

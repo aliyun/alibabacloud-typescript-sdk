@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsDbResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The database description.
+   * The description of the database.
    * 
    * @example
    * for mms_test
@@ -13,7 +13,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.
+   * The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
    * 
    * @example
    * default
@@ -29,7 +29,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   dstProjectName?: string;
   /**
    * @remarks
-   * Other information stored in JSON format.
+   * The additional information stored in JSON format.
    * 
    * @example
    * {}
@@ -37,7 +37,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * The database ID.
+   * The ID of the database.
    * 
    * @example
    * 63
@@ -45,7 +45,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The last DDL time.
+   * last ddl time
    * 
    * @example
    * 2024-12-17 15:44:42
@@ -61,7 +61,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * mms_test
@@ -77,7 +77,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   numRows?: number;
   /**
    * @remarks
-   * The database owner.
+   * The owner of the database.
    * 
    * @example
    * System user
@@ -93,7 +93,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   partitions?: number;
   /**
    * @remarks
-   * The partitions that are being migrated.
+   * The partitions being migrated.
    * 
    * @example
    * 200
@@ -101,7 +101,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   partitionsDoing?: number;
   /**
    * @remarks
-   * The number of partitions whose migration is complete.
+   * The partitions that have been migrated.
    * 
    * @example
    * 1400
@@ -109,7 +109,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   partitionsDone?: number;
   /**
    * @remarks
-   * The partitions that failed during migration.
+   * The partitions that failed to migrate.
    * 
    * @example
    * 400
@@ -117,7 +117,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   partitionsFailed?: number;
   /**
    * @remarks
-   * The size of the database in bytes.
+   * The size of the database data, in bytes.
    * 
    * @example
    * 323232332
@@ -157,7 +157,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   tables?: number;
   /**
    * @remarks
-   * The tables that are being migrated.
+   * The tables being migrated.
    * 
    * @example
    * 20
@@ -165,7 +165,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   tablesDoing?: number;
   /**
    * @remarks
-   * Tables for which migration has completed
+   * The tables that have been migrated.
    * 
    * @example
    * 120
@@ -181,7 +181,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   tablesFailed?: number;
   /**
    * @remarks
-   * The tables whose migration is partially complete.
+   * The tables that are partially migrated.
    * 
    * @example
    * 20
@@ -189,7 +189,7 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
   tablesPartDone?: number;
   /**
    * @remarks
-   * Indicates whether the metadata is updated.
+   * Indicates whether the metadata has been updated.
    * 
    * @example
    * true
@@ -265,12 +265,12 @@ export class GetMmsDbResponseBodyData extends $dara.Model {
 export class GetMmsDbResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetMmsDbResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 90D64EB6-2962-5B1C-A039-BC41C8176C7F

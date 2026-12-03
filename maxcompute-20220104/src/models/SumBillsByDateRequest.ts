@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumBillsByDateRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the cost statistics period.
+   * The end time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1718590596556
@@ -13,12 +13,12 @@ export class SumBillsByDateRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * A list of instance names. In this context, an instance is a MaxCompute project.
+   * The list of instance names.
    */
   projectNames?: string[];
   /**
    * @remarks
-   * The start time of the cost statistics period.
+   * The start time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1715393576201
@@ -26,7 +26,7 @@ export class SumBillsByDateRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * The statistics type. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+   * The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billing item).
    * 
    * @example
    * PROJECT
@@ -34,7 +34,7 @@ export class SumBillsByDateRequest extends $dara.Model {
   statsType?: string;
   /**
    * @remarks
-   * The number of top results to return, sorted by cost.
+   * The number of top items to return after sorting by cost.
    * 
    * @example
    * 8

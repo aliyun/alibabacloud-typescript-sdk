@@ -5,22 +5,34 @@ import * as $dara from '@darabonba/typescript';
 export class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills extends $dara.Model {
   /**
    * @remarks
-   * The cost of the item.
+   * The cost.
+   * 
+   * @example
+   * 433
    */
   cost?: string;
   /**
    * @remarks
-   * The currency of the cost.
+   * The currency.
+   * 
+   * @example
+   * RMB
    */
   currency?: string;
   /**
    * @remarks
-   * The name of the billable item.
+   * The value is empty.
+   * 
+   * @example
+   * empty
    */
   itemName?: string;
   /**
    * @remarks
-   * The item\\"s percentage of the daily total cost.
+   * The percentage of the cost in the current total cost. The value does not include the percent sign.
+   * 
+   * @example
+   * 60
    */
   percentage?: number;
   static names(): { [key: string]: string } {
@@ -53,22 +65,31 @@ export class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsIte
 export class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills extends $dara.Model {
   /**
    * @remarks
-   * The cost for the day.
+   * The cost information.
+   * 
+   * @example
+   * 31
    */
   cost?: string;
   /**
    * @remarks
-   * The currency of the cost.
+   * The currency.
+   * 
+   * @example
+   * RMB
    */
   currency?: string;
   /**
    * @remarks
-   * The date. Format: YYYYMMDD.
+   * The statistics date. The format is yyyyMMdd.
+   * 
+   * @example
+   * 20260409
    */
   dateTime?: string;
   /**
    * @remarks
-   * An array of detailed bills for the item on the specified day.
+   * The list of billable items.
    */
   itemBills?: SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills[];
   static names(): { [key: string]: string } {
@@ -104,32 +125,49 @@ export class SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills ex
 export class SumDailyBillsByItemResponseBodyDataItemSummaryBills extends $dara.Model {
   /**
    * @remarks
-   * The currency of the cost.
+   * The currency.
+   * 
+   * @example
+   * RMB
    */
   currency?: string;
   /**
    * @remarks
-   * An array of daily cost summaries for the item.
+   * The summary information of daily bills.
    */
   dailySumBills?: SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills[];
   /**
    * @remarks
-   * The name of the billable item.
+   * The item name. If the billable item type is PROJECT, this parameter indicates the instance name. If the billable item type is FEE_ITEM, the value may be DRStorage, ComputationSql, Storage, or others. If the value represents the total sum, the default value $sum is used.
+   * 
+   * @example
+   * DRStorage
    */
   itemName?: string;
   /**
    * @remarks
-   * The item\\"s percentage of the total cost.
+   * The percentage of the cost in the current total cost. The value does not include the percent sign.
+   * 
+   * @example
+   * 50
    */
   percentage?: number;
   /**
    * @remarks
-   * The specification code of the item.
+   * The specification type. Valid values:
+   * - OdpsStandard: pay-as-you-go Standard Edition
+   * - OdpsPlusStandard: subscription
+   * 
+   * @example
+   * OdpsStandard
    */
   specCode?: string;
   /**
    * @remarks
-   * The total cost of the item.
+   * The total cost of the following billable items.
+   * 
+   * @example
+   * 10000
    */
   totalCost?: string;
   static names(): { [key: string]: string } {
@@ -169,22 +207,31 @@ export class SumDailyBillsByItemResponseBodyDataItemSummaryBills extends $dara.M
 export class SumDailyBillsByItemResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * An array of item-level cost summaries.
+   * The summary information of billable items.
    */
   itemSummaryBills?: SumDailyBillsByItemResponseBodyDataItemSummaryBills[];
   /**
    * @remarks
    * The current page number.
+   * 
+   * @example
+   * 2
    */
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of records per page.
+   * 
+   * @example
+   * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records.
+   * 
+   * @example
+   * 60
    */
   totalCount?: number;
   static names(): { [key: string]: string } {
@@ -220,17 +267,28 @@ export class SumDailyBillsByItemResponseBodyData extends $dara.Model {
 export class SumDailyBillsByItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: SumDailyBillsByItemResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code.
+   * The HTTP status code. Valid values:
+   * - 1xx: informational response. The request was received and is being processed.
+   * - 2xx: success. The request was successfully received, understood, and accepted by the server.
+   * - 3xx: redirection. The request was redirected and further action is required to complete it.
+   * - 4xx: client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+   * - 5xx: server error. The server failed to fulfill the request due to other reasons.
+   * 
+   * @example
+   * 200
    */
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier for the request.
+   * The request ID.
+   * 
+   * @example
+   * 0bc3b4ab17217876841756121e1349
    */
   requestId?: string;
   static names(): { [key: string]: string } {

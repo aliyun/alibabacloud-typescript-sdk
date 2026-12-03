@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMmsDataSourceConfigItemsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language for the descriptions of the configuration items. Defaults to Chinese (`zh_CN`).
+   * Specifies the language for the configuration item descriptions. Default value: Chinese.
    * 
    * @example
    * zh_CN

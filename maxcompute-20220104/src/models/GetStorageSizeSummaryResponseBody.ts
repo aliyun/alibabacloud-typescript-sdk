@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetStorageSizeSummaryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date of statistics.
+   * The statistical date.
+   * The format is YYYYMMDD.
    * 
    * @example
    * 20241205
@@ -13,7 +14,7 @@ export class GetStorageSizeSummaryResponseBodyData extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The timestamp of the last data update.
+   * The timestamp when the data was last updated.
    * 
    * @example
    * 1749090705919
@@ -21,27 +22,19 @@ export class GetStorageSizeSummaryResponseBodyData extends $dara.Model {
   timestamp?: number;
   /**
    * @remarks
-   * The unit of the storage metric usage. It includes:
-   * 
+   * The unit of the storage metric usage, including:
    * - lowFreqStorage
-   * 
    * - standardStorage
-   * 
    * - longTermStorage
-   * 
    * - totalStorage
    */
   unit?: { [key: string]: string };
   /**
    * @remarks
-   * The storage metrics. It includes:
-   * 
+   * The storage metrics, including:
    * - lowFreqStorage
-   * 
    * - standardStorage
-   * 
    * - longTermStorage
-   * 
    * - totalStorage
    */
   value?: { [key: string]: number };
@@ -86,11 +79,10 @@ export class GetStorageSizeSummaryResponseBody extends $dara.Model {
   data?: GetStorageSizeSummaryResponseBodyData;
   /**
    * @remarks
-   * The business error code or an empty value.
-   * 
+   * The business error code or a null value.
    * - If success is false, a business error code is returned.
-   * 
-   * - If success is true, an empty value is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * success
@@ -98,7 +90,7 @@ export class GetStorageSizeSummaryResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The description of the error.
+   * The error message.
    * 
    * @example
    * this quota is not exist.
@@ -106,7 +98,7 @@ export class GetStorageSizeSummaryResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.
+   * Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
    * 
    * @example
    * 200

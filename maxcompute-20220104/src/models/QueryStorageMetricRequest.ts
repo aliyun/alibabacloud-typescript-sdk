@@ -5,27 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class QueryStorageMetricRequest extends $dara.Model {
   /**
    * @remarks
-   * The names of the projects.
+   * The project name.
    */
   projectList?: string[];
   /**
    * @remarks
-   * The storage class. Valid values include the following:
-   * 
+   * The storage type. Valid values:
    * - totalStorage
-   * 
    * - longTermStorage
-   * 
    * - lowFreqStorage
-   * 
    * - standardStorage
-   * 
    * - recycleBinStorage
    */
   typeList?: string[];
   /**
    * @remarks
-   * The end of the time range to query.
+   * The end time of the query range. The value is a UNIX timestamp in seconds. The value must be later than the start time.
    * 
    * This parameter is required.
    * 
@@ -35,7 +30,7 @@ export class QueryStorageMetricRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The start of the time range to query.
+   * The start time of the query range. The value is a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the end time.
    * 
    * This parameter is required.
    * 

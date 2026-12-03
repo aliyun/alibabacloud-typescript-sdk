@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStorageAmountSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The date for statistics collection. The value is at the day level and must be in the YYYYMMdd format.
+   * The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
    * 
    * @example
    * 20241205

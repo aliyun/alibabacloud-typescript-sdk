@@ -19,7 +19,7 @@ export class ListJobSnapshotInfosRequest extends $dara.Model {
   /**
    * @remarks
    * The start timestamp.
-   * > This parameter is invalid. The end timestamp specifies the snapshot time to query.
+   * > This parameter is invalid. The end timestamp is the snapshot time that you want to view.
    * 
    * @example
    * 1706840714
@@ -27,7 +27,7 @@ export class ListJobSnapshotInfosRequest extends $dara.Model {
   from?: number;
   /**
    * @remarks
-   * The job instance Id.
+   * The job instance IDs.
    */
   instanceIdList?: string[];
   /**

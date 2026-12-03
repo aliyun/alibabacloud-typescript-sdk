@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -13,7 +13,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time. A Unix timestamp in milliseconds is used.
    * 
    * @example
    * 1718155201628
@@ -21,7 +21,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   createTime?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that is used to create the resource.
+   * The ID of the creator.
    * 
    * @example
    * 672863518
@@ -53,7 +53,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   nickName?: string;
   /**
    * @remarks
-   * The description of the level-2 quota.
+   * The quota configuration parameters.
    * 
    * @example
    * {
@@ -77,7 +77,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   regionId?: string;
   /**
    * @remarks
-   * Resource status.
+   * The resource status.
    * 
    * @example
    * ON
@@ -85,7 +85,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   status?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -93,7 +93,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
   tenantId?: string;
   /**
    * @remarks
-   * The type of quota.
+   * The quota type.
    * 
    * @example
    * FUXI_ONLINE
@@ -156,7 +156,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList extend
 export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -164,7 +164,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the level-1 quota was created.
+   * The creation time. A Unix timestamp in milliseconds is used.
    * 
    * @example
    * 1719886322347
@@ -172,7 +172,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that is used to create the resource.
+   * The UID of the Alibaba Cloud account of the creator.
    * 
    * @example
    * 672863518
@@ -204,7 +204,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   nickName?: string;
   /**
    * @remarks
-   * The description of the level-2 quota.
+   * The compute unit (CU) parameter of the level-1 quota.
    * 
    * @example
    * {
@@ -228,7 +228,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status of the resource.
+   * The resource status.
    * 
    * @example
    * ON
@@ -236,12 +236,12 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of subquotas.
+   * The list of level-2 quotas.
    */
   subQuotaInfoList?: GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList[];
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -249,7 +249,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The type of quota.
+   * The quota type.
    * 
    * @example
    * FUXI_ONLINE
@@ -317,7 +317,7 @@ export class GetComputeEffectivePlanResponseBodyDataQuota extends $dara.Model {
 export class GetComputeEffectivePlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the quota plan was created.
+   * The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.
    * 
    * @example
    * 1714356241163
@@ -325,12 +325,10 @@ export class GetComputeEffectivePlanResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Whether it is currently effective.
-   * 
-   * > A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+   * Indicates whether the plan is effective.
    * 
    * @example
-   * true/false
+   * true
    */
   isEffective?: boolean;
   /**
@@ -343,7 +341,7 @@ export class GetComputeEffectivePlanResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The details of the quota.
+   * The quota attributes.
    */
   quota?: GetComputeEffectivePlanResponseBodyDataQuota;
   static names(): { [key: string]: string } {
@@ -379,7 +377,7 @@ export class GetComputeEffectivePlanResponseBodyData extends $dara.Model {
 export class GetComputeEffectivePlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetComputeEffectivePlanResponseBodyData;
   /**
@@ -395,22 +393,17 @@ export class GetComputeEffectivePlanResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * plan \\"***\\" does not exist
+   * plan \"***\" does not exist
    */
   errorMsg?: string;
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: informational response. The request is received and is being processed.
-   * 
-   * - 2xx: success. The request is successfully received, understood, and accepted by the server.
-   * 
-   * - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-   * 
-   * - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
-   * 
-   * - 5xx: server error. The server cannot meet requirements due to other reasons.
+   * - 1xx: Informational - The request has been received and is being processed.
+   * - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
+   * - 4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error - The server is unable to fulfill the request due to other reasons.
    * 
    * @example
    * 200
@@ -418,7 +411,7 @@ export class GetComputeEffectivePlanResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 688003E1-D1B4-5468-957E-2FFB3AC8D79B

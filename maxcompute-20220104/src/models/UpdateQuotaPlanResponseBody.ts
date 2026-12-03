@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateQuotaPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * Returns success if the operation succeeds.
    * 
    * @example
    * success
@@ -13,7 +13,7 @@ export class UpdateQuotaPlanResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0a06dfe516688379832875789e2c65

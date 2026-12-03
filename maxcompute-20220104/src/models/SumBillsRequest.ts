@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumBillsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the billing cycle.
+   * The end time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
    * 
    * @example
    * 1776232895313
@@ -13,12 +13,12 @@ export class SumBillsRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * A list of instance names. This parameter is not required if `statsType` is set to `FEE_ITEM`.
+   * The list of instance names. If statsType is set to FEE_ITEM, you do not need to specify this parameter.
    */
   projectNames?: string[];
   /**
    * @remarks
-   * The start time of the billing cycle.
+   * The start time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
    * 
    * @example
    * 1715393576201
@@ -26,7 +26,7 @@ export class SumBillsRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * The dimension by which to summarize costs. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+   * The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billable item).
    * 
    * @example
    * PROJECT
@@ -34,7 +34,7 @@ export class SumBillsRequest extends $dara.Model {
   statsType?: string;
   /**
    * @remarks
-   * The number of top results to return after sorting by cost.
+   * The number of top items to return after the costs are sorted.
    * 
    * @example
    * 5

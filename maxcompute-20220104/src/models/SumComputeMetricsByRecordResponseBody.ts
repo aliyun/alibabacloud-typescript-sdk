@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords extends $dara.Model {
   /**
    * @remarks
-   * The statistics date. The format is yyyyMMdd.
+   * The statistical date. The format is yyyyMMdd.
    * 
    * @example
    * 20260411
@@ -13,7 +13,7 @@ export class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords extend
   dateTime?: string;
   /**
    * @remarks
-   * This day\\"s usage as a percentage of the total usage for the specified period. The value does not include a percent sign (%).
+   * The percentage of the usage out of the total current usage. The value does not include the percent sign.
    * 
    * @example
    * 50
@@ -21,7 +21,7 @@ export class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords extend
   percentage?: number;
   /**
    * @remarks
-   * The record count.
+   * The number of records.
    * 
    * @example
    * 1200
@@ -55,12 +55,12 @@ export class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords extend
 export class SumComputeMetricsByRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * A list of daily usage records.
+   * The list of daily usage records.
    */
   dailyComputeRecords?: SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords[];
   /**
    * @remarks
-   * The usage type. For example: ComputationSql
+   * The usage type. Example: ComputationSql.
    * 
    * @example
    * ComputationSql
@@ -101,16 +101,11 @@ export class SumComputeMetricsByRecordResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: Informational. The server has received the request and is processing it.
-   * 
-   * - 2xx: Success. The server successfully received, understood, and accepted the request.
-   * 
-   * - 3xx: Redirection. The client must take further action to complete the request.
-   * 
-   * - 4xx: Client-side error. The request contains invalid syntax or parameters and cannot be fulfilled.
-   * 
-   * - 5xx: Server-side error. The server failed to fulfill a valid request.
+   * - 1xx: Informational - The request was received and is being processed.
+   * - 2xx: Success - The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection - The request was redirected, and further action is required to complete it.
+   * - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error - The server failed to fulfill the request due to other reasons.
    * 
    * @example
    * 200

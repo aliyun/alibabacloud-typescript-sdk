@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsAsyncTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-17 15:44:00
@@ -13,7 +13,7 @@ export class GetMmsAsyncTaskResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-17 17:44:17
@@ -77,7 +77,7 @@ export class GetMmsAsyncTaskResponseBodyData extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-17 15:44:17

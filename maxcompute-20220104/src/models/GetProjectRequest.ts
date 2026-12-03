@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetProjectRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to include additional information (securityProperties, superAdmins).
+   * Specifies whether to include additional information, such as securityProperties and superAdmins.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class GetProjectRequest extends $dara.Model {
   verbose?: boolean;
   /**
    * @remarks
-   * Specifies whether to include additional information (productType).
+   * Specifies whether to include additional information, such as productType.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class GetProjectRequest extends $dara.Model {
   withQuotaProductType?: boolean;
   /**
    * @remarks
-   * Specifies whether to include additional information (properties.storageTierInfo).
+   * Specifies whether to include additional information, such as properties.storageTierInfo.
    * 
    * @example
    * true

@@ -58,7 +58,7 @@ export class ListMmsDataSourcesResponseBodyDataObjectListConfig extends $dara.Mo
   required?: boolean;
   /**
    * @remarks
-   * The specific file type when the type is file, such as .keytab.
+   * The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.
    * 
    * @example
    * .keytab
@@ -248,6 +248,9 @@ export class ListMmsDataSourcesResponseBodyDataObjectList extends $dara.Model {
   /**
    * @remarks
    * The cause of the metadata update task failure.
+   * 
+   * @example
+   * unexpected exception
    */
   scanErrMsg?: string;
   /**
@@ -261,9 +264,12 @@ export class ListMmsDataSourcesResponseBodyDataObjectList extends $dara.Model {
   /**
    * @remarks
    * The status of the metadata update task. Valid values:
-   * - DOING: The task is running.
-   * - DONE: The task succeeded.
-   * - FAILED: The task failed.
+   * - DOING: Running.
+   * - DONE: Successful.
+   * - FAILED: Failed.
+   * 
+   * @example
+   * DONE
    */
   scanStatus?: string;
   /**

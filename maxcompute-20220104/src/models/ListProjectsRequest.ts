@@ -14,7 +14,7 @@ export class ListProjectsRequest extends $dara.Model {
   listSystemCatalog?: boolean;
   /**
    * @remarks
-   * The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.
+   * The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.
    * 
    * @example
    * cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
@@ -30,7 +30,7 @@ export class ListProjectsRequest extends $dara.Model {
   maxItem?: number;
   /**
    * @remarks
-   * The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is a, all returned resource names start with a.
+   * The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is set to a, all returned resource names start with a.
    * 
    * @example
    * a
@@ -73,7 +73,7 @@ export class ListProjectsRequest extends $dara.Model {
   saleTags?: string;
   /**
    * @remarks
-   * The field used to sort the results. Currently, only createdTime is supported.
+   * The field by which to sort the results. Currently, only createdTime is supported.
    * 
    * @example
    * createdTime

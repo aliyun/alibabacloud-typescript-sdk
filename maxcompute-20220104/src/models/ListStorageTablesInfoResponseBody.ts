@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $dara.Model {
   /**
    * @remarks
-   * The date on which the statistics are collected. This value is not returned.
+   * The statistical date. This field is not returned. The format is YYYYMMDD.
    * 
    * @example
    * 20241205
@@ -21,9 +21,8 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   isPartitioned?: boolean;
   /**
    * @remarks
-   * The time when the table was last accessed. This value is returned when the table is a non-partitioned table.
-   * 
-   * > The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.
+   * The last time the table data was accessed. This field is returned only for non-partitioned tables.
+   * > The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
    * 
    * @example
    * 1694589365
@@ -31,7 +30,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   lastAccessTime?: number;
   /**
    * @remarks
-   * The storage usage at the long-term storage tier.
+   * The long-term storage usage.
    * 
    * @example
    * 0
@@ -39,7 +38,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   longTermStorage?: number;
   /**
    * @remarks
-   * The number of long-term storage files.
+   * The number of files in long-term storage.
    * 
    * @example
    * 0
@@ -47,7 +46,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   longTermStorageFileCount?: number;
   /**
    * @remarks
-   * The unit of the storage usage at the long-term storage tier.
+   * The unit of long-term storage usage.
    * 
    * @example
    * B
@@ -55,7 +54,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   longTermStorageUnit?: string;
   /**
    * @remarks
-   * The storage usage at the low-frequency tier.
+   * The infrequent access storage usage.
    * 
    * @example
    * 0
@@ -63,7 +62,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   lowFreqStorage?: number;
   /**
    * @remarks
-   * The number of low-frequency storage files.
+   * The number of files in infrequent access storage.
    * 
    * @example
    * 0
@@ -71,7 +70,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   lowFreqStorageFileCount?: number;
   /**
    * @remarks
-   * The unit of the storage usage at the low-frequency storage tier.
+   * The unit of infrequent access storage usage.
    * 
    * @example
    * B
@@ -79,7 +78,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   lowFreqStorageUnit?: string;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * odps_project
@@ -87,15 +86,15 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   projectName?: string;
   /**
    * @remarks
-   * The change rate of the total storage usage compared with that of the recent {$recentDays} days.
+   * The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.
    * 
    * @example
-   * 0
+   * 0.25
    */
   rate?: number;
   /**
    * @remarks
-   * The schema name.
+   * The name of the schema.
    * 
    * @example
    * schema
@@ -103,7 +102,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   schemaName?: string;
   /**
    * @remarks
-   * The storage usage at the standard storage tier.
+   * The standard storage usage.
    * 
    * @example
    * 600
@@ -111,7 +110,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   standardStorage?: number;
   /**
    * @remarks
-   * The number of standard storage files.
+   * The number of files in standard storage.
    * 
    * @example
    * 2
@@ -119,7 +118,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   standardStorageFileCount?: number;
   /**
    * @remarks
-   * The unit of the storage usage at the standard storage tier.
+   * The unit of standard storage usage.
    * 
    * @example
    * KB
@@ -127,15 +126,11 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   standardStorageUnit?: string;
   /**
    * @remarks
-   * The table storage type.
-   * 
-   * - standard
-   * 
-   * - lowfrequency
-   * 
-   * - longterm
-   * 
-   * - unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.
+   * The storage type of the table. Valid values:
+   * - standard: standard storage
+   * - lowfrequency: infrequent access storage
+   * - longterm: long-term storage
+   * - unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.
    * 
    * @example
    * standard
@@ -143,7 +138,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   storageType?: string;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * bank_data
@@ -152,18 +147,11 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   /**
    * @remarks
    * The access frequency.
-   * 
-   * >
-   * 
-   * - Access behaviors include:
-   * 
-   * - The table is used as the input table of an SQL task.
-   * 
-   * - The table is downloaded by Tunnel.
-   * 
-   * - The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.
-   * 
-   * - The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.
+   * > - Access behaviors include:
+   * >> - The table is used as an input table in SQL computing tasks.
+   * >> - The table is downloaded through Tunnel.
+   * >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.
+   * > - The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.
    * 
    * @example
    * 10
@@ -172,8 +160,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   /**
    * @remarks
    * The total amount of accessed data.
-   * 
-   * > The amount of data that is read by all access behaviors.
+   * > The total volume of data read by all access behaviors.
    * 
    * @example
    * 1
@@ -189,7 +176,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
   totalInputAmountUnit?: string;
   /**
    * @remarks
-   * The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.
+   * The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.
    * 
    * @example
    * 600
@@ -279,7 +266,7 @@ export class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends $
 export class ListStorageTablesInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date on which the statistics are collected.
+   * The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.
    * 
    * @example
    * 20241205
@@ -303,12 +290,12 @@ export class ListStorageTablesInfoResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The table storage information.
+   * The table storage details on the current page. An empty list is returned if no matching results are found.
    */
   storageTableInfoList?: ListStorageTablesInfoResponseBodyDataStorageTableInfoList[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned results.
    * 
    * @example
    * 1
@@ -349,7 +336,7 @@ export class ListStorageTablesInfoResponseBodyData extends $dara.Model {
 export class ListStorageTablesInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: ListStorageTablesInfoResponseBodyData;
   /**
@@ -371,16 +358,11 @@ export class ListStorageTablesInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: informational response. The request is received and is being processed.
-   * 
-   * - 2xx: success. The request is successfully received, understood, and accepted by the server.
-   * 
-   * - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
-   * 
-   * - 4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.
-   * 
-   * - 5xx: server error. The server cannot meet requirements due to other reasons.
+   * - 1xx: Informational. The request was received and is being processed.
+   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+   * - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+   * - 5xx: Server error. The server failed to fulfill the request due to an internal error.
    * 
    * @example
    * 200

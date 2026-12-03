@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMmsTableRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.
+   * The name of the destination MaxCompute table. By default, the name is the same as the original table name.
    * 
    * @example
    * dst_table_name
@@ -21,7 +21,7 @@ export class UpdateMmsTableRequest extends $dara.Model {
   dstProjectName?: string;
   /**
    * @remarks
-   * The schema of the destination MaxCompute project.
+   * The destination MaxCompute schema.
    * 
    * @example
    * default

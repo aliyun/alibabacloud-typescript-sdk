@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMmsJobResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asynchronous task that is created for the migration job.
+   * The ID of the asynchronous task for creating the migration job.
    * 
    * @example
    * 100

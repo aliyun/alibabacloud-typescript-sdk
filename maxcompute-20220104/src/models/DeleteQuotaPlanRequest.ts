@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteQuotaPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class DeleteQuotaPlanRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 416441016836866

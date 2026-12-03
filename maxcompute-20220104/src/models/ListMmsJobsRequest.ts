@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMmsJobsRequestSorter extends $dara.Model {
   /**
    * @remarks
-   * Sorting by status
+   * Specifies the sort order by status.
    * 
    * @example
    * desc
@@ -52,7 +52,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   dstTableName?: string;
   /**
    * @remarks
-   * The name of the data source.
+   * The data source name.
    * 
    * @example
    * demo
@@ -60,7 +60,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -68,7 +68,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of items to return per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -76,7 +76,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the source database.
+   * The source database name.
    * 
    * @example
    * test_db_1
@@ -84,7 +84,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   srcDbName?: string;
   /**
    * @remarks
-   * The name of the source table.
+   * The source table name.
    * 
    * @example
    * test_table_1
@@ -92,7 +92,7 @@ export class ListMmsJobsRequest extends $dara.Model {
   srcTableName?: string;
   /**
    * @remarks
-   * The status of the migration job.
+   * The migration plan status.
    * 
    * @example
    * DOING
@@ -100,15 +100,15 @@ export class ListMmsJobsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the job is stopped.
+   * Specifies whether the job is stopped.
    * 
    * @example
-   * false
+   * 1
    */
   stopped?: number;
   /**
    * @remarks
-   * The timer ID.
+   * timer id
    * 
    * @example
    * 1

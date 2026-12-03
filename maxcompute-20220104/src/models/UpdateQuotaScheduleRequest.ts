@@ -5,42 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateQuotaScheduleRequest extends $dara.Model {
   /**
    * @remarks
-   * The request body parameters.
+   * A JSON array. For daily schedule items, specify type=daily, plan, condition.at, and timezone. Both condition.at and the optional condition.after use the 24-hour HH:mm format. The timezone defaults to UTC+8. To manually trigger an execution, send a separate item with type=once and plan. A maximum of one once item is allowed per request.
    * 
    * @example
-   * # The quota plan immediately takes effect.
    * [
-   *   {
-   *     "type": "once",
-   *     "plan": "planA",
-   *     "operator": "userA"
-   *   }
-   * ]
-   * 
-   * # The quota plan is scheduled on a regular basis.
-   * [
-   *   {
-   *     "id": "etl_time",
-   *     "type": "daily",
-   *     "condition": {
-   *       "at": "0800"
-   *     },
-   *     "plan": "planA"
-   *   },
-   *   {
-   *     "id": "bi",
-   *     "type": "daily",
-   *     "condition": {
-   *       "at": "0900"
-   *     },
-   *     "plan": "planB"
-   *   }
+   *   {
+   *     "id": "business_hours",
+   *     "type": "daily",
+   *     "condition": {
+   *       "at": "08:30"
+   *     },
+   *     "plan": "business_hours",
+   *     "timezone": "UTC+8"
+   *   }
    * ]
    */
   body?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-chengdu
@@ -48,7 +31,7 @@ export class UpdateQuotaScheduleRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249

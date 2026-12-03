@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetQuotaResponseBodyBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method.
-   * 
-   * - subscription: indicates a subscription quota.
-   * 
-   * - payasyougo: indicates a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -17,7 +15,7 @@ export class GetQuotaResponseBodyBillingPolicy extends $dara.Model {
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specification.
    * 
    * @example
    * OdpsStandard
@@ -59,11 +57,9 @@ export class GetQuotaResponseBodyBillingPolicy extends $dara.Model {
 export class GetQuotaResponseBodyDataBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method.
-   * 
-   * - subscription: indicates a subscription quota.
-   * 
-   * - payasyougo: indicates a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -71,7 +67,7 @@ export class GetQuotaResponseBodyDataBillingPolicy extends $dara.Model {
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specification.
    * 
    * @example
    * OdpsStandard
@@ -113,12 +109,12 @@ export class GetQuotaResponseBodyDataBillingPolicy extends $dara.Model {
 export class GetQuotaResponseBodyDataSaleTag extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+   * The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
    */
   resourceIds?: string[];
   /**
    * @remarks
-   * The type of the object. Currently, only quota and project are supported.
+   * The type of the object. Only quota and project are supported.
    * 
    * @example
    * "quota"
@@ -153,7 +149,7 @@ export class GetQuotaResponseBodyDataSaleTag extends $dara.Model {
 export class GetQuotaResponseBodyDataScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that is in effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -161,15 +157,15 @@ export class GetQuotaResponseBodyDataScheduleInfo extends $dara.Model {
   currPlan?: string;
   /**
    * @remarks
-   * The time when the currPlan was scheduled.
+   * The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The quota plan that is about to take effect based on the scheduling plan.
+   * The quota plan that will take effect according to the schedule.
    * 
    * @example
    * planB
@@ -177,16 +173,15 @@ export class GetQuotaResponseBodyDataScheduleInfo extends $dara.Model {
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next_plan is scheduled.
+   * The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately.
-   * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
    * 
    * @example
    * planC
@@ -194,10 +189,10 @@ export class GetQuotaResponseBodyDataScheduleInfo extends $dara.Model {
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate-effect plan was triggered.
+   * The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
@@ -254,11 +249,9 @@ export class GetQuotaResponseBodyDataScheduleInfo extends $dara.Model {
 export class GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method.
-   * 
-   * - subscription: indicates a subscription quota.
-   * 
-   * - payasyougo: indicates a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -266,7 +259,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy extends $dara
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specification.
    * 
    * @example
    * OdpsStandard
@@ -308,7 +301,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy extends $dara
 export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Model {
   /**
    * @remarks
-   * The value of elastic reserved CUs.
+   * The number of elastic reserved CUs.
    * 
    * @example
    * 50
@@ -316,7 +309,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
   elasticReservedCU?: number;
   /**
    * @remarks
-   * Enables the priority feature.
+   * Specifies whether priority is enabled.
    * 
    * @example
    * true
@@ -324,7 +317,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
   enablePriority?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable exclusive use.
+   * Specifies whether the quota is exclusive.
    * 
    * @example
    * true
@@ -332,7 +325,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
   forceReservedMin?: boolean;
   /**
    * @remarks
-   * The upper limit of reserved computing units (CUs).
+   * The upper limit of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -342,7 +335,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
   maxCU?: number;
   /**
    * @remarks
-   * The guaranteed reserved CUs.
+   * The guaranteed number of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -360,7 +353,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
   schedulerType?: string;
   /**
    * @remarks
-   * The upper limit of CUs for a single job.
+   * The CU limit for a single job.
    * 
    * @example
    * 10
@@ -402,12 +395,12 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListParameter extends $dara.Mod
 export class GetQuotaResponseBodyDataSubQuotaInfoListSaleTag extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+   * The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
    */
   resourceIds?: string[];
   /**
    * @remarks
-   * The type of the object. Currently, only quota and project are supported.
+   * The type of the object. Only quota and project are supported.
    * 
    * @example
    * "quota"
@@ -442,7 +435,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListSaleTag extends $dara.Model
 export class GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that is in effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -450,15 +443,15 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo extends $dara.
   currPlan?: string;
   /**
    * @remarks
-   * The time when the currPlan was scheduled.
+   * The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The quota plan that is about to take effect based on the scheduling plan.
+   * The quota plan that will take effect according to the schedule.
    * 
    * @example
    * planB
@@ -466,16 +459,15 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo extends $dara.
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next_plan is scheduled.
+   * The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately.
-   * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
    * 
    * @example
    * planC
@@ -483,10 +475,10 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo extends $dara.
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate-effect plan was triggered.
+   * The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
@@ -543,7 +535,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo extends $dara.
 export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   /**
    * @remarks
-   * The order information.
+   * The billing policy information.
    */
   billingPolicy?: GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy;
   /**
@@ -556,15 +548,15 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time of the resource. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+   * The creator of the resource. The value is the UID of the Alibaba Cloud account.
    * 
    * @example
    * 672863518
@@ -572,7 +564,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The level-2 quota ID.
+   * The ID of the secondary quota.
    * 
    * @example
    * 1000048
@@ -580,7 +572,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the level-2 quota.
+   * The name of the secondary quota.
    * 
    * @example
    * subquotaA
@@ -588,7 +580,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The nickname of the level-2 quota.
+   * The nickname of the secondary quota.
    * 
    * @example
    * subquotaA
@@ -617,7 +609,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+   * The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
    */
   saleTag?: GetQuotaResponseBodyDataSubQuotaInfoListSaleTag;
   /**
@@ -651,7 +643,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * This parameter corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -733,7 +725,7 @@ export class GetQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
 export class GetQuotaResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The order information.
+   * The billing policy information.
    */
   billingPolicy?: GetQuotaResponseBodyDataBillingPolicy;
   /**
@@ -746,15 +738,15 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time of the resource. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+   * The creator of the resource. The value is the UID of the Alibaba Cloud account.
    * 
    * @example
    * 672863518
@@ -762,7 +754,7 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The quota ID.
+   * quota ID
    * 
    * @example
    * 0
@@ -778,7 +770,7 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The alias of the quota.
+   * The quota alias.
    * 
    * @example
    * quota_nickname
@@ -789,11 +781,7 @@ export class GetQuotaResponseBodyData extends $dara.Model {
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
    */
   parameter?: { [key: string]: any };
   /**
@@ -814,12 +802,12 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+   * The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
    */
   saleTag?: GetQuotaResponseBodyDataSaleTag;
   /**
    * @remarks
-   * The time-sharing information.
+   * The schedule information.
    */
   scheduleInfo?: GetQuotaResponseBodyDataScheduleInfo;
   /**
@@ -832,7 +820,7 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The information about the level-2 quotas.
+   * The secondary quota information.
    */
   subQuotaInfoList?: GetQuotaResponseBodyDataSubQuotaInfoList[];
   /**
@@ -853,7 +841,7 @@ export class GetQuotaResponseBodyData extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * This parameter corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -940,12 +928,12 @@ export class GetQuotaResponseBodyData extends $dara.Model {
 export class GetQuotaResponseBodySaleTag extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+   * The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
    */
   resourceIds?: string[];
   /**
    * @remarks
-   * The type of the object. Currently, only quota and project are supported.
+   * The type of the object. Only quota and project are supported.
    * 
    * @example
    * "quota"
@@ -980,7 +968,7 @@ export class GetQuotaResponseBodySaleTag extends $dara.Model {
 export class GetQuotaResponseBodyScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that is in effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -988,15 +976,15 @@ export class GetQuotaResponseBodyScheduleInfo extends $dara.Model {
   currPlan?: string;
   /**
    * @remarks
-   * The time when the currPlan was scheduled.
+   * The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The quota plan that is about to take effect based on the scheduling plan.
+   * The quota plan that will take effect according to the schedule.
    * 
    * @example
    * planB
@@ -1004,16 +992,15 @@ export class GetQuotaResponseBodyScheduleInfo extends $dara.Model {
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next_plan is scheduled.
+   * The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately.
-   * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
    * 
    * @example
    * planC
@@ -1021,10 +1008,10 @@ export class GetQuotaResponseBodyScheduleInfo extends $dara.Model {
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate-effect plan was triggered.
+   * The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
@@ -1081,11 +1068,9 @@ export class GetQuotaResponseBodyScheduleInfo extends $dara.Model {
 export class GetQuotaResponseBodySubQuotaInfoListBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method.
-   * 
-   * - subscription: indicates a subscription quota.
-   * 
-   * - payasyougo: indicates a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Subscription quota.
+   * - payasyougo: Pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -1093,7 +1078,7 @@ export class GetQuotaResponseBodySubQuotaInfoListBillingPolicy extends $dara.Mod
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specification.
    * 
    * @example
    * OdpsStandard
@@ -1135,7 +1120,7 @@ export class GetQuotaResponseBodySubQuotaInfoListBillingPolicy extends $dara.Mod
 export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   /**
    * @remarks
-   * The value of elastic reserved CUs.
+   * The number of elastic reserved CUs.
    * 
    * @example
    * 50
@@ -1143,7 +1128,7 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   elasticReservedCU?: number;
   /**
    * @remarks
-   * Enables the priority feature.
+   * Specifies whether priority is enabled.
    * 
    * @example
    * true
@@ -1151,7 +1136,7 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   enablePriority?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable exclusive use.
+   * Specifies whether the quota is exclusive.
    * 
    * @example
    * true
@@ -1159,7 +1144,7 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   forceReservedMin?: boolean;
   /**
    * @remarks
-   * The upper limit of reserved computing units (CUs).
+   * The upper limit of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -1169,7 +1154,7 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   maxCU?: number;
   /**
    * @remarks
-   * The guaranteed reserved CUs.
+   * The guaranteed number of reserved CUs.
    * 
    * This parameter is required.
    * 
@@ -1187,7 +1172,7 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
   schedulerType?: string;
   /**
    * @remarks
-   * The upper limit of CUs for a single job.
+   * The CU limit for a single job.
    * 
    * @example
    * 10
@@ -1229,12 +1214,12 @@ export class GetQuotaResponseBodySubQuotaInfoListParameter extends $dara.Model {
 export class GetQuotaResponseBodySubQuotaInfoListSaleTag extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+   * The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
    */
   resourceIds?: string[];
   /**
    * @remarks
-   * The type of the object. Currently, only quota and project are supported.
+   * The type of the object. Only quota and project are supported.
    * 
    * @example
    * "quota"
@@ -1269,7 +1254,7 @@ export class GetQuotaResponseBodySubQuotaInfoListSaleTag extends $dara.Model {
 export class GetQuotaResponseBodySubQuotaInfoListScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that is in effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -1277,15 +1262,15 @@ export class GetQuotaResponseBodySubQuotaInfoListScheduleInfo extends $dara.Mode
   currPlan?: string;
   /**
    * @remarks
-   * The time when the currPlan was scheduled.
+   * The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The quota plan that is about to take effect based on the scheduling plan.
+   * The quota plan that will take effect according to the schedule.
    * 
    * @example
    * planB
@@ -1293,16 +1278,15 @@ export class GetQuotaResponseBodySubQuotaInfoListScheduleInfo extends $dara.Mode
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next_plan is scheduled.
+   * The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * The quota plan that takes effect immediately.
-   * This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+   * The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
    * 
    * @example
    * planC
@@ -1310,10 +1294,10 @@ export class GetQuotaResponseBodySubQuotaInfoListScheduleInfo extends $dara.Mode
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the immediate-effect plan was triggered.
+   * The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
@@ -1370,7 +1354,7 @@ export class GetQuotaResponseBodySubQuotaInfoListScheduleInfo extends $dara.Mode
 export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   /**
    * @remarks
-   * The order information.
+   * The billing policy information.
    */
   billingPolicy?: GetQuotaResponseBodySubQuotaInfoListBillingPolicy;
   /**
@@ -1383,15 +1367,15 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time of the resource. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+   * The creator of the resource. The value is the UID of the Alibaba Cloud account.
    * 
    * @example
    * 672863518
@@ -1399,7 +1383,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The level-2 quota ID.
+   * The ID of the secondary quota.
    * 
    * @example
    * 1000048
@@ -1407,7 +1391,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the level-2 quota.
+   * The name of the secondary quota.
    * 
    * @example
    * subquotaA
@@ -1415,7 +1399,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The alias of the level-2 quota.
+   * The alias of the secondary quota.
    * 
    * @example
    * subquotaA
@@ -1426,11 +1410,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
    */
   parameter?: GetQuotaResponseBodySubQuotaInfoListParameter;
   /**
@@ -1451,12 +1431,12 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+   * The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
    */
   saleTag?: GetQuotaResponseBodySubQuotaInfoListSaleTag;
   /**
    * @remarks
-   * The time-sharing information.
+   * The schedule information.
    */
   scheduleInfo?: GetQuotaResponseBodySubQuotaInfoListScheduleInfo;
   /**
@@ -1485,7 +1465,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * This parameter corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -1567,7 +1547,7 @@ export class GetQuotaResponseBodySubQuotaInfoList extends $dara.Model {
 export class GetQuotaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order information.
+   * The billing policy information.
    */
   billingPolicy?: GetQuotaResponseBodyBillingPolicy;
   /**
@@ -1580,15 +1560,15 @@ export class GetQuotaResponseBody extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time of the resource. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+   * The creator of the resource. The value is the UID of the Alibaba Cloud account.
    * 
    * @example
    * 672863518
@@ -1601,7 +1581,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   data?: GetQuotaResponseBodyData;
   /**
    * @remarks
-   * The quota ID.
+   * quota ID
    * 
    * @example
    * 0
@@ -1617,7 +1597,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The alias of the quota.
+   * The quota alias.
    * 
    * @example
    * quota_nickname
@@ -1628,11 +1608,7 @@ export class GetQuotaResponseBody extends $dara.Model {
    * The description of the quota.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
    */
   parameter?: { [key: string]: any };
   /**
@@ -1661,12 +1637,12 @@ export class GetQuotaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+   * The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
    */
   saleTag?: GetQuotaResponseBodySaleTag;
   /**
    * @remarks
-   * The time-sharing information.
+   * The schedule information.
    */
   scheduleInfo?: GetQuotaResponseBodyScheduleInfo;
   /**
@@ -1679,7 +1655,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The information about the level-2 quotas.
+   * The secondary quota information.
    */
   subQuotaInfoList?: GetQuotaResponseBodySubQuotaInfoList[];
   /**
@@ -1700,7 +1676,7 @@ export class GetQuotaResponseBody extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * This parameter corresponds to the resourceSystemType field of the control cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE

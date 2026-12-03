@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsJobResponseBodyDataConfig extends $dara.Model {
   /**
    * @remarks
-   * The column name mapping in the format of {source column name: destination column name}.
+   * The mapping between source column names and destination column names.
+   * 
+   * @example
+   * {"c-1":"c_1"}
    */
   columnMapping?: { [key: string]: string };
   /**
    * @remarks
-   * Specifies whether to enable verification. The current verification method executes SELECT COUNT on both the source and destination to compare row counts.
+   * Specifies whether to enable verification. Currently, the verification method executes a SELECT COUNT statement on both the source and destination to compare the number of rows.
    * 
    * @example
    * true
@@ -18,7 +21,7 @@ export class GetMmsJobResponseBodyDataConfig extends $dara.Model {
   enableVerification?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable incremental migration. Only new partitions or modified partitions are migrated. Modified partitions are re-migrated.
+   * The incremental migration configuration. When enabled, only new or changed partitions are migrated. Note that changed partitions are migrated again.
    * 
    * @example
    * true
@@ -26,7 +29,7 @@ export class GetMmsJobResponseBodyDataConfig extends $dara.Model {
   increment?: boolean;
   /**
    * @remarks
-   * The additional configuration information.
+   * Other configuration information.
    * 
    * @example
    * {"spark.executor.mem": "2g"}
@@ -34,12 +37,18 @@ export class GetMmsJobResponseBodyDataConfig extends $dara.Model {
   others?: { [key: string]: any };
   /**
    * @remarks
-   * The partition filter expressions. Specifies the partition filter expression for a given table.
+   * The partition filter expressions. This parameter configures the partition filter expression for a specified table.
+   * 
+   * @example
+   * {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
    */
   partitionFilters?: { [key: string]: string };
   /**
    * @remarks
-   * The list of partition IDs of the tables to migrate. This parameter takes effect when type is set to Partitions.
+   * The list of partition IDs of the tables to be migrated. This parameter is used when type is set to Partitions.
+   * 
+   * @example
+   * [123,132]
    */
   partitions?: number[];
   /**
@@ -52,27 +61,30 @@ export class GetMmsJobResponseBodyDataConfig extends $dara.Model {
   schemaOnly?: boolean;
   /**
    * @remarks
-   * The list of tables to exclude from migration. This parameter takes effect when type is set to Database.
+   * The list of tables to be excluded from migration. This parameter is used when type is set to Database.
    */
   tableBlackList?: string[];
   /**
    * @remarks
-   * The mapping from source table names to destination table names.
+   * The mapping between source table names and destination table names.
+   * 
+   * @example
+   * {"a":"a1"}
    */
   tableMapping?: { [key: string]: string };
   /**
    * @remarks
-   * The list of tables to migrate. This parameter takes effect when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
+   * The list of tables to be migrated. This parameter is used when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
    */
   tableWhiteList?: string[];
   /**
    * @remarks
-   * The list of table names to migrate. This parameter takes effect when type is set to Tables.
+   * The list of table names to be migrated. This parameter is used when type is set to Tables.
    */
   tables?: string[];
   /**
    * @remarks
-   * **[Deprecated]** Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, BIGQUERY.
+   * **[Deprecated]** The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
    * 
    * @example
    * BIGQUERY
@@ -163,7 +175,7 @@ export class GetMmsJobResponseBodyData extends $dara.Model {
   config?: GetMmsJobResponseBodyDataConfig;
   /**
    * @remarks
-   * The creation time in the format of YYYY-MM-DD HH:mm:ss.
+   * The creation time in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-12-17 15:44:17
@@ -195,7 +207,7 @@ export class GetMmsJobResponseBodyData extends $dara.Model {
   dstSchemaName?: string;
   /**
    * @remarks
-   * The expected migration completion time. A smaller eta value indicates a higher priority for the migration task.
+   * The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
    * 
    * @example
    * 2025-05-06
@@ -243,7 +255,7 @@ export class GetMmsJobResponseBodyData extends $dara.Model {
   srcDbName?: string;
   /**
    * @remarks
-   * The source schema name in a three-level namespace.
+   * The source schema name, which is the schema in the three-level namespace.
    * 
    * @example
    * default
@@ -259,7 +271,7 @@ export class GetMmsJobResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the job is stopped.
+   * Indicates whether the migration job is stopped.
    * 
    * @example
    * false
@@ -283,7 +295,7 @@ export class GetMmsJobResponseBodyData extends $dara.Model {
   taskNum?: number;
   /**
    * @remarks
-   * The migration scope. Valid values: Database, Tables, Partitions.
+   * The migration scope.
    * 
    * @example
    * Tables

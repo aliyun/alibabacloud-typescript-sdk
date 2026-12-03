@@ -14,6 +14,9 @@ export class ListJobInfosResponseBodyDataJobInfoListSceneResults extends $dara.M
   /**
    * @remarks
    * The node information for data skew and data bloat. This parameter is returned only when the diagnosis scenario is data skew or data bloat.
+   * 
+   * @example
+   * {"jobinsight_data_skew_node":"Worker M1#10000_0"}
    */
   params?: { [key: string]: string };
   /**
@@ -109,7 +112,7 @@ export class ListJobInfosResponseBodyDataJobInfoList extends $dara.Model {
   cuUsage?: number;
   /**
    * @remarks
-   * The end time of the execution. The value is a UNIX timestamp in seconds.
+   * The end time of the job. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 0
@@ -133,7 +136,7 @@ export class ListJobInfosResponseBodyDataJobInfoList extends $dara.Model {
   extNodeName?: string;
   /**
    * @remarks
-   * The person in charge of the execution.
+   * The execution owner.
    * 
    * @example
    * duty_2
@@ -253,7 +256,7 @@ export class ListJobInfosResponseBodyDataJobInfoList extends $dara.Model {
   roleSessionName?: string;
   /**
    * @remarks
-   * The start time of the job execution. The value is a UNIX timestamp in seconds.
+   * The start time of the job. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1672112113
@@ -261,7 +264,7 @@ export class ListJobInfosResponseBodyDataJobInfoList extends $dara.Model {
   runningAtTime?: number;
   /**
    * @remarks
-   * The execution duration. Unit: seconds.
+   * The running time. Unit: seconds.
    * 
    * @example
    * 800
@@ -330,7 +333,7 @@ export class ListJobInfosResponseBodyDataJobInfoList extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The total execution duration.
+   * The total running time.
    * 
    * @example
    * 900
@@ -456,7 +459,7 @@ export class ListJobInfosResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of returned results.
    * 
    * @example
    * 64
@@ -500,7 +503,7 @@ export class ListJobInfosResponseBody extends $dara.Model {
   data?: ListJobInfosResponseBodyData;
   /**
    * @remarks
-   * Indicates whether the request is successful. If the value is not null and is not 200, the request failed.
+   * Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.
    * 
    * @example
    * 200

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics extends $dara.Model {
   /**
    * @remarks
-   * The date of the usage, in `yyyyMMdd` format.
+   * The statistics date. The format is yyyyMMdd.
    * 
    * @example
    * 20260413
@@ -13,7 +13,7 @@ export class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics extends
   dateTime?: string;
   /**
    * @remarks
-   * The unit of compute usage.
+   * The unit of computing usage.
    * 
    * @example
    * GBCplx
@@ -21,7 +21,7 @@ export class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics extends
   unit?: string;
   /**
    * @remarks
-   * The total usage for the day.
+   * The usage.
    * 
    * @example
    * 1.149683987
@@ -55,24 +55,18 @@ export class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics extends
 export class SumComputeMetricsByUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The daily usage statistics.
+   * The list of daily usage statistics.
    */
   dailyComputeMetrics?: SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics[];
   /**
    * @remarks
    * The metering type.
-   * 
-   * `ComputationSql`: Metering data for SQL jobs on internal tables.
-   * 
-   * `ComputationSqlOTS`: Metering data for SQL jobs on OTS external tables.
-   * 
-   * `ComputationSqlOSS`: Metering data for SQL jobs on OSS external tables.
-   * 
-   * `MapReduce`: Metering data for MapReduce jobs.
-   * 
-   * `spark`: Metering data for Spark jobs.
-   * 
-   * `mars`: Metering data for Mars jobs.
+   * - ComputationSql: Metering data for SQL jobs that operate on internal tables.
+   * - ComputationSqlOTS: Metering data for SQL jobs that operate on OTS external tables.
+   * - ComputationSqlOSS: Metering data for SQL jobs that operate on OSS external tables.
+   * - MapReduce: Metering data for MapReduce jobs.
+   * - spark: Metering data for Spark jobs.
+   * - mars: Metering data for Mars jobs.
    * 
    * @example
    * ComputationSql
@@ -107,22 +101,17 @@ export class SumComputeMetricsByUsageResponseBodyData extends $dara.Model {
 export class SumComputeMetricsByUsageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The usage data for each metering type.
+   * The returned data.
    */
   data?: SumComputeMetricsByUsageResponseBodyData[];
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - `1xx`: Informational response. The request is received and is being processed.
-   * 
-   * - `2xx`: Success. The request was successfully received, understood, and accepted.
-   * 
-   * - `3xx`: Redirection. Further action is required to complete the request.
-   * 
-   * - `4xx`: Client error. The request has invalid syntax or cannot be fulfilled.
-   * 
-   * - `5xx`: Server error. The server failed to fulfill an otherwise valid request.
+   * - 1xx: Informational - The request was received and is being processed.
+   * - 2xx: Success - The request was successfully received, understood, and accepted.
+   * - 3xx: Redirection - Further action is needed to complete the request.
+   * - 4xx: Client error - The request contains bad syntax or cannot be fulfilled.
+   * - 5xx: Server error - The server failed to fulfill an apparently valid request.
    * 
    * @example
    * 200

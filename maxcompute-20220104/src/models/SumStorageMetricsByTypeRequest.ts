@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumStorageMetricsByTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+   * The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
    * 
    * @example
    * 1718590596556
@@ -13,12 +13,12 @@ export class SumStorageMetricsByTypeRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * The instance name.
+   * The instance names.
    */
   projectNames?: string[];
   /**
    * @remarks
-   * The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+   * The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
    * 
    * @example
    * 1715393576201
@@ -26,7 +26,7 @@ export class SumStorageMetricsByTypeRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * The statistics type. Valid values:
+   * The statistical type. Valid values:
    * - PROJECT: instance.
    * - STORAGE_TYPE: storage type.
    * 

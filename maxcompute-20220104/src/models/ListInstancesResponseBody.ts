@@ -35,12 +35,12 @@ export class ListInstancesResponseBodyData extends $dara.Model {
 export class ListInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    */
   data?: ListInstancesResponseBodyData[];
   /**
    * @remarks
-   * Indicates whether the request was successful. If the value of this parameter is not 200, the request failed.
+   * Indicates whether the operation is successful. If the value is not null and is not 200, the operation failed.
    * 
    * @example
    * 200

@@ -13,7 +13,7 @@ export class ListStorageProjectsInfoRequest extends $dara.Model {
   ascOrder?: boolean;
   /**
    * @remarks
-   * The statistical date, in the YYYYMMdd format. Data is collected on a daily basis.
+   * The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
    * 
    * This parameter is required.
    * 
@@ -60,7 +60,7 @@ export class ListStorageProjectsInfoRequest extends $dara.Model {
   projectPrefix?: string;
   /**
    * @remarks
-   * The number of days used for comparison.
+   * The number of days for year-over-year comparison.
    * 
    * @example
    * 1

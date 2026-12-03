@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
   /**
    * @remarks
-   * The description of the configuration.
+   * The configuration description.
    * 
    * @example
-   * Range partition table migration method
+   * Migration method for range-partitioned tables
    */
   desc?: string;
   /**
    * @remarks
-   * The enumeration values of the configuration.
+   * The enumerated values of the configuration.
    */
   enums?: string[];
   /**
@@ -34,15 +34,15 @@ export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The name of the configuration.
+   * The configuration name.
    * 
    * @example
-   * Range partition table migration method
+   * Migration method for range-partitioned tables
    */
   name?: string;
   /**
    * @remarks
-   * The example value of the configuration.
+   * The placeholder text for the configuration input.
    * 
    * @example
    * Cluster or Partition
@@ -58,12 +58,12 @@ export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
   required?: boolean;
   /**
    * @remarks
-   * Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.
+   * The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.
    */
   subItems?: { [key: string]: any };
   /**
    * @remarks
-   * If the type is file, this parameter specifies the file type, such as .keytab.
+   * The specific file type when the type is file, such as .keytab.
    * 
    * @example
    * .keytab
@@ -71,7 +71,7 @@ export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
   subType?: string;
   /**
    * @remarks
-   * The type of the configuration. Valid values: boolean, int, map, string, password, and file.
+   * The configuration type. Valid values: boolean, int, map, string, password, and file.
    * 
    * @example
    * string
@@ -79,7 +79,7 @@ export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The value of the configuration.
+   * The configuration value.
    * 
    * @example
    * Partition
@@ -135,7 +135,7 @@ export class GetMmsDataSourceResponseBodyDataConfig extends $dara.Model {
 export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the data source instance or its associated agent is started.
+   * Specifies whether the data source instance or the associated agent is online.
    * 
    * @example
    * true
@@ -143,12 +143,12 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   agentIsOnline?: boolean;
   /**
    * @remarks
-   * The configurations of the data source.
+   * The configurations related to the data source.
    */
   config?: GetMmsDataSourceResponseBodyDataConfig[];
   /**
    * @remarks
-   * The time when the data source was created.
+   * The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
    * 
    * @example
    * 2024-12-17 09:29:58
@@ -164,7 +164,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   dbNum?: number;
   /**
    * @remarks
-   * The default MaxCompute destination project name.
+   * The name of the default MaxCompute destination project.
    * 
    * @example
    * mms_test
@@ -177,7 +177,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   dstProjects?: string[];
   /**
    * @remarks
-   * The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.
+   * The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.
    * 
    * @example
    * unexpected exception
@@ -185,7 +185,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   errMsg?: string;
   /**
    * @remarks
-   * The ID of the data source.
+   * The data source ID.
    * 
    * @example
    * 2000015
@@ -193,7 +193,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The last time when the metadata was synchronized.
+   * The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
    * 
    * @example
    * 2024-12-17 15:44:17
@@ -209,7 +209,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the MaxCompute network connectivity, which is the region ID.
+   * The mapping of the MaxCompute network connectivity ID to the region ID.
    * 
    * @example
    * vpc-2zebqp6uojhdla46677tl:cn-shanghai
@@ -233,7 +233,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   partitionsDoingNum?: number;
   /**
    * @remarks
-   * The number of partitions that are migrated.
+   * The number of partitions that have been migrated.
    * 
    * @example
    * 11113
@@ -241,7 +241,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   partitionsDoneNum?: number;
   /**
    * @remarks
-   * The number of partitions that failed to be migrated.
+   * The number of partitions that failed to migrate.
    * 
    * @example
    * 32
@@ -289,7 +289,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   tablesDoingNum?: number;
   /**
    * @remarks
-   * The number of tables that are migrated.
+   * The number of tables that have been migrated.
    * 
    * @example
    * 16
@@ -297,7 +297,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   tablesDoneNum?: number;
   /**
    * @remarks
-   * The number of tables that failed to be migrated.
+   * The number of tables that failed to migrate.
    * 
    * @example
    * 2
@@ -313,7 +313,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
   tablesPartDoneNum?: number;
   /**
    * @remarks
-   * The type of the data source.
+   * The data source type.
    * 
    * @example
    * BIGQUERY
@@ -395,7 +395,7 @@ export class GetMmsDataSourceResponseBodyData extends $dara.Model {
 export class GetMmsDataSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetMmsDataSourceResponseBodyData;
   /**

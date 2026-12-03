@@ -35,7 +35,7 @@ export class CreateQuotaResponseBodyData extends $dara.Model {
 export class CreateQuotaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The response data.
    */
   data?: CreateQuotaResponseBodyData;
   /**

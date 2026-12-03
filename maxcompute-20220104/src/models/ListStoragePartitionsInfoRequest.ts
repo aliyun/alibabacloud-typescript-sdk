@@ -13,7 +13,7 @@ export class ListStoragePartitionsInfoRequest extends $dara.Model {
   ascOrder?: boolean;
   /**
    * @remarks
-   * The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
+   * The statistical date at the day level. Specify the date in the YYYYMMdd format.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class ListStoragePartitionsInfoRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The partition name for fuzzy matching.
+   * The partition name prefix for fuzzy matching.
    * 
    * @example
    * 20241201
@@ -79,7 +79,7 @@ export class ListStoragePartitionsInfoRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The storage types.
+   * The storage type.
    */
   types?: string[];
   static names(): { [key: string]: string } {

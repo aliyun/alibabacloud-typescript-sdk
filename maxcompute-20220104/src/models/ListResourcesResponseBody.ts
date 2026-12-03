@@ -8,7 +8,7 @@ export class ListResourcesResponseBodyDataResources extends $dara.Model {
    * The comment.
    * 
    * @example
-   * file type resource
+   * File type resource
    */
   comment?: string;
   /**
@@ -21,10 +21,10 @@ export class ListResourcesResponseBodyDataResources extends $dara.Model {
   contentMD5?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format in the UTC time zone.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-01-29T03:34:09Z
+   * 1792552276000
    */
   creationTime?: number;
   /**
@@ -37,10 +37,10 @@ export class ListResourcesResponseBodyDataResources extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The last modification time in ISO 8601 format in the UTC time zone.
+   * The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2023-04-18T06:15:05Z
+   * 1681798505000
    */
   lastModifiedTime?: number;
   /**
@@ -77,7 +77,7 @@ export class ListResourcesResponseBodyDataResources extends $dara.Model {
   schema?: string;
   /**
    * @remarks
-   * The size of the resource.
+   * The size.
    * 
    * @example
    * 10
@@ -85,7 +85,7 @@ export class ListResourcesResponseBodyDataResources extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The resource type.
+   * The type of the resource.
    * 
    * @example
    * file
@@ -185,7 +185,7 @@ export class ListResourcesResponseBodyData extends $dara.Model {
 export class ListResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListResourcesResponseBodyData;
   /**

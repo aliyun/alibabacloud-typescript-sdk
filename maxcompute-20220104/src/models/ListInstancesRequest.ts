@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the time range for cost analysis.
+   * The end time of the time period for cost analysis.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListInstancesRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * The start time of the time range for cost analysis.
+   * The start time of the time period for cost analysis.
    * 
    * This parameter is required.
    * 

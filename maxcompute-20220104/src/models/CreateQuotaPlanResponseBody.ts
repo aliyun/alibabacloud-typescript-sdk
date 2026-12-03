@@ -13,7 +13,7 @@ export class CreateQuotaPlanResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0bc3b4b016674434996033675e71ee

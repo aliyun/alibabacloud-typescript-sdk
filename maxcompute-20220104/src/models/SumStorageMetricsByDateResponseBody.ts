@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumStorageMetricsByDateResponseBodyDataItemStorageMetrics extends $dara.Model {
   /**
    * @remarks
-   * If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.
+   * The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.
    * 
    * @example
    * prj
@@ -55,7 +55,7 @@ export class SumStorageMetricsByDateResponseBodyDataItemStorageMetrics extends $
 export class SumStorageMetricsByDateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date of the statistics. The format is yyyyMMdd.
+   * The statistics date. The format is yyyyMMdd.
    * 
    * @example
    * 20250719
@@ -63,18 +63,15 @@ export class SumStorageMetricsByDateResponseBodyData extends $dara.Model {
   dateTime?: string;
   /**
    * @remarks
-   * The list of storage usage of a specified type.
+   * The list of storage usage for the specified type.
    */
   itemStorageMetrics?: SumStorageMetricsByDateResponseBodyDataItemStorageMetrics[];
   /**
    * @remarks
    * The storage type. Valid values:
-   * 
-   * - Storage: Standard.
-   * 
-   * - LowFreqStorage: Infrequent Access (IA).
-   * 
-   * - ColdStorage: Archive.
+   * - Storage: Standard storage.
+   * - LowFreqStorage: Low-frequency storage.
+   * - ColdStorage: Long-term storage.
    * 
    * @example
    * Storage
@@ -82,7 +79,7 @@ export class SumStorageMetricsByDateResponseBodyData extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The unit of the total storage.
+   * The unit of the total storage usage.
    * 
    * @example
    * GB
@@ -90,7 +87,7 @@ export class SumStorageMetricsByDateResponseBodyData extends $dara.Model {
   unit?: string;
   /**
    * @remarks
-   * The total storage.
+   * The total storage usage.
    * 
    * @example
    * 329.503338
@@ -131,22 +128,17 @@ export class SumStorageMetricsByDateResponseBodyData extends $dara.Model {
 export class SumStorageMetricsByDateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    */
   data?: SumStorageMetricsByDateResponseBodyData[];
   /**
    * @remarks
    * The HTTP status code.
-   * 
-   * - 1xx: Informational. The request is received and the process is continuing.
-   * 
-   * - 2xx: Success. The request is successfully received, understood, and accepted.
-   * 
-   * - 3xx: Redirection. Further action needs to be taken to complete the request.
-   * 
-   * - 4xx: Client Error. The request contains bad syntax or cannot be fulfilled.
-   * 
-   * - 5xx: Server Error. The server fails to fulfill an apparently valid request.
+   * - 1xx: Informational response. The request is received and is being processed.
+   * - 2xx: Success. The request action is successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection. The request is redirected, and further action is required to complete the request.
+   * - 4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error. The server cannot fulfill the request due to other reasons.
    * 
    * @example
    * 200

@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMmsJobRequest extends $dara.Model {
   /**
    * @remarks
-   * {Source column name: Destination column name}
+   * The mapping between source column names and destination column names.
+   * 
+   * @example
+   * {"source_column":"target_column"}
    */
   columnMapping?: { [key: string]: string };
   /**
    * @remarks
-   * The destination MaxCompute project.
+   * The name of the destination MaxCompute project.
    * 
    * @example
    * mms_test
@@ -18,7 +21,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   dstDbName?: string;
   /**
    * @remarks
-   * The destination MaxCompute schema.
+   * The name of the destination MaxCompute schema.
    * 
    * @example
    * default
@@ -26,7 +29,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   dstSchemaName?: string;
   /**
    * @remarks
-   * Specifies whether to migrate table data.
+   * Specifies whether to migrate the table data.
    * 
    * @example
    * true
@@ -34,7 +37,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   enableDataMigration?: boolean;
   /**
    * @remarks
-   * Specifies whether to migrate table schemas.
+   * Specifies whether to migrate the table schema.
    * 
    * @example
    * true
@@ -42,7 +45,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   enableSchemaMigration?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable data verification. The current verification method is to execute SELECT COUNT(\\*) on the source and destination to compare the number of rows.
+   * Specifies whether to enable verification. Currently, verification is performed by executing SELECT COUNT on both the source and destination to compare the number of rows.
    * 
    * @example
    * false
@@ -50,7 +53,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   enableVerification?: boolean;
   /**
    * @remarks
-   * The expected completion time of the migration. Note: A smaller eta value gives the migration task higher priority.
+   * The expected completion time of the migration. Note: A smaller ETA value indicates a higher priority for the migration task.
    * 
    * @example
    * 2025-02-04
@@ -58,7 +61,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   eta?: string;
   /**
    * @remarks
-   * Specifies whether to perform an incremental migration. In an incremental migration, only new or changed partitions are migrated. Note that changed partitions are re-migrated.
+   * Incremental migration: migrates only new or changed partitions. Note that changed partitions are re-migrated.
    * 
    * @example
    * true
@@ -75,11 +78,17 @@ export class CreateMmsJobRequest extends $dara.Model {
   /**
    * @remarks
    * Other configuration information.
+   * 
+   * @example
+   * {}
    */
   others?: { [key: string]: any };
   /**
    * @remarks
-   * {Table name: Partition filter expression}
+   * The partition filter expressions mapped by table name.
+   * 
+   * @example
+   * {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
    */
   partitionFilters?: { [key: string]: string };
   /**
@@ -97,7 +106,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   schemaOnly?: boolean;
   /**
    * @remarks
-   * The ID of the data source.
+   * The data source ID.
    * 
    * @example
    * 2000014
@@ -121,7 +130,7 @@ export class CreateMmsJobRequest extends $dara.Model {
   srcDbName?: string;
   /**
    * @remarks
-   * The name of the source schema. This is the schema in a Layer 3 namespace.
+   * The name of the source schema in the three-level namespace.
    * 
    * @example
    * default
@@ -129,17 +138,20 @@ export class CreateMmsJobRequest extends $dara.Model {
   srcSchemaName?: string;
   /**
    * @remarks
-   * The blacklist of tables.
+   * The table blacklist.
    */
   tableBlackList?: string[];
   /**
    * @remarks
-   * {Source table: Destination table}
+   * The mapping between source tables and destination tables.
+   * 
+   * @example
+   * {"t1":"t1_1"}
    */
   tableMapping?: { [key: string]: string };
   /**
    * @remarks
-   * The whitelist of tables. Note: If you configure both a whitelist and a blacklist, only the blacklist takes effect.
+   * The table whitelist. Note: If both a whitelist and a blacklist are specified, only the blacklist takes effect.
    */
   tableWhiteList?: string[];
   /**

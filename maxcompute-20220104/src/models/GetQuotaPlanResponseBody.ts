@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetQuotaPlanResponseBodyDataQuotaBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method of the quota. Valid values:
-   * 
-   * - subscription: a subscription quota.
-   * 
-   * - payasyougo: a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Indicates a prepaid quota.
+   * - payasyougo: Indicates a pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -17,7 +15,7 @@ export class GetQuotaPlanResponseBodyDataQuotaBillingPolicy extends $dara.Model 
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specifications.
    * 
    * @example
    * OdpsStandard
@@ -25,7 +23,7 @@ export class GetQuotaPlanResponseBodyDataQuotaBillingPolicy extends $dara.Model 
   odpsSpecCode?: string;
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 45245678
@@ -59,7 +57,7 @@ export class GetQuotaPlanResponseBodyDataQuotaBillingPolicy extends $dara.Model 
 export class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that takes effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -67,15 +65,15 @@ export class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends $dara.Model {
   currPlan?: string;
   /**
    * @remarks
-   * The time when the current quota plan is scheduled.
+   * The schedule time of the current plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The next quota plan that will take effect based on the scheduling plan.
+   * The quota plan that will take effect according to the schedule.
    * 
    * @example
    * planB
@@ -83,15 +81,15 @@ export class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends $dara.Model {
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next quota plan is scheduled.
+   * The schedule time of the next plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+   * The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.
    * 
    * @example
    * planC
@@ -99,15 +97,15 @@ export class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends $dara.Model {
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the quota plan immediately takes effect.
+   * The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
    * @remarks
-   * The name of the operator.
+   * The operator name.
    * 
    * @example
    * userA
@@ -149,11 +147,9 @@ export class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends $dara.Model {
 export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy extends $dara.Model {
   /**
    * @remarks
-   * The billing method of the quota. Valid values:
-   * 
-   * - subscription: a subscription quota.
-   * 
-   * - payasyougo: a pay-as-you-go quota.
+   * The billing method. Valid values:
+   * - subscription: Indicates a prepaid quota.
+   * - payasyougo: Indicates a pay-as-you-go quota.
    * 
    * @example
    * subscription
@@ -161,7 +157,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy exte
   billingMethod?: string;
   /**
    * @remarks
-   * The specifications of the order.
+   * The order specifications.
    * 
    * @example
    * OdpsStandard
@@ -169,7 +165,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy exte
   odpsSpecCode?: string;
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 45245678
@@ -203,7 +199,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy exte
 export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo extends $dara.Model {
   /**
    * @remarks
-   * The quota plan that takes effect based on the scheduling plan.
+   * The quota plan that takes effect according to the schedule.
    * 
    * @example
    * planA
@@ -211,15 +207,15 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo exten
   currPlan?: string;
   /**
    * @remarks
-   * The time when the current quota plan is scheduled.
+   * The schedule time of the current plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 0800
+   * 08:00:00
    */
   currTime?: string;
   /**
    * @remarks
-   * The next quota plan that will take effect based on the scheduling plan.
+   * The quota plan that will take effect.
    * 
    * @example
    * planB
@@ -227,15 +223,15 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo exten
   nextPlan?: string;
   /**
    * @remarks
-   * The time when the next quota plan is scheduled.
+   * The schedule time of the next plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 1700
+   * 17:00:00
    */
   nextTime?: string;
   /**
    * @remarks
-   * If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.
+   * The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.
    * 
    * @example
    * planC
@@ -243,15 +239,15 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo exten
   oncePlan?: string;
   /**
    * @remarks
-   * The time when the quota plan immediately takes effect.
+   * The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).
    * 
    * @example
-   * 1500
+   * 15:00:00
    */
   onceTime?: string;
   /**
    * @remarks
-   * The name of the operator.
+   * The operator name.
    * 
    * @example
    * userA
@@ -293,12 +289,12 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo exten
 export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Model {
   /**
    * @remarks
-   * The information of the order.
+   * The order information.
    */
   billingPolicy?: GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -306,15 +302,15 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   cluster?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The resource creation time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The ID of the user who created the quota plan.
+   * The creator ID.
    * 
    * @example
    * 672863518
@@ -322,7 +318,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   creatorId?: string;
   /**
    * @remarks
-   * The ID of the level-2 quota.
+   * The sub-quota ID.
    * 
    * @example
    * 1000048
@@ -330,7 +326,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   id?: string;
   /**
    * @remarks
-   * The name of the level-2 quota.
+   * The sub-quota name.
    * 
    * @example
    * subquotaA
@@ -338,7 +334,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The alias of the level-2 quota.
+   * The sub-quota alias.
    * 
    * @example
    * subquotaA
@@ -347,11 +343,14 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   /**
    * @remarks
    * The description of the quota.
+   * 
+   * @example
+   * {"minCU":100,"maxCU":100,"adhocCU":0,"schedulerType":"Fifo"}
    */
   parameter?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The parent resource ID.
    * 
    * @example
    * 0
@@ -359,7 +358,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   parentId?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-beijing
@@ -367,12 +366,12 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The information of the scheduling plan.
+   * The time-sharing information.
    */
   scheduleInfo?: GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo;
   /**
    * @remarks
-   * The status of the resource.
+   * The resource status.
    * 
    * @example
    * ON
@@ -380,7 +379,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   status?: string;
   /**
    * @remarks
-   * The tag of the resource for the quota.
+   * The resource tags of the quota.
    * 
    * @example
    * abc
@@ -388,7 +387,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   tag?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -396,7 +395,7 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
   tenantId?: string;
   /**
    * @remarks
-   * The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -473,12 +472,12 @@ export class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends $dara.Mod
 export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   /**
    * @remarks
-   * The information of the order.
+   * The order information.
    */
   billingPolicy?: GetQuotaPlanResponseBodyDataQuotaBillingPolicy;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * AT-120N
@@ -486,15 +485,15 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The time when the quota plan was created.
+   * The resource creation time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-09-06T02:14:44Z
+   * 1662430484000
    */
   createTime?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that is used to create the resource.
+   * The resource creator. The value is the UID of the Alibaba Cloud account.
    * 
    * @example
    * 672863518
@@ -502,7 +501,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * The ID of the quota.
+   * quota ID
    * 
    * @example
    * 0
@@ -510,7 +509,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the quota.
+   * The quota name.
    * 
    * @example
    * quota_a
@@ -518,7 +517,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The alias of the quota.
+   * The quota alias.
    * 
    * @example
    * quota_nickname
@@ -527,11 +526,14 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   /**
    * @remarks
    * The description of the quota.
+   * 
+   * @example
+   * {"minCU":100,"maxCU":100,"adhocCU":0,"schedulerType":"Fifo"}
    */
   parameter?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the parent resource.
+   * The parent resource ID.
    * 
    * @example
    * null
@@ -539,7 +541,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   parentId?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-beijing
@@ -547,12 +549,12 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The information of the scheduling plan.
+   * The time-sharing information.
    */
   scheduleInfo?: GetQuotaPlanResponseBodyDataQuotaScheduleInfo;
   /**
    * @remarks
-   * The status of the resource.
+   * The resource status.
    * 
    * @example
    * ON
@@ -560,12 +562,12 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The information of the level-2 quota.
+   * The sub-quota information.
    */
   subQuotaInfoList?: GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList[];
   /**
    * @remarks
-   * The tag of the resource for the quota.
+   * The resource tags of the quota.
    * 
    * @example
    * abc
@@ -573,7 +575,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 478403690625249
@@ -581,7 +583,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.
+   * The resourceSystemType field of the control cluster.
    * 
    * @example
    * FUXI_ONLINE
@@ -663,7 +665,7 @@ export class GetQuotaPlanResponseBodyDataQuota extends $dara.Model {
 export class GetQuotaPlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the quota plan was created.
+   * The plan creation time. The example uses the ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2022-05-16T06:07:45Z
@@ -671,7 +673,7 @@ export class GetQuotaPlanResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The name of the quota plan.
+   * The quota plan name.
    * 
    * @example
    * planA
@@ -679,7 +681,7 @@ export class GetQuotaPlanResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The details of the quota.
+   * The quota details.
    */
   quota?: GetQuotaPlanResponseBodyDataQuota;
   static names(): { [key: string]: string } {
@@ -718,7 +720,7 @@ export class GetQuotaPlanResponseBody extends $dara.Model {
   data?: GetQuotaPlanResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

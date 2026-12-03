@@ -477,7 +477,7 @@ export class QueryQuotaResponseBodyDataSubQuotaInfoList extends $dara.Model {
    * The quota description.
    * 
    * @example
-   * {\\"maxCU\\": 10, \\"minCU\\": 10, \\"adhocCU\\": 0, \\"schedulerType\\": \\"Fifo\\"}
+   * {"maxCU":10,"minCU":10,"adhocCU":0,"schedulerType":"Fifo"}
    */
   parameter?: { [key: string]: any };
   /**
@@ -680,11 +680,7 @@ export class QueryQuotaResponseBodyData extends $dara.Model {
    * The quota description.
    * 
    * @example
-   * {"minCU":10,	
-   * "adhocCU":0,
-   * "maxCU":10,
-   * "schedulerType":"Fair",
-   * }
+   * {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
    */
   parameter?: { [key: string]: any };
   /**

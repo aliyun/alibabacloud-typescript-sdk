@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteRoleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data. A value of `success` indicates that the operation succeeded.
+   * The returned data.
    * 
    * @example
    * success

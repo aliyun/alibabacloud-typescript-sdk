@@ -21,7 +21,7 @@ export class ListMmsTimerLogsResponseBodyDataObjectList extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task created by the scheduled task to create a migration job.
+   * The asynchronous task ID of the migration job created by the scheduled task
    * 
    * @example
    * 1003476
@@ -145,7 +145,7 @@ export class ListMmsTimerLogsResponseBodyData extends $dara.Model {
 export class ListMmsTimerLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListMmsTimerLogsResponseBodyData;
   /**

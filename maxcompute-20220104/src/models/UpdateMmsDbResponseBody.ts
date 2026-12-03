@@ -8,7 +8,7 @@ export class UpdateMmsDbResponseBody extends $dara.Model {
    * The returned result.
    * 
    * @example
-   * success
+   * 123456
    */
   data?: number;
   /**

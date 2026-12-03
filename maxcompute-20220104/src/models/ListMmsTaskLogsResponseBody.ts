@@ -37,7 +37,7 @@ export class ListMmsTaskLogsResponseBodyData extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The ID of the data source.
+   * The data source ID.
    * 
    * @example
    * 2000015
@@ -45,7 +45,7 @@ export class ListMmsTaskLogsResponseBodyData extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The status of the migration task.
+   * The migration task status.
    * 
    * @example
    * DATA_DOING
@@ -53,7 +53,7 @@ export class ListMmsTaskLogsResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the migration task.
+   * The migration task ID.
    * 
    * @example
    * 4023

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRoleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    * 
    * @example
    * success
@@ -13,7 +13,7 @@ export class CreateRoleResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0b87b7e716665825896565060e87a4

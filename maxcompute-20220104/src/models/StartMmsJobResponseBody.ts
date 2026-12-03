@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartMmsJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the migration job.
+   * The migration job ID.
    * 
    * @example
    * 88
@@ -13,7 +13,7 @@ export class StartMmsJobResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5CA6292A-E301-5CD8-B4E2-AF060F99147B

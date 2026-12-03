@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SumComputeMetricsByRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range to query, specified as a required Unix timestamp in milliseconds.
+   * The end time of the statistical period. This parameter is required and must be a timestamp in milliseconds.
    * 
    * @example
    * 1718590596556
@@ -13,12 +13,12 @@ export class SumComputeMetricsByRecordRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * The list of project names.
+   * The list of instance names.
    */
   projectNames?: string[];
   /**
    * @remarks
-   * The start of the time range to query, specified as a required Unix timestamp in milliseconds.
+   * The start time of the statistical period. This parameter is required and must be a timestamp in milliseconds.
    * 
    * @example
    * 1715393576201

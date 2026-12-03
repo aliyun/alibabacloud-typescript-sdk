@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListTablesResponseBodyDataTables extends $dara.Model {
   /**
    * @remarks
-   * The time when the table was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2022-01-17T07:07:47Z
+   * 1719974304000
    */
   creationTime?: number;
   /**
    * @remarks
-   * The display name of the table.
+   * The display name.
    * 
    * @example
    * sale_detail
@@ -21,7 +21,7 @@ export class ListTablesResponseBodyDataTables extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * @example
    * sale_detail
@@ -29,7 +29,7 @@ export class ListTablesResponseBodyDataTables extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The owner of the table.
+   * The table owner.
    * 
    * @example
    * 188785396123****
@@ -45,7 +45,7 @@ export class ListTablesResponseBodyDataTables extends $dara.Model {
   schema?: string;
   /**
    * @remarks
-   * The type of the table.
+   * The table type.
    * 
    * @example
    * internal
@@ -85,7 +85,7 @@ export class ListTablesResponseBodyDataTables extends $dara.Model {
 export class ListTablesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates the marker after which the returned list begins.
+   * Specifies the marker from which results are returned in alphabetical order.
    * 
    * @example
    * cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
@@ -93,7 +93,7 @@ export class ListTablesResponseBodyData extends $dara.Model {
   marker?: string;
   /**
    * @remarks
-   * The maximum number of entries returned per page.
+   * The maximum number of results to return per page.
    * 
    * @example
    * 10
@@ -101,7 +101,7 @@ export class ListTablesResponseBodyData extends $dara.Model {
   maxItem?: number;
   /**
    * @remarks
-   * The information about tables.
+   * The table information.
    */
   tables?: ListTablesResponseBodyDataTables[];
   static names(): { [key: string]: string } {

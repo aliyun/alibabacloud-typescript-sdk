@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListJobMetricResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The metric-related information.
+   * The metric information.
+   * 
+   * @example
+   * {"type":"total"}
    */
   metric?: { [key: string]: string };
   /**
    * @remarks
-   * The metric value information.
+   * The metric values.
    */
   values?: number[][];
   static names(): { [key: string]: string } {
@@ -105,7 +108,7 @@ export class ListJobMetricResponseBodyData extends $dara.Model {
 export class ListJobMetricResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned result.
    */
   data?: ListJobMetricResponseBodyData;
   /**
@@ -127,11 +130,11 @@ export class ListJobMetricResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * - 1xx: Informational response. The request was received and is being processed.
-   * - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
-   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-   * - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.
-   * - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+   * - 1xx: Informational. The request was received and is being processed.
+   * - 2xx: Success. The request was successfully received, understood, and accepted.
+   * - 3xx: Redirection. Further action is required to complete the request.
+   * - 4xx: Client error. The request contains bad syntax or cannot be fulfilled.
+   * - 5xx: Server error. The server failed to fulfill the request.
    * 
    * @example
    * 200

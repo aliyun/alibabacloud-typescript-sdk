@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMmsTablesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the database that contains the source tables to be updated.
+   * The name of the database to which the tables to be modified belong.
    * 
    * @example
    * default
@@ -13,7 +13,7 @@ export class UpdateMmsTablesRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The destination MaxCompute project.
+   * The name of the destination MaxCompute project.
    * 
    * @example
    * pj
@@ -37,12 +37,12 @@ export class UpdateMmsTablesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of source tables to be updated.
+   * The list of names of the tables to be modified.
    */
   tableNames?: string[];
   /**
    * @remarks
-   * This parameter is deprecated.
+   * Deprecated
    */
   tables?: number[];
   static names(): { [key: string]: string } {

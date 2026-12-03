@@ -13,12 +13,12 @@ export class ListMmsDataSourceConfigItemsResponseBodyData extends $dara.Model {
   desc?: string;
   /**
    * @remarks
-   * The enumerated values for the configuration item.
+   * The enumerated values for the configuration value.
    */
   enums?: string[];
   /**
    * @remarks
-   * The group to which the configuration item belongs.
+   * The configuration group.
    * 
    * @example
    * group.basic
@@ -42,7 +42,7 @@ export class ListMmsDataSourceConfigItemsResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The placeholder for the configuration value.
+   * The sample value of the configuration item.
    * 
    * @example
    * project
@@ -58,12 +58,15 @@ export class ListMmsDataSourceConfigItemsResponseBodyData extends $dara.Model {
   required?: boolean;
   /**
    * @remarks
-   * The sub-items of the configuration item.
+   * The child configuration items.
+   * 
+   * @example
+   * {"false":[{"key":"azure.auth.method","type":"string","required":true,"enums":["SAS","Service Principal"]}]}
    */
   subItems?: { [key: string]: any };
   /**
    * @remarks
-   * The file type. This parameter is valid only when `type` is `file`. For example, .keytab.
+   * The specific file type when the type is file, such as .keytab.
    * 
    * @example
    * .keytab
@@ -79,7 +82,7 @@ export class ListMmsDataSourceConfigItemsResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The value of the configuration item.
+   * The configuration value.
    * 
    * @example
    * p1=1/p2=abc
@@ -135,7 +138,7 @@ export class ListMmsDataSourceConfigItemsResponseBodyData extends $dara.Model {
 export class ListMmsDataSourceConfigItemsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of configuration items.
+   * The returned data.
    */
   data?: ListMmsDataSourceConfigItemsResponseBodyData[];
   /**

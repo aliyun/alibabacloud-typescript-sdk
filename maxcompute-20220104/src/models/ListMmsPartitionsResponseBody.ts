@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database that contains the partition. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+   * The ID of the database to which the partition belongs. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
    * 
    * @example
    * 196
@@ -13,7 +13,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   dbId?: number;
   /**
    * @remarks
-   * The database name. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+   * The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
    * 
    * @example
    * d1
@@ -21,7 +21,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The destination MaxCompute project name.
+   * The name of the destination MaxCompute project.
    * 
    * @example
    * mms_test
@@ -29,7 +29,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   dstProjectName?: string;
   /**
    * @remarks
-   * The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.
+   * The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.
    * 
    * @example
    * default
@@ -37,7 +37,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   dstSchemaName?: string;
   /**
    * @remarks
-   * The destination MaxCompute table name.
+   * The name of the destination MaxCompute table.
    * 
    * @example
    * default
@@ -45,7 +45,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   dstTableName?: string;
   /**
    * @remarks
-   * The destination MaxCompute partition value. By default, this matches the source partition value.
+   * The destination MaxCompute partition value. By default, this value is the same as the source partition value.
    * 
    * @example
    * p1=1/p2=abc
@@ -61,7 +61,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The time when the DDL was last changed.
+   * lastDdlTime
    * 
    * @example
    * 2024-12-17 15:44:42
@@ -195,7 +195,7 @@ export class ListMmsPartitionsResponseBodyDataObjectList extends $dara.Model {
 export class ListMmsPartitionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of partitions.
+   * The list of returned partitions.
    */
   objectList?: ListMmsPartitionsResponseBodyDataObjectList[];
   /**
@@ -208,7 +208,7 @@ export class ListMmsPartitionsResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -255,7 +255,7 @@ export class ListMmsPartitionsResponseBodyData extends $dara.Model {
 export class ListMmsPartitionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The data.
    */
   data?: ListMmsPartitionsResponseBodyData;
   /**

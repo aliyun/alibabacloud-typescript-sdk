@@ -1,12 +1,12 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
-import { UpdateTunnelQuotaTimerResponseBody } from "./UpdateTunnelQuotaTimerResponseBody";
+import { ListConversationsResponseBody } from "./ListConversationsResponseBody";
 
 
-export class UpdateTunnelQuotaTimerResponse extends $dara.Model {
+export class ListConversationsResponse extends $dara.Model {
   headers?: { [key: string]: string };
   statusCode?: number;
-  body?: UpdateTunnelQuotaTimerResponseBody;
+  body?: ListConversationsResponseBody;
   static names(): { [key: string]: string } {
     return {
       headers: 'headers',
@@ -19,7 +19,7 @@ export class UpdateTunnelQuotaTimerResponse extends $dara.Model {
     return {
       headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       statusCode: 'number',
-      body: UpdateTunnelQuotaTimerResponseBody,
+      body: ListConversationsResponseBody,
     };
   }
 

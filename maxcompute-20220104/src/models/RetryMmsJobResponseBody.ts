@@ -13,7 +13,7 @@ export class RetryMmsJobResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 7F5DAD1C-9EC2-5FE5-97CF-BCE21B4ABA29

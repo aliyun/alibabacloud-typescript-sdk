@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMmsDbRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the destination schema in MaxCompute.
+   * The MaxCompute schema that corresponds to the source database.
    * 
    * @example
    * default

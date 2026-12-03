@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePackageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    * 
    * @example
    * success
@@ -13,7 +13,7 @@ export class CreatePackageResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0bc3b4ab16684833172127321e2c25

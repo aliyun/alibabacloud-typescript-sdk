@@ -26,7 +26,7 @@ export class GetRolePolicyResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0bc1eeed16675342848904412e08dd

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListQuotasPlansRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region.
+   * The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.
    * 
    * @example
    * cn-beijing
@@ -13,7 +13,7 @@ export class ListQuotasPlansRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.
    * 
    * @example
    * 478403690625249

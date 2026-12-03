@@ -5,18 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class KillJobsRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of jobs to terminate. The instanceId is obtained from the job instance ID returned by ListJobInfos, and the projectName is obtained from the project name returned by ListProjects.
+   * The JSON array where each item contains an instanceId and a projectName. The instanceId is the instance ID returned by ListJobInfos, and the projectName is the name of the project to which the instance belongs.
    * 
    * @example
    * [
-   *       {
-   *             "instanceId": "",
-   *             "projectName": ""
-   *       },
-   *       {
-   *             "instanceId": "",
-   *             "projectName": ""
-   *       }
+   *   {
+   *     "instanceId": "20250108103000456ab1c2d3e4f",
+   *     "projectName": "example_project"
+   *   }
    * ]
    */
   body?: string;
