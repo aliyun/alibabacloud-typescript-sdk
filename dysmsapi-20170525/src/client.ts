@@ -5331,22 +5331,22 @@ export default class Client extends OpenApi {
    * ### Usage notes
    * - Supports sending 5G message templates such as plain text and rich media cards.
    * - The first downstream message does not need to be associated with an upstream message ID.
-   * - If the terminal does not support 5G messages, the message automatically falls back to an SMS message.
+   * - If the terminal does not support 5G messages, the message automatically falls back to a text message.
    * - The sending result is pushed through a receipt message, which carries the BizId and OutId.
    * ### Supported scope
    * - Supported carriers: China Mobile, China Unicom, and China Telecom.
-   * - Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:
-   *   - iPhone 11 and later with iOS 18.1 or later.
+   * - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
+   *   - iPhone 11 or later with iOS 18.1 or later.
    *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
-   *   - Xiaomi 2 to 15 with SMS app version 12.3.2.7.
+   *   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
    *   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
-   *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.
-   *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.
-   *   - Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.
-   * - You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.
+   *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
+   *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
+   *   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
+   * - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
    * ### QPS limits
-   * - The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.
-   * - The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.
+   * - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
    * 
    * @param request - SendRCSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5355,6 +5355,10 @@ export default class Client extends OpenApi {
   async sendRCSWithOptions(request: $_model.SendRCSRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SendRCSResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.fallbackStrategy)) {
+      query["FallbackStrategy"] = request.fallbackStrategy;
+    }
+
     if (!$dara.isNull(request.outId)) {
       query["OutId"] = request.outId;
     }
@@ -5402,22 +5406,22 @@ export default class Client extends OpenApi {
    * ### Usage notes
    * - Supports sending 5G message templates such as plain text and rich media cards.
    * - The first downstream message does not need to be associated with an upstream message ID.
-   * - If the terminal does not support 5G messages, the message automatically falls back to an SMS message.
+   * - If the terminal does not support 5G messages, the message automatically falls back to a text message.
    * - The sending result is pushed through a receipt message, which carries the BizId and OutId.
    * ### Supported scope
    * - Supported carriers: China Mobile, China Unicom, and China Telecom.
-   * - Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:
-   *   - iPhone 11 and later with iOS 18.1 or later.
+   * - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
+   *   - iPhone 11 or later with iOS 18.1 or later.
    *   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
-   *   - Xiaomi 2 to 15 with SMS app version 12.3.2.7.
+   *   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
    *   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
-   *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.
-   *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.
-   *   - Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.
-   * - You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.
+   *   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
+   *   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
+   *   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
+   * - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
    * ### QPS limits
-   * - The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.
-   * - The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.
+   * - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
    * 
    * @param request - SendRCSRequest
    * @returns SendRCSResponse
