@@ -3,6 +3,14 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ChatappBindWabaRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The currency type.
+   * 
+   * @example
+   * Sample value
+   */
+  currency?: string;
   ownerId?: number;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
@@ -18,6 +26,7 @@ export class ChatappBindWabaRequest extends $dara.Model {
   wabaId?: string;
   static names(): { [key: string]: string } {
     return {
+      currency: 'Currency',
       ownerId: 'OwnerId',
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
@@ -27,6 +36,7 @@ export class ChatappBindWabaRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      currency: 'string',
       ownerId: 'number',
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',

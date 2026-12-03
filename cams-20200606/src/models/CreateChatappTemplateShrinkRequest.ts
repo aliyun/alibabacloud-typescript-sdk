@@ -5,50 +5,53 @@ import * as $dara from '@darabonba/typescript';
 export class CreateChatappTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This property is valid only when TemplateType is set to WHATSAPP.
-   * >Notice: **[Deprecated]** WhatsApp no longer supports this property.</notice>
-   * 
-   * @example
-   * true
-   */
-  allowCategoryChange?: boolean;
-  /**
-   * @remarks
-   * WhatsApp template categories:
-   * 
-   * - **UTILITY**: Transaction-related.
-   * 
-   * - **MARKETING**: Marketing templates.
-   * 
-   * - **AUTHENTICATION**: Authenticate identity.
-   * 
-   * Viber template categories:
-   * 
-   * - **UTILITY**: Transaction-related.
-   * 
-   * - **MARKETING**: Marketing templates.
-   * 
-   * - **AUTHENTICATION**: Authenticate identity.
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * UTILITY
-   */
-  category?: string;
-  /**
-   * @remarks
-   * Specifies whether to pause sending the template when a utility template is changed to a marketing template. This property is valid only for WhatsApp templates.
+   * Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.
    * 
    * @example
    * false
    */
+  allowCategoryChange?: boolean;
+  /**
+   * @remarks
+   * The template category.
+   * <details>
+   * <summary>Valid values for WHATSAPP</summary>
+   *  
+   * - AUTHENTICATION
+   * 
+   * > The body must contain a verificationCode variable.
+   * - UTILITY
+   * - MARKETING
+   * 
+   * </details>
+   * <details>
+   * <summary>Valid values for VIBER</summary>
+   *  
+   * - AUTHENTICATION
+   * 
+   * > The body must contain a pin variable.
+   * - UTILITY
+   * - MARKETING
+   * 
+   * </details>
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * MARKETING
+   */
+  category?: string;
+  /**
+   * @remarks
+   * Specifies whether to pause sending the template when a utility template is changed to a marketing template.
+   * 
+   * @example
+   * true
+   */
   categoryChangePaused?: boolean;
   /**
    * @remarks
-   * The list of message template components.
-   * 
-   * > When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. Additionally, when Type is set to BODY or FOOTER, the Text content must be empty.
+   * The template content.
    * 
    * This parameter is required.
    */
@@ -58,27 +61,25 @@ export class CreateChatappTemplateShrinkRequest extends $dara.Model {
    * The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
    * 
    * @example
-   * 293483938849493
+   * cams-jd***
    */
   custSpaceId?: string;
   /**
    * @remarks
-   * The WabaId of the ISV customer.
-   * 
-   * > **[Deprecated]** Use CustSpaceId instead.
+   * The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.
    * 
    * @example
-   * 65921621816****
+   * 9393***
    * 
    * @deprecated
    */
   custWabaId?: string;
   /**
    * @remarks
-   * The example for creating a template.
+   * The variables in key-value format.
    * 
    * @example
-   * hello_whatsapp
+   * {}
    */
   exampleShrink?: string;
   /**
@@ -86,14 +87,14 @@ export class CreateChatappTemplateShrinkRequest extends $dara.Model {
    * The ISV verification code used to verify whether the RAM user is authorized by the ISV.
    * 
    * @example
-   * skdi3kksloslikdkkdk
+   * idk***
    * 
    * @deprecated
    */
   isvCode?: string;
   /**
    * @remarks
-   * The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+   * The language.
    * 
    * This parameter is required.
    * 
@@ -103,12 +104,14 @@ export class CreateChatappTemplateShrinkRequest extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The validity period for sending template messages in WhatsApp.
-   * - AUTHENTICATION: 30 to 900. 
-   * - UTILITY: 30 to 43200.
+   * The validity period of the template message sent in WhatsApp.
+   * > Valid values:
+   * > - AUTHENTICATION: 30 to 900
+   * > - UTILITY: 30 to 43200
+   * > - MARKETING: 43200 to 2592000
    * 
    * @example
-   * 120
+   * 62
    */
   messageSendTtlSeconds?: number;
   /**
@@ -118,7 +121,7 @@ export class CreateChatappTemplateShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * hello_whatsapp
+   * test
    */
   name?: string;
   /**
@@ -132,10 +135,6 @@ export class CreateChatappTemplateShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The templatetype.
-   * 
-   * - **WHATSAPP**
-   * 
-   * - **VIBER**
    * 
    * This parameter is required.
    * 

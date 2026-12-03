@@ -38,6 +38,9 @@ export class OfflineFlowVersionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned data.
+   * 
+   * @example
+   * {}
    */
   response?: { [key: string]: any };
   /**

@@ -194,12 +194,12 @@ export class SendChatappMassMessageRequestSenderList extends $dara.Model {
   templateParams?: { [key: string]: string };
   /**
    * @remarks
-   * The recipient\\"s phone number.
+   * The recipient\"s phone number.
    * 
-   * - If ChannelType is **whatsapp**, this is the recipient\\"s phone number.
+   * - If ChannelType is **whatsapp**, this is the recipient\"s phone number.
    * - If ChannelType is **messenger**, this is the Page-Scoped User ID generated when the user interacts with a Facebook page message.
    * - If ChannelType is **instagram**, this is the Instagram User ID generated when the user interacts with an Instagram business account or creator account.
-   * <props="intl">- If ChannelType is **viber**, this is the recipient\\"s phone number.
+   * <props="intl">- If ChannelType is **viber**, this is the recipient\"s phone number.
    * 
    * @example
    * 861386666****
@@ -321,7 +321,7 @@ export class SendChatappMassMessageRequest extends $dara.Model {
   fallBackRule?: string;
   /**
    * @remarks
-   * The sender\\"s phone number.
+   * The sender\"s phone number.
    * 
    * - If ChannelType is **whatsapp**, this is the phone number registered and bound to WhatsApp. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **WABA Management** > **Number Management** page.
    * - If ChannelType is **messenger**, this is the Page ID of the public page. You can view it on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage** > **Public Pages** page.

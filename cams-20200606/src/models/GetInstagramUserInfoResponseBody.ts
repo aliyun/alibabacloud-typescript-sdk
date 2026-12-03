@@ -55,7 +55,7 @@ export class GetInstagramUserInfoResponseBodyData extends $dara.Model {
 export class GetInstagramUserInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denial details.
    * 
    * @example
    * None
@@ -65,7 +65,7 @@ export class GetInstagramUserInfoResponseBody extends $dara.Model {
    * @remarks
    * The request status code.
    * 
-   * - A value of OK indicates that the request is successful.
+   * - A return value of OK indicates that the request is successful.
    * 
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
    * 
@@ -86,7 +86,7 @@ export class GetInstagramUserInfoResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * Sample value sample value sample value
+   * Example value example value example value
    */
   message?: string;
   /**
@@ -99,8 +99,8 @@ export class GetInstagramUserInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: The call is successful.
    * - **false**: The call failed.
    * 
    * @example

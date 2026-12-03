@@ -42,7 +42,7 @@ export class ListFlowNodePrototypeV2ResponseBodyDataModel extends $dara.Model {
    * - bgcolor: the background color of the icon.
    * 
    * @example
-   * {\\"i18n\\": {\\"en\\": {\\"name\\": \\"Send a WhatsApp Message\\", \\"remark\\": \\"Send a message with the ability for the user to reply utilizing WhatsApp specific features.\\"}, \\"zh\\": {\\"name\\": \\"Send WhatsApp messages\\", \\"remark\\": \\"Send a message that allows users to reply using specific features of WhatsApp\\"}}, \\"order\\": \\"9000\\", \\"style\\": {\\"svg\\": \\"https://img.alicdn.com/***********************************\\", \\"icon\\": \\"https://img.alicdn.com/***********************************\\", \\"bgcolor\\": \\"blue\\"}}
+   * {\"i18n\": {\"en\": {\"name\": \"Send a WhatsApp Message\", \"remark\": \"Send a message with the ability for the user to reply utilizing WhatsApp specific features.\"}, \"zh\": {\"name\": \"Send WhatsApp messages\", \"remark\": \"Send a message that allows users to reply using specific features of WhatsApp\"}}, \"order\": \"9000\", \"style\": {\"svg\": \"https://img.alicdn.com/***********************************\", \"icon\": \"https://img.alicdn.com/***********************************\", \"bgcolor\": \"blue\"}}
    */
   publicExtend?: string;
   /**

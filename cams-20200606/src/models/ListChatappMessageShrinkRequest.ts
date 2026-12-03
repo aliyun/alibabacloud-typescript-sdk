@@ -84,6 +84,11 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
    */
   groupMessageId?: string;
   /**
+   * @example
+   * 示例值
+   */
+  messageItem?: string;
+  /**
    * @remarks
    * The message status.
    * 
@@ -143,6 +148,7 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
       endTimeStr: 'EndTimeStr',
       eventAction: 'EventAction',
       groupMessageId: 'GroupMessageId',
+      messageItem: 'MessageItem',
       messageStatus: 'MessageStatus',
       ownerId: 'OwnerId',
       pageShrink: 'Page',
@@ -165,6 +171,7 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
       endTimeStr: 'string',
       eventAction: 'string',
       groupMessageId: 'string',
+      messageItem: 'string',
       messageStatus: 'string',
       ownerId: 'number',
       pageShrink: 'string',

@@ -8,16 +8,20 @@ export class GetPhoneEncryptionPublicKeyResponseBodyData extends $dara.Model {
    * The public key.
    * 
    * @example
-   * -----BEGIN PUBLIC KEY-----\\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0\\n8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXw\\/swzTMEopLORQV28uqN\\/2\\/x9hjU\\****\\/Zwa\\/Vk5Svp4\\niVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi\\nkwIDAQAB\\n-----END PUBLIC KEY-----"
+   * -----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0
+   * LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXwswzTMEopLORQV28uqNx9hjU****ZwaVk5Svp4
+   * iVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxin
+   * kwIDAQAB
+   * -----END PUBLIC KEY-----
    */
   encryptionPublicKey?: string;
   /**
    * @remarks
    * The validity status of the public key. Valid values:
    * 
-   * - MISMATCH: invalid.
+   * - MISMATCH: Invalid.
    * 
-   * - VALID: valid.
+   * - VALID: Valid.
    * 
    * @example
    * VALID
@@ -59,7 +63,7 @@ export class GetPhoneEncryptionPublicKeyResponseBodyData extends $dara.Model {
 export class GetPhoneEncryptionPublicKeyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The details of the access denial.
    * 
    * @example
    * None

@@ -38,6 +38,9 @@ export class ListChatFlowResponseBody extends $dara.Model {
   /**
    * @remarks
    * The response data.
+   * 
+   * @example
+   * {}
    */
   response?: { [key: string]: any };
   /**

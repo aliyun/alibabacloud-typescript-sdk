@@ -35,7 +35,7 @@ export class WhatsappCallResponseBodyModel extends $dara.Model {
 export class WhatsappCallResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -45,7 +45,7 @@ export class WhatsappCallResponseBody extends $dara.Model {
    * @remarks
    * The request status code.
    * 
-   * - OK: The request was successful.
+   * - OK: The request is successful.
    * 
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
    * 
@@ -63,7 +63,7 @@ export class WhatsappCallResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The response result.
+   * The returned result.
    */
   model?: WhatsappCallResponseBodyModel;
   /**
@@ -76,8 +76,8 @@ export class WhatsappCallResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
-   * - **true**: The call was successful.
+   * Indicates whether the call is successful.
+   * - **true**: The call is successful.
    * - **false**: The call failed.
    * 
    * @example

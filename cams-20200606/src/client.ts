@@ -173,10 +173,11 @@ export default class Client extends OpenApi {
    * Creates an IM group.
    * 
    * @remarks
-   * >Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.
-   * - You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.
+   * <notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice>
+   * - You can obtain your OBA information from the [Meta official documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups).
+   * - You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.
    * - After the group is created, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operation to add an invitation link and invite members to join the IM group.
-   * - The maximum number of members in a group whose channel type is WhatsApp is 8.
+   * - For a group whose channel type is WhatsApp, the maximum number of members is 8.
    * 
    * @param request - AddChatGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -242,10 +243,11 @@ export default class Client extends OpenApi {
    * Creates an IM group.
    * 
    * @remarks
-   * >Notice: Creating IM groups by calling API operations is a Meta closed beta feature. Contact your account manager to apply for whitelist access.
-   * - You can call this operation to create an IM group. Currently, you can create IM groups only by calling API operations.
+   * <notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice>
+   * - You can obtain your OBA information from the [Meta official documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups).
+   * - You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.
    * - After the group is created, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operation to add an invitation link and invite members to join the IM group.
-   * - The maximum number of members in a group whose channel type is WhatsApp is 8.
+   * - For a group whose channel type is WhatsApp, the maximum number of members is 8.
    * 
    * @param request - AddChatGroupRequest
    * @returns AddChatGroupResponse
@@ -1109,7 +1111,7 @@ export default class Client extends OpenApi {
    * Binds a WABA to the northbound interface.
    * 
    * @remarks
-   * The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
    * 
    * @param request - ChatappBindWabaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1118,6 +1120,10 @@ export default class Client extends OpenApi {
   async chatappBindWabaWithOptions(request: $_model.ChatappBindWabaRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ChatappBindWabaResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.currency)) {
+      query["Currency"] = request.currency;
+    }
+
     if (!$dara.isNull(request.ownerId)) {
       query["OwnerId"] = request.ownerId;
     }
@@ -1155,7 +1161,7 @@ export default class Client extends OpenApi {
    * Binds a WABA to the northbound interface.
    * 
    * @remarks
-   * The queries per second (QPS) limit for a single user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
    * 
    * @param request - ChatappBindWabaRequest
    * @returns ChatappBindWabaResponse
@@ -2012,11 +2018,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a message template. You can send messages after the template is approved.
+   * Creates a message template. Messages can be sent after the template is approved.
    * 
    * @remarks
    * ### QPS limit
-   * The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+   * The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
    * ### Status changes
    * You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Message receipts](https://help.aliyun.com/document_detail/421545.html).
    * 
@@ -2107,11 +2113,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a message template. You can send messages after the template is approved.
+   * Creates a message template. Messages can be sent after the template is approved.
    * 
    * @remarks
    * ### QPS limit
-   * The QPS limit for a single user calling this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+   * The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
    * ### Status changes
    * You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Message receipts](https://help.aliyun.com/document_detail/421545.html).
    * 
@@ -6133,10 +6139,10 @@ export default class Client extends OpenApi {
    * Retrieves the encryption public key of a phone number.
    * 
    * @remarks
-   * - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
-   * - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register the phone number.
+   * - Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
+   * - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
    * #### QPS limit
-   * The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+   * The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - GetPhoneEncryptionPublicKeyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6186,10 +6192,10 @@ export default class Client extends OpenApi {
    * Retrieves the encryption public key of a phone number.
    * 
    * @remarks
-   * - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
-   * - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register the phone number.
+   * - Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
+   * - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
    * #### QPS limit
-   * The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+   * The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - GetPhoneEncryptionPublicKeyRequest
    * @returns GetPhoneEncryptionPublicKeyResponse
@@ -7476,6 +7482,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.groupMessageId)) {
       query["GroupMessageId"] = request.groupMessageId;
+    }
+
+    if (!$dara.isNull(request.messageItem)) {
+      query["MessageItem"] = request.messageItem;
     }
 
     if (!$dara.isNull(request.messageStatus)) {
@@ -9042,13 +9052,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a message template. Only templates that are pending review or have failed the review can be modified.
+   * Modifies a message template. You can only modify templates that are pending review or have failed the review.
    * 
    * @remarks
    * ### QPS limit
-   * The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
    * ### Status changes
-   * You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+   * You can listen for changes in template status and quality by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
    * 
    * @param tmpReq - ModifyChatappTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9137,13 +9147,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a message template. Only templates that are pending review or have failed the review can be modified.
+   * Modifies a message template. You can only modify templates that are pending review or have failed the review.
    * 
    * @remarks
    * ### QPS limit
-   * The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
    * ### Status changes
-   * You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+   * You can listen for changes in template status and quality by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
    * 
    * @param request - ModifyChatappTemplateRequest
    * @returns ModifyChatappTemplateResponse
@@ -9838,10 +9848,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the WABA bound to a customer.
+   * Queries the WABA associated with a customer.
    * 
    * @remarks
-   * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.
+   * The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
    * 
    * @param request - QueryChatappBindWabaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9888,10 +9898,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the WABA bound to a customer.
+   * Queries the WABA associated with a customer.
    * 
    * @remarks
-   * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation at a reasonable rate.
+   * The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
    * 
    * @param request - QueryChatappBindWabaRequest
    * @returns QueryChatappBindWabaResponse
@@ -11218,13 +11228,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers an online flow version with a manual trigger.
+   * Triggers an online flow version whose trigger type is manual.
    * 
    * @remarks
-   * - You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
-   * - Before calling this operation, make sure that the flow you created has a manual trigger and is online.
-   * - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually publish the flow version, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to publish the flow version.
-   * - After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.
+   * - You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
+   * - Before calling this operation, ensure that the flow you created has a manual trigger and is online.
+   * - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
+   * - After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.
    * 
    * @param tmpReq - TriggerChatFlowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11293,13 +11303,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers an online flow version with a manual trigger.
+   * Triggers an online flow version whose trigger type is manual.
    * 
    * @remarks
-   * - You can call this operation to trigger an online flow version with a manual trigger. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
-   * - Before calling this operation, make sure that the flow you created has a manual trigger and is online.
-   * - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually publish the flow version, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to publish the flow version.
-   * - After triggering an online flow, if your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.
+   * - You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
+   * - Before calling this operation, ensure that the flow you created has a manual trigger and is online.
+   * - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
+   * - After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.
    * 
    * @param request - TriggerChatFlowRequest
    * @returns TriggerChatFlowResponse
@@ -12413,10 +12423,10 @@ export default class Client extends OpenApi {
    * Updates the encryption public key of a phone number.
    * 
    * @remarks
-   * - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
-   * - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register a phone number.
+   * - Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
+   * - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
    * #### QPS limit
-   * The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+   * The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - UpdatePhoneEncryptionPublicKeyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12470,10 +12480,10 @@ export default class Client extends OpenApi {
    * Updates the encryption public key of a phone number.
    * 
    * @remarks
-   * - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
-   * - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register a phone number.
+   * - Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
+   * - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
    * #### QPS limit
-   * The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+   * The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - UpdatePhoneEncryptionPublicKeyRequest
    * @returns UpdatePhoneEncryptionPublicKeyResponse
@@ -12764,7 +12774,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.
+   * Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.
    * 
    * @param tmpReq - WhatsappCallRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12797,6 +12807,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.ownerId)) {
       query["OwnerId"] = request.ownerId;
+    }
+
+    if (!$dara.isNull(request.recipientType)) {
+      query["RecipientType"] = request.recipientType;
     }
 
     if (!$dara.isNull(request.resourceOwnerAccount)) {
@@ -12833,7 +12847,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.
+   * Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.
    * 
    * @param request - WhatsappCallRequest
    * @returns WhatsappCallResponse

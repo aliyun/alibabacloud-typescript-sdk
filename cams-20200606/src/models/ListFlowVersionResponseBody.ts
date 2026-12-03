@@ -38,6 +38,9 @@ export class ListFlowVersionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The content of the returned data.
+   * 
+   * @example
+   * {}
    */
   response?: { [key: string]: any };
   /**

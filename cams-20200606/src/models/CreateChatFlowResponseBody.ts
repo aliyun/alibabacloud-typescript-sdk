@@ -22,6 +22,9 @@ export class CreateChatFlowResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned data object.
+   * 
+   * @example
+   * {}
    */
   data?: { [key: string]: any };
   /**
@@ -43,6 +46,9 @@ export class CreateChatFlowResponseBody extends $dara.Model {
   /**
    * @remarks
    * The response data.
+   * 
+   * @example
+   * {}
    */
   response?: { [key: string]: any };
   /**

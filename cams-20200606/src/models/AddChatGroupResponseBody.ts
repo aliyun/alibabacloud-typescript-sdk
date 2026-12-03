@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddChatGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -42,8 +42,8 @@ export class AddChatGroupResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the call is successful. Valid values:
-   * - **true**: The call is successful.
-   * - **false**: The call fails.
+   * - **true**: The call succeeded.
+   * - **false**: The call failed.
    * 
    * @example
    * true

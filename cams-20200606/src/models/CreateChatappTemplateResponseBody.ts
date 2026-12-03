@@ -45,7 +45,7 @@ export class CreateChatappTemplateResponseBodyData extends $dara.Model {
 export class CreateChatappTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details of the access denied error.
    * 
    * @example
    * None
@@ -55,7 +55,7 @@ export class CreateChatappTemplateResponseBody extends $dara.Model {
    * @remarks
    * The request status code.
    * 
-   * - OK: The request is successful.
+   * - A value of OK indicates that the request is successful.
    * 
    * - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
    * 
@@ -66,9 +66,6 @@ export class CreateChatappTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned data.
-   * 
-   * @example
-   * {"templateCode": "****4b5c79c9432497a075bdfca36bf5"，"templateName": "hello_whatsapp"}
    */
   data?: CreateChatappTemplateResponseBodyData;
   /**
@@ -88,6 +85,11 @@ export class CreateChatappTemplateResponseBody extends $dara.Model {
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
+   * 
    * @example
    * true
    */

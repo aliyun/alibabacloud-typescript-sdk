@@ -6,6 +6,9 @@ export class GetChatFlowTemplateResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The content of the returned data.
+   * 
+   * @example
+   * {}
    */
   response?: { [key: string]: any };
   static names(): { [key: string]: string } {

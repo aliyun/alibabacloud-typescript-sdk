@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerChatFlowResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the permission check failure.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -45,7 +45,7 @@ export class TriggerChatFlowResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the call was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * - **true**: The call was successful.
    * - **false**: The call failed.
    * 

@@ -6,6 +6,9 @@ export class ListInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The binding ID.
+   * 
+   * @example
+   * 10001
    */
   bindId?: string;
   /**

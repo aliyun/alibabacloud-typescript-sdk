@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyChatappTemplateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The template code.
+   * The code of the template.
    * 
    * @example
    * 8472929283883
@@ -13,7 +13,7 @@ export class ModifyChatappTemplateResponseBodyData extends $dara.Model {
   templateCode?: string;
   /**
    * @remarks
-   * The template name.
+   * The name of the template.
    * 
    * @example
    * hello_whatsapp
@@ -45,7 +45,7 @@ export class ModifyChatappTemplateResponseBodyData extends $dara.Model {
 export class ModifyChatappTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -54,9 +54,7 @@ export class ModifyChatappTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code of the request.
-   * 
    * - A value of OK indicates that the request is successful.
-   * 
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
    * 
    * @example
@@ -65,7 +63,7 @@ export class ModifyChatappTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: ModifyChatappTemplateResponseBodyData;
   /**
@@ -78,7 +76,7 @@ export class ModifyChatappTemplateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 90E63D28-E31D-1EB2-8939-A9486641****

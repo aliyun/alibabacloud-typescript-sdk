@@ -61,7 +61,7 @@ export class ListMessengerSubscriptionTokenResponseBodyData extends $dara.Model 
   pageId?: string;
   /**
    * @remarks
-   * The customer\\"s Page-scoped ID (PSID)
+   * The customer\"s Page-scoped ID (PSID)
    * 
    * @example
    * Example
@@ -77,7 +77,7 @@ export class ListMessengerSubscriptionTokenResponseBodyData extends $dara.Model 
   tokenExpiryTimestamp?: number;
   /**
    * @remarks
-   * The message\\"s title
+   * The message\"s title
    * 
    * @example
    * Example

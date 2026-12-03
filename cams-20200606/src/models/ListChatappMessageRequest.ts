@@ -128,6 +128,11 @@ export class ListChatappMessageRequest extends $dara.Model {
    */
   groupMessageId?: string;
   /**
+   * @example
+   * 示例值
+   */
+  messageItem?: string;
+  /**
    * @remarks
    * The message status.
    * 
@@ -187,6 +192,7 @@ export class ListChatappMessageRequest extends $dara.Model {
       endTimeStr: 'EndTimeStr',
       eventAction: 'EventAction',
       groupMessageId: 'GroupMessageId',
+      messageItem: 'MessageItem',
       messageStatus: 'MessageStatus',
       ownerId: 'OwnerId',
       page: 'Page',
@@ -209,6 +215,7 @@ export class ListChatappMessageRequest extends $dara.Model {
       endTimeStr: 'string',
       eventAction: 'string',
       groupMessageId: 'string',
+      messageItem: 'string',
       messageStatus: 'string',
       ownerId: 'number',
       page: ListChatappMessageRequestPage,

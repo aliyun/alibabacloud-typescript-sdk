@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The review status of the WABA. Valid values:
-   *  - PENDING: Pending review.
-   *  - APPROVED: Review approved.
-   *  - REJECTED: Review rejected.
-   *  - DISABLED: Disabled.
+   * The WABA review status. Valid values:
+   * - PENDING: Pending review.
+   * - APPROVED: Approved.
+   * - REJECTED: Rejected.
+   * - DISABLED: Disabled.
    * 
    * @example
    * APPROVED
@@ -41,6 +41,14 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
   businessName?: string;
   /**
    * @remarks
+   * Indicates whether templates can be synchronized.
+   * 
+   * @example
+   * true
+   */
+  canSyncTemplate?: boolean;
+  /**
+   * @remarks
    * The currency.
    * 
    * @example
@@ -57,7 +65,7 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the phone number is in use in the WhatsApp Business app.
+   * Indicates whether the phone number is being used in the WhatsApp Business app.
    * 
    * @example
    * N
@@ -89,7 +97,7 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The international rate eligibility.
+   * The international rate capability eligibility.
    * 
    * @example
    * "start_time":1721952000
@@ -101,6 +109,7 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
       authInternationalRateEligibility: 'AuthInternationalRateEligibility',
       businessId: 'BusinessId',
       businessName: 'BusinessName',
+      canSyncTemplate: 'CanSyncTemplate',
       currency: 'Currency',
       id: 'Id',
       isOnBizApp: 'IsOnBizApp',
@@ -117,6 +126,7 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
       authInternationalRateEligibility: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       businessId: 'string',
       businessName: 'string',
+      canSyncTemplate: 'boolean',
       currency: 'string',
       id: 'string',
       isOnBizApp: 'string',
@@ -142,7 +152,7 @@ export class QueryChatappBindWabaResponseBodyData extends $dara.Model {
 export class QueryChatappBindWabaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -152,7 +162,7 @@ export class QueryChatappBindWabaResponseBody extends $dara.Model {
    * @remarks
    * The request status code.
    * 
-   * - A return value of OK indicates that the request was successful.
+   * - A value of OK indicates that the request is successful.
    * 
    * - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
    * 
@@ -162,7 +172,7 @@ export class QueryChatappBindWabaResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: QueryChatappBindWabaResponseBodyData;
   /**
@@ -183,9 +193,9 @@ export class QueryChatappBindWabaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call succeeded.
-   * - **false**: The call failed.
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

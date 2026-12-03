@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddChatGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The phone number.
+   * The mobile phone number.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class AddChatGroupRequest extends $dara.Model {
    * @remarks
    * The channel type. Valid values:
    * 
-   * - **WHATSAPP**.
+   * - **WHATSAPP**
    * 
    * 
    * > Currently, only WhatsApp channel messages are supported.
@@ -28,7 +28,7 @@ export class AddChatGroupRequest extends $dara.Model {
   channelType?: string;
   /**
    * @remarks
-   * The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+   * The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class AddChatGroupRequest extends $dara.Model {
   custSpaceId?: string;
   /**
    * @remarks
-   * The group description.
+   * The description of the group.
    * 
    * @example
    * This is a newly created group
@@ -57,7 +57,7 @@ export class AddChatGroupRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The group subject.
+   * The title of the group.
    * 
    * @example
    * test

@@ -33,7 +33,7 @@ export class WhatsappCallShrinkRequest extends $dara.Model {
   callId?: string;
   /**
    * @remarks
-   * The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+   * The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
    * 
    * This parameter is required.
    * 
@@ -42,6 +42,14 @@ export class WhatsappCallShrinkRequest extends $dara.Model {
    */
   custSpaceId?: string;
   ownerId?: number;
+  /**
+   * @remarks
+   * The recipient type.
+   * 
+   * @example
+   * individual
+   */
+  recipientType?: string;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
@@ -64,6 +72,7 @@ export class WhatsappCallShrinkRequest extends $dara.Model {
       callId: 'CallId',
       custSpaceId: 'CustSpaceId',
       ownerId: 'OwnerId',
+      recipientType: 'RecipientType',
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
       sessionShrink: 'Session',
@@ -78,6 +87,7 @@ export class WhatsappCallShrinkRequest extends $dara.Model {
       callId: 'string',
       custSpaceId: 'string',
       ownerId: 'number',
+      recipientType: 'string',
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',
       sessionShrink: 'string',

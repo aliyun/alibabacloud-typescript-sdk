@@ -26,6 +26,9 @@ export class MoveContactToGroupResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned object.
+   * 
+   * @example
+   * {}
    */
   data?: { [key: string]: any };
   /**

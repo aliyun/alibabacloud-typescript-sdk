@@ -58,7 +58,7 @@ export class GetMessengerUserInfoResponseBodyData extends $dara.Model {
 export class GetMessengerUserInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denial details.
    * 
    * @example
    * None

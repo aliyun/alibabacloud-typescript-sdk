@@ -37,7 +37,7 @@ export class GetMessageCampaignInsightsResponseBodyData extends $dara.Model {
   marketingMessagesCostPerLinkBtnClick?: string;
   /**
    * @remarks
-   * The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user\\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.
+   * The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.
    * 
    * @example
    * 2755

@@ -5,18 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class CreateChatappTemplateRequestComponentsButtonsSupportedApps extends $dara.Model {
   /**
    * @remarks
-   * The package name of the app invoked by WhatsApp. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.
+   * The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
    * 
    * @example
-   * com.kuaidian.waimaistaff
+   * com.aliyun.pack.***
    */
   packageName?: string;
   /**
    * @remarks
-   * The signature hash value of the app invoked by WhatsApp. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.
+   * The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
    * 
    * @example
-   * ieid83kdiek
+   * 293882
    */
   signatureHash?: string;
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class CreateChatappTemplateRequestComponentsButtonsSupportedApps extends 
 export class CreateChatappTemplateRequestComponentsButtons extends $dara.Model {
   /**
    * @remarks
-   * The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is set to AUTHENTICATION and Button Type is set to ONE_TAP or ZERO_TAP.
+   * The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.
    * 
    * @example
    * Autofill
@@ -53,19 +53,15 @@ export class CreateChatappTemplateRequestComponentsButtons extends $dara.Model {
   autofillText?: string;
   /**
    * @remarks
-   * The coupon code value. Only letters and digits are supported. You can pass a variable such as $(couponCode) and specify the actual coupon code when sending the message.
+   * The coupon code.
    * 
    * @example
-   * 120293
+   * 23838jdjdj
    */
   couponCode?: string;
   /**
    * @remarks
-   * The flow data event type. Valid values:
-   * 
-   * - DATA_EXCHANGE: data exchange.
-   * 
-   * - NAVIGATE: navigation.
+   * The flow data event type. Valid values: NAVIGATE and DATA_EXCHANGE.
    * 
    * @example
    * NAVIGATE
@@ -73,18 +69,18 @@ export class CreateChatappTemplateRequestComponentsButtons extends $dara.Model {
   flowAction?: string;
   /**
    * @remarks
-   * The flow ID.
+   * Flow id
    * 
    * @example
-   * 479884093605****
+   * 28383872***
    */
   flowId?: string;
   /**
    * @remarks
-   * Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages will not be sent to the customer. This parameter is valid only for WhatsApp templates where Category is set to Marketing and Button Type is set to QUICK_REPLY.
+   * Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where the category is Marketing and the button type is QUICK_REPLY.
    * 
    * @example
-   * false
+   * true
    */
   isOptOut?: boolean;
   /**
@@ -92,44 +88,44 @@ export class CreateChatappTemplateRequestComponentsButtons extends $dara.Model {
    * The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.
    * 
    * @example
-   * DETAILS
+   * SIGN_UP
    */
   navigateScreen?: string;
   /**
    * @remarks
-   * Use the properties under SupportedApps.
+   * The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
    * 
    * @example
-   * com.demo
+   * com.aliyun.pack.***
    */
   packageName?: string;
   /**
    * @remarks
-   * The phone number. This parameter is valid only when the button type is **PHONE_NUMBER**.
+   * The phone number.
    * 
    * @example
-   * +861368897****
+   * 8613800**
    */
   phoneNumber?: string;
   /**
    * @remarks
-   * Use the properties under SupportedApps.
+   * The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
    * 
    * @example
-   * wi299382
+   * 293882
    */
   signatureHash?: string;
   /**
    * @remarks
-   * The list of supported apps.
+   * The applications supported by the ONE_TAP or ZERO_TAP verification code.
    */
   supportedApps?: CreateChatappTemplateRequestComponentsButtonsSupportedApps[];
   /**
    * @remarks
-   * The display name of the button.
+   * The text of the message to be sent.
    * 
    * @example
-   * Call Me
+   * CTA
    */
   text?: string;
   /**
@@ -142,50 +138,25 @@ export class CreateChatappTemplateRequestComponentsButtons extends $dara.Model {
   ttlMinutes?: number;
   /**
    * @remarks
-   * The button type. Valid values:
-   * 
-   * - **PHONE_NUMBER**: call button.
-   * 
-   * - **URL**: URL button.
-   * 
-   * - **QUICK_REPLY**: quick reply button.
-   * 
-   * - **COPY_CODE**: copy verification code or coupon code button.
-   * 
-   * - **ONE_TAP**: autofill button for AUTHENTICATION templates.
-   * 
-   * - **ZERO_TAP**: autofill button for AUTHENTICATION templates.
-   * 
-   * - **MPM**: multi-product message.
-   * 
-   * - **CATALOG**: catalog.
-   * 
-   * - **FLOW**: open WhatsApp flow.
-   * 
-   * > - For WhatsApp templates where Category is set to AUTHENTICATION, only one button is allowed, and its type must be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target app is not installed on the device, representing the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.
-   * > - For Viber templates, only one button is allowed, and its type must be URL.
+   * The button type. Valid values: PHONE_NUMBER, URL, and QUICK_REPLY.
    * 
    * This parameter is required.
    * 
    * @example
-   * PHONE_NUMBER
+   * URL
    */
   type?: string;
   /**
    * @remarks
-   * The URL to be accessed when the link button is clicked.
+   * The URL to be accessed when the button is clicked.
    * 
    * @example
-   * https://example.com
+   * https://aliyun.com
    */
   url?: string;
   /**
    * @remarks
-   * The URL type. Valid values:
-   * 
-   * - **static**: static.
-   * 
-   * - **dynamic**: dynamic.
+   * The URL type. Valid values: static and dynamic.
    * 
    * @example
    * static
@@ -249,7 +220,7 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponentsButtons ex
    * The phone number.
    * 
    * @example
-   * +86138007****
+   * 8613800**
    */
   phoneNumber?: string;
   /**
@@ -257,23 +228,17 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponentsButtons ex
    * The button text.
    * 
    * @example
-   * Call me
+   * CTA
    */
   text?: string;
   /**
    * @remarks
-   * The button type. Valid values:
-   * 
-   * - **PHONE_NUMBER**: call button.
-   * 
-   * - **URL**: URL button.
-   * 
-   * - **QUICK_REPLY**: quick reply button.
+   * The button type in the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.
    * 
    * This parameter is required.
    * 
    * @example
-   * PHONE_NUMBER
+   * URL
    */
   type?: string;
   /**
@@ -281,16 +246,12 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponentsButtons ex
    * The URL to be accessed when the button is clicked.
    * 
    * @example
-   * https://alibaba.com/xx
+   * https://aliyun.com
    */
   url?: string;
   /**
    * @remarks
-   * The URL type. Valid values: 
-   * 
-   * - **static**: static.
-   * 
-   * - **dynamic**: dynamic.
+   * The URL type. Valid values: static and dynamic.
    * 
    * @example
    * static
@@ -328,16 +289,12 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponentsButtons ex
 export class CreateChatappTemplateRequestComponentsCardsCardComponents extends $dara.Model {
   /**
    * @remarks
-   * The list of buttons. This parameter is only applicable to the BUTTONS component. Each carousel card can have a maximum of two buttons.
+   * The buttons in the carousel card. The button type, name, and order must be consistent across all cards. Each card can have a maximum of two buttons.
    */
   buttons?: CreateChatappTemplateRequestComponentsCardsCardComponentsButtons[];
   /**
    * @remarks
-   * The media resource type. This parameter is valid when Type is set to HEADER. Valid values:
-   * 
-   * - **IMAGE**: image. 
-   * 
-   * - **VIDEO**: video.
+   * The header format in the carousel template. Only IMAGE and VIDEO are supported. The header format must be consistent across all cards. Valid values: IMAGE and VIDEO.
    * 
    * @example
    * IMAGE
@@ -345,21 +302,15 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponents extends $
   format?: string;
   /**
    * @remarks
-   * The body content in the carousel card.
+   * The body text in the carousel card.
    * 
    * @example
-   * Who is the very powerful team
+   * text
    */
   text?: string;
   /**
    * @remarks
-   * The component type. Valid values:
-   * 
-   * - **BODY**
-   * 
-   * - **HEADER**
-   * 
-   * - **BUTTONS**
+   * The component type. Valid values: BODY, HEADER, and BUTTONS.
    * 
    * This parameter is required.
    * 
@@ -369,10 +320,10 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponents extends $
   type?: string;
   /**
    * @remarks
-   * The media URL.
+   * The URL of the image or video in the header.
    * 
    * @example
-   * https://alibaba.com/img.png
+   * https://aliyun.com
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -410,7 +361,7 @@ export class CreateChatappTemplateRequestComponentsCardsCardComponents extends $
 export class CreateChatappTemplateRequestComponentsCards extends $dara.Model {
   /**
    * @remarks
-   * The list of controls in the carousel card.
+   * The list of components in the carousel card.
    */
   cardComponents?: CreateChatappTemplateRequestComponentsCardsCardComponents[];
   static names(): { [key: string]: string } {
@@ -440,30 +391,20 @@ export class CreateChatappTemplateRequestComponentsCards extends $dara.Model {
 export class CreateChatappTemplateRequestComponents extends $dara.Model {
   /**
    * @remarks
-   * The security recommendation text displayed above the body to warn users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is set to AUTHENTICATION and Component Type is set to BODY.
+   * Specifies whether to display a warning message above the body advising users not to share their verification code with others. This parameter is valid only for WhatsApp templates where the category is Authentication and the component type is Body.
    * 
    * @example
-   * true
+   * false
    */
   addSecretRecommendation?: boolean;
   /**
    * @remarks
-   * The list of buttons. This parameter is only applicable to the **BUTTONS** component.
-   * 
-   * > WhatsApp button limits:
-   * > - For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.
-   * > - Only one PHONE_NUMBER button is allowed.
-   * > - A maximum of two URL buttons are allowed.
-   * > - QUICK_REPLY buttons cannot be mixed with PHONE_NUMBER or URL buttons in an unordered manner.
-   * 
-   * > Viber button limits:
-   * > - Only the URL type is supported, and only one button is allowed.
-   * > - When the HEADER is a VIDEO, the button type must be URL, but the URL address cannot be set.
+   * The buttons.
    */
   buttons?: CreateChatappTemplateRequestComponentsButtons[];
   /**
    * @remarks
-   * The description of the file.
+   * The caption. You can add a caption when the type is Header and the format is IMAGE, DOCUMENT, or VIDEO.
    * 
    * @example
    * This is a video
@@ -471,12 +412,15 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
   caption?: string;
   /**
    * @remarks
-   * The list of carousel template cards.
+   * The list of cards in the carousel template.
+   * 
+   * @example
+   * []
    */
   cards?: CreateChatappTemplateRequestComponentsCards[];
   /**
    * @remarks
-   * The validity period of the verification code in minutes for WhatsApp AUTHENTICATION templates. This parameter is valid only for WhatsApp messages where Category is set to AUTHENTICATION and Component Type is set to FOOTER. This information is displayed in the footer.
+   * The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.
    * 
    * @example
    * 5
@@ -484,7 +428,7 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
   codeExpirationMinutes?: number;
   /**
    * @remarks
-   * The duration of the Viber video message in seconds. Valid values: 0 to 600.
+   * The duration of the Viber video message. Valid values: 0 to 600.
    * 
    * @example
    * 120
@@ -492,10 +436,10 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The name of the file.
+   * The file name. You can specify a file name when the type is Header and the format is DOCUMENT.
    * 
    * @example
-   * Express delivery video
+   * name.txt
    */
   fileName?: string;
   /**
@@ -508,23 +452,15 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
   fileType?: string;
   /**
    * @remarks
-   * The media resource type. Valid values:
-   * 
-   * - **TEXT**: text.
-   *  
-   * - **IMAGE**: image.
-   * 
-   * - **DOCUMENT**: document.
-   * 
-   * - **VIDEO**: video.
+   * The format. Valid values: TEXT, IMAGE, DOCUMENT, and VIDEO.
    * 
    * @example
-   * TEXT
+   * IMAGE
    */
   format?: string;
   /**
    * @remarks
-   * Specifies whether the coupon code has an expiration time. This parameter is used when Type is set to LIMITED_TIME_OFFER.
+   * Specifies whether the limited-time offer (LTO) template has an expiration time.
    * 
    * @example
    * true
@@ -532,12 +468,10 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
   hasExpiration?: boolean;
   /**
    * @remarks
-   * The text of the message to send.
-   * 
-   * > For WhatsApp templates, when Category is set to AUTHENTICATION, this property is empty.
+   * The text of the message to be sent.
    * 
    * @example
-   * hello whatsapp
+   * body
    */
   text?: string;
   /**
@@ -545,43 +479,26 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
    * The thumbnail for Viber video messages.
    * 
    * @example
-   * https://cdn.multiplymall.mobiapp.cloud/yunmall/B-LM-LMALL202207130001/20220730/d712a057-a6af-4513-bbe6-7ee57ea60983.png?x-oss-process=image/resize,w_100
+   * https://img.png
    */
   thumbUrl?: string;
   /**
    * @remarks
-   * The component type. Valid values:
-   * 
-   * - **BODY**
-   * 
-   * - **HEADER**
-   * 
-   * - **FOOTER**
-   * 
-   * - **BUTTONS**
-   * 
-   * - **CAROUSEL**
-   * 
-   * - **LIMITED_TIME_OFFER**
-   * 
-   * > - For WhatsApp templates, the **BODY** component cannot exceed 1,024 characters in length. The **HEADER** and **FOOTER** components cannot exceed 60 characters in length.
-   * > - For Viber templates, the **FOOTER**, **CAROUSEL**, and **LIMITED_TIME_OFFER** types are invalid.
-   * > - In Viber templates, images, videos, and files are placed in the **HEADER** (the client displays the image below the text). Text is placed in the **BODY**.
+   * The component type.
+   * Valid values: BODY, HEADER, FOOTER, and BUTTONS.
    * 
    * This parameter is required.
    * 
    * @example
-   * BODY
+   * HEADER
    */
   type?: string;
   /**
    * @remarks
-   * The URL of the media.
-   * 
-   * > For Viber templates, the recommended image size is 800 × 800 pixels.
+   * The media path.
    * 
    * @example
-   * https://image.developer.aliyundoc.com
+   * https://img.png
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -640,50 +557,53 @@ export class CreateChatappTemplateRequestComponents extends $dara.Model {
 export class CreateChatappTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This property is valid only when TemplateType is set to WHATSAPP.
-   * >Notice: **[Deprecated]** WhatsApp no longer supports this property.</notice>
-   * 
-   * @example
-   * true
-   */
-  allowCategoryChange?: boolean;
-  /**
-   * @remarks
-   * WhatsApp template categories:
-   * 
-   * - **UTILITY**: Transaction-related.
-   * 
-   * - **MARKETING**: Marketing templates.
-   * 
-   * - **AUTHENTICATION**: Authenticate identity.
-   * 
-   * Viber template categories:
-   * 
-   * - **UTILITY**: Transaction-related.
-   * 
-   * - **MARKETING**: Marketing templates.
-   * 
-   * - **AUTHENTICATION**: Authenticate identity.
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * UTILITY
-   */
-  category?: string;
-  /**
-   * @remarks
-   * Specifies whether to pause sending the template when a utility template is changed to a marketing template. This property is valid only for WhatsApp templates.
+   * Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.
    * 
    * @example
    * false
    */
+  allowCategoryChange?: boolean;
+  /**
+   * @remarks
+   * The template category.
+   * <details>
+   * <summary>Valid values for WHATSAPP</summary>
+   *  
+   * - AUTHENTICATION
+   * 
+   * > The body must contain a verificationCode variable.
+   * - UTILITY
+   * - MARKETING
+   * 
+   * </details>
+   * <details>
+   * <summary>Valid values for VIBER</summary>
+   *  
+   * - AUTHENTICATION
+   * 
+   * > The body must contain a pin variable.
+   * - UTILITY
+   * - MARKETING
+   * 
+   * </details>
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * MARKETING
+   */
+  category?: string;
+  /**
+   * @remarks
+   * Specifies whether to pause sending the template when a utility template is changed to a marketing template.
+   * 
+   * @example
+   * true
+   */
   categoryChangePaused?: boolean;
   /**
    * @remarks
-   * The list of message template components.
-   * 
-   * > When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. Additionally, when Type is set to BODY or FOOTER, the Text content must be empty.
+   * The template content.
    * 
    * This parameter is required.
    */
@@ -693,27 +613,25 @@ export class CreateChatappTemplateRequest extends $dara.Model {
    * The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
    * 
    * @example
-   * 293483938849493
+   * cams-jd***
    */
   custSpaceId?: string;
   /**
    * @remarks
-   * The WabaId of the ISV customer.
-   * 
-   * > **[Deprecated]** Use CustSpaceId instead.
+   * The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.
    * 
    * @example
-   * 65921621816****
+   * 9393***
    * 
    * @deprecated
    */
   custWabaId?: string;
   /**
    * @remarks
-   * The example for creating a template.
+   * The variables in key-value format.
    * 
    * @example
-   * hello_whatsapp
+   * {}
    */
   example?: { [key: string]: string };
   /**
@@ -721,14 +639,14 @@ export class CreateChatappTemplateRequest extends $dara.Model {
    * The ISV verification code used to verify whether the RAM user is authorized by the ISV.
    * 
    * @example
-   * skdi3kksloslikdkkdk
+   * idk***
    * 
    * @deprecated
    */
   isvCode?: string;
   /**
    * @remarks
-   * The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+   * The language.
    * 
    * This parameter is required.
    * 
@@ -738,12 +656,14 @@ export class CreateChatappTemplateRequest extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The validity period for sending template messages in WhatsApp.
-   * - AUTHENTICATION: 30 to 900. 
-   * - UTILITY: 30 to 43200.
+   * The validity period of the template message sent in WhatsApp.
+   * > Valid values:
+   * > - AUTHENTICATION: 30 to 900
+   * > - UTILITY: 30 to 43200
+   * > - MARKETING: 43200 to 2592000
    * 
    * @example
-   * 120
+   * 62
    */
   messageSendTtlSeconds?: number;
   /**
@@ -753,7 +673,7 @@ export class CreateChatappTemplateRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * hello_whatsapp
+   * test
    */
   name?: string;
   /**
@@ -767,10 +687,6 @@ export class CreateChatappTemplateRequest extends $dara.Model {
   /**
    * @remarks
    * The templatetype.
-   * 
-   * - **WHATSAPP**
-   * 
-   * - **VIBER**
    * 
    * This parameter is required.
    * 
