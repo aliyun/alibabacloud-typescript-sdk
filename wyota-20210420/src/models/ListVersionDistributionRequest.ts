@@ -5,15 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVersionDistributionRequest extends $dara.Model {
   /**
    * @remarks
-   * The terminal type. Valid values:
-   * - 1: hardware terminal.
-   * - 2: software terminal.
-   * - 3: secure browser plugin.
-   * - 4: GuestOS application.
-   * - 5: DingTalk Wuying plugin.
-   * - 6: cloud application component.
-   * - 7: Cloud Hub.
-   * - 8: H5.
+   * The endpoint type. Valid values: 1: hardware endpoint. 2: software endpoint. 3: secure browser plug-in. 4: GuestOS application. 5: DingTalk Wuying plug-in. 6: cloud application component. 7: Cloud Hub. 8: H5.
    * 
    * This parameter is required.
    * 
@@ -23,7 +15,7 @@ export class ListVersionDistributionRequest extends $dara.Model {
   clientType?: number;
   /**
    * @remarks
-   * The management status. A value of true indicates managed, and a value of false indicates unmanaged. If this parameter is not specified, all terminals are queried.
+   * Specifies whether the endpoint is managed. Valid values: true: The endpoint is managed. false: The endpoint is not managed. If you do not specify this parameter, all endpoints are queried.
    */
   inManage?: boolean;
   /**
@@ -36,7 +28,7 @@ export class ListVersionDistributionRequest extends $dara.Model {
   mainBizType?: string;
   /**
    * @remarks
-   * The terminal model.
+   * The endpoint model.
    * 
    * This parameter is required.
    * 
@@ -46,9 +38,7 @@ export class ListVersionDistributionRequest extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The version type. Valid values:
-   * - SYS: system version.
-   * - APP: application version.
+   * The version type. Valid values: SYS: system version. APP: application version.
    * 
    * This parameter is required.
    * 

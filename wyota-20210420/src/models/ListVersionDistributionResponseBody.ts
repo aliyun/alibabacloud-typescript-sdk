@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVersionDistributionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of terminals corresponding to this version.
+   * The number of endpoints that run this version.
    * 
    * @example
    * 60
@@ -55,7 +55,7 @@ export class ListVersionDistributionResponseBodyData extends $dara.Model {
 export class ListVersionDistributionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.
+   * The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
    * 
    * @example
    * PARAMETER_MISSING
@@ -92,7 +92,7 @@ export class ListVersionDistributionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

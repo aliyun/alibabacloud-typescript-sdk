@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether standalone policy is supported.
+   * Specifies whether standalone policies are supported.
    * 
    * @example
    * True
@@ -13,7 +13,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   enablePolicy?: boolean;
   /**
    * @remarks
-   * The reason why password-free logon is forbidden.
+   * The reason why password-free logon is disabled.
    * 
    * @example
    * Reason
@@ -21,7 +21,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   passwordFreeLoginForbiddenReason?: string;
   /**
    * @remarks
-   * Indicates whether assisted logon is supported.
+   * Specifies whether assisted logon is supported.
    * 
    * @example
    * True
@@ -37,7 +37,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportDiagnose?: boolean;
   /**
    * @remarks
-   * Indicates whether restricting logon users is supported.
+   * Specifies whether restricting logon users is supported.
    * 
    * @example
    * True
@@ -45,7 +45,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportLimitLoginUser?: boolean;
   /**
    * @remarks
-   * Indicates whether localDeviceSn is supported.
+   * Specifies whether localDeviceSn is supported.
    * 
    * @example
    * True
@@ -53,7 +53,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportLocalDeviceSn?: boolean;
   /**
    * @remarks
-   * Indicates whether management is supported.
+   * Specifies whether management is supported.
    * 
    * @example
    * True
@@ -61,7 +61,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportManage?: boolean;
   /**
    * @remarks
-   * Indicates whether policy modification is supported.
+   * Specifies whether modifying policies is supported.
    * 
    * @example
    * True
@@ -93,7 +93,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportReset?: boolean;
   /**
    * @remarks
-   * Indicates whether the clear PIN button is grayed out.
+   * Specifies whether the option to clear the PIN is grayed out.
    * 
    * @example
    * True
@@ -117,7 +117,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   supportUpgrade?: boolean;
   /**
    * @remarks
-   * The reason why assisted logon is forbidden.
+   * The reason why assisted logon is disabled.
    * 
    * @example
    * Reason
@@ -125,7 +125,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   unsupportAssistLoginReason?: string;
   /**
    * @remarks
-   * The reason why management is forbidden.
+   * The reason why management is disabled.
    * 
    * @example
    * Reason
@@ -133,7 +133,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   unsupportManageReason?: string;
   /**
    * @remarks
-   * The reason why localDeviceSn is forbidden.
+   * The reason why localDeviceSn is disabled.
    * 
    * @example
    * Reason
@@ -141,7 +141,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   unsupportedLocalDeviceSnReason?: string;
   /**
    * @remarks
-   * Indicates whether the version is supported (V7.12.0 or later).
+   * Specifies whether the version is supported (V7.12.0 and later).
    * 
    * @example
    * True
@@ -149,7 +149,7 @@ export class DescribeClientsResponseBodyDataFunctionSupport extends $dara.Model 
   versionSupported?: boolean;
   /**
    * @remarks
-   * Indicates whether the version is too low and an upgrade is recommended.
+   * Specifies whether the version is outdated and an upgrade is recommended.
    * 
    * @example
    * True
@@ -321,7 +321,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The area site.
+   * The regional site.
    * 
    * @example
    * ap-southeast-1
@@ -337,7 +337,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   bindUserCount?: number;
   /**
    * @remarks
-   * The password-free logon user.
+   * The account-free logon user.
    * 
    * @example
    * ***
@@ -369,7 +369,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   clientVersion?: string;
   /**
    * @remarks
-   * The currently used desktop.
+   * The ID of the current desktop.
    * 
    * @example
    * ecd-drqmaogzbmbdf****
@@ -377,7 +377,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   currentConnectDesktop?: string;
   /**
    * @remarks
-   * The currently logged-on user.
+   * The current logon user.
    * 
    * @example
    * ***
@@ -388,12 +388,12 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
    * The reason why the custom resource is invalid.
    * 
    * @example
-   * ***
+   * The resource is invalid
    */
   customResInvalidReason?: string;
   /**
    * @remarks
-   * The custom resource ID.
+   * The ID of the custom resource.
    * 
    * @example
    * ***
@@ -401,15 +401,15 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   customResourceId?: string;
   /**
    * @remarks
-   * The custom resource name.
+   * The name of the custom resource.
    * 
    * @example
-   * ***
+   * Sample custom resource
    */
   customResourceName?: string;
   /**
    * @remarks
-   * The custom resource status.
+   * The status of the custom resource.
    * 
    * @example
    * ***
@@ -417,7 +417,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   customResourceStatus?: boolean;
   /**
    * @remarks
-   * The currently used desktop.
+   * The ID of the current desktop.
    * 
    * @example
    * ecd-9ior729dcvn91uo9i
@@ -425,7 +425,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The desktop region.
+   * The region of the desktop.
    * 
    * @example
    * cn-hangzhou
@@ -433,7 +433,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   desktopRegionId?: string;
   /**
    * @remarks
-   * The device operating system.
+   * The operating system of the device.
    * 
    * @example
    * Windows
@@ -441,7 +441,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   deviceOs?: string;
   /**
    * @remarks
-   * The features and support information.
+   * The supported features.
    */
   functionSupport?: DescribeClientsResponseBodyDataFunctionSupport;
   /**
@@ -451,7 +451,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   hardwareInfo?: DescribeClientsResponseBodyDataHardwareInfo;
   /**
    * @remarks
-   * The host operating system information.
+   * The operating system of the host.
    * 
    * @example
    * Windows
@@ -459,7 +459,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   hostOsInfo?: string;
   /**
    * @remarks
-   * Indicates whether the client is managed.
+   * Indicates whether the terminal is managed.
    * 
    * @example
    * True
@@ -467,7 +467,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   inManage?: boolean;
   /**
    * @remarks
-   * The geolocation of the public IP address.
+   * The geographic location of the public IP address.
    * 
    * @example
    * CN-Zhejiang
@@ -483,15 +483,15 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   ipv4?: string;
   /**
    * @remarks
-   * The most recently logged-on user.
+   * The last logon user.
    * 
    * @example
-   * ***
+   * demouser-alpha-A
    */
   lastLoginUser?: string;
   /**
    * @remarks
-   * The on-premises device SN.
+   * The serial number (SN) of the on-premises device.
    * 
    * @example
    * ***
@@ -499,15 +499,15 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   localDeviceSn?: string;
   /**
    * @remarks
-   * The location remarks.
+   * The location remark.
    * 
    * @example
-   * 杭州市
+   * Hangzhou
    */
   locationInfo?: string;
   /**
    * @remarks
-   * The currently logged-on user.
+   * The current logon user.
    * 
    * @example
    * ***
@@ -515,7 +515,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   loginUser?: string;
   /**
    * @remarks
-   * The main business type.
+   * The primary business type.
    * 
    * @example
    * enterprise
@@ -523,7 +523,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   mainBizType?: string;
   /**
    * @remarks
-   * The time when the client was managed.
+   * The time when the terminal was managed.
    * 
    * @example
    * 2020-01-01 00:00:00
@@ -531,7 +531,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   manageTime?: string;
   /**
    * @remarks
-   * The timestamp when the client was managed.
+   * The timestamp when the terminal was managed.
    * 
    * @example
    * 1000000
@@ -539,7 +539,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   manageTimestamp?: number;
   /**
    * @remarks
-   * The device model.
+   * The model.
    * 
    * @example
    * US01
@@ -547,7 +547,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The preview image URL of the device type.
+   * The preview image of the device type.
    * 
    * @example
    * ***
@@ -555,7 +555,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   modelPreviewUrl?: string;
   /**
    * @remarks
-   * Indicates whether the client is online.
+   * Indicates whether the terminal is online.
    * 
    * @example
    * true
@@ -563,7 +563,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   online?: boolean;
   /**
    * @remarks
-   * Indicates whether the client is online.
+   * Indicates whether the terminal is online.
    * 
    * @example
    * False
@@ -579,7 +579,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   passwordFreeLoginUser?: string;
   /**
    * @remarks
-   * The device type.
+   * The type of the device.
    * 
    * @example
    * 123123
@@ -619,7 +619,7 @@ export class DescribeClientsResponseBodyData extends $dara.Model {
   terminalGroupId?: string;
   /**
    * @remarks
-   * The upgrade type. Valid values: internet and lan.
+   * The upgrade type, such as Internet or LAN.
    * 
    * @example
    * internet
@@ -794,7 +794,7 @@ export class DescribeClientsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token for the next query. If the results are not fully returned in a single query, a non-empty NextToken is returned. You can pass the returned NextToken in subsequent queries to continue retrieving results.
+   * The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
    * 
    * @example
    * AAAAAdEdsXbwG2ZlbWCzN4wTTg6wQvfp7u1BJl4bxCAby41POSaYAlCvfULQpkAnb0ff****
@@ -810,7 +810,7 @@ export class DescribeClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true

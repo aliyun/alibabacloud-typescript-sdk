@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID.
+   * aliuid
    * 
    * @example
    * ***
@@ -23,7 +23,7 @@ export class DeleteClientsRequest extends $dara.Model {
   inManage?: boolean;
   /**
    * @remarks
-   * The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).
+   * The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,).
    * 
    * This parameter is required.
    */

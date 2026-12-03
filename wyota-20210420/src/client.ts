@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "wyota";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("wyota", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -247,7 +251,129 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes managed terminal devices by UUID.
+   * Closes a feedback record by issue ID and specifies the reason for closing.
+   * 
+   * @param request - CloseFeedbackIssueRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CloseFeedbackIssueResponse
+   */
+  async closeFeedbackIssueWithOptions(request: $_model.CloseFeedbackIssueRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CloseFeedbackIssueResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.closeReason)) {
+      body["CloseReason"] = request.closeReason;
+    }
+
+    if (!$dara.isNull(request.issueId)) {
+      body["IssueId"] = request.issueId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CloseFeedbackIssue",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CloseFeedbackIssueResponse>(await this.callApi(params, req, runtime), new $_model.CloseFeedbackIssueResponse({}));
+  }
+
+  /**
+   * Closes a feedback record by issue ID and specifies the reason for closing.
+   * 
+   * @param request - CloseFeedbackIssueRequest
+   * @returns CloseFeedbackIssueResponse
+   */
+  async closeFeedbackIssue(request: $_model.CloseFeedbackIssueRequest): Promise<$_model.CloseFeedbackIssueResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.closeFeedbackIssueWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
+   * 
+   * @remarks
+   * ## Usage notes
+   * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+   * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
+   * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+   * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+   * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
+   * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
+   * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
+   * - This operation does not have a ClientToken parameter for business idempotence. Resending a creation request may generate a new management code. If you encounter uncertain results such as timeouts, check whether the code has been created before retrying unconditionally.
+   * 
+   * @param request - CreateUserInvitationCodeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserInvitationCodeResponse
+   */
+  async createUserInvitationCodeWithOptions(request: $_model.CreateUserInvitationCodeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserInvitationCodeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endUserId)) {
+      body["EndUserId"] = request.endUserId;
+    }
+
+    if (!$dara.isNull(request.endUserIds)) {
+      body["EndUserIds"] = request.endUserIds;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    if (!$dara.isNull(request.validityMinutes)) {
+      body["ValidityMinutes"] = request.validityMinutes;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserInvitationCode",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserInvitationCodeResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserInvitationCodeResponse({}));
+  }
+
+  /**
+   * Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
+   * 
+   * @remarks
+   * ## Usage notes
+   * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+   * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
+   * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+   * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+   * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
+   * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
+   * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
+   * - This operation does not have a ClientToken parameter for business idempotence. Resending a creation request may generate a new management code. If you encounter uncertain results such as timeouts, check whether the code has been created before retrying unconditionally.
+   * 
+   * @param request - CreateUserInvitationCodeRequest
+   * @returns CreateUserInvitationCodeResponse
+   */
+  async createUserInvitationCode(request: $_model.CreateUserInvitationCodeRequest): Promise<$_model.CreateUserInvitationCodeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserInvitationCodeWithOptions(request, runtime);
+  }
+
+  /**
+   * Removes endpoint devices from management based on their UUIDs.
    * 
    * @param request - DeleteClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -293,7 +419,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes managed terminal devices by UUID.
+   * Removes endpoint devices from management based on their UUIDs.
    * 
    * @param request - DeleteClientsRequest
    * @returns DeleteClientsResponse
@@ -304,7 +430,141 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about all managed clients.
+   * Deletes a custom resource.
+   * 
+   * @param request - DeleteCustomResourceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteCustomResourceResponse
+   */
+  async deleteCustomResourceWithOptions(request: $_model.DeleteCustomResourceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteCustomResourceResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.customResourceId)) {
+      body["CustomResourceId"] = request.customResourceId;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteCustomResource",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteCustomResourceResponse>(await this.callApi(params, req, runtime), new $_model.DeleteCustomResourceResponse({}));
+  }
+
+  /**
+   * Deletes a custom resource.
+   * 
+   * @param request - DeleteCustomResourceRequest
+   * @returns DeleteCustomResourceResponse
+   */
+  async deleteCustomResource(request: $_model.DeleteCustomResourceRequest): Promise<$_model.DeleteCustomResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteCustomResourceWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a specified terminal group by terminal group ID.
+   * 
+   * @param request - DeleteTerminalGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteTerminalGroupResponse
+   */
+  async deleteTerminalGroupWithOptions(request: $_model.DeleteTerminalGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTerminalGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteTerminalGroup",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteTerminalGroupResponse>(await this.callApi(params, req, runtime), new $_model.DeleteTerminalGroupResponse({}));
+  }
+
+  /**
+   * Deletes a specified terminal group by terminal group ID.
+   * 
+   * @param request - DeleteTerminalGroupRequest
+   * @returns DeleteTerminalGroupResponse
+   */
+  async deleteTerminalGroup(request: $_model.DeleteTerminalGroupRequest): Promise<$_model.DeleteTerminalGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteTerminalGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes an endpoint policy.
+   * 
+   * @param request - DeleteTerminalPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteTerminalPolicyResponse
+   */
+  async deleteTerminalPolicyWithOptions(request: $_model.DeleteTerminalPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTerminalPolicyResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.terminalPolicyId)) {
+      body["TerminalPolicyId"] = request.terminalPolicyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteTerminalPolicy",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteTerminalPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DeleteTerminalPolicyResponse({}));
+  }
+
+  /**
+   * Deletes an endpoint policy.
+   * 
+   * @param request - DeleteTerminalPolicyRequest
+   * @returns DeleteTerminalPolicyResponse
+   */
+  async deleteTerminalPolicy(request: $_model.DeleteTerminalPolicyRequest): Promise<$_model.DeleteTerminalPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteTerminalPolicyWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the information of all managed clients.
    * 
    * @param request - DescribeClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -398,7 +658,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about all managed clients.
+   * Queries the information of all managed clients.
    * 
    * @param request - DescribeClientsRequest
    * @returns DescribeClientsResponse
@@ -451,9 +711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves or creates an invitation code for desktop device enrollment.
-   * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-   * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+   * Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
    * 
    * @param request - GetOrCreateInvitationCodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -496,9 +754,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves or creates an invitation code for desktop device enrollment.
-   * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-   * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+   * Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
    * 
    * @param request - GetOrCreateInvitationCodeRequest
    * @returns GetOrCreateInvitationCodeResponse
@@ -641,7 +897,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the version distribution of terminals.
+   * Queries the distribution of endpoint versions.
    * 
    * @param request - ListVersionDistributionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -688,7 +944,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the version distribution of terminals.
+   * Queries the distribution of endpoint versions.
    * 
    * @param request - ListVersionDistributionRequest
    * @returns ListVersionDistributionResponse
@@ -768,6 +1024,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets the location remark.
+   * 
+   * @param request - SetLocationInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetLocationInfoResponse
+   */
+  async setLocationInfoWithOptions(request: $_model.SetLocationInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLocationInfoResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.locationInfo)) {
+      body["LocationInfo"] = request.locationInfo;
+    }
+
+    if (!$dara.isNull(request.serialNumber)) {
+      body["SerialNumber"] = request.serialNumber;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetLocationInfo",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetLocationInfoResponse>(await this.callApi(params, req, runtime), new $_model.SetLocationInfoResponse({}));
+  }
+
+  /**
+   * Sets the location remark.
+   * 
+   * @param request - SetLocationInfoRequest
+   * @returns SetLocationInfoResponse
+   */
+  async setLocationInfo(request: $_model.SetLocationInfoRequest): Promise<$_model.SetLocationInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.setLocationInfoWithOptions(request, runtime);
+  }
+
+  /**
    * 解绑免账号登录用户
    * 
    * @param request - UnbindAccountLessLoginUserRequest
@@ -811,6 +1113,52 @@ export default class Client extends OpenApi {
   async unbindAccountLessLoginUser(request: $_model.UnbindAccountLessLoginUserRequest): Promise<$_model.UnbindAccountLessLoginUserResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.unbindAccountLessLoginUserWithOptions(request, runtime);
+  }
+
+  /**
+   * Dissociates the specified custom access domain name.
+   * 
+   * @param request - UnbindCustomDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UnbindCustomDomainResponse
+   */
+  async unbindCustomDomainWithOptions(request: $_model.UnbindCustomDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UnbindCustomDomainResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.customDomain)) {
+      body["CustomDomain"] = request.customDomain;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UnbindCustomDomain",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UnbindCustomDomainResponse>(await this.callApi(params, req, runtime), new $_model.UnbindCustomDomainResponse({}));
+  }
+
+  /**
+   * Dissociates the specified custom access domain name.
+   * 
+   * @param request - UnbindCustomDomainRequest
+   * @returns UnbindCustomDomainResponse
+   */
+  async unbindCustomDomain(request: $_model.UnbindCustomDomainRequest): Promise<$_model.UnbindCustomDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.unbindCustomDomainWithOptions(request, runtime);
   }
 
   /**

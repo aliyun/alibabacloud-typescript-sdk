@@ -5,10 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AddTerminalsResponseBodyData extends $dara.Model {
   errorCode?: string;
   serialNumber?: string;
+  uuid?: string;
   static names(): { [key: string]: string } {
     return {
       errorCode: 'ErrorCode',
       serialNumber: 'SerialNumber',
+      uuid: 'Uuid',
     };
   }
 
@@ -16,6 +18,7 @@ export class AddTerminalsResponseBodyData extends $dara.Model {
     return {
       errorCode: 'string',
       serialNumber: 'string',
+      uuid: 'string',
     };
   }
 

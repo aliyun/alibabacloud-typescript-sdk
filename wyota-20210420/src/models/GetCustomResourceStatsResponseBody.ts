@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCustomResourceStatsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of terminals with custom resources configured.
+   * The number of endpoints configured with custom resources.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class GetCustomResourceStatsResponseBodyData extends $dara.Model {
   customResourceCount?: number;
   /**
    * @remarks
-   * The number of terminals on which custom resources have taken effect.
+   * The number of endpoints for which custom resources have taken effect.
    * 
    * @example
    * 8
@@ -21,7 +21,7 @@ export class GetCustomResourceStatsResponseBodyData extends $dara.Model {
   effectiveCount?: number;
   /**
    * @remarks
-   * The number of terminals without custom resources configured.
+   * The number of endpoints not configured with custom resources.
    * 
    * @example
    * 90
@@ -29,7 +29,7 @@ export class GetCustomResourceStatsResponseBodyData extends $dara.Model {
   noCustomResourceCount?: number;
   /**
    * @remarks
-   * The number of terminals on which custom resources have not taken effect.
+   * The number of endpoints for which custom resources have not taken effect.
    * 
    * @example
    * 2
@@ -65,7 +65,7 @@ export class GetCustomResourceStatsResponseBodyData extends $dara.Model {
 export class GetCustomResourceStatsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+   * The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.
    * 
    * @example
    * PARAM_ERROR
@@ -86,7 +86,7 @@ export class GetCustomResourceStatsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message. This parameter is empty if the call is successful.
+   * The error message. This field is empty if the call is successful.
    * 
    * @example
    * parameter error

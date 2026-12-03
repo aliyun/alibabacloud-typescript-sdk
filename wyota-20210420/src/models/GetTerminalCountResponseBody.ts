@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTerminalCountResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.
+   * The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.
    * 
    * @example
    * 60
@@ -65,7 +65,7 @@ export class GetTerminalCountResponseBodyData extends $dara.Model {
 export class GetTerminalCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+   * The status code. 200 indicates success, and an error code indicates failure.
    * 
    * @example
    * PARAM_ERROR
@@ -73,7 +73,7 @@ export class GetTerminalCountResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The terminal count statistics information.
+   * The statistics information on the number of terminals.
    */
   data?: GetTerminalCountResponseBodyData;
   /**
@@ -86,7 +86,7 @@ export class GetTerminalCountResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message. This parameter is empty if the call is successful.
+   * The error message. This field is empty if the call is successful.
    * 
    * @example
    * parameter error

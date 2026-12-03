@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOrCreateInvitationCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The validity period in days, calculated from the current time. Set to -1 for permanent validity.
+   * The validity period in days from the current time. A value of -1 indicates that the code is permanently valid.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetOrCreateInvitationCodeRequest extends $dara.Model {
   expireDays?: number;
   /**
    * @remarks
-   * The validity period in minutes, calculated from the current time. Set to -1 for permanent validity.
+   * The validity period in minutes from the current time. A value of -1 indicates that the code is permanently valid.
    * 
    * @example
    * 10
@@ -29,12 +29,10 @@ export class GetOrCreateInvitationCodeRequest extends $dara.Model {
   terminalGroupId?: string;
   /**
    * @remarks
-   * The validity period type. Valid values:
-   * - 1: The response returns the expiration in days. This is the default value if Type is not specified.
-   * - 2: The response returns the expiration in minutes.
+   * The validity period type. If this parameter is not specified or is set to 1, the expiration time is calculated in days. If this parameter is set to 2, the expiration time is calculated in minutes.
    * 
    * @example
-   * cron
+   * 1
    */
   type?: number;
   static names(): { [key: string]: string } {

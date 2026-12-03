@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID.
+   * aliuid
    * 
    * @example
-   * ***
+   * 1234567890123456
    */
   callerAliUid?: string;
   /**
@@ -23,7 +23,7 @@ export class DescribeClientsRequest extends $dara.Model {
   clientType?: number;
   /**
    * @remarks
-   * The custom task ID.
+   * The ID of the custom task.
    * 
    * @example
    * cr-***
@@ -31,10 +31,7 @@ export class DescribeClientsRequest extends $dara.Model {
   customResourceId?: string;
   /**
    * @remarks
-   * The effective status of the custom task. Valid values:
-   * - true: effective.
-   * - false: ineffective.
-   * - null: all.
+   * The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).
    */
   customResourceStatus?: boolean;
   /**
@@ -55,7 +52,7 @@ export class DescribeClientsRequest extends $dara.Model {
   includeSubGroups?: boolean;
   /**
    * @remarks
-   * The maximum number of results to return.
+   * The maximum number of results.
    * 
    * @example
    * 100
@@ -63,7 +60,7 @@ export class DescribeClientsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The device model.
+   * The model.
    * 
    * @example
    * US02-2BFXG
@@ -79,7 +76,7 @@ export class DescribeClientsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The soft client status.
+   * The status of the software client.
    * 
    * @example
    * True
@@ -87,7 +84,7 @@ export class DescribeClientsRequest extends $dara.Model {
   onlineStatus?: boolean;
   /**
    * @remarks
-   * The soft client platform.
+   * The platform of the software client.
    * 
    * @example
    * linux
@@ -95,7 +92,7 @@ export class DescribeClientsRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The fuzzy search parameter. Supports fuzzy search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
+   * The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
    * 
    * @example
    * 061
@@ -116,7 +113,7 @@ export class DescribeClientsRequest extends $dara.Model {
   uuids?: string[];
   /**
    * @remarks
-   * Specifies whether to return bound users.
+   * Specifies whether to return the bound users.
    */
   withBindUser?: boolean;
   static names(): { [key: string]: string } {

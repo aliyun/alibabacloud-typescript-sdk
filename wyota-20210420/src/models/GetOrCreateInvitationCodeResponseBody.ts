@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOrCreateInvitationCodeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The authentication code for device enrollment.
+   * The authentication code for device authentication.
    * 
    * @example
    * 000000
@@ -21,7 +21,7 @@ export class GetOrCreateInvitationCodeResponseBodyData extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * Indicates whether the invitation code has expired.
+   * Indicates whether the code has expired.
    * 
    * @example
    * True

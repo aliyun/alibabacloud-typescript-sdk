@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteClientsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code returned when the call fails.
    * 
    * @example
    * TERMINAL_NOT_FOUND
@@ -21,7 +21,7 @@ export class DeleteClientsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned if the call failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * terminal not found
