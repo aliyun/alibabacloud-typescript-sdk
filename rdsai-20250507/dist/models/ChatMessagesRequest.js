@@ -54,6 +54,7 @@ exports.ChatMessagesRequestFiles = ChatMessagesRequestFiles;
 class ChatMessagesRequestInputs extends $dara.Model {
     static names() {
         return {
+            appFlowExecutionId: 'AppFlowExecutionId',
             customAgentId: 'CustomAgentId',
             enableThinking: 'EnableThinking',
             flowId: 'FlowId',
@@ -61,6 +62,7 @@ class ChatMessagesRequestInputs extends $dara.Model {
             modelId: 'ModelId',
             regionId: 'RegionId',
             resumeCallId: 'ResumeCallId',
+            scheduledTaskId: 'ScheduledTaskId',
             thinkEffort: 'ThinkEffort',
             timezone: 'Timezone',
             toolApprovalMode: 'ToolApprovalMode',
@@ -69,6 +71,7 @@ class ChatMessagesRequestInputs extends $dara.Model {
     }
     static types() {
         return {
+            appFlowExecutionId: 'string',
             customAgentId: 'string',
             enableThinking: 'string',
             flowId: 'string',
@@ -76,6 +79,7 @@ class ChatMessagesRequestInputs extends $dara.Model {
             modelId: 'string',
             regionId: 'string',
             resumeCallId: 'string',
+            scheduledTaskId: 'string',
             thinkEffort: 'string',
             timezone: 'string',
             toolApprovalMode: 'string',

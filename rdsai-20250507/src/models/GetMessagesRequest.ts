@@ -13,7 +13,7 @@ export class GetMessagesRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The event output type. Valid values: inline and separate. Default value: inline. In inline mode, tool invocation events, child node events, and document events are unified into the answer field of the event where event = message. In separate mode, tool invocation events, child node events, and document events have their own respective events.
+   * The event output type. Valid values: inline and separate. Default value: inline. When this parameter is set to inline, tool invocation events, subtask events, and document events are unified into the answer field of the message event. When this parameter is set to separate, tool invocation events, subtask events, and document events have their own event fields.
    * 
    * @example
    * inline
@@ -37,12 +37,20 @@ export class GetMessagesRequest extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The number of rows per page for paging. Valid values: 1 to 100. Default value: 100.
+   * The number of rows per page in a paged query. Valid values: 1 to 100. Default value: 100.
    * 
    * @example
    * 10
    */
   limit?: number;
+  /**
+   * @remarks
+   * The scheduled task UUID.
+   * 
+   * @example
+   * 68c91a09-59e0-4050-b477-5188653c82d4
+   */
+  scheduleId?: string;
   /**
    * @remarks
    * The ContextDB workspace ID.
@@ -58,6 +66,7 @@ export class GetMessagesRequest extends $dara.Model {
       firstId: 'FirstId',
       flowId: 'FlowId',
       limit: 'Limit',
+      scheduleId: 'ScheduleId',
       workspaceId: 'WorkspaceId',
     };
   }
@@ -69,6 +78,7 @@ export class GetMessagesRequest extends $dara.Model {
       firstId: 'string',
       flowId: 'string',
       limit: 'number',
+      scheduleId: 'string',
       workspaceId: 'string',
     };
   }

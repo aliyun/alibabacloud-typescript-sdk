@@ -154,7 +154,7 @@ export declare class ListContextDatabaseMembersResponseBody extends $dara.Model 
      * The maximum number of entries per page. This field is empty.
      *
      * @example
-     * (null)
+     * 20
      */
     maxResults?: number;
     /**

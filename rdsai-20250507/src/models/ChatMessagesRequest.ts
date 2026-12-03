@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChatMessagesRequestFiles extends $dara.Model {
   /**
    * @remarks
-   * The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.
+   * The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.
    * 
    * @example
    * local_file
@@ -13,7 +13,7 @@ export class ChatMessagesRequestFiles extends $dara.Model {
   transferMethod?: string;
   /**
    * @remarks
-   * The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.
+   * The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.
    * 
    * @example
    * image
@@ -21,7 +21,7 @@ export class ChatMessagesRequestFiles extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.
+   * The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -65,6 +65,14 @@ export class ChatMessagesRequestFiles extends $dara.Model {
 export class ChatMessagesRequestInputs extends $dara.Model {
   /**
    * @remarks
+   * The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.
+   * 
+   * @example
+   * exec-20261202-081542-001
+   */
+  appFlowExecutionId?: string;
+  /**
+   * @remarks
    * The custom agent ID.
    * 
    * @example
@@ -81,7 +89,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
   enableThinking?: string;
   /**
    * @remarks
-   * The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.
+   * The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.
    * 
    * @example
    * flow-xxxxxxxxxx
@@ -121,6 +129,14 @@ export class ChatMessagesRequestInputs extends $dara.Model {
   resumeCallId?: string;
   /**
    * @remarks
+   * The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.
+   * 
+   * @example
+   * 68c91a09-59e0-4050-b477-5188653c82d4
+   */
+  scheduledTaskId?: string;
+  /**
+   * @remarks
    * The thinking depth.
    * 
    * @example
@@ -137,7 +153,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
   timezone?: string;
   /**
    * @remarks
-   * Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.
+   * The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.
    * 
    * @example
    * manual
@@ -153,6 +169,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      appFlowExecutionId: 'AppFlowExecutionId',
       customAgentId: 'CustomAgentId',
       enableThinking: 'EnableThinking',
       flowId: 'FlowId',
@@ -160,6 +177,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
       modelId: 'ModelId',
       regionId: 'RegionId',
       resumeCallId: 'ResumeCallId',
+      scheduledTaskId: 'ScheduledTaskId',
       thinkEffort: 'ThinkEffort',
       timezone: 'Timezone',
       toolApprovalMode: 'ToolApprovalMode',
@@ -169,6 +187,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      appFlowExecutionId: 'string',
       customAgentId: 'string',
       enableThinking: 'string',
       flowId: 'string',
@@ -176,6 +195,7 @@ export class ChatMessagesRequestInputs extends $dara.Model {
       modelId: 'string',
       regionId: 'string',
       resumeCallId: 'string',
+      scheduledTaskId: 'string',
       thinkEffort: 'string',
       timezone: 'string',
       toolApprovalMode: 'string',
@@ -203,7 +223,7 @@ export class ChatMessagesRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.
+   * The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.
    * 
    * @example
    * inline
@@ -211,7 +231,7 @@ export class ChatMessagesRequest extends $dara.Model {
   eventMode?: string;
   /**
    * @remarks
-   * The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.
+   * The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.
    */
   files?: ChatMessagesRequestFiles[];
   /**
@@ -232,7 +252,7 @@ export class ChatMessagesRequest extends $dara.Model {
    * The query content.
    * 
    * @example
-   * Disk usage of instance rm-bp14as9914vd3****, and whether it needs to be scaled up
+   * Disk usage of instance rm-bp14as9914vd3**** and whether capacity expansion is required
    */
   query?: string;
   static names(): { [key: string]: string } {

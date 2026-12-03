@@ -33,6 +33,7 @@ class GetConversationsRequest extends $dara.Model {
             lastId: 'LastId',
             limit: 'Limit',
             pinned: 'Pinned',
+            scheduleId: 'ScheduleId',
             sortBy: 'SortBy',
             workspaceId: 'WorkspaceId',
         };
@@ -43,6 +44,7 @@ class GetConversationsRequest extends $dara.Model {
             lastId: 'string',
             limit: 'string',
             pinned: 'string',
+            scheduleId: 'string',
             sortBy: 'string',
             workspaceId: 'string',
         };

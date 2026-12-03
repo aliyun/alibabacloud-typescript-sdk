@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Model {
     /**
      * @remarks
-     * The time when the API key was created.
+     * The creation time.
      *
      * @example
      * 2026-05-28T17:59:55Z
@@ -10,7 +10,7 @@ export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Mo
     createdAt?: string;
     /**
      * @remarks
-     * The API key description.
+     * The description of the API key.
      *
      * @example
      * for nightly cron
@@ -26,7 +26,7 @@ export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Mo
     expiresAt?: string;
     /**
      * @remarks
-     * The suffix of the API key.
+     * The display suffix of the API key.
      *
      * @example
      * 33631c
@@ -50,7 +50,7 @@ export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Mo
     keyPrefix?: string;
     /**
      * @remarks
-     * The time when the API key was last used.
+     * The last used time.
      *
      * @example
      * 2026-06-01T08:30:12Z
@@ -58,7 +58,7 @@ export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Mo
     lastUsedAt?: string;
     /**
      * @remarks
-     * The API key name.
+     * The name of the API key.
      *
      * @example
      * my-key
@@ -74,7 +74,7 @@ export declare class ListContextDatabaseApiKeysResponseBodyKeys extends $dara.Mo
     revokedAt?: string;
     /**
      * @remarks
-     * The API key status.
+     * The status of the API key.
      *
      * @example
      * active
@@ -102,7 +102,7 @@ export declare class ListContextDatabaseApiKeysResponseBody extends $dara.Model 
      * This field is empty.
      *
      * @example
-     * (null)
+     * 10
      */
     maxResults?: number;
     /**

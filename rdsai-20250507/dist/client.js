@@ -388,6 +388,12 @@ class Client extends openapi_core_1.default {
     async chatMessagesTaskStopWithOptions(request, runtime) {
         request.validate();
         let query = {};
+        if (!$dara.isNull(request.flowId)) {
+            query["FlowId"] = request.flowId;
+        }
+        if (!$dara.isNull(request.scheduleId)) {
+            query["ScheduleId"] = request.scheduleId;
+        }
         if (!$dara.isNull(request.taskId)) {
             query["TaskId"] = request.taskId;
         }
@@ -1453,15 +1459,15 @@ class Client extends openapi_core_1.default {
         return await this.deleteApiKeyWithOptions(request, runtime);
     }
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1470,6 +1476,9 @@ class Client extends openapi_core_1.default {
     async deleteAppInstanceWithOptions(request, runtime) {
         request.validate();
         let query = {};
+        if (!$dara.isNull(request.archiveToOss)) {
+            query["ArchiveToOss"] = request.archiveToOss;
+        }
         if (!$dara.isNull(request.clientToken)) {
             query["ClientToken"] = request.clientToken;
         }
@@ -1499,15 +1508,15 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAppInstanceResponse({}));
     }
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      * @returns DeleteAppInstanceResponse
@@ -3048,6 +3057,81 @@ class Client extends openapi_core_1.default {
         return await this.enableAgentRuntimeWithOptions(request, runtime);
     }
     /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentUsageEntitlementResponse
+     */
+    async getAgentUsageEntitlementWithOptions(request, runtime) {
+        request.validate();
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({});
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAgentUsageEntitlement",
+            version: "2025-05-07",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAgentUsageEntitlementResponse({}));
+    }
+    /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     * @returns GetAgentUsageEntitlementResponse
+     */
+    async getAgentUsageEntitlement(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.getAgentUsageEntitlementWithOptions(request, runtime);
+    }
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentUsageOverviewResponse
+     */
+    async getAgentUsageOverviewWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.groupBy)) {
+            query["GroupBy"] = request.groupBy;
+        }
+        if (!$dara.isNull(request.month)) {
+            query["Month"] = request.month;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAgentUsageOverview",
+            version: "2025-05-07",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAgentUsageOverviewResponse({}));
+    }
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     * @returns GetAgentUsageOverviewResponse
+     */
+    async getAgentUsageOverview(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.getAgentUsageOverviewWithOptions(request, runtime);
+    }
+    /**
      * Retrieves the list of large language models supported by the current RDS Supabase AI gateway.
      *
      * @remarks
@@ -3764,6 +3848,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.pinned)) {
             query["Pinned"] = request.pinned;
         }
+        if (!$dara.isNull(request.scheduleId)) {
+            query["ScheduleId"] = request.scheduleId;
+        }
         if (!$dara.isNull(request.sortBy)) {
             query["SortBy"] = request.sortBy;
         }
@@ -3904,6 +3991,9 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.limit)) {
             query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.scheduleId)) {
+            query["ScheduleId"] = request.scheduleId;
         }
         if (!$dara.isNull(request.workspaceId)) {
             query["WorkspaceId"] = request.workspaceId;
@@ -4183,6 +4273,111 @@ class Client extends openapi_core_1.default {
         return await this.getStandAloneReportsWithOptions(request, runtime);
     }
     /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentUsageConversationsResponse
+     */
+    async listAgentUsageConversationsWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.channelIds)) {
+            query["ChannelIds"] = request.channelIds;
+        }
+        if (!$dara.isNull(request.cursor)) {
+            query["Cursor"] = request.cursor;
+        }
+        if (!$dara.isNull(request.limit)) {
+            query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.modelIds)) {
+            query["ModelIds"] = request.modelIds;
+        }
+        if (!$dara.isNull(request.month)) {
+            query["Month"] = request.month;
+        }
+        if (!$dara.isNull(request.sources)) {
+            query["Sources"] = request.sources;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "ListAgentUsageConversations",
+            version: "2025-05-07",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListAgentUsageConversationsResponse({}));
+    }
+    /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     * @returns ListAgentUsageConversationsResponse
+     */
+    async listAgentUsageConversations(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.listAgentUsageConversationsWithOptions(request, runtime);
+    }
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentUsageMessagesResponse
+     */
+    async listAgentUsageMessagesWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.conversationId)) {
+            query["ConversationId"] = request.conversationId;
+        }
+        if (!$dara.isNull(request.cursor)) {
+            query["Cursor"] = request.cursor;
+        }
+        if (!$dara.isNull(request.limit)) {
+            query["Limit"] = request.limit;
+        }
+        if (!$dara.isNull(request.modelIds)) {
+            query["ModelIds"] = request.modelIds;
+        }
+        if (!$dara.isNull(request.month)) {
+            query["Month"] = request.month;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "ListAgentUsageMessages",
+            version: "2025-05-07",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListAgentUsageMessagesResponse({}));
+    }
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     * @returns ListAgentUsageMessagesResponse
+     */
+    async listAgentUsageMessages(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.listAgentUsageMessagesWithOptions(request, runtime);
+    }
+    /**
      * Retrieves custom API keys.
      *
      * @remarks
@@ -4236,10 +4431,10 @@ class Client extends openapi_core_1.default {
         return await this.listApiKeysWithOptions(request, runtime);
     }
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4277,10 +4472,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListContextDatabaseApiKeysResponse({}));
     }
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      * @returns ListContextDatabaseApiKeysResponse
@@ -4362,10 +4557,10 @@ class Client extends openapi_core_1.default {
         return await this.listContextDatabaseCreditUsageRecordsWithOptions(request, runtime);
     }
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4400,10 +4595,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListContextDatabaseMembersResponse({}));
     }
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      * @returns ListContextDatabaseMembersResponse

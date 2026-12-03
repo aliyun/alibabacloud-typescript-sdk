@@ -447,15 +447,15 @@ export default class Client extends OpenApi {
      */
     deleteApiKey(request: $_model.DeleteApiKeyRequest): Promise<$_model.DeleteApiKeyResponse>;
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -463,15 +463,15 @@ export default class Client extends OpenApi {
      */
     deleteAppInstanceWithOptions(request: $_model.DeleteAppInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAppInstanceResponse>;
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      * @returns DeleteAppInstanceResponse
@@ -1116,6 +1116,36 @@ export default class Client extends OpenApi {
      */
     enableAgentRuntime(request: $_model.EnableAgentRuntimeRequest): Promise<$_model.EnableAgentRuntimeResponse>;
     /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentUsageEntitlementResponse
+     */
+    getAgentUsageEntitlementWithOptions(request: $_model.GetAgentUsageEntitlementRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentUsageEntitlementResponse>;
+    /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     * @returns GetAgentUsageEntitlementResponse
+     */
+    getAgentUsageEntitlement(request: $_model.GetAgentUsageEntitlementRequest): Promise<$_model.GetAgentUsageEntitlementResponse>;
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentUsageOverviewResponse
+     */
+    getAgentUsageOverviewWithOptions(request: $_model.GetAgentUsageOverviewRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentUsageOverviewResponse>;
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     * @returns GetAgentUsageOverviewResponse
+     */
+    getAgentUsageOverview(request: $_model.GetAgentUsageOverviewRequest): Promise<$_model.GetAgentUsageOverviewResponse>;
+    /**
      * Retrieves the list of large language models supported by the current RDS Supabase AI gateway.
      *
      * @remarks
@@ -1549,6 +1579,36 @@ export default class Client extends OpenApi {
      */
     getStandAloneReports(request: $_model.GetStandAloneReportsRequest): Promise<$_model.GetStandAloneReportsResponse>;
     /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentUsageConversationsResponse
+     */
+    listAgentUsageConversationsWithOptions(request: $_model.ListAgentUsageConversationsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentUsageConversationsResponse>;
+    /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     * @returns ListAgentUsageConversationsResponse
+     */
+    listAgentUsageConversations(request: $_model.ListAgentUsageConversationsRequest): Promise<$_model.ListAgentUsageConversationsResponse>;
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentUsageMessagesResponse
+     */
+    listAgentUsageMessagesWithOptions(request: $_model.ListAgentUsageMessagesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentUsageMessagesResponse>;
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     * @returns ListAgentUsageMessagesResponse
+     */
+    listAgentUsageMessages(request: $_model.ListAgentUsageMessagesRequest): Promise<$_model.ListAgentUsageMessagesResponse>;
+    /**
      * Retrieves custom API keys.
      *
      * @remarks
@@ -1572,10 +1632,10 @@ export default class Client extends OpenApi {
      */
     listApiKeys(request: $_model.ListApiKeysRequest): Promise<$_model.ListApiKeysResponse>;
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1583,10 +1643,10 @@ export default class Client extends OpenApi {
      */
     listContextDatabaseApiKeysWithOptions(request: $_model.ListContextDatabaseApiKeysRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListContextDatabaseApiKeysResponse>;
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      * @returns ListContextDatabaseApiKeysResponse
@@ -1614,10 +1674,10 @@ export default class Client extends OpenApi {
      */
     listContextDatabaseCreditUsageRecords(request: $_model.ListContextDatabaseCreditUsageRecordsRequest): Promise<$_model.ListContextDatabaseCreditUsageRecordsResponse>;
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1625,10 +1685,10 @@ export default class Client extends OpenApi {
      */
     listContextDatabaseMembersWithOptions(request: $_model.ListContextDatabaseMembersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListContextDatabaseMembersResponse>;
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      * @returns ListContextDatabaseMembersResponse

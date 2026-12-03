@@ -8,12 +8,12 @@ export class ChatMessagesResponseBody extends $dara.Model {
    * The answer content.
    * 
    * @example
-   * The disk usage of the instance rm-bp14as9914vd3**** you asked about is 23%, and it does not need to be scaled up at the moment. If you need to further view the detailed configuration, performance monitoring, or perform other operations for a specific instance, please let me know your specific requirements!
+   * The disk usage of instance rm-bp14as9914vd3**** that you asked about is 23%, so capacity expansion is not required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know your specific requirements
    */
   answer?: string;
   /**
    * @remarks
-   * The tool invoke approval status.
+   * The tool invocation approval status.
    * 
    * @example
    * pending
@@ -21,7 +21,7 @@ export class ChatMessagesResponseBody extends $dara.Model {
   approvalStatus?: string;
   /**
    * @remarks
-   * The tool invoke ID.
+   * The tool invocation ID.
    * 
    * @example
    * call-example
@@ -45,7 +45,7 @@ export class ChatMessagesResponseBody extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The tool invoke description.
+   * The tool invocation description.
    * 
    * @example
    * Search ContextDB records
@@ -109,7 +109,7 @@ export class ChatMessagesResponseBody extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The tool invoke parameters.
+   * The tool invocation parameters.
    */
   toolArguments?: { [key: string]: any };
   /**

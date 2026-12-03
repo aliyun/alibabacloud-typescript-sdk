@@ -26,7 +26,7 @@ export declare class GetConversationsResponseBodyData extends $dara.Model {
     introduction?: string;
     /**
      * @remarks
-     * Indicates whether the session is running.
+     * The running status of the session.
      *
      * @example
      * true
@@ -40,6 +40,22 @@ export declare class GetConversationsResponseBodyData extends $dara.Model {
      * Search for RDS resources
      */
     name?: string;
+    /**
+     * @remarks
+     * The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.
+     *
+     * @example
+     * 7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2
+     */
+    scheduledMessageId?: string;
+    /**
+     * @remarks
+     * The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.
+     *
+     * @example
+     * scheduled
+     */
+    scheduledTriggerType?: string;
     /**
      * @remarks
      * The session status.
@@ -75,7 +91,7 @@ export declare class GetConversationsResponseBody extends $dara.Model {
     data?: GetConversationsResponseBodyData[];
     /**
      * @remarks
-     * Indicates whether more pages are available.
+     * Indicates whether more pages exist.
      *
      * @example
      * true
@@ -83,7 +99,7 @@ export declare class GetConversationsResponseBody extends $dara.Model {
     hasMore?: string;
     /**
      * @remarks
-     * The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.
+     * The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.
      *
      * @example
      * 100

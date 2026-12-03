@@ -29,12 +29,16 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ChatMessagesTaskStopRequest extends $dara.Model {
     static names() {
         return {
+            flowId: 'FlowId',
+            scheduleId: 'ScheduleId',
             taskId: 'TaskId',
             workspaceId: 'WorkspaceId',
         };
     }
     static types() {
         return {
+            flowId: 'string',
+            scheduleId: 'string',
             taskId: 'string',
             workspaceId: 'string',
         };

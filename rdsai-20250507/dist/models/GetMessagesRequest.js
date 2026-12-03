@@ -34,6 +34,7 @@ class GetMessagesRequest extends $dara.Model {
             firstId: 'FirstId',
             flowId: 'FlowId',
             limit: 'Limit',
+            scheduleId: 'ScheduleId',
             workspaceId: 'WorkspaceId',
         };
     }
@@ -44,6 +45,7 @@ class GetMessagesRequest extends $dara.Model {
             firstId: 'string',
             flowId: 'string',
             limit: 'number',
+            scheduleId: 'string',
             workspaceId: 'string',
         };
     }

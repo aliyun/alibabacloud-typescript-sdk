@@ -29,6 +29,7 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class DeleteAppInstanceRequest extends $dara.Model {
     static names() {
         return {
+            archiveToOss: 'ArchiveToOss',
             clientToken: 'ClientToken',
             deleteDBInstance: 'DeleteDBInstance',
             instanceName: 'InstanceName',
@@ -37,6 +38,7 @@ class DeleteAppInstanceRequest extends $dara.Model {
     }
     static types() {
         return {
+            archiveToOss: 'boolean',
             clientToken: 'string',
             deleteDBInstance: 'boolean',
             instanceName: 'string',

@@ -34,6 +34,8 @@ class GetConversationsResponseBodyData extends $dara.Model {
             introduction: 'Introduction',
             isRunning: 'IsRunning',
             name: 'Name',
+            scheduledMessageId: 'ScheduledMessageId',
+            scheduledTriggerType: 'ScheduledTriggerType',
             status: 'Status',
             updatedAt: 'UpdatedAt',
         };
@@ -45,6 +47,8 @@ class GetConversationsResponseBodyData extends $dara.Model {
             introduction: 'string',
             isRunning: 'boolean',
             name: 'string',
+            scheduledMessageId: 'string',
+            scheduledTriggerType: 'string',
             status: 'string',
             updatedAt: 'string',
         };

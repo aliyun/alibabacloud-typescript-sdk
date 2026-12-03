@@ -18,7 +18,7 @@ export declare class GetConversationsRequest extends $dara.Model {
     lastId?: string;
     /**
      * @remarks
-     * The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.
+     * The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.
      *
      * @example
      * 10
@@ -26,12 +26,20 @@ export declare class GetConversationsRequest extends $dara.Model {
     limit?: string;
     /**
      * @remarks
-     * The pin mark for application favorites.
+     * The pinning mark for favorite applications.
      *
      * @example
      * true
      */
     pinned?: string;
+    /**
+     * @remarks
+     * The UUID of the scheduled task.
+     *
+     * @example
+     * 68c91a09-59e0-4050-b477-5188653c82d4
+     */
+    scheduleId?: string;
     /**
      * @remarks
      * The sorting criterion.
