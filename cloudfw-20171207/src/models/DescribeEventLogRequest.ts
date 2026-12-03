@@ -16,11 +16,11 @@ export class DescribeEventLogRequest extends $dara.Model {
    * - **8**: Overflow attack.
    * - **9**: Web attack.
    * - **10**: Trojan backdoor.
-   * - **11**: Virus or worm.
+   * - **11**: Virus and worm.
    * - **12**: Mining behavior.
    * - **13**: Reverse shell.
    * 
-   * > If you do not specify this parameter, all attack types are queried.
+   * > If you do not specify this parameter, events of all attack types are queried.
    * 
    * @example
    * 13
@@ -54,9 +54,9 @@ export class DescribeEventLogRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The type of the Cloud Firewall. Valid values:
+   * The type of Cloud Firewall. Valid values:
    * - **VpcFirewall**: VPC firewall.
-   * - **InternetFirewall** (default): Internet Border firewall.
+   * - **InternetFirewall** (default): Internet border firewall.
    * 
    * @example
    * [
@@ -68,7 +68,7 @@ export class DescribeEventLogRequest extends $dara.Model {
   firewallType?: string;
   /**
    * @remarks
-   * The language of the response message.
+   * The language in which you want to receive messages.
    * 
    * @example
    * zh
@@ -106,7 +106,7 @@ export class DescribeEventLogRequest extends $dara.Model {
    * - **1**: Alert.
    * - **2**: Block.
    * 
-   * > If you do not specify this parameter, all defense statuses are queried.
+   * > If you do not specify this parameter, events in all defense statuses are queried.
    * 
    * @example
    * 0

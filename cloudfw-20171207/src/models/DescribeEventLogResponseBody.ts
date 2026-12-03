@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The application type supported by the access control policy. Use ApplicationNameList instead. Valid values:
+   * The application type supported by the access control policy. We recommend that you use ApplicationNameList. Valid values:
    * - **FTP**
    * - **HTTP**
    * - **HTTPS**
@@ -47,7 +47,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
    * - **8**: Overflow attack.
    * - **9**: Web attack.
    * - **10**: Trojan backdoor.
-   * - **11**: Virus or worm.
+   * - **11**: Virus and worm.
    * - **12**: Mining behavior.
    * - **13**: Reverse shell.
    * 
@@ -142,8 +142,8 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The source of the detection rule for the intrusion prevention event. Valid values:
-   * - **1**: Basic defense.
-   * - **2**: Virtual patches.
+   * - **1**: Basic protection.
+   * - **2**: Virtual Patches.
    * - **4**: Threat intelligence.
    * 
    * @example
@@ -152,7 +152,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   ruleSource?: number;
   /**
    * @remarks
-   * The SNI used when the TLS connection is established.
+   * The Server Name Indication (SNI) used when the TLS connection is established.
    * 
    * @example
    * www.example.com
@@ -216,7 +216,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   sslProtocol?: string;
   /**
    * @remarks
-   * The start time of the data. The value is a UNIX timestamp in seconds.
+   * The start time of the data. The value is a timestamp in seconds.
    * 
    * @example
    * 1751423362
@@ -224,7 +224,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The URL path.
+   * The document path.
    * 
    * @example
    * http://example.com/task3%DF\"
@@ -313,7 +313,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
 export class DescribeEventLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data list.
+   * The list of ISPs.
    */
   dataList?: DescribeEventLogResponseBodyDataList[];
   /**

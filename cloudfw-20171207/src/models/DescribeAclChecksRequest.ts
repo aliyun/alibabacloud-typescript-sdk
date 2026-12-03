@@ -15,7 +15,7 @@ export class DescribeAclChecksRequest extends $dara.Model {
   aclType?: string;
   /**
    * @remarks
-   * The language.
+   * The language type.
    * 
    * @example
    * zh

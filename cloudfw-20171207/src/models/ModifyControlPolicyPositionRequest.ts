@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyControlPolicyPositionRequest extends $dara.Model {
   /**
    * @remarks
-   * The traffic direction of the IPv4 access control policy for the Internet firewall. Valid values:
+   * The traffic direction of the IPv4 access control policy for the Internet Border firewall. Valid values:
    * 
    * - in: inbound traffic.
-   * 
    * - out: outbound traffic.
    * 
    * This parameter is required.
@@ -19,10 +18,9 @@ export class ModifyControlPolicyPositionRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The language of the response message. Valid values:
+   * The language of the message to receive. Valid values:
    * 
    * - zh (default): Chinese.
-   * 
    * - en: English.
    * 
    * @example
@@ -31,9 +29,11 @@ export class ModifyControlPolicyPositionRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The new priority for the IPv4 access control policy of the Internet firewall. The priority is a number. A smaller number indicates a higher priority. The value 1 indicates the highest priority.
+   * The new priority settings for the IPv4 access control policy for the Internet Border firewall.
+   * Policy priority is represented by a number. A value of 1 indicates the highest priority. A larger value indicates a lower priority.
    * 
-   * > The new priority value cannot be outside the range of existing priorities for IPv4 policies. Otherwise, the API call fails. Before you call this operation, call [DescribePolicyPriorUsed](https://help.aliyun.com/document_detail/138862.html) to query the priority range of IPv4 policies for a specific traffic direction.
+   * > The new priority value must be within the policy priority range of the existing IPv4 policies for the Internet Border firewall. Otherwise, an error occurs when you invoke this operation.
+   * > Before invoking this operation, invoke the [DescribePolicyPriorUsed](https://help.aliyun.com/document_detail/138862.html) operation to query the policy priority range of IPv4 policies for a specified traffic direction of the Internet Border firewall.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class ModifyControlPolicyPositionRequest extends $dara.Model {
   newOrder?: string;
   /**
    * @remarks
-   * The current priority of the IPv4 access control policy that you want to modify.
+   * The current priority of the IPv4 access control policy for the Internet Border firewall that you want to modify.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class ModifyControlPolicyPositionRequest extends $dara.Model {
   oldOrder?: string;
   /**
    * @remarks
-   * The source IP address of the visitor.
+   * The source IP address of the requester.
    * 
    * @example
    * 192.0.XX.XX

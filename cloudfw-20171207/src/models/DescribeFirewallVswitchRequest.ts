@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFirewallVSwitchRequest extends $dara.Model {
   /**
    * @remarks
-   * The virtual private cloud (VPC) border firewalls instance ID.
+   * The instance ID of the virtual private cloud (VPC) firewalls at the border.
    * 
    * @example
    * vfw-tr-5b202e7f0be64611****
@@ -13,7 +13,7 @@ export class DescribeFirewallVSwitchRequest extends $dara.Model {
   firewallId?: string;
   /**
    * @remarks
-   * The language type.
+   * The language.
    * 
    * @example
    * zh
@@ -29,7 +29,7 @@ export class DescribeFirewallVSwitchRequest extends $dara.Model {
   memberUid?: string;
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DescribeFirewallVSwitchRequest extends $dara.Model {
   regionNo?: string;
   /**
    * @remarks
-   * The VPC-connected instance ID.
+   * The instance ID of the VPC-connected instance.
    * 
    * @example
    * vpc-uf6b5lyul0x******

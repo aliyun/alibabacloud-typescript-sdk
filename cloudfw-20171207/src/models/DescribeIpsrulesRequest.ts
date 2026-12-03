@@ -39,7 +39,7 @@ export class DescribeIPSRulesRequest extends $dara.Model {
   cve?: string;
   /**
    * @remarks
-   * The enabling status.
+   * The enabled status.
    * 
    * @example
    * 1
@@ -165,7 +165,7 @@ export class DescribeIPSRulesRequest extends $dara.Model {
   sort?: string;
   /**
    * @remarks
-   * The source IP address of the visitor.
+   * The source IP address of the requester.
    * 
    * @example
    * 8.139.222.XXX
@@ -173,7 +173,7 @@ export class DescribeIPSRulesRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The instance ID of the virtual private cloud (VPC) border firewalls.
+   * The instance ID of the virtual private cloud (VPC) firewalls.
    * 
    * @example
    * cen-rnbkqx4a8er21a****

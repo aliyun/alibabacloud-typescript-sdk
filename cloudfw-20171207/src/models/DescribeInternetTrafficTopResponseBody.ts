@@ -21,7 +21,7 @@ export class DescribeInternetTrafficTopResponseBodyDataList extends $dara.Model 
   dataValue?: string;
   /**
    * @remarks
-   * Indicates whether the item is subscribed.
+   * Indicates whether it is subscribed.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class DescribeInternetTrafficTopResponseBodyDataList extends $dara.Model 
   isSubscribed?: boolean;
   /**
    * @remarks
-   * The label list.
+   * The list of labels.
    */
   labelList?: string[];
   /**
@@ -85,7 +85,7 @@ export class DescribeInternetTrafficTopResponseBodyDataList extends $dara.Model 
 export class DescribeInternetTrafficTopResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of traffic data records.
+   * The number of traffic data entries.
    * 
    * @example
    * 10
@@ -93,7 +93,7 @@ export class DescribeInternetTrafficTopResponseBody extends $dara.Model {
   dataCount?: number;
   /**
    * @remarks
-   * The traffic data list.
+   * The list of traffic data entries.
    */
   dataList?: DescribeInternetTrafficTopResponseBodyDataList[];
   /**

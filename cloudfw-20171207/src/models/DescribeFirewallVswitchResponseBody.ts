@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFirewallVSwitchResponseBodyVswitchListFirewallList extends $dara.Model {
   /**
    * @remarks
-   * The firewall instance ID.
+   * The instance ID of the firewall.
    * 
    * @example
    * vfw-tr-37145c8f5ede45e9****
@@ -45,7 +45,7 @@ export class DescribeFirewallVSwitchResponseBodyVswitchListFirewallList extends 
 export class DescribeFirewallVSwitchResponseBodyVswitchList extends $dara.Model {
   /**
    * @remarks
-   * The available IP address count.
+   * The number of available IP addresses.
    * 
    * @example
    * 10
@@ -90,7 +90,7 @@ export class DescribeFirewallVSwitchResponseBodyVswitchList extends $dara.Model 
   regionNo?: string;
   /**
    * @remarks
-   * The VPC-connected instance ID.
+   * The instance ID of the VPC-connected instance.
    * 
    * @example
    * vpc-2zeez7gymz5r4pi****am
@@ -98,7 +98,7 @@ export class DescribeFirewallVSwitchResponseBodyVswitchList extends $dara.Model 
   vpcId?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp10qla9mgi42eo****
@@ -106,7 +106,7 @@ export class DescribeFirewallVSwitchResponseBodyVswitchList extends $dara.Model 
   vswitchId?: string;
   /**
    * @remarks
-   * The vSwitch name.
+   * The name of the vSwitch.
    * 
    * @example
    * vsw-test
@@ -165,7 +165,7 @@ export class DescribeFirewallVSwitchResponseBodyVswitchList extends $dara.Model 
 export class DescribeFirewallVSwitchResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A1562A68-99FA-5D6B-BD5B-2F959F25****

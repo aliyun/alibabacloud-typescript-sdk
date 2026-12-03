@@ -23,7 +23,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The end time. The value is a UNIX timestamp in seconds.
+   * The end time. Specify a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The language type.
+   * The language.
    * 
    * @example
    * zh
@@ -49,7 +49,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   limit?: string;
   /**
    * @remarks
-   * The rule protection result.
+   * The defense result of the rule.
    * 
    * @example
    * 1
@@ -65,7 +65,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   ruleSource?: string;
   /**
    * @remarks
-   * Specifies whether to display the country name.
+   * Specifies whether to display country names.
    * 
    * @example
    * China
@@ -73,7 +73,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   showCountryName?: string;
   /**
    * @remarks
-   * The sorting method.
+   * The sort order.
    * 
    * @example
    * in_bytes
@@ -99,7 +99,7 @@ export class DescribeInternetTrafficTopRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The start time. The value is a UNIX timestamp in seconds.
+   * The start time. Specify a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 

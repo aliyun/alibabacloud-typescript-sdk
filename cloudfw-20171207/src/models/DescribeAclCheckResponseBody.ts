@@ -13,7 +13,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAclAddresses extends $da
   address?: string;
   /**
    * @remarks
-   * The description note.
+   * The note.
    * 
    * @example
    * Reviewed
@@ -85,7 +85,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAclTagList extends $dara
 export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model {
   /**
    * @remarks
-   * The action that Cloud Firewall performs on the traffic that matches the access control policy. Valid values:
+   * The action that Cloud Firewall performs on the traffic in the access control policy. Valid values:
    * 
    * - **accept**: allows the traffic.
    * - **drop**: blocks the traffic.
@@ -118,12 +118,12 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   addressListCount?: number;
   /**
    * @remarks
-   * The list of addresses and description notes.
+   * The list of addresses and notes.
    */
   addresses?: DescribeAclCheckResponseBodyCheckRecordAclsAclAddresses[];
   /**
    * @remarks
-   * The ID of the application for the traffic in the access control policy.
+   * The ID of the application in the access control policy.
    * 
    * @example
    * plugin_idp4_ciam
@@ -131,7 +131,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   applicationId?: string;
   /**
    * @remarks
-   * The application types supported by the access control policies for VPC border firewalls. Use ApplicationNameList. Valid values:
+   * The application types supported by the access control policies of VPC border firewalls. Use ApplicationNameList. Valid values:
    * 
    * - **HTTP**
    * - **HTTPS**
@@ -182,7 +182,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   autoAddTagEcs?: number;
   /**
    * @remarks
-   * The creation time of the policy. The value is a UNIX timestamp in seconds.
+   * The time when the policy was created. The value is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1761062400
@@ -206,7 +206,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   destPort?: string;
   /**
    * @remarks
-   * The type of the destination port for traffic access in the access control policy. Valid values:
+   * The type of the destination port in the access control policy. Valid values:
    * - **port**: port.
    * - **group**: port address book.
    * 
@@ -221,7 +221,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   destPortGroupPorts?: string[];
   /**
    * @remarks
-   * The type of the destination port for traffic access in the access control policy. Valid values:
+   * The type of the destination port in the access control policy. Valid values:
    * - **port**: port.
    * - **group**: port address book.
    * 
@@ -233,15 +233,15 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
    * @remarks
    * The destination address in the access control policy. Fuzzy match is supported. The value of this parameter varies based on the destination type.
    * 
-   * - If the destination type is `net`, the destination address is a CIDR block. Example: 10.0.3.0/24.
+   * - If DestinationType is net, the destination address is an IP address block in CIDR format. Example: 10.0.3.0/24.
    * 
-   * - If the destination type is `domain`, the destination address is a domain name. Example: aliyun.
+   * - If DestinationType is domain, the destination address is a domain name. Example: aliyun.
    * 
-   * - If the destination type is `group`, the destination address is the name of an address book. Example: db_group.
+   * - If DestinationType is group, the destination address is the name of an address book. Example: db_group.
    * 
-   * - If the destination type is `location`, the destination address is an area name. For more information about the positional encoding of specific areas, see AddControlPolicy. Example: ["BJ11", "ZB"].
+   * - If DestinationType is location, the destination address is the area name (for specific area positional encoding, see AddControlPolicy). Example: ["BJ11", "ZB"].
    * 
-   * > If you do not specify this parameter, all types of destination addresses are queried.
+   * > If you do not specify this parameter, destination addresses of all types are queried.
    * 
    * @example
    * kms.cn-shanghai.aliyuncs.com
@@ -258,13 +258,13 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
    * 
    * - **ip**: IP address book, which contains one or more CIDR blocks.
    * 
-   * - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+   * - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
    * 
    * - **domain**: domain name address book, which contains one or more domain names.
    * 
    * - **threat**: threat intelligence address book, which contains one or more malicious IP addresses or domain names.
    * 
-   * - **backsrc**: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.
+   * - **backsrc**: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.
    * 
    * @example
    * domain
@@ -304,7 +304,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   dnsResult?: string;
   /**
    * @remarks
-   * The timestamp of DNS resolution. The value is a UNIX timestamp in seconds.
+   * The timestamp of the DNS resolution. The value is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1579261141
@@ -324,8 +324,8 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   domainResolveType?: number;
   /**
    * @remarks
-   * The end time of the Policy Validity Period for the access control policy. The value is a UNIX timestamp in the seconds format. The time must be on the hour or half-hour, and must be at least 30 minutes later than the start time.
-   * > If RepeatType is Permanent, EndTime is empty. If RepeatType is None, Daily, Weekly, or Monthly, EndTime must have a value, and you must specify the end time.
+   * The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour and must be at least 30 minutes later than the start time.
+   * > If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime is required.
    * 
    * @example
    * 1758334822
@@ -371,7 +371,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   groupUuid?: string;
   /**
    * @remarks
-   * The latest time of hits. The value is a UNIX timestamp in the seconds format.
+   * The UNIX timestamp of the latest hit. The value is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1579261141
@@ -398,7 +398,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   ipVersion?: number;
   /**
    * @remarks
-   * The last modification time of the policy. The value is a UNIX timestamp in seconds.
+   * The time when the policy was last modified. The value is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1761062400
@@ -416,7 +416,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
    * @remarks
    * The priority of the access control policy.
    * 
-   * The priority starts from 1 and increments sequentially. A smaller priority number indicates a higher priority.
+   * The priority starts from 1 and increases in ascending order. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -458,15 +458,15 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   release?: string;
   /**
    * @remarks
-   * The recurrence days of the Policy Validity Period for the access control policy.
-   * > If RepeatType is set to Weekly, valid values are 0 to 6, where 0 indicates Sunday.
+   * The recurrence days of the policy validity period for the access control policy.
+   * > If RepeatType is set to Weekly, valid values are 0 to 6. A week starts on Sunday.
    * > If RepeatType is set to Monthly, valid values are 1 to 31.
    */
   repeatDays?: number[];
   /**
    * @remarks
-   * The recurrence end time of the Policy Validity Period for the access control policy. Example: 23:30. The time must be on the hour or half-hour, and must be at least 30 minutes later than the recurrence start time.
-   * > If RepeatType is Permanent or None, RepeatEndTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatEndTime must have a value, and you must specify the recurrence end time.
+   * The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour and must be at least 30 minutes later than the recurrence start time.
+   * > If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime is required.
    * > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
    * 
    * @example
@@ -475,8 +475,8 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   repeatEndTime?: string;
   /**
    * @remarks
-   * The recurrence start time of the Policy Validity Period for the access control policy. Example: 08:00. The time must be on the hour or half-hour, and must be at least 30 minutes earlier than the recurrence end time.
-   * > If RepeatType is Permanent or None, RepeatStartTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatStartTime must have a value, and you must specify the recurrence start time.
+   * The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour and must be at least 30 minutes earlier than the recurrence end time.
+   * > If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime is required.
    * > The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.
    * 
    * @example
@@ -485,7 +485,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   repeatStartTime?: string;
   /**
    * @remarks
-   * The recurrence type of the Policy Validity Period for the access control policy. Valid values:
+   * The recurrence type of the policy validity period for the access control policy. Valid values:
    * - **Permanent** (default): always.
    * - **None**: specified single time.
    * - **Daily**: every day.
@@ -500,9 +500,9 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
    * @remarks
    * The source address in the access control policy. Valid values:
    * 
-   * - If **SourceType** is set to `net`, the source address is a CIDR block. Example: 192.0.XX.XX/24.
-   * - If **SourceType** is set to `group`, the source address is the name of a source address book. Example: db_group.
-   * - If **SourceType** is set to `location`, the source address is an area. For more information about the positional encoding of specific areas, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html). Example: ["BJ11", "ZB"\].
+   * - If SourceType is net, the source address is an IP address block in CIDR format. Example: 192.0.XX.XX/24.
+   * - If SourceType is group, the source address is the name of a source address book. Example: db_group.
+   * - If SourceType is location, the source address is an area (for specific area positional encoding, see [AddControlPolicy](https://help.aliyun.com/document_detail/138867.html)). Example: ["BJ11", "ZB"\].
    * 
    * @example
    * 172.28.7.167
@@ -519,13 +519,13 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
    * 
    * - **ip**: IP address book, which contains one or more CIDR blocks.
    * 
-   * - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.
+   * - **tag**: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.
    * 
    * - **domain**: domain name address book, which contains one or more domain names.
    * 
    * - **threat**: threat intelligence address book, which contains one or more malicious IP addresses or domain names.
    * 
-   * - **backsrc**: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.
+   * - **backsrc**: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.
    * 
    * @example
    * ip
@@ -545,8 +545,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   sourceType?: string;
   /**
    * @remarks
-   * The quota consumed by the access control policy, which is the sum of the quota consumed by each policy.
-   * Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
+   * The quota consumed by the access control policy, which is the sum of the quota consumed by each policy. Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.
    * 
    * @example
    * 10
@@ -554,7 +553,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   spreadCnt?: number;
   /**
    * @remarks
-   * The start time of the query. The value is a UNIX timestamp in seconds.
+   * The start time of the query. The value is a UNIX timestamp measured in seconds.
    * 
    * @example
    * 1730318400
@@ -567,11 +566,11 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsAcl extends $dara.Model 
   tagList?: DescribeAclCheckResponseBodyCheckRecordAclsAclTagList[];
   /**
    * @remarks
-   * The relationship between multiple ECS tags. Valid values:
+   * The relationship between multiple ECS labels. Valid values:
    * 
-   * - **and**: The logical AND relation. The public IP addresses of Elastic Compute Service (ECS) instances that match all specified tags are added to the address book.
+   * - **and**: The logical AND relation is used. Only the public IP addresses of Elastic Compute Service (ECS) instances that match multiple labels at the same time are added to the address book.
    * 
-   * - **or**: The logical OR relation. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the specified tags are added to the address book.
+   * - **or**: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the labels are added to the address book.
    * 
    * @example
    * or
@@ -769,7 +768,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
 export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent extends $dara.Model {
   /**
    * @remarks
-   * The action that Cloud Firewall performs on traffic in an access control policy. Valid values:
+   * The action that Cloud Firewall performs on traffic in the access control policy. Valid values:
    * - accept: Allows the traffic.
    * - drop: Denies the traffic.
    * - log: Monitors the traffic.
@@ -780,7 +779,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   aclAction?: string;
   /**
    * @remarks
-   * The address book.
+   * The address books.
    */
   addresses?: DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContentAddresses[];
   /**
@@ -798,18 +797,11 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   description?: string;
   /**
    * @remarks
-   * The destination port for traffic in the access control policy. Valid values:
-   * 
+   * The destination port of traffic in the access control policy. Valid values:
    * - If the protocol type is ICMP, DestPort is left empty.
-   * 
-   * 
-   * > When the protocol type is ICMP, access control on destination ports is not supported.
-   * 
+   * > Access control on destination ports is not supported when the protocol type is ICMP.
    * - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.
-   * 
-   * 
-   * > If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports that you want the access control policy to manage are included in the destination port address book.
-   * 
+   * > If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports managed by the access control policy are included in the destination port address book.
    * - If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is port, DestPort is the destination port number.
    * 
    * @example
@@ -819,8 +811,6 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   /**
    * @remarks
    * The name of the destination port address book for traffic in the access control policy.
-   * 
-   * 
    * > If DestPortType is set to group, you must specify the name of the destination port address book.
    * 
    * @example
@@ -829,8 +819,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   destPortGroup?: string;
   /**
    * @remarks
-   * The type of the destination port for traffic in the access control policy. Valid values:
-   * 
+   * The destination port type of traffic in the access control policy. Valid values:
    * - port: Port.
    * - group: Port address book.
    * 
@@ -840,19 +829,11 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   destPortType?: string;
   /**
    * @remarks
-   * The destination address in the access control policy. Valid values:
-   * 
-   * If DestinationType is set to net, Destination is the destination CIDR block.
-   * Example: 1.2.XX.XX/24
-   * 
-   * If DestinationType is set to group, Destination is the name of the destination address book.
-   * Example: db_group
-   * 
-   * If DestinationType is set to domain, Destination is the destination domain name.
-   * Example: *.aliyuncs.com
-   * 
-   * If DestinationType is set to location, Destination is the destination region.
-   * Example: ["BJ11", "ZB"]
+   * The destination address in the access control policy.
+   * If DestinationType is set to net, Destination is the destination CIDR block. Example: 1.2.XX.XX/24.
+   * If DestinationType is set to group, Destination is the name of the destination address book. Example: db_group.
+   * If DestinationType is set to domain, Destination is the destination domain name. Example: *.aliyuncs.com.
+   * If DestinationType is set to location, Destination is the destination region. Example: ["BJ11", "ZB"].
    * 
    * @example
    * 1.2.2.2/32
@@ -860,13 +841,10 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   destination?: string;
   /**
    * @remarks
-   * The type of the destination address in the access control policy. Valid values:
-   * 
+   * The destination address type in the access control policy. Valid values:
    * - net: Destination CIDR block.
    * - group: Destination address book.
-   * 
    * - domain: Destination domain name.
-   * 
    * - location: Destination region.
    * 
    * @example
@@ -875,7 +853,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   destinationType?: string;
   /**
    * @remarks
-   * The priority of the access control policy. The priority value starts from 1 and increases sequentially. A smaller value indicates a higher priority.
+   * The priority of the access control policy. The priority value starts from 1 and increments sequentially. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -883,8 +861,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   order?: number;
   /**
    * @remarks
-   * The protocol type of traffic in an access control policy. Valid values:
-   * 
+   * The protocol type of traffic in the access control policy. Valid values:
    * - ANY (any protocol)
    * - TCP
    * - UDP
@@ -896,10 +873,9 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   proto?: string;
   /**
    * @remarks
-   * The status of the access control policy. By default, a policy is enabled after it is created. Valid values:
-   * 
-   * - true: Enables the access control policy.
-   * - false: Disables the access control policy.
+   * Specifies whether the access control policy is enabled. By default, a policy is enabled after it is created. Valid values:
+   * - true: The access control policy is enabled.
+   * - false: The access control policy is not enabled.
    * 
    * @example
    * true
@@ -907,16 +883,10 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   release?: string;
   /**
    * @remarks
-   * The source address in the access control policy. Valid values:
-   * 
-   * If SourceType is set to net, Source is the source CIDR block.
-   * Example: 1.1.XX.XX/24
-   * 
-   * If SourceType is set to group, Source is the name of the source address book.
-   * Example: db_group
-   * 
-   * If SourceType is set to location, Source is the source region.
-   * Example: ["BJ11", "ZB"]
+   * The source address in the access control policy. 
+   * If SourceType is set to net, Source is the source CIDR block. Example: 1.1.XX.XX/24.
+   * If SourceType is set to group, Source is the name of the source address book. Example: db_group.
+   * If SourceType is set to location, Source is the source region. Example: ["BJ11", "ZB"].
    * 
    * @example
    * 1.1.1.1/32
@@ -924,8 +894,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommen
   source?: string;
   /**
    * @remarks
-   * The type of the source address in the access control policy. Valid values:
-   * 
+   * The source address type in the access control policy. Valid values:
    * - net: Source CIDR block.
    * - group: Source address book.
    * - location: Source region.
@@ -991,12 +960,11 @@ export class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptions extends
   /**
    * @remarks
    * The recommended action. Valid values:
-   * 
    * - CreateRule: Creates a policy.
    * - DeleteRule: Deletes a policy.
    * - DisableRule: Disables a policy.
    * - ModifyRule: Modifies a policy.
-   * - ModifyAddressGroup: Modifies an IP or domain name address book.
+   * - ModifyAddressGroup: Modifies an IP address or domain name address book.
    * - ModifyPortGroup: Modifies a port address book.
    * 
    * @example
@@ -1050,7 +1018,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAcls extends $dara.Model {
   aclAssessmentDetail?: string;
   /**
    * @remarks
-   * The access control policy check status.
+   * The check status of the access control policy.
    * 
    * @example
    * Pending
@@ -1058,14 +1026,13 @@ export class DescribeAclCheckResponseBodyCheckRecordAcls extends $dara.Model {
   aclStatus?: string;
   /**
    * @remarks
-   * The action taken for rules that are being processed or have been processed.
-   * 
-   * 1. CreateRule: Creates a policy.
-   * 2. DeleteRule: Deletes a policy.
-   * 3. DisableRule: Disables a policy.
-   * 4. ModifyRule: Modifies a policy.
-   * 5. ModifyAddressGroup: Modifies an IP or domain name address book.
-   * 6. ModifyPortGroup: Modifies a port address book.
+   * The action taken for rules that are being processed or have been processed. Valid values:
+   * - CreateRule: Creates a policy.
+   * - DeleteRule: Deletes a policy.
+   * - DisableRule: Disables a policy.
+   * - ModifyRule: Modifies a policy.
+   * - ModifyAddressGroup: Modifies an IP address or domain name address book.
+   * - ModifyPortGroup: Modifies a port address book.
    * 
    * @example
    * DisableRule
@@ -1081,14 +1048,22 @@ export class DescribeAclCheckResponseBodyCheckRecordAcls extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
+   * The time when the processing was completed.
+   * 
+   * @example
+   * 1705248000
+   */
+  processEndTime?: number;
+  /**
+   * @remarks
    * The processing status. Valid values:
    * 
-   * 1. Pending: unprocessed
-   * 2. Success: processed successfully
-   * 3. Processing: being processed
-   * 4. Ignored: ignored
-   * 5. Failed: processing failed
-   * 6. PendingOrFailed: unprocessed or processing failed
+   * 1. Pending: unprocessed.
+   * 2. Success: processed.
+   * 3. Processing: being processed.
+   * 4. Ignored: ignored.
+   * 5. Failed: failed to process.
+   * 6. PendingOrFailed: unprocessed or failed to process.
    * 
    * @example
    * Pending
@@ -1106,6 +1081,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAcls extends $dara.Model {
       aclStatus: 'AclStatus',
       actionType: 'ActionType',
       errorMessage: 'ErrorMessage',
+      processEndTime: 'ProcessEndTime',
       processStatus: 'ProcessStatus',
       recommendOptions: 'RecommendOptions',
     };
@@ -1118,6 +1094,7 @@ export class DescribeAclCheckResponseBodyCheckRecordAcls extends $dara.Model {
       aclStatus: 'string',
       actionType: 'string',
       errorMessage: 'string',
+      processEndTime: 'number',
       processStatus: 'string',
       recommendOptions: { 'type': 'array', 'itemType': DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptions },
     };

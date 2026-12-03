@@ -45,7 +45,7 @@ export class DescribeIPSRulesResponseBodyRules extends $dara.Model {
   defaultMode?: string;
   /**
    * @remarks
-   * The rule description.
+   * The description of the rule.
    * 
    * @example
    * test
@@ -53,9 +53,7 @@ export class DescribeIPSRulesResponseBodyRules extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The supported engine mode.
-   * 
-   * This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.
+   * The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.
    * 
    * @example
    * 1
@@ -87,7 +85,7 @@ export class DescribeIPSRulesResponseBodyRules extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule UUID.
+   * The UUID of the rule.
    * 
    * @example
    * d401b0cb-dc64-4bbe-bba0-3e7c744****
@@ -103,7 +101,7 @@ export class DescribeIPSRulesResponseBodyRules extends $dara.Model {
   updateTime?: number;
   /**
    * @remarks
-   * Indicates whether the rule is a custom rule.
+   * Specifies whether the rule is user-defined.
    * 
    * @example
    * 1
@@ -207,7 +205,7 @@ export class DescribeIPSRulesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6DF55258-1448-5386-B263-4771D081****
@@ -220,7 +218,7 @@ export class DescribeIPSRulesResponseBody extends $dara.Model {
   rules?: DescribeIPSRulesResponseBodyRules[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of rules.
    * 
    * @example
    * 20

@@ -21,7 +21,7 @@ export class DescribeAclChecksResponseBodyCheckRecordsRecords extends $dara.Mode
   aclTotalCount?: number;
   /**
    * @remarks
-   * The name of the ACL check.
+   * The ACL check name.
    * 
    * @example
    * AddressBookDomainValid
@@ -45,7 +45,15 @@ export class DescribeAclChecksResponseBodyCheckRecordsRecords extends $dara.Mode
   checkType?: string;
   /**
    * @remarks
-   * The timestamp of the latest check. Unit: seconds.
+   * The error message.
+   * 
+   * @example
+   * Internal error
+   */
+  errorMessage?: string;
+  /**
+   * @remarks
+   * The timestamp of the latest check, in seconds.
    * 
    * @example
    * 1724982259
@@ -74,6 +82,7 @@ export class DescribeAclChecksResponseBodyCheckRecordsRecords extends $dara.Mode
       checkName: 'CheckName',
       checkStatus: 'CheckStatus',
       checkType: 'CheckType',
+      errorMessage: 'ErrorMessage',
       lastCheckTime: 'LastCheckTime',
       level: 'Level',
       taskId: 'TaskId',
@@ -87,6 +96,7 @@ export class DescribeAclChecksResponseBodyCheckRecordsRecords extends $dara.Mode
       checkName: 'string',
       checkStatus: 'string',
       checkType: 'string',
+      errorMessage: 'string',
       lastCheckTime: 'string',
       level: 'string',
       taskId: 'string',

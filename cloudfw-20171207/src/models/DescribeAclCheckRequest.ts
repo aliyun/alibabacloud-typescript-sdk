@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAclCheckRequest extends $dara.Model {
   /**
    * @remarks
-   * The language in which messages are received.
+   * The language type for receiving messages.
    * 
    * @example
    * zh
@@ -37,7 +37,7 @@ export class DescribeAclCheckRequest extends $dara.Model {
    * 
    * - Pending: Unprocessed.
    * - Success: Processed successfully.
-   * - Processing: Processing.
+   * - Processing: In progress.
    * - Ignored: Ignored.
    * - Failed: Processing failed.
    * - PendingOrFailed: Unprocessed or processing failed.
