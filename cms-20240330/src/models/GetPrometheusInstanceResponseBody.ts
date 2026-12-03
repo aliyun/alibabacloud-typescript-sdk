@@ -46,8 +46,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstanceTags extends $da
 export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.Model {
   /**
    * @remarks
-   * The access type. Valid values:
-   * readWrite, readOnly, httpReadOnly
+   * The access type. Valid values: readWrite, readOnly, and httpReadOnly.
    * 
    * @example
    * readOnly
@@ -55,7 +54,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   accessType?: string;
   /**
    * @remarks
-   * The number of days to automatically archive and retain data after the storage expires. A value of 0 indicates that data is not archived, and a value of 3650 indicates permanent retention.
+   * The number of days to automatically archive data after the storage period expires. A value of 0 indicates that data is not archived. A value of 3650 indicates that data is permanently archived.
    * 
    * @example
    * 90
@@ -97,7 +96,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   authFreeWritePolicy?: string;
   /**
    * @remarks
-   * The authentication token string.
+   * The authentication token.
    * 
    * @example
    * eJwixxxxx
@@ -105,7 +104,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   authToken?: string;
   /**
    * @remarks
-   * The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+   * The time when the instance was created. The time is displayed in UTC+0 format: yyyy-MM-ddTHH:mmZ.
    * 
    * @example
    * 2025-08-10T02:07:53Z
@@ -145,7 +144,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   extraInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The URL of the visualization dashboard directory.
+   * The URL of the dashboard directory.
    * 
    * @example
    * https://gnew.console.aliyun.com/dashboards/f/c49a80d2a551d4a20a8c4b996b0be4e52/xxxxxxx
@@ -153,7 +152,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   folderUrl?: string;
   /**
    * @remarks
-   * The instance ID of the attached managed Grafana instance.
+   * The instance ID of the attached Managed Service for Grafana instance.
    * 
    * @example
    * SHARED
@@ -161,10 +160,12 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   grafanaInstanceId?: string;
   /**
    * @remarks
-   * The name of the bound managed Grafana instance.
+   * The name of the bound Managed Service for Grafana instance.
    * 
    * @example
-   * Shared Edition
+   * Shared edition
+   * 
+   * @deprecated
    */
   grafanaInstanceName?: string;
   /**
@@ -202,8 +203,8 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   /**
    * @remarks
    * The billing method. Valid values:
-   * POSTPAY: Pay-as-you-go based on the number of reported metrics.
-   * POSTPAY_GB: Pay-as-you-go based on the volume of written metrics.
+   * - POSTPAY: pay-as-you-go based on the number of reported metrics.
+   * - POSTPAY_GB: pay-as-you-go based on the volume of written metrics.
    * 
    * @example
    * POSTPAY
@@ -275,7 +276,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   regionId?: string;
   /**
    * @remarks
-   * The public read endpoint.
+   * The public remote read endpoint.
    * 
    * @example
    * http://workspace-default-cms-xxxxxxx
@@ -283,7 +284,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   remoteReadInterUrl?: string;
   /**
    * @remarks
-   * The internal RemoteRead endpoint.
+   * The internal remote read endpoint.
    * 
    * @example
    * https://workspace-default-cms-1xxxxxxxxxx
@@ -291,7 +292,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   remoteReadInternalUrl?: string;
   /**
    * @remarks
-   * The private read endpoint.
+   * The private remote read endpoint.
    * 
    * @example
    * https://workspace-default-cms-1xxxxxxxxxx
@@ -299,7 +300,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   remoteReadIntraUrl?: string;
   /**
    * @remarks
-   * The public write endpoint.
+   * The public remote write endpoint.
    * 
    * @example
    * https://workspace-default-cms-xxxxxxxxxx
@@ -307,7 +308,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   remoteWriteInterUrl?: string;
   /**
    * @remarks
-   * The internal RemoteWrite endpoint.
+   * The internal remote write endpoint.
    * 
    * @example
    * https://workspace-default-cms-xxxxxxxxxx
@@ -315,7 +316,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   remoteWriteInternalUrl?: string;
   /**
    * @remarks
-   * The private write endpoint.
+   * The private remote write endpoint.
    * 
    * @example
    * https://workspace-default-cms-xxxxxxxxxx
@@ -331,7 +332,7 @@ export class GetPrometheusInstanceResponseBodyPrometheusInstance extends $dara.M
   resourceGroupId?: string;
   /**
    * @remarks
-   * The resource type. Fixed value: PrometheusInstance.
+   * The resource type. The value is fixed as PrometheusInstance.
    * 
    * @example
    * Prometheus
@@ -515,7 +516,7 @@ export class GetPrometheusInstanceResponseBody extends $dara.Model {
   prometheusInstance?: GetPrometheusInstanceResponseBodyPrometheusInstance;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC

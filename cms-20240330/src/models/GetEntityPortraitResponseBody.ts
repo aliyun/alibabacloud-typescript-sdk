@@ -71,7 +71,7 @@ export class GetEntityPortraitResponseBodySectionsSourceDocuments extends $dara.
 export class GetEntityPortraitResponseBodySections extends $dara.Model {
   /**
    * @remarks
-   * The main text of the profile, which is the same text as the context.
+   * The profile content, which is the same text as the context.
    * 
    * @example
    * The node pool uses pay-as-you-go elastic nodes
@@ -108,7 +108,15 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   extractionStatus?: string;
   /**
    * @remarks
-   * Indicates whether the profile is stale.
+   * The fact types read for this dimension.
+   * 
+   * @example
+   * ["observation"]
+   */
+  factTypes?: string[];
+  /**
+   * @remarks
+   * Specifies whether the profile is stale.
    * 
    * @example
    * false
@@ -116,7 +124,18 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   isStale?: boolean;
   /**
    * @remarks
-   * The time of the most recent refresh. This is null if the profile has not been refreshed.
+   * The memory watermark read by the profile. This is null if the profile has not been refreshed.
+   * 
+   * @example
+   * 2026-12-01T11:51:00Z
+   * 
+   * **if can be null:**
+   * true
+   */
+  lastMemorySeenAt?: string;
+  /**
+   * @remarks
+   * The time of the last refresh. This is null if the profile has not been refreshed.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -135,7 +154,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the profile refresh is paused.
+   * Specifies whether the profile refresh is paused.
    * 
    * @example
    * false
@@ -143,7 +162,7 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   refreshPaused?: boolean;
   /**
    * @remarks
-   * The original architecture texts written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+   * The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
    * 
    * @example
    * [{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}]
@@ -162,6 +181,14 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
   structuredOutput?: { [key: string]: any };
   /**
    * @remarks
+   * The mental model tags, such as layer:arch and dim:security.
+   * 
+   * @example
+   * ["layer:arch","dim:security"]
+   */
+  tags?: string[];
+  /**
+   * @remarks
    * The updates that have not been consolidated into the profile.
    * 
    * @example
@@ -174,12 +201,15 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
       context: 'context',
       dimension: 'dimension',
       extractionStatus: 'extractionStatus',
+      factTypes: 'factTypes',
       isStale: 'isStale',
+      lastMemorySeenAt: 'lastMemorySeenAt',
       lastRefreshedAt: 'lastRefreshedAt',
       name: 'name',
       refreshPaused: 'refreshPaused',
       sourceDocuments: 'sourceDocuments',
       structuredOutput: 'structuredOutput',
+      tags: 'tags',
       unconsolidatedUpdates: 'unconsolidatedUpdates',
     };
   }
@@ -190,22 +220,31 @@ export class GetEntityPortraitResponseBodySections extends $dara.Model {
       context: 'string',
       dimension: 'string',
       extractionStatus: 'string',
+      factTypes: { 'type': 'array', 'itemType': 'string' },
       isStale: 'boolean',
+      lastMemorySeenAt: 'string',
       lastRefreshedAt: 'string',
       name: 'string',
       refreshPaused: 'boolean',
       sourceDocuments: { 'type': 'array', 'itemType': GetEntityPortraitResponseBodySectionsSourceDocuments },
       structuredOutput: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tags: { 'type': 'array', 'itemType': 'string' },
       unconsolidatedUpdates: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
   validate() {
+    if(Array.isArray(this.factTypes)) {
+      $dara.Model.validateArray(this.factTypes);
+    }
     if(Array.isArray(this.sourceDocuments)) {
       $dara.Model.validateArray(this.sourceDocuments);
     }
     if(this.structuredOutput) {
       $dara.Model.validateMap(this.structuredOutput);
+    }
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
     }
     if(Array.isArray(this.unconsolidatedUpdates)) {
       $dara.Model.validateArray(this.unconsolidatedUpdates);
@@ -237,7 +276,7 @@ export class GetEntityPortraitResponseBody extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The profile sections returned by cognitive dimension. Each section contains the original architecture text, extraction progress, and summary context. Inspection texts are not included here and can be obtained by querying evidence or reasoning.
+   * The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.
    * 
    * @example
    * [{"dimension":"infrastructure","name":"基础设施与运行底座","content":"节点池使用按量付费弹性节点。","context":"节点池使用按量付费弹性节点。","sourceDocuments":[{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}],"extractionStatus":"ready","structuredOutput":{"nodePool":"spot"},"isStale":false,"refreshPaused":false,"lastRefreshedAt":"2026-12-01T06:00:00Z","unconsolidatedUpdates":[]}]

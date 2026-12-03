@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEntityPortraitGraphResponseBodyEdges extends $dara.Model {
   /**
    * @remarks
-   * The entity name on the relationship.
+   * The name of the entity on the relationship.
    * 
    * @example
    * nodepool
@@ -93,6 +93,17 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   context?: string;
   /**
    * @remarks
+   * The time when the fact was written. This value is null if the write time is not available.
+   * 
+   * @example
+   * 2026-12-01T06:00:00Z
+   * 
+   * **if can be null:**
+   * true
+   */
+  createdAt?: string;
+  /**
+   * @remarks
    * The entities.
    * 
    * @example
@@ -101,7 +112,18 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   entities?: string;
   /**
    * @remarks
-   * The fact type. The value is null if the node does not have a type.
+   * The event date of the fact. This value is null if the event date is not available.
+   * 
+   * @example
+   * 2026-12-01 06:00
+   * 
+   * **if can be null:**
+   * true
+   */
+  eventDate?: string;
+  /**
+   * @remarks
+   * The fact type. This value is null if the node does not have a type.
    * 
    * @example
    * world
@@ -128,7 +150,7 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   label?: string;
   /**
    * @remarks
-   * The time when the fact was mentioned. The value is null if the mention time is not available.
+   * The time when the fact was mentioned. This value is null if the mentioned time is not available.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -139,7 +161,18 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   mentionedAt?: string;
   /**
    * @remarks
-   * The time when the fact occurred. The value is null if the occurrence time is not available.
+   * The time when the fact occurrence ended. This value is null if the end time is not available.
+   * 
+   * @example
+   * 2026-12-01T08:00:00Z
+   * 
+   * **if can be null:**
+   * true
+   */
+  occurredEnd?: string;
+  /**
+   * @remarks
+   * The time when the fact occurred. This value is null if the occurrence time is not available.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -167,11 +200,14 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       context: 'context',
+      createdAt: 'createdAt',
       entities: 'entities',
+      eventDate: 'eventDate',
       factType: 'factType',
       id: 'id',
       label: 'label',
       mentionedAt: 'mentionedAt',
+      occurredEnd: 'occurredEnd',
       occurredStart: 'occurredStart',
       tags: 'tags',
       text: 'text',
@@ -181,11 +217,14 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       context: 'string',
+      createdAt: 'string',
       entities: 'string',
+      eventDate: 'string',
       factType: 'string',
       id: 'string',
       label: 'string',
       mentionedAt: 'string',
+      occurredEnd: 'string',
       occurredStart: 'string',
       tags: { 'type': 'array', 'itemType': 'string' },
       text: 'string',
@@ -207,7 +246,7 @@ export class GetEntityPortraitGraphResponseBodyNodes extends $dara.Model {
 export class GetEntityPortraitGraphResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The edges between facts. The edges connect only the nodes returned in the current request.
+   * The edges between facts. These edges connect only the nodes returned in the current request.
    * 
    * @example
    * [{"id":"edge_01","source":"mem_01","target":"mem_02","linkType":"semantic","weight":0.8,"entityName":"nodepool"}]
@@ -215,7 +254,7 @@ export class GetEntityPortraitGraphResponseBody extends $dara.Model {
   edges?: GetEntityPortraitGraphResponseBodyEdges[];
   /**
    * @remarks
-   * The actual maximum number of nodes returned in the current request.
+   * The maximum number of nodes actually returned in the current request.
    * 
    * @example
    * 1000
@@ -231,7 +270,7 @@ export class GetEntityPortraitGraphResponseBody extends $dara.Model {
   nodes?: GetEntityPortraitGraphResponseBodyNodes[];
   /**
    * @remarks
-   * The total number of facts that meet the filter conditions.
+   * The total number of facts that match the filter conditions.
    * 
    * @example
    * 12

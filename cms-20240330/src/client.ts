@@ -3201,7 +3201,7 @@ export default class Client extends OpenApi {
    * Deletes an architecture document from the entity portrait.
    * 
    * @remarks
-   * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
    * 
    * @param request - DeleteEntityPortraitRequest
    * @param headers - map
@@ -3231,7 +3231,7 @@ export default class Client extends OpenApi {
    * Deletes an architecture document from the entity portrait.
    * 
    * @remarks
-   * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+   * Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
    * 
    * @param request - DeleteEntityPortraitRequest
    * @returns DeleteEntityPortraitResponse
@@ -5485,10 +5485,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the cognitive profile of an entity.
+   * Retrieves the profile of an entity.
    * 
    * @remarks
-   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
    * 
    * @param request - GetEntityPortraitRequest
    * @param headers - map
@@ -5521,10 +5521,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the cognitive profile of an entity.
+   * Retrieves the profile of an entity.
    * 
    * @remarks
-   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+   * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
    * 
    * @param request - GetEntityPortraitRequest
    * @returns GetEntityPortraitResponse
@@ -5536,10 +5536,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the fact graph of an entity portrait.
+   * Retrieves the fact graph of an entity profile.
    * 
    * @remarks
-   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
    * 
    * @param request - GetEntityPortraitGraphRequest
    * @param headers - map
@@ -5584,10 +5584,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the fact graph of an entity portrait.
+   * Retrieves the fact graph of an entity profile.
    * 
    * @remarks
-   * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+   * Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
    * 
    * @param request - GetEntityPortraitGraphRequest
    * @returns GetEntityPortraitGraphResponse
@@ -5602,7 +5602,7 @@ export default class Client extends OpenApi {
    * Retrieves the status of an entity portrait.
    * 
    * @remarks
-   * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+   * Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
    * 
    * @param request - GetEntityPortraitStatusRequest
    * @param headers - map
@@ -5632,7 +5632,7 @@ export default class Client extends OpenApi {
    * Retrieves the status of an entity portrait.
    * 
    * @remarks
-   * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+   * Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
    * 
    * @param request - GetEntityPortraitStatusRequest
    * @returns GetEntityPortraitStatusResponse
@@ -6445,7 +6445,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.
+   * Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
    * 
    * @param request - GetRumSymbolFilesRequest
    * @param headers - map
@@ -6506,7 +6506,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.
+   * Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
    * 
    * @param request - GetRumSymbolFilesRequest
    * @returns GetRumSymbolFilesResponse
@@ -6518,7 +6518,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the RUM symbolicated stack.
+   * Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
    * 
    * @param request - GetRumSymbolicStackRequest
    * @param headers - map
@@ -6579,7 +6579,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the RUM symbolicated stack.
+   * Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
    * 
    * @param request - GetRumSymbolicStackRequest
    * @returns GetRumSymbolicStackResponse
@@ -10368,10 +10368,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs inference based on an entity portrait.
+   * Performs inference based on an entity profile.
    * 
    * @remarks
-   * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+   * Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
    * 
    * @param request - ReflectEntityPortraitRequest
    * @param headers - map
@@ -10416,10 +10416,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs inference based on an entity portrait.
+   * Performs inference based on an entity profile.
    * 
    * @remarks
-   * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+   * Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
    * 
    * @param request - ReflectEntityPortraitRequest
    * @returns ReflectEntityPortraitResponse
@@ -10687,7 +10687,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unbinds tags from resources.
+   * Removes tags.
    * 
    * @param tmpReq - UntagResourcesRequest
    * @param headers - map
@@ -10742,7 +10742,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unbinds tags from resources.
+   * Removes tags.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse
@@ -12754,7 +12754,7 @@ export default class Client extends OpenApi {
    * Writes entity profile materials.
    * 
    * @remarks
-   * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
    * 
    * @param request - WriteEntityPortraitRequest
    * @param headers - map
@@ -12818,7 +12818,7 @@ export default class Client extends OpenApi {
    * Writes entity profile materials.
    * 
    * @remarks
-   * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+   * Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
    * 
    * @param request - WriteEntityPortraitRequest
    * @returns WriteEntityPortraitResponse

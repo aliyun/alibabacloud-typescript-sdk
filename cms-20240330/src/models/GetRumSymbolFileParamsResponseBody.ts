@@ -21,7 +21,7 @@ export class GetRumSymbolFileParamsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The form upload URL for directly uploading symbol files to OSS.
+   * The form upload URL for directly uploading the symbol file to OSS.
    * 
    * @example
    * https://bucket.oss-cn-hangzhou.aliyuncs.com

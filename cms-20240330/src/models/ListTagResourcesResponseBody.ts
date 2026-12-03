@@ -73,7 +73,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query.
+   * The token used to start the next query.
    * 
    * @example
    * 2-ba4d-4b9f-aa24-dcb067a30f1c

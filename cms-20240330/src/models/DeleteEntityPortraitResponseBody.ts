@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEntityPortraitResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the document is deleted.
+   * Indicates whether the document is deleted.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DeleteEntityPortraitResponseBody extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * The cognitive dimension ID.
+   * The cognitive dimension identifier.
    * 
    * @example
    * infrastructure

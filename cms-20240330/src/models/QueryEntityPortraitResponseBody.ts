@@ -13,7 +13,7 @@ export class QueryEntityPortraitResponseBodyItems extends $dara.Model {
   entities?: string[];
   /**
    * @remarks
-   * The fact type. This parameter is null if the evidence has no type.
+   * The fact type. This value is null if the evidence has no type.
    * 
    * @example
    * world
@@ -48,7 +48,7 @@ export class QueryEntityPortraitResponseBodyItems extends $dara.Model {
   text?: string;
   /**
    * @remarks
-   * The fact time. This parameter is null if the evidence has no time.
+   * The fact timestamp. This value is null if the evidence has no timestamp.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -105,7 +105,7 @@ export class QueryEntityPortraitResponseBody extends $dara.Model {
   items?: QueryEntityPortraitResponseBodyItems[];
   /**
    * @remarks
-   * The raw evidence chunks. This parameter is empty if need_raw_evidence is set to false.
+   * The raw evidence chunks. This field is empty if need_raw_evidence is set to false.
    * 
    * @example
    * {}

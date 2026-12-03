@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReflectEntityPortraitRequest extends $dara.Model {
   /**
    * @remarks
-   * Performs inference based on only one cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+   * Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.
    * 
    * @example
    * infrastructure
@@ -13,7 +13,7 @@ export class ReflectEntityPortraitRequest extends $dara.Model {
   dimension?: string;
   /**
    * @remarks
-   * The maximum number of tokens for the response. Default value: 3000.
+   * The maximum number of tokens for the answer. Default value: 3000.
    * 
    * @example
    * 3000
@@ -21,17 +21,17 @@ export class ReflectEntityPortraitRequest extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
-   * The question to infer.
+   * The question for inference.
    * 
    * This parameter is required.
    * 
    * @example
-   * What is the auto scaling policy for the node pool of this cluster?
+   * What is the auto scaling policy for the node pool in this cluster?
    */
   question?: string;
   /**
    * @remarks
-   * The JSON Schema that the response must conform to.
+   * The required JSON Schema for the answer.
    * 
    * @example
    * {"type":"object","properties":{"summary":{"type":"string"}}}

@@ -55,7 +55,7 @@ export class GetPrometheusViewResponseBodyPrometheusViewPrometheusInstances exte
 export class GetPrometheusViewResponseBodyPrometheusViewTags extends $dara.Model {
   /**
    * @remarks
-   * The integration key of PagerDuty.
+   * The integration key for PagerDuty.
    * 
    * @example
    * global_score_series
@@ -95,7 +95,7 @@ export class GetPrometheusViewResponseBodyPrometheusViewTags extends $dara.Model
 export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   /**
    * @remarks
-   * The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+   * The password-free read policy, which supports CIDR blocks and VPC IDs.
    * 
    * @example
    * {
@@ -112,7 +112,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   authFreeReadPolicy?: string;
   /**
    * @remarks
-   * The authentication token string.
+   * The auth token string.
    * 
    * @example
    * eJxxxxxx
@@ -120,7 +120,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   authToken?: string;
   /**
    * @remarks
-   * The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.
+   * The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
    * 
    * @example
    * 2025-08-10T02:07:53Z
@@ -128,7 +128,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates whether authentication-free read is enabled.
+   * Specifies whether password-free read is enabled.
    * 
    * @example
    * true
@@ -136,7 +136,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   enableAuthFreeRead?: boolean;
   /**
    * @remarks
-   * Indicates whether the authentication token is enabled.
+   * Specifies whether the auth token is enabled.
    * 
    * @example
    * true
@@ -144,7 +144,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   enableAuthToken?: boolean;
   /**
    * @remarks
-   * The dashboard URL.
+   * The URL of the observability dashboard.
    * 
    * @example
    * https://xxxx
@@ -160,10 +160,12 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   grafanaInstanceId?: string;
   /**
    * @remarks
-   * The name of the associated managed Grafana instance.
+   * The name of the associated Managed Service for Grafana instance.
    * 
    * @example
    * gxxx
+   * 
+   * @deprecated
    */
   grafanaInstanceName?: string;
   /**
@@ -192,7 +194,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   httpApiIntraUrl?: string;
   /**
    * @remarks
-   * The instance type. The value is fixed as prom-view.
+   * The instance type. Fixed value: prom-view.
    * 
    * @example
    * prom-view
@@ -200,7 +202,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The billing type. The value is currently fixed as FREE.
+   * The billing method. Fixed value: FREE.
    * 
    * @example
    * FREE
@@ -245,7 +247,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The public URL for remote read.
+   * The public URL for Remote Read.
    * 
    * @example
    * http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read
@@ -253,7 +255,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   remoteReadInterUrl?: string;
   /**
    * @remarks
-   * The internal endpoint for remote read.
+   * The internal URL for Remote Read.
    * 
    * @example
    * http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read
@@ -261,7 +263,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   remoteReadInternalUrl?: string;
   /**
    * @remarks
-   * The internal URL for remote read.
+   * The internal URL for Remote Read.
    * 
    * @example
    * http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-intranet.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read
@@ -277,7 +279,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The resource type. The value is fixed as PrometheusView.
+   * The resource type. Fixed value: PrometheusView.
    * 
    * @example
    * RegistryModule
@@ -285,7 +287,7 @@ export class GetPrometheusViewResponseBodyPrometheusView extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The status of the backend data storage.
+   * The backend data storage status.
    * 
    * @example
    * Pending2Running

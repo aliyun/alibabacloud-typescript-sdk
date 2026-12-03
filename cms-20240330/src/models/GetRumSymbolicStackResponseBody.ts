@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRumSymbolicStackResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The column number restored by the JS SourceMap.
+   * The column number restored by the JavaScript SourceMap.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class GetRumSymbolicStackResponseBody extends $dara.Model {
   column?: number;
   /**
    * @remarks
-   * The line number restored by the JS SourceMap.
+   * The line number restored by the JavaScript SourceMap.
    * 
    * @example
    * 42
@@ -21,7 +21,7 @@ export class GetRumSymbolicStackResponseBody extends $dara.Model {
   line?: number;
   /**
    * @remarks
-   * The list of symbolicated stack lines.
+   * The list of stack trace lines after symbolication.
    * 
    * @example
    * ["\\tat com.example.UserService.getUser(UserService.java:25)"]
@@ -29,7 +29,7 @@ export class GetRumSymbolicStackResponseBody extends $dara.Model {
   lines?: string[];
   /**
    * @remarks
-   * The symbol name restored by the JS SourceMap.
+   * The symbol name restored by the JavaScript SourceMap.
    * 
    * @example
    * handleClick
@@ -37,7 +37,7 @@ export class GetRumSymbolicStackResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * request-1
@@ -45,7 +45,7 @@ export class GetRumSymbolicStackResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source file path restored by the JS SourceMap.
+   * The source file path restored by the JavaScript SourceMap.
    * 
    * @example
    * src/app.js

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReflectEntityPortraitResponseBodyCitations extends $dara.Model {
   /**
    * @remarks
-   * The instructions cited in the response.
+   * The names of the cited directives.
    * 
    * @example
    * ["prefer-spot"]
@@ -21,7 +21,7 @@ export class ReflectEntityPortraitResponseBodyCitations extends $dara.Model {
   memoryIds?: string[];
   /**
    * @remarks
-   * The IDs of the cited portraits.
+   * The IDs of the cited mental models.
    * 
    * @example
    * ["infrastructure"]
@@ -67,12 +67,12 @@ export class ReflectEntityPortraitResponseBody extends $dara.Model {
    * The inference answer.
    * 
    * @example
-   * The node pool uses pay-as-you-go elastic nodes
+   * The node pool uses pay-as-you-go auto scaling nodes
    */
   answer?: string;
   /**
    * @remarks
-   * The evidence cited in the response.
+   * The evidence cited in the answer.
    * 
    * @example
    * {"memoryIds":["mem_01"],"mentalModelIds":["infrastructure"],"directiveNames":[]}
@@ -80,7 +80,7 @@ export class ReflectEntityPortraitResponseBody extends $dara.Model {
   citations?: ReflectEntityPortraitResponseBodyCitations;
   /**
    * @remarks
-   * The structured output parsed according to the JSON Schema. This value is null if no structured output is available.
+   * The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.
    * 
    * @example
    * {"summary":"节点池使用按量付费弹性节点。"}
@@ -91,7 +91,7 @@ export class ReflectEntityPortraitResponseBody extends $dara.Model {
   structuredOutput?: { [key: string]: any };
   /**
    * @remarks
-   * Indicates whether the response lacks supporting evidence.
+   * Indicates whether the answer lacks supporting evidence.
    * 
    * @example
    * false

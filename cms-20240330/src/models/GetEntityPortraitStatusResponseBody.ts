@@ -13,7 +13,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   dimension?: string;
   /**
    * @remarks
-   * Specifies whether the portrait is stale.
+   * Indicates whether the portrait is stale.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   isStale?: boolean;
   /**
    * @remarks
-   * The last refresh failure time. The value is null if no failure records exist.
+   * The last refresh failure time. This value is null if there are no failure records.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -32,7 +32,7 @@ export class GetEntityPortraitStatusResponseBodyDimensions extends $dara.Model {
   lastRefreshFailedAt?: string;
   /**
    * @remarks
-   * The last refresh time. The value is null if the portrait has not been refreshed.
+   * The last refresh time. This value is null if the portrait has not been refreshed.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -87,7 +87,7 @@ export class GetEntityPortraitStatusResponseBody extends $dara.Model {
   failedOperations?: number;
   /**
    * @remarks
-   * Specifies whether a refresh failure alert exists.
+   * Indicates whether a refresh failure alert exists.
    * 
    * @example
    * false
@@ -95,7 +95,7 @@ export class GetEntityPortraitStatusResponseBody extends $dara.Model {
   hasRefreshAlert?: boolean;
   /**
    * @remarks
-   * Specifies whether the portrait template is ready.
+   * Indicates whether the portrait template is ready.
    * 
    * @example
    * true

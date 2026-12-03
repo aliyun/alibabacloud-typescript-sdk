@@ -43,7 +43,7 @@ export class WriteEntityPortraitRequest extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The time when the inspection occurred, in UTC. This parameter is used only for inspection. If you do not specify this parameter, the current server time is used. This parameter is ignored when arch is passed.
+   * The inspection time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.
    * 
    * @example
    * 2026-12-01T06:00:00Z
@@ -59,7 +59,7 @@ export class WriteEntityPortraitRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * Reserved for compatibility. Architecture fact extraction is always completed before this call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet complete.
+   * Retained for compatibility. Architecture fact extraction is always completed before the call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet completed.
    * 
    * @example
    * false
@@ -67,7 +67,7 @@ export class WriteEntityPortraitRequest extends $dara.Model {
   syncIngest?: boolean;
   /**
    * @remarks
-   * The title of the architecture document. This parameter is used only for arch and is ignored when inspection is passed.
+   * The architecture document title. This parameter is used only for arch and is ignored when inspection is passed.
    * 
    * @example
    * Production cluster VPC planning
