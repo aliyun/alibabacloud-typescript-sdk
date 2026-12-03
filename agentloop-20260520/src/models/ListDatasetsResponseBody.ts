@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   /**
    * @remarks
-   * The name of the agent workspace.
+   * The name of the AgentSpace.
    * 
    * @example
    * sop-agent
@@ -13,7 +13,7 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The creation time.
+   * The time when the resource was created. The time follows the RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -39,12 +39,17 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the dataset is added to favorites.
+   * Indicates whether the dataset is favorited.
    */
   isFavorite?: boolean;
   /**
    * @remarks
    * The labels of the dataset.
+   * 
+   * @example
+   * {
+   * 	"Agent": ["Member Marketing"]
+   * }
    */
   labels?: { [key: string]: string[] };
   /**
@@ -57,7 +62,7 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The update time.
+   * The time when the resource was last updated. The time follows the RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -106,12 +111,12 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
 export class ListDatasetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result set.
+   * The list of datasets on the current page.
    */
   datasets?: ListDatasetsResponseBodyDatasets[];
   /**
    * @remarks
-   * The maximum number of entries returned for this request.
+   * The maximum number of entries to return for this request.
    * 
    * @example
    * 100
@@ -121,7 +126,7 @@ export class ListDatasetsResponseBody extends $dara.Model {
    * @remarks
    * The token for the next page of query results.
    * 
-   * If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+   * If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
    * 
    * @example
    * umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=

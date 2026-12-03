@@ -6,7 +6,7 @@ import { IndexKey } from "./IndexKey";
 export class GetDatasetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the agent workspace.
+   * The name of the agent space.
    * 
    * @example
    * sop-agent
@@ -14,7 +14,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The creation time.
+   * The time when the resource was created, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -41,11 +41,19 @@ export class GetDatasetResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the dataset is added to favorites.
+   * 
+   * @example
+   * true
    */
   isFavorite?: boolean;
   /**
    * @remarks
    * The labels of the dataset.
+   * 
+   * @example
+   * {
+   * 	"Agent": ["Member Marketing"]
+   * }
    */
   labels?: { [key: string]: string[] };
   /**
@@ -67,11 +75,26 @@ export class GetDatasetResponseBody extends $dara.Model {
   /**
    * @remarks
    * The table schema of the dataset.
+   * 
+   * @example
+   * {
+   * 	"field1": {
+   * 		"chn": false,
+   * 		"embedding": null,
+   * 		"jsonKeys": {
+   * 			"test": {
+   * 				"chn": true,
+   * 				"type": "text"
+   * 			}
+   * 		},
+   * 		"type": "json"
+   * 	}
+   * }
    */
   schema?: { [key: string]: IndexKey };
   /**
    * @remarks
-   * The update time.
+   * The time when the resource was last updated, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateContextStoreRequestConfigAudit extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to write item events for dropped retrieval candidates. Default value: false.
+   * Specifies whether to write item events for dropped candidates during retrieval. Default value: false.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class CreateContextStoreRequestConfigAudit extends $dara.Model {
   droppedCandidates?: boolean;
   /**
    * @remarks
-   * The recording mode for retrieval queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
+   * The recording mode for retrieved queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
    * 
    * @example
    * raw
@@ -55,7 +55,7 @@ export class CreateContextStoreRequestConfigAudit extends $dara.Model {
 export class CreateContextStoreRequestConfigExtractionPoliciesModel extends $dara.Model {
   /**
    * @remarks
-   * The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.
+   * The name of the extraction model. Currently, only qwen3.8-flash is supported. Internal platform credentials are used.
    * 
    * @example
    * qwen3.8-flash
@@ -85,7 +85,7 @@ export class CreateContextStoreRequestConfigExtractionPoliciesModel extends $dar
 export class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy extends $dara.Model {
   /**
    * @remarks
-   * The allowed storage actions. Default value: all. Valid values: ADD, UPDATE, MERGE, and DELETE.
+   * The allowed storage actions. Default value: ADD, UPDATE, MERGE, and DELETE.
    * 
    * @example
    * ["ADD","UPDATE","MERGE","DELETE"]
@@ -93,7 +93,7 @@ export class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy exte
   allowedActions?: string[];
   /**
    * @remarks
-   * Specifies whether to enable deduplication in event mode. Default value: true.
+   * Specifies whether to deduplicate in event mode. Default value: true.
    * 
    * @example
    * true
@@ -101,7 +101,7 @@ export class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy exte
   dedupe?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable human edit protection. Default value: true. If enabled, automatic extraction does not overwrite manually modified memories.
+   * Specifies whether to enable human edit protection. If enabled, automatic extraction does not overwrite manually modified memories. Default value: true.
    * 
    * @example
    * true
@@ -109,7 +109,7 @@ export class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy exte
   humanEditProtection?: boolean;
   /**
    * @remarks
-   * The upsert merge key. Valid values: factKey, semantic, and both. Default value: semantic.
+   * The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.
    * 
    * @example
    * semantic
@@ -133,7 +133,7 @@ export class CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy exte
   similarityThreshold?: number;
   /**
    * @remarks
-   * The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+   * The number of days before memories expire. A value of 0 indicates that memories do not expire.
    * 
    * @example
    * 0
@@ -205,7 +205,7 @@ export class CreateContextStoreRequestConfigExtractionPolicies extends $dara.Mod
    * The list of exclusion rules. Content that matches the rules is not extracted.
    * 
    * @example
-   * ["Password","ID number"]
+   * ["密码","证件号"]
    */
   excludeRules?: string[];
   /**
@@ -231,12 +231,12 @@ export class CreateContextStoreRequestConfigExtractionPolicies extends $dara.Mod
   preset?: string;
   /**
    * @remarks
-   * The independent storage rule for this policy. If omitted, the original value is retained. New policies use the default value. Repeatedly confirmed memories refresh the validity period by default.
+   * The independent storage rules for this policy. If omitted, the original value is retained. New policies use the default value. Repeatedly confirmed memories refresh the validity period by default.
    */
   storagePolicy?: CreateContextStoreRequestConfigExtractionPoliciesStoragePolicy;
   /**
    * @remarks
-   * The ID of the extraction policy. This parameter is optional. If omitted, the default value is default. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. After default value processing, the ID must be unique within the same database. Modifying the name or instructions does not change this ID.
+   * The ID of the extraction policy. This parameter is optional. If omitted, the default value is used. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. After default processing, the ID must be unique within the same database. Modifying the name or instructions does not change this ID.
    * 
    * @example
    * preferences
@@ -294,7 +294,7 @@ export class CreateContextStoreRequestConfigExtractionPolicies extends $dara.Mod
 export class CreateContextStoreRequestConfigExtractionPolicyModel extends $dara.Model {
   /**
    * @remarks
-   * The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.
+   * The name of the extraction model. Currently, only qwen3.8-flash is supported. Internal platform credentials are used.
    * 
    * @example
    * qwen3.8-flash
@@ -400,7 +400,7 @@ export class CreateContextStoreRequestConfigExtractionPolicy extends $dara.Model
 export class CreateContextStoreRequestConfigScopePolicy extends $dara.Model {
   /**
    * @remarks
-   * The list of scope fields where at least one must be non-empty. Valid values for elements: userId, agentId, appId, and runId.
+   * Specifies that at least one of the scope fields must be non-empty. Valid values for the elements: userId, agentId, appId, and runId.
    * 
    * @example
    * ["userId"]
@@ -433,7 +433,7 @@ export class CreateContextStoreRequestConfigScopePolicy extends $dara.Model {
 export class CreateContextStoreRequestConfigSourceDatasetCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The description of the field. This parameter is required when usage is set to extraction-input and is appended to the extraction prompt.
+   * The description of the field. This parameter is required when usage is set to extraction-input. The description is appended to the extraction prompt.
    * 
    * @example
    * Customer tier
@@ -441,7 +441,7 @@ export class CreateContextStoreRequestConfigSourceDatasetCustomFields extends $d
   description?: string;
   /**
    * @remarks
-   * Specifies whether the field is a sensitive field.
+   * Specifies whether the field is sensitive.
    * 
    * @example
    * false
@@ -533,7 +533,7 @@ export class CreateContextStoreRequestConfigSourceDatasetFilter extends $dara.Mo
 export class CreateContextStoreRequestConfigSourceDatasetVersionPolicy extends $dara.Model {
   /**
    * @remarks
-   * The version consumption mode. Valid values: follow, which consumes data incrementally by __dataset_seq, and fixed, which consumes the specified ACTIVE version in full at once.
+   * The consumption mode. Valid values: follow, which consumes data incrementally by __dataset_seq, and fixed, which consumes the specified ACTIVE version in full at once.
    * 
    * @example
    * follow
@@ -541,7 +541,7 @@ export class CreateContextStoreRequestConfigSourceDatasetVersionPolicy extends $
   mode?: string;
   /**
    * @remarks
-   * The start __dataset_seq for the follow mode.
+   * The starting __dataset_seq for the follow mode.
    * 
    * @example
    * 0
@@ -609,7 +609,7 @@ export class CreateContextStoreRequestConfigSourceDataset extends $dara.Model {
   pollIntervalSeconds?: number;
   /**
    * @remarks
-   * The row schema contract for the dataset. In the current phase, the value is fixed to MemorySourceV1.
+   * The row schema contract of the dataset. In the current phase, the value is fixed to MemorySourceV1.
    * 
    * @example
    * MemorySourceV1
@@ -617,7 +617,7 @@ export class CreateContextStoreRequestConfigSourceDataset extends $dara.Model {
   schemaContract?: string;
   /**
    * @remarks
-   * The version consumption policy for the dataset.
+   * The version consumption policy of the dataset.
    */
   versionPolicy?: CreateContextStoreRequestConfigSourceDatasetVersionPolicy;
   static names(): { [key: string]: string } {
@@ -687,7 +687,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryFilter extends $dara
   minStepCount?: number;
   /**
    * @remarks
-   * The native Simple Log Service (SLS) query statement. It is combined with the preceding conditions using AND.
+   * The native Simple Log Service (SLS) query statement. It is combined with the preceding conditions by using the AND operator.
    * 
    * @example
    * tool_names:"search_order"
@@ -739,7 +739,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryFilter extends $dara
 export class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping extends $dara.Model {
   /**
    * @remarks
-   * The JSONPath for agentId. Default value: $.agent_name.
+   * The JSONPath expression for agentId. Default value: $.agent_name.
    * 
    * @example
    * $.agent_name
@@ -747,7 +747,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping extends
   agentId?: string;
   /**
    * @remarks
-   * The JSONPath for appId. Default value: $.service_names[0].
+   * The JSONPath expression for appId. Default value: $.service_names[0].
    * 
    * @example
    * $.service_names[0]
@@ -755,7 +755,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping extends
   appId?: string;
   /**
    * @remarks
-   * The JSONPath for runId. Default value: $.trajectory_id.
+   * The JSONPath expression for runId. Default value: $.trajectory_id.
    * 
    * @example
    * $.trajectory_id
@@ -763,7 +763,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping extends
   runId?: string;
   /**
    * @remarks
-   * The JSONPath for userId. By default, no mapping is applied.
+   * The JSONPath expression for userId. By default, no mapping is applied.
    * 
    * @example
    * $.trajectory_extensions.user_id
@@ -799,7 +799,7 @@ export class CreateContextStoreRequestConfigSourceTrajectoryScopeMapping extends
 export class CreateContextStoreRequestConfigSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory filter conditions. Conditions are combined with AND, and items within a list are combined with OR.
+   * The trajectory filter conditions. Conditions are combined with the AND operator, and items within a list are combined with the OR operator.
    */
   filter?: CreateContextStoreRequestConfigSourceTrajectoryFilter;
   /**
@@ -825,7 +825,7 @@ export class CreateContextStoreRequestConfigSourceTrajectory extends $dara.Model
   scopeMapping?: CreateContextStoreRequestConfigSourceTrajectoryScopeMapping;
   /**
    * @remarks
-   * The default mapping version for the trajectory identity. Version 1 retains the legacy rules. Version 2 reads user.id and enduser.id from agent attributes. The version is frozen upon creation.
+   * The default mapping version for trajectory identities. A value of 1 retains the legacy rules. A value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
    * 
    * @example
    * 2
@@ -833,7 +833,7 @@ export class CreateContextStoreRequestConfigSourceTrajectory extends $dara.Model
   scopeMappingVersion?: number;
   /**
    * @remarks
-   * The start time for trajectory consumption in ISO 8601 UTC format. If this parameter is not specified, the default value is the creation time.
+   * The start time for trajectory consumption in ISO 8601 UTC format. If you do not specify this parameter, the consumption starts from the creation time.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -921,7 +921,7 @@ export class CreateContextStoreRequestConfigSourceVersionPolicy extends $dara.Mo
 export class CreateContextStoreRequestConfigSource extends $dara.Model {
   /**
    * @remarks
-   * The AgentSpace where the trace data source resides. If this parameter is not specified, the default value is the AgentSpace in the current path. Cross-AgentSpace is not supported in the current phase. If specified, the value must be the same as the path AgentSpace. Otherwise, a 400 parameter error is returned. This parameter cannot be modified after creation.
+   * The AgentSpace where the trace data source resides. If you do not specify this parameter, the AgentSpace in the current path is used by default. Cross-AgentSpace is not supported in the current phase. If specified, the value must be the same as the path AgentSpace. Otherwise, a 400 parameter error is returned. This parameter cannot be modified after creation.
    * 
    * @example
    * my-agent-space
@@ -942,7 +942,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   dataset?: CreateContextStoreRequestConfigSourceDataset;
   /**
    * @remarks
-   * The name of the dataset source for the experience. The dataset must reside in the current AgentSpace. This parameter is provided only when the source type is dataset for an experience.
+   * The name of the experience dataset source. The dataset must reside in the current AgentSpace. This parameter is provided only when the source type is dataset for an experience.
    * 
    * @example
    * reviewed_trajectories
@@ -950,7 +950,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The input format of the dataset. For dataset sources in the experience library, only atif is supported, and the fixed columns are the same as those in optimization tasks.
+   * The input format of the dataset. For experience dataset sources, only atif is supported, and the fixed columns are the same as those in optimization tasks.
    * 
    * @example
    * atif
@@ -958,7 +958,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * The maximum number of records to read per batch from the dataset. Valid values: 1 to 1000. Default value: 1000. In manual mode, exceeding the limit causes a failure. In follow mode, bounded pagination is used to continue consumption.
+   * The maximum number of records to read per dataset batch. Valid values: 1 to 1000. Default value: 1000. In manual mode, exceeding the limit causes a failure. In follow mode, bounded pagination is used to continue consumption.
    * 
    * @example
    * 1000
@@ -966,7 +966,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   maxRecords?: number;
   /**
    * @remarks
-   * The start time for data backfill in ISO 8601 UTC format. If this parameter is not specified, the backfill starts from the current time.
+   * The start time for data backfill in ISO 8601 UTC format. If you do not specify this parameter, the backfill starts from the current time.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -981,7 +981,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   trajectory?: CreateContextStoreRequestConfigSourceTrajectory;
   /**
    * @remarks
-   * The data source type for the memory type. Valid values: trajectory and dataset. If this parameter is not specified, the value is manual, which means data is written only through AddContexts. This parameter cannot be modified after creation.
+   * The data source type for the memory type. Valid values: trajectory and dataset. If you do not specify this parameter, the value defaults to manual, which means data is written only by using AddContexts. This parameter cannot be modified after creation.
    * 
    * @example
    * trajectory
@@ -989,7 +989,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The continuous consumption configuration for datasets in the native experience library. The default mode is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be modified after creation.
+   * The continuous consumption configuration for native experience datasets. The default mode is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be modified after creation.
    */
   versionPolicy?: CreateContextStoreRequestConfigSourceVersionPolicy;
   static names(): { [key: string]: string } {
@@ -1046,7 +1046,7 @@ export class CreateContextStoreRequestConfigSource extends $dara.Model {
 export class CreateContextStoreRequestConfigStoragePolicy extends $dara.Model {
   /**
    * @remarks
-   * The allowed storage actions. Default value: all. Valid values: ADD, UPDATE, MERGE, and DELETE.
+   * The allowed storage actions. Default value: ADD, UPDATE, MERGE, and DELETE.
    * 
    * @example
    * ["ADD","UPDATE","MERGE","DELETE"]
@@ -1054,7 +1054,7 @@ export class CreateContextStoreRequestConfigStoragePolicy extends $dara.Model {
   allowedActions?: string[];
   /**
    * @remarks
-   * Specifies whether to enable deduplication in event mode. Default value: true.
+   * Specifies whether to deduplicate in event mode. Default value: true.
    * 
    * @example
    * true
@@ -1062,7 +1062,7 @@ export class CreateContextStoreRequestConfigStoragePolicy extends $dara.Model {
   dedupe?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable human edit protection. Default value: true. If enabled, automatic extraction does not overwrite manually modified memories.
+   * Specifies whether to enable human edit protection. If enabled, automatic extraction does not overwrite manually modified memories. Default value: true.
    * 
    * @example
    * true
@@ -1070,7 +1070,7 @@ export class CreateContextStoreRequestConfigStoragePolicy extends $dara.Model {
   humanEditProtection?: boolean;
   /**
    * @remarks
-   * The upsert merge key. Valid values: factKey, semantic, and both. Default value: semantic.
+   * The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.
    * 
    * @example
    * semantic
@@ -1094,7 +1094,7 @@ export class CreateContextStoreRequestConfigStoragePolicy extends $dara.Model {
   similarityThreshold?: number;
   /**
    * @remarks
-   * The number of days before a memory expires. A value of 0 indicates that the memory does not expire.
+   * The number of days before memories expire. A value of 0 indicates that memories do not expire.
    * 
    * @example
    * 0
@@ -1175,7 +1175,7 @@ export class CreateContextStoreRequestConfig extends $dara.Model {
   scopePolicy?: CreateContextStoreRequestConfigScopePolicy;
   /**
    * @remarks
-   * The list of service names. This parameter is required and cannot be empty. It works with source.agentSpace to locate the trace data source. The trajectory extraction service uses agentSpace to query the bound CMS workspace and project/logstore, and then filters the data by serviceName. This parameter cannot be modified after creation (no modification entry is available in the current release).
+   * The list of service names. This parameter is required and cannot be empty. It works with source.agentSpace to locate the trace data source. The trajectory extraction service uses agentSpace to find the bound CMS workspace and project or logstore, and then filters by service name. This parameter cannot be modified after creation.
    * 
    * @example
    * ["order-service","payment-service"]
@@ -1183,7 +1183,7 @@ export class CreateContextStoreRequestConfig extends $dara.Model {
   serviceNames?: string[];
   /**
    * @remarks
-   * The datasource config, which serves only as the root identity for the data source. This is an optional block.
+   * The datasource config, which serves only as the root identity for the datasource. This is an optional block.
    */
   source?: CreateContextStoreRequestConfigSource;
   /**
@@ -1270,7 +1270,7 @@ export class CreateContextStoreRequest extends $dara.Model {
   contextStoreName?: string;
   /**
    * @remarks
-   * The type of the context store. Example values include experience (experience store) and memory (memory store).
+   * The type of the context store. Valid values include experience (experience store) and memory (memory store).
    * 
    * This parameter is required.
    * 
@@ -1280,7 +1280,7 @@ export class CreateContextStoreRequest extends $dara.Model {
   contextType?: string;
   /**
    * @remarks
-   * The description of the context store, which helps business users understand its purpose.
+   * The description of the context store. This helps business users understand its purpose.
    * 
    * @example
    * My context store
@@ -1288,7 +1288,7 @@ export class CreateContextStoreRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The idempotency token, a unique string generated by the client to ensure the idempotency of the creation operation.
+   * The idempotency token, which is a unique string generated by the client to ensure the idempotency of the creation operation.
    * 
    * @example
    * a1b2c3d4-1234-5678-90ab-cdef12345678

@@ -15,7 +15,7 @@ export class AuditTaskStateRuntimeError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * error
@@ -57,17 +57,17 @@ export class AuditTaskStateRuntimeError extends $dara.Model {
 export class AuditTaskState extends $dara.Model {
   /**
    * @remarks
-   * The current expected sharing switch for the task.
+   * The expected sharing toggle of the task.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The runtime error, which is returned only when runtimeStatus is error.
+   * The runtime error, which is returned only when runtimeStatus is set to error.
    */
   runtimeError?: AuditTaskStateRuntimeError;
   /**
    * @remarks
-   * The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.
+   * The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.
    * 
    * @example
    * running
@@ -75,7 +75,7 @@ export class AuditTaskState extends $dara.Model {
   runtimeStatus?: string;
   /**
    * @remarks
-   * The time when the remote status is checked. This field appears together with runtimeStatus.
+   * The time when the remote status was checked. This field is returned together with runtimeStatus.
    * 
    * @example
    * 1
@@ -83,7 +83,17 @@ export class AuditTaskState extends $dara.Model {
   runtimeStatusCheckedAt?: string;
   /**
    * @remarks
-   * The task details in JSON format.
+   * The specific JSON details of the task.
+   * 
+   * @example
+   * {
+   * 	"ruleIds": ["custom_r1_reverse_shell"],
+   * 	"customFieldIds": [],
+   * 	"sources": [{
+   * 		"project": "agentloop-audit-example",
+   * 		"logstore": "agent-event"
+   * 	}]
+   * }
    */
   task?: { [key: string]: any };
   /**
@@ -96,7 +106,7 @@ export class AuditTaskState extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.
+   * The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.
    * 
    * @example
    * 7

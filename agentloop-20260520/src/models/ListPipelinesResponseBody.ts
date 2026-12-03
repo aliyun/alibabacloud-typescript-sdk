@@ -632,10 +632,16 @@ export class ListPipelinesResponseBodyPipelinesSourceDataset extends $dara.Model
    * status = \"pending\"
    */
   filter?: string;
+  /**
+   * @example
+   * v1
+   */
+  version?: string;
   static names(): { [key: string]: string } {
     return {
       dataset: 'dataset',
       filter: 'filter',
+      version: 'version',
     };
   }
 
@@ -643,6 +649,7 @@ export class ListPipelinesResponseBodyPipelinesSourceDataset extends $dara.Model
     return {
       dataset: 'string',
       filter: 'string',
+      version: 'string',
     };
   }
 

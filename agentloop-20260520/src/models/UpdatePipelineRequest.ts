@@ -6,7 +6,7 @@ import { PipelineOssSource } from "./PipelineOssSource";
 export class UpdatePipelineRequestExecutePolicyContinuous extends $dara.Model {
   /**
    * @remarks
-   * The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+   * The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
    * 
    * @example
    * 1735660800
@@ -76,7 +76,7 @@ export class UpdatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
 export class UpdatePipelineRequestExecutePolicyScheduled extends $dara.Model {
   /**
    * @remarks
-   * The start time of scheduling. The value is a UNIX timestamp in milliseconds.
+   * The scheduling start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1735660800000
@@ -124,9 +124,7 @@ export class UpdatePipelineRequestExecutePolicy extends $dara.Model {
   continuous?: UpdatePipelineRequestExecutePolicyContinuous;
   /**
    * @remarks
-   * The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.
-   * 
-   * The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
+   * The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
    * 
    * @example
    * Scheduled
@@ -134,7 +132,7 @@ export class UpdatePipelineRequestExecutePolicy extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The configuration for one-time execution.
+   * The configuration for executing the pipeline only once.
    * 
    * @example
    * {"fromTime":1735660800,"toTime":1735664400}
@@ -195,7 +193,7 @@ export class UpdatePipelineRequestPipelineNodes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The parameters of the node. This is a key-value structure that varies based on the node type.
+   * The parameters of the node. The parameters use a key-value structure and vary based on the node type.
    */
   parameters?: { [key: string]: any };
   /**
@@ -237,7 +235,7 @@ export class UpdatePipelineRequestPipelineNodes extends $dara.Model {
 export class UpdatePipelineRequestPipeline extends $dara.Model {
   /**
    * @remarks
-   * The list of nodes.
+   * The list of nodes. Only pipelines with a saved OSS source can pass an empty array, and it must match the saved processing chain.
    * 
    * @example
    * [{"id":"select-fields","type":"project","parameters":{}}]
@@ -580,7 +578,7 @@ export class UpdatePipelineRequestSink extends $dara.Model {
   dataset?: UpdatePipelineRequestSinkDataset;
   /**
    * @remarks
-   * The destination type, such as Dataset.
+   * The destination type, such as dataset.
    * 
    * @example
    * Dataset
@@ -628,16 +626,25 @@ export class UpdatePipelineRequestSourceDataset extends $dara.Model {
   dataset?: string;
   /**
    * @remarks
-   * The data filtering conditions for the dataset.
+   * The filter condition for the dataset data.
    * 
    * @example
    * status = \"pending\"
    */
   filter?: string;
+  /**
+   * @remarks
+   * The version of the source dataset.
+   * 
+   * @example
+   * v1
+   */
+  version?: string;
   static names(): { [key: string]: string } {
     return {
       dataset: 'dataset',
       filter: 'filter',
+      version: 'version',
     };
   }
 
@@ -645,6 +652,7 @@ export class UpdatePipelineRequestSourceDataset extends $dara.Model {
     return {
       dataset: 'string',
       filter: 'string',
+      version: 'string',
     };
   }
 
@@ -750,7 +758,7 @@ export class UpdatePipelineRequestSourceLogstore extends $dara.Model {
 export class UpdatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.
+   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -793,7 +801,7 @@ export class UpdatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
 export class UpdatePipelineRequestSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+   * The trajectory enrichment configuration. It mounts trajectory data into the scrubbing results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -826,7 +834,7 @@ export class UpdatePipelineRequestSourceTrajectory extends $dara.Model {
 export class UpdatePipelineRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The Dataset datasource config under the current AgentSpace.
+   * The datasource config for the dataset in the current AgentSpace.
    * 
    * @example
    * {"dataset":"my-dataset","filter":"status = \"pending\""}
@@ -842,7 +850,7 @@ export class UpdatePipelineRequestSource extends $dara.Model {
   inputFields?: UpdatePipelineRequestSourceInputFields[];
   /**
    * @remarks
-   * The SLS Logstore datasource config.
+   * The datasource config for Simple Log Service (SLS) Logstore.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -850,7 +858,7 @@ export class UpdatePipelineRequestSource extends $dara.Model {
   logstore?: UpdatePipelineRequestSourceLogstore;
   /**
    * @remarks
-   * The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` fields in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+   * The source can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` parameters in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
    * 
    * @example
    * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
@@ -858,7 +866,7 @@ export class UpdatePipelineRequestSource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+   * The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it based on features.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -866,7 +874,7 @@ export class UpdatePipelineRequestSource extends $dara.Model {
   trajectory?: UpdatePipelineRequestSourceTrajectory;
   /**
    * @remarks
-   * The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.
+   * The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the validity of the enum values.
    * 
    * @example
    * logstore
@@ -929,7 +937,7 @@ export class UpdatePipelineRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
+   * The execution policy is merged with the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
    */
   executePolicy?: UpdatePipelineRequestExecutePolicy;
   /**
@@ -939,7 +947,7 @@ export class UpdatePipelineRequest extends $dara.Model {
   pipeline?: UpdatePipelineRequestPipeline;
   /**
    * @remarks
-   * The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.
+   * The pipeline destination (data write destination). If specified, the entire destination is overwritten.
    */
   sink?: UpdatePipelineRequestSink;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AnalysisTask extends $dara.Model {
   /**
    * @remarks
-   * The task completion time as a UNIX timestamp in milliseconds.
+   * The time when the task was completed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1789747260000
@@ -13,7 +13,7 @@ export class AnalysisTask extends $dara.Model {
   completedAt?: number;
   /**
    * @remarks
-   * The task creation time as a UNIX timestamp in milliseconds.
+   * The time when the task was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1789747200000
@@ -21,7 +21,7 @@ export class AnalysisTask extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The error code for the task failure.
+   * The error code returned when the task fails.
    * 
    * @example
    * NO_VALID_ATTRIBUTION_LABEL
@@ -29,7 +29,7 @@ export class AnalysisTask extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message for the task failure.
+   * The error message returned when the task fails.
    * 
    * @example
    * No valid attribution label was found
@@ -38,6 +38,14 @@ export class AnalysisTask extends $dara.Model {
   /**
    * @remarks
    * The generated analysis report. This field is typically not returned by list operations.
+   * 
+   * @example
+   * {
+   * 	"rootReportId": "ffwqdqwdqwdqef",
+   * 	"reportUri": "https://test.test.test/",
+   * 	"reportSha256": "adevfadcasdqwcf",
+   * 	"reportBytes": 12471952812412
+   * }
    */
   report?: { [key: string]: any };
   /**
@@ -50,7 +58,7 @@ export class AnalysisTask extends $dara.Model {
   selectedCount?: number;
   /**
    * @remarks
-   * The task status. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, and FAILED.
+   * The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.
    * 
    * @example
    * SUCCEEDED
@@ -58,7 +66,7 @@ export class AnalysisTask extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The analysis task ID.
+   * The ID of the analysis task.
    * 
    * @example
    * analysis-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25
@@ -66,7 +74,7 @@ export class AnalysisTask extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The analysis task name.
+   * The name of the analysis task.
    * 
    * @example
    * Low-score sample attribution analysis
@@ -74,7 +82,7 @@ export class AnalysisTask extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The analysis task type.
+   * The type of the analysis task.
    * 
    * @example
    * ATTRIBUTION_SUMMARY

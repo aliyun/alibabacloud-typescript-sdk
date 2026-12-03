@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDatasetRequest extends $dara.Model {
   /**
    * @remarks
-   * The version number.
+   * The version number of the dataset to read. If this parameter is omitted, the current dataset is read.
    * 
    * @example
    * 1.0.0

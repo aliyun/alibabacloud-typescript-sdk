@@ -6,7 +6,7 @@ import { PipelineOssSource } from "./PipelineOssSource";
 export class CreatePipelineRequestExecutePolicyContinuous extends $dara.Model {
   /**
    * @remarks
-   * The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+   * The bootstrap historical start time in UNIX seconds. The precision is the same as runOnce or scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
    * 
    * @example
    * 1735660800
@@ -36,7 +36,7 @@ export class CreatePipelineRequestExecutePolicyContinuous extends $dara.Model {
 export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
   /**
    * @remarks
-   * The start time of the data processing window. The value is a UNIX timestamp in seconds and must be less than toTime.
+   * The start time of the data processing window in UNIX seconds. This value must be less than toTime.
    * 
    * @example
    * 1735660800
@@ -44,7 +44,7 @@ export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
   fromTime?: number;
   /**
    * @remarks
-   * The end time of the data processing window. The value is a UNIX timestamp in seconds and must be greater than fromTime.
+   * The end time of the data processing window in UNIX seconds. This value must be greater than fromTime.
    * 
    * @example
    * 1735747200
@@ -76,7 +76,7 @@ export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
 export class CreatePipelineRequestExecutePolicyScheduled extends $dara.Model {
   /**
    * @remarks
-   * The scheduling start time. The value is a UNIX timestamp in milliseconds.
+   * The scheduling start time in UNIX milliseconds.
    * 
    * @example
    * 1735660800000
@@ -396,7 +396,7 @@ export class CreatePipelineRequestSinkConditionRoutesSink extends $dara.Model {
   dataset?: CreatePipelineRequestSinkConditionRoutesSinkDataset;
   /**
    * @remarks
-   * The sink type for the route. Currently, only dataset is supported.
+   * The route sink type. Currently, only dataset is supported.
    * 
    * @example
    * dataset
@@ -581,7 +581,7 @@ export class CreatePipelineRequestSink extends $dara.Model {
   dataset?: CreatePipelineRequestSinkDataset;
   /**
    * @remarks
-   * The sink type. Currently, only dataset is supported.
+   * The sink type. Currently, only Dataset is supported.
    * 
    * @example
    * Dataset
@@ -635,10 +635,19 @@ export class CreatePipelineRequestSourceDataset extends $dara.Model {
    * status = \"pending\"
    */
   filter?: string;
+  /**
+   * @remarks
+   * The version of the source dataset.
+   * 
+   * @example
+   * v1
+   */
+  version?: string;
   static names(): { [key: string]: string } {
     return {
       dataset: 'dataset',
       filter: 'filter',
+      version: 'version',
     };
   }
 
@@ -646,6 +655,7 @@ export class CreatePipelineRequestSourceDataset extends $dara.Model {
     return {
       dataset: 'string',
       filter: 'string',
+      version: 'string',
     };
   }
 
@@ -669,7 +679,7 @@ export class CreatePipelineRequestSourceInputFields extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type of the field. Valid values: `text`, `long`, `double`, and `json`.
+   * The type of the field. Valid values: text, long, double, and json.
    * 
    * @example
    * text
@@ -717,7 +727,7 @@ export class CreatePipelineRequestSourceLogstore extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The filtered query statement (SLS query/analysis syntax).
+   * The filtered query statement (SLS query and analysis syntax).
    * 
    * @example
    * * | SELECT *
@@ -751,7 +761,7 @@ export class CreatePipelineRequestSourceLogstore extends $dara.Model {
 export class CreatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column `agent_trajectory`, and this parameter no longer affects the output.
+   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column `agent_trajectory`, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -794,7 +804,7 @@ export class CreatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
 export class CreatePipelineRequestSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * Trajectory enrichment: mounts trajectory data into the cleaning result by `trace_id`. When writing to a dataset, the data is stored in the fixed column `agent_trajectory`, and the column value is the JSON content of the trajectory.
+   * Trajectory enrichment: mounts trajectory data into the cleansing result based on `trace_id`. When writing to the dataset, the data is stored in the fixed column `agent_trajectory`, where the column value is the JSON content of the trajectory.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -827,7 +837,7 @@ export class CreatePipelineRequestSourceTrajectory extends $dara.Model {
 export class CreatePipelineRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The datasource config for the dataset under the current AgentSpace.
+   * The datasource config for the dataset in the current AgentSpace.
    * 
    * @example
    * {"dataset":"my-dataset","filter":"status = \"pending\""}
@@ -835,7 +845,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   dataset?: CreatePipelineRequestSourceDataset;
   /**
    * @remarks
-   * The input fields and their types. For OSS sources, the server derives the input fields from metadata. Omit `source.inputFields`.
+   * The input fields and their types. For OSS sources, the server derives the input fields from the metadata. Omit `source.inputFields`.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -843,7 +853,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   inputFields?: CreatePipelineRequestSourceInputFields[];
   /**
    * @remarks
-   * The datasource config for SLS Logstore.
+   * The datasource config for the SLS Logstore.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -859,7 +869,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when `type` is `trace`. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends the data based on features.
+   * The trajectory data configuration. This parameter is optional and takes effect only when the type is `trace`. It obtains ATIF standard trajectory data from the trajectory cleansing service and extends it based on features.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -938,7 +948,7 @@ export class CreatePipelineRequest extends $dara.Model {
   executePolicy?: CreatePipelineRequestExecutePolicy;
   /**
    * @remarks
-   * The pipeline configuration for node orchestration.
+   * The pipeline configuration, including node orchestration.
    * 
    * @example
    * {"nodes":[{"id":"select-fields","type":"project","parameters":{"question":"user_query"}}]}
@@ -946,7 +956,7 @@ export class CreatePipelineRequest extends $dara.Model {
   pipeline?: CreatePipelineRequestPipeline;
   /**
    * @remarks
-   * The pipeline kind. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task).
+   * The pipeline type. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task).
    * 
    * @example
    * ORCHESTRATION
@@ -962,7 +972,7 @@ export class CreatePipelineRequest extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The pipeline sink, which is the data write destination.
+   * The pipeline sink.
    */
   sink?: CreatePipelineRequestSink;
   /**
@@ -975,7 +985,7 @@ export class CreatePipelineRequest extends $dara.Model {
   source?: CreatePipelineRequestSource;
   /**
    * @remarks
-   * The idempotency token. It is a unique string generated by the client to ensure the idempotency of the create operation.
+   * The idempotency token. A unique string generated by the client to ensure the idempotence of the creation operation.
    * 
    * @example
    * a1b2c3d4-1234-5678-90ab-cdef12345678

@@ -22,7 +22,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   columnTypes?: string[];
   /**
    * @remarks
-   * The number of matched log entries.
+   * The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
    * 
    * @example
    * 100
@@ -118,7 +118,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   processedRows?: number;
   /**
    * @remarks
-   * The SLS query progress. A value of Complete indicates that the query is completed.
+   * The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
    * 
    * @example
    * Complete
@@ -134,7 +134,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   scanBytes?: number;
   /**
    * @remarks
-   * The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
+   * The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
    * 
    * @example
    * {"status":{"type":"long"}}
@@ -251,7 +251,7 @@ export class PreviewPipelineResponseBody extends $dara.Model {
   meta?: PreviewPipelineResponseBodyMeta;
   /**
    * @remarks
-   * The request ID used to locate the request during troubleshooting.
+   * The request ID, which is used to locate the request during troubleshooting.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
