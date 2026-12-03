@@ -41,12 +41,20 @@ export class WebSearchRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * This parameter is reserved and does not need to be specified.
+   * Reserved for the system. You do not need to specify this parameter.
    * 
    * @example
    * {}
    */
   reserved?: { [key: string]: any };
+  /**
+   * @remarks
+   * The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+   * 
+   * @example
+   * baidu
+   */
+  searchEngine?: string;
   /**
    * @remarks
    * A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
@@ -57,7 +65,7 @@ export class WebSearchRequest extends $dara.Model {
   urlScopeDomains?: string;
   /**
    * @remarks
-   * The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+   * The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
    * 
    * @example
    * allowOnly
@@ -70,6 +78,7 @@ export class WebSearchRequest extends $dara.Model {
       query: 'Query',
       regionId: 'RegionId',
       reserved: 'Reserved',
+      searchEngine: 'SearchEngine',
       urlScopeDomains: 'UrlScopeDomains',
       urlScopeMode: 'UrlScopeMode',
     };
@@ -82,6 +91,7 @@ export class WebSearchRequest extends $dara.Model {
       query: 'string',
       regionId: 'string',
       reserved: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      searchEngine: 'string',
       urlScopeDomains: 'string',
       urlScopeMode: 'string',
     };
