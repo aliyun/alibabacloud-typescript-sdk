@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSoarStrategyTaskResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The condition parameter for task scheduling.
+   * The condition parameters for task scheduling.
    * 
    * @example
    * {"status":1}
@@ -13,7 +13,7 @@ export class DescribeSoarStrategyTaskResultRequest extends $dara.Model {
   condition?: string;
   /**
    * @remarks
-   * The page number of the current page for a paged query.
+   * The current page number in a paging query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeSoarStrategyTaskResultRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 20
@@ -29,8 +29,8 @@ export class DescribeSoarStrategyTaskResultRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the policy task.
-   * >Call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
+   * The ID of the strategy task.
+   * >You can call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
    * 
    * @example
    * 100

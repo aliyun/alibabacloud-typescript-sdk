@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTraceInfoDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. The value is fixed to **sas**.
+   * The identifier of the request source. Set the value to **sas**.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class DescribeTraceInfoDetailRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The type of the vertex. For alerts, the value is fixed to **SAS_INCIDENT**.
+   * The vertex type. Set the value to **SAS_INCIDENT** for alerts.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class DescribeTraceInfoDetailRequest extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The ID of the vertex. You can obtain the value from the AlarmUniqueInfo parameter returned by the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation.
+   * The vertex ID. You can obtain the value from the AlarmUniqueInfo parameter returned by the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation.
    * 
    * This parameter is required.
    * 

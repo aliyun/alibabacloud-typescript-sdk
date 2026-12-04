@@ -32,12 +32,12 @@ export class ListInterceptionHistoryRequest extends $dara.Model {
    * The alert name.
    * 
    * @example
-   * Unusual access
+   * Abnormal access
    */
   historyName?: string;
   /**
    * @remarks
-   * The type of the unusual event.
+   * The type of the abnormal event.
    */
   interceptionTypes?: number[];
   /**

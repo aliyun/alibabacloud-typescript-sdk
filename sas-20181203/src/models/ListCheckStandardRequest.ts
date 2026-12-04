@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckStandardRequest extends $dara.Model {
   /**
    * @remarks
-   * The target cloud service instance ID for the check item.
+   * The instance ID of the target cloud service for the check items.
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The subtype of the cloud service.
+   * The subtypes of cloud services.
    */
   instanceSubTypes?: string[];
   /**
    * @remarks
-   * The asset type of the cloud service.
+   * The asset types of cloud services.
    */
   instanceTypes?: string[];
   /**
@@ -30,6 +30,9 @@ export class ListCheckStandardRequest extends $dara.Model {
    */
   lang?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -41,7 +44,7 @@ export class ListCheckStandardRequest extends $dara.Model {
   taskSources?: string[];
   /**
    * @remarks
-   * The list of cloud vendors. Valid values:
+   * The list of cloud providers. Valid values:
    * - **ALIYUN**: Alibaba Cloud
    * - **TENCENT**: Tencent Cloud
    * - **HUAWEICLOUD**: Huawei Cloud

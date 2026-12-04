@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCheckCountStatisticRequest extends $dara.Model {
   /**
    * @remarks
-   * The language parameter.
+   * The language.
    * 
    * @example
    * zh
@@ -13,8 +13,8 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
-   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****
@@ -34,15 +34,15 @@ export class GetCheckCountStatisticRequest extends $dara.Model {
   statisticType?: string;
   /**
    * @remarks
-   * The task sources.
+   * The task source.
    * 
    * @example
-   * zh
+   * ["YAO_CHI"]
    */
   taskSources?: string[];
   /**
    * @remarks
-   * The list of cloud providers.
+   * The list of cloud service providers.
    */
   vendors?: string[];
   static names(): { [key: string]: string } {

@@ -36,7 +36,7 @@ export class FindContainerNetworkConnectRequestDstNode extends $dara.Model {
   /**
    * @remarks
    * The node type. Valid values:
-   * - **app**: application. This value indicates that the node type is application.
+   * - **app**: Application. Indicates that the node type is an application.
    * 
    * @example
    * app
@@ -118,7 +118,7 @@ export class FindContainerNetworkConnectRequestSrcNode extends $dara.Model {
   /**
    * @remarks
    * The node type. Valid values:
-   * - **app**: application. This value indicates that the node type is application.
+   * - **app**: Application. Indicates that the node type is an application.
    * 
    * @example
    * app
@@ -171,10 +171,10 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
    * @remarks
    * The query type of the element to query. Valid values:
    * 
-   * - **NODE**: node information.
-   * - **EDGE**: connection information.
+   * - **NODE**: Node information.
+   * - **EDGE**: Connection information.
    * 
-   * > This parameter is required. If this parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * > This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
    * 
    * @example
    * EDGE
@@ -182,7 +182,7 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
   criteriaType?: string;
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -192,14 +192,16 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
    * @remarks
    * The destination node information, which is used to filter destination nodes.
    * 
-   * > Both **SrcNode** and **DstNode** are required. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * 
+   * > If **NodeType** is set to **app**, you must provide **ClusterId**, **Namespace**, and **AppName** at the same time. If any of them is missing, the API returns HTTP 500 with the error code -100. If **NodeType** is set to **internet**, specify the nodes by using **NodeIds**.
    */
   dstNode?: FindContainerNetworkConnectRequestDstNode;
   /**
    * @remarks
    * The end time of the network connectivity. The value is a UNIX timestamp in milliseconds.
    * 
-   * > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between the two cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+   * > Both **StartTime** and **EndTime** must be provided, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the fault error code -101.
    * 
    * @example
    * 1649260799999
@@ -207,7 +209,7 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * The maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
    * > Do not leave this parameter empty.
    * 
    * @example
@@ -218,14 +220,16 @@ export class FindContainerNetworkConnectRequest extends $dara.Model {
    * @remarks
    * The source node information, which is used to filter source nodes.
    * 
-   * > Both **SrcNode** and **DstNode** are required. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.
+   * 
+   * > If **NodeType** is set to **app**, you must provide **ClusterId**, **Namespace**, and **AppName** at the same time. If any of them is missing, the API returns HTTP 500 with the error code -100. If **NodeType** is set to **internet**, specify the nodes by using **NodeIds**.
    */
   srcNode?: FindContainerNetworkConnectRequestSrcNode;
   /**
    * @remarks
    * The start time of the network connectivity. The value is a UNIX timestamp in milliseconds.
    * 
-   * > Both **StartTime** and **EndTime** are required, and **StartTime** must be earlier than **EndTime**. The interval between the two cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.
+   * > Both **StartTime** and **EndTime** must be provided, and **StartTime** must be earlier than **EndTime**. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the fault error code -101.
    * 
    * @example
    * 1666886400000

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MarkMonitorAccountsRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of member account IDs.
+   * The IDs of the member accounts.
    * 
    * This parameter is required.
    * 

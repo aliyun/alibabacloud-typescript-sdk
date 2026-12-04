@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $dara.Model {
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * kenerl not support
@@ -13,7 +13,7 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * kenerl not support
@@ -21,10 +21,9 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   errorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the plug-in is installed. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Indicates whether the plugin is installed. Valid values:
+   * - **true**: Installed.
+   * - **false**: Not installed.
    * 
    * @example
    * true
@@ -48,7 +47,7 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   machineIntranetIp?: string;
   /**
    * @remarks
-   * The name of the server.
+   * The hostname of the server.
    * 
    * @example
    * npznas05
@@ -56,23 +55,22 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   machineName?: string;
   /**
    * @remarks
-   * The type of the instance. Valid values include:
-   * 
-   * *   **ecs**: Elastic Compute Service (ECS) instance
-   * *   **slb**: Server Load Balancer (SLB) instance
+   * The machine type of the instance. Valid values include but are not limited to:
+   * - **0**: ECS.
+   * - **1**: SLB.
    * 
    * @example
-   * ECS
+   * 0
    */
   machineType?: number;
   /**
    * @remarks
    * Indicates whether the Security Center agent is online. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: Yes.
+   * - **false**: No.
    * 
-   * >  If the Security Center agent of the server is offline, Security Center does not protect the server.
+   * > If the agent is offline, Security Center cannot provide security protection for the server.
    * 
    * @example
    * true
@@ -80,7 +78,7 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   online?: boolean;
   /**
    * @remarks
-   * The name of the plug-in.
+   * The name of the plugin.
    * 
    * @example
    * alihips
@@ -88,7 +86,7 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
   pluginName?: string;
   /**
    * @remarks
-   * The version of the plug-in.
+   * The plugin version.
    * 
    * @example
    * 1.3.1
@@ -156,7 +154,7 @@ export class ListClusterPluginInfoResponseBodyDataNodePluginInfoList extends $da
 export class ListClusterPluginInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c8ca91e0907d94efaba7fb0827eb9****
@@ -172,11 +170,10 @@ export class ListClusterPluginInfoResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The status of the cluster. Valid values:
-   * 
-   * *   1: normal
-   * *   2: abnormal
-   * *   3: offline
+   * The running status of the cluster. Valid values:
+   * - 1: Normal.
+   * - 2: Abnormal.
+   * - 3: Offline.
    * 
    * @example
    * ABNORMAL
@@ -184,7 +181,7 @@ export class ListClusterPluginInfoResponseBodyData extends $dara.Model {
   clusterStatus?: string;
   /**
    * @remarks
-   * The plug-ins.
+   * The list of cluster plugins.
    */
   nodePluginInfoList?: ListClusterPluginInfoResponseBodyDataNodePluginInfoList[];
   static names(): { [key: string]: string } {
@@ -220,12 +217,12 @@ export class ListClusterPluginInfoResponseBodyData extends $dara.Model {
 export class ListClusterPluginInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the plug-in.
+   * The plugin information.
    */
   data?: ListClusterPluginInfoResponseBodyData[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0B48AB3C-84FC-424D-A01D-B9270EF46038

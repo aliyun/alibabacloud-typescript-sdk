@@ -23,7 +23,12 @@ export class ListCheckResultRequest extends $dara.Model {
   checkTypes?: string[];
   /**
    * @remarks
-   * The page number of the current page returned during paging for a paged query.
+   * The list of policy IDs.
+   */
+  configIds?: string[];
+  /**
+   * @remarks
+   * The page number of the current page for a paging query.
    * 
    * @example
    * 2
@@ -42,35 +47,35 @@ export class ListCheckResultRequest extends $dara.Model {
   customParam?: boolean;
   /**
    * @remarks
-   * The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).
+   * The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).
    */
   instanceIds?: string[];
   /**
    * @remarks
    * The asset types of the cloud services. Valid values:
    * 
-   * - **ECS**: cloud server.
+   * - **ECS**: Elastic Compute Service (ECS) server.
    * - **SLB**: load balancing.
    * - **RDS**: RDS database.
    * - **MONGODB**: MongoDB database.
    * - **KVSTORE**: Redis database.
-   * - **ACR**: ACR.
-   * - **CSK**: CSK.
-   * - **VPC**: VPC.
+   * - **ACR**: Container Registry.
+   * - **CSK**: Container Service for Kubernetes.
+   * - **VPC**: Virtual Private Cloud (VPC).
    * - **ACTIONTRAIL**: ActionTrail.
-   * - **CDN**: CDN.
-   * - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+   * - **CDN**: Content Delivery Network (CDN).
+   * - **CAS**: Certificate Management Service.
    * - **RDC**: Apsara Devops.
-   * - **RAM**: RAM.
-   * - **DDOS**: distributed deny service.
-   * - **WAF**: WAF.
-   * - **OSS**: access control.
+   * - **RAM**: Resource Access Management (RAM).
+   * - **DDOS**: distributed deny of service.
+   * - **WAF**: Web Application Firewall (WAF).
+   * - **OSS**: Object Storage Service (OSS).
    * - **POLARDB**: PolarDB.
    * - **POSTGRESQL**: PostgreSQL.
-   * - **MSE**: MSE.
-   * - **NAS**: NAS.
-   * - **SDDP**: SDDP.
-   * - **EIP**: EIP.
+   * - **MSE**: Microservices Engine (MSE).
+   * - **NAS**: File Storage NAS.
+   * - **SDDP**: Data Security Center.
+   * - **EIP**: Elastic IP Address (EIP).
    */
   instanceTypes?: string[];
   /**
@@ -101,14 +106,14 @@ export class ListCheckResultRequest extends $dara.Model {
   lastCheckTimeStart?: number;
   /**
    * @remarks
-   * Specifies whether remediation is supported. Valid values:
+   * Specifies whether repair is supported. Valid values:
    * - **SUPPORT_REPAIR**: Supported.
    * - **NOT_SUPPORT_REPAIR**: Not supported.
    */
   operationTypes?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.
+   * The maximum number of entries per page for a paging query. Maximum value: 100.
    * 
    * @example
    * 50
@@ -132,8 +137,8 @@ export class ListCheckResultRequest extends $dara.Model {
   requirementIds?: number[];
   /**
    * @remarks
-   * The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
-   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****
@@ -150,7 +155,7 @@ export class ListCheckResultRequest extends $dara.Model {
   riskLevels?: string[];
   /**
    * @remarks
-   * The sorting type for check items. Valid values:
+   * The sort type for check items. Valid values:
    * 
    * - **RISK_LEVEL**: Risk level.
    * - **STATUS**: Check item status.
@@ -175,7 +180,7 @@ export class ListCheckResultRequest extends $dara.Model {
   statuses?: string[];
   /**
    * @remarks
-   * The custom category of the custom check items to delete.
+   * Deletes the custom category in custom check items.
    */
   taskSources?: string[];
   /**
@@ -197,6 +202,7 @@ export class ListCheckResultRequest extends $dara.Model {
       checkIds: 'CheckIds',
       checkKey: 'CheckKey',
       checkTypes: 'CheckTypes',
+      configIds: 'ConfigIds',
       currentPage: 'CurrentPage',
       customParam: 'CustomParam',
       instanceIds: 'InstanceIds',
@@ -224,6 +230,7 @@ export class ListCheckResultRequest extends $dara.Model {
       checkIds: { 'type': 'array', 'itemType': 'number' },
       checkKey: 'string',
       checkTypes: { 'type': 'array', 'itemType': 'string' },
+      configIds: { 'type': 'array', 'itemType': 'string' },
       currentPage: 'number',
       customParam: 'boolean',
       instanceIds: { 'type': 'array', 'itemType': 'string' },
@@ -252,6 +259,9 @@ export class ListCheckResultRequest extends $dara.Model {
     }
     if(Array.isArray(this.checkTypes)) {
       $dara.Model.validateArray(this.checkTypes);
+    }
+    if(Array.isArray(this.configIds)) {
+      $dara.Model.validateArray(this.configIds);
     }
     if(Array.isArray(this.instanceIds)) {
       $dara.Model.validateArray(this.instanceIds);

@@ -65,10 +65,10 @@ export class DescribeSuspEventsResponseBodySuspEventsDetails extends $dara.Model
 export class DescribeSuspEventsResponseBodySuspEventsEventNotes extends $dara.Model {
   /**
    * @remarks
-   * The note content.
+   * The note.
    * 
    * @example
-   * Test
+   * The alert is confirmed as a false positive and added to the whitelist
    */
   note?: string;
   /**
@@ -81,7 +81,7 @@ export class DescribeSuspEventsResponseBodySuspEventsEventNotes extends $dara.Mo
   noteId?: number;
   /**
    * @remarks
-   * The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2018-09-26 01:51:01
@@ -195,7 +195,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   alarmEventTypeDisplay?: string;
   /**
    * @remarks
-   * The unique ID of the alert event.
+   * The unique identifier of the alert event.
    * 
    * @example
    * 8df914418f****
@@ -219,7 +219,8 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   autoBreaking?: boolean;
   /**
    * @remarks
-   * Indicates whether the alert event can be handled online, such as isolation. Valid values:
+   * Indicates whether the alert event can be handled online, such as by isolation. Valid values:
+   * 
    * - **true**: Supported.
    * - **false**: Not supported.
    * 
@@ -229,9 +230,9 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   canBeDealOnLine?: boolean;
   /**
    * @remarks
-   * Indicates whether the false positive mark can be unmarked. Valid values:
-   * - **true**: The mark can be unmarked.
-   * - **false**: The mark cannot be unmarked.
+   * Indicates whether you can unmark the alerting event as a false positive. Valid values:
+   * - **true**: You can unmark the event.
+   * - **false**: You cannot unmark the event.
    * 
    * @example
    * false
@@ -249,7 +250,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   containHwMode?: boolean;
   /**
    * @remarks
-   * The ID of the container.
+   * The container ID.
    * 
    * @example
    * container_1648601865161_14925_02_000****
@@ -257,7 +258,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   containerId?: string;
   /**
    * @remarks
-   * The ID of the container image.
+   * The container image ID.
    * 
    * @example
    * sha256:2e5a3b0ae5f452b3cb458789a9a7542ef40035a84318469a8528c5e444db1****
@@ -265,7 +266,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   containerImageId?: string;
   /**
    * @remarks
-   * The name of the container image.
+   * The container image name.
    * 
    * @example
    * centos7_apache:v1.0.1
@@ -313,6 +314,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * Indicates whether cloud sandbox detection is supported. Valid values:
+   * 
    * - **true**: Supported.
    * - **false**: Not supported.
    * 
@@ -328,14 +330,14 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * The status of the alert event. Valid values:
-   * - **1**: Pending.
-   * - **2**: Ignored.
-   * - **4**: Handled.
-   * - **8**: Marked as false positive.
-   * - **16**: Processing.
-   * - **32**: Processed.
-   * - **64**: Expired.
-   * - **604**: Marked as false positive by the system.
+   * - **1**: PENDING (Pending)
+   * - **2**: IGNORE (Ignored)
+   * - **4**: HANDLED (Confirmed)
+   * - **8**: FAULT (Marked as false positive)
+   * - **16**: DEALING (Processing)
+   * - **32**: DONE (Handled)
+   * - **64**: EXPIRE (Expired)
+   * - **604**: SYSTEM_FAULT (Marked as false positive by the system)
    * 
    * @example
    * 8
@@ -352,6 +354,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the alert event has tracing information. Valid values:
+   * 
    * - **true**: Available.
    * - **false**: Unavailable.
    * 
@@ -361,7 +364,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   hasTraceInfo?: boolean;
   /**
    * @remarks
-   * The unique ID of the alert event.
+   * The unique identifier of the alert event.
    * 
    * @example
    * 1000
@@ -444,7 +447,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
    * The name of the Kubernetes node.
    * 
    * @example
-   * N/A
+   * cn-hangzhou.10.188.139.**
    */
   k8sNodeName?: string;
   /**
@@ -458,6 +461,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * Indicates whether large model analysis tags are supported. Valid values:
+   * 
    * - **true**: Supported.
    * - **false**: Not supported.
    * 
@@ -467,7 +471,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   largeModel?: boolean;
   /**
    * @remarks
-   * The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2018-09-26 01:51:01
@@ -484,9 +488,9 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * The severity level of the alert event. Valid values:
-   * - **serious**: Critical.
-   * - **suspicious**: Suspicious.
-   * - **remind**: Reminder.
+   * - **serious**: Urgent
+   * - **suspicious**: Suspicious
+   * - **remind**: Reminder
    * 
    * @example
    * serious
@@ -495,8 +499,8 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * The status of the malicious behavior defense rule. Valid values:
-   * - **open**: Enabled.
-   * - **close**: Disabled.
+   * - **open**: Enabled
+   * - **close**: Disabled
    * 
    * @example
    * open
@@ -525,7 +529,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2018-09-26 01:51:01
@@ -566,8 +570,8 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   /**
    * @remarks
    * The product edition that supports the detection of the alert event. Valid values:
-   * - **0**: Basic edition.
-   * - **1**: Enterprise edition.
+   * - **0**: Basic edition
+   * - **1**: Enterprise edition
    * 
    * @example
    * 1
@@ -583,7 +587,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   securityEventIds?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID that generated the alerting.
+   * The Alibaba Cloud account ID that generated the alerting event.
    * 
    * @example
    * 196072141348****
@@ -631,7 +635,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c2051775877374cccbf68af596e6****
@@ -787,7 +791,7 @@ export class DescribeSuspEventsResponseBodySuspEvents extends $dara.Model {
 export class DescribeSuspEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries displayed on the current page in a paging query.
+   * The number of entries displayed on the current page during a paging query.
    * 
    * @example
    * 20
@@ -795,7 +799,7 @@ export class DescribeSuspEventsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page during a paging query.
    * 
    * @example
    * 1
@@ -803,7 +807,7 @@ export class DescribeSuspEventsResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries that can be displayed on each page in a paging query.
+   * The maximum number of entries displayed per page during a paging query.
    * 
    * @example
    * 20

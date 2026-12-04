@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotProbeResponseBodyDataControlNode extends $dara.Model {
   /**
    * @remarks
-   * The ECS instance ID of the management node.
+   * The instance ID of the management node.
    * 
    * @example
    * i-bp19ijepxytwtzrk****
@@ -88,8 +88,8 @@ export class GetHoneypotProbeResponseBodyDataHoneyPotProbeScanPort extends $dara
   /**
    * @remarks
    * The status of the listening service. Valid values:
-   * - **1**: service exception
-   * - **3**: normal
+   * - **1**: Service exception.
+   * - **3**: Normal.
    * 
    * @example
    * 3
@@ -138,7 +138,7 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindListBindPortList e
   bindPort?: boolean;
   /**
    * @remarks
-   * The end listening port of the probe.
+   * The end port for probe listening.
    * 
    * @example
    * 80
@@ -146,7 +146,7 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindListBindPortList e
   endPort?: number;
   /**
    * @remarks
-   * The service port binding error.
+   * The error in binding the service port.
    * 
    * @example
    * portmap failed
@@ -170,7 +170,7 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindListBindPortList e
   id?: number;
   /**
    * @remarks
-   * The details of the service port binding error.
+   * The error details for binding the service port.
    * 
    * @example
    * listen 22 tcp4 failed
@@ -186,7 +186,7 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindListBindPortList e
   proto?: string;
   /**
    * @remarks
-   * The start listening port of the probe.
+   * The start port for probe listening.
    * 
    * @example
    * 22
@@ -195,8 +195,8 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindListBindPortList e
   /**
    * @remarks
    * The status of the bound service port. Valid values:
-   * - **1**: service exception
-   * - **3**: normal
+   * - **1**: Service exception.
+   * - **3**: Normal.
    * 
    * @example
    * 3
@@ -279,8 +279,8 @@ export class GetHoneypotProbeResponseBodyDataHoneypotProbeBindList extends $dara
   /**
    * @remarks
    * The status of the bound honeypot service. Valid values:
-   * - **1**: service exception
-   * - **3**: normal
+   * - **1**: Service exception.
+   * - **3**: Normal.
    * 
    * @example
    * 3
@@ -371,7 +371,7 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The list of honeypot listening port scan services.
+   * The list of honeypot listening port detection services.
    */
   honeyPotProbeScanPort?: GetHoneypotProbeResponseBodyDataHoneyPotProbeScanPort;
   /**
@@ -403,8 +403,8 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The operating system type of the probe instance. Valid values:
-   * - windows: Windows
-   * - linux: Linux
+   * - windows: Windows.
+   * - linux: Linux.
    * 
    * @example
    * windows
@@ -429,8 +429,8 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The probe type. Valid values:
-   * - **host_probe**: host probe
-   * - **vpc_black_hole_probe**: VPC blackhole probe
+   * - **host_probe**: Host probe.
+   * - **vpc_black_hole_probe**: VPC black hole probe.
    * 
    * @example
    * host_probe
@@ -455,16 +455,17 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The probe status. Valid values:
-   * - **installed**: installed successfully
-   * - **install_failed**: installation failed
-   * - **online**: online
-   * - **offline**: offline
-   * - **unnormal**: service exception
-   * - **unprobe**: unauthorized
-   * - **uninstalling**: uninstalling
-   * - **uninstalled**: uninstalled successfully
-   * - **uninstall_failed**: uninstallation failed
-   * - **not_exist**: not installed
+   * - **installed**: Installed.
+   * - **install_failed**: Installation failed.
+   * - **online**: Normal.
+   * - **offline**: Offline.
+   * - **unnormal**: Service exception.
+   * - **unprobe**: Unauthorized.
+   * - **uninstalling**: Uninstalling.
+   * - **uninstalled**: Uninstalled.
+   * - **uninstall_failed**: Uninstallation failed.
+   * - **not_exist**: Not installed.
+   * <notice>The actual data type of this field is String.</notice>
    * 
    * @example
    * online
@@ -472,7 +473,7 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The UUID of the asset instance where the host probe is located.
+   * The UUID of the asset instance where the host probe resides.
    * 
    * @example
    * 6690a46c-0edb-4663-a641-3629d1a9****
@@ -480,7 +481,7 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The ID of the VPC-connected instance where the VPC probe is located.
+   * The ID of the VPC-connected instance where the VPC probe resides.
    * 
    * @example
    * vpc-2vchkxmf2j9yjt3x2****
@@ -568,7 +569,7 @@ export class GetHoneypotProbeResponseBodyData extends $dara.Model {
 export class GetHoneypotProbeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and any other value indicates failure. You can identify the cause of the failure based on this field.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -581,7 +582,7 @@ export class GetHoneypotProbeResponseBody extends $dara.Model {
   data?: GetHoneypotProbeResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned for the request.
+   * The HTTP status code of the request result.
    * 
    * @example
    * 200
@@ -589,7 +590,7 @@ export class GetHoneypotProbeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned in the response.
+   * The message returned by the API request.
    * 
    * @example
    * successful
@@ -597,7 +598,7 @@ export class GetHoneypotProbeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 6550E0E6-FD6C-5F39-AB5E-35B30DCA97B5
@@ -607,7 +608,7 @@ export class GetHoneypotProbeResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the API call is successful. Valid values:
    * - **true**: The API call is successful.
-   * - **false**: The API call failed.
+   * - **false**: The API call fails.
    * 
    * @example
    * true

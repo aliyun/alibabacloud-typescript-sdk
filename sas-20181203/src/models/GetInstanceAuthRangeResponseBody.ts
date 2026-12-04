@@ -7,8 +7,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The number of servers for Advanced Edition. Valid values:
    * 
-   * - **1-2000000000**: The value range.
-   * - **1**: The step size.
+   * - **1-2000000000**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 1-2000000000:1
@@ -18,8 +18,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The anti-ransomware capacity. Valid values:
    * 
-   * - **1-9000000000**: The value range.
-   * - **10**: The step size.
+   * - **1-9000000000**: Range.
+   * - **10**: Step size.
    * 
    * @example
    * 0-9000000000:10
@@ -27,7 +27,7 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   antiRansomwareCapacity?: string;
   /**
    * @remarks
-   * The Anti-ransomware service. Valid values:
+   * The anti-ransomware service. Valid values:
    * - **0**: Not activated.
    * - **1**: Activated.
    * 
@@ -39,8 +39,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The number of cores for Anti-virus Edition. Valid values:
    * 
-   * - **1-2000000000**: The value range.
-   * - **1**: The step size.
+   * - **1-2000000000**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 1-2000000000:1
@@ -50,8 +50,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The number of cores for Ultimate Edition. Valid values:
    * 
-   * - **1-2000000000**: The value range.
-   * - **1**: The step size.
+   * - **1-2000000000**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 1-2000000000:1
@@ -61,8 +61,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The number of servers for Ultimate Edition. Valid values:
    * 
-   * - **1-2000000000**: The value range.
-   * - **1**: The step size.
+   * - **1-2000000000**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 1-2000000000:1
@@ -70,10 +70,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   containerCount?: string;
   /**
    * @remarks
-   * The Cloud Security Posture Management (CSPM) scan quota. Valid values:
+   * The number of cloud platform configuration checks. Valid values:
    * 
-   * - **15000-9999999999**: The value range.
-   * - **55000**: The step size.
+   * - **15000-9999999999**: Range.
+   * - **55000**: Step size.
    * 
    * @example
    * 15000-9999999999:55000
@@ -81,7 +81,7 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   cspmCapacity?: string;
   /**
    * @remarks
-   * The Cloud Security Posture Management (CSPM) instance authorization capacity.
+   * The instance authorization capacity for cloud platform configuration checks.
    * 
    * @example
    * 100
@@ -89,9 +89,9 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   cspmInstanceCapacity?: string;
   /**
    * @remarks
-   * The value range for the number of servers for Enterprise Edition. Valid values:
-   * - **Value**: 1-2000000000
-   * - **Step size**: 1
+   * The valid value range for the number of servers for Enterprise Edition. Valid values:
+   * - **Value**: 1-2000000000.
+   * - **Step size**: 1.
    * 
    * @example
    * 1-2000000000:1
@@ -99,10 +99,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   enterpriseCount?: string;
   /**
    * @remarks
-   * The cloud honeypot quota. Valid values:
+   * The number of cloud honeypot licenses. Valid values:
    * 
-   * - **20-500**: The value range.
-   * - **1**: The step size.
+   * - **20-500**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 20-500:1
@@ -110,10 +110,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   honeypotCapacity?: string;
   /**
    * @remarks
-   * The image scan quota. Valid values:
+   * The number of image scan licenses. Valid values:
    * 
-   * - **1-200000**: The value range.
-   * - **20**: The step size.
+   * - **1-200000**: Range.
+   * - **20**: Step size.
    * 
    * @example
    * 0-200000:20
@@ -121,10 +121,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   imageScanCapacity?: string;
   /**
    * @remarks
-   * The Application Protection quota. Valid values:
+   * The application protection quota. Valid values:
    * 
-   * - **1-100000000**: The value range.
-   * - **1**: The step size.
+   * - **1-100000000**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 0-100000000:1
@@ -132,10 +132,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   raspCapacity?: string;
   /**
    * @remarks
-   * The malicious file detection SDK quota. Valid values:
+   * The number of malicious file detection SDK licenses. Valid values:
    * 
-   * - **10-9999999999**: The value range.
-   * - **10**: The step size.
+   * - **10-9999999999**: Range.
+   * - **10**: Step size.
    * 
    * @example
    * 10-9999999999:10
@@ -145,8 +145,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The log storage capacity. Valid values:
    * 
-   * - **1-600000000**: The value range.
-   * - **10**: The step size.
+   * - **1-600000000**: Range.
+   * - **10**: Step size.
    * 
    * @example
    * 0-600000000:10
@@ -156,8 +156,8 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
    * @remarks
    * The threat analysis capacity. Valid values:
    * 
-   * - **1-9999999999**: The value range.
-   * - **1000**: The step size.
+   * - **1-9999999999**: Range.
+   * - **1000**: Step size.
    * 
    * @example
    * 0-9999999999:1000
@@ -165,10 +165,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   threatAnalysisCapacity?: string;
   /**
    * @remarks
-   * The log ingestion traffic for Cloud Threat Detection and Response (CTDR). Valid values:
+   * The log ingestion traffic for threat detection and response. Valid values:
    * 
-   * - **1-9999999999**: The value range.
-   * - **100**: The step size.
+   * - **1-9999999999**: Range.
+   * - **100**: Step size.
    * 
    * @example
    * 0-9999999999:100
@@ -176,10 +176,10 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
   threatAnalysisFlow?: string;
   /**
    * @remarks
-   * The web tamper-proofing authorization quota. Valid values:
+   * The number of web tamper-proofing authorizations. Valid values:
    * 
-   * - **1-9999**: The value range.
-   * - **1**: The step size.
+   * - **1-9999**: Range.
+   * - **1**: Step size.
    * 
    * @example
    * 0-9999:1
@@ -241,12 +241,12 @@ export class GetInstanceAuthRangeResponseBodyInstanceAuthRange extends $dara.Mod
 export class GetInstanceAuthRangeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance authorization ranges.
+   * The instance authorization range.
    */
   instanceAuthRange?: GetInstanceAuthRangeResponseBodyInstanceAuthRange;
   /**
    * @remarks
-   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * F8B6F758-BCD4-597A-8A2C-DA5A552C****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterCnnfStatusDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of cluster IDs.
+   * The list of cluster IDs. Note: This parameter is actually required. If it is not provided, the API returns an HTTP 400 error (Code: -101, Message: missing clusterIds).
    */
   clusterIds?: string[];
   static names(): { [key: string]: string } {

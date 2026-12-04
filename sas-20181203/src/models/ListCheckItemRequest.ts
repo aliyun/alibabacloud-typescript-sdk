@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCheckItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned results. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -15,8 +15,9 @@ export class ListCheckItemRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * 
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -24,13 +25,17 @@ export class ListCheckItemRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to display per page during paging in a paged query. Default value: **20**.
+   * The maximum number of entries to return per page in a paged query. Default value: **20**.
    * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

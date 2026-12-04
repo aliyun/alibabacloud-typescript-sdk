@@ -13,7 +13,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
   count?: number;
   /**
    * @remarks
-   * The page number of the current page during paging for a paged query.
+   * The page number of the current page in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
   nextToken?: string;
   /**
    * @remarks
-   * The number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: **10**, which indicates that 10 account Asset fingerprint entries are returned on each page.
+   * The number of account Asset Fingerprints returned on each page in a paged query. Default value: **10**, which indicates that 10 account Asset Fingerprints are returned on each page.
    * 
    * @example
    * 10
@@ -75,7 +75,7 @@ export class DescribePropertyUserDetailResponseBodyPageInfo extends $dara.Model 
 export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the account. A value of **never** indicates that the account never expires.
+   * The expiration time of the account. A value of **never** indicates that the account never expires. The date is in the yyyy-MM-dd HH:mm:ss format. A value of **N/A** indicates that the expiration information is not collected. Other unrecognized special values are returned as they are.
    * 
    * @example
    * never
@@ -83,7 +83,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   accountsExpirationDate?: string;
   /**
    * @remarks
-   * The timestamp of the latest scan for the asset fingerprints. Unit: milliseconds.
+   * The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
    * 
    * @example
    * 1649149566000
@@ -138,8 +138,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the account is an interactive logon account. Valid values:
    * 
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 0
@@ -149,8 +149,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the password has expired. Valid values:
    * 
-   * - **0**: Expired.
-   * - **1**: Not expired.
+   * - **0**: expired
+   * - **1**: not expired
    * 
    * @example
    * 1
@@ -160,8 +160,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the password is locked. Valid values:
    * 
-   * - **0**: Locked.
-   * - **1**: Not locked.
+   * - **0**: locked
+   * - **1**: not locked
    * 
    * @example
    * 1
@@ -171,8 +171,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the account has root permissions. Valid values:
    * 
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 0
@@ -182,8 +182,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the account is a sudo account. Valid values:
    * 
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 0
@@ -193,8 +193,8 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * @remarks
    * Specifies whether the user has expired. Valid values:
    * 
-   * - **0**: Expired.
-   * - **1**: Not expired.
+   * - **0**: expired
+   * - **1**: not expired
    * 
    * @example
    * 1
@@ -234,7 +234,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
   lastLoginTimestamp?: number;
   /**
    * @remarks
-   * The expiration time of the account password. A value of **never** indicates that the password never expires.
+   * The expiration time of the account password. A value of **never** indicates that the password never expires. The date is in the yyyy-MM-dd HH:mm:ss format. A value of **N/A** indicates that the expiration information is not collected. Other unrecognized special values are returned as they are.
    * 
    * @example
    * never
@@ -245,7 +245,7 @@ export class DescribePropertyUserDetailResponseBodyPropertys extends $dara.Model
    * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
-   * **
+   * Deprecated
    */
   status?: string;
   /**
@@ -338,12 +338,12 @@ export class DescribePropertyUserDetailResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyUserDetailResponseBodyPageInfo;
   /**
    * @remarks
-   * The list of details about the queried account asset fingerprints.
+   * The details of the queried account asset fingerprints.
    */
   propertys?: DescribePropertyUserDetailResponseBodyPropertys[];
   /**
    * @remarks
-   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 33A71BE3-2CC2-14CB-B460-33A1DD82953A

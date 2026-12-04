@@ -70,19 +70,20 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   /**
    * @remarks
    * The alert name.
+   * >Notice: The actual data type of this field is String.</notice>
    * 
    * @example
-   * Unusual access
+   * Unusual Access
    */
   interceptionName?: number;
   /**
    * @remarks
-   * The processing type. Valid values:
+   * The action type. Valid values:
    * 
-   * - **0**: monitor
-   * - **1**: block
-   * - **2**: alert
-   * - **3**: allow
+   * - **0**: Monitor
+   * - **1**: Block
+   * - **2**: Alert
+   * - **3**: Allow
    * 
    * @example
    * 0
@@ -130,12 +131,12 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
   realDstPodName?: string;
   /**
    * @remarks
-   * The actual processing type that is matched. Valid values:
+   * The actual action type that is triggered. Valid values:
    * 
-   * - **0**: monitor
-   * - **1**: block
-   * - **2**: alert
-   * - **3**: allow
+   * - **0**: Monitor
+   * - **1**: Block
+   * - **2**: Alert
+   * - **3**: Allow
    * 
    * @example
    * 0
@@ -177,11 +178,11 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
    * @remarks
    * The risk level. Valid values:
    * 
-   * - **-1**: unknown
-   * - **0**: none
-   * - **1**: low
-   * - **2**: medium
-   * - **3**: high
+   * - **-1**: Unknown
+   * - **0**: None
+   * - **1**: Low
+   * - **2**: Medium
+   * - **3**: High
    * 
    * @example
    * 1
@@ -231,10 +232,10 @@ export class ListInterceptionHistoryResponseBodyInterceptionHistoryList extends 
    * @remarks
    * The processing status. Valid values:
    * 
-   * - **0**: unhandled
-   * - **1**: handled
-   * - **2**: manually handled
-   * - **3**: ignored
+   * - **0**: Unhandled
+   * - **1**: Handled
+   * - **2**: Manually handled
+   * - **3**: Ignored
    * 
    * @example
    * 1

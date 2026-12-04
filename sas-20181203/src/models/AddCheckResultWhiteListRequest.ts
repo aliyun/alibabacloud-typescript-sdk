@@ -59,6 +59,10 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
    * Sample remark for whitelisting
    */
   remark?: string;
+  /**
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

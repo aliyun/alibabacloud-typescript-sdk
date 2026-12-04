@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrategyResponseBodyStrategiesConfigTargets extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the policy applies to the asset group. Valid values:
+   * Specifies whether the strategy applies to the asset group. Valid values:
    * 
-   * - **add**: the policy applies to the asset group.
-   * - **del**: the policy does not apply to the asset group.
+   * - **add**: The strategy applies to the asset group.
+   * - **del**: The strategy does not apply to the asset group.
    * 
    * @example
    * add
@@ -16,7 +16,7 @@ export class DescribeStrategyResponseBodyStrategiesConfigTargets extends $dara.M
   flag?: string;
   /**
    * @remarks
-   * The group ID or UUID of the asset to which the policy applies.
+   * The group ID or UUID of the asset to which the strategy applies.
    * 
    * @example
    * 10099713
@@ -24,10 +24,10 @@ export class DescribeStrategyResponseBodyStrategiesConfigTargets extends $dara.M
   target?: string;
   /**
    * @remarks
-   * The method used to add the assets to which the policy applies. Valid values:
+   * The method used to add the assets to which the strategy applies. Valid values:
    * 
-   * - **groupId**: assets are added by group.
-   * - **uuid**: assets are added individually.
+   * - **groupId**: Add by asset group.
+   * - **uuid**: Add by individual asset.
    * 
    * @example
    * groupId
@@ -61,15 +61,15 @@ export class DescribeStrategyResponseBodyStrategiesConfigTargets extends $dara.M
 export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   /**
    * @remarks
-   * The collection of information about the assets to which the policy applies.
+   * The information about the assets to which the strategy applies.
    */
   configTargets?: DescribeStrategyResponseBodyStrategiesConfigTargets[];
   /**
    * @remarks
-   * The type of the policy. Valid values:
+   * The type of the strategy. Valid values:
    * 
-   * - **common**: standard policy
-   * - **custom**: custom policy
+   * - **common**: standard strategy
+   * - **custom**: custom strategy
    * 
    * @example
    * custom
@@ -77,12 +77,12 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   customType?: string;
   /**
    * @remarks
-   * The interval of the baseline check. Valid values:
+   * The cycle of the baseline check. Valid values:
    * 
    * - **1**: every 1 day
    * - **3**: every 3 days
    * - **7**: every 7 days
-   * - **30**: every 30 days
+   * - 30: every 30 days
    * 
    * @example
    * 1
@@ -92,10 +92,10 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
    * @remarks
    * The start time of the baseline check. Valid values:
    * 
-   * - **0**: the baseline check starts between 00:00 and 06:00.
-   * - **6**: the baseline check starts between 06:00 and 12:00.
-   * - **12**: the baseline check starts between 12:00 and 18:00.
-   * - **18**: the baseline check starts between 18:00 and 24:00.
+   * - **0**: 00:00 to 06:00
+   * - **6**: 06:00 to 12:00
+   * - **12**: 12:00 to 18:00
+   * - **18**: 18:00 to 24:00
    * 
    * @example
    * 0
@@ -103,7 +103,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   cycleStartTime?: number;
   /**
    * @remarks
-   * The number of assets to which the policy applies.
+   * The number of assets to which the strategy applies.
    * 
    * @example
    * 50
@@ -111,7 +111,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   ecsCount?: number;
   /**
    * @remarks
-   * The end time of the baseline check policy execution. The value is in the HH:mm:ss format.
+   * The end time of the baseline check strategy execution. The format is HH:mm:ss.
    * 
    * @example
    * 03:00:00
@@ -119,7 +119,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The execution status of the baseline check policy. Valid values:
+   * The execution status of the baseline check strategy. Valid values:
    * 
    * - **1**: not executed
    * - **2**: executing
@@ -132,8 +132,8 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
    * @remarks
    * The trigger method of the baseline scan. Valid values:
    * 
-   * - **Schedule**: triggered by a scheduled task.
-   * - **Manual**: triggered manually.
+   * - **Schedule**: Triggered by a periodic scheduled task.
+   * - **Manual**: Triggered manually.
    * 
    * @example
    * Manual
@@ -141,7 +141,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   executionType?: string;
   /**
    * @remarks
-   * The ID of the policy.
+   * The ID of the strategy.
    * 
    * @example
    * 8164248
@@ -149,7 +149,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the policy.
+   * The name of the strategy.
    * 
    * @example
    * text2
@@ -157,7 +157,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The proportion of baselines with risks detected during the execution of the baseline check policy.
+   * The percentage of baselines with risks detected by the baseline check strategy.
    * 
    * @example
    * 0
@@ -165,7 +165,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   passRate?: number;
   /**
    * @remarks
-   * The progress of the baseline check. This parameter is returned only for baselines where ExecStatus is set to 2.
+   * The check progress of the baselines being checked. This parameter is returned only when ExecStatus is set to 2.
    * 
    * @example
    * 50%
@@ -173,7 +173,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   percent?: string;
   /**
    * @remarks
-   * The number of assets on which the baseline check is complete.
+   * The number of assets for which the baseline check is completed.
    * 
    * @example
    * 20
@@ -181,7 +181,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   processRate?: number;
   /**
    * @remarks
-   * The number of baseline check items included in the policy.
+   * The number of baseline check items included in the strategy.
    * 
    * @example
    * 23
@@ -189,7 +189,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   riskCount?: number;
   /**
    * @remarks
-   * The start time of the baseline check policy execution. The value is in the HH:mm:ss format.
+   * The start time of the baseline check strategy execution. The format is HH:mm:ss.
    * 
    * @example
    * 00:00:00
@@ -197,10 +197,10 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The source type of the policy. Valid values:
+   * The source type of the strategy. Valid values:
    * 
-   * - **1**: a built-in policy, which is the default baseline check policy that Security Center executes.
-   * - **2**: a user-added policy, including standard policies and custom policies created by users.
+   * - **1**: System-provided strategy. This is the default baseline check strategy executed by Security Center.
+   * - **2**: User-added strategy. This includes standard and custom strategies created by users.
    * 
    * @example
    * 2
@@ -208,10 +208,10 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * The last modification time of the baseline check policy. The value is in the YYYY-MM-DD HH:mm:ss format.
+   * The last modification time of the baseline check strategy. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2025-01-07 10:46:43
+   * 1736218003000
    */
   userModifyTime?: number;
   static names(): { [key: string]: string } {
@@ -273,7 +273,7 @@ export class DescribeStrategyResponseBodyStrategies extends $dara.Model {
 export class DescribeStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot and locate issues.
+   * The ID of the request. The ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 75C127E6-76CD-59A7-B6E4-1CBBDC98F2EB
@@ -281,7 +281,7 @@ export class DescribeStrategyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The collection of detailed information about the policies.
+   * The details of the strategies.
    */
   strategies?: DescribeStrategyResponseBodyStrategies[];
   static names(): { [key: string]: string } {

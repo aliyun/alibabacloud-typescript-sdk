@@ -29,7 +29,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList extends 
   startId?: string;
   /**
    * @remarks
-   * The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-12-21 10:24:42
@@ -110,7 +110,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
    * The creation time.
    * 
    * @example
-   * 2022-10-09T11:47Z
+   * Deprecated
    */
   gmtCreate?: number;
   /**
@@ -118,7 +118,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
    * The last modification time.
    * 
    * @example
-   * 2022-10-09T11:47Z
+   * Deprecated
    */
   gmtModified?: number;
   /**
@@ -150,7 +150,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
    * The namespace.
    * 
    * @example
-   * *
+   * testNamespace
    */
   namespace?: string;
   /**
@@ -286,7 +286,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighbo
   count?: number;
   /**
    * @remarks
-   * Indicates whether more pages are available.
+   * Indicates whether a next page exists.
    * 
    * @example
    * False
@@ -294,7 +294,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighbo
   hasMore?: boolean;
   /**
    * @remarks
-   * The type of the neighbor node. The value is fixed to **alert**.
+   * The type of the neighbor node. The value is fixed as **alert**.
    * 
    * @example
    * alert
@@ -336,7 +336,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
   count?: number;
   /**
    * @remarks
-   * The ID of the vertex.
+   * The vertex ID.
    * 
    * @example
    * a1d1fa39e5345dcef3f9712172xxxxxx
@@ -357,7 +357,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
   neighborList?: DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList[];
   /**
    * @remarks
-   * The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-12-21 10:24:42
@@ -476,9 +476,9 @@ export class DescribeTraceInfoDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the API call. Valid values:
-   * - **true**: The API call succeeded.
-   * - **false**: The API call failed.
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

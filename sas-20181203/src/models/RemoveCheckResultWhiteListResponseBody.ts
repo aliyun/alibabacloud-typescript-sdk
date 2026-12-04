@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveCheckResultWhiteListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code of the request. A value of 200 indicates success.
+   * The status code of the request. A value of 200 indicates success.
    * 
    * @example
    * 200

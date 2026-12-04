@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of core authorizations allocated to the member.
+   * The number of authorized cores allocated to the member.
    * 
    * @example
    * 6
@@ -13,7 +13,7 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
   coreCount?: number;
   /**
    * @remarks
-   * The number of instance authorizations allocated to the member.
+   * The number of authorized instances allocated to the member.
    * 
    * @example
    * 3
@@ -27,8 +27,8 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
    * - **5**: Premium Edition.
    * - **6**: Anti-virus Edition.    
    * - **7**: Ultimate Edition.   
-   * - **8**: multi-edition.   
-   * - **10**: value-added services only.
+   * - **8**: Multiple editions.   
+   * - **10**: Value-added services only.
    * 
    * @example
    * 5
@@ -70,7 +70,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   aliUid?: number;
   /**
    * @remarks
-   * The anti-ransomware capacity allocated to the member, in GB.
+   * The anti-ransomware capacity allocated to the member. Unit: GB.
    * 
    * @example
    * 10
@@ -79,8 +79,8 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The billing method. Valid values:
-   * * **PREPAID**: subscription.
-   * * **POSTPAID** (default): pay-as-you-go.
+   * - **PREPAID**: subscription
+   * - **POSTPAID** (default): pay-as-you-go
    * 
    * @example
    * PREPAID
@@ -88,7 +88,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   chargeType?: string;
   /**
    * @remarks
-   * The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans per month.
+   * The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
    * 
    * @example
    * 0
@@ -96,7 +96,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   cspmCapacity?: number;
   /**
    * @remarks
-   * The number of platform configuration check instance authorizations allocated to the member accounts.
+   * The number of cloud platform configuration check instance authorizations allocated to the member accounts.
    * 
    * @example
    * 0
@@ -129,9 +129,9 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The operation type. Valid values:  
-   * - **ADD**: adds an authorization. 
-   * - **CHANGE**: modifies an authorization.
-   * - **DEL**: deletes an authorization.
+   * - **ADD**: add 
+   * - **CHANGE**: change
+   * - **DEL**: delete
    * 
    * @example
    * CHANGE
@@ -139,7 +139,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   optType?: string;
   /**
    * @remarks
-   * The number of application protection authorizations allocated to the member. Unit: instances per month.
+   * The number of application protection quotas allocated to the member. Unit: quotas/month.
    * 
    * @example
    * 0
@@ -155,7 +155,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   sdkCapacity?: number;
   /**
    * @remarks
-   * The log storage capacity allocated to the member, in GB.
+   * The log storage capacity allocated to the member. Unit: GB.
    * 
    * @example
    * 10
@@ -164,8 +164,8 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The instance status of the member accounts. Valid values:
-   * - **1**: active.
-   * - **2**: expired.
+   * - **1**: valid.
+   * - **2**: invalid.
    * 
    * @example
    * 1
@@ -181,7 +181,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   threatAnalysisCapacity?: number;
   /**
    * @remarks
-   * The log ingestion traffic for threat detection and response allocated to the member. Unit: GB/day.
+   * The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
    * 
    * @example
    * 0
@@ -189,10 +189,10 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   threatAnalysisFlow?: number;
   /**
    * @remarks
-   * The Security Center edition to bind. Valid values:  
+   * The Security Center edition to be bound. Valid values:  
    * - **1**: Free Edition. 
    * - **3**: Enterprise Edition.
-   * - **5**: Advanced Edition.
+   * - **5**: Premium Edition.
    * - **6**: Anti-virus Edition.    
    * - **7**: Ultimate Edition.
    * 

@@ -13,7 +13,7 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The domain name of the repository.
+   * The domain name of the registry.
    * 
    * @example
    * example.com
@@ -57,7 +57,7 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   protocolType?: number;
   /**
    * @remarks
-   * The region ID of the repository.
+   * The region ID of the registry.
    * 
    * @example
    * cn-hangzhou
@@ -65,7 +65,7 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IP address of the repository.
+   * The IP address of the registry.
    * 
    * @example
    * `114.55.**.**`
@@ -73,7 +73,7 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   registryHostIp?: string;
   /**
    * @remarks
-   * The type of the image repository. Valid values:
+   * The type of the image registry. Valid values:
    * 
    * - **harbor**: Harbor environment.
    * - **quay**: Quay environment.
@@ -84,7 +84,7 @@ export class AddPrivateRegistryResponseBodyData extends $dara.Model {
   registryType?: string;
   /**
    * @remarks
-   * The version of the image repository. Default value: **-**. Valid values:
+   * The version of the image registry. Default value: **-**. Valid values:
    * 
    * - **\-**: Default.
    * - **V1**: Version 1.0.

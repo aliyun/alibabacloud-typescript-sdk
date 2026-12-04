@@ -85,17 +85,17 @@ export class ModifyCheckRuleRequestDeleteInstanceList extends $dara.Model {
 export class ModifyCheckRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.
+   * The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.
    */
   addInstanceList?: ModifyCheckRuleRequestAddInstanceList[];
   /**
    * @remarks
-   * The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.
+   * The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.
    */
   deleteInstanceList?: ModifyCheckRuleRequestDeleteInstanceList[];
   /**
    * @remarks
-   * The whitelist effective end time.
+   * The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
    * 
    * @example
    * 1774915200000
@@ -103,7 +103,7 @@ export class ModifyCheckRuleRequest extends $dara.Model {
   effectEndTime?: number;
   /**
    * @remarks
-   * The whitelist effective start time.
+   * The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
    * 
    * @example
    * 1767225600000
@@ -125,11 +125,19 @@ export class ModifyCheckRuleRequest extends $dara.Model {
    * testRemark
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule ID.
-   * > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to retrieve this parameter.
+   * > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -140,7 +148,7 @@ export class ModifyCheckRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule type. Default value: **WHITE**. Valid values:
-   * - **WHITE**: Whitelist.
+   * - **WHITE**: Adds to the whitelist.
    * 
    * @example
    * WHITE
@@ -148,9 +156,9 @@ export class ModifyCheckRuleRequest extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * The effective scope of the rule. Valid values:
-   * - **INSTNACE**: Instance.
-   * - **ITEM**: Check item.
+   * The effective scope of the modified rule:
+   * - **INSTNACE**: instance.
+   * - **ITEM**: check item.
    * 
    * @example
    * INSTANCE

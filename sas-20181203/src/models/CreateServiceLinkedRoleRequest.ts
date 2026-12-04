@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateServiceLinkedRoleRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -13,9 +13,18 @@ export class CreateServiceLinkedRoleRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
+   * Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
    */
   dryRun?: boolean;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
@@ -31,6 +40,7 @@ export class CreateServiceLinkedRoleRequest extends $dara.Model {
     return {
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       serviceLinkedRole: 'ServiceLinkedRole',
     };
   }
@@ -39,6 +49,7 @@ export class CreateServiceLinkedRoleRequest extends $dara.Model {
     return {
       clientToken: 'string',
       dryRun: 'boolean',
+      resourceDirectoryAccountId: 'number',
       serviceLinkedRole: 'string',
     };
   }

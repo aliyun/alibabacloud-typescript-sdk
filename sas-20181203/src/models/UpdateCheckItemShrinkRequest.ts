@@ -11,7 +11,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the custom check item to be updated.
-   * > You can call the [ListCheckItems](~~ListCheckItems~~) operation to retrieve this parameter.
+   * > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -21,7 +21,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The definition rule of the custom check item.
+   * The definition rules of the custom check item.
    * 
    * @example
    * {"AssociatedData":{"ToDataList":[{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","FromPropertyPath":"InstanceId"}]},"MatchProperty":{"Operator":"AND","MatchProperties":[{"DataName":"ACS_ECS_Disk","PropertyPath":"InstanceId","MatchOperator":"EQ","MatchPropertyValue":"testId"},{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","MatchOperator":"EQ","MatchPropertyValue":"testInstanceId"}]}}
@@ -43,7 +43,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The asset subtype of the cloud service.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
    * 
    * @example
    * DISK
@@ -52,7 +52,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The asset type of the cloud service.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve this parameter.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain this parameter.
    * 
    * @example
    * ECS
@@ -60,13 +60,17 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The remark.
+   * The remarks.
    * 
    * @example
    * remark.
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the resource directory member account (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -74,9 +78,9 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The risk level of the check item. Valid values:
-   * - **HIGH**: High-risk.
-   * - **MEDIUM**: Medium-risk.
-   * - **LOW**: Low-risk.
+   * - **HIGH**: High.
+   * - **MEDIUM**: Medium.
+   * - **LOW**: Low.
    * 
    * @example
    * high
@@ -98,8 +102,8 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
    * - **EDIT**: Editing.
    * - **RELEASE**: Published.
    * 
-   * > - Changing the status from **RELEASE** to **EDIT** clears all history records.
-   * > - Only check items in the **RELEASE** status can be used for checks.
+   * > - Changing the status from **Published** to **Editing** purges all historical records.
+   * > - Only check items in the **Published** state can be used for checks.
    * 
    * @example
    * RELEASE
@@ -108,7 +112,7 @@ export class UpdateCheckItemShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor.
-   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to retrieve the available vendors.
+   * > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to query the available vendors.
    * 
    * @example
    * ALIYUN

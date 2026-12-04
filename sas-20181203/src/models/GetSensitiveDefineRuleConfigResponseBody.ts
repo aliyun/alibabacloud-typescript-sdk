@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList extends $dara.Model {
   /**
    * @remarks
-   * The rule keyword.
+   * The keyword of the rule.
    * 
    * @example
    * huaweicloud_ak
@@ -13,7 +13,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList extend
   ruleKey?: string;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * @example
    * huaweicloud_ak
@@ -21,7 +21,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList extend
   ruleName?: string;
   /**
    * @remarks
-   * Indicates whether the rule is selected. Valid values:
+   * Specifies whether the rule is selected. Valid values:
    * - **true**: Selected.
    * - **false**: Not selected.
    * 
@@ -57,7 +57,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList extend
 export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree extends $dara.Model {
   /**
    * @remarks
-   * The classification keyword of the check item.
+   * The keyword of the check item category.
    * 
    * @example
    * password
@@ -65,7 +65,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree extends $dara.
   classKey?: string;
   /**
    * @remarks
-   * The classification name of the check item.
+   * The name of the check item category.
    * 
    * @example
    * password
@@ -107,7 +107,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree extends $dara.
 export class GetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:
+   * Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
    * 
    * - **0**: Disabled.
    * 
@@ -119,7 +119,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
   enableNewRule?: number;
   /**
    * @remarks
-   * The custom configuration ID.
+   * The ID of the custom configuration.
    * 
    * @example
    * 44616
@@ -181,7 +181,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
 export class GetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the API request.
+   * The status code returned for the request.
    * 
    * @example
    * 200
@@ -189,7 +189,7 @@ export class GetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data details.
+   * The details of the returned data.
    */
   data?: GetSensitiveDefineRuleConfigResponseBodyData;
   /**
@@ -202,7 +202,7 @@ export class GetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7E0618A9-D5EF-4220-9471-C42B5E92****

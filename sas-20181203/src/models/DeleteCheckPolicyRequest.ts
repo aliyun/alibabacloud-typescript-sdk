@@ -13,9 +13,9 @@ export class DeleteCheckPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The policy type of the custom check item rule. Valid values:
-   * - **STANDARD**: standard
-   * - **REQUIREMENT**: requirement
-   * - **SECTION**: section
+   * - **STANDARD**: standard policy
+   * - **REQUIREMENT**: requirement policy
+   * - **SECTION**: section policy
    * 
    * This parameter is required.
    * 
@@ -23,6 +23,14 @@ export class DeleteCheckPolicyRequest extends $dara.Model {
    * STANDARD
    */
   policyType?: string;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

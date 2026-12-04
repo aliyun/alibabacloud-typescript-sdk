@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAppVulScanCycleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The application vulnerability scanning epoch.
+   * The application vulnerability scanning epoch. Valid values:
    * 
    * - 1week
    * - 2weeks

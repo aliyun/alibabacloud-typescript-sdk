@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateBucketScanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The bucket name.
-   * > Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.
+   * The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
    * 
    * @example
    * iboxpublic****
@@ -16,7 +15,7 @@ export class OperateBucketScanTaskRequest extends $dara.Model {
    * @remarks
    * The operation to perform on the bucket. Valid values:
    * 
-   * - **1**: Cancel the scan task.
+   * - **1**: Cancel the scan.
    * 
    * @example
    * 1

@@ -5,23 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRiskCheckResultResponseBodyListRiskItemResources extends $dara.Model {
   /**
    * @remarks
-   * The details about the check results.
+   * The details of the check result.
    * 
    * @example
-   * {   "type": "link",   "value": "未开启多因素认证，存在风险\n",   "url": "https://***.aliyun.com/#/secure\n" }
+   * {   "type": "link",   "value": "Multi-factor authentication is not enabled. Risks exist.\n",   "url": "https://***.aliyun.com/#/secure\n" }
    */
   contentResource?: { [key: string]: any };
   /**
    * @remarks
-   * The title in the details. Valid values:
+   * The title of the detail. Valid values:
    * 
-   * - **bestPractice**: description
-   * 
-   * - **influence**: risk
-   * 
-   * - **suggestion**: solution
-   * 
-   * - **helpResource**: reference
+   * - **bestPractice**: Check description
+   * - **influence**: Threat impact
+   * - **suggestion**: Solution
+   * - **helpResource**: Help resource
    * 
    * @example
    * bestPractice
@@ -64,7 +61,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   affectedCount?: number;
   /**
    * @remarks
-   * The timestamp when the last check was performed. Unit: milliseconds.
+   * The timestamp of the latest check, in milliseconds.
    * 
    * @example
    * 1639429164000
@@ -72,7 +69,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   checkTime?: number;
   /**
    * @remarks
-   * The ID of the check item. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+   * The ID of the check item. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.
    * 
    * @example
    * 1
@@ -80,7 +77,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   itemId?: number;
   /**
    * @remarks
-   * The time when the next check will be performed.
+   * The estimated remaining execution time, in seconds. The value is 0 if the task is not in the running or waiting state.
    * 
    * @example
    * 0
@@ -88,11 +85,10 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   remainingTime?: number;
   /**
    * @remarks
-   * Indicates whether the risks that are detected based on the check item can be fixed. Valid values:
+   * Specifies whether the check item supports the fix feature. Valid values:
    * 
-   * - **enabled**: yes
-   * 
-   * - **disabled**: no
+   * - **enabled**: Supported
+   * - **disabled**: Not supported
    * 
    * @example
    * disabled
@@ -100,7 +96,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   repairStatus?: string;
   /**
    * @remarks
-   * The type of the affected assets.
+   * The affected asset type.
    * 
    * @example
    * ECS
@@ -108,18 +104,15 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   riskAssertType?: string;
   /**
    * @remarks
-   * An array that consists of the details about the check item.
+   * The details of the check item.
    */
   riskItemResources?: DescribeRiskCheckResultResponseBodyListRiskItemResources[];
   /**
    * @remarks
    * The risk level of the check item. Valid values:
-   * 
-   * - **high**
-   * 
-   * - **medium**
-   * 
-   * - **low**
+   * - **high**: High
+   * - **medium**: Medium
+   * - **low**: Low
    * 
    * @example
    * high
@@ -127,7 +120,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The sequence number in the check results. The check items are sorted based on the sequence number.
+   * The sort order of the check result. This parameter only determines the display order of the check items.
    * 
    * @example
    * 1
@@ -135,11 +128,10 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   sort?: number;
   /**
    * @remarks
-   * Indicates whether the check item is supported by the edition of Security Center that you purchase. Valid values:
+   * The enabling status of the check item. Valid values:
    * 
-   * - **enabled**: yes
-   * 
-   * - **disable**: no
+   * - **enabled**: The edition of the service that you use supports the check item.
+   * - **disable**: The edition of the service that you use does not support the check item.
    * 
    * @example
    * enabled
@@ -147,19 +139,14 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   startStatus?: string;
   /**
    * @remarks
-   * The status of the check results. Valid values:
+   * The check status of the check item. Valid values:
    * 
-   * - **pass**
-   * 
-   * - **failed**
-   * 
-   * - **running**
-   * 
-   * - **waiting**
-   * 
-   * - **ignored**
-   * 
-   * - **falsePositive**
+   * - **pass**: Passed  
+   * - **failed**: Failed 
+   * - **running**: Running  
+   * - **waiting**: Waiting 
+   * - **ignored**: Ignored  
+   * - **falsePositive**: Marked as false positive
    * 
    * @example
    * pass
@@ -184,17 +171,20 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
   /**
    * @remarks
    * The type of the check item. Valid values:
-   * 
+   * <props="china">
    * - Identity authentication and permissions
-   * 
    * - Network access control
-   * 
    * - Log audit
-   * 
    * - Data security
-   * 
    * - Monitoring and alerting
+   * - Basic security protection
    * 
+   * <props="intl">
+   * - Identity and permissions
+   * - Network access control
+   * - Log audit
+   * - Data security
+   * - Monitoring and alerting
    * - Basic security protection
    * 
    * @example
@@ -254,7 +244,7 @@ export class DescribeRiskCheckResultResponseBodyList extends $dara.Model {
 export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of data entries displayed on the current page during a paged query.
    * 
    * @example
    * 10
@@ -262,7 +252,7 @@ export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page during a paged query.
    * 
    * @example
    * 1
@@ -270,12 +260,12 @@ export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The check items.
+   * The list of check items.
    */
   list?: DescribeRiskCheckResultResponseBodyList[];
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of returned pages.
    * 
    * @example
    * 20
@@ -283,7 +273,7 @@ export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   pageCount?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: **20**.
+   * The number of check results displayed per page during a paged query. Default value: **20**, which indicates that 20 check results are displayed per page.
    * 
    * @example
    * 20
@@ -291,7 +281,7 @@ export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * AD271C07-4ACE-413D-AA9B-F14FD3B7717F
@@ -299,7 +289,7 @@ export class DescribeRiskCheckResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned check results.
    * 
    * @example
    * 12

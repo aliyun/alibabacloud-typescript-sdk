@@ -13,7 +13,7 @@ export class DescribeUniBackupStatisticsResponseBodyRegionCountList extends $dar
   automaticCount?: string;
   /**
    * @remarks
-   * The region ID of the database instance.
+   * The ID of the region where the database instance resides.
    * 
    * @example
    * cn-shanghai

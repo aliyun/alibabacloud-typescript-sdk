@@ -6,11 +6,11 @@ export class GetCanTrySasResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * Indicates whether you are eligible for a trial. Valid values:
-   * - **true**: Eligible.
-   * - **false**: Not eligible.
+   * - **1**: Eligible.
+   * - **0**: Not eligible.
    * 
    * @example
-   * true
+   * 0
    */
   canTry?: number;
   /**
@@ -26,7 +26,7 @@ export class GetCanTrySasResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The trial type. Valid values:
-   * - **0**: Not allowed.
+   * - **0**: Trial not allowed.
    * - **1**: First trial.
    * - **2**: Second trial.
    * 

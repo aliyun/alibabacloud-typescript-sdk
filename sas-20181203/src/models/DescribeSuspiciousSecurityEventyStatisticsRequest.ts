@@ -3,6 +3,14 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeSuspiciousSecurityEventyStatisticsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

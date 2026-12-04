@@ -22,9 +22,9 @@ export class DeleteCheckPolicyResponseBodyPolicys extends $dara.Model {
   /**
    * @remarks
    * The policy type of the custom check item rule. Valid values:
-   * - **STANDARD**: standard
-   * - **REQUIREMENT**: requirement
-   * - **SECTION**: section
+   * - **STANDARD**: standard policy
+   * - **REQUIREMENT**: requirement policy
+   * - **SECTION**: section policy
    * 
    * @example
    * STANDARD

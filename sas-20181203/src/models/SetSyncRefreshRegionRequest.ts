@@ -6,7 +6,7 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
   /**
    * @remarks
    * The access type of the multi-cloud site. Valid values:
-   * - **0**: No default site is configured. You can select this site.
+   * - **0**: No default site is set. You can select this option.
    * - **1**: The current site is already the default site.
    * 
    * @example
@@ -19,6 +19,10 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
    */
   regionIds?: string[];
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -26,6 +30,7 @@ export class SetSyncRefreshRegionRequest extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
+   * 
    * - **Tencent**: Tencent Cloud
    * - **HUAWEICLOUD**: Huawei Cloud
    * - **Azure**: Azure

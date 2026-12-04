@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]**.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated
@@ -18,9 +18,17 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   checkIds?: number[];
   /**
    * @remarks
-   * The set of cloud service instance IDs to be verified.
+   * The instance ID set of the cloud service instances to be authenticated.
    */
   instanceIds?: string[];
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -33,7 +41,7 @@ export class RemoveCheckResultWhiteListRequest extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * **[Deprecated]**.
+   * **[Deprecated]**
    * 
    * @example
    * Deprecated

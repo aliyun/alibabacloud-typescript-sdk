@@ -15,7 +15,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   alarmUniqueInfo?: string;
   /**
    * @remarks
-   * The list of asset types.
+   * The collection of asset types.
    */
   assetsTypeList?: string[];
   /**
@@ -57,7 +57,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   containerFieldValue?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**.
+   * The page number of the returned page. Default value: **1**.
    * 
    * @example
    * 1
@@ -91,7 +91,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   eventNames?: string;
   /**
    * @remarks
-   * The identifier of the data source to which the alert event belongs. Set the value to sas.
+   * The data source identifier of the alert event. Set the value to sas.
    * 
    * @example
    * sas
@@ -154,7 +154,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of alert event handling result codes.
+   * The collection of alert event handling result codes.
    */
   operateErrorCodeList?: string[];
   /**
@@ -175,7 +175,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   operateTimeStart?: string;
   /**
    * @remarks
-   * The settings for the paged query, specifying the number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page. Maximum value: 100.
+   * The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned per page. Maximum value: 100.
    * 
    * @example
    * 20
@@ -183,7 +183,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The Alarm Metric of the alert events to query. Valid values:
+   * The alert types of the alert events to query. Valid values:
    * 
    * - **Abnormal process behavior**
    * - **Web shell**
@@ -191,7 +191,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
    * - **Abnormal events**
    * - **Sensitive file tampering**
    * - **Malicious process (cloud scan)**
-   * - **Suspicious network connection**
+   * - **Suspicious network connectivity**
    * - **Abnormal accounts**
    * - **Application intrusion events**
    * - **Cloud service threat detection**
@@ -206,7 +206,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
    * - **Web shell (local scan)**
    * - **Vulnerability exploits**
    * - **Malicious process (local scan)**
-   * - **Trusted exceptions**
+   * - **Trusted anomalies**
    * - **Others**
    * 
    * @example
@@ -225,8 +225,8 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the resource folder member accounts belong.
-   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the primary Alibaba Cloud account of the member account in the resource directory.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 16670360956*****
@@ -287,7 +287,7 @@ export class DescribeSuspEventsRequest extends $dara.Model {
    * - **2**: Ignored.
    * - **4**: Confirmed.
    * - **8**: Marked as false positive.
-   * - **16**: Processing.
+   * - **16**: Handling.
    * - **32**: Handled.
    * - **64**: Expired.
    * - **128**: Deleted.
@@ -301,8 +301,8 @@ export class DescribeSuspEventsRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the alert is in strict mode. Valid values:
-   * - N: No.
-   * - Y: Yes.
+   * - **N**: No.
+   * - **Y**: Yes.
    * 
    * @example
    * Y

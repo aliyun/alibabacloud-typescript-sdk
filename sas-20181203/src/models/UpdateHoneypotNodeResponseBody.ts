@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateHoneypotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class UpdateHoneypotNodeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned for the request.
+   * The message returned in the response.
    * 
    * @example
    * successful
@@ -37,10 +37,10 @@ export class UpdateHoneypotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The API call was successful.
-   * - **false**: The API call failed.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

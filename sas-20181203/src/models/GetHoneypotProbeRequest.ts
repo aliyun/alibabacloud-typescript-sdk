@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotProbeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the language for the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -16,7 +16,7 @@ export class GetHoneypotProbeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The probe ID.
+   * The ID of the probe.
    * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
    * 
    * This parameter is required.

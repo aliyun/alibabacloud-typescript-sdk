@@ -164,7 +164,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   checkType?: string;
   /**
    * @remarks
-   * The time of the first check.
+   * The timestamp of the first check, in milliseconds.
    * 
    * @example
    * 1794153600000
@@ -174,21 +174,21 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The asset subtype of the cloud service. Valid values:
    * 
-   * - When **InstanceType** is set to **ECS**, valid values are:
+   * - If **InstanceType** is set to **ECS**, valid values are:
    *     - **INSTANCE**
    *     - **DISK**
    *     - **SECURITY_GROUP**
-   * - When **InstanceType** is set to **ACR**, valid values are:
+   * - If **InstanceType** is set to **ACR**, valid values are:
    *     - **REPOSITORY_ENTERPRISE**
    *     - **REPOSITORY_PERSON**
-   * - When **InstanceType** is set to **RAM**, valid values are:
+   * - If **InstanceType** is set to **RAM**, valid values are:
    *     - **ALIAS**
    *     - **USER**
    *     - **POLICY**
    *     - **GROUP**
-   * - When **InstanceType** is set to **WAF**, valid values are:
+   * - If **InstanceType** is set to **WAF**, valid values are:
    *     - **DOMAIN**
-   * - When **InstanceType** is set to other values, valid values are:
+   * - If **InstanceType** is set to other values, valid values are:
    *     - **INSTANCE**
    * 
    * @example
@@ -199,28 +199,28 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
    * @remarks
    * The asset types of the cloud services. Valid values:
    * 
-   * - **ECS**: cloud server.
+   * - **ECS**: Elastic Compute Service (ECS) server.
    * - **SLB**: load balancing.
    * - **RDS**: RDS database.
    * - **MONGODB**: MongoDB database.
    * - **KVSTORE**: Redis database.
-   * - **ACR**: ACR.
-   * - **CSK**: CSK.
-   * - **VPC**: VPC.
+   * - **ACR**: Container Registry.
+   * - **CSK**: Container Service for Kubernetes.
+   * - **VPC**: Virtual Private Cloud (VPC).
    * - **ACTIONTRAIL**: ActionTrail.
-   * - **CDN**: CDN.
-   * - **CAS**: Certificate Management Service [formerly SSL Certificates Service].
+   * - **CDN**: Content Delivery Network (CDN).
+   * - **CAS**: Certificate Management Service.
    * - **RDC**: Apsara Devops.
-   * - **RAM**: RAM.
-   * - **DDOS**: distributed deny service.
-   * - **WAF**: WAF.
-   * - **OSS**: access control.
+   * - **RAM**: Resource Access Management (RAM).
+   * - **DDOS**: distributed deny of service.
+   * - **WAF**: Web Application Firewall (WAF).
+   * - **OSS**: Object Storage Service (OSS).
    * - **POLARDB**: PolarDB.
    * - **POSTGRESQL**: PostgreSQL.
-   * - **MSE**: MSE.
-   * - **NAS**: NAS.
-   * - **SDDP**: SDDP.
-   * - **EIP**: EIP.
+   * - **MSE**: Microservices Engine (MSE).
+   * - **NAS**: File Storage NAS.
+   * - **SDDP**: Data Security Center.
+   * - **EIP**: Elastic IP Address (EIP).
    * 
    * @example
    * ECS
@@ -228,7 +228,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The timestamp of the last check. Unit: milliseconds.
+   * The timestamp of the latest check, in milliseconds.
    * 
    * @example
    * 1657793398000
@@ -236,7 +236,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   lastCheckTime?: number;
   /**
    * @remarks
-   * Specifies whether remediation is supported. Valid values:
+   * Specifies whether repair is supported. Valid values:
    * - **SUPPORT_REPAIR**: Supported.
    * - **NOT_SUPPORT_REPAIR**: Not supported.
    * 
@@ -297,7 +297,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
   trialPermission?: boolean;
   /**
    * @remarks
-   * Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:
+   * Specifies whether the check item requires enabling ActionTrail data delivery for more than 30 days to build a behavior baseline. Valid values:
    * - **1**: Required.
    * - **0**: Not required.
    * 
@@ -388,7 +388,7 @@ export class ListCheckResultResponseBodyChecks extends $dara.Model {
 export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page during paging for a paged query.
+   * The number of entries returned on the current page for a paging query.
    * 
    * @example
    * 2
@@ -396,7 +396,7 @@ export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page returned during paging for a paged query.
+   * The page number of the current page for a paging query.
    * 
    * @example
    * 1
@@ -404,7 +404,7 @@ export class ListCheckResultResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page during paging for a paged query.
+   * The maximum number of entries per page for a paging query.
    * 
    * @example
    * 20
@@ -453,7 +453,7 @@ export class ListCheckResultResponseBody extends $dara.Model {
   checks?: ListCheckResultResponseBodyChecks[];
   /**
    * @remarks
-   * The paging information for a paged query.
+   * The page information for a paging query.
    */
   pageInfo?: ListCheckResultResponseBodyPageInfo;
   /**

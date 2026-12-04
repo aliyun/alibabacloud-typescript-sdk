@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether security alerts exist on the asset. Valid values:
+   * Indicates whether the asset has security alerts. Valid values:
    * - **YES**: Security alerts exist.
    * - **NO**: No security alerts exist.
    * 
@@ -16,16 +16,16 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   /**
    * @remarks
    * The application ID.
-   * > This field is returned only when **Vendor** is set to 9.
+   * > This data is available only when **Vendor** is set to 9.
    * 
    * @example
-   * test
+   * 123456
    */
   appId?: string;
   /**
    * @remarks
    * The application name.
-   * > This field is returned only when **Vendor** is set to 9.
+   * > This data is available only when **Vendor** is set to 9.
    * 
    * @example
    * testAppName
@@ -35,14 +35,14 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * The type of the asset. Valid values:
    * 
-   * - **0**: Cloud server.
-   * - **1**: Load balancing.
-   * - **2**: NAT gateway.
-   * - **3**: RDS database.
-   * - **4**: MongoDB database.
-   * - **5**: Redis database.
-   * - **6**: Container image.
-   * - **7**: Container.
+   * - **0**: Cloud server
+   * - **1**: Load balancing
+   * - **2**: NAT gateway
+   * - **3**: RDS database
+   * - **4**: MongoDB database
+   * - **5**: Redis database
+   * - **6**: Container image
+   * - **7**: Container
    * 
    * @example
    * 0
@@ -66,11 +66,11 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   authModifyTime?: number;
   /**
    * @remarks
-   * The authorization version of the asset. Valid values:
+   * The authorization edition of the asset. Valid values:
    * <props="china">
    * - **1**: Free Edition
    * - **6**: Anti-virus Edition
-   * - **5**: Advanced
+   * - **5**: Advanced Edition
    * - **3**: Enterprise Edition
    * - **7**: Ultimate Edition
    * 
@@ -88,11 +88,11 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   authVersion?: number;
   /**
    * @remarks
-   * The specific name of the authorization version of the asset. Valid values:
+   * The specific name of the authorization edition of the asset. Valid values:
    * 
    * - Free Edition
    * - Anti-virus Edition
-   * - Advanced
+   * - Advanced Edition
    * - Enterprise Edition
    * - Ultimate Edition
    * 
@@ -104,8 +104,8 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * Indicates whether the asset is bound to an authorization. Valid values:
    * 
-   * - **true**: Bound.
-   * - **false**: Unbound.
+   * - **true**: The asset is bound to an authorization.
+   * - **false**: The asset is not bound to an authorization.
    * 
    * @example
    * true
@@ -113,7 +113,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   bind?: boolean;
   /**
    * @remarks
-   * Indicates whether the tamper-proofing authorization is bound. Valid values:
+   * Indicates whether the asset is bound to a web tamper-proofing authorization. Valid values:
    * 
    * - **block**: Yes.
    * - **none**: No.
@@ -126,9 +126,9 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * The online status of the client on the instance. Valid values:
    * 
-   * - **online**: Online, which indicates that the Security Center agent on the asset is enabled.
-   * - **offline**: Offline, which indicates that the Security Center agent on the asset is disabled.
-   * - **pause**: Paused, which indicates that the Security Center agent on the asset is paused.
+   * - **online**: Online, which indicates that the agent on the asset is enabled.
+   * - **offline**: Offline, which indicates that the agent on the asset is disabled.
+   * - **pause**: Paused, which indicates that the agent on the asset is paused.
    * 
    * @example
    * online
@@ -138,11 +138,11 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * The sub-status of the client on the instance. Valid values:
    * 
-   * - **online**: Online, which indicates that the Security Center agent on the asset is enabled.
-   * - **offline**: Offline, which indicates that the Security Center agent on the asset is disabled.
-   * - **pause**: Paused, which indicates that the Security Center agent on the asset is paused.
-   * - **uninstalled**: Uninstalled, which indicates that the Security Center agent on the asset is not installed.
-   * - **stopped**: Stopped, which indicates that the server is shut down and the Security Center agent is stopped.
+   * - **online**: Online, which indicates that the agent on the asset is enabled.
+   * - **offline**: Offline, which indicates that the agent on the asset is disabled.
+   * - **pause**: Paused, which indicates that the agent on the asset is paused.
+   * - **uninstalled**: Uninstalled, which indicates that the agent on the asset is not installed.
+   * - **stopped**: Stopped, which indicates that the server where the asset resides is shut down.
    * 
    * @example
    * online
@@ -190,14 +190,17 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   createdTime?: number;
   /**
    * @remarks
-   * The identifier of the EDR authorization version currently used by the asset.
+   * The identifier of the EDR authorization edition currently used by the asset.
+   * 
+   * @example
+   * 1
    */
   edrAuthVersion?: string;
   /**
    * @remarks
    * The exposure status of the asset. Valid values:
    * 
-   * - **0**: Unexposed.
+   * - **0**: Not exposed.
    * - **1**: Exposed.
    * 
    * @example
@@ -239,6 +242,9 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   /**
    * @remarks
    * The type of free quota used by the asset.
+   * 
+   * @example
+   * freeEnterprise
    */
   freeType?: string;
   /**
@@ -395,10 +401,10 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   os?: string;
   /**
    * @remarks
-   * The kernel version of the instance.
+   * The operating system name of the instance.
    * 
    * @example
-   * -
+   * CentOS 7.2 64-bit
    */
   osName?: string;
   /**
@@ -411,7 +417,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   podCount?: number;
   /**
    * @remarks
-   * The billing method of the protection version attached to the asset. Valid values:
+   * The billing method of the protection edition bound to the current asset. Valid values:
    * - **0**: Subscription.
    * - **1**: Pay-as-you-go.
    * 
@@ -449,21 +455,21 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * 
    * - **account**: The number of accounts with unusual logons and successful brute-force attacks.
    * - **appNum**: The number of scanner vulnerabilities.
-   * - **asapVulCount**: The total number of high-severity vulnerabilities.
+   * - **asapVulCount**: The total number of high-priority vulnerabilities.
    * - **baselineHigh**: The number of high-risk baseline risks.
    * - **baselineLow**: The number of low-risk baseline risks.
    * - **baselineMedium**: The number of medium-risk baseline risks.
    * - **baselineNum**: The total number of cloud service configuration risks.
    * - **cmsNum**: The number of Web-CMS vulnerabilities.
-   * - **containerAsap**: The number of high-severity container vulnerabilities.
-   * - **containerLater**: The number of medium-severity container vulnerabilities.
-   * - **containerNntf**: The number of low-severity container vulnerabilities.
-   * - **containerRemind**: The number of reminder alerting for containers.
-   * - **containerSerious**: The number of urgent alerting for containers.
-   * - **containerSuspicious**: The number of suspicious alerting for containers.
+   * - **containerAsap**: The number of high-priority container vulnerabilities.
+   * - **containerLater**: The number of medium-priority container vulnerabilities.
+   * - **containerNntf**: The number of low-priority container vulnerabilities.
+   * - **containerRemind**: The number of reminder alertings for containers.
+   * - **containerSerious**: The number of urgent alertings for containers.
+   * - **containerSuspicious**: The number of suspicious alertings for containers.
    * - **cveNum**: The number of Linux software vulnerabilities.
    * - **emgNum**: The number of emergency vulnerabilities.
-   * - **health**: The number of unhandled baseline alerting.
+   * - **health**: The number of unhandled baseline alertings.
    * - **imageBaselineHigh**: The number of high-risk image baseline risks.
    * - **imageBaselineLow**: The number of low-risk image baseline risks.
    * - **imageBaselineMedium**: The number of medium-risk image baseline risks.
@@ -471,17 +477,17 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * - **imageMaliciousFileRemind**: The number of reminder malicious files in images.
    * - **imageMaliciousFileSerious**: The number of urgent malicious files in images.
    * - **imageMaliciousFileSuspicious**: The number of suspicious malicious files in images.
-   * - **imageVulAsap**: The number of high-severity image vulnerabilities.
-   * - **imageVulLater**: The number of medium-severity image vulnerabilities.
-   * - **imageVulNntf**: The number of low-severity image vulnerabilities.
-   * - **laterVulCount**: The number of medium-severity vulnerabilities.
-   * - **newSuspicious**: The number of alerting.
-   * - **nntfVulCount**: The number of low-severity vulnerabilities.
-   * - **remindNum**: The number of reminder alerting.
+   * - **imageVulAsap**: The number of high-priority image vulnerabilities.
+   * - **imageVulLater**: The number of medium-priority image vulnerabilities.
+   * - **imageVulNntf**: The number of low-priority image vulnerabilities.
+   * - **laterVulCount**: The number of medium-priority vulnerabilities.
+   * - **newSuspicious**: The number of alertings.
+   * - **nntfVulCount**: The number of low-priority vulnerabilities.
+   * - **remindNum**: The number of reminder alertings.
    * - **scaNum**: The number of software constituency parsing vulnerabilities.
-   * - **seriousNum**: The number of urgent alerting.
-   * - **suspNum**: The number of suspicious alerting.
-   * - **suspicious**: The total number of alerting.
+   * - **seriousNum**: The number of urgent alertings.
+   * - **suspNum**: The number of suspicious alertings.
+   * - **suspicious**: The total number of alertings.
    * - **sysNum**: The number of Windows system vulnerabilities.
    * - **trojan**: The number of trojans.
    * - **uuid**: The UUID of the asset.
@@ -535,7 +541,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   riskCount?: string;
   /**
    * @remarks
-   * Indicates whether security risks exist on the asset. Valid values:
+   * Indicates whether the asset has security risks. Valid values:
    * - **YES**: Yes.
    * - **NO**: No.
    * 
@@ -553,7 +559,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   safeEventCount?: number;
   /**
    * @remarks
-   * The service ID. This field has a value only when the instance is a serverless instance and belongs to the Machine Learning Platform for AI (PAI).
+   * The service ID. This parameter has a value only when the instance is a serverless instance and belongs to the PAI platform.
    * 
    * @example
    * dsw-76jlywunsif09bp15p
@@ -563,8 +569,8 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * The running status of the instance. Valid values:
    * 
-   * - **Running**: Running.
-   * - **notRunning**: Stopped.
+   * - **Running**: The instance is running.
+   * - **notRunning**: The instance is stopped.
    * 
    * @example
    * Running
@@ -588,7 +594,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   tagId?: string;
   /**
    * @remarks
-   * The custom tags of the Lingjun node. This field is returned only when the instance is a Lingjun instance.
+   * The custom tags of the Lingjun node. This value is returned only when the instance is a Lingjun instance.
    * 
    * @example
    * app:test,type:lingjun
@@ -606,13 +612,13 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * @remarks
    * The vendor of the asset. Valid values:
    * 
-   * - **0**: Alibaba Cloud.
-   * - **1**: Non-Alibaba Cloud.
-   * - **2**: IDC.
-   * - **3**, **4**, **5**, **7**, **14**, **16**: Other cloud providers.
-   * - **8**: Simple Application Server.
-   * - **9**: Serverless App Engine (SAE).
-   * - **10**: Machine Learning Platform for AI (PAI).
+   * - **0**: Alibaba Cloud asset
+   * - **1**: Non-Alibaba Cloud asset
+   * - **2**: IDC asset
+   * - **3**, **4**, **5**, **7**, **14**, **16**: Other cloud assets
+   * - **8**: Lightweight asset
+   * - **9**: SAE
+   * - **10**: PAI
    * 
    * @example
    * 0
@@ -623,18 +629,18 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
    * The name of the service provider for the asset.
    * 
    * Valid values:
-   * - **ALIYUN**: Alibaba Cloud.
-   * - **OUT**: Third-party.
-   * - **IDC**: IDC.
-   * - **TENCENT**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
-   * - **Microsoft**: Microsoft Azure.
-   * - **AWS**: AWS.
-   * - **TRIPARTITE**: Simple Application Server.
-   * - **SAE**: SAE.
-   * - **PAI**: PAI.
-   * - **VOLCENGINE**: Volcengine.
-   * - **google**: Google Cloud.
+   * - **ALIYUN**: Alibaba Cloud
+   * - **OUT**: Non-Alibaba Cloud
+   * - **IDC**: IDC
+   * - **TENCENT**: Other cloud providers
+   * - **HUAWEICLOUD**: Other cloud providers
+   * - **Microsoft**: Other cloud providers
+   * - **AWS**: Other cloud providers
+   * - **TRIPARTITE**: Simple Application Server
+   * - **SAE**: SAE
+   * - **PAI**: PAI
+   * - **VOLCENGINE**: Other cloud providers
+   * - **google**: Other cloud providers
    * 
    * @example
    * IDC
@@ -674,7 +680,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
   vulCount?: number;
   /**
    * @remarks
-   * Indicates whether vulnerabilities exist on the instance. Valid values:
+   * Indicates whether the instance has vulnerabilities. Valid values:
    * - **YES**: Vulnerabilities exist.
    * - **NO**: No vulnerabilities exist.
    * 
@@ -828,7 +834,7 @@ export class DescribeCloudCenterInstancesResponseBodyInstances extends $dara.Mod
 export class DescribeCloudCenterInstancesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of assets returned on the current page.
+   * The number of assets displayed on the current page.
    * 
    * @example
    * 10
@@ -836,7 +842,7 @@ export class DescribeCloudCenterInstancesResponseBodyPageInfo extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The current page number for a paging query.
    * 
    * @example
    * 1
@@ -844,7 +850,7 @@ export class DescribeCloudCenterInstancesResponseBodyPageInfo extends $dara.Mode
   currentPage?: number;
   /**
    * @remarks
-   * The NextToken value returned when the NextToken pagination method is used.
+   * The NextToken value returned for pagination.
    * 
    * @example
    * B604532DEF982B875E8360A6EFA3B***
@@ -852,7 +858,7 @@ export class DescribeCloudCenterInstancesResponseBodyPageInfo extends $dara.Mode
   nextToken?: string;
   /**
    * @remarks
-   * The number of assets returned per page in a paging query. Default value: **20**, which indicates that 20 assets are displayed on each page.
+   * The number of assets displayed on each page for a paging query. Default value: **20**, which indicates that 20 assets are displayed on each page.
    * 
    * @example
    * 20
@@ -860,7 +866,7 @@ export class DescribeCloudCenterInstancesResponseBodyPageInfo extends $dara.Mode
   pageSize?: number;
   /**
    * @remarks
-   * The total number of queried assets.
+   * The total number of assets returned.
    * 
    * @example
    * 50
@@ -917,7 +923,7 @@ export class DescribeCloudCenterInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The result status of the API call. Valid values:
-   * - **true**: The API call succeeded.
+   * - **true**: The API call is successful.
    * - **false**: The API call failed.
    * 
    * @example

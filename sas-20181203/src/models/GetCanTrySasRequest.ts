@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCanTrySasRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the request is from the ECS console. Valid values:
+   * Specifies whether the request is initiated from the ECS console. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 

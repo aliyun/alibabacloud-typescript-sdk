@@ -7,7 +7,7 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
    * @remarks
    * The subtype of the cloud service asset.
    * 
-   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtypes of cloud service assets.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
    * 
    * @example
    * 1
@@ -15,13 +15,13 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
   assetSubType?: number;
   /**
    * @remarks
-   * The cloud asset type. Valid values:
+   * The type of the cloud asset. Valid values:
    * 
-   * - **0**: ECS server
+   * - **0**: Elastic Compute Service (ECS) server
    * - **1**: load balancing
-   * - **3**: ApsaraDB RDS
-   * - **4**: ApsaraDB for MongoDB
-   * - **5**: ApsaraDB for Redis
+   * - **3**: ApsaraDB RDS database
+   * - **4**: ApsaraDB for MongoDB database
+   * - **5**: ApsaraDB for Redis database
    * - **6**: Container Registry
    * - **8**: Container Service for Kubernetes
    * - **9**: Virtual Private Cloud (VPC)
@@ -33,12 +33,12 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
    * - **16**: Anti-DDoS
    * - **17**: Web Application Firewall (WAF)
    * - **18**: Object Storage Service (OSS)
-   * - **19**: PolarDB
-   * - **20**: ApsaraDB for PostgreSQL
-   * - **21**: Microservices Engine
+   * - **19**: PolarDB cloud-native relational database
+   * - **20**: ApsaraDB RDS for PostgreSQL database
+   * - **21**: Microservices DPI engine
    * - **22**: File Storage NAS
    * - **23**: Data Security Center
-   * - **24**: Elastic IP Address (EIP)
+   * - **24**: Elastic IP Address
    * - **25**: EIAM
    * - **26**: PolarDB-X
    * - **27**: Elasticsearch
@@ -67,8 +67,8 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
    * @remarks
    * The server vendor. Valid values:
    * 
-   * - **0**: Alibaba Cloud
-   * - **1**: Off-cloud asset
+   * - **0**: Alibaba Cloud asset
+   * - **1**: Non-cloud asset
    * - **2**: IDC asset
    * - **3**, **4**, **5**, **7**: Other cloud assets
    * - **8**: Lightweight asset
@@ -109,7 +109,7 @@ export class ListCloudAssetSchemasResponseBodyCloudAssetSchemas extends $dara.Mo
 export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of check items returned on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 10
@@ -125,7 +125,7 @@ export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of account asset fingerprint entries to display on each page in paging queries. Default value: **10**, which indicates that 10 account asset fingerprint entries are displayed on each page.
+   * The number of fingerprint entries of account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 fingerprint entries of account assets are displayed on each page.
    * 
    * @example
    * 10
@@ -133,7 +133,7 @@ export class ListCloudAssetSchemasResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 54
@@ -174,7 +174,7 @@ export class ListCloudAssetSchemasResponseBody extends $dara.Model {
   cloudAssetSchemas?: ListCloudAssetSchemasResponseBodyCloudAssetSchemas[];
   /**
    * @remarks
-   * The pagination information.
+   * The page information.
    */
   pageInfo?: ListCloudAssetSchemasResponseBodyPageInfo;
   /**

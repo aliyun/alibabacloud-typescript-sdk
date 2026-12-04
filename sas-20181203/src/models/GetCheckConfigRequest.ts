@@ -13,8 +13,8 @@ export class GetCheckConfigRequest extends $dara.Model {
   configId?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account for the member account in the resource directory.
-   * > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the Alibaba Cloud account to which the resource directory member account belongs.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
    * 
    * @example
    * 1234567890123456

@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageRequest extends $dara.Model {
   /**
    * @remarks
-   * The image instance ID.
-   * > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+   * The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.
+   * > You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,8 @@ export class DescribeImageRequest extends $dara.Model {
   imageInstanceId?: string;
   /**
    * @remarks
-   * The region ID of the image.
-   * > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+   * The region ID of the Container Registry Enterprise Enterprise instance.
+   * > The region ID must be the same as the region where the Enterprise Enterprise instance specified by ImageInstanceId is deployed, such as cn-hangzhou.
    * 
    * This parameter is required.
    * 
@@ -27,8 +27,8 @@ export class DescribeImageRequest extends $dara.Model {
   imageRegionId?: string;
   /**
    * @remarks
-   * The image repository ID.
-   * > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+   * The ID of the Container Registry Enterprise Edition repository. The ID is in the crr-xxx format.
+   * > You can obtain the repository ID by calling the ListRepository operation of Container Registry. The repository ID returned by DescribeImageInstances is not applicable to this parameter.
    * 
    * This parameter is required.
    * 
@@ -38,8 +38,8 @@ export class DescribeImageRequest extends $dara.Model {
   imageRepoId?: string;
   /**
    * @remarks
-   * The image tag.
-   * > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+   * The tag of the image in the Container Registry Enterprise Edition repository.
+   * > You can obtain the image tag by calling the ListRepoTag operation of Container Registry. The server verifies that the tag exists in the specified repository.
    * 
    * This parameter is required.
    * 

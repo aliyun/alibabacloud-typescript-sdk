@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the cloud asset has security alerts. Valid values:
-   * - **YES**: Security alerts exist.
-   * - **NO**: No security alerts exist.
+   * Specifies whether a security alert exists for the cloud asset. Valid values:
+   * - **YES**: A security alert exists.
+   * - **NO**: No security alert exists.
    * 
    * @example
    * NO
@@ -15,7 +15,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   alarmStatus?: string;
   /**
    * @remarks
-   * The subtype of the cloud service.
+   * The subtype of the cloud asset.
    * 
    * @example
    * 0
@@ -33,31 +33,31 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
    * @remarks
    * The type of the cloud asset. Valid values:
    * 
-   * - **0**: Elastic Compute Service (ECS) server.
-   * - **1**: Server Load Balancer (SLB).
-   * - **3**: ApsaraDB RDS.
-   * - **4**: ApsaraDB for MongoDB.
-   * - **5**: Tair (Redis® OSS-Compatible).
-   * - **6**: Container Registry.
-   * - **8**: Container Service for Kubernetes.
-   * - **9**: Virtual Private Cloud (VPC).
-   * - **11**: ActionTrail.
-   * - **12**: Content Delivery Network (CDN).
-   * - **13**: Certificate Management Service.
-   * - **14**: Yunxiao.
-   * - **15**: Resource Access Management (RAM).
-   * - **16**: Anti-DDoS.
-   * - **17**: Web Application Firewall (WAF).
-   * - **18**: Object Storage Service (OSS).
-   * - **19**: PolarDB.
-   * - **20**: ApsaraDB RDS for PostgreSQL.
-   * - **21**: Microservices Engine.
-   * - **22**: Apsara File Storage NAS.
-   * - **23**: Data Security Center.
-   * - **24**: Elastic IP Address (EIP).
-   * - **25**: IDaaS EIAM.
-   * - **26**: PolarDB-X.
-   * - **27**: Elasticsearch.
+   * - **0**: Elastic Compute Service (ECS) server
+   * - **1**: load balancing
+   * - **3**: ApsaraDB RDS database
+   * - **4**: ApsaraDB for MongoDB database
+   * - **5**: Tair (Redis® OSS-Compatible) database
+   * - **6**: Container Registry
+   * - **8**: Container Service for Kubernetes (ACK)
+   * - **9**: Virtual Private Cloud (VPC)
+   * - **11**: ActionTrail
+   * - **12**: Content Delivery Network (CDN)
+   * - **13**: Certificate Management Service
+   * - **14**: Yunxiao
+   * - **15**: Resource Access Management (RAM)
+   * - **16**: Anti-DDoS
+   * - **17**: Web Application Firewall (WAF)
+   * - **18**: Object Storage Service (OSS)
+   * - **19**: PolarDB cloud-native relational database
+   * - **20**: ApsaraDB RDS for PostgreSQL database
+   * - **21**: Microservices DPI engine
+   * - **22**: Apsara File Storage NAS
+   * - **23**: Data Security Center (DSC)
+   * - **24**: Elastic IP Address (EIP)
+   * - **25**: Identity as a Service (IDaaS) EIAM
+   * - **26**: PolarDB-X
+   * - **27**: Elasticsearch
    * 
    * @example
    * 3
@@ -81,7 +81,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The details page URL of the cloud asset.
+   * The URL for the cloud asset details.
    */
   detailLink?: string;
   /**
@@ -110,7 +110,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The detailed asset information.
+   * The detailed information about the asset.
    * 
    * @example
    * {"owner":{"displayName":"123","id":"123"},"intranetEndpoint":"oss-cn-shanghai-internal.aliyuncs.com","extranetEndpoint":"oss-cn-shanghai.aliyuncs.com","storageClass":"Standard","name":"test","location":"oss-cn-shanghai","creationDate":1629882579000,"region":"cn-shanghai"}
@@ -118,7 +118,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   originalAssetInfo?: string;
   /**
    * @remarks
-   * The region where the cloud asset resides.
+   * The region where the cloud asset is located.
    * > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
    * 
    * @example
@@ -127,9 +127,9 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether the cloud asset has security risks. Valid values:
-   * - **YES**: Security risks exist.
-   * - **NO**: No security risks exist.
+   * Specifies whether a security risk exists for the cloud asset. Valid values:
+   * - **YES**: A security risk exists.
+   * - **NO**: No security risk exists.
    * 
    * @example
    * NO
@@ -137,7 +137,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
   riskStatus?: string;
   /**
    * @remarks
-   * The security information of the cloud asset.
+   * The security information about the cloud asset.
    * 
    * @example
    * {\"seriousNum\":0,\"appNum\":0,\"baselineMedium\":0,\"remindNum\":0,\"imageVulNntf\":0,\"cveNum\":0,\"vul\":0,\"uuid\":\"rm-uf6t6u05n6g485o70\",\"emgNum\":0,\"weakPWNum\":0,\"imageMaliciousFileRemind\":0,\"imageBaselineMedium\":0,\"laterVulCount\":0,\"cmsNum\":0,\"imageMaliciousFileSerious\":0,\"agentlessMalicious\":0,\"suspNum\":0,\"imageBaselineHigh\":0,\"asapVulCount\":0,\"imageVulLater\":0,\"agentlessAll\":0,\"sysNum\":0,\"containerLater\":0,\"containerSuspicious\":0,\"imageBaselineNum\":0,\"newSuspicious\":0,\"nntfVulCount\":0,\"scaNum\":0,\"containerNntf\":0,\"health\":0,\"trojan\":0,\"suspicious\":0,\"imageMaliciousFileSuspicious\":0,\"containerRemind\":0,\"baselineLow\":0,\"imageVulAsap\":0,\"imageBaselineLow\":0,\"containerAsap\":0,\"agentlessBaseline\":0,\"agentlessVulSca\":0,\"agentlessVulCve\":0,\"containerSerious\":0,\"baselineHigh\":0,\"account\":0,\"baselineNum\":6}
@@ -147,11 +147,11 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
    * @remarks
    * The vendor of the cloud asset. Valid values:
    * 
-   * - **0**: Alibaba Cloud asset.
-   * - **1**: Non-Alibaba Cloud asset.
-   * - **2**: IDC asset.
-   * - **3**, **4**, **5**, and **7**: Other cloud asset.
-   * - **8**: Simple Application Server.
+   * - **0**: Alibaba Cloud assets
+   * - **1**: Non-cloud assets
+   * - **2**: IDC assets
+   * - **3**, **4**, **5**, and **7**: Other cloud assets
+   * - **8**: Simple Application Server
    * 
    * @example
    * 0
@@ -229,7 +229,7 @@ export class GetCloudAssetDetailResponseBodyInstances extends $dara.Model {
 export class GetCloudAssetDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of instances in the queried cloud asset list.
+   * The number of instances in the queried list of cloud assets.
    * 
    * @example
    * 1
@@ -237,12 +237,12 @@ export class GetCloudAssetDetailResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of detailed cloud asset information.
+   * The detailed information about the cloud assets.
    */
   instances?: GetCloudAssetDetailResponseBodyInstances[];
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * CB45CAED-31C3-517A-8619-10F632D3****

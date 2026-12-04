@@ -41,8 +41,8 @@ export class ListCheckRuleRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - zh: Chinese
-   * - en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -56,11 +56,19 @@ export class ListCheckRuleRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule type. Default value: **WHITE**. Valid values:
-   * - **WHITE**: whitelist
+   * - **WHITE**: Whitelist.
    * 
    * @example
    * WHITE
@@ -69,8 +77,8 @@ export class ListCheckRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The effective scope of the rule. Valid values:
-   * - **INSTNACE**: instance
-   * - **ITEM**: check item
+   * - **INSTNACE**: Instance.
+   * - **ITEM**: Check item.
    * 
    * @example
    * INSTANCE

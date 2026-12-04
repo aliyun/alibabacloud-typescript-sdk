@@ -18,7 +18,8 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.
+   * The ID of the associated parent policy.
+   * The dependency hierarchy from lowest to highest is section > requirement > standard.
    * 
    * @example
    * 1000000000002
@@ -36,7 +37,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of check item entries to return per page in a paging query. Default value: **50**.
+   * The number of check item entries displayed per page during paging in a paged query. Default value: **50**, which indicates that 50 check item entries are displayed per page.
    * 
    * @example
    * 20
@@ -44,7 +45,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the classification setting.
+   * The ID of the added classification setting.
    * 
    * @example
    * 1000000000001
@@ -52,7 +53,7 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * The name of the classification setting.
+   * The name of the added classification setting.
    * 
    * @example
    * testPolicyName
@@ -61,9 +62,9 @@ export class ListCheckPoliciesRequest extends $dara.Model {
   /**
    * @remarks
    * The policy type of the custom check item rule. Valid values:
-   * - **STANDARD**: Standard.
-   * - **REQUIREMENT**: Requirement.
-   * - **SECTION**: Section.
+   * - **STANDARD**: standard.
+   * - **REQUIREMENT**: requirement.
+   * - **SECTION**: section.
    * 
    * This parameter is required.
    * 
@@ -71,14 +72,22 @@ export class ListCheckPoliciesRequest extends $dara.Model {
    * STANDARD
    */
   policyType?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
-   * - **AISPM**: AI configuration management (AI-SPM).
-   * - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
-   * - **RISK**: Security risk.
-   * - **COMPLIANCE**: Compliance risk.
+   * - **AISPM**: AI security posture management (AI-SPM).
+   * - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+   * - **RISK**: security risk.
+   * - **COMPLIANCE**: compliance risk.
    * 
    * @example
    * AISPM

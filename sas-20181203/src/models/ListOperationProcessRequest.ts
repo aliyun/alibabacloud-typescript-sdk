@@ -13,7 +13,7 @@ export class ListOperationProcessRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The page number of the current page returned for a paged query during paging.
+   * The page number of the current page displayed during paging in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListOperationProcessRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
+   * The instance ID of the asset filtered in real-time mode. This parameter takes effect only when Realtime is set to true.
    * 
    * @example
    * i-example001
@@ -51,6 +51,14 @@ export class ListOperationProcessRequest extends $dara.Model {
    * true
    */
   realtime?: boolean;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -85,12 +93,12 @@ export class ListOperationProcessRequest extends $dara.Model {
   taskSources?: string[];
   /**
    * @remarks
-   * The task types. Valid values:
+   * The task type. Valid values:
    * - CHECK_ALL: Full check.
-   * - CHECK_POLICY: Checks executed based on the check items in the configured policy.
-   * - CHECK_SCHEDULE: Scheduled checks.
-   * - CHECK_ITEM: Checks based on specified check items.
-   * - CHECK_INSTANCE: Checks based on specified check items and instances.
+   * - CHECK_POLICY: Check executed based on the check items of the configured policy.
+   * - CHECK_SCHEDULE: Scheduled check.
+   * - CHECK_ITEM: Check executed based on specified check items.
+   * - CHECK_INSTANCE: Check executed based on specified check items and instances.
    */
   taskTypes?: string[];
   static names(): { [key: string]: string } {

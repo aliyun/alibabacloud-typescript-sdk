@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUniRecoverableListRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page from which query results start to be displayed. Default value: **1**. This value indicates that the results start from page 1.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * msdb
@@ -21,8 +21,8 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The maximum number of entries to display per page in a paged query. The default number of entries per page is 20. If PageSize is left empty, 20 entries are returned by default.
-   * > Set PageSize to a non-empty value.
+   * The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
@@ -31,7 +31,7 @@ export class DescribeUniRecoverableListRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the anti-ransomware backup policy for the database.
-   * >Call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+   * >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

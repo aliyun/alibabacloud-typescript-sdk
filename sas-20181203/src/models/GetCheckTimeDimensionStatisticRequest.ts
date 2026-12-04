@@ -13,8 +13,8 @@ export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   endTimeStamp?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
-   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
    * 
    * @example
    * 1234567890123456
@@ -31,8 +31,8 @@ export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   /**
    * @remarks
    * The data statistics type. Valid values:
-   * - **CheckPassRate**: The pass rate of check items.
-   * - **AssetPassRate**: The pass rate of assets.
+   * - **CheckPassRate**: the pass rate of check items
+   * - **AssetPassRate**: the pass rate of assets
    * 
    * @example
    * AssetPassRate
@@ -40,7 +40,7 @@ export class GetCheckTimeDimensionStatisticRequest extends $dara.Model {
   statisticType?: string;
   /**
    * @remarks
-   * The list of cloud providers.
+   * The list of cloud service providers.
    */
   vendors?: string[];
   static names(): { [key: string]: string } {

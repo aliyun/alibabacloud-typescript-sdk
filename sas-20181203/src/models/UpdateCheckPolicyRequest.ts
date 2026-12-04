@@ -35,9 +35,9 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The policy classification type of the custom check item rule. Valid values:
-   * - **STANDARD**: Adds an associated standard.
-   * - **REQUIREMENT**: Adds an associated requirement.
-   * - **SECTION**: Adds an associated section.
+   * - **STANDARD**: Standard.
+   * - **REQUIREMENT**: Requirement.
+   * - **SECTION**: Section.
    * 
    * This parameter is required.
    * 
@@ -46,6 +46,10 @@ export class UpdateCheckPolicyRequest extends $dara.Model {
    */
   policyType?: string;
   /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

@@ -5,17 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterPluginInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the clusters.
+   * The cluster IDs.
    * 
    * This parameter is required.
    */
   clusterIds?: string[];
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -23,7 +22,7 @@ export class ListClusterPluginInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The name of the plug-in.
+   * The name of the plugin.
    * 
    * @example
    * alihips

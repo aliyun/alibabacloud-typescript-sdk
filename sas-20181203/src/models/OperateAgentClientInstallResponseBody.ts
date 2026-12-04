@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the server.
+   * The instance ID of the server.
    * 
    * @example
    * i-uf6j8vq9l4r5ntht****
@@ -13,7 +13,7 @@ export class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList 
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the installation task.
+   * The ID of the agent installation task.
    * 
    * @example
    * 2856
@@ -55,12 +55,12 @@ export class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList 
 export class OperateAgentClientInstallResponseBody extends $dara.Model {
   /**
    * @remarks
-   * An array that consists of the returned results.
+   * The installation results of the agent.
    */
   aegisCelintInstallResposeList?: OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList[];
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * AE79B457-877C-51C6-AD72-0D34A025D***
