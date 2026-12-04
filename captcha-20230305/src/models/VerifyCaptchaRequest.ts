@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class VerifyCaptchaRequest extends $dara.Model {
   /**
+   * @remarks
+   * The verification parameter passed from the client.
+   * 
    * @example
    * dsjidsjidsjkds*djsjdiskds
    */

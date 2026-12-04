@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,7 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
-    this._endpointRule = "";
+    this._productId = "captcha";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
+    this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("captcha", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证码验证
+   * Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
    * 
    * @param request - VerifyCaptchaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -61,7 +65,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证码验证
+   * Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
    * 
    * @param request - VerifyCaptchaRequest
    * @returns VerifyCaptchaResponse
@@ -72,7 +76,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证码验证
+   * Intelligently verifies a CAPTCHA.
    * 
    * @param request - VerifyIntelligentCaptchaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -107,7 +111,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验证码验证
+   * Intelligently verifies a CAPTCHA.
    * 
    * @param request - VerifyIntelligentCaptchaRequest
    * @returns VerifyIntelligentCaptchaResponse

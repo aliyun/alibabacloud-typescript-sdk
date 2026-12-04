@@ -3,9 +3,30 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class VerifyIntelligentCaptchaResponseBodyResult extends $dara.Model {
+  /**
+   * @remarks
+   * The certification ID.
+   * 
+   * @example
+   * AAAaaaAaAa
+   */
   certifyId?: string;
+  /**
+   * @remarks
+   * The result code of the CAPTCHA verification.
+   * 
+   * @example
+   * F019
+   */
   verifyCode?: string;
   /**
+   * @remarks
+   * The verification result. Valid values:
+   * 
+   * - true: The verification is successful.
+   * 
+   * - false: The verification fails.
+   * 
    * @example
    * true
    */
@@ -37,11 +58,17 @@ export class VerifyIntelligentCaptchaResponseBodyResult extends $dara.Model {
 
 export class VerifyIntelligentCaptchaResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The response code.
+   * 
    * @example
    * Success
    */
   code?: string;
   /**
+   * @remarks
+   * The response message. The value is success if the request is successful.
+   * 
    * @example
    * success
    */
@@ -54,8 +81,15 @@ export class VerifyIntelligentCaptchaResponseBody extends $dara.Model {
    * 95784F***D39FDC5
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The returned result.
+   */
   result?: VerifyIntelligentCaptchaResponseBodyResult;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

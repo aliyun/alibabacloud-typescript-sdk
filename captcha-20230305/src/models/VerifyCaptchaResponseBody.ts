@@ -6,6 +6,13 @@ import * as $dara from '@darabonba/typescript';
  */
 export class VerifyCaptchaResponseBodyResult extends $dara.Model {
   /**
+   * @remarks
+   * The verification result. Valid values:
+   * 
+   * - true: The verification is successful.
+   * 
+   * - false: The verification failed.
+   * 
    * @example
    * true
    */
@@ -33,11 +40,17 @@ export class VerifyCaptchaResponseBodyResult extends $dara.Model {
 
 export class VerifyCaptchaResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The response code.
+   * 
    * @example
    * Success
    */
   code?: string;
   /**
+   * @remarks
+   * The response message. The value is success for a successful request.
+   * 
    * @example
    * success
    */
@@ -50,8 +63,15 @@ export class VerifyCaptchaResponseBody extends $dara.Model {
    * 95784F***D39FDC5
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The returned result.
+   */
   result?: VerifyCaptchaResponseBodyResult;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
