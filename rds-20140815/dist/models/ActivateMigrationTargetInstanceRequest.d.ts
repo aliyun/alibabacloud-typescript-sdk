@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ActivateMigrationTargetInstanceRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
+     * The instance ID of the target instance. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class ActivateMigrationTargetInstanceRequest extends $dara.Model 
     DBInstanceName?: string;
     /**
      * @remarks
-     * Set the value to 1, which specifies a forced switchover.
+     * Set the value to 1 to force the switchover.
      *
      * @example
      * 1
@@ -21,7 +21,7 @@ export declare class ActivateMigrationTargetInstanceRequest extends $dara.Model 
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The reserved parameter. This parameter does not take effect.
+     * Reserved parameter. This parameter does not take effect.
      *
      * @example
      * 2022-02-25T06:57:41Z
@@ -29,9 +29,7 @@ export declare class ActivateMigrationTargetInstanceRequest extends $dara.Model 
     switchTime?: string;
     /**
      * @remarks
-     * The switchover time mode for cloud migration.
-     *
-     * Set the value to 0, which specifies an immediate switchover.
+     * The switchover mode for cloud migration. Set the value to 0, which indicates an immediate switchover.
      *
      * @example
      * 0

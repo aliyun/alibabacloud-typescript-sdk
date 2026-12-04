@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeSQLLogReportListRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+     * The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class DescribeSQLLogReportListRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+     * The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
      * > The end time must be later than the start time.
      *
      * This parameter is required.
@@ -25,9 +25,9 @@ export declare class DescribeSQLLogReportListRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. The value must be greater than **0** and cannot exceed the maximum value of the Integer data type.
+     * The page number. The value must be greater than **0** and cannot exceed the maximum value of the Integer type.
      *
-     * Default value: **1**
+     * Default value: **1**.
      *
      * @example
      * 1
@@ -40,7 +40,7 @@ export declare class DescribeSQLLogReportListRequest extends $dara.Model {
      * - **50**
      * - **100**
      *
-     * Default value: **30**
+     * Default value: **30**.
      *
      * @example
      * 30
@@ -50,7 +50,7 @@ export declare class DescribeSQLLogReportListRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+     * The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
      *
      * This parameter is required.
      *

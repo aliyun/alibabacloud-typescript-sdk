@@ -3,10 +3,10 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     /**
      * @remarks
      * The instance edition. Valid values:
-     * * **Basic**: Basic Edition
-     * * **HighAvailability**: High-availability Edition
-     * * **AlwaysOn**: Cluster Edition
-     * * **Finance**: Enterprise Edition
+     * * **Basic**: Basic Edition.
+     * * **HighAvailability**: High-availability Edition.
+     * * **AlwaysOn**: Cluster Edition.
+     * * **Finance**: Enterprise Edition.
      *
      * @example
      * Basic
@@ -15,8 +15,8 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     /**
      * @remarks
      * The billing method. Valid values:
-     * - POSTPAY: pay-as-you-go
-     * - PREPAY: subscription
+     * - POSTPAY: pay-as-you-go.
+     * - PREPAY: subscription.
      *
      * @example
      * POSTPAY
@@ -40,7 +40,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     classGroup?: string;
     /**
      * @remarks
-     * The number of CPU cores for the instance type.
+     * The number of CPU cores for the instance type. Unit: cores.
      *
      * @example
      * 2
@@ -48,7 +48,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     cpu?: string;
     /**
      * @remarks
-     * The storage capacity per node. Unit: GB.
+     * The disk storage size per node. Unit: GB.
      *
      * @example
      * 900
@@ -101,7 +101,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     maxConnections?: number;
     /**
      * @remarks
-     * The maximum I/O throughput.
+     * The maximum I/O bandwidth.
      *
      * @example
      * 100
@@ -126,11 +126,11 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     /**
      * @remarks
      * The instance storage type. Valid values:
-     * * **local_ssd**: local SSD
-     * * **cloud_ssd**: standard SSD cloud disk
-     * * **cloud_essd**: PL1 ESSD cloud disk
-     * * **cloud_essd2**: PL2 ESSD cloud disk
-     * * **cloud_essd3**: PL3 ESSD cloud disk
+     * * **local_ssd**: local SSD.
+     * * **cloud_ssd**: standard SSD.
+     * * **cloud_essd**: PL1 ESSD.
+     * * **cloud_essd2**: PL2 ESSD.
+     * * **cloud_essd3**: PL3 ESSD.
      *
      * @example
      * cloud_essd
@@ -138,7 +138,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     storageType?: string;
     /**
      * @remarks
-     * The instance edition after the upgrade.
+     * The upgraded instance edition.
      *
      * @example
      * HighAvailability
@@ -146,7 +146,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     upgradeCategory?: string;
     /**
      * @remarks
-     * The instance type code after the upgrade.
+     * The upgraded instance type code.
      *
      * @example
      * rds.mysql.s3.large
@@ -154,7 +154,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     upgradeClassCode?: string;
     /**
      * @remarks
-     * The instance family after the upgrade.
+     * The upgraded instance family.
      *
      * @example
      * d
@@ -178,7 +178,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     upgradeDescContent?: string;
     /**
      * @remarks
-     * The storage capacity after the upgrade.
+     * The disk size after the upgrade.
      *
      * @example
      * 1024
@@ -194,7 +194,7 @@ export declare class DescribeMarketingActivityResponseBodyItems extends $dara.Mo
     upgradeMaxConnections?: number;
     /**
      * @remarks
-     * The maximum I/O throughput after the upgrade.
+     * The maximum I/O bandwidth after the upgrade.
      *
      * @example
      * 200
@@ -254,8 +254,9 @@ export declare class DescribeMarketingActivityResponseBody extends $dara.Model {
     aliUid?: number;
     /**
      * @remarks
-     * - China site: 26842
-     * - International site: 26888
+     * The business ID. Valid values:
+     * - 26842: Chinese mainland.
+     * - 26888: International.
      *
      * @example
      * 26842

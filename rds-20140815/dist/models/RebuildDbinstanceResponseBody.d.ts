@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class RebuildDBInstanceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The queue number for the rebuild. When the number is 0, the rebuild migration starts.
+     * The queue number for the rebuild task. When the number is 0, the rebuild and migration process starts.
      *
      * @example
      * 3298015
@@ -10,7 +10,7 @@ export declare class RebuildDBInstanceResponseBody extends $dara.Model {
     migrationId?: number;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 355DA57C-8CC4-40AB-B3F8-B684BA32EB9E
@@ -18,7 +18,7 @@ export declare class RebuildDBInstanceResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The task ID.
+     * The ID of the task.
      *
      * @example
      * 208676661

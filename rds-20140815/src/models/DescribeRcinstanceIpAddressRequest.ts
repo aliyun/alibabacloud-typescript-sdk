@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRCInstanceIpAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: 1.
+   * The page number of the returned page. Default value: 1.
    * 
    * @example
    * 1
@@ -21,10 +21,10 @@ export class DescribeRCInstanceIpAddressRequest extends $dara.Model {
   ddosRegionId?: string;
   /**
    * @remarks
-   * The DDoS mitigation status of the assets that are assigned public IP addresses to query. Valid values:
+   * The DDoS mitigation status of the assets that are assigned public IP addresses. Valid values:
    * 
-   * - **defense**: Cleaning. Queries assets that are assigned public IP addresses and for which the system scrubs traffic.
-   * - **blackhole**: Black Hole Activated. Queries assets that are assigned public IP addresses and are under the blackhole filtering status.
+   * - **defense**: Cleaning. Queries the assets that are assigned public IP addresses that are undergoing traffic scrubbing.
+   * - **blackhole**: Black Hole Activated. Queries the assets that are assigned public IP addresses that are in the blackhole filtering status.
    * 
    * @example
    * defense
@@ -32,7 +32,7 @@ export class DescribeRCInstanceIpAddressRequest extends $dara.Model {
   ddosStatus?: string;
   /**
    * @remarks
-   * The instance ID of the RDS Custom instance to which the assets that are assigned public IP addresses belong.
+   * The instance ID of the Custom instance to which the assets that are assigned public IP addresses belong.
    * 
    * @example
    * rc-y6dn4pyuub1r89******
@@ -48,7 +48,7 @@ export class DescribeRCInstanceIpAddressRequest extends $dara.Model {
   instanceIp?: string;
   /**
    * @remarks
-   * The name of the RDS Custom instance to which the assets that are assigned public IP addresses belong.
+   * The name of the Custom instance to which the assets that are assigned public IP addresses belong.
    * 
    * @example
    * rc-y6dn4pyuub1r89******
@@ -64,7 +64,7 @@ export class DescribeRCInstanceIpAddressRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The number of instances per page in a paged query.
+   * The number of instances per page during a paged query.
    * 
    * @example
    * 10

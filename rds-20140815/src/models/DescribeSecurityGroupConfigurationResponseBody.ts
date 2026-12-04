@@ -72,7 +72,7 @@ export class DescribeSecurityGroupConfigurationResponseBody extends $dara.Model 
   items?: DescribeSecurityGroupConfigurationResponseBodyItems;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 87BDAE8C-ACB0-4A26-BBCC-7D1DD31D630D

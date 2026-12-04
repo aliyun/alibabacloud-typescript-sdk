@@ -75,7 +75,7 @@ export class DescribeAllWhitelistTemplateResponseBodyDataTemplates extends $dara
 export class DescribeAllWhitelistTemplateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -85,8 +85,8 @@ export class DescribeAllWhitelistTemplateResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether the queried data has a next page. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -96,8 +96,8 @@ export class DescribeAllWhitelistTemplateResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether the queried data has a previous page. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -174,10 +174,10 @@ export class DescribeAllWhitelistTemplateResponseBody extends $dara.Model {
    * The response code. Valid values:
    * 
    * - **200**: Normal.
-   * - **400**: Client error.
+   * - **400**: Client fault.
    * - **401**: Failed to authenticate.
    * - **404**: Requested page not found.
-   * - **500**: Server error.
+   * - **500**: Server fault.
    * 
    * @example
    * 200
@@ -210,7 +210,7 @@ export class DescribeAllWhitelistTemplateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 16C62438-491B-5C02-9B49-BA924A1372A2
@@ -218,10 +218,10 @@ export class DescribeAllWhitelistTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

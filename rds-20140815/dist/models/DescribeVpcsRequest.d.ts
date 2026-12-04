@@ -20,7 +20,7 @@ export declare class DescribeVpcsRequest extends $dara.Model {
     pageSize?: number;
     /**
      * @remarks
-     * The cloud product type.
+     * The cloud service type.
      *
      * @example
      * rds

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateDBInstanceEndpointRequestNodeItems extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class CreateDBInstanceEndpointRequestNodeItems extends $dara.Mode
     DBInstanceId?: string;
     /**
      * @remarks
-     * The node ID.
+     * The ID of the node.
      *
      * This parameter is required.
      *
@@ -22,9 +22,7 @@ export declare class CreateDBInstanceEndpointRequestNodeItems extends $dara.Mode
     nodeId?: string;
     /**
      * @remarks
-     * The current weight of the node. Read traffic is distributed based on this value.
-     *
-     * Valid values: 0 to 100.
+     * The current weight of the node. Read traffic is distributed based on this value. Valid values: 0 to 100.
      *
      * @example
      * 50
@@ -52,9 +50,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     clientToken?: string;
     /**
      * @remarks
-     * The prefix of the internal endpoint.
-     *
-     * When you create an endpoint, an internal endpoint is automatically created. This parameter specifies the prefix of the internal endpoint.
+     * The prefix of the internal endpoint. Creating an endpoint automatically creates an internal endpoint. This parameter specifies the prefix of the internal endpoint.
      *
      * This parameter is required.
      *
@@ -72,7 +68,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     DBInstanceEndpointDescription?: string;
     /**
      * @remarks
-     * The endpoint type. Valid values:
+     * The type of the endpoint. Valid values:
      *
      * - Primary: the read/write endpoint of the instance.
      *
@@ -86,7 +82,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     DBInstanceEndpointType?: string;
     /**
      * @remarks
-     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -96,16 +92,14 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The list of nodes associated with the endpoint.
+     * The list of node information for the endpoint.
      *
      * This parameter is required.
      */
     nodeItems?: CreateDBInstanceEndpointRequestNodeItems[];
     /**
      * @remarks
-     * The port number for the internal network connection. You can specify a custom port number when you create an internal network connection.
-     *
-     * Valid values: 3000 to 5999.
+     * The port number for the internal connection. You can specify a custom port number when you create an internal connection. Valid values: 3000 to 5999.
      *
      * This parameter is required.
      *
@@ -115,7 +109,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     port?: string;
     /**
      * @remarks
-     * The IP address for the internal network connection.
+     * The IP address for the internal connection.
      *
      * @example
      * 172.16.XX.XX
@@ -123,7 +117,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     privateIpAddress?: string;
     /**
      * @remarks
-     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
      *
      * @example
      * rg-acfmy****
@@ -132,7 +126,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The ID of the vSwitch for the internal network connection.
+     * The vSwitch ID for the internal connection.
      *
      * This parameter is required.
      *
@@ -142,7 +136,7 @@ export declare class CreateDBInstanceEndpointRequest extends $dara.Model {
     vSwitchId?: string;
     /**
      * @remarks
-     * The ID of the VPC for the internal network connection.
+     * The VPC ID for the internal connection.
      *
      * This parameter is required.
      *

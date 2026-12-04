@@ -16,7 +16,7 @@ export class DescribeInstanceCrossBackupPolicyRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID. You can call the DescribeRegions operation to query region IDs.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UnlockAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * AA65190D-852A-4C9B-88DA-E92698CAA350

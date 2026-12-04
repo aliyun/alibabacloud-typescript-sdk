@@ -22,7 +22,7 @@ export declare class RemoveRCInstancesFromDeploymentSetRequest extends $dara.Mod
     RCInstanceIds?: string;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query the region ID.
+     * The region ID. You can call the DescribeRegions operation to obtain the region ID.
      *
      * This parameter is required.
      *

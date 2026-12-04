@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyImportTaskRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class ModifyImportTaskRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The operation to perform. Valid values:
+     * Valid values:
      *
      * - RETRY_IMPORT: Retries the import.
      * - CANCEL: Cancels the task.

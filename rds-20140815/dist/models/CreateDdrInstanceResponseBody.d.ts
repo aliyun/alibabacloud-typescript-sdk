@@ -11,7 +11,7 @@ export declare class CreateDdrInstanceResponseBody extends $dara.Model {
     connectionString?: string;
     /**
      * @remarks
-     * The ID of the new instance.
+     * The instance ID of the new instance.
      *
      * @example
      * rm-****
@@ -27,7 +27,7 @@ export declare class CreateDdrInstanceResponseBody extends $dara.Model {
     orderId?: string;
     /**
      * @remarks
-     * The port used to connect to the new instance.
+     * The port number of the new instance.
      * > The **DBInstanceNetType** parameter determines whether the port is an internal port or a public port.
      *
      * @example

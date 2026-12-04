@@ -13,7 +13,7 @@ export declare class DeleteDBProxyEndpointAddressRequest extends $dara.Model {
     /**
      * @remarks
      * The network type of the database proxy endpoint that you want to delete. Valid values:
-     * * **Public**: public network
+     * * **Public**: Internet
      * * **VPC**: internal network (VPC)
      * * **Classic**: internal network (classic network)
      *
@@ -30,7 +30,7 @@ export declare class DeleteDBProxyEndpointAddressRequest extends $dara.Model {
     DBProxyConnectStringNetType?: string;
     /**
      * @remarks
-     * The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.
+     * The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.
      *
      * This parameter is required.
      *
@@ -40,7 +40,7 @@ export declare class DeleteDBProxyEndpointAddressRequest extends $dara.Model {
     DBProxyEndpointId?: string;
     /**
      * @remarks
-     * **[Deprecated]** This parameter is deprecated. You do not need to configure it.
+     * **[Deprecated]** This parameter is deprecated and does not need to be configured.
      *
      * @example
      * normal

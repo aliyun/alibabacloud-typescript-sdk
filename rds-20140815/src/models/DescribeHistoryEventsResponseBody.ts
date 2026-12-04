@@ -34,7 +34,7 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
    * The details of the instance operation.
    * 
    * @example
-   * xxxx
+   * Instance type adjustment
    */
   detailReason?: string;
   /**
@@ -47,11 +47,11 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The system event categorization. Valid values:
-   * - **Exception**: abnormal event
+   * The category of the system event. Valid values:
+   * - **Exception**: exception events
    * - **Optimize**: optimization events
-   * - **Notification**: notification event
-   * - **Maintenance**: scheduled maintenance event
+   * - **Notification**: notification events
+   * - **Maintenance**: scheduled maintenance events
    * 
    * @example
    * Exception
@@ -70,7 +70,7 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
    * The event details.
    * 
    * @example
-   * xxxxx
+   * The instance type adjustment task has started
    */
   eventDetail?: string;
   /**
@@ -86,7 +86,7 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
    * The impact overview of the event.
    * 
    * @example
-   * xxxxx
+   * The event may cause a brief connection interruption
    */
   eventImpact?: string;
   /**
@@ -105,7 +105,7 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
    * The source of the event operation.
    * 
    * @example
-   * xxxxx
+   * Initiated by the user
    */
   eventReason?: string;
   /**
@@ -129,7 +129,7 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
    * - **SystemMaintenance.Redeploy**: The instance undergoes redeployment due to system maintenance.
    * - **SystemFailure.Reboot**: The instance is restarted due to a system fault.
    * - **SystemFailure.Redeploy**: The instance undergoes redeployment due to a system fault.
-   * - **SystemFailure.Delete**: The instance is released because instance creation failed.
+   * - **SystemFailure.Delete**: The instance is released due to a failed creation.
    * - **InstanceFailure.Reboot**: The instance is restarted due to an instance fault.
    * - **InstanceExpiration.Stop**: The subscription instance is stopped due to expiration.
    * - **InstanceExpiration.Delete**: The subscription instance is released due to expiration.
@@ -190,9 +190,9 @@ export class DescribeHistoryEventsResponseBodyItemsData extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * Indicates whether the event is successfully closed. Valid values:
-   * - **0**: closed
-   * - **1**: open
+   * Indicates whether the event is closed. Valid values:
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 0
@@ -446,7 +446,7 @@ export class DescribeHistoryEventsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 7A41C147-C8D0-4DAE-A1A2-17EBCD60DFA1

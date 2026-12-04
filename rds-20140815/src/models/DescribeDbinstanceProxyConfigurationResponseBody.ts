@@ -22,7 +22,7 @@ export class DescribeDBInstanceProxyConfigurationResponseBody extends $dara.Mode
    *   * blocking_seconds: **30 to 3600**. Unit: seconds.
    * 
    * @example
-   * {\\"check_interval_seconds\\":\\"0\\",\\"max_failed_login_attempts\\":\\"0\\",\\"blocking_seconds\\":\\"0\\",\\"status\\":\\"Disable\\"}
+   * {\"check_interval_seconds\":\"0\",\"max_failed_login_attempts\":\"0\",\"blocking_seconds\":\"0\",\"status\":\"Disable\"}
    */
   attacksProtectionConfiguration?: string;
   /**
@@ -36,7 +36,7 @@ export class DescribeDBInstanceProxyConfigurationResponseBody extends $dara.Mode
    * 	{"status":"Disable"}.
    * 
    * @example
-   * {\\"status\\":\\"Disable\\"}
+   * {\"status\":\"Disable\"}
    */
   persistentConnectionsConfiguration?: string;
   /**
@@ -58,7 +58,7 @@ export class DescribeDBInstanceProxyConfigurationResponseBody extends $dara.Mode
    * 	{"status":"Enable"}.
    * 
    * @example
-   * {\\"status\\":\\"Enable\\"}
+   * {\"status\":\"Enable\"}
    */
   transparentSwitchConfiguration?: string;
   static names(): { [key: string]: string } {

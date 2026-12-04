@@ -23,7 +23,7 @@ export class CreateMigrateTaskResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * test02
@@ -31,7 +31,7 @@ export class CreateMigrateTaskResponseBody extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The ID of the migration task.
+   * The migration task ID.
    * 
    * @example
    * 564563****

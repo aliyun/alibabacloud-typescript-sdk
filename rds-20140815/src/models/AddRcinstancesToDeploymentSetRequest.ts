@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRCInstancesToDeploymentSetRequest extends $dara.Model {
   /**
    * @remarks
-   * The group number of the ECS instance in the deployment set. You can specify this parameter when the deployment set policy is the AvailabilityGroup policy. Valid values: 1 to 7.
+   * The group number of the ECS instance in the deployment set. This parameter is used to specify the group number of the instance in the deployment set when the deployment set policy that the ECS instance is to join or be adjusted to is the high availability (active) policy of the deployment set group (AvailabilityGroup). Valid values: 1 to 7.
    * 
    * @example
    * 1
@@ -24,8 +24,8 @@ export class AddRCInstancesToDeploymentSetRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to forcibly release the running instance. Valid values:
-   * * **true**: Yes.
-   * * **false** (default): No.
+   * * **true**: Forcibly releases the instance.
+   * * **false** (default): Does not forcibly release the instance.
    * 
    * @example
    * false
@@ -43,7 +43,7 @@ export class AddRCInstancesToDeploymentSetRequest extends $dara.Model {
   RCInstanceIds?: string;
   /**
    * @remarks
-   * The region ID. You can call DescribeRegions to query the region ID.
+   * The region ID. You can call the DescribeRegions operation to query the region ID.
    * 
    * This parameter is required.
    * 

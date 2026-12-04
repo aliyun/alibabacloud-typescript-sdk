@@ -6,7 +6,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   /**
    * @remarks
    * The number of days for the classic network address reservation. Valid values: **1** to **120**. Unit: days. Default value: **7**.
-   * >This parameter is required when the **RetainClassic** parameter is set to **True**.
+   * >If you set **RetainClassic** to **True**, this parameter is required.
    * 
    * @example
    * 7
@@ -24,7 +24,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The target network type. Set the value to **VPC**, which indicates a virtual private cloud (VPC).
+   * The target network type. Set the value to **VPC**.
    * 
    * This parameter is required.
    * 
@@ -36,7 +36,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the **VPCId** and **VSwitchId** parameters.
+   * Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on **VPCId** and **VSwitchId**.
    * 
    * @example
    * 172.10.XX.XX
@@ -45,7 +45,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   /**
    * @remarks
    * The number of days for the classic network address reservation for read/write splitting. Valid values: **1** to **120**. Unit: days. Default value: **7**.
-   * >This parameter takes effect only when the instance has a read/write splitting address of the classic network type and the **RetainClassic** parameter is set to **True**.
+   * >This parameter takes effect only when the instance has a read/write splitting endpoint of the classic network type and **RetainClassic** is set to **True**.
    * 
    * @example
    * 7
@@ -53,9 +53,9 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   readWriteSplittingClassicExpiredDays?: number;
   /**
    * @remarks
-   * Settings for the internal network IP address of the read/write splitting endpoint for the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the **VPCId** and **VSwitchId** parameters.
+   * Settings for the internal network IP address of the read/write splitting endpoint for the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on **VPCId** and **VSwitchId**.
    * 
-   * >This parameter takes effect only when the instance has a read/write splitting address of the classic network type.
+   * >This parameter takes effect only when the instance has a read/write splitting endpoint of the classic network type.
    * 
    * @example
    * 192.168.XX.XX
@@ -67,7 +67,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
    * @remarks
    * Specifies whether to retain the classic network endpoint. Valid values:
    * * **True**: Retains the classic network endpoint.
-   * * **False**: Does not retain the classic network endpoint. This is the default value.
+   * * **False** (default): Does not retain the classic network endpoint.
    * 
    * @example
    * True
@@ -83,7 +83,7 @@ export class ModifyDBInstanceNetworkTypeRequest extends $dara.Model {
   VPCId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch. This parameter is required when the **VPCId** parameter is specified.
+   * The vSwitch ID. If you specify **VPCId**, this parameter is required.
    * 
    * @example
    * vsw-uf6adz52c2p****

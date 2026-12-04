@@ -48,7 +48,7 @@ export class DescribeWhitelistTemplateLinkedInstanceResponseBody extends $dara.M
    * The response code. Valid values:
    * - **200**: Normal.
    * - **400**: Client fault.
-   * - **401**: Authentication failed.
+   * - **401**: Identity verification failed. Please authenticate.
    * - **404**: The requested page is not found.
    * - **500**: Server fault.
    * 
@@ -82,7 +82,7 @@ export class DescribeWhitelistTemplateLinkedInstanceResponseBody extends $dara.M
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 9F8C06AD-3F37-57A0-ABBF-ABD7824F55CE
@@ -90,10 +90,10 @@ export class DescribeWhitelistTemplateLinkedInstanceResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

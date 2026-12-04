@@ -31,10 +31,9 @@ export class DescribeVSwitchesResponseBodyVSwitchs extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the vSwitch is the default vSwitch.
-   * 
-   * * **true**: The vSwitch is the default vSwitch.
-   * * **false**: The vSwitch is not the default vSwitch.
+   * Indicates whether the vSwitch is the default vSwitch. Valid values:
+   * * **true**: yes
+   * * **false**: no
    * 
    * @example
    * true
@@ -61,7 +60,7 @@ export class DescribeVSwitchesResponseBodyVSwitchs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp1pnaz94xc****
@@ -69,7 +68,7 @@ export class DescribeVSwitchesResponseBodyVSwitchs extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The vSwitch name.
+   * The name of the vSwitch.
    * 
    * @example
    * test
@@ -121,7 +120,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. This value corresponds to the value specified for the **PageSize** request parameter.
+   * The number of entries per page. The value corresponds to the **PageSize** request parameter.
    * 
    * @example
    * 30
@@ -137,7 +136,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 2
@@ -145,7 +144,7 @@ export class DescribeVSwitchesResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The list of vSwitch information.
+   * The list of vSwitches.
    */
   vSwitchs?: DescribeVSwitchesResponseBodyVSwitchs[];
   static names(): { [key: string]: string } {

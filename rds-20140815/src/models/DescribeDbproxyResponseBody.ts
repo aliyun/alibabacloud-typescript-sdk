@@ -249,7 +249,7 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyConnectStringItems?: DescribeDBProxyResponseBodyDBProxyConnectStringItems;
   /**
    * @remarks
-   * This is an internal parameter and can be ignored.
+   * An internal parameter. You can ignore this parameter.
    * 
    * @example
    * normal
@@ -273,7 +273,7 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyInstanceLatestMinorVersion?: string;
   /**
    * @example
-   * 2.25.9
+   * ["2.25.9_20251028"]
    */
   DBProxyInstanceMinorVersions?: DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions;
   /**
@@ -286,7 +286,7 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyInstanceName?: string;
   /**
    * @remarks
-   * The number of enabled proxy instances.
+   * The number of proxy instances that are enabled.
    * 
    * @example
    * 1
@@ -294,9 +294,9 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyInstanceNum?: number;
   /**
    * @remarks
-   * This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
+   * This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
    * 
-   * Format: `CPU/Memory`.
+   * Format: `CPU cores/Memory`.
    * 
    * Example: 4/8 indicates 4 CPU cores and 8 GB of memory.
    * 
@@ -319,9 +319,9 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the proxy service. Valid values:
-   * - 1: shared proxy
-   * - 2: dedicated proxy
-   * - 3: general-purpose database proxy
+   * - 1: Shared proxy.
+   * - 2: Dedicated proxy.
+   * - 3: General-purpose database proxy.
    * 
    * > ApsaraDB RDS for PostgreSQL does not support shared proxies.
    * 
@@ -331,7 +331,7 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyInstanceType?: string;
   /**
    * @remarks
-   * This is an internal parameter and can be ignored.
+   * An internal parameter. You can ignore this parameter.
    * 
    * @example
    * 18
@@ -340,10 +340,10 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   DBProxyNodes?: DescribeDBProxyResponseBodyDBProxyNodes;
   /**
    * @remarks
-   * The status of connection persistence. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
-   * - **Unsupported**: The instance does not support connection persistence.
+   * The connection keep-alive status. Valid values:
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
+   * - **Unsupported**: The instance does not support connection keep-alive.
    * 
    * @example
    * Disabled
@@ -352,8 +352,8 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the database proxy feature. Valid values:
-   * - Shutdown: disabled
-   * - Startup: enabled
+   * - Shutdown: Disabled.
+   * - Startup: Enabled.
    * 
    * @example
    * Startup
@@ -362,7 +362,7 @@ export class DescribeDBProxyResponseBody extends $dara.Model {
   dbProxyEndpointItems?: DescribeDBProxyResponseBodyDbProxyEndpointItems;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 909A69EE-71C8-4417-A0B9-FF085407E1E3

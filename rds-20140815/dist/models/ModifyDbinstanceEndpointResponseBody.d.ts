@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyDBInstanceEndpointResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The ID of the endpoint.
+     * The endpoint ID of the instance.
      *
      * @example
      * ep-****
@@ -30,7 +30,7 @@ export declare class ModifyDBInstanceEndpointResponseBodyData extends $dara.Mode
 export declare class ModifyDBInstanceEndpointResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The list of returned fields.
+     * The response data.
      */
     data?: ModifyDBInstanceEndpointResponseBodyData;
     /**

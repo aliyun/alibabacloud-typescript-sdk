@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImportTaskValidationRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to obtain this ID.
+   * The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
    * 
    * This parameter is required.
    * 

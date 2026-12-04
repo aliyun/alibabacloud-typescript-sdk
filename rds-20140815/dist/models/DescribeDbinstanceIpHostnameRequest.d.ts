@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDBInstanceIpHostnameRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) to query the instance ID.
+     * The instance ID. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -14,7 +14,7 @@ export declare class DescribeDBInstanceIpHostnameRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/2628783.html) to query the region ID.
+     * The region ID. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/2628783.html) operation to query the region ID.
      *
      * This parameter is required.
      *

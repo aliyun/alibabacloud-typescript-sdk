@@ -8,12 +8,12 @@ export class ImportUserBackupFileRequest extends $dara.Model {
    * The JSON array that describes the information about the backup file in the OSS bucket. Example:
    * `{"Bucket":"test", "Object":"test/test_db_employees.xb","Location":"ap-southeast-1"}`
    * 
-   * Parameters in the array:
-   * * **Bucket**: the name of the OSS bucket where the backup file is stored. You can call the [GetBucket](https://help.aliyun.com/document_detail/31965.html) operation to query the name.
-   * * **Object**: the detailed path of the directory where the backup file is stored. You can call the [GetObject](https://help.aliyun.com/document_detail/31980.html) operation to query the path.
+   * The following list describes the parameters in the array:
+   * * **Bucket**: the name of the OSS bucket where the backup file is stored. You can call the [GetBucket](https://help.aliyun.com/document_detail/31965.html) operation to query the bucket name.
+   * * **Object**: the detailed path of the directory where the backup file is stored. You can call the [GetObject](https://help.aliyun.com/document_detail/31980.html) operation to query the object path.
    * * **Location**: the region ID of the OSS bucket. You can call the [GetBucketLocation](https://help.aliyun.com/document_detail/31967.html) operation to query the region ID.
    * 
-   * This parameter is required when **Mode** is set to **oss**. For **Location**, specify the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.
+   * This parameter is required when **Mode** is set to **oss**. For **Location**, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.
    * 
    * @example
    * {"Bucket":"test", "Object":"test/test_db_employees.xb","Location":"ap-southeast-1"}
@@ -30,10 +30,10 @@ export class ImportUserBackupFileRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to automatically set up replication. Valid values:
-   * - true: yes. The MasterInfo parameter is required.
-   * - false: no.
+   * - true: Yes. The `MasterInfo` parameter is required.
+   * - false: No.
    * 
-   * > This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.
+   * > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
    * 
    * @example
    * true
@@ -65,19 +65,20 @@ export class ImportUserBackupFileRequest extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The case-sensitive JSON array that provides the master information for setting up MySQL replication. Example:
+   * The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:
    * 
    * ```
    * {"masterIp":"172.20.xx.xx","masterPort":"3306","masterUser":"replica","masterPassword":"W33uopkehBQ="}
+   * 
    * ```
    * 
-   * Parameters in the array:
-   * - masterIp: the IP address of the primary database.
-   * - masterPort: the port of the primary database.
-   * - masterUser: the replication account of the primary database.
-   * - masterPassword: the password of the replication account of the primary database. The password must be Base64-encoded.
+   * The following list describes the parameters in the array:
+   * - `masterIp`: the IP address of the primary node.
+   * - `masterPort`: the port of the primary node.
+   * - `masterUser`: the replication account of the primary node.
+   * - `masterPassword`: the password of the replication account of the primary node. The password must be Base64-encoded.
    * 
-   * > This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.
+   * > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
    * 
    * @example
    * {"masterIp":"172.20.xx.xx","masterPort":"3306","masterUser":"replica","masterPassword":"W33uopkehBQ="}
@@ -87,8 +88,8 @@ export class ImportUserBackupFileRequest extends $dara.Model {
    * @remarks
    * The import mode. Valid values:
    * 
-   * - oss: downloads the backup from OSS and imports it.
-   * - stream: imports the backup over the network.
+   * - oss: Downloads and imports the backup from OSS.
+   * - stream: Imports the backup over the network.
    * 
    * @example
    * oss
@@ -110,7 +111,7 @@ export class ImportUserBackupFileRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+   * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
    * 
    * @example
    * rg-acfmy****
@@ -142,16 +143,18 @@ export class ImportUserBackupFileRequest extends $dara.Model {
    * The case-sensitive JSON array that provides the source information of the full backup. Example:
    * 
    * ```
-   * {"sourceIp":"172.20.xx.xx","sourcePort":"9999"}
+   * {"sourceIp":"172.20.xx
+   * .xx","sourcePort":"9999"}
+   * 
    * ```
    * 
-   * Parameters in the array:
+   * The following list describes the parameters in the array:
    * 
-   * - sourceIp: the source IP address.
+   * - `sourceIp`: the source IP address.
    * 
-   * - sourcePort: the port listened by Netcat on the source.
+   * - `sourcePort`: the port listened by Netcat on the source.
    * 
-   * > This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.
+   * > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
    * 
    * @example
    * {"sourceIp":"172.20.xx.xx","sourcePort":"9999"}

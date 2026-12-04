@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstanceMetricsRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 

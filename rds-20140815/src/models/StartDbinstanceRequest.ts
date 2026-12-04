@@ -36,9 +36,9 @@ export class StartDBInstanceRequest extends $dara.Model {
    * @remarks
    * The effective period. This parameter is only supported for instances in a dedicated cluster. Valid values:
    * 
-   * * **Immediate**: The changes take effect immediately.
-   * * **MaintainTime**: The changes take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
-   * * **SpecificTime**: The changes take effect at a specified time.
+   * * **Immediate**: The operation takes effect immediately.
+   * * **MaintainTime**: The operation takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+   * * **SpecificTime**: The operation takes effect at a specified time.
    * 
    * Default value: MaintainTime.
    * 
@@ -67,7 +67,7 @@ export class StartDBInstanceRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The specified time when the changes take effect. This parameter is only supported for instances in a dedicated cluster. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The specified time when the switchover is performed. This parameter is only supported for instances in a dedicated cluster. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * > You must specify this parameter when **EffectiveTime** is set to **Specified**.
    * 
@@ -93,7 +93,7 @@ export class StartDBInstanceRequest extends $dara.Model {
   targetDBInstanceClass?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and does not need to be configured.
    * 
    * @example
    * dh-bp****

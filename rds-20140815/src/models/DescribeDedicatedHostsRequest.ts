@@ -6,8 +6,8 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the host allows instance allocation. Valid values:
-   * * **0**: Not allowed.
-   * * **1**: Allowed.
+   * * **0**: Instance allocation is not allowed.
+   * * **1**: Instance allocation is allowed.
    * 
    * @example
    * 1
@@ -15,7 +15,7 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   allocationStatus?: string;
   /**
    * @remarks
-   * The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to obtain the dedicated cluster ID.
+   * The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to query the ID.
    * 
    * @example
    * dhg-7a9xxxxxxxx
@@ -23,7 +23,7 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   dedicatedHostGroupId?: string;
   /**
    * @remarks
-   * The host ID of the dedicated cluster.
+   * The dedicated host ID.
    * 
    * @example
    * ch-t4nn100ddxxxxxxxx
@@ -31,11 +31,11 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   dedicatedHostId?: string;
   /**
    * @remarks
-   * The host status. Valid values:
+   * The status of the host. Valid values:
    *  * **0**: Creating.
    *  * **1**: Running.
    *  * **2**: Down.
-   *  * **3**: Down and offline (host replacement in progress).
+   *  * **3**: Down and being replaced.
    *  * **4**: Offline.
    *  * **5**: Deleted.
    *  * **6**: Restarting.
@@ -47,7 +47,7 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   /**
    * @remarks
    * The storage type of the host. Valid values:
-   * * **dhg_cloud_ssd**: ESSD cloud disk.
+   * * **dhg_cloud_ssd**: standard SSD.
    * * **dhg_local_ssd**: local SSD.
    * 
    * @example
@@ -65,7 +65,7 @@ export class DescribeDedicatedHostsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query the region ID.
+   * The region ID. You can call the DescribeRegions operation to query region IDs.
    * 
    * @example
    * cn-hangzhou

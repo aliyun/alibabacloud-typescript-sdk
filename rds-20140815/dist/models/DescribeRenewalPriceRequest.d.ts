@@ -10,7 +10,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     businessInfo?: string;
     /**
      * @remarks
-     * Ensures the idempotence of the request.
+     * The client token that is used to ensure the idempotence of the request.
      *
      * @example
      * ETnLKlblzczshOTUbOCz****
@@ -18,7 +18,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     clientToken?: string;
     /**
      * @remarks
-     * The instance type. For more information about instance types, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html). Default value: the current instance type.
+     * The instance type. For more information about instance types, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html). Default value: the current instance type.
      *
      * @example
      * mysql.n2.medium.2c
@@ -26,7 +26,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     DBInstanceClass?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -36,7 +36,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The order type. Valid value: **BUY**.
+     * The order type. Set the value to **BUY**.
      *
      * @example
      * BUY
@@ -48,8 +48,8 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
      * @remarks
      * The billing method of the instance. Valid values:
      *
-     * * **Postpaid**: pay-as-you-go.
-     * * **Prepaid**: subscription.
+     * * **Postpaid**: pay-as-you-go
+     * * **Prepaid**: subscription
      *
      * @example
      * Postpaid
@@ -65,7 +65,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     quantity?: number;
     /**
      * @remarks
-     * The ID of the region. You can call the DescribeRegions operation to obtain the ID.
+     * The region ID. You can call the DescribeRegions operation to query the region ID.
      *
      * @example
      * cn-hangzhou
@@ -73,7 +73,7 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmx****
@@ -83,10 +83,10 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The unit of the subscription duration. Valid values:
+     * The subscription type of the instance. Valid values:
      *
-     * * **Year**: year.
-     * * **Month**: month.
+     * * **Year**: yearly
+     * * **Month**: monthly
      *
      * This parameter is required.
      *
@@ -98,8 +98,8 @@ export declare class DescribeRenewalPriceRequest extends $dara.Model {
      * @remarks
      * The subscription duration of the instance. Valid values:
      *
-     * * If the **TimeType** parameter is set to **Year**, valid values are **1 to 3**.
-     * * If the **TimeType** parameter is set to **Month**, valid values are **1 to 9**.
+     * * If the **TimeType** parameter is set to **Year**, valid values are **1** to **3**.
+     * * If the **TimeType** parameter is set to **Month**, valid values are **1** to **9**.
      *
      * This parameter is required.
      *

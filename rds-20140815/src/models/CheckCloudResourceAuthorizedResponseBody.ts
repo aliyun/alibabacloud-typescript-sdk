@@ -23,7 +23,7 @@ export class CheckCloudResourceAuthorizedResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The global resource descriptor of the role, which is used to specify a specific role. For details, see [RAM role overview](https://help.aliyun.com/document_detail/93689.html).
+   * The global resource descriptor of the role, used to specify a specific role. For details, see [RAM role overview](https://help.aliyun.com/document_detail/93689.html).
    * 
    * @example
    * acs:ram::1406926****:role/aliyunrdsinstanceencryptiondefaultrole

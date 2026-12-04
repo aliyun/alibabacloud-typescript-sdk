@@ -31,6 +31,7 @@ class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Model {
         return {
             dashboardPublicEndpoint: 'DashboardPublicEndpoint',
             dashboardPublicEndpointExpireTime: 'DashboardPublicEndpointExpireTime',
+            dashboardPublicSourceCidrIps: 'DashboardPublicSourceCidrIps',
             dashboardUsername: 'DashboardUsername',
             dashboardVpcEndpoint: 'DashboardVpcEndpoint',
             deployTime: 'DeployTime',
@@ -41,6 +42,7 @@ class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Model {
         return {
             dashboardPublicEndpoint: 'string',
             dashboardPublicEndpointExpireTime: 'string',
+            dashboardPublicSourceCidrIps: 'string',
             dashboardUsername: 'string',
             dashboardVpcEndpoint: 'string',
             deployTime: 'string',

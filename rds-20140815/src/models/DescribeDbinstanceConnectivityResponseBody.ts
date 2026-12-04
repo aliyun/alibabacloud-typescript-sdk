@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBInstanceConnectivityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The connectivity diagnostic error code. Valid values:
+   * The error code for the connection diagnosis. Valid values:
    * * **SRC_IP_NOT_IN_USER_WHITELIST**: The source IP address is not added to the whitelist.
-   * * **CONNECTION_ABNORMAL**: The connection is abnormal.
+   * * **CONNECTION_ABNORMAL**: The connection is normal.
    * 
    * @example
    * SRC_IP_NOT_IN_USER_WHITELIST
@@ -15,7 +15,7 @@ export class DescribeDBInstanceConnectivityResponseBody extends $dara.Model {
   connCheckErrorCode?: string;
   /**
    * @remarks
-   * The connectivity diagnostic error message.
+   * The error message for the connection diagnosis.
    * 
    * @example
    * Src ip:39.106.64.59 not in user whitelist
@@ -23,7 +23,7 @@ export class DescribeDBInstanceConnectivityResponseBody extends $dara.Model {
   connCheckErrorMessage?: string;
   /**
    * @remarks
-   * The connectivity diagnostic result. Valid values:
+   * The result of the connection diagnosis. Valid values:
    * * **Success**
    * * **Failed**
    * 

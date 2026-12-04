@@ -18,7 +18,7 @@ export declare class CreateRCImageRequest extends $dara.Model {
     instanceId?: string;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query the region ID.
+     * The region ID. You can call the DescribeRegions operation to query available regions.
      *
      * @example
      * cn-beijing
@@ -26,7 +26,7 @@ export declare class CreateRCImageRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query the snapshot ID.
+     * The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query snapshot IDs.
      *
      * @example
      * rcds-c9bjdl79vz5dx********

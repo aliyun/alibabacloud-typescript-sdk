@@ -21,7 +21,7 @@ export class DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyList extend
   creator?: string;
   /**
    * @remarks
-   * The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+   * The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2022-05-08T08:14:16Z
@@ -89,10 +89,9 @@ export class DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyList extend
   origin?: string;
   /**
    * @remarks
-   * The usage of the key:
-   * 
-   * - **TDE**: transparent data encryption.
-   * - **DiskEncryption**: cloud disk encryption.
+   * The usage scenario of the key. Valid values:
+   * - **TDE**: transparent data encryption
+   * - **DiskEncryption**: cloud disk encryption
    * 
    * @example
    * TDE
@@ -150,7 +149,7 @@ export class DescribeDBInstanceEncryptionKeyResponseBody extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+   * The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
    * 
    * @example
    * 2022-05-08T08:14:16Z

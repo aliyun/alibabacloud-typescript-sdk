@@ -31,7 +31,7 @@ export declare class UpdateUserBackupFileRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy****

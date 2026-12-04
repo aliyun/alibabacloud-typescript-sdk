@@ -3,8 +3,8 @@ export declare class CheckBackupEncryptionAuthorizedResponseBody extends $dara.M
     /**
      * @remarks
      * Indicates whether the account is authorized. Valid values:
-     * * 0: Not authorized.
-     * * 1: Authorized.
+     * - 0: Not authorized.
+     * - 1: Authorized.
      *
      * @example
      * 1
@@ -20,7 +20,7 @@ export declare class CheckBackupEncryptionAuthorizedResponseBody extends $dara.M
     requestId?: string;
     /**
      * @remarks
-     * The ARN of the backup encryption service-linked role.
+     * The ARN of the service-linked role for backup encryption.
      *
      * @example
      * acs:ram::1139916************:role/AliyunServiceRoleForRdsBackupEncryption

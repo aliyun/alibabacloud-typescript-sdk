@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstanceSSLRequest extends $dara.Model {
   /**
    * @remarks
-   * The authentication method for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+   * The authentication method for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
    * - **cert**
    * - **prefer**
    * - **verify-ca**
-   * - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later.
+   * - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later
    * 
    * > This parameter can be configured only when ClientCAEnabled is set to **1**.
    * 
@@ -19,9 +19,9 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   ACL?: string;
   /**
    * @remarks
-   * The certificate type for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
-   * - **aliyun**: Alibaba Cloud certificate. This is the default value.
-   * - **custom**: custom certificate.
+   * The certificate type for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
+   * - **aliyun** (default): uses the Alibaba Cloud certificate
+   * - **custom**: uses a custom certificate
    * > This parameter is required when SSLEnabled is set to **1**.
    * 
    * @example
@@ -30,7 +30,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   CAType?: string;
   /**
    * @remarks
-   * The content of the custom certificate for ApsaraDB RDS for SQL Server instances. Only the `pfx` format is supported.
+   * The content of the custom certificate for ApsaraDB RDS for SQL Server instances. Only the `pfx` certificate format is supported.
    * - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<certificate file name (with extension)>`
    * - Internal endpoint: `oss-<region ID>-internal.aliyuncs.com:<bucket name>:<certificate file name (with extension)>`
    * 
@@ -40,7 +40,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   certificate?: string;
   /**
    * @remarks
-   * The public key of the client certificate authorization authority for ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+   * The public key of the client certificate authorization authority for ApsaraDB RDS for PostgreSQL cloud disk instances.
    * 
    * > This parameter is required when ClientCAEnabled is set to **1**.
    * 
@@ -50,9 +50,9 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   clientCACert?: string;
   /**
    * @remarks
-   * Specifies whether to enable the client certificate authority (CA) public key for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
-   * - **1**: Enabled.
-   * - **0**: Disabled.
+   * Specifies whether to enable the client certificate authority (CA) public key for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
+   * - **1**: enable
+   * - **0**: disable
    * 
    * @example
    * 1
@@ -60,7 +60,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   clientCAEnabled?: number;
   /**
    * @remarks
-   * The client revocation certificate file for ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+   * The client revocation certificate file for ApsaraDB RDS for PostgreSQL cloud disk instances.
    * 
    * > This parameter is required when ClientCrlEnabled is set to **1**.
    * 
@@ -70,9 +70,9 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   clientCertRevocationList?: string;
   /**
    * @remarks
-   * Specifies whether to enable the client certificate revocation list (CRL) for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
-   * - **1**: Enabled.
-   * - **0**: Disabled.
+   * Specifies whether to enable the client certificate revocation list (CRL) for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
+   * - **1**: enable
+   * - **0**: disable
    * 
    * > This parameter can be configured only when ClientCAEnabled is set to **1**.
    * 
@@ -92,7 +92,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to query the ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 
@@ -104,8 +104,8 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
    * @remarks
    * The [forced SSL encryption switch](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server instances. Valid values:
    * 
-   * - **1**: Enabled.
-   * - **0**: Disabled.
+   * - **1**: enabled
+   * - **0**: disabled
    * 
    * @example
    * 1
@@ -123,11 +123,11 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   passWord?: string;
   /**
    * @remarks
-   * The authentication method for the replication permission of ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+   * The authentication method for the replication permission of ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
    * - **cert**
    * - **prefer**
    * - **verify-ca**
-   * - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later.
+   * - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later
    * > This parameter can be configured only when ClientCAEnabled is set to **1**.
    * 
    * @example
@@ -139,8 +139,8 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable SSL encryption. Valid values:
-   * - **1**: Enabled.
-   * - **0**: Disabled.
+   * * **1**: enable
+   * * **0**: disable
    * 
    * @example
    * 1
@@ -148,7 +148,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   SSLEnabled?: number;
   /**
    * @remarks
-   * The content of the custom certificate for the server of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+   * The content of the custom certificate for the server in ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances.
    * 
    * > This parameter is required when CAType is set to **custom**.
    * 
@@ -158,7 +158,7 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   serverCert?: string;
   /**
    * @remarks
-   * The private key of the server certificate for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+   * The private key of the server certificate for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances.
    * 
    * > This parameter is required when CAType is set to **custom**.
    * 
@@ -168,9 +168,9 @@ export class ModifyDBInstanceSSLRequest extends $dara.Model {
   serverKey?: string;
   /**
    * @remarks
-   * The [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for SQL Server instances. Connections that use a version lower than the specified version are rejected. Valid values: 1.0, 1.1, and 1.2.
+   * Specifies the [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for SQL Server instances. Connections using a version lower than the specified version are rejected. Valid values: 1.0, 1.1, and 1.2.
    * 
-   * For example, if you set this parameter to 1.1, the server accepts only client connection requests that use TLS 1.1 and TLS 1.2. Clients that attempt to establish connections by using TLS 1.0 are rejected.
+   * For example, if you select 1.1, the server accepts only client connection requests that use TLS 1.1 or TLS 1.2. Clients that attempt to establish connections by using TLS 1.0 are rejected.
    * 
    * @example
    * 1.1

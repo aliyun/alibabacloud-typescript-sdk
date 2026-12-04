@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMigrateTaskByIdRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+   * Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeMigrateTaskByIdRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The ID of the OSS backup migration task. You can call the DescribeMigrateTasks operation to query the ID.
+   * The ID of the backup-to-cloud task. You can call the DescribeMigrateTasks operation to query the ID.
    * 
    * This parameter is required.
    * 

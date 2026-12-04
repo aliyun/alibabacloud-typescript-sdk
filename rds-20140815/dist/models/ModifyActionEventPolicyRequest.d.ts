@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyActionEventPolicyRequest extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to enable the historical events feature. Valid values:
+     * Specifies whether to enable the event history feature. Valid values:
      * * **True**
      * * **False**
      *
@@ -15,7 +15,7 @@ export declare class ModifyActionEventPolicyRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call DescribeRegions to query the available regions.
+     * The region ID. You can call the DescribeRegions operation to query the region ID.
      *
      * This parameter is required.
      *

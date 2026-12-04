@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ValidateImportTaskRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+     * The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -78,7 +78,7 @@ export declare class ValidateImportTaskRequest extends $dara.Model {
     sourcePlatform?: string;
     /**
      * @remarks
-     * The port number for backup transmission.
+     * The port number used for backup transmission.
      *
      * This parameter is required.
      *
@@ -98,7 +98,7 @@ export declare class ValidateImportTaskRequest extends $dara.Model {
     user?: string;
     /**
      * @remarks
-     * The path to the XtraBackup tool on the source instance.
+     * The path of the XtraBackup tool on the source instance.
      *
      * @example
      * /usr/local/bin/xtrabackup

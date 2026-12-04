@@ -43,7 +43,7 @@ export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSup
   category?: string;
   /**
    * @remarks
-   * The list of available storage types.
+   * The list of supported storage types.
    */
   supportedStorageTypes?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorysSupportedStorageTypes[];
   static names(): { [key: string]: string } {
@@ -75,7 +75,7 @@ export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSup
 export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions extends $dara.Model {
   /**
    * @remarks
-   * The list of available instance editions.
+   * The list of supported instance editions.
    */
   supportedCategorys?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorys[];
   /**
@@ -115,7 +115,7 @@ export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSup
 export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines extends $dara.Model {
   /**
    * @remarks
-   * The database engine.
+   * The database engine type.
    * 
    * @example
    * MySQL
@@ -123,7 +123,7 @@ export class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines ex
   engine?: string;
   /**
    * @remarks
-   * The list of available database engine versions.
+   * The list of supported database engine versions.
    */
   supportedEngineVersions?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions[];
   static names(): { [key: string]: string } {
@@ -163,7 +163,7 @@ export class DescribeAvailableZonesResponseBodyAvailableZones extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The list of available database engines.
+   * The list of supported database engine types.
    */
   supportedEngines?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines[];
   /**

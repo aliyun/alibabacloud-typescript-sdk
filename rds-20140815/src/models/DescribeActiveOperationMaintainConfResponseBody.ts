@@ -13,7 +13,9 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   createdTime?: string;
   /**
    * @remarks
-   * The cycle time. Multiple values are separated by commas. If cycleType is Week, valid values are 1 to 7, which represent Monday to Sunday. If cycleType is Month, valid values are 1 to 28.
+   * The cycle time. Multiple values are separated by commas.
+   * - If cycleType is Week, valid values are 1 to 7, which represent Monday to Sunday.
+   * - If cycleType is Month, valid values are 1 to 28.
    * 
    * @example
    * 1
@@ -53,7 +55,7 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   modifiedTime?: string;
   /**
    * @remarks
-   * Specifies whether the configuration takes effect. Valid values: 
+   * Specifies whether the configuration is valid. Valid values: 
    * - 1: Valid. 
    * - 2: Invalid.
    * 
@@ -102,7 +104,7 @@ export class DescribeActiveOperationMaintainConfResponseBody extends $dara.Model
   config?: DescribeActiveOperationMaintainConfResponseBodyConfig;
   /**
    * @remarks
-   * Specifies whether the configuration has been set. The value is 0 when you access the configuration for the first time. Valid values:
+   * Specifies whether the configuration has been set. The value is 0 for the first access. Valid values:
    * - 1: Yes. 
    * - 0: No.
    * 

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpgradeDBProxyInstanceKernelVersionResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The ID of the database proxy.
+     * The proxy ID.
      *
      * @example
      * bu9****
@@ -10,7 +10,7 @@ export declare class UpgradeDBProxyInstanceKernelVersionResponseBody extends $da
     DBInstanceName?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 44537EC8-DFA2-4745-B579-E733FF2C5B9A
@@ -18,7 +18,7 @@ export declare class UpgradeDBProxyInstanceKernelVersionResponseBody extends $da
     requestId?: string;
     /**
      * @remarks
-     * The ID of the task.
+     * The task ID.
      *
      * @example
      * 334362871

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeActionEventPolicyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The status of the historical events feature.
+     * Indicates whether the event history feature is enabled.
      *
      * @example
      * True

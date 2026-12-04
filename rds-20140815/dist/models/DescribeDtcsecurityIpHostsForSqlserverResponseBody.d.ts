@@ -46,7 +46,7 @@ export declare class DescribeDTCSecurityIpHostsForSQLServerResponseBody extends 
     items?: DescribeDTCSecurityIpHostsForSQLServerResponseBodyItems;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 2CA62A70-2203-45C6-8E90-8971D5ACC0C2

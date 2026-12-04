@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeHistoryTasksRequest extends $dara.Model {
     /**
      * @remarks
-     * The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates no limit.
+     * The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.
      *
      * @example
      * 0
@@ -10,7 +10,7 @@ export declare class DescribeHistoryTasksRequest extends $dara.Model {
     fromExecTime?: number;
     /**
      * @remarks
-     * The start time of the time range to query the task start time. This parameter specifies that the start time of the task is later than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.
+     * The start time of the task start time range. This parameter specifies that only tasks whose start time is later than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.
      *
      * This parameter is required.
      *
@@ -37,7 +37,7 @@ export declare class DescribeHistoryTasksRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number of the query result. Valid values: positive integers.
+     * The page number of the returned page. Valid values: positive integers.
      * Default value: **1**.
      *
      * @example
@@ -75,9 +75,9 @@ export declare class DescribeHistoryTasksRequest extends $dara.Model {
      * @remarks
      * The task status. Valid values:
      * - **Scheduled**: Pending execution.
-     * - **Running**: Running.
-     * - **Succeed**: Succeeded.
-     * - **Failed**: Failed.
+     * - **Running**: Executing.
+     * - **Succeed**: Executed successfully.
+     * - **Failed**: Execution failed.
      * - **Cancelling**: Cancelling.
      * - **Canceled**: Canceled.
      * - **Waiting**: Waiting for the scheduled time.
@@ -106,7 +106,7 @@ export declare class DescribeHistoryTasksRequest extends $dara.Model {
     taskType?: string;
     /**
      * @remarks
-     * The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than or equal to the specified value. Unit: seconds. Default value: 0, which indicates no limit.
+     * The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than this value. Unit: seconds. Default value: 0, which indicates no limit.
      *
      * @example
      * 0
@@ -114,7 +114,7 @@ export declare class DescribeHistoryTasksRequest extends $dara.Model {
     toExecTime?: number;
     /**
      * @remarks
-     * The end time of the time range to query the task start time. This parameter specifies that the start time of the task is earlier than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+     * The end time of the task start time range. This parameter specifies that only tasks whose start time is earlier than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
      *
      * This parameter is required.
      *

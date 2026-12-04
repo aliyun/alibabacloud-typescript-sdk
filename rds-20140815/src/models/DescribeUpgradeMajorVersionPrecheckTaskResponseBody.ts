@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The time when the check is performed. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when the pre-check is performed. The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1635143903000
@@ -13,15 +13,15 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
   checkTime?: string;
   /**
    * @remarks
-   * The content of the check report for the major engine version upgrade.
+   * The content of the pre-check report for the major engine version upgrade.
    * 
    * @example
-   * [user_check_report]User check success\\n[pg_upgrade_internal.log]Performing...
+   * [user_check_report]User check success\n[pg_upgrade_internal.log]Performing...
    */
   detail?: string;
   /**
    * @remarks
-   * The expiration time of the check report. The value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration time of the pre-check report. The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1635748703000
@@ -29,7 +29,7 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
   effectiveTime?: string;
   /**
    * @remarks
-   * The recommended minimum disk capacity for the upgrade. Unit: GB.
+   * The minimum recommended disk capacity for the upgrade. Unit: GB.
    * 
    * > This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.
    * 
@@ -39,7 +39,7 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
   recommendDiskSize?: number;
   /**
    * @remarks
-   * The recommended minimum memory size for the upgrade. Unit: GB.
+   * The minimum recommended memory size for the upgrade. Unit: GB.
    * 
    * > This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.
    * 
@@ -61,12 +61,14 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
   recommendMemSize?: number;
   /**
    * @remarks
-   * The result of the check for the major engine version upgrade. Valid values:
-   * - Success: The check is successful.
-   * - Fail: The check fails.
-   * - warning: A warning is returned. You must check the report to determine whether to continue the upgrade.
+   * The result of the pre-check for the major engine version upgrade.
    * 
-   * > If the check result is **Fail**, check the value of the **Detail** parameter, troubleshoot the error, and try again. For more information about common errors and solutions, see [Interpret check reports for major engine version upgrades of ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/218391.html).
+   * Valid values:
+   * - Success: The pre-check is successful.
+   * - Fail: The pre-check fails.
+   * - warning: A warning is returned. You must check the report to determine whether to proceed with the upgrade.
+   * 
+   * > If the result is **Fail**, check the value of the **Detail** parameter to troubleshoot the error and try again. For more information about common errors and solutions, see [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html).
    * 
    * @example
    * Success
@@ -90,7 +92,7 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
   targetMajorVersion?: string;
   /**
    * @remarks
-   * The ID of the check task before the major engine version upgrade.
+   * The ID of the pre-check task for the major engine version upgrade.
    * 
    * @example
    * 416980000
@@ -148,7 +150,7 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends $d
 export class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of attributes in the check reports for major engine version upgrades.
+   * The list of attributes in the pre-check report for the major engine version upgrade.
    */
   items?: DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems[];
   /**
@@ -177,7 +179,7 @@ export class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries in the upgrade check report.
+   * The total number of entries in the pre-check report for the major engine version upgrade.
    * 
    * @example
    * 1

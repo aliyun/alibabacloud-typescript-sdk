@@ -82,7 +82,7 @@ export class DescribeParameterGroupsResponseBody extends $dara.Model {
   parameterGroups?: DescribeParameterGroupsResponseBodyParameterGroups;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D4A23265-C5B6-42E1-98A0-EFA1EB42E723
@@ -92,9 +92,9 @@ export class DescribeParameterGroupsResponseBody extends $dara.Model {
    * @remarks
    * **[Deprecated]** Indicates whether the specified region has parameter templates. Valid values:
    * 
-   * * true: No parameter templates exist.
-   * * false: Parameter templates exist.
-   * >Warning: This parameter is deprecated and is not recommended.
+   * * true: The region does not have parameter templates.
+   * * false: The region has parameter templates.
+   * >Warning: This parameter is deprecated. We recommend that you do not use it.
    * 
    * @example
    * false

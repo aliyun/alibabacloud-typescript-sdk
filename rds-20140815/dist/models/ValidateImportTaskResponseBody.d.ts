@@ -10,7 +10,7 @@ export declare class ValidateImportTaskResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The ID of the pre-check task.
+     * The ID of the precheck task.
      *
      * @example
      * 12345

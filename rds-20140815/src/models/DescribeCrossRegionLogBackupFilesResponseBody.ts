@@ -89,7 +89,7 @@ export class DescribeCrossRegionLogBackupFilesResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * @example
    * 2019-06-15T12:10:00Z
@@ -98,7 +98,7 @@ export class DescribeCrossRegionLogBackupFilesResponseBody extends $dara.Model {
   items?: DescribeCrossRegionLogBackupFilesResponseBodyItems;
   /**
    * @remarks
-   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+   * The page number. Valid values: integers greater than 0 and up to the maximum integer value.
    * 
    * Default value: **1**.
    * 
@@ -108,7 +108,7 @@ export class DescribeCrossRegionLogBackupFilesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of backup files on the current page.
+   * The number of backup files returned on the current page.
    * 
    * @example
    * 30
@@ -132,7 +132,7 @@ export class DescribeCrossRegionLogBackupFilesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * @example
    * 2019-05-30T12:10:00Z
@@ -140,7 +140,7 @@ export class DescribeCrossRegionLogBackupFilesResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 100

@@ -363,6 +363,7 @@ export class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute ext
   canTempUpgrade?: boolean;
   category?: string;
   coldDataEnabled?: boolean;
+  coldDataType?: string;
   collation?: string;
   compressionMode?: string;
   compressionRatio?: string;
@@ -463,6 +464,7 @@ export class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute ext
       canTempUpgrade: 'CanTempUpgrade',
       category: 'Category',
       coldDataEnabled: 'ColdDataEnabled',
+      coldDataType: 'ColdDataType',
       collation: 'Collation',
       compressionMode: 'CompressionMode',
       compressionRatio: 'CompressionRatio',
@@ -562,6 +564,7 @@ export class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute ext
       canTempUpgrade: 'boolean',
       category: 'string',
       coldDataEnabled: 'boolean',
+      coldDataType: 'string',
       collation: 'string',
       compressionMode: 'string',
       compressionRatio: 'string',

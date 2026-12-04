@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateCloudMigrationTaskResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The name of the destination instance.
+     * The name of the target instance.
      *
      * @example
      * pgm-bp102g323jd4****

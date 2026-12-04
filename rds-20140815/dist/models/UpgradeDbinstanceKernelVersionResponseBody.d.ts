@@ -10,7 +10,7 @@ export declare class UpgradeDBInstanceKernelVersionResponseBody extends $dara.Mo
     DBInstanceName?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * DA2ECBA0-4745-4491-9166-799FF8984AC9
@@ -26,7 +26,7 @@ export declare class UpgradeDBInstanceKernelVersionResponseBody extends $dara.Mo
     targetMinorVersion?: string;
     /**
      * @remarks
-     * The ID of the task.
+     * The task ID.
      *
      * @example
      * 226917711

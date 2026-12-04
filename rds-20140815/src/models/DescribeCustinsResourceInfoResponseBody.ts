@@ -53,7 +53,7 @@ export class DescribeCustinsResourceInfoResponseBodyData extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The maximum number of I/O requests per second.
+   * The maximum number of I/O operations per second.
    * 
    * @example
    * 20
@@ -101,7 +101,7 @@ export class DescribeCustinsResourceInfoResponseBodyData extends $dara.Model {
   maxIopsAdjustDeadline?: string;
   /**
    * @remarks
-   * The maximum number of I/O requests per second.
+   * The maximum number of I/O operations per second.
    * 
    * @example
    * 100
@@ -109,7 +109,7 @@ export class DescribeCustinsResourceInfoResponseBodyData extends $dara.Model {
   maxIopsIncreaseRatio?: string;
   /**
    * @remarks
-   * The maximum number of I/O requests per second.
+   * The maximum number of I/O operations per second.
    * 
    * @example
    * 20
@@ -117,7 +117,7 @@ export class DescribeCustinsResourceInfoResponseBodyData extends $dara.Model {
   maxIopsIncreaseRatioValue?: string;
   /**
    * @remarks
-   * The maximum adjustable ratio for the memory.
+   * The maximum adjustable ratio for memory.
    * 
    * @example
    * 60
@@ -173,7 +173,7 @@ export class DescribeCustinsResourceInfoResponseBodyData extends $dara.Model {
   originMaxConn?: string;
   /**
    * @remarks
-   * The maximum number of I/O requests per second.
+   * The maximum number of I/O operations per second.
    * 
    * @example
    * 20

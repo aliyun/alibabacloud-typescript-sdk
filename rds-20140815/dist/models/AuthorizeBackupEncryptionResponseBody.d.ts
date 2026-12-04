@@ -12,7 +12,7 @@ export declare class AuthorizeBackupEncryptionResponseBody extends $dara.Model {
     authorizationState?: number;
     /**
      * @remarks
-     * The error message.
+     * The error message returned by the API.
      *
      * @example
      * create backup encrypt service linked role error.

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyActionEventPolicyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The status of the historical events feature.
+     * Indicates whether the event history feature is enabled.
      *
      * @example
      * True
@@ -10,7 +10,7 @@ export declare class ModifyActionEventPolicyResponseBody extends $dara.Model {
     enableEventLog?: string;
     /**
      * @remarks
-     * The region ID for which the historical events feature is enabled or disabled.
+     * The ID of the region where the event history feature is enabled or disabled.
      *
      * @example
      * cn-hangzhou

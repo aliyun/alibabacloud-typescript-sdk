@@ -10,7 +10,7 @@ export declare class CreateGADInstanceResponseBodyResult extends $dara.Model {
     createMemberCount?: string;
     /**
      * @remarks
-     * The ID of the global active database cluster.
+     * The ID of the GAD cluster.
      *
      * @example
      * gad-rm-bp1npi2j8****

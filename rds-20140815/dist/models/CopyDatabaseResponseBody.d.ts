@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CopyDatabaseResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The database name.
+     * The name of the database.
      *
      * @example
      * test02
@@ -10,7 +10,7 @@ export declare class CopyDatabaseResponseBody extends $dara.Model {
     DBName?: string;
     /**
      * @remarks
-     * The database status. Valid values:
+     * The status of the database. Valid values:
      * * **Creating**: The database is being created.
      * * **Running**: The database is running.
      * * **Deleting**: The database is being deleted.
@@ -21,7 +21,7 @@ export declare class CopyDatabaseResponseBody extends $dara.Model {
     DBStatus?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -29,7 +29,7 @@ export declare class CopyDatabaseResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The task ID.
+     * The ID of the task.
      *
      * @example
      * 2562****

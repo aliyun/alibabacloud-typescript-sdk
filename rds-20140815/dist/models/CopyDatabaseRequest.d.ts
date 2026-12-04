@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CopyDatabaseRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance name. **This parameter is required**.
+     * The name of the instance. **This parameter is required.**
      *
      * @example
      * rm-wz9s06u4drm******
@@ -10,7 +10,7 @@ export declare class CopyDatabaseRequest extends $dara.Model {
     DBInstanceName?: string;
     /**
      * @remarks
-     * The destination database name. **This parameter is required**.
+     * The name of the destination database. **This parameter is required.**
      *
      * @example
      * db2***
@@ -19,7 +19,7 @@ export declare class CopyDatabaseRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The reserved account.
+     * Specifies whether to retain the accounts.
      *
      * @example
      * 1
@@ -27,7 +27,7 @@ export declare class CopyDatabaseRequest extends $dara.Model {
     reserveAccount?: number;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-acfmy*****
@@ -37,7 +37,7 @@ export declare class CopyDatabaseRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The source database name. **This parameter is required**.
+     * The name of the source database. **This parameter is required.**
      *
      * @example
      * db1***

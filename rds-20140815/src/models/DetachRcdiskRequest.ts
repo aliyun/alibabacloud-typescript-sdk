@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetachRCDiskRequest extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter that is not currently supported.
    * 
    * @example
    * none
@@ -13,7 +13,7 @@ export class DetachRCDiskRequest extends $dara.Model {
   deleteWithInstance?: boolean;
   /**
    * @remarks
-   * The ID of the cloud disk to detach.
+   * The ID of the cloud disk to be detached.
    * 
    * This parameter is required.
    * 

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class TransformDBInstancePayTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The billing method. Valid values:
-   * - POSTPAY: Pay-as-you-go.
-   * - PREPAY: Subscription.
+   * The billing method.
+   * - POSTPAY: pay-as-you-go
+   * - PREPAY: subscription
    * 
    * @example
    * POSTPAY
@@ -32,7 +32,7 @@ export class TransformDBInstancePayTypeResponseBody extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 20515760028****
@@ -40,7 +40,7 @@ export class TransformDBInstancePayTypeResponseBody extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5E6E09DE-5B12-4BFF-A55E-1C86EDE06D9A

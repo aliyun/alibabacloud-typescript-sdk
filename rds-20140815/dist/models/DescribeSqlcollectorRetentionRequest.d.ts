@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeSQLCollectorRetentionRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
      *
      * This parameter is required.
      *
@@ -14,7 +14,7 @@ export declare class DescribeSQLCollectorRetentionRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to obtain the resource group ID.
      *
      * @example
      * rg-acfmy****

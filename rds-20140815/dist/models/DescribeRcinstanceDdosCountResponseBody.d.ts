@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeRCInstanceDdosCountResponseBodyDdosCount extends $dara.Model {
     /**
      * @remarks
-     * The number of instances under blackhole filtering.
+     * The number of instances that are in the blackhole filtering status.
      *
      * @example
      * 0
@@ -10,7 +10,7 @@ export declare class DescribeRCInstanceDdosCountResponseBodyDdosCount extends $d
     blackholeCount?: string;
     /**
      * @remarks
-     * The number of instances that are undergoing traffic scrubbing.
+     * The number of instances for which traffic is being scrubbed.
      *
      * @example
      * 0

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeOssDownloadsRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -23,7 +23,7 @@ export declare class DescribeOssDownloadsRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The ID of the resource group.
+     * The resource group ID.
      *
      * @example
      * rg-acfmy****

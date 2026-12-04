@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstanceVectorSupportStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+   * The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ModifyDBInstanceVectorSupportStatusRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Scheduled
+   * ON
    */
   status?: string;
   static names(): { [key: string]: string } {

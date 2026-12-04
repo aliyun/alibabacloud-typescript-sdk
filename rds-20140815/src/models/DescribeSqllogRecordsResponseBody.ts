@@ -84,7 +84,7 @@ export class DescribeSQLLogRecordsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of SQL audit logs on the current page.
+   * The number of SQL Audit logs on the current page.
    * 
    * @example
    * 30

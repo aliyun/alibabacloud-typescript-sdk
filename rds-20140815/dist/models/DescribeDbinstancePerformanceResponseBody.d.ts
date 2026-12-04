@@ -66,7 +66,7 @@ export declare class DescribeDBInstancePerformanceResponseBody extends $dara.Mod
     DBInstanceId?: string;
     /**
      * @remarks
-     * The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+     * The end time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.
      *
      * @example
      * 2012-06-19T15:00Z
@@ -91,7 +91,7 @@ export declare class DescribeDBInstancePerformanceResponseBody extends $dara.Mod
     requestId?: string;
     /**
      * @remarks
-     * The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+     * The start time of the query. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time is in UTC.
      *
      * @example
      * 2012-06-10T15:00Z

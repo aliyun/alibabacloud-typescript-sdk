@@ -15,8 +15,8 @@ export class DescribeRCInstancesResponseBodyRCInstancesTagResources extends $dar
    * @remarks
    * The resource type. Valid values:
    * 
-   * - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance
-   * - `ALIYUN::RDS::CUSTOM`: RDS Custom instance
+   * - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance.
+   * - `ALIYUN::RDS::CUSTOM`: RDS Custom instance.
    * 
    * @example
    * ALIYUN::RDS::CUSTOM
@@ -78,8 +78,8 @@ export class DescribeRCInstancesResponseBodyRCInstancesTags extends $dara.Model 
    * @remarks
    * The resource type. Valid values:
    * 
-   * - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance
-   * - `ALIYUN::RDS::CUSTOM`: RDS Custom instance
+   * - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance.
+   * - `ALIYUN::RDS::CUSTOM`: RDS Custom instance.
    * 
    * @example
    * ALIYUN::RDS::CUSTOM
@@ -220,10 +220,10 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
-   * Specifies whether the instance is allowed to join an ACK cluster. If the parameter settings are **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances** API operation to efficiently manage containerized applications. Valid values:
+   * Specifies whether the instance can be added to an ACK cluster. If the parameter settings are **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances** API operation to efficiently manage containerized applications. Valid values:
    * 
-   * - **1**: yes
-   * - **0** (default): no
+   * - **1**: yes.
+   * - **0**: no. This is the default value.
    * 
    * @example
    * 0
@@ -247,7 +247,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   deploymentSetId?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the instance.
    * 
    * @example
    * test
@@ -263,9 +263,9 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   ecsHostName?: string;
   /**
    * @remarks
-   * The time when the instance expires. The time follows the ISO 8601 standard and uses the UTC+0 time zone in the `yyyy-MM-ddTHH:mm:ssZ` format.
+   * The time when the instance expires. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
    * 
-   * > The expiration time displayed in the console is 8 hours ahead of this time.
+   * > The expiration time displayed in the console is 8 hours ahead of the UTC time.
    * 
    * @example
    * 2025-05-02T16:00:00Z
@@ -273,7 +273,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The time when the task was created in GMT.
+   * The time when the instance was created in GMT.
    * 
    * @example
    * 2023-03-22 07:56:53.0
@@ -289,7 +289,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   hostIp?: string;
   /**
    * @remarks
-   * The hostname of the host.
+   * The hostname.
    * 
    * @example
    * i-2zeaiz4g9u23f40m****
@@ -305,9 +305,9 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The billing method. Valid values:
-   * * **PrePaid**: subscription
-   * * **PostPaid**: pay-as-you-go
+   * The billing method of the instance. Valid values:
+   * * **PrePaid**: subscription.
+   * * **PostPaid**: pay-as-you-go.
    * 
    * @example
    * PrePaid
@@ -375,7 +375,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   OSName?: string;
   /**
    * @remarks
-   * The type of the operating system. The operating system can be Windows Server or Linux. Valid values:
+   * The type of the operating system, which can be Windows Server or Linux. Valid values:
    * 
    * - windows
    * - linux
@@ -410,7 +410,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The bidding strategy for the pay-as-you-go instance. Valid values:
+   * The bidding policy for the pay-as-you-go instance. Valid values:
    * 
    * - **NoSpot**: The instance is a regular pay-as-you-go instance.
    * - **SpotAsPriceGo**: The system automatically places bids based on the current market price.
@@ -429,7 +429,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The instance status. Valid values:
+   * The status of the instance. Valid values:
    * 
    * - **Pending**: The instance is being created.
    * - **Running**: The instance is running.
@@ -445,7 +445,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The stop mode of the instance. KeepCharging indicates the standard mode. StopCharging indicates the economical mode. Not-applicable indicates that the instance does not support the economical mode.
+   * The stop mode of the instance. KeepCharging indicates the standard stop mode. StopCharging indicates the economical stop mode. Not-applicable indicates that the instance does not support the economical stop mode.
    * 
    * @example
    * KeepCharging
@@ -453,12 +453,12 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   stoppedMode?: string;
   /**
    * @remarks
-   * The queried instance and tag details.
+   * The details of the queried instances and tags.
    */
   tagResources?: DescribeRCInstancesResponseBodyRCInstancesTagResources[];
   /**
    * @remarks
-   * The tag details.
+   * The details of the tags.
    */
   tags?: DescribeRCInstancesResponseBodyRCInstancesTags[];
   /**
@@ -471,7 +471,7 @@ export class DescribeRCInstancesResponseBodyRCInstances extends $dara.Model {
   vpcAttributes?: DescribeRCInstancesResponseBodyRCInstancesVpcAttributes;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-uf6f7l4fg90****

@@ -13,7 +13,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolListDataDisk extends $dara.Mo
   category?: string;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -21,10 +21,10 @@ export class DescribeRCNodePoolResponseBodyNodePoolListDataDisk extends $dara.Mo
   deleteWithInstance?: boolean;
   /**
    * @remarks
-   * Indicates whether the cloud disk is encrypted. Valid values:
+   * Specifies whether to encrypt the cloud disk. Valid values:
    * 
-   * - **true**: The cloud disk is encrypted.
-   * - **false** (default): The cloud disk is not encrypted.
+   * - **true**: yes
+   * - **false** (default): no
    * 
    * @example
    * false
@@ -32,7 +32,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolListDataDisk extends $dara.Mo
   encrypted?: string;
   /**
    * @remarks
-   * The performance level of the ESSD cloud disk. Valid values:
+   * The performance level of the cloud disk. Valid values:
    * 
    * - **PL0**: A single cloud disk delivers up to 10,000 random read/write IOPS.
    * - **PL1**: A single cloud disk delivers up to 50,000 random read/write IOPS.
@@ -91,7 +91,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolListSystemDisk extends $dara.
   category?: string;
   /**
    * @remarks
-   * The performance level of the ESSD cloud disk. Valid values:
+   * The performance level of the cloud disk. Valid values:
    * 
    * - **PL0**: A single cloud disk delivers up to 10,000 random read/write IOPS.
    * - **PL1**: A single cloud disk delivers up to 50,000 random read/write IOPS.
@@ -178,9 +178,9 @@ export class DescribeRCNodePoolResponseBodyNodePoolListTag extends $dara.Model {
 export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic payment is enabled. Valid values:
+   * Specifies whether to enable automatic payment. Valid values:
    * - **true** (default): Automatic payment is enabled. Make sure that your account balance is sufficient.
-   * - **false**: Only an order is generated and no payment is made.
+   * - **false**: An order is generated but no payment is made.
    * 
    * @example
    * true
@@ -188,10 +188,10 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * Indicates whether auto-renewal is enabled for the instance. Valid values:
+   * Specifies whether to enable auto-renewal for the instance. Valid values:
    * 
-   * * **true** (default): Auto-renewal is enabled.
-   * * **false**: Auto-renewal is disabled.
+   * * **true** (default): yes
+   * * **false**: no
    * 
    * @example
    * true
@@ -207,7 +207,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Indicates whether joining an ACK cluster is allowed.
+   * Specifies whether the node pool is allowed to join an ACK cluster.
    * 
    * @example
    * 1
@@ -253,8 +253,8 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * * **Prepaid**: Subscription.
-   * * **Postpaid**: Pay-as-you-go.
+   * * **Prepaid**: subscription
+   * * **Postpaid**: pay-as-you-go
    * 
    * @example
    * Prepaid
@@ -278,7 +278,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -286,7 +286,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   internetChargeType?: string;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -294,7 +294,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   internetMaxBandwidthOut?: number;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -342,9 +342,9 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The unit of the subscription duration for the subscription Billable methods. Valid values:
-   * - **Year**: Year.
-   * - **Month** (default): Month.
+   * The unit of the billing duration for the subscription billing method. Valid values:
+   * - **Year**: year
+   * - **Month** (default): month
    * 
    * @example
    * Year
@@ -360,7 +360,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-acfmy****
@@ -368,7 +368,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -376,7 +376,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   securityEnhancementStrategy?: string;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-uf6av412xaxixuez****
@@ -384,7 +384,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * A reserved parameter. This parameter is not supported.
+   * A reserved parameter. This parameter is not currently supported.
    * 
    * @example
    * None
@@ -392,7 +392,7 @@ export class DescribeRCNodePoolResponseBodyNodePoolList extends $dara.Model {
   spotStrategy?: string;
   /**
    * @remarks
-   * The specifications of the system cloud disk.
+   * The system cloud disk specifications.
    */
   systemDisk?: DescribeRCNodePoolResponseBodyNodePoolListSystemDisk;
   /**

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteAccountResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 91E855E5-7E80-4955-929B-C74EE1D38C66

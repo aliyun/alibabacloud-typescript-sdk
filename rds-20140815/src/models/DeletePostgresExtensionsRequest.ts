@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeletePostgresExtensionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and you must ensure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -23,7 +23,7 @@ export class DeletePostgresExtensionsRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The name of the database where the extension resides. Separate multiple databases with commas (,).
+   * The names of the databases where the extensions reside. Separate multiple database names with commas (,).
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class DeletePostgresExtensionsRequest extends $dara.Model {
   DBNames?: string;
   /**
    * @remarks
-   * The name of the extension. Separate multiple extensions with commas (,).
+   * The names of the extensions. Separate multiple extension names with commas (,).
    * 
    * This parameter is required.
    * 

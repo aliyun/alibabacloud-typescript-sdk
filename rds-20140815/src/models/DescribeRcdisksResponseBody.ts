@@ -45,7 +45,7 @@ export class DescribeRCDisksResponseBodyDisksTag extends $dara.Model {
 export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   /**
    * @remarks
-   * The time when the disk was attached.
+   * The time when the cloud disk was attached.
    * 
    * @example
    * 2017-12-05T2340:00Z
@@ -53,21 +53,20 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   attachedTime?: string;
   /**
    * @remarks
-   * Indicates whether burstable performance is enabled. Valid values:
-   * 
+   * Specifies whether bursting is enabled. Valid values:
    * - true: Yes.
    * - false: No.
-   * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL cloud disks.
+   * This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL disks.
    */
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The disk category. Valid values:
+   * The category of the cloud disk. Valid values:
    * 
-   * - **cloud_efficiency**: Ultra cloud disk.
-   * - **cloud_ssd**: Standard SSD cloud disk.
-   * - **cloud_essd**: ESSD cloud disk.
-   * - **cloud_auto**: Premium performance disk.
+   * - **cloud_efficiency**: ultra disk
+   * - **cloud_ssd**: standard SSD
+   * - **cloud_essd**: ESSD
+   * - **cloud_auto**: premium performance disk
    * 
    * @example
    * cloud_auto
@@ -75,7 +74,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The time when the cloud disk was created. The time follows the ISO 8601 standard and is displayed in UTC.
+   * The time when the cloud disk was created. The time is displayed in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2024-10-22T02:41:37Z
@@ -83,7 +82,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * Indicates whether automatic snapshots are deleted along with the cloud disk. Valid values:
+   * Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:
    * - true: Deletes the snapshots on the cloud disk.
    * - false: Retains the snapshots on the cloud disk.
    * 
@@ -93,10 +92,9 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   deleteAutoSnapshot?: boolean;
   /**
    * @remarks
-   * Indicates whether the disk is released when the instance is released. Valid values:
-   * 
-   * - true: The disk is released when the instance is released.
-   * - false: The disk is retained when the instance is released.
+   * Specifies whether to release the cloud disk when the instance is released. Valid values:
+   * - true: Releases the cloud disk when the instance is released.
+   * - false: Retains the cloud disk when the instance is released.
    * 
    * @example
    * true
@@ -104,7 +102,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   deleteWithInstance?: boolean;
   /**
    * @remarks
-   * The disk description.
+   * The description of the cloud disk.
    * 
    * @example
    * zd_test
@@ -112,7 +110,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The mount point of the disk.
+   * The mount point of the cloud disk.
    * 
    * @example
    * /dev/xvda
@@ -120,9 +118,9 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   device?: string;
   /**
    * @remarks
-   * The billing method of the disk.
+   * The billing method of the cloud disk.
    * 
-   * Only **PostPaid** (pay-as-you-go) is supported.
+   * Only **PostPaid** is supported: pay-as-you-go.
    * 
    * @example
    * PostPaid
@@ -130,7 +128,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   diskChargeType?: string;
   /**
    * @remarks
-   * The disk ID.
+   * The cloud disk ID.
    * 
    * @example
    * rcd-wz9f3peueu5npsl****
@@ -138,7 +136,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The disk name.
+   * The cloud disk name.
    * 
    * @example
    * fvt-ecs-bcfb3627
@@ -146,9 +144,9 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   diskName?: string;
   /**
    * @remarks
-   * Indicates whether the cloud disk is encrypted. Valid values:
+   * Specifies whether to filter only encrypted cloud disks. Valid values:
    * - true: Yes.
-   * - false: No.
+   * - false (default): No.
    * 
    * @example
    * true
@@ -164,8 +162,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50,000}.
-   * 
+   * The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}. Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
    * This parameter is supported only when Category is set to cloud_auto.
    * 
    * @example
@@ -174,7 +171,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   IOPS?: number;
   /**
    * @remarks
-   * The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
+   * The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
    * 
    * @example
    * m-2zeb24dw6wripjn2****
@@ -190,12 +187,12 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The performance level of the ESSD cloud disk (not standard SSD). Valid values:
+   * The performance level of the ESSD. Valid values:
    * 
-   * - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
-   * - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
-   * - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
-   * - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
+   * - PL0: up to 10,000 random read/write IOPS per disk
+   * - PL1: up to 50,000 random read/write IOPS per disk
+   * - PL2: up to 100,000 random read/write IOPS per disk
+   * - PL3: up to 1,000,000 random read/write IOPS per disk
    * 
    * @example
    * PL0
@@ -203,7 +200,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * Indicates whether the disk is removable.
+   * Specifies whether the cloud disk is detachable.
    */
   portable?: boolean;
   /**
@@ -216,7 +213,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the disk belongs.
+   * The ID of the resource group to which the cloud disk belongs.
    * 
    * @example
    * rg-aekzescnje5khnq
@@ -224,7 +221,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The serial number of the disk.
+   * The serial number of the cloud disk.
    * 
    * @example
    * bp18um4r4f2fve2****
@@ -232,7 +229,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   serialNumber?: string;
   /**
    * @remarks
-   * The disk size. Unit: GiB.
+   * The size of the cloud disk. Unit: GiB.
    * 
    * @example
    * 60
@@ -240,9 +237,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The ID of the snapshot used to create the cloud disk.
-   * 
-   * If no snapshot was specified when the cloud disk was created, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
+   * The ID of the snapshot used to create the cloud disk. If no snapshot was specified when the cloud disk was created, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
    * 
    * @example
    * rcds-bp67acfmxazb4p****
@@ -250,9 +245,9 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   sourceSnapshotId?: string;
   /**
    * @remarks
-   * The disk status. Valid values:
+   * The cloud disk status. Valid values:
    * - In_use: In use.
-   * - Available: Available.
+   * - Available: Unattached.
    * - Attaching: Attaching.
    * - Detaching: Detaching.
    * - Creating: Creating.
@@ -264,7 +259,7 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, the value is empty.
+   * The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, this parameter is empty.
    * 
    * @example
    * dbsc-cn-zvp2rl601****
@@ -280,12 +275,12 @@ export class DescribeRCDisksResponseBodyDisks extends $dara.Model {
   storageSetId?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: DescribeRCDisksResponseBodyDisksTag[];
   /**
    * @remarks
-   * The disk type. Valid values:
+   * The cloud disk type. Valid values:
    * - system: System cloud disk.
    * - data: Data cloud disk.
    * 

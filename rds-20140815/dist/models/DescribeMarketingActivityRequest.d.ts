@@ -12,8 +12,9 @@ export declare class DescribeMarketingActivityRequest extends $dara.Model {
     aliUid?: number;
     /**
      * @remarks
-     * - China site: 26842
-     * - International site: 26888
+     * The business ID. Valid values:
+     * - 26842: Chinese mainland.
+     * - 26888: International.
      *
      * @example
      * 26842
@@ -21,7 +22,7 @@ export declare class DescribeMarketingActivityRequest extends $dara.Model {
     bid?: string;
     /**
      * @remarks
-     * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+     * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. It cannot contain non-ASCII characters.
      *
      * @example
      * ETnLKlblzczshOTUbOCzxxxxxxx

@@ -3,7 +3,7 @@ export declare class ListTagResourcesRequestTag extends $dara.Model {
     /**
      * @remarks
      * The tag key. You can query N tag keys at a time. Valid values of N: **1** to **20**. Empty strings are not allowed.
-     * >You must specify at least one of the **ResourceId** and **Tag.Key** parameters.
+     * > You must specify at least one of the **ResourceId** and **Tag.Key** parameters.
      *
      * @example
      * testkey1
@@ -11,7 +11,7 @@ export declare class ListTagResourcesRequestTag extends $dara.Model {
     key?: string;
     /**
      * @remarks
-     * The tag value that corresponds to the tag key. You can query N tag values at a time. Valid values of N: **1** to **20**. Empty strings are allowed.
+     * The tag value corresponding to the tag key. You can query N tag values at a time. Valid values of N: **1** to **20**. Empty strings are allowed.
      *
      * @example
      * testvalue1
@@ -31,7 +31,7 @@ export declare class ListTagResourcesRequestTag extends $dara.Model {
 export declare class ListTagResourcesRequest extends $dara.Model {
     /**
      * @remarks
-     * The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, pass in the token returned from the previous query to continue the query.
+     * The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, you can pass the token returned from the previous query to continue the query.
      *
      * @example
      * 212db86sca4384811e0b5e8707ec21345
@@ -40,7 +40,7 @@ export declare class ListTagResourcesRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query available region IDs.
+     * The region ID. You can call the DescribeRegions operation to view available region IDs.
      *
      * This parameter is required.
      *
@@ -50,11 +50,11 @@ export declare class ListTagResourcesRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The list of instance IDs. You can query tags for multiple instances at a time. Valid values of the number of instances: **1** to **50**.
-     * >You must specify at least one of the **ResourceId** and **Tag.Key** parameters.
+     * The instance IDs. You can query the labels of multiple instances at a time. Valid values: **1** to **50**.
+     * > You must specify at least one of the **ResourceId** and **Tag.Key** parameters.
      *
      * @example
-     * rm-uf6wjk5xxxxxxx
+     * ["rm-uf6wjk****"]
      */
     resourceId?: string[];
     resourceOwnerAccount?: string;
@@ -63,11 +63,11 @@ export declare class ListTagResourcesRequest extends $dara.Model {
      * @remarks
      * The resource type. Valid values:
      *
-     * - **INSTANCE**: regular ApsaraDB RDS instance.
-     * - **CUSTOM**: RDS Custom instance.
-     * - **CUSTOMDEPLOYMENTSET**: RDS Custom deployment set.
-     * - **CUSTOMDISK**: RDS Custom cloud disk.
-     * - **CUSTOMSNAPSHOT**: RDS Custom snapshot.
+     * - **INSTANCE**: regular ApsaraDB RDS instance
+     * - **CUSTOM**: RDS Custom instance
+     * - **CUSTOMDEPLOYMENTSET**: RDS Custom deployment set
+     * - **CUSTOMDISK**: RDS Custom cloud disk
+     * - **CUSTOMSNAPSHOT**: RDS Custom snapshot
      *
      * This parameter is required.
      *

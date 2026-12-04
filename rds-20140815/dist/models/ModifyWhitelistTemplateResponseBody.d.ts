@@ -3,8 +3,8 @@ export declare class ModifyWhitelistTemplateResponseBodyData extends $dara.Model
     /**
      * @remarks
      * The returned status. Valid values:
-     * - **ok**: Normal response.
-     * - **error**: Error response.
+     * - **ok**: Normal.
+     * - **error**: Error.
      *
      * @example
      * ok
@@ -61,7 +61,7 @@ export declare class ModifyWhitelistTemplateResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The request ID. The ID is unique for each request and can be used for troubleshooting.
+     * The ID of the request. Each request has a unique ID to facilitate troubleshooting.
      *
      * @example
      * 08A3B71B-FE08-4B03-974F-CC7EA6DB1828
@@ -71,8 +71,8 @@ export declare class ModifyWhitelistTemplateResponseBody extends $dara.Model {
      * @remarks
      * Indicates whether the request was successful. Valid values:
      *
-     * - **true**: The request was successful.
-     * - **false**: The request failed.
+     * - **true**: Successful.
+     * - **false**: Failed.
      *
      * @example
      * true

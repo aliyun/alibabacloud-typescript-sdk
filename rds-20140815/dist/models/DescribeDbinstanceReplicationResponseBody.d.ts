@@ -10,7 +10,7 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
     channelName?: string;
     /**
      * @remarks
-     * The executed GTID set.
+     * The set of executed GTIDs.
      *
      * @example
      * bd2a34b9-8b8d-11ef-8917-00163e1298b9:1-20567
@@ -37,7 +37,7 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
      * The last error message of the I/O thread.
      *
      * @example
-     * error connecting to master \\"user@192.0.2.1:3306\\" - retry-time: 60  retries: 5
+     * error connecting to master \"user@192.0.2.1:3306\" - retry-time: 60  retries: 5
      */
     lastIoError?: string;
     /**
@@ -53,12 +53,12 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
      * The last error message of the SQL thread.
      *
      * @example
-     * Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction \\"00000000-0000-0000-0000-000000000000:1\\" at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.
+     * Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction \"00000000-0000-0000-0000-000000000000:1\" at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.
      */
     lastSqlError?: string;
     /**
      * @remarks
-     * The address of the primary database.
+     * The address of the primary instance.
      *
      * @example
      * 192.168.10.100
@@ -66,7 +66,7 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
     masterHost?: string;
     /**
      * @remarks
-     * The account of the primary database.
+     * The account of the primary instance.
      *
      * @example
      * repl_user
@@ -74,7 +74,7 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
     masterUser?: string;
     /**
      * @remarks
-     * The UUID of the primary database.
+     * The UUID of the primary instance.
      *
      * @example
      * bd2a34b9-8b8d-11ef-8917-00163e1298b9
@@ -182,7 +182,7 @@ export declare class DescribeDBInstanceReplicationResponseBodySlaveStatusList ex
 export declare class DescribeDBInstanceReplicationResponseBody extends $dara.Model {
     /**
      * @remarks
-     * Indicates whether native replication mode is enabled. Valid values:
+     * Indicates whether the native replication mode is enabled. Valid values:
      * - **ON**: Enabled.
      * - **OFF**: Disabled.
      *
@@ -192,7 +192,7 @@ export declare class DescribeDBInstanceReplicationResponseBody extends $dara.Mod
     externalReplication?: string;
     /**
      * @remarks
-     * The executed global transaction identifier.
+     * The executed global transaction identifier (GTID).
      *
      * @example
      * bd2a34b9-8b8d-11ef-8917-00163e1298b9:1-20567
@@ -200,7 +200,7 @@ export declare class DescribeDBInstanceReplicationResponseBody extends $dara.Mod
     gtidExecuted?: string;
     /**
      * @remarks
-     * The import status, which indicates whether full data is successfully imported.
+     * The import status, which indicates whether the full data is successfully imported.
      *
      * @example
      * COMPLETED

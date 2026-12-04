@@ -29,12 +29,12 @@ export class UntagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The list of instance IDs. You can remove labels from N instances at a time. Valid values of N: **1** to **50**.
+   * The instance IDs. You can remove tags from up to N instances at a time. Valid values of N: **1** to **50**.
    * 
    * This parameter is required.
    * 
    * @example
-   * rm-uf6wjk5xxxxxxx
+   * ["rm-uf6wjk5****"]
    */
   resourceId?: string[];
   resourceOwnerAccount?: string;
@@ -43,7 +43,7 @@ export class UntagResourcesRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - **INSTANCE**: Regular ApsaraDB RDS instance.
+   * - **INSTANCE**: regular ApsaraDB RDS instance.
    * - **CUSTOM**: ApsaraDB RDS Custom instance.
    * - **CUSTOMDEPLOYMENTSET**: ApsaraDB RDS Custom deployment set.
    * - **CUSTOMDISK**: ApsaraDB RDS Custom cloud disk.
@@ -57,10 +57,10 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tag keys. You can remove N tag keys at a time. Valid values of N: **1** to **20**. Empty strings are not allowed.
+   * The tag keys. You can remove up to N tag keys at a time. Valid values of N: **1** to **20**. Empty strings are not allowed.
    * 
    * @example
-   * testkey1
+   * ["key1"]
    */
   tagKey?: string[];
   static names(): { [key: string]: string } {

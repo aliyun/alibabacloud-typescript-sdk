@@ -13,9 +13,9 @@ export class RemoveRCInstancesFromDeploymentSetResponseBodyResults extends $dara
   RCInstanceId?: string;
   /**
    * @remarks
-   * The status of the node. Valid values:
-   * * **Success**: Successful.
-   * * **Failed**: Failed.
+   * The node status. Valid values:
+   * * **Success**: The operation succeeded.
+   * * **Failed**: The operation failed.
    * 
    * @example
    * Success

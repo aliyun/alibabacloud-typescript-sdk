@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteRCInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to perform a precheck before releasing the instances. Valid values:
-   * * **true**: Performs a precheck and does not release the instances.
-   * * **false** (default): Sends a normal request and directly releases the instances after the check passes.
+   * Specifies whether to perform a dry run on the instance release operation. Valid values:
+   * * **true**: Performs a dry run and does not release the instances.
+   * * **false** (default): Sends a normal request and releases the instances after the check passes.
    * 
    * @example
    * false
@@ -16,11 +16,11 @@ export class DeleteRCInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to forcibly release running instances. Valid values:
-   * * **Yes**: Forcibly releases the instances.
-   * * **No** (default): Does not forcibly release the instances.
+   * - **true**: Forcibly releases the instances.
+   * - **false** (default): Does not forcibly release the instances.
    * 
    * @example
-   * Yes
+   * true
    */
   force?: boolean;
   /**

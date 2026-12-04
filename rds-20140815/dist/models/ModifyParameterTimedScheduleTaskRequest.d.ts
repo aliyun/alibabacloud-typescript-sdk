@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyParameterTimedScheduleTaskRequest extends $dara.Model {
     /**
      * @remarks
-     * The name of the instance.
+     * The instance name.
      *
      * @example
      * pgm-bp102g323jd4****
@@ -10,7 +10,7 @@ export declare class ModifyParameterTimedScheduleTaskRequest extends $dara.Model
     DBInstanceName?: string;
     /**
      * @remarks
-     * The scheduled switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+     * The scheduled switchover time to be set. The time must be in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      *
      * @example
      * 2022-05-06T09:24:00Z
@@ -18,7 +18,7 @@ export declare class ModifyParameterTimedScheduleTaskRequest extends $dara.Model
     switchTime?: string;
     /**
      * @remarks
-     * The ID of the task.
+     * The task ID.
      *
      * @example
      * 440437220

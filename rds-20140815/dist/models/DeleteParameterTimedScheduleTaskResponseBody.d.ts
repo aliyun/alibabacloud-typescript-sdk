@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteParameterTimedScheduleTaskResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 16C62438-491B-5C02-9B49-BA924A1372A2

@@ -32,7 +32,7 @@ export class DescribeCharacterSetNameResponseBody extends $dara.Model {
   characterSetNameItems?: DescribeCharacterSetNameResponseBodyCharacterSetNameItems;
   /**
    * @remarks
-   * The type of the database engine.
+   * The database engine type.
    * 
    * @example
    * mysql

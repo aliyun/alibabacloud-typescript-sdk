@@ -182,7 +182,7 @@ export class DescribeSQLLogReportListResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of SQL log running reports on the current page.
+   * The number of SQL log operation reports on the current page.
    * 
    * @example
    * 30
@@ -198,7 +198,7 @@ export class DescribeSQLLogReportListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 60

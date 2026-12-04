@@ -3,8 +3,8 @@ export declare class DescribeRegionsRequest extends $dara.Model {
     /**
      * @remarks
      * Specifies the language of the **LocalName** parameter in the response. Valid values:
-     * * **zh-CN**: Chinese
-     * * **en-US**: English
+     * * **zh-CN**: Chinese.
+     * * **en-US**: English.
      *
      * Default value: **en-US**.
      *

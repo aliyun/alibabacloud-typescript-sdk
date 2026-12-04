@@ -2,6 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Model {
     dashboardPublicEndpoint?: string;
     dashboardPublicEndpointExpireTime?: string;
+    dashboardPublicSourceCidrIps?: string;
     dashboardUsername?: string;
     dashboardVpcEndpoint?: string;
     deployTime?: string;

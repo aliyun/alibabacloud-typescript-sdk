@@ -10,7 +10,7 @@ export declare class CreateDBInstanceEndpointAddressResponseBodyData extends $da
     connectionString?: string;
     /**
      * @remarks
-     * The ID of the endpoint.
+     * The endpoint ID of the instance.
      *
      * @example
      * ep-****
@@ -43,7 +43,7 @@ export declare class CreateDBInstanceEndpointAddressResponseBody extends $dara.M
     data?: CreateDBInstanceEndpointAddressResponseBodyData;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 08A3B71B-FE08-4B03-974F-CC7EA6DB1828

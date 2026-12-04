@@ -10,7 +10,7 @@ export declare class ModifyCustinsResourceRequest extends $dara.Model {
     adjustDeadline?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance ID.
+     * The instance ID. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -45,7 +45,7 @@ export declare class ModifyCustinsResourceRequest extends $dara.Model {
     restoreOriginalSpecification?: string;
     /**
      * @remarks
-     * The target value, which applies to target tracking rules and predictive rules. The TargetValue parameter supports up to three decimal places and must be greater than 0.
+     * The target value. This parameter applies to target tracking rules and predictive rules. The value of TargetValue supports up to three decimal places and must be greater than 0.
      *
      * @example
      * 3000

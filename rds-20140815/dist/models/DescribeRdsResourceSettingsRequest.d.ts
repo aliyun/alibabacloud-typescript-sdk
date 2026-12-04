@@ -3,9 +3,9 @@ export declare class DescribeRdsResourceSettingsRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The resource position. Valid values:
-     * - noticeBar: The notification bar.
-     * - popUp: The pop-up window.
+     * The resource slot.
+     * - noticeBar: notification bar
+     * - popUp: pop-up window
      *
      * This parameter is required.
      *

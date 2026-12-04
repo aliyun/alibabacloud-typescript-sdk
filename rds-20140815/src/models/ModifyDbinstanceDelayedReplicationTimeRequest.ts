@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstanceDelayedReplicationTimeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the read-only instance. You can call DescribeDBInstances to query the instance ID.
+   * Instance ID of the read-only instance. You can call the DescribeDBInstances operation to query instance ID.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class ModifyDBInstanceDelayedReplicationTimeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The replication delay time of the read-only instance. Unit: seconds.
+   * The replication delay time for the read-only instance. Unit: seconds.
    * 
    * This parameter is required.
    * 

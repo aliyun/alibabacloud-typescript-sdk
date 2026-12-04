@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyDBInstanceSecurityGroupRuleRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) operation to query instance ID.
+     * The instance ID. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -22,7 +22,7 @@ export declare class ModifyDBInstanceSecurityGroupRuleRequest extends $dara.Mode
     description?: string;
     /**
      * @remarks
-     * The transport layer protocol type. Valid values:
+     * The transport-layer Protocol Type. Valid values:
      *
      * - TCP
      * - UDP
@@ -37,7 +37,7 @@ export declare class ModifyDBInstanceSecurityGroupRuleRequest extends $dara.Mode
     ownerId?: string;
     /**
      * @remarks
-     * The range of destination ports for the transport layer protocol (TCP or UDP) that is supported by the security group.
+     * The port range for the transport layer protocol (TCP or UDP) that is allowed by the destination security group.
      *
      * Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
      *
@@ -51,7 +51,7 @@ export declare class ModifyDBInstanceSecurityGroupRuleRequest extends $dara.Mode
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The ID of the security group rule. You can call the [DescribeDBInstanceSecurityGroupRule](https://help.aliyun.com/document_detail/2834044.html) operation to query the ID.
+     * The security group rule ID. You can call the [DescribeDBInstanceSecurityGroupRule](https://help.aliyun.com/document_detail/2834044.html) operation to query the security group rule ID.
      *
      * This parameter is required.
      *

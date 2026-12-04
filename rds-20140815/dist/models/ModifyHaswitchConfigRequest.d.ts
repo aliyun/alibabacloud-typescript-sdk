@@ -12,12 +12,12 @@ export declare class ModifyHASwitchConfigRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The primary/secondary switchover setting. Valid values:
-     * * **Auto**: The system automatically switches over between the primary and secondary instances upon a fault.
-     * * **Manual**: Temporarily disables automatic switchover.
+     * The primary/secondary switchover settings. Valid values:
+     * * **Auto**: automatically performs a primary/secondary switchover when a fault occurs.
+     * * **Manual**: temporarily disables automatic switchover.
      *
      * Default value: **Auto**.
-     * >If you set this parameter to **Manual**, you must also specify the **ManualHATime** parameter.
+     * >If you set this parameter to **Manual**, you must specify the **ManualHATime** parameter.
      *
      * @example
      * Manual
@@ -25,8 +25,8 @@ export declare class ModifyHASwitchConfigRequest extends $dara.Model {
     HAConfig?: string;
     /**
      * @remarks
-     * The deadline for temporarily disabling automatic switchover. You can set this parameter to a point in time up to 23:59:59 seven days later. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
-     * >This parameter takes effect only when **HAConfig** is set to **Manual**.
+     * The end time of the temporary disabling period. The latest time can be set to 23:59:59 seven days later. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+     * >This parameter is valid only when the **HAConfig** parameter is set to **Manual**.
      *
      * @example
      * 2019-08-29T15:00:00Z

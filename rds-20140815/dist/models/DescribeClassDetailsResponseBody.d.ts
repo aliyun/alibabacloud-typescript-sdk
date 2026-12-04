@@ -2,9 +2,9 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance edition. Valid values:
+     * The edition. Valid values:
      * * **Basic**: Basic Edition
-     * * **HighAvailability**: high availability series
+     * * **HighAvailability**: High availability Edition
      * * **AlwaysOn**: Cluster Edition
      * * **Finance**: RDS Enterprise Edition
      *
@@ -22,7 +22,7 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     classCode?: string;
     /**
      * @remarks
-     * The instance family.
+     * The instance type family.
      *
      * @example
      * x
@@ -30,7 +30,7 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     classGroup?: string;
     /**
      * @remarks
-     * The number of CPU cores of the instance type. Unit: cores.
+     * The number of CPU cores corresponding to the instance type. Unit: cores.
      *
      * @example
      * 4
@@ -51,7 +51,7 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     DBInstanceStorageType?: string;
     /**
      * @remarks
-     * The instruction set architecture.
+     * The architecture.
      *
      * @example
      * x86
@@ -67,7 +67,7 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     maxConnections?: string;
     /**
      * @remarks
-     * The maximum I/O bandwidth of the instance type. Unit: Mbit/s.
+     * The maximum I/O bandwidth corresponding to the instance type. Unit: Mbit/s.
      *
      * @example
      * 1024
@@ -75,10 +75,10 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     maxIOMBPS?: string;
     /**
      * @remarks
-     * The maximum IOPS of the instance type. Unit: operations per second.
+     * The maximum IOPS corresponding to the instance type. Unit: operations per second.
      *
      * @example
-     * N/A
+     * 1000
      */
     maxIOPS?: string;
     /**
@@ -91,13 +91,13 @@ export declare class DescribeClassDetailsResponseBody extends $dara.Model {
     memoryClass?: string;
     /**
      * @remarks
-     * The reference price.
+     * The price.
      *
      * <props="china">Unit: cents (CNY).
      * <props="intl">Unit: cents (USD).
      *
-     * >* If you specify a pay-as-you-go commodity code in the CommodityCode parameter, the hourly price is displayed.
-     * >* If you specify a subscription commodity code in the CommodityCode parameter, the monthly price is displayed.
+     * >* If you specify a pay-as-you-go commodity code for the CommodityCode parameter, the hourly price is displayed.
+     * >* If you specify a subscription commodity code for the CommodityCode parameter, the monthly price is displayed.
      *
      * @example
      * 13400

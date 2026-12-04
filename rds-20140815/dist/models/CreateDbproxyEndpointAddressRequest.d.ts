@@ -34,7 +34,7 @@ export declare class CreateDBProxyEndpointAddressRequest extends $dara.Model {
     DBProxyConnectStringNetType?: string;
     /**
      * @remarks
-     * The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.
+     * The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.
      *
      * This parameter is required.
      *
@@ -44,7 +44,7 @@ export declare class CreateDBProxyEndpointAddressRequest extends $dara.Model {
     DBProxyEndpointId?: string;
     /**
      * @remarks
-     * A reserved parameter. No configuration is required.
+     * Reserved parameter. No configuration is required.
      *
      * @example
      * normal
@@ -71,7 +71,7 @@ export declare class CreateDBProxyEndpointAddressRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-acfmy****
@@ -79,7 +79,7 @@ export declare class CreateDBProxyEndpointAddressRequest extends $dara.Model {
     resourceGroupId?: string;
     /**
      * @remarks
-     * The VPC ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.
+     * The ID of the VPC to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.
      *
      * > This parameter is required when **DBProxyConnectStringNetType** is set to **VPC**.
      *
@@ -89,7 +89,7 @@ export declare class CreateDBProxyEndpointAddressRequest extends $dara.Model {
     VPCId?: string;
     /**
      * @remarks
-     * The vSwitch ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.
+     * The ID of the vSwitch to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.
      *
      * > This parameter is required when **DBProxyConnectStringNetType** is set to **VPC**.
      *

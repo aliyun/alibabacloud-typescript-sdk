@@ -13,11 +13,11 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
     archiveStatus?: string;
     /**
      * @remarks
-     * The system event categorization. Valid values:
-     * - **Exception**: abnormal event
+     * The category of the system event. Valid values:
+     * - **Exception**: exception events
      * - **Optimize**: optimization events
-     * - **Notification**: notification event
-     * - **Maintenance**: scheduled maintenance event
+     * - **Notification**: notification events
+     * - **Maintenance**: scheduled maintenance events
      *
      * @example
      * Exception
@@ -64,13 +64,13 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
      * - **SystemMaintenance.Redeploy**: The instance undergoes redeployment due to system maintenance.
      * - **SystemFailure.Reboot**: The instance is restarted due to a system fault.
      * - **SystemFailure.Redeploy**: The instance undergoes redeployment due to a system fault.
-     * - **SystemFailure.Delete**: The instance is released because instance creation failed.
+     * - **SystemFailure.Delete**: The instance is released due to a failed creation.
      * - **InstanceFailure.Reboot**: The instance is restarted due to an instance fault.
      * - **InstanceExpiration.Stop**: The subscription instance is stopped due to expiration.
      * - **InstanceExpiration.Delete**: The subscription instance is released due to expiration.
      * - **AccountUnbalanced.Stop**: The pay-as-you-go instance is stopped due to an overdue payment.
      * - **AccountUnbalanced.Delete**: The pay-as-you-go instance is released due to an overdue payment.
-     * > You can specify only instance system events for this parameter. Disk system events are not supported.
+     * > This parameter can only be set to an instance system event, not a disk system event.
      *
      * @example
      * SystemFailure.Reboot
@@ -78,7 +78,7 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
     eventType?: string;
     /**
      * @remarks
-     * The start time of the time range to query the task start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in `UTC +0`. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.
+     * The start time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.
      *
      * This parameter is required.
      *
@@ -88,7 +88,7 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
     fromStartTime?: string;
     /**
      * @remarks
-     * The RDS instance ID.
+     * The ApsaraDB RDS instance ID.
      *
      * @example
      * rm-uf62br2491p5l****
@@ -96,7 +96,7 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
     instanceId?: string;
     /**
      * @remarks
-     * The page number. The value must be greater than 0 and cannot exceed the maximum value of an integer. Default value: **1**.
+     * The page number. The value must be greater than 0 and cannot exceed the maximum value of the integer type. Default value: **1**.
      *
      * @example
      * 1
@@ -132,7 +132,7 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
      * - **Instance**: instance
      * - **Host**: host
      * - **User**: user
-     * > If you do not specify this parameter, all resource types are queried.
+     * > If this parameter is left empty, all resource types are queried.
      *
      * @example
      * Instance
@@ -149,7 +149,7 @@ export declare class DescribeHistoryEventsRequest extends $dara.Model {
     taskId?: string;
     /**
      * @remarks
-     * The end time of the time range to query the task start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in `UTC +0`.
+     * The end time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
      *
      * This parameter is required.
      *

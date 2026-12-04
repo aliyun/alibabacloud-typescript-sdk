@@ -55,7 +55,7 @@ export declare class DescribeCrossBackupMetaListResponseBody extends $dara.Model
     pageRecordCount?: number;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 60F9A12A-16B8-4728-B099-4CA38D32C31C

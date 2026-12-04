@@ -5,6 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Model {
   dashboardPublicEndpoint?: string;
   dashboardPublicEndpointExpireTime?: string;
+  dashboardPublicSourceCidrIps?: string;
   dashboardUsername?: string;
   dashboardVpcEndpoint?: string;
   deployTime?: string;
@@ -13,6 +14,7 @@ export class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Mod
     return {
       dashboardPublicEndpoint: 'DashboardPublicEndpoint',
       dashboardPublicEndpointExpireTime: 'DashboardPublicEndpointExpireTime',
+      dashboardPublicSourceCidrIps: 'DashboardPublicSourceCidrIps',
       dashboardUsername: 'DashboardUsername',
       dashboardVpcEndpoint: 'DashboardVpcEndpoint',
       deployTime: 'DeployTime',
@@ -24,6 +26,7 @@ export class ListRCVClustersResponseBodyVClustersMysqlOperator extends $dara.Mod
     return {
       dashboardPublicEndpoint: 'string',
       dashboardPublicEndpointExpireTime: 'string',
+      dashboardPublicSourceCidrIps: 'string',
       dashboardUsername: 'string',
       dashboardVpcEndpoint: 'string',
       deployTime: 'string',

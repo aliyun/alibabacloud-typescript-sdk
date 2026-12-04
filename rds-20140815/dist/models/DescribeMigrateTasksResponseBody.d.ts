@@ -44,7 +44,7 @@ export declare class DescribeMigrateTasksResponseBody extends $dara.Model {
     items?: DescribeMigrateTasksResponseBodyItems;
     /**
      * @remarks
-     * The number of the returned page.
+     * The page number of the returned page.
      *
      * @example
      * 1
@@ -60,7 +60,7 @@ export declare class DescribeMigrateTasksResponseBody extends $dara.Model {
     pageRecordCount?: number;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 4E356DDF-6B83-45DB-99D5-4B1E8A0D286B
@@ -68,7 +68,7 @@ export declare class DescribeMigrateTasksResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The total number of entries that meet the query conditions.
+     * The total number of entries that meet the specified conditions.
      *
      * @example
      * 30

@@ -21,7 +21,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The keyword used to perform a fuzzy match on the instance description.
+   * The keyword used for fuzzy matching of the instance description.
    * 
    * @example
    * Instance
@@ -47,7 +47,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
    * @remarks
    * The instance ID. This parameter is used to query a single instance.
    * 
-   * > If no instance ID is specified (neither **InstanceId** nor **InstanceIds** is specified), the details of all RDS Custom instances in the specified region are returned.
+   * > If no instance ID is specified (neither **InstanceId** nor **InstanceIds** is passed), the details of all RDS Custom instances in the specified region are returned.
    * 
    * @example
    * rc-i2p26bde8bckf141****
@@ -57,7 +57,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
    * @remarks
    * The instance IDs.
    * 
-   * This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Input format: `["InstanceId1","InstanceId2"]`.
+   * This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Format: `["Instance ID 1","Instance ID 2"]`.
    * 
    * > If both **InstanceIds** and **InstanceId** are specified, the value of **InstanceIds** prevails.
    * 
@@ -85,7 +85,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query.
+   * The number of entries per page set in the paging settings for a paged query.
    * 
    * Maximum value: 100. Default value: 10.
    * 
@@ -125,7 +125,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags used to filter instances. Input format: `{"TagKey":"TagValue"}`.
+   * The tags used to filter instances. Format: `{"TagKey":"TagValue"}`.
    * 
    * @example
    * {"testRC":"test01"}
@@ -133,7 +133,7 @@ export class DescribeRCInstancesRequest extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The ID of the VPC.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-uf6f7l4fg90****

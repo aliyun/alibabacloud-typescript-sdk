@@ -35,7 +35,7 @@ export declare class DescribeDBInstanceSwitchLogResponseBodyItems extends $dara.
 export declare class DescribeDBInstanceSwitchLogResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance name.
+     * The name of the instance.
      *
      * @example
      * rm-uf6wjk5****
@@ -52,7 +52,7 @@ export declare class DescribeDBInstanceSwitchLogResponseBody extends $dara.Model
     pageNumber?: number;
     /**
      * @remarks
-     * The number of entries per page.
+     * The number of entries returned per page.
      *
      * @example
      * 30

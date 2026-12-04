@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UnlockAccountRequest extends $dara.Model {
     /**
      * @remarks
-     * The name of the account that you want to unlock. You can unlock only one account at a time.
+     * The name of the account to be unlocked. You can unlock only one account at a time.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class UnlockAccountRequest extends $dara.Model {
     accountName?: string;
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *

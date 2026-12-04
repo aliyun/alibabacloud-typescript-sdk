@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeOperatorPermissionResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+     * The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
      *
      * @example
      * 2026-10-12T02:27:04Z
@@ -10,7 +10,7 @@ export declare class DescribeOperatorPermissionResponseBody extends $dara.Model 
     createdTime?: string;
     /**
      * @remarks
-     * The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+     * The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
      *
      * @example
      * 2030-01-01T11:58:17Z
@@ -18,12 +18,12 @@ export declare class DescribeOperatorPermissionResponseBody extends $dara.Model 
     expiredTime?: string;
     /**
      * @remarks
-     * The types of permissions that are granted. Valid values:
+     * The type of authorization obtained. Valid values:
      * - **Control**: configuration permissions. Allows you to view and modify instance configurations.
      * - **Data**: database permissions. Allows you to view table schemas, indexes, and SQL statements.
      *
      * @example
-     * Control,Data
+     * Data
      */
     privileges?: string;
     /**

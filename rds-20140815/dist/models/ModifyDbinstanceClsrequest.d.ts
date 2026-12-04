@@ -43,8 +43,8 @@ export declare class ModifyDBInstanceCLSRequest extends $dara.Model {
      * @remarks
      * The column encryption key mode. Valid values:
      *
-     * - client_key: A user-generated random key configured on the client side.
-     * - kms_key: A custom key configured by using Alibaba Cloud KMS.
+     * - client_key: Use a user-generated random key configured on the client side.
+     * - kms_key: Use a custom key configured by using Alibaba Cloud KMS.
      *
      * Note
      * After an instance is configured to use a KMS key, you can no longer use a random key configured on the client side.
@@ -56,8 +56,8 @@ export declare class ModifyDBInstanceCLSRequest extends $dara.Model {
     /**
      * @remarks
      * The column encryption status. Valid values:
-     * - 1: Encryption is enabled.
-     * - 0: Encryption is disabled.
+     * - 1: Enable encryption.
+     * - 0: Disable encryption.
      *
      * This parameter is required.
      *
@@ -79,9 +79,9 @@ export declare class ModifyDBInstanceCLSRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The global resource descriptor of the role, used to specify the specific role. For details, see RAM role overview.
+     * The global resource descriptor of the role, used to specify a specific role. For details, see RAM role overview.
      * Note
-     * This parameter takes effect only when the column encryption key pattern is set to kms_key. If you do not specify this parameter, the internal default value is used.
+     * This parameter takes effect only when the column encryption key mode is kms_key. If this parameter is not specified, the internal default value is used.
      *
      * @example
      * acs:ram::1406926****:role/aliyunrdsinstanceencryptiondefaultrole

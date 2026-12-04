@@ -9,7 +9,7 @@ export declare class DescribeSQLCollectorRetentionResponseBody extends $dara.Mod
      * * **1095**: 3 years.
      * * **1825**: 5 years.
      *
-     * > Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server is fixed at 30 days.
+     * > Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server instances is fixed at 30 days.
      *
      * @example
      * 365
@@ -17,7 +17,7 @@ export declare class DescribeSQLCollectorRetentionResponseBody extends $dara.Mod
     configValue?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * D5CEDCC2-CA75-43F7-9508-92F418CE6391

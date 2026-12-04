@@ -20,7 +20,7 @@ export declare class CheckCloudResourceAuthorizedRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The ID of the resource group.
+     * The resource group ID.
      *
      * @example
      * rg-acfmy****
@@ -31,7 +31,7 @@ export declare class CheckCloudResourceAuthorizedRequest extends $dara.Model {
     securityToken?: string;
     /**
      * @remarks
-     * The ID of the destination region. You can call the DescribeRegions operation to query the region ID.
+     * The destination region ID. You can call the DescribeRegions operation to query the region ID.
      *
      * @example
      * us-east-1

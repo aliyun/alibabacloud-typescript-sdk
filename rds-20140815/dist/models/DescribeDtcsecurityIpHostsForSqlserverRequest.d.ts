@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDTCSecurityIpHostsForSQLServerRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -14,7 +14,7 @@ export declare class DescribeDTCSecurityIpHostsForSQLServerRequest extends $dara
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call the DescribeDBInstanceAttribute operation to obtain the region ID.
+     * The region ID. You can call the DescribeDBInstanceAttribute operation to query the region ID.
      *
      * This parameter is required.
      *
@@ -24,7 +24,7 @@ export declare class DescribeDTCSecurityIpHostsForSQLServerRequest extends $dara
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to obtain the resource group ID.
+     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy****

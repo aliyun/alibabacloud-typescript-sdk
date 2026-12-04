@@ -11,8 +11,8 @@ export declare class DescribeAvailableMetricsResponseBodyItems extends $dara.Mod
     /**
      * @remarks
      * The category of the enhanced monitoring metric. Valid values:
-     * - **os**: operating system metrics
-     * - **db**: database metrics
+     * - **os**: operating system metrics.
+     * - **db**: database metrics.
      *
      * @example
      * os
@@ -36,10 +36,10 @@ export declare class DescribeAvailableMetricsResponseBodyItems extends $dara.Mod
     groupKeyType?: string;
     /**
      * @remarks
-     * The statistical method of the enhanced monitoring metric. Valid values:
-     * - **avg**: average value
-     * - **min**: minimum value
-     * - **max**: maximum value
+     * The statistical method for the enhanced monitoring metric. Valid values:
+     * - **avg**: average value.
+     * - **min**: minimum value.
+     * - **max**: maximum value.
      *
      * @example
      * avg

@@ -13,7 +13,7 @@ export declare class CreateYouhuiForOrderRequest extends $dara.Model {
     ownerId?: string;
     /**
      * @remarks
-     * The promotion ID. You can call the GetResourcePrice operation to obtain the promotion ID.
+     * The promotion ID. You can obtain this ID by calling the GetResourcePrice operation.
      *
      * This parameter is required.
      *
@@ -23,7 +23,7 @@ export declare class CreateYouhuiForOrderRequest extends $dara.Model {
     promotionId?: number;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query region IDs.
+     * The region ID. You can call the DescribeRegions operation to query the region ID.
      *
      * This parameter is required.
      *

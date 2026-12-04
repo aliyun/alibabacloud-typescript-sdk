@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpgradeDBProxyInstanceKernelVersionRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -24,7 +24,7 @@ export declare class UpgradeDBProxyInstanceKernelVersionRequest extends $dara.Mo
     /**
      * @remarks
      * The specified time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
-     * >If you set **UpgradeTime** to **SpecifyTime**, you must specify this parameter.
+     * >This parameter is required when **UpgradeTime** is set to **SpecifyTime**.
      *
      * @example
      * 2019-07-10T13:15:12Z
@@ -40,7 +40,7 @@ export declare class UpgradeDBProxyInstanceKernelVersionRequest extends $dara.Mo
     targetMinorVersion?: string;
     /**
      * @remarks
-     * The time when you want to perform the upgrade. Valid values:
+     * The time when the upgrade is performed. Valid values:
      *
      * * **MaintainTime** (default): The upgrade is performed within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
      * * **Immediate**: The upgrade is performed immediately.

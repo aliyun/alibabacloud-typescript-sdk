@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeUpgradeMajorVersionTasksRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -16,7 +16,7 @@ export declare class DescribeUpgradeMajorVersionTasksRequest extends $dara.Model
      * @remarks
      * The page number.
      *
-     * Valid values: an integer greater than 0 and up to the maximum value of the Integer data type.
+     * Valid values: a positive integer up to the maximum value of the Integer data type.
      *
      * Default value: **1**.
      *
@@ -54,7 +54,7 @@ export declare class DescribeUpgradeMajorVersionTasksRequest extends $dara.Model
     targetMajorVersion?: string;
     /**
      * @remarks
-     * A reserved parameter. No configuration is required.
+     * A reserved parameter. You do not need to specify this parameter.
      *
      * @example
      * 417450000

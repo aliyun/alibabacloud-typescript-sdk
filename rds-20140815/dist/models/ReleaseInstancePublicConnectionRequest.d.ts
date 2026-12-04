@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ReleaseInstancePublicConnectionRequest extends $dara.Model {
     /**
      * @remarks
-     * The public endpoint. You can call DescribeDBInstanceNetInfo to query the public endpoint.
+     * The public endpoint. You can call the DescribeDBInstanceNetInfo operation to query the public endpoint.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class ReleaseInstancePublicConnectionRequest extends $dara.Model 
     currentConnectionString?: string;
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *

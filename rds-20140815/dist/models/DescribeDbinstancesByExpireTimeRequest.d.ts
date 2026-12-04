@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDBInstancesByExpireTimeRequest extends $dara.Model {
     /**
      * @remarks
-     * The number of remaining available days of the instance. Valid values: **0** to **180**.
+     * The number of remaining available days for the instance. Valid values: **0** to **180**.
      *
      * @example
      * 180
@@ -12,8 +12,8 @@ export declare class DescribeDBInstancesByExpireTimeRequest extends $dara.Model 
      * @remarks
      * The expiration status of the instance. Valid values:
      *
-     * - **True**: The instance has expired.
-     * - **False**: The instance has not expired.
+     * - **True**: Expired.
+     * - **False**: Not expired.
      *
      * @example
      * True
@@ -23,7 +23,7 @@ export declare class DescribeDBInstancesByExpireTimeRequest extends $dara.Model 
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: an integer greater than **0** and less than or equal to the maximum value of the Integer data type.
+     * The page number. Valid values: any integer greater than **0** and up to the maximum value of the Integer type.
      *
      * Default value: **1**.
      *
@@ -51,7 +51,7 @@ export declare class DescribeDBInstancesByExpireTimeRequest extends $dara.Model 
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy****
@@ -61,7 +61,7 @@ export declare class DescribeDBInstancesByExpireTimeRequest extends $dara.Model 
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The tags added to the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: `{"key1":"value1","key2":"value2"...}`.
+     * The tags of the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: `{"key1":"value1","key2":"value2"...}`.
      *
      * @example
      * {"key1":"value1"}

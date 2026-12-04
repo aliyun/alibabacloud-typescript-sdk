@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateParameterGroupResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The parameter template ID. You can call the [DescribeParameterGroups](https://help.aliyun.com/document_detail/144491.html) operation to query the parameter template ID.
+     * The ID of the parameter template. You can call the [DescribeParameterGroups](https://help.aliyun.com/document_detail/144491.html) operation to query the parameter template ID.
      *
      * @example
      * rpg-q488w14xvsk****
@@ -10,7 +10,7 @@ export declare class CreateParameterGroupResponseBody extends $dara.Model {
     parameterGroupId?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 7A41C147-C8D0-4DAE-A1A2-17EBCD60DFA1

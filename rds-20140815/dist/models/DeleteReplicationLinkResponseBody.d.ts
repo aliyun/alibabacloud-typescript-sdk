@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteReplicationLinkResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance ID of the disaster recovery instance.
+     * The ID of the disaster recovery instance.
      *
      * @example
      * PostgreSQL：pgm-bp1trqb4p1******
@@ -11,7 +11,7 @@ export declare class DeleteReplicationLinkResponseBody extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 1EFCFB59-7152-19C4-8C53-F887D107AFD3
@@ -19,7 +19,7 @@ export declare class DeleteReplicationLinkResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The ID of the task.
+     * The task ID.
      *
      * @example
      * 159****
@@ -27,7 +27,7 @@ export declare class DeleteReplicationLinkResponseBody extends $dara.Model {
     taskId?: number;
     /**
      * @remarks
-     * The name of the task.
+     * The task name.
      *
      * @example
      * zbtest

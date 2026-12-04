@@ -178,7 +178,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   ruleIds?: DescribePriceResponseBodyPriceInfoRuleIds;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the maximum number of RCUs selected.
+   * The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
    * 
    * @example
    * 1**
@@ -186,7 +186,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   tradeMaxRCUAmount?: number;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the minimum number of RCUs selected.
+   * The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
    * 
    * @example
    * 2**
@@ -194,7 +194,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   tradeMinRCUAmount?: number;
   /**
    * @remarks
-   * The final price, which is the original price minus the discount.
+   * The final price, which is the original price minus the discount amount.
    * 
    * @example
    * 10508
@@ -430,7 +430,7 @@ export class DescribePriceResponseBody extends $dara.Model {
    * > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
    * 
    * @example
-   * {\\"autoPay\\":false}"
+   * {\"autoPay\":false}"
    */
   orderParams?: string;
   /**
@@ -462,7 +462,7 @@ export class DescribePriceResponseBody extends $dara.Model {
   showDiscount?: boolean;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the maximum number of RCUs selected.
+   * The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
    * 
    * @example
    * 2**
@@ -470,7 +470,7 @@ export class DescribePriceResponseBody extends $dara.Model {
   tradeMaxRCUAmount?: number;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the minimum number of RCUs selected.
+   * The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
    * 
    * @example
    * 1**

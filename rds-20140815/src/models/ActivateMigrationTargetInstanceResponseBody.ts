@@ -13,7 +13,7 @@ export class ActivateMigrationTargetInstanceResponseBody extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 76364A52-E0AB-5CC8-9818-CF1DC482C092
@@ -37,7 +37,7 @@ export class ActivateMigrationTargetInstanceResponseBody extends $dara.Model {
   sourcePort?: number;
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * 440913675

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ReceiveDBInstanceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance ID of the disaster recovery instance after the switchover is complete.
+     * The instance ID of the disaster recovery instance after the switchover.
      *
      * @example
      * rm-tr2whku*****

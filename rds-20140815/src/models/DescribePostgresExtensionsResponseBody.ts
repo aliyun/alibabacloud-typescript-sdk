@@ -6,10 +6,9 @@ export class DescribePostgresExtensionsResponseBodyInstalledExtensions extends $
   /**
    * @remarks
    * The category of the extension. Valid values:
-   * 
    * - **external_access**: external access
    * - **index_support**: index support
-   * - **information_sta**t: information statistics
+   * - **information_stat**: information statistics
    * - **geography_space**: geospatial
    * - **vector_engine**: vector engine
    * - **timing_engine**: time series engine
@@ -66,9 +65,8 @@ export class DescribePostgresExtensionsResponseBodyInstalledExtensions extends $
   /**
    * @remarks
    * The priority of the extension. Valid values:
-   * 
-   * - **0**: displayed by default
-   * - **1**: displayed with priority
+   * - **0**: default display
+   * - **1**: priority display
    * 
    * @example
    * 0
@@ -86,7 +84,7 @@ export class DescribePostgresExtensionsResponseBodyInstalledExtensions extends $
    * @remarks
    * The Alibaba Cloud account ID.
    * 
-   * > This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.
+   * > This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.
    * 
    * @example
    * 181578148294****
@@ -198,7 +196,7 @@ export class DescribePostgresExtensionsResponseBodyUninstalledExtensions extends
    * @remarks
    * The Alibaba Cloud account ID.
    * 
-   * > This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.
+   * > This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.
    * 
    * @example
    * 181578148294****
@@ -249,7 +247,7 @@ export class DescribePostgresExtensionsResponseBody extends $dara.Model {
   installedExtensions?: DescribePostgresExtensionsResponseBodyInstalledExtensions[];
   /**
    * @remarks
-   * The overview information about the extensions.
+   * The overview information about extensions.
    * 
    * @example
    * None
@@ -257,7 +255,7 @@ export class DescribePostgresExtensionsResponseBody extends $dara.Model {
   overview?: { [key: string]: any };
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7E4448A6-9FE6-4474-A0C1-AA7CFC772CAC

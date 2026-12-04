@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyBackupPolicyRequestAdvancedDataPolicies extends $dara.Model {
   /**
    * @remarks
-   * The operation on this sub-policy. Valid values:
+   * The operation on the sub-policy. Valid values:
    * 
-   * - CREATE: create.
-   * - UPDATE: update.
-   * - DELETE: delete.
+   * - CREATE: creates a sub-policy.
+   * - UPDATE: updates a sub-policy.
+   * - DELETE: deletes a sub-policy.
    * 
    * @example
    * delete/update
@@ -67,10 +67,10 @@ export class ModifyBackupPolicyRequestAdvancedDataPolicies extends $dara.Model {
   filterType?: string;
   /**
    * @remarks
-   * The filter condition value for data backup. If the filter option is crontab, enter a cron expression.
+   * The filter value for data backup. If the filter option is crontab, enter a cron expression.
    * 
-   * - When FilterKey is set to backupInterval, this value indicates the backup interval in minutes.
-   * - When FilterKey is set to dayOfWeek, this value indicates the fixed day of the week for backup.
+   * - When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.
+   * - When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.
    * 
    * @example
    * 0 2 * * 1-5
@@ -179,11 +179,11 @@ export class ModifyBackupPolicyRequestAdvancedDataPolicies extends $dara.Model {
 export class ModifyBackupPolicyRequestAdvancedLogPolicies extends $dara.Model {
   /**
    * @remarks
-   * The operation on this sub-policy. Valid values:
+   * The operation on the sub-policy. Valid values:
    * 
-   * - CREATE: create.
-   * - UPDATE: update.
-   * - DELETE: delete.
+   * - CREATE: creates a sub-policy.
+   * - UPDATE: updates a sub-policy.
+   * - DELETE: deletes a sub-policy.
    * 
    * @example
    * update
@@ -230,10 +230,10 @@ export class ModifyBackupPolicyRequestAdvancedLogPolicies extends $dara.Model {
   filterKey?: string;
   /**
    * @remarks
-   * The filter condition value for log backup. If the filter option is crontab, enter a cron expression.
+   * The filter value for log backup. If the filter option is crontab, enter a cron expression.
    * 
-   * - When FilterKey is set to backupInterval, this value indicates the backup interval in minutes.
-   * - When FilterKey is set to dayOfWeek, this value indicates the fixed day of the week for backup.
+   * - When FilterKey is set to backupInterval, this parameter specifies the backup interval in minutes.
+   * - When FilterKey is set to dayOfWeek, this parameter specifies the day of the week for backup.
    * 
    * @example
    * 0 2 * * 1-5
@@ -350,8 +350,8 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The retention period of archived backups. The number of backups that can be retained within this period is determined by **ArchiveBackupKeepCount**. Default value: **0**. Valid values:
-   * * **ByMonth**: month.
-   * * **ByWeek**: week.
+   * * **ByMonth**: by month.
+   * * **ByWeek**: by week.
    * * **KeepAll**: all backups are retained.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
@@ -384,9 +384,9 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * * **720**: 720 minutes.
    * 
    * > * This parameter and the **PreferredBackupPeriod** parameter determine the backup policy together.
-   * > * The ApsaraDB RDS for MySQL instance must be a cloud disk instance of MySQL 5.7 or 8.0 in the **high availability series or Cluster Edition**.
+   * > * The ApsaraDB RDS for MySQL instance must run MySQL 5.7 or 8.0 and use cloud disks. The instance must be a high availability series or Cluster Edition instance.
    * > * The ApsaraDB RDS for PostgreSQL instance must be a cloud disk instance.
-   * > * [**Snapshot backup**](https://help.aliyun.com/document_detail/211143.html) must be **enabled** for the ApsaraDB RDS for SQL Server instance.
+   * > * [Snapshot backup](https://help.aliyun.com/document_detail/211143.html) must be **enabled** for the ApsaraDB RDS for SQL Server instance.
    * > * This parameter does not take effect when **Category** is set to **Flash**.
    * > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
    * 
@@ -403,9 +403,9 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * 
    * **For ApsaraDB RDS for SQL Server instances**, log backup is enabled by default and cannot be disabled. However, you can modify the log backup frequency as follows:
    * 
-   * - To set the log backup frequency to **every 5 minutes**: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see [5-minute log backup](https://help.aliyun.com/document_detail/2861729.html). **This configuration is not supported when the preferred secondary instance is configured for backup (BackupPriority is set to 1). Otherwise, an error is reported.**
-   * - To set the log backup frequency to **every 30 minutes**: Leave BackupLog empty and set LogBackupFrequency to LogInterval.
-   * - To set the log backup frequency to **the same as the data backup frequency**: Leave both BackupLog and LogBackupFrequency empty.
+   * - **Every 5 minutes**: Set BackupLog to Enable and leave LogBackupFrequency empty. For more information, see [5-minute log backup](https://help.aliyun.com/document_detail/2861729.html). **This configuration is not supported when the secondary instance is preferred for backup (BackupPriority is set to 1). Otherwise, an error is reported.**
+   * - **Every 30 minutes**: Leave BackupLog empty and set LogBackupFrequency to LogInterval.
+   * - **Same as data backup**: Leave both BackupLog and LogBackupFrequency empty.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**. It is used to enable or disable log backup.
    * 
@@ -439,11 +439,11 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The setting for [secondary instance backup](https://help.aliyun.com/document_detail/95717.html) of **ApsaraDB RDS for SQL Server Cluster Edition** instances. Valid values:
-   * - **1**: prefer the secondary instance.
-   * - **2**: force the primary instance.
+   * - **1**: prefers the secondary instance.
+   * - **2**: forces the primary instance.
    *  
-   * > - This parameter takes effect only when **BackupMethod** is set to **Physical**. If **BackupMethod** is set to **Snapshot**, ApsaraDB RDS for SQL Server Cluster Edition instances are forced to back up data on the primary instance.
-   * > - After you set **BackupPriority** to **1** (prefer the secondary instance), the **5-minute log backup** policy (BackupLog is set to Enable and LogBackupFrequency is left empty) is **not supported**. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or the same as the data backup frequency.
+   * > - This parameter takes effect only when **BackupMethod** is set to **Physical**. If **BackupMethod** is set to **Snapshot**, ApsaraDB RDS for SQL Server Cluster Edition instances forcibly perform backups on the primary instance.
+   * > - After you set **BackupPriority** to **1** (prefers the secondary instance), the **5-minute log backup** policy (BackupLog is set to Enable and LogBackupFrequency is empty) is not supported. Otherwise, an error is reported. Set the log backup frequency to every 30 minutes or the same as the data backup frequency.
    * 
    * @example
    * 2
@@ -478,8 +478,8 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * * **0**: no compression.
    * * **1**: zlib compression. The format is tar.gz.
    * * **2**: parallel zlib compression.
-   * * **4**: quicklz compression. The format is xb.gz. This method is supported only for MySQL 5.6, MySQL 5.7, and PostgreSQL. You can use this compression method to [restore individual databases and tables](https://help.aliyun.com/document_detail/103175.html).
-   * * **8**: quicklz compression. The format is xb.gz. This method is supported only for MySQL 8.0. Restoration of individual databases and tables is not supported.
+   * * **4**: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 5.6 and 5.7 and ApsaraDB RDS for PostgreSQL. You can use this compression method to [restore individual databases and tables](https://help.aliyun.com/document_detail/103175.html).
+   * * **8**: QuickLZ compression. The format is xb.gz. This method is supported only for ApsaraDB RDS for MySQL 8.0. Restoration of individual databases and tables is not supported.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
    * 
@@ -507,12 +507,12 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   enableAdvancedBackupPolicy?: number;
   /**
    * @remarks
-   * Specifies whether to enable log backup for **ApsaraDB RDS for MySQL**, **ApsaraDB RDS for PostgreSQL**, and **ApsaraDB RDS for MariaDB** instances. Valid values:
-   * * **True** or **1**: enables log backup.
-   * * **False** or **0**: disables log backup.
+   * Specifies whether to enable instance log backup for **ApsaraDB RDS for MySQL**, **ApsaraDB RDS for PostgreSQL**, and **ApsaraDB RDS for MariaDB** instances. Valid values:
+   * * **True** or **1**: enables instance log backup.
+   * * **False** or **0**: disables instance log backup.
    * 
    * > - Log backup is enabled by default and cannot be disabled for **ApsaraDB RDS for SQL Server** instances. Therefore, you do not need to configure this parameter for ApsaraDB RDS for SQL Server instances.
-   * > - This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. It is used to enable or disable log backup.
+   * > - This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. It is used to enable or disable instance log backup.
    * 
    * @example
    * 1
@@ -520,10 +520,10 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   enableBackupLog?: string;
   /**
    * @remarks
-   * - **Specifies whether to enable the immutable backup feature.**
-   *   - **Valid values**: Only `true` is supported. If you pass other values, an error is reported. **If you do not pass this parameter, the feature remains disabled.**
-   *   - **Limits**: This parameter is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when `EnableAdvancedBackupPolicy` is set to 1.
-   *   - **⚠️ Important**: After this feature is enabled, it **cannot be disabled**. Evaluate the impact on your business before you enable this feature.
+   * - **Specifies whether to enable the immutable backup feature**
+   *   - **Valid values**: Only `true` is supported. If you pass other values, an error is reported. **If you do not pass this parameter, the feature remains disabled**.
+   *   - **Limits**: This feature is supported only for ApsaraDB RDS for PostgreSQL and takes effect only when `EnableAdvancedBackupPolicy` is set to 1.
+   *   - **⚠️ Important**: After this feature is enabled, **it cannot be disabled**. Evaluate the impact on your business before you enable this feature.
    * 
    * @example
    * true
@@ -534,7 +534,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   enableImmutableBackup?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable incremental backup for **ApsaraDB RDS for SQL Server instances with cloud disks and ApsaraDB RDS for MySQL instances with local SSDs**. Valid values:
+   * Specifies whether to enable incremental backup for **ApsaraDB RDS for SQL Server instances with cloud disks** and **ApsaraDB RDS for MySQL instances with local SSDs**. Valid values:
    * * **False** (default): disables incremental backup.
    * * **True**: enables incremental backup.
    * 
@@ -550,7 +550,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * - **True**: enables PITR.
    * - **False**: disables PITR.
    * 
-   * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy** and **BackupLog** is set to **Enable**. For feature details, see [Settings for the point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
+   * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy** and **BackupLog** is set to **Enable**. For more information, see [Configure a point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
    * 
    * @example
    * True
@@ -558,7 +558,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   enablePitrProtection?: boolean;
   /**
    * @remarks
-   * Specifies whether to unconditionally delete binary log files when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage is less than 5 GB. Valid values: **Enable** and **Disable**. By default, this parameter is not modified.
+   * Specifies whether to unconditionally delete binary log files when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage space is less than 5 GB. Valid values: **Enable** and **Disable**. By default, this parameter is not modified.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
    * 
@@ -583,7 +583,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   incBackupInterval?: number;
   /**
    * @remarks
-   * The number of hours for which log backups are retained locally on the **ApsaraDB RDS for MySQL** instance. Valid values: **0** to **168** (7 × 24). A value of 0 indicates that log backups are not retained.
+   * The number of hours for which instance log backups are retained locally on the **ApsaraDB RDS for MySQL** instance. Valid values: **0** to **7 × 24**. A value of 0 indicates that instance log backups are not retained.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
    * 
@@ -593,7 +593,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   localLogRetentionHours?: string;
   /**
    * @remarks
-   * The maximum usage of the local log circular space for the **ApsaraDB RDS for MySQL** instance. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: **0** to **50**. By default, this parameter is not modified.
+   * The maximum usage of the local log storage space on the **ApsaraDB RDS for MySQL** instance. If the usage exceeds this value, the earliest binary log files are deleted until the usage drops below this value. Valid values: **0** to **50**. By default, this parameter is not modified.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**. In this case, this parameter is required.
    * 
@@ -605,7 +605,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * @remarks
    * The log backup frequency for **ApsaraDB RDS for SQL Server** instances. Valid values:
    * * **LogInterval**: every 30 minutes.
-   * * **Empty** (no value is required): every 5 minutes or the same as the data backup frequency.
+   * * **Empty** (no value required): every 5 minutes or the same as the data backup frequency.
    * 
    * > This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
    * 
@@ -618,7 +618,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
    * The number of local binary log files to retain. Default value: **60**. Valid values: **6** to **100**.
    * 
    * > * This parameter takes effect only when **BackupPolicyMode** is set to **LogBackupPolicy**.
-   * > * If the instance is an ApsaraDB RDS for MySQL instance, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.
+   * > * If the instance runs ApsaraDB RDS for MySQL, you can set this parameter to -1, which indicates that the number of local binary log files to retain is not limited.
    * 
    * @example
    * 60
@@ -626,7 +626,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   logBackupLocalRetentionNumber?: number;
   /**
    * @remarks
-   * The number of days for which log backups are retained. Valid values: **7** to **730**. The value cannot be greater than the number of days for which data backups are retained.
+   * The number of days for which log backups are retained. Valid values: **7** to **730**. The value cannot be greater than the data backup retention period.
    * 
    * > * When log backup is enabled, you can specify the number of days for which log backup files are retained. This parameter is supported only for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances.
    * > * This parameter takes effect when **BackupPolicyMode** is set to **DataBackupPolicy** or **LogBackupPolicy**.
@@ -658,7 +658,7 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   preferredBackupPeriod?: string;
   /**
    * @remarks
-   * The time period during which the backup task is executed. Specify the time in the <i>HH:mm</i>Z-<i>HH:mm</i>Z format. The time must be in UTC.
+   * The time period during which the backup task is performed. Format: <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC time).
    * 
    * > * This parameter is required when **BackupPolicyMode** is set to **DataBackupPolicy**.
    * > * This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
@@ -670,9 +670,9 @@ export class ModifyBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The data retention policy for archived backups of deleted **ApsaraDB RDS for MySQL** instances. Valid values:
-   * * **None**: no backups are retained.
-   * * **Lastest**: the last backup is retained.
-   * * **All**: all backups are retained.
+   * * **None**: does not retain backups.
+   * * **Lastest**: retains the last backup.
+   * * **All**: retains all backups.
    * 
    * > - This parameter takes effect only when **BackupPolicyMode** is set to **DataBackupPolicy**.
    * > - For ApsaraDB RDS for MySQL cloud disk instances purchased on or after February 1, 2024, the default value of ReleasedKeepPolicy is **Lastest**. For an instance with Premium Local SSDs, the default value is **None**. For feature details, see [Backups of deleted instances](https://help.aliyun.com/document_detail/2836955.html).

@@ -6,8 +6,8 @@ export declare class ModifyBackupPolicyResponseBody extends $dara.Model {
      * * **0**: no compression.
      * * **1**: zlib compression.
      * * **2**: parallel zlib compression.
-     * * **4**: quicklz compression. Database and table restoration is enabled.
-     * * **8**: quicklz compression for MySQL 8.0. Database and table restoration is not supported.
+     * * **4**: QuickLZ compression. Database and table restoration is enabled.
+     * * **8**: QuickLZ compression for ApsaraDB RDS for MySQL 8.0. Database and table restoration is not supported.
      *
      * @example
      * 4
@@ -23,11 +23,12 @@ export declare class ModifyBackupPolicyResponseBody extends $dara.Model {
     DBInstanceID?: string;
     /**
      * @remarks
-     * Indicates whether log backup is enabled. Valid values:
+     * Specifies whether instance log backup is enabled. Valid values:
      * * **1**: enabled.
      * * **0**: disabled.
      *
-     * > Log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.
+     *
+     * > Instance log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.
      *
      * @example
      * 1
@@ -45,7 +46,7 @@ export declare class ModifyBackupPolicyResponseBody extends $dara.Model {
     enablePitrProtection?: boolean;
     /**
      * @remarks
-     * Indicates whether binary log files are unconditionally deleted when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage is less than 5 GB.
+     * Indicates whether binary log files are unconditionally deleted when the storage usage of the **ApsaraDB RDS for MySQL** instance exceeds 80% or the remaining storage space is less than 5 GB.
      *
      * @example
      * Disable
@@ -61,7 +62,7 @@ export declare class ModifyBackupPolicyResponseBody extends $dara.Model {
     incBackupInterval?: number;
     /**
      * @remarks
-     * The number of hours for which log backups are retained locally on the **ApsaraDB RDS for MySQL** instance.
+     * The number of hours for which instance log backups are retained locally on the **ApsaraDB RDS for MySQL** instance.
      *
      * @example
      * 18
@@ -69,7 +70,7 @@ export declare class ModifyBackupPolicyResponseBody extends $dara.Model {
     localLogRetentionHours?: number;
     /**
      * @remarks
-     * The maximum usage of the local binary log loop space for the **ApsaraDB RDS for MySQL** instance.
+     * The maximum loop space usage of the binary log on the **ApsaraDB RDS for MySQL** instance.
      *
      * @example
      * 30

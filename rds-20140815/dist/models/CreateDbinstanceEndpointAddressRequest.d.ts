@@ -22,7 +22,7 @@ export declare class CreateDBInstanceEndpointAddressRequest extends $dara.Model 
     connectionStringPrefix?: string;
     /**
      * @remarks
-     * The ID of the endpoint. You can call the DescribeDBInstanceEndpoints operation to query the ID.
+     * The endpoint ID of the instance. You can call the DescribeDBInstanceEndpoints operation to query the endpoint ID.
      *
      * This parameter is required.
      *
@@ -32,7 +32,7 @@ export declare class CreateDBInstanceEndpointAddressRequest extends $dara.Model 
     DBInstanceEndpointId?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -62,7 +62,7 @@ export declare class CreateDBInstanceEndpointAddressRequest extends $dara.Model 
     port?: string;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The backup set ID.
+   * The ID of the backup set.
    * 
    * @example
    * 9026xxxx

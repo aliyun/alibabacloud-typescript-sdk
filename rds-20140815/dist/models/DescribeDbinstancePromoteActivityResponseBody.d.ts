@@ -10,8 +10,9 @@ export declare class DescribeDBInstancePromoteActivityResponseBody extends $dara
     aliUid?: string;
     /**
      * @remarks
-     * - China site: 26842
-     * - International site: 26888
+     * The business ID. Valid values:
+     * - 26842: China site.
+     * - 26888: International site.
      *
      * @example
      * 26888
@@ -46,10 +47,10 @@ export declare class DescribeDBInstancePromoteActivityResponseBody extends $dara
     DBType?: string;
     /**
      * @remarks
-     * The dynamic attributes of the instance. For more information, see [Instance dynamics](https://help.aliyun.com/document_detail/2391834.html).
+     * The dynamic properties of the instance. For more information, see [Instance activities](https://help.aliyun.com/document_detail/2391834.html).
      *
      * @example
-     * 1 (indicating that the target instance does not participate in any promotional activities)
+     * 1 (The target instance is not enrolled in any promotional activities.)
      */
     isActivity?: string;
     /**

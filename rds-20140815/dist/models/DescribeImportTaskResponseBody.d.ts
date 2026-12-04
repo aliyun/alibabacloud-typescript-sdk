@@ -18,7 +18,7 @@ export declare class DescribeImportTaskResponseBody extends $dara.Model {
     dbVersion?: string;
     /**
      * @remarks
-     * The task details.
+     * The detailed information about the task.
      *
      * @example
      * Error Message
@@ -35,9 +35,8 @@ export declare class DescribeImportTaskResponseBody extends $dara.Model {
     /**
      * @remarks
      * The category of the source instance. Valid values:
-     *
-     * - **ECS**: Alibaba Cloud ECS.
-     * - **other**: Other.
+     * - **ECS**: an Alibaba Cloud ECS instance.
+     * - **other**: an instance of another type.
      *
      * @example
      * aliyunRDS
@@ -69,7 +68,7 @@ export declare class DescribeImportTaskResponseBody extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The name of the destination disaster recovery instance for the switchover.
+     * The name of the target disaster recovery instance for the switchover.
      *
      * @example
      * rm-t4neh0q12v1******
@@ -93,7 +92,7 @@ export declare class DescribeImportTaskResponseBody extends $dara.Model {
     taskName?: string;
     /**
      * @remarks
-     * The task type, which is used to query tasks of specific types. Separate multiple values with commas (,). A maximum of 30 values are supported. By default, this parameter is left empty, which indicates that no limit is applied.
+     * The task type. This parameter is used to query tasks of a specific type. Separate multiple task types with commas (,). You can specify up to 30 task types. By default, this parameter is left empty, which indicates that no limit is applied.
      *
      * @example
      * import

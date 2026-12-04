@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeHADiagnoseConfigRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -13,7 +13,7 @@ export declare class DescribeHADiagnoseConfigRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to obtain the region ID.
+     * The region ID. You can call the DescribeRegions operation to query the ID.
      *
      * This parameter is required.
      *

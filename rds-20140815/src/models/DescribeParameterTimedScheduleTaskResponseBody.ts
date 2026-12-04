@@ -33,7 +33,7 @@ export class DescribeParameterTimedScheduleTaskResponseBodyTaskList extends $dar
   status?: string;
   /**
    * @remarks
-   * The effective period of the parameter modification.
+   * The effective period of the parameter modifications.
    * 
    * @example
    * 2022-05-06T09:24:00Z
@@ -41,7 +41,7 @@ export class DescribeParameterTimedScheduleTaskResponseBodyTaskList extends $dar
   switchTime?: string;
   /**
    * @remarks
-   * The ID of the scheduled parameter modification task.
+   * The ID of the scheduled task for modifying parameters.
    * 
    * @example
    * 27056921

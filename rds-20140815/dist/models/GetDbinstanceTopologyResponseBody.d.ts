@@ -18,7 +18,7 @@ export declare class GetDBInstanceTopologyResponseBodyDataConnections extends $d
     DBInstanceName?: string;
     /**
      * @remarks
-     * The network endpoint type of the instance. Valid values:
+     * The type of the network endpoint for the instance. Valid values:
      *
      * * **vpc**: internal endpoint.
      * * **public**: public endpoint.
@@ -58,7 +58,7 @@ export declare class GetDBInstanceTopologyResponseBodyDataNodes extends $dara.Mo
     /**
      * @remarks
      * The ID of the dedicated cluster.
-     * > An empty value is returned for instances that are not deployed in a dedicated cluster.
+     * > An empty value is returned for instances that do not belong to a dedicated cluster.
      *
      * @example
      * dhg-4n****
@@ -67,7 +67,7 @@ export declare class GetDBInstanceTopologyResponseBodyDataNodes extends $dara.Mo
     /**
      * @remarks
      * The ID of the host in the dedicated cluster.
-     * > An empty value is returned for instances that are not deployed in a dedicated cluster.
+     * > An empty value is returned for instances that do not belong to a dedicated cluster.
      *
      * @example
      * i-bp****
@@ -76,7 +76,7 @@ export declare class GetDBInstanceTopologyResponseBodyDataNodes extends $dara.Mo
     /**
      * @remarks
      * The unique identifier of the instance.
-     * > **-1** is returned for instances that are not deployed in a dedicated cluster.
+     * > **-1** is returned for instances that do not belong to a dedicated cluster.
      *
      * @example
      * 349054
@@ -84,7 +84,7 @@ export declare class GetDBInstanceTopologyResponseBodyDataNodes extends $dara.Mo
     nodeId?: string;
     /**
      * @remarks
-     * The role of the node. Valid values:
+     * The node type. Valid values:
      * * **Master**: primary node.
      * * **Slave**: secondary node.
      *
@@ -144,7 +144,7 @@ export declare class GetDBInstanceTopologyResponseBodyData extends $dara.Model {
 export declare class GetDBInstanceTopologyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * An internal parameter. You can ignore this parameter.
+     * The internal parameter. You can ignore this parameter.
      *
      * @example
      * None
@@ -157,7 +157,7 @@ export declare class GetDBInstanceTopologyResponseBody extends $dara.Model {
     data?: GetDBInstanceTopologyResponseBodyData;
     /**
      * @remarks
-     * An internal parameter. You can ignore this parameter.
+     * The internal parameter. You can ignore this parameter.
      *
      * @example
      * None

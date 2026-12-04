@@ -31,8 +31,8 @@ export class DescribeImportTaskValidationResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request failed.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

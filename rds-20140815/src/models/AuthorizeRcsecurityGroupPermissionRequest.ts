@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions extends $dara.Model {
   /**
    * @remarks
-   * The destination IP address range for outbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.
+   * The destination IP address range for outbound authorization. CIDR format and IPv4 format IP addresses are supported.
    * 
    * @example
    * 192.168.0.1/12
@@ -13,7 +13,7 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
   destCidrIp?: string;
   /**
    * @remarks
-   * The protocol type. This parameter is not case-sensitive. Valid values: 
+   * The protocol type. The value is not case-sensitive. Valid values: 
    *          
    * - **ICMP**
    * - **GRE**
@@ -35,8 +35,8 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
   policy?: string;
   /**
    * @remarks
-   * The destination port range for the transport layer protocol. Valid values:
-   * - TCP or UDP: **1** to **65535**. Separate the start port and the end port with a forward slash (/). Example: **1/200**. Invalid example: **200/1**.
+   * The range of destination ports for the transport layer protocol. Valid values:
+   * - TCP or UDP: **1** to **65535**. Use a forward slash (/) to separate the start port and the end port. Correct example: **1/200**. Incorrect example: **200/1**.
    * - ICMP: **-1/-1**.
    * - GRE: **-1/-1**.
    * - ALL: **-1/-1**.
@@ -47,7 +47,7 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
   portRange?: string;
   /**
    * @remarks
-   * The rule priority. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple security group rules have the same priority, the drop rule takes precedence.
+   * The priority of the rule. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple rules have the same priority, the drop rule takes precedence.
    * 
    * @example
    * 1
@@ -55,7 +55,7 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
   priority?: number;
   /**
    * @remarks
-   * The source IP address range for inbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.
+   * The source IP address range for inbound authorization. CIDR format and IPv4 format IP addresses are supported.
    * 
    * @example
    * 192.168.0.1/12
@@ -63,9 +63,9 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
   sourceCidrIp?: string;
   /**
    * @remarks
-   * The source port range for the transport layer protocol. Valid values:
+   * The range of source ports for the transport layer protocol. Valid values:
    * 
-   * - TCP or UDP: **1** to **65535**. Separate the start port and the end port with a forward slash (/). Example: **1/200**. Invalid example: **200/1**.
+   * - TCP or UDP: **1** to **65535**. Use a forward slash (/) to separate the start port and the end port. Correct example: **1/200**. Incorrect example: **200/1**.
    * - ICMP: **-1/-1**.
    * - GRE: **-1/-1**.
    * - ALL: **-1/-1**.
@@ -110,10 +110,10 @@ export class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions e
 export class AuthorizeRCSecurityGroupPermissionRequest extends $dara.Model {
   /**
    * @remarks
-   * The rule direction. Valid values:
+   * The direction of the rule. Valid values:
    * 
-   * - **ingress**: inbound traffic to the security group.
-   * - **egress**: outbound traffic from the security group.
+   * - **ingress**: inbound
+   * - **egress**: outbound
    * 
    * @example
    * ingress
@@ -137,7 +137,7 @@ export class AuthorizeRCSecurityGroupPermissionRequest extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The security group information.
+   * The security group rules.
    */
   securityGroupPermissions?: AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions[];
   static names(): { [key: string]: string } {

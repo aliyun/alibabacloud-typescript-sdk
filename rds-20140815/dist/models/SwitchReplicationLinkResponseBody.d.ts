@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class SwitchReplicationLinkResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance ID of the disaster recovery instance.
+     * The disaster recovery instance ID.
      *
      * @example
      * 135****

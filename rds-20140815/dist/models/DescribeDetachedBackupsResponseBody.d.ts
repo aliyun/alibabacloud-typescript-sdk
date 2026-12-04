@@ -61,7 +61,7 @@ export declare class DescribeDetachedBackupsResponseBody extends $dara.Model {
     pageRecordCount?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 1A6D328C-84B8-40DC-BF49-6C73984D7494

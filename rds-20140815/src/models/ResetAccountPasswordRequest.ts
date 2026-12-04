@@ -19,7 +19,7 @@ export class ResetAccountPasswordRequest extends $dara.Model {
    * 
    * > * The password must be 8 to 32 characters in length.
    * > * The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-   * > * Special characters include `!@#$&%^*()_+-=`
+   * > * Special characters include `!@#$&%^*()_+-=`.
    * 
    * This parameter is required.
    * 
@@ -29,7 +29,7 @@ export class ResetAccountPasswordRequest extends $dara.Model {
   accountPassword?: string;
   /**
    * @remarks
-   * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+   * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
    * 
    * This parameter is required.
    * 

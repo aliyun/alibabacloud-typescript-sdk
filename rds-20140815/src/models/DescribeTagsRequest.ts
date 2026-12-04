@@ -14,7 +14,7 @@ export class DescribeTagsRequest extends $dara.Model {
   /**
    * @remarks
    * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
-   * > If this parameter is specified, all tags of the instance are queried, and other filter conditions become invalid.
+   * > If you specify this parameter, all tags of the instance are queried, and other filter conditions become invalid.
    * 
    * @example
    * rm-uf6wjk5****
@@ -36,7 +36,7 @@ export class DescribeTagsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The resource type. This parameter has a fixed value.
+   * The resource type. This is a fixed value.
    * 
    * @example
    * INSTANCE

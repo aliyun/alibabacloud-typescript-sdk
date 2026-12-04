@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRCMetricListRequest extends $dara.Model {
   /**
    * @remarks
-   * The dimensions used to query the monitoring data of specified resources in batches for Custom for SQL Server. Format: a collection of `key:value` pairs.
+   * The dimensions used to batch query the monitoring data of specified resources for Custom for SQL Server. Format: a collection of `key:value` pairs.
    * 
    * @example
    * [{"instanceId":"rc-l9hv3rv74ql7oa******"},{"instanceId":"rc-b532l1uj8n6sex******"}]
@@ -37,7 +37,9 @@ export class DescribeRCMetricListRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The number of records to return on each page for paging in a paged query. Default value: 1000.
+   * The number of records to return on each page for paging in a paged query.
+   * 
+   * Default value: 1000.
    * 
    * @example
    * 1000
@@ -45,7 +47,7 @@ export class DescribeRCMetricListRequest extends $dara.Model {
   length?: string;
   /**
    * @remarks
-   * The [monitored metric](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+   * The [metrics to monitor](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
    * 
    * This parameter is required.
    * 

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteDBInstanceEndpointAddressResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The ID of the endpoint.
+     * The endpoint ID of the instance.
      *
      * @example
      * ep-****
@@ -35,7 +35,7 @@ export declare class DeleteDBInstanceEndpointAddressResponseBody extends $dara.M
     data?: DeleteDBInstanceEndpointAddressResponseBodyData;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * F2911788-25E8-42E5-A3A3-1B38D263F01E

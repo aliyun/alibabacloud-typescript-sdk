@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteDBInstanceRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -16,11 +16,11 @@ export declare class DeleteDBInstanceRequest extends $dara.Model {
      * @remarks
      * The data retention policy for archived backups after the instance is released. Valid values:
      *
-     * * **None**: No archived backups are retained.
-     * * **Lastest**: Only the last archived backup is retained.
-     * * **All**: All archived backups are retained.
+     * * **None**: Not retained.
+     * * **Lastest**: Retain the last one.
+     * * **All**: Retain all.
      *
-     * >This parameter is supported only for ApsaraDB RDS for MySQL instances with Premium Local SSDs.
+     * >This is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.
      *
      * @example
      * Lastest

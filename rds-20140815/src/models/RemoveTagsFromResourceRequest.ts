@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveTagsFromResourceRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The TagKey of the first tag to unbind. The tags to unbind include TagKey and TagValue. You can specify up to 5 pairs at a time. TagKey cannot be empty. TagValue can be empty.
+   * The key of the first tag to be removed. You can specify up to 5 tag key-value pairs at a time. TagKey cannot be empty, but TagValue can be empty.
    * 
    * @example
    * key1
@@ -13,7 +13,7 @@ export class RemoveTagsFromResourceRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The TagValue of the first tag to unbind. The tags to unbind include TagKey and TagValue. You can specify up to 5 pairs at a time. TagKey cannot be empty. TagValue can be empty.
+   * The value of the first tag to be removed. You can specify up to 5 tag key-value pairs at a time. TagKey cannot be empty, but TagValue can be empty.
    * 
    * @example
    * value1
@@ -46,7 +46,7 @@ export class RemoveTagsFromResourceRequest extends $dara.Model {
   tag?: RemoveTagsFromResourceRequestTag[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -76,7 +76,7 @@ export class RemoveTagsFromResourceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID. You can call the ListResourceGroups operation to obtain the resource group ID.
+   * The ID of the resource group. You can call the ListResourceGroups operation to query the resource group ID.
    * 
    * @example
    * rg-acfmy****
@@ -86,8 +86,7 @@ export class RemoveTagsFromResourceRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The tags to unbind, including TagKey and TagValue. Format: {"key1":"value1"}.
-   * >TagKey cannot be empty. TagValue can be empty.
+   * The tags to be removed, including TagKey and TagValue. Format: {"key1":"value1"}. >TagKey cannot be empty, but TagValue can be empty.
    * 
    * @example
    * {"key1":"value1"}
@@ -95,7 +94,7 @@ export class RemoveTagsFromResourceRequest extends $dara.Model {
   tags?: string;
   /**
    * @remarks
-   * The proxy mode ID.
+   * The ID of the proxy mode.
    * 
    * @example
    * API

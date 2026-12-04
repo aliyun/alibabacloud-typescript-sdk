@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status of the cross-region backup feature. Valid values:
-   * * **Disable**: disabled.
-   * * **Enable**: enabled.
+   * Indicates whether the cross-region backup feature is enabled. Valid values:
+   * * **Disable**: Disabled.
+   * * **Enable**: Enabled.
    * 
    * @example
    * Enable
@@ -31,7 +31,7 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   crossBackupRegion?: string;
   /**
    * @remarks
-   * The storage type for cross-region backup. Default value: **1**, which indicates that each backup is retained.
+   * The retention type of cross-region backups. Default value: **1**, which indicates that all backups are retained.
    * 
    * @example
    * 1
@@ -39,8 +39,8 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   crossBackupType?: string;
   /**
    * @remarks
-   * The instance name. The name is 2 to 256 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter or a Chinese character.
-   * >The name cannot start with http:// or https://.
+   * The instance name. The name must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).
+   * >It cannot start with http:// or https://.
    * 
    * @example
    * testdb
@@ -56,7 +56,7 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The instance status. For more information, see [Instance states](https://help.aliyun.com/document_detail/26315.html).
+   * The instance status. For more information, see [Instance statuses](https://help.aliyun.com/document_detail/26315.html).
    * 
    * @example
    * Running
@@ -83,9 +83,9 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
    * The lock status of the instance. Valid values:
    * * **Unlock**: The instance is not locked.
    * * **ManualLock**: The instance is manually locked.
-   * * **LockByExpiration**: The instance is automatically locked due to instance expiration.
+   * * **LockByExpiration**: The instance is automatically locked because it has expired.
    * * **LockByRestoration**: The instance is automatically locked before a rollback.
-   * * **LockByDiskQuota**: The instance is automatically locked because the storage space is exhausted. The instance is inaccessible.
+   * * **LockByDiskQuota**: The instance is automatically locked because its storage space is exhausted. In this case, the instance is inaccessible.
    * 
    * @example
    * Unlock
@@ -93,9 +93,9 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   lockMode?: string;
   /**
    * @remarks
-   * The status of the cross-region log backup feature. Valid values:
-   * * **Disable**: disabled.
-   * * **Enable**: enabled.
+   * Indicates whether cross-region log backup is enabled. Valid values:
+   * * **Disable**: Disabled.
+   * * **Enable**: Enabled.
    * 
    * @example
    * Enable
@@ -127,7 +127,7 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The retention method for cross-region backup. Default value: **1**, which indicates that backups are retained based on the specified retention period.
+   * The retention method for cross-region backups. Default value: **1**, which indicates that backups are retained based on a specified retention period.
    * 
    * @example
    * 1
@@ -135,7 +135,7 @@ export class DescribeInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   retentType?: number;
   /**
    * @remarks
-   * The number of days for which cross-region backups are retained. Valid values: **7 to 1825**.
+   * The retention period of cross-region backups. Valid values: **7 to 1825**. Unit: days.
    * 
    * @example
    * 15

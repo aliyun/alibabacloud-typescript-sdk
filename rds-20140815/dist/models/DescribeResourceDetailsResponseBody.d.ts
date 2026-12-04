@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel extends $dara.Model {
     /**
      * @remarks
-     * The security group name.
+     * The name of the security group.
      *
      * @example
      * test_switch
@@ -46,7 +46,7 @@ export declare class DescribeResourceDetailsResponseBody extends $dara.Model {
     backupSize?: number;
     /**
      * @remarks
-     * The storage capacity.
+     * The disk capacity.
      *
      * @example
      * 200
@@ -78,7 +78,7 @@ export declare class DescribeResourceDetailsResponseBody extends $dara.Model {
     instanceStorageType?: string;
     /**
      * @remarks
-     * The whitelist group specifications.
+     * The whitelist group specifications of the ApsaraDB RDS instance.
      */
     rdsEcsSecurityGroupRel?: DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel[];
     /**
@@ -107,11 +107,11 @@ export declare class DescribeResourceDetailsResponseBody extends $dara.Model {
     resourceGroupId?: string;
     /**
      * @remarks
-     * The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following two formats are supported:
-     * * IP address format, such as 10.10.XX.XX.
-     * * CIDR format, such as 10.10.XX.XX/24. In this format, 24 indicates the length of the prefix in the IP address, and the value ranges from 1 to 32.
+     * The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following formats are supported:
+     * * IP addresses, such as 10.10.XX.XX.
+     * * CIDR blocks, such as 10.10.XX.XX/24. In this example, 24 indicates the length of the prefix in the Classless Inter-Domain Routing (CIDR) block. The prefix length ranges from 1 to 32.
      *
-     * If this parameter is not specified, the default whitelist of the original instance is used.
+     * If you do not specify this parameter, the default whitelist of the original instance is used.
      *
      * @example
      * 172.16.1.14,172.16.1.13,172.16.1.44,172.16.1.43,172.16.1.74,172.16.1.73

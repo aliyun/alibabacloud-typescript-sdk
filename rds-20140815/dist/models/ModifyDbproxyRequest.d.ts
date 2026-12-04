@@ -43,9 +43,9 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
      * @remarks
      * Specifies whether to enable or disable the database proxy. Valid values:
      *
-     * * **Startup**: enables the proxy service.
-     * * **Shutdown**: disables the proxy service.
-     * * **Modify**: modifies the proxy service.
+     * * **Startup**: Enables the proxy service.
+     * * **Shutdown**: Disables the proxy service.
+     * * **Modify**: Modifies the proxy service.
      *
      * This parameter is required.
      *
@@ -75,7 +75,7 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
      * @remarks
      * The number of proxy instances to enable. Valid values: **1** to **16**. Default value: **1**.
      *
-     * > More proxy instances can process more requests. You can check the load of proxy instances based on monitoring data and specify an appropriate number of proxy instances.
+     * > More proxy instances can process more requests. You can check the load of the proxy instances based on monitoring data and then adjust the Settings to an appropriate number of proxy instances.
      *
      * @example
      * 1
@@ -85,7 +85,7 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
      * @remarks
      * The type of the database proxy instance. Valid values:
      * - **common**: general-purpose database proxy
-     * - **exclusive**: dedicated proxy (default)
+     * - **exclusive**: dedicated database proxy (default)
      *
      * @example
      * exclusive
@@ -93,7 +93,7 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
     DBProxyInstanceType?: string;
     /**
      * @remarks
-     * The proxy nodes.
+     * The list of proxy nodes.
      */
     DBProxyNodes?: ModifyDBProxyRequestDBProxyNodes[];
     /**
@@ -110,10 +110,10 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
     /**
      * @remarks
      * Specifies whether to enable connection keep-alive. Valid values:
-     * - **Enabled**: enables connection keep-alive.
-     * - **Disabled**: disables connection keep-alive.
+     * - **Enabled**: Enables connection keep-alive.
+     * - **Disabled**: Disables connection keep-alive.
      *
-     * > - This parameter is supported only for ApsaraDB RDS for MySQL.
+     * > - Only ApsaraDB RDS for MySQL supports this parameter.
      * > - When you modify the connection keep-alive status, set **ConfigDBProxyService** to **Modify**.
      *
      * @example
@@ -140,7 +140,7 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The ID of the VPC to which the instance belongs. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.
+     * The ID of the VPC to which the instance belongs. You can invoke the DescribeDBInstanceAttribute operation to query the VPC ID.
      *
      * > This parameter is required when you enable the database proxy.
      *
@@ -150,7 +150,7 @@ export declare class ModifyDBProxyRequest extends $dara.Model {
     VPCId?: string;
     /**
      * @remarks
-     * The ID of the vSwitch to which the instance belongs. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.
+     * The ID of the vSwitch to which the instance belongs. You can invoke the DescribeDBInstanceAttribute operation to query the vSwitch ID.
      *
      * > This parameter is required when you enable the database proxy.
      *

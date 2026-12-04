@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the user backup.
+     * The backup ID.
      *
      * @example
      * 603524****
@@ -11,7 +11,7 @@ export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
     /**
      * @remarks
      * The ID of the cross-region backup file.
-     * >You must specify either **CrossBackupId** or the start and end time parameters (**StartTime** and **EndTime**).
+     * > You must specify either **CrossBackupId** or the time range parameters (**StartTime** and **EndTime**).
      *
      * @example
      * 14562
@@ -39,7 +39,7 @@ export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
      * @remarks
      * The end time of the query. Specify the time in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time must be in UTC.
      *
-     * > If the time zone is not UTC+0, you must subtract 8 hours from the actual time.
+     * > For time zones other than UTC+0, subtract 8 hours from the local time.
      *
      * @example
      * 2024-03-05T02:24:37Z
@@ -48,7 +48,7 @@ export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer type.
+     * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.
      *
      * Default value: **1**.
      *
@@ -82,7 +82,7 @@ export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The ID of the resource group.
+     * The resource group ID.
      *
      * @example
      * rg-acfmy****
@@ -94,7 +94,7 @@ export declare class DescribeCrossRegionBackupsRequest extends $dara.Model {
      * @remarks
      * The start time of the query. Specify the time in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time must be in UTC.
      *
-     * > If the time zone is not UTC+0, you must subtract 8 hours from the actual time.
+     * > For time zones other than UTC+0, subtract 8 hours from the local time.
      *
      * @example
      * 2024-03-05T02:21:00Z

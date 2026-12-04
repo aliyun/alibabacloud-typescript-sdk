@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class SwitchDBInstanceVpcRequest extends $dara.Model {
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the ID.
      *
      * This parameter is required.
      *
@@ -12,8 +12,8 @@ export declare class SwitchDBInstanceVpcRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The private IP address of the instance. The IP address must be within the CIDR block of the vSwitch specified by the **VSwitchId** parameter.
-     * > You can call the DescribeVSwitches operation to query the CIDR block of the vSwitch.
+     * The private IP address of the instance. The IP address must fall within the CIDR block of the vSwitch specified by the **VSwitchId** parameter.
+     * > You can call the DescribeVSwitches operation to query the CIDR block of the destination vSwitch.
      *
      * @example
      * 10.23.XX.XX
@@ -24,7 +24,7 @@ export declare class SwitchDBInstanceVpcRequest extends $dara.Model {
      * @remarks
      * The VPC ID.
      *
-     * > The VPC and the ApsaraDB RDS instance must be in the same region.
+     * > The VPC must reside in the same region as the ApsaraDB RDS instance.
      *
      * This parameter is required.
      *
@@ -36,7 +36,7 @@ export declare class SwitchDBInstanceVpcRequest extends $dara.Model {
      * @remarks
      * The vSwitch ID.
      *
-     * > The vSwitch and the ApsaraDB RDS instance must be in the same zone.
+     * > The vSwitch must reside in the same zone as the ApsaraDB RDS instance.
      *
      * This parameter is required.
      *

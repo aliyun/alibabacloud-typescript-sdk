@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDBInstanceMonitorResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The interval at which monitoring data is collected. Unit: seconds.
+     * The data collection interval for monitoring. Unit: seconds.
      *
      * @example
      * 60
@@ -10,7 +10,7 @@ export declare class DescribeDBInstanceMonitorResponseBody extends $dara.Model {
     period?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 30829FD4-1A84-4C2A-A625-2EADECB95CA3

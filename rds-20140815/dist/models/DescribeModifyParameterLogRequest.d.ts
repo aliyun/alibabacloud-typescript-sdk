@@ -12,7 +12,7 @@ export declare class DescribeModifyParameterLogRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
+     * The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).
      *
      * This parameter is required.
      *
@@ -24,7 +24,7 @@ export declare class DescribeModifyParameterLogRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: any integer greater than 0 that does not exceed the maximum value of Integer.
+     * The page number. Valid values: greater than 0 and no more than the maximum value of the Integer type.
      *
      * Default value: **1**.
      *
@@ -49,7 +49,7 @@ export declare class DescribeModifyParameterLogRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
+     * The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).
      *
      * This parameter is required.
      *

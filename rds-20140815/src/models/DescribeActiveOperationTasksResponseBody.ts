@@ -21,7 +21,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   allowChange?: string;
   /**
    * @remarks
-   * The event level code. Valid values: S1 (system O&M) and S0 (exception recovery).
+   * The event level code. Valid values: S1 (system O&M) and S0 (risk fix).
    * 
    * @example
    * S1
@@ -40,12 +40,12 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
    * The event level in Chinese.
    * 
    * @example
-   * System O&M
+   * 系统运维
    */
   changeLevelZh?: string;
   /**
    * @remarks
-   * The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2018-05-30T14:30:00Z
@@ -69,7 +69,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The kernel version.
+   * The kernel version number.
    * 
    * @example
    * 5.7
@@ -77,7 +77,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   dbVersion?: string;
   /**
    * @remarks
-   * The latest time to which the task execution time can be adjusted. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The deadline for adjusting the task execution time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2018-05-30T23:59:59Z
@@ -112,7 +112,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
    * The impact of the event in Chinese.
    * 
    * @example
-   * Instance interruption
+   * 实例闪断
    */
   impactZh?: string;
   /**
@@ -133,7 +133,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   insName?: string;
   /**
    * @remarks
-   * The time when the task was modified. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The modification time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2018-05-30T14:30:00Z
@@ -141,7 +141,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   modifiedTime?: string;
   /**
    * @remarks
-   * The preparation time required between the start time and the switchover time. The time is in the HH:mm:ss format.
+   * The preparation time required between the start time and the switchover time. Format: HH:mm:ss.
    * 
    * @example
    * 04:00:00
@@ -165,7 +165,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   resultInfo?: string;
   /**
    * @remarks
-   * The time when the backend executes the task. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The time when the backend executes the task. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2018-05-30T00:00:00Z
@@ -175,7 +175,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
    * @remarks
    * The task status. Valid values:
    * * **3**: pending tasks.
-   * * **4**: tasks in progress.
+   * * **4**: in-progress tasks.
    * * **5**: successfully completed tasks.
    * * **6**: failed tasks.
    * * **7**: canceled tasks.
@@ -191,7 +191,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   subInsNames?: string[];
   /**
    * @remarks
-   * The time when the backend initiates the switchover. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+   * The time when the backend initiates the switchover. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2018-05-30T14:30:00Z
@@ -211,9 +211,9 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
    * @remarks
    * The task type. Valid values:
    * 
-   * * **rds_apsaradb_ha**: primary and secondary node switch.
+   * * **rds_apsaradb_ha**: primary/secondary node switch.
    * * **rds_apsaradb_transfer**: instance migration.
-   * * **rds_apsaradb_upgrade**: minor engine version update.
+   * * **rds_apsaradb_upgrade**: minor version update.
    * * **rds_apsaradb_maxscale**: proxy minor version upgrade.
    * 
    * @example
@@ -233,7 +233,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
    * The task cause in Chinese.
    * 
    * @example
-   * Minor engine version update
+   * 小版本升级
    */
   taskTypeZh?: string;
   static names(): { [key: string]: string } {

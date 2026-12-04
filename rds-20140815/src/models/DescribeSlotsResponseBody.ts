@@ -13,7 +13,7 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The plugin used by the replication slot.
+   * The plug-in used by the replication slot.
    * 
    * @example
    * test_decoding
@@ -30,8 +30,8 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   /**
    * @remarks
    * The status of the replication slot. Valid values:
-   * - ACTIVE: active
-   * - INACTIVE: inactive
+   * - ACTIVE: Active.
+   * - INACTIVE: Inactive.
    * 
    * @example
    * INACTIVE
@@ -40,8 +40,8 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   /**
    * @remarks
    * The type of the replication slot. Valid values:
-   * - physical: physical
-   * - logical: logical
+   * - physical: Physical.
+   * - logical: Logical.
    * 
    * @example
    * logical
@@ -49,7 +49,7 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   slotType?: string;
   /**
    * @remarks
-   * The latency of the logical subscription for the subscriber that corresponds to the current replication slot, in seconds.
+   * The logical subscription latency of the subscriber corresponding to the replication slot. Unit: seconds.
    * 
    * @example
    * 0
@@ -57,7 +57,7 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   subReplayLag?: string;
   /**
    * @remarks
-   * Indicates whether the replication slot is temporary. Valid values:
+   * Specifies whether the replication slot is temporary. Valid values:
    * - true: Yes.
    * - false: No.
    * 
@@ -67,7 +67,7 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
   temporary?: string;
   /**
    * @remarks
-   * The volume of accumulated logs in the replication slot.
+   * The amount of accumulated logs in the replication slot.
    * 
    * @example
    * 16 MB
@@ -111,7 +111,7 @@ export class DescribeSlotsResponseBodySlots extends $dara.Model {
 export class DescribeSlotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 76AF0609-4195-5DFC-BC78-3AD76FF872BB
@@ -119,7 +119,7 @@ export class DescribeSlotsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of replication slots for the instance.
+   * The list of replication slots of the instance.
    */
   slots?: DescribeSlotsResponseBodySlots[];
   static names(): { [key: string]: string } {

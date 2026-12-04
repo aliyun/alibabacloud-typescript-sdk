@@ -36,7 +36,7 @@ export class EvaluateLocalExtendDiskRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The storage capacity after scaling. Unit: GB.
+   * The storage capacity after the expansion. Unit: GB.
    * 
    * @example
    * 1000

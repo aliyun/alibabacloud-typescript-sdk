@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstancePayTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the order.
+   * The ID of the generated order.
    * 
    * @example
    * 10078937023****

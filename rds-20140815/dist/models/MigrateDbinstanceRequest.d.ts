@@ -12,7 +12,7 @@ export declare class MigrateDBInstanceRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to query the dedicated cluster ID.
+     * The ID of the dedicated cluster. You can call the DescribeDedicatedHostGroups operation to query the ID.
      *
      * This parameter is required.
      *
@@ -22,10 +22,10 @@ export declare class MigrateDBInstanceRequest extends $dara.Model {
     dedicatedHostGroupId?: string;
     /**
      * @remarks
-     * The time when the migration takes effect. Valid values:
-     * * **Immediately**: The migration takes effect immediately. This is the default value.
-     * * **MaintainTime**: The migration takes effect within the maintenance window.
-     * * **Specified**: The migration takes effect at a specified time.
+     * The time when the migration is performed. Valid values:
+     * * **Immediately**: The migration is performed immediately. This is the default value.
+     * * **MaintainTime**: The migration is performed during the maintenance window.
+     * * **Specified**: The migration is performed at a specified time.
      *
      * @example
      * MaintainTime
@@ -44,7 +44,7 @@ export declare class MigrateDBInstanceRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The specified time for the migration. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+     * The specified time when the migration is performed. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
      * > This parameter is required when **EffectiveTime** is set to **Specified**.
      *
      * @example
@@ -53,7 +53,7 @@ export declare class MigrateDBInstanceRequest extends $dara.Model {
     specifiedTime?: string;
     /**
      * @remarks
-     * The ID of the destination host to which the primary instance is to be migrated. You can call the DescribeDedicatedHosts operation to query the host ID.
+     * The ID of the destination host to which the primary instance is migrated. You can call the DescribeDedicatedHosts operation to query the ID.
      *
      * @example
      * i-bpxxxxxxx1
@@ -61,7 +61,7 @@ export declare class MigrateDBInstanceRequest extends $dara.Model {
     targetDedicatedHostIdForMaster?: string;
     /**
      * @remarks
-     * The ID of the destination host to which the secondary instance is to be migrated. You can call the DescribeDedicatedHosts operation to query the host ID.
+     * The ID of the destination host to which the secondary instance is migrated. You can call the DescribeDedicatedHosts operation to query the ID.
      *
      * @example
      * i-bpxxxxxxx2

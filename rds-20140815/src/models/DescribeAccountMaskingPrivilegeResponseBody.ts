@@ -21,7 +21,7 @@ export class DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege extend
   privilege?: string;
   /**
    * @remarks
-   * The account name.
+   * The name of the account.
    * 
    * @example
    * rds
@@ -55,7 +55,7 @@ export class DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege extend
 export class DescribeAccountMaskingPrivilegeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of user encryption or masking permissions.
+   * The list of encryption or data masking permissions for the user.
    */
   userPrivilege?: DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege[];
   static names(): { [key: string]: string } {

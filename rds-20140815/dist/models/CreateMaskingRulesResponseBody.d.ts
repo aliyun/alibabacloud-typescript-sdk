@@ -3,6 +3,9 @@ export declare class CreateMaskingRulesResponseBody extends $dara.Model {
     /**
      * @remarks
      * The returned data.
+     *
+     * @example
+     * {"DBInstanceId":"rm-t4n8t18o*****6d5"}
      */
     data?: {
         [key: string]: string;

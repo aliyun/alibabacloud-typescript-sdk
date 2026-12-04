@@ -12,7 +12,7 @@ export declare class DescribeAvailableRecoveryTimeRequest extends $dara.Model {
     crossBackupId?: number;
     /**
      * @remarks
-     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * @example
      * rm-uf6wjk5****
@@ -29,7 +29,7 @@ export declare class DescribeAvailableRecoveryTimeRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-acfmy****

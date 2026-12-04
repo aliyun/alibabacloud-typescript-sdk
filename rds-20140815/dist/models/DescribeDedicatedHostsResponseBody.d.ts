@@ -55,7 +55,7 @@ export declare class DescribeDedicatedHostsResponseBodyDedicatedHosts extends $d
 export declare class DescribeDedicatedHostsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The host group ID.
+     * The dedicated host group ID.
      *
      * @example
      * dhg-7a9xxxxxxxx

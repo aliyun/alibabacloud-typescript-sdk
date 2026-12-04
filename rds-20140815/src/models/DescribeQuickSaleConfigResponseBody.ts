@@ -17,12 +17,15 @@ export class DescribeQuickSaleConfigResponseBody extends $dara.Model {
   commodity?: string;
   /**
    * @remarks
-   * The product configuration details.
+   * The commodity configuration details.
+   * 
+   * @example
+   * {"cn-hangzhou":{"MySQL":{"8.0":{"Basic":{"cloud_essd0":[{"engineVersion":"8.0","commodity":"rds","specification":[{"classBlock":{"standards":"General-purpose","classCode":"mysql.n2e.medium.1","description":"2 vCPUs, 4GB RAM"},"storageBlock":{"min":"20","max":"30000","step":"5"},"zoneIdList":"cn-hangzhou-j,cn-hangzhou-e,cn-hangzhou-k"}],"nodeType":"Basic","regionId":"cn-hangzhou","engine":"MySQL","storageType":"cloud_essd0"}]}}}}}
    */
   items?: { [key: string]: any };
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 5DFFE9EC-3369-5937-A4E2-507C0C86A4C6

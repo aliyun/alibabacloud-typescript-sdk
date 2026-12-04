@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudMigrationPrecheckResultResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The content of the pre-check report for cloud migration.
+   * The content of the cloud migration precheck report.
    * 
    * @example
-   * [Check rds empty]\\nCheck rds databases: success\\n[Check source connectivity]\\nCheck ip connectable: success\\nCheck port connectable: success\\nCheck database connectable: success\\nCheck account replication privilege: success\\nCheck account createrole privilege: success\\nCheck account monitor privilege: success\\n[Check source version]\\nCheck major version consistent: success\\n[Check source glibc version]\\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\\n[Check disk size]\\nCheck disk size enough: success\\n[Check wal keep size]\\nCheck wal keep size large enough: success\\n[Check spec params]\\nCheck if spec params too large: success\\n [Check triggers]\\nCheck triggers compatible: success\\n[Check user functions]\\nCheck user functions compatible: success\\n*Migrate check success*
+   * [Check rds empty]\nCheck rds databases: success\n[Check source connectivity]\nCheck ip connectable: success\nCheck port connectable: success\nCheck database connectable: success\nCheck account replication privilege: success\nCheck account createrole privilege: success\nCheck account monitor privilege: success\n[Check source version]\nCheck major version consistent: success\n[Check source glibc version]\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\n[Check disk size]\nCheck disk size enough: success\n[Check wal keep size]\nCheck wal keep size large enough: success\n[Check spec params]\nCheck if spec params too large: success\n [Check triggers]\nCheck triggers compatible: success\n[Check user functions]\nCheck user functions compatible: success\n*Migrate check success*
    */
   detail?: string;
   /**
@@ -148,7 +148,7 @@ export class DescribeCloudMigrationPrecheckResultResponseBodyItems extends $dara
 export class DescribeCloudMigrationPrecheckResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of pre-check reports for one-click cloud migration.
+   * The list of cloud migration precheck reports.
    */
   items?: DescribeCloudMigrationPrecheckResultResponseBodyItems[];
   /**
@@ -177,7 +177,7 @@ export class DescribeCloudMigrationPrecheckResultResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 1

@@ -85,7 +85,7 @@ export class DescribeSecretsResponseBodySecrets extends $dara.Model {
 export class DescribeSecretsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the query result.
+   * The page number.
    * 
    * @example
    * 1

@@ -96,9 +96,30 @@ export declare class DescribeModifyPGHbaConfigLogResponseBodyHbaLogItems extends
     });
 }
 export declare class DescribeModifyPGHbaConfigLogResponseBody extends $dara.Model {
+    /**
+     * @remarks
+     * The instance ID.
+     *
+     * @example
+     * pgm-bp1lymyn1v3i****
+     */
     DBInstanceId?: string;
     hbaLogItems?: DescribeModifyPGHbaConfigLogResponseBodyHbaLogItems;
+    /**
+     * @remarks
+     * The number of history records.
+     *
+     * @example
+     * 1
+     */
     logItemCount?: number;
+    /**
+     * @remarks
+     * The request ID.
+     *
+     * @example
+     * 6D797E6B-E157-510C-A27F-6F9E6DA40633
+     */
     requestId?: string;
     static names(): {
         [key: string]: string;

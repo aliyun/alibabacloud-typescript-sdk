@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckDBNameAvailableRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -13,7 +13,7 @@ export class CheckDBNameAvailableRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The instance ID. You can call DescribeDBInstances to query the instance ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CheckDBNameAvailableRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The database name to check.
+   * The name of the database to be checked.
    * 
    * This parameter is required.
    * 

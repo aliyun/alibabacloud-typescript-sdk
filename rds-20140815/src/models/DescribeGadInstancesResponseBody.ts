@@ -13,11 +13,11 @@ export class DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers exte
   DBInstanceID?: string;
   /**
    * @remarks
-   * The JSON array that contains the Data Transmission Service (DTS) synchronization information.
+   * The JSON array that contains Data Transmission Service (DTS) synchronization information.
    * > Each unit node (secondary node) synchronizes data with the central node (primary node) through DTS. This parameter contains the DTS synchronization link ID and request ID.
    * 
    * @example
-   * {\\"dtsInstanceId\\":\\"dtsm9t107c****\\",\\"dtsRequestId\\":\\"190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\\"}
+   * {\"dtsInstanceId\":\"dtsm9t107c****\",\"dtsRequestId\":\"190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\"}
    */
   dtsInstance?: string;
   /**
@@ -47,7 +47,7 @@ export class DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers exte
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmy****
@@ -55,9 +55,9 @@ export class DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers exte
   resourceGroupId?: string;
   /**
    * @remarks
-   * The role of the node in the GAD cluster. Valid values:
-   * * **CENTRAL**: the central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.
-   * * **UNIT**: the unit node. A cluster can have up to 10 unit nodes, and all unit nodes synchronize data from the central node.
+   * The node type in the ApsaraDB RDS global active database cluster. Valid values:
+   * * **CENTRAL**: The central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.
+   * * **UNIT**: The unit node. A cluster can contain up to 10 unit nodes, and all unit nodes synchronize data from the central node.
    * 
    * @example
    * CENTRAL
@@ -66,8 +66,8 @@ export class DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers exte
   /**
    * @remarks
    * The status of the node. Valid values:
-   * * **activation**: running
-   * * **creating**: being created
+   * * **activation**: The node is running.
+   * * **creating**: The node is being created.
    * 
    * @example
    * activation
@@ -132,7 +132,7 @@ export class DescribeGadInstancesResponseBodyGadInstances extends $dara.Model {
   gadInstanceMembers?: DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers[];
   /**
    * @remarks
-   * The ID of the GAD cluster.
+   * The ID of the ApsaraDB RDS global active database cluster.
    * 
    * @example
    * gad-rm-bp1npi2j8****
@@ -148,7 +148,7 @@ export class DescribeGadInstancesResponseBodyGadInstances extends $dara.Model {
   modificationTime?: string;
   /**
    * @remarks
-   * The database engine of the GAD cluster.
+   * The database engine of the ApsaraDB RDS global active database cluster.
    * > Only **mysql** is supported.
    * 
    * @example
@@ -158,9 +158,9 @@ export class DescribeGadInstancesResponseBodyGadInstances extends $dara.Model {
   /**
    * @remarks
    * The status of the cluster. Valid values:
-   * * **activation**: running
-   * * **creating**: being created
-   * * **replica_adding**: adding nodes
+   * * **activation**: The cluster is running.
+   * * **creating**: The cluster is being created.
+   * * **replica_adding**: Nodes are being added to the cluster.
    * 
    * @example
    * activation
@@ -205,7 +205,7 @@ export class DescribeGadInstancesResponseBodyGadInstances extends $dara.Model {
 export class DescribeGadInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of GAD clusters.
+   * The list of ApsaraDB RDS global active database clusters.
    */
   gadInstances?: DescribeGadInstancesResponseBodyGadInstances[];
   /**

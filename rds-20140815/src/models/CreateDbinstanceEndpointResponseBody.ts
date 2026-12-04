@@ -13,7 +13,7 @@ export class CreateDBInstanceEndpointResponseBodyData extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The endpoint ID of the instance.
+   * The ID of the endpoint for the instance.
    * 
    * @example
    * ep-****
@@ -60,7 +60,7 @@ export class CreateDBInstanceEndpointResponseBody extends $dara.Model {
   data?: CreateDBInstanceEndpointResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C8E88DED-533F-4B3C-9207-731FBF394CCA

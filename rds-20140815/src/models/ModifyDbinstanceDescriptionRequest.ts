@@ -6,7 +6,7 @@ export class ModifyDBInstanceDescriptionRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the ApsaraDB RDS instance.
-   * >The name must be 2 to 64 characters in length.
+   * > The name must be 2 to 64 characters in length.
    * 
    * This parameter is required.
    * 

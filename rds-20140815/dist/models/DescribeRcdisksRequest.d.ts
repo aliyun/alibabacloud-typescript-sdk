@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeRCDisksRequestTag extends $dara.Model {
     /**
      * @remarks
-     * The tag key. Empty values and duplicates are not allowed.
+     * The tag key. Empty or duplicate values are **not allowed**.
      *
      * @example
      * testkey1
@@ -10,7 +10,7 @@ export declare class DescribeRCDisksRequestTag extends $dara.Model {
     key?: string;
     /**
      * @remarks
-     * The tag value. Empty values are allowed.
+     * The tag value. Empty values are **allowed**.
      *
      * @example
      * testvalue1
@@ -30,7 +30,7 @@ export declare class DescribeRCDisksRequestTag extends $dara.Model {
 export declare class DescribeRCDisksRequest extends $dara.Model {
     /**
      * @remarks
-     * The disk IDs. The value is a JSON array that supports up to 100 IDs separated by commas (,). Example: ["DiskId1", "DiskId2"].
+     * The disk IDs. The value is a JSON array that supports up to 100 IDs separated by commas (,). Format: `["disk ID 1", "disk ID 2"]`.
      *
      * @example
      * ["rcd-bp67acfmxazb4p****", "rcd-bp67acfmxazb4g****", … "rcd-bp67acfmxazb4d****"]
@@ -38,7 +38,7 @@ export declare class DescribeRCDisksRequest extends $dara.Model {
     diskIds?: string;
     /**
      * @remarks
-     * The type of the cloud disk or elastic ephemeral disk to query. Valid values:
+     * The type of cloud disk or elastic ephemeral disk to query. Valid values:
      * - all: Queries both system cloud disks and data cloud disks.
      * - system: Queries only system cloud disks.
      * - data: Queries only data cloud disks.
@@ -86,7 +86,7 @@ export declare class DescribeRCDisksRequest extends $dara.Model {
      * @remarks
      * The disk status. Valid values:
      * - In_use: In use.
-     * - Available: Available.
+     * - Available: Unattached.
      * - Attaching: Attaching.
      * - Detaching: Detaching.
      * - Creating: Creating.
@@ -100,7 +100,7 @@ export declare class DescribeRCDisksRequest extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The tags.
+     * The list of tags.
      */
     tag?: DescribeRCDisksRequestTag[];
     static names(): {

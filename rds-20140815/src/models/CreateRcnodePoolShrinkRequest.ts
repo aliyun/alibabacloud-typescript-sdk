@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRCNodePoolShrinkRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can create up to N tag keys at a time. Valid values of N: **1** to **20**. The tag key cannot be an empty string.
+   * The tag key. You can create up to N tag keys at a time. Valid values of N: **1** to **20**. Empty strings are not allowed.
    * 
    * @example
    * testkey1
@@ -13,7 +13,7 @@ export class CreateRCNodePoolShrinkRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: **1** to **20**. The tag value can be an empty string.
+   * The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: **1** to **20**. Empty strings are allowed.
    * 
    * @example
    * testvalue1
@@ -57,11 +57,11 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable automatic payment. Valid values:
    * 
-   * - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
+   * - **true**: Automatic payment is enabled. You must ensure that your account balance is sufficient.
    * - **false**: Only an order is generated and no payment is made.
    * 
    * 
-   * > Default value: **true**. If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
+   * > Default value: true. If your payment method has insufficient balance, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
    * >
    * 
    * @example
@@ -71,11 +71,11 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:
-   * * **true**: yes.
-   * * **false**: no.
+   * * **true**: Yes.
+   * * **false**: No.
    * 
-   * > * If the subscription duration is one month, the auto-renewal cycle is 1 month.
-   * > * If the subscription duration is one year, the auto-renewal cycle is 1 year.
+   * > * If you purchase the instance on a monthly basis, the epoch of the Unified Auto Renewal Cycle is one month.
+   * > * If you purchase the instance on a yearly basis, the epoch of the Unified Auto Renewal Cycle is one year.
    * 
    * @example
    * true
@@ -91,7 +91,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The RDS Custom container cluster ID.
+   * The ID of the RDS Custom container cluster.
    * 
    * This parameter is required.
    * 
@@ -101,10 +101,10 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether the instance is allowed to join an ACK cluster. When this parameter is set to **1**, the created instance can be added to an ACK cluster for efficient management of containerized applications.
+   * Specifies whether to allow the instance to join an ACK cluster. If the parameter settings are set to **1**, the created instance can be added to an ACK cluster for efficient management of containerized applications. Valid values:
    * 
-   * - **1**: yes.
-   * - **0** (default): no.
+   * - **1**: Yes.
+   * - **0**: No. This is the default value.
    * 
    * @example
    * 1
@@ -112,7 +112,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   createMode?: string;
   /**
    * @remarks
-   * The data cloud disks.
+   * The list of data cloud disks.
    */
   dataDiskShrink?: string;
   /**
@@ -134,8 +134,8 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform a dry run before creating the instance. Valid values:
-   * * **true**: A dry run is performed and no instance is created. The system checks the request parameters, request format, service limits, and available resources.
-   * * **false** (default): A normal request is sent and the instance is created if the request passes the dry run.
+   * * **true**: Performs a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and resource inventory.
+   * * **false**: Does not perform a dry run and sends a normal request. If the request passes the check, the instance is directly created. This is the default value.
    * 
    * @example
    * false
@@ -160,8 +160,8 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * * **Prepaid**: subscription.
-   * * **Postpaid**: pay-as-you-go.
+   * * **Prepaid**: Subscription.
+   * * **Postpaid**: Pay-as-you-go.
    * 
    * @example
    * PrePaid
@@ -187,7 +187,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -195,7 +195,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   internetChargeType?: string;
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -203,7 +203,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   internetMaxBandwidthOut?: number;
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -211,7 +211,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   ioOptimized?: string;
   /**
    * @remarks
-   * The key pair name. Only one key pair name is supported.
+   * The key pair name. Only one name is supported.
    * 
    * @example
    * dell5502
@@ -243,9 +243,9 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The time unit of the subscription billing method. Valid values:
-   * - **Year**: year.
-   * - **Month** (default): month.
+   * The time unit of the billing for the subscription Billable methods. Valid values:
+   * - **Year**: Year.
+   * - **Month**: Month. Default value.
    * 
    * @example
    * Year
@@ -271,7 +271,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -279,7 +279,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   securityEnhancementStrategy?: string;
   /**
    * @remarks
-   * The security group ID. You can specify an existing security group ID. If the specified security group does not exist, a security group is automatically created.
+   * The security group ID. You can specify an existing security group ID. If the specified security group does not exist, the system performs automatic creation of a security group.
    * 
    * @example
    * sg-m5e9abdu1rtxa12b****
@@ -287,7 +287,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -308,12 +308,12 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
   systemDiskShrink?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: CreateRCNodePoolShrinkRequestTag[];
   /**
    * @remarks
-   * Reserved parameter. Not supported.
+   * The reserved parameter. This parameter is not supported.
    * 
    * @example
    * None
@@ -323,7 +323,7 @@ export class CreateRCNodePoolShrinkRequest extends $dara.Model {
    * @remarks
    * The vSwitch ID.
    * 
-   * > The vSwitch must be in the same zone as the RDS instance.
+   * > The vSwitch must reside in the same zone as the RDS instance.
    * 
    * This parameter is required.
    * 

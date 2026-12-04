@@ -1661,6 +1661,9 @@ export { SwitchOverMajorVersionUpgradeResponse } from './SwitchOverMajorVersionU
 export { SwitchReplicationLinkRequest } from './SwitchReplicationLinkRequest';
 export { SwitchReplicationLinkResponseBody } from './SwitchReplicationLinkResponseBody';
 export { SwitchReplicationLinkResponse } from './SwitchReplicationLinkResponse';
+export { SwitchToPrimaryInstanceRequest } from './SwitchToPrimaryInstanceRequest';
+export { SwitchToPrimaryInstanceResponseBody } from './SwitchToPrimaryInstanceResponseBody';
+export { SwitchToPrimaryInstanceResponse } from './SwitchToPrimaryInstanceResponse';
 export { SyncRCKeyPairRequest } from './SyncRckeyPairRequest';
 export { SyncRCKeyPairResponseBody } from './SyncRckeyPairResponseBody';
 export { SyncRCKeyPairResponse } from './SyncRckeyPairResponse';

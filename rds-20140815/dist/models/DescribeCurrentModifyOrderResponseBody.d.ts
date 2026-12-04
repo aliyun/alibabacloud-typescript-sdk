@@ -26,7 +26,7 @@ export declare class DescribeCurrentModifyOrderResponseBodyModifyOrder extends $
     dbInstanceId?: string;
     /**
      * @remarks
-     * The effective time. Valid values:
+     * The effective period. Valid values:
      * * **Immediate** (default): takes effect immediately.
      * * **MaintainTime**: takes effect within the maintenance window. For more information, see [ModifyDBInstanceMaintainTime](https://help.aliyun.com/document_detail/610402.html).
      *

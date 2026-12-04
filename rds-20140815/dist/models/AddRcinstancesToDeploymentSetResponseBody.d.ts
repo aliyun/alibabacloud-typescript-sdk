@@ -23,8 +23,8 @@ export declare class AddRCInstancesToDeploymentSetResponseBodyResults extends $d
     /**
      * @remarks
      * The node status. Valid values:
-     * * **Success**: Successful.
-     * * **Failed**: Failed.
+     * * **Success**: The operation succeeded.
+     * * **Failed**: The operation failed.
      *
      * @example
      * Success

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The database names, in the format of "db1,db2".
+   * The names of the databases, in the format of "db1,db2".
    * 
    * @example
    * db1,db2
@@ -13,7 +13,7 @@ export class DescribeBackupDatabaseResponseBody extends $dara.Model {
   databaseNames?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 08A3B71B-FE08-xxxx-974F-CC7EA6DBxxxx

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCrossRegionLogBackupFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the destination region for cross-region backup. You can call the DescribeCrossRegionBackupDBInstance operation to query the region ID.
+   * The ID of the destination region for cross-region backups. You can call the DescribeCrossRegionBackupDBInstance operation to query the region ID.
    * 
    * @example
    * cn-shanghai
@@ -23,7 +23,7 @@ export class DescribeCrossRegionLogBackupFilesRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * This parameter is required.
    * 
@@ -34,7 +34,7 @@ export class DescribeCrossRegionLogBackupFilesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+   * The page number. Valid values: integers greater than 0 and up to the maximum integer value.
    * 
    * Default value: **1**.
    * 
@@ -70,7 +70,7 @@ export class DescribeCrossRegionLogBackupFilesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+   * The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
    * 
    * This parameter is required.
    * 

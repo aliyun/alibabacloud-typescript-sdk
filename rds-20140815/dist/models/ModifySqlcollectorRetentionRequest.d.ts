@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifySQLCollectorRetentionRequest extends $dara.Model {
     /**
      * @remarks
-     * The log retention period of SQL Explorer. Valid values:
+     * The SQL Explorer log retention period. Valid values:
      * - 30: 30 days.
      * - 180: 180 days.
      * - 365: 1 year.
@@ -17,7 +17,7 @@ export declare class ModifySQLCollectorRetentionRequest extends $dara.Model {
     configValue?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
      *
      * This parameter is required.
      *
@@ -29,7 +29,7 @@ export declare class ModifySQLCollectorRetentionRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the resource group ID.
      *
      * @example
      * rg-acfmy****

@@ -34,12 +34,12 @@ export declare class DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems e
     expireDate?: string;
     /**
      * @remarks
-     * The expiration status of the minor Milvus version. Valid values:
+     * The expiration status of the minor engine version. Valid values:
      *
-     * - **vaild**: The minor Milvus version is valid.
-     * - **expired**: The minor Milvus version has expired.
+     * - **vaild**: The minor engine version is valid.
+     * - **expired**: The minor engine version has expired.
      *
-     * > If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.
+     * > If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.
      *
      * @example
      * vaild
@@ -65,7 +65,7 @@ export declare class DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems e
      * @remarks
      * The instance edition that corresponds to the minor engine version. Valid values:
      * * **Basic**: Basic Edition.
-     * * **HighAvailability**: High-availability Edition.
+     * * **HighAvailability**: high-availability series.
      * * **Finance**: RDS Enterprise Edition.
      *
      * @example
@@ -83,8 +83,8 @@ export declare class DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems e
     /**
      * @remarks
      * The release type. Valid values:
-     * * **LTS**: Long-term support (LTS) version.
-     * * **BETA**: Beta version.
+     * * **LTS**: long-term support version
+     * * **BETA**: beta version
      *
      * @example
      * BETA
@@ -92,11 +92,11 @@ export declare class DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems e
     releaseType?: string;
     /**
      * @remarks
-     * The offline status of the minor Milvus version. Valid values:
-     * - **Offline**: The minor Milvus version is offline.
-     * - **Online**: The minor Milvus version is online.
+     * The deprecation status of the minor engine version. Valid values:
+     * - **Offline**: The minor engine version is deprecated.
+     * - **Online**: The minor engine version is active.
      *
-     * > If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.
+     * > If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.
      *
      * @example
      * Online
@@ -106,8 +106,8 @@ export declare class DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems e
      * @remarks
      * Instance tag that corresponds to the minor engine version. Valid values:
      *
-     * - **pgsql_docker_image**: Instance tag for general instances.
-     * - **pgsql_babelfish_image**: Instance tag for Babelfish-enabled instances.
+     * - **pgsql_docker_image**: instance tag for general instances
+     * - **pgsql_babelfish_image**: instance tag for Babelfish-enabled instances
      *
      * > This parameter is returned only for **PostgreSQL**.
      *
@@ -158,7 +158,7 @@ export declare class DescribeDBMiniEngineVersionsResponseBody extends $dara.Mode
     pageNumbers?: number;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * EFB6083A-7699-489B-8278-C0CB4793A96E
@@ -166,7 +166,7 @@ export declare class DescribeDBMiniEngineVersionsResponseBody extends $dara.Mode
     requestId?: string;
     /**
      * @remarks
-     * The total number of entries returned.
+     * The total number of entries.
      *
      * @example
      * 2

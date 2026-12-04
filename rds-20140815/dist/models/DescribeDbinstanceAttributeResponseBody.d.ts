@@ -187,6 +187,7 @@ export declare class DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttri
     canTempUpgrade?: boolean;
     category?: string;
     coldDataEnabled?: boolean;
+    coldDataType?: string;
     collation?: string;
     compressionMode?: string;
     compressionRatio?: string;

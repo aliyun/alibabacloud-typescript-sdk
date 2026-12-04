@@ -18,7 +18,7 @@ export declare class DescribeAvailableClassesResponseBodyDBInstanceClassesDBInst
     minValue?: number;
     /**
      * @remarks
-     * The minimum step size for adjusting the storage space. The storage space increases in fixed increments of 5 GB.
+     * The minimum step size for adjusting the storage space. The storage space increases in increments of 5 GB.
      *
      * @example
      * 5
@@ -38,7 +38,7 @@ export declare class DescribeAvailableClassesResponseBodyDBInstanceClassesDBInst
 export declare class DescribeAvailableClassesResponseBodyDBInstanceClasses extends $dara.Model {
     /**
      * @remarks
-     * The instance specification.
+     * The instance type.
      *
      * @example
      * rds.mysql.c1.large
@@ -46,7 +46,7 @@ export declare class DescribeAvailableClassesResponseBodyDBInstanceClasses exten
     DBInstanceClass?: string;
     /**
      * @remarks
-     * The instance storage range.
+     * The instance storage space range.
      */
     DBInstanceStorageRange?: DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange;
     static names(): {
@@ -63,7 +63,7 @@ export declare class DescribeAvailableClassesResponseBodyDBInstanceClasses exten
 export declare class DescribeAvailableClassesResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The list of available instance specifications.
+     * The available instance types for the instance.
      */
     DBInstanceClasses?: DescribeAvailableClassesResponseBodyDBInstanceClasses[];
     /**

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance series. Valid values:
+   * The instance edition. Valid values:
    * - **Basic**: Basic Edition
-   * - **HighAvailability**: high availability series
+   * - **HighAvailability**: High-availability Edition
    * - **cluster**: Cluster Edition
    * - **serverless_basic**: Serverless
    * 
@@ -37,7 +37,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   connectionMode?: string;
   /**
    * @remarks
-   * The endpoint of the instance. You can use the endpoint to query the corresponding instance.
+   * The endpoint of the instance. You can use this endpoint to query the corresponding instance.
    * 
    * @example
    * rm-uf6wjk5****.mysql.rds.aliyuncs.com
@@ -45,7 +45,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+   * The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
    * 
    * @example
    * rds.mys2.small
@@ -140,8 +140,8 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to return the instance edition information. Valid values:
-   * * **0**: no
-   * * **1**: yes
+   * * **0**: The instance edition information is not returned.
+   * * **1**: The instance edition information is returned.
    * 
    * @example
    * 0
@@ -161,7 +161,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   instanceNetworkType?: string;
   /**
    * @remarks
-   * The maximum number of entries per page. Valid values: **1** to **100**.
+   * The number of entries per page. Valid values: **1** to **100**.
    * 
    * Default value: **30**.
    * > If you specify this parameter, the **PageSize** and **PageNumber** parameters become invalid.
@@ -172,7 +172,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are displayed across multiple pages, you can pass this value in the next call to display the next page.
+   * The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.
    * 
    * @example
    * o7PORW5o2TJg****
@@ -182,7 +182,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer type.
+   * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.
    * 
    * Default value: **1**.
    * 
@@ -212,15 +212,15 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * Reserved parameter. You do not need to configure this parameter.
+   * This parameter is reserved and does not need to be configured.
    * 
    * @example
-   * test
+   * false
    */
   queryAutoRenewal?: boolean;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to obtain the region ID.
+   * The region ID. You can call the DescribeRegions operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -240,7 +240,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The search key. You can perform a fuzzy search based on the instance ID or instance description.
+   * The search key. You can perform a fuzzy search based on the instance ID or description.
    * 
    * @example
    * rm-uf6w
@@ -248,7 +248,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   searchKey?: string;
   /**
    * @remarks
-   * The tags that are added to the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
+   * The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
    * 
    * @example
    * {"key1":"value1"}
@@ -280,7 +280,7 @@ export class DescribeDBInstancesRequest extends $dara.Model {
   zoneId?: string;
   /**
    * @remarks
-   * **[Deprecated]** You do not need to configure this parameter.
+   * This parameter is deprecated and does not need to be configured.
    * 
    * @example
    * API

@@ -119,7 +119,7 @@ export declare class DescribeDatabasesResponseBody extends $dara.Model {
     databases?: DescribeDatabasesResponseBodyDatabases;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 2603CA96-B17D-4903-BC04-61A2C829CD94

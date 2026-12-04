@@ -26,8 +26,8 @@ export class AddRCInstancesToDeploymentSetResponseBodyResults extends $dara.Mode
   /**
    * @remarks
    * The node status. Valid values:
-   * * **Success**: Successful.
-   * * **Failed**: Failed.
+   * * **Success**: The operation succeeded.
+   * * **Failed**: The operation failed.
    * 
    * @example
    * Success

@@ -31,7 +31,7 @@ export class DescribeReplicationLinkLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The task ID. This ID is returned when you call the **CreateReplicationLink** operation to create a disaster recovery instance.
+   * The task ID. This is the task ID returned when you call the **CreateReplicationLink** operation to create a disaster recovery instance.
    * 
    * @example
    * 8413252
@@ -39,7 +39,7 @@ export class DescribeReplicationLinkLogsRequest extends $dara.Model {
   taskId?: number;
   /**
    * @remarks
-   * The task name. This is the name of the task when you call the **CreateReplicationLink** operation to create a disaster recovery instance.
+   * The task name. This is the task name specified when you call the **CreateReplicationLink** operation to create a disaster recovery instance.
    * 
    * @example
    * test01
@@ -48,8 +48,8 @@ export class DescribeReplicationLinkLogsRequest extends $dara.Model {
   /**
    * @remarks
    * The task type. Valid values:
-   * - **create**: Creates a synchronization link.
-   * - **create-dryrun**: Performs a precheck for creating a synchronization link.
+   * - **create**: Creates a replication link.
+   * - **create-dryrun**: Performs a precheck for creating a replication link.
    * 
    * This parameter is required.
    * 

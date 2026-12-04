@@ -17,17 +17,17 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   collectStatMode?: string;
   /**
    * @remarks
-   * The detailed information of the task.
+   * The details of the task.
    * 
    * @example
-   * 2021-10-27 15:03:05 --- do upgrade precheck on slave succcess.\\n2021-10-27 15:03:11 --- begin to upgrade major version, source instance will locked in readonly mode.\\n2021-10-27 15:03:21 --- upgrade master success.\\n2021-10-27 15:06:10 --- exchange source and target instance dns success.\\n
+   * 2021-10-27 15:03:05 --- do upgrade precheck on slave succcess.\n2021-10-27 15:03:11 --- begin to upgrade major version, source instance will locked in readonly mode.\n2021-10-27 15:03:21 --- upgrade master success.\n2021-10-27 15:06:10 --- exchange source and target instance dns success.\n
    */
   detail?: string;
   /**
    * @remarks
    * The end time of the major engine version upgrade.
    * 
-   * The value is a UNIX timestamp. Unit: milliseconds.
+   * The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1614237779000
@@ -35,10 +35,10 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   endTime?: string;
   /**
    * @remarks
-   * The final result of the task.
-   * * **Success**: Successful.
-   * * **Failed**: Failed.
-   * * **Running**: In progress.
+   * Indicates whether the task is successful.
+   * * **Success**: The task is successful.
+   * * **Failed**: The task failed.
+   * * **Running**: The task is running.
    * 
    * @example
    * Success
@@ -64,7 +64,7 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
    * @remarks
    * The start time of the major engine version upgrade.
    * 
-   * The value is a UNIX timestamp. Unit: milliseconds.
+   * The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1614236007000
@@ -72,9 +72,9 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   startTime?: string;
   /**
    * @remarks
-   * The end time of the switchover from the original instance to the new instance.
+   * The end time of the instance switchover from the original instance to the new instance.
    * 
-   * The value is a UNIX timestamp. Unit: milliseconds.
+   * The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1714237539000
@@ -82,9 +82,9 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   switchEndTime?: string;
   /**
    * @remarks
-   * The time when the service is switched over from the original instance to the new instance.
+   * The time of the instance switchover from the original instance to the new instance.
    * 
-   * The value is a UNIX timestamp. Unit: milliseconds.
+   * The time is displayed as a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1614237539000
@@ -125,8 +125,8 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
    * The upgrade mode.
    * 
    * Valid values:
-   * - **clone**: No cutover.
-   * - **switch**: Cutover.
+   * - **clone**: No cutover is performed.
+   * - **switch**: A cutover is performed.
    * 
    * @example
    * switch
@@ -146,7 +146,7 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   /**
    * @remarks
    * The estimated synchronization time for the logical replication latency. Unit: seconds.
-   * > This parameter is only applicable to **zero-downtime** major engine version upgrades.
+   * > This parameter is applicable only to **zero-downtime** major engine version upgrades.
    * 
    * @example
    * 10
@@ -156,7 +156,7 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
    * @remarks
    * The logical replication latency. Unit: MB.
    * 
-   * > This parameter is only applicable to **zero-downtime** major engine version upgrades.
+   * > This parameter is applicable only to **zero-downtime** major engine version upgrades.
    * 
    * @example
    * 1
@@ -164,8 +164,8 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   totalLogicRepLatencyMB?: number;
   /**
    * @remarks
-   * The temporary **internal endpoint** of the higher-version instance for zero-downtime major engine version upgrades. The format is `****.pg.rds.aliyuncs.com`.
-   * > This parameter is only applicable to **zero-downtime** major engine version upgrades.
+   * The temporary internal endpoint of the new instance with a later major engine version during a zero-downtime major engine version upgrade. The format is `****.pg.rds.aliyuncs.com`.
+   * > This parameter is applicable only to **zero-downtime** major engine version upgrades.
    * 
    * @example
    * ****.pg.rds.aliyuncs.com
@@ -173,8 +173,8 @@ export class DescribeUpgradeMajorVersionTasksResponseBodyItems extends $dara.Mod
   zeroDownTimeConnectionString?: string;
   /**
    * @remarks
-   * The port of the higher-version instance, which is the same as the port of the source instance.
-   * > This parameter is only applicable to **zero-downtime** major engine version upgrades.
+   * The port of the new instance with a later major engine version, which is the same as the port of the source instance.
+   * > This parameter is applicable only to **zero-downtime** major engine version upgrades.
    * 
    * @example
    * 5432

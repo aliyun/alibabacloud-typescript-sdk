@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RenewRCInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the RDS Custom instance.
+   * The RDS Custom instance ID.
    * 
    * @example
    * rc-dh2jf9n6j4s14926****
@@ -13,7 +13,7 @@ export class RenewRCInstanceResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The order ID.
+   * The order IDs.
    * 
    * @example
    * 23202700556****
@@ -21,7 +21,7 @@ export class RenewRCInstanceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The order ID.
+   * The order IDs.
    * 
    * @example
    * 23202700556****

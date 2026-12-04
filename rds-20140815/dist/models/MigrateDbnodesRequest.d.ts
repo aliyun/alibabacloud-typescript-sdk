@@ -10,7 +10,7 @@ export declare class MigrateDBNodesRequestDBNode extends $dara.Model {
     nodeId?: string;
     /**
      * @remarks
-     * The ID of the zone where the node resides.
+     * The zone ID of the node.
      *
      * @example
      * cn-hangzhou-f
@@ -30,7 +30,7 @@ export declare class MigrateDBNodesRequestDBNode extends $dara.Model {
 export declare class MigrateDBNodesRequest extends $dara.Model {
     /**
      * @remarks
-     * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+     * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
      *
      * @example
      * ETnLKlblzczshOTUbOCz****
@@ -48,7 +48,7 @@ export declare class MigrateDBNodesRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The list of nodes in the cluster.
+     * The list of cluster nodes.
      */
     DBNode?: MigrateDBNodesRequestDBNode[];
     /**
@@ -70,7 +70,7 @@ export declare class MigrateDBNodesRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The time when the modification is performed. Perform the modification during off-peak hours. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+     * The time when the modification takes effect. We recommend that you perform the modification during off-peak hours. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
      *
      * @example
      * 2022-05-06T09:24:00Z

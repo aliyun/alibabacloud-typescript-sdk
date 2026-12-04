@@ -21,6 +21,7 @@ export class DescribeComputeBurstConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the committed Serverless feature is enabled. Valid values:
+   * 
    * - **true**: Enabled.
    * - **false**: Disabled.
    * 

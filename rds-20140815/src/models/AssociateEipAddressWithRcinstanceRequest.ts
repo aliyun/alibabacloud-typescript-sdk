@@ -23,7 +23,7 @@ export class AssociateEipAddressWithRCInstanceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query available regions.
+   * The region ID. You can call the DescribeRegions operation to query the region ID.
    * 
    * @example
    * cn-hangzhou

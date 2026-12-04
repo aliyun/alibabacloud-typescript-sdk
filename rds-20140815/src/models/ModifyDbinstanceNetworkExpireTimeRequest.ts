@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBInstanceNetworkExpireTimeRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of days for the classic network endpoint reservation. Valid values: **1 to 120**. Unit: days.
+   * The number of days to retain the classic network endpoint. Valid values: **1 to 120**. Unit: days.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,8 @@ export class ModifyDBInstanceNetworkExpireTimeRequest extends $dara.Model {
   classicExpiredDays?: number;
   /**
    * @remarks
-   * The classic network connectivity endpoint to be extended. Two types of classic network endpoints are supported:
-   * * Classic network internal network endpoint
+   * The classic network endpoint to be extended. Classic network endpoints are of the following types:
+   * * Classic network internal endpoint
    * * Classic network read/write splitting endpoint
    * 
    * This parameter is required.
@@ -27,7 +27,7 @@ export class ModifyDBInstanceNetworkExpireTimeRequest extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 

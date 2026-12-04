@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The instance name.
+     * The name of the instance.
      *
      * @example
      * pgm-bp1c808s731l****
@@ -10,7 +10,7 @@ export declare class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends $
     DBInstanceName?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 99C1FEEE-FB44-5342-8EBA-DC1E1A1557A4
@@ -26,7 +26,7 @@ export declare class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends $
     targetMajorVersion?: string;
     /**
      * @remarks
-     * The task ID.
+     * The ID of the task.
      *
      * @example
      * 41698****

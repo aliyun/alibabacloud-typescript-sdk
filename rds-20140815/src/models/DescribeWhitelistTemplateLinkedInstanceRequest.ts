@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhitelistTemplateLinkedInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query the region ID.
+   * The region ID. You can call the DescribeRegions operation to query the ID.
    * 
    * @example
    * cn-hangzhou

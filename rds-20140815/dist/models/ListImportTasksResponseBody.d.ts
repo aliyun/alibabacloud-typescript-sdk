@@ -70,7 +70,7 @@ export declare class ListImportTasksResponseBodyItems extends $dara.Model {
 export declare class ListImportTasksResponseBody extends $dara.Model {
     /**
      * @remarks
-     * None.
+     * The list of import tasks.
      */
     items?: ListImportTasksResponseBodyItems[];
     /**

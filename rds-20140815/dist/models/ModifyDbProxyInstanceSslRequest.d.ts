@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyDbProxyInstanceSslRequest extends $dara.Model {
     /**
      * @remarks
-     * A reserved parameter. No configuration is required.
+     * A reserved parameter. You do not need to specify this parameter.
      *
      * @example
      * normal
@@ -42,10 +42,10 @@ export declare class ModifyDbProxyInstanceSslRequest extends $dara.Model {
      * @remarks
      * The operation to perform on Secure Sockets Layer (SSL) encryption. Valid values:
      * * 0: Disables Secure Sockets Layer (SSL) encryption.
-     * * 1: Enables Secure Sockets Layer (SSL) encryption or modifies the Secure Sockets Layer (SSL) encryption endpoint.
+     * * 1: Enables Secure Sockets Layer (SSL) encryption or modifies the endpoint for Secure Sockets Layer (SSL) encryption.
      * * 2: Updates the certificate validity period.
      *
-     * > Performing the preceding operations restarts the instance. Proceed with caution.
+     * >Performing the preceding operations restarts the instance. Proceed with caution.
      *
      * This parameter is required.
      *

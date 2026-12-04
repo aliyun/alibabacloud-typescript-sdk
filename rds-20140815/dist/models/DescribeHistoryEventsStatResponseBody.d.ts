@@ -2,11 +2,11 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeHistoryEventsStatResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The categorization of system events. Valid values:
-     * - **Exception**: abnormal events.
-     * - **Optimize**: optimization events.
-     * - **Notification**: notification events.
-     * - **Maintenance**: scheduled O&M events.
+     * The category of the system event. Valid values:
+     * - **Exception**: Exception events.
+     * - **Optimize**: Optimization events.
+     * - **Notification**: Notification events.
+     * - **Maintenance**: Scheduled O&M events.
      *
      * @example
      * Exception

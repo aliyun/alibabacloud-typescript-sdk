@@ -2,8 +2,8 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDBInstanceAttributeRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
-     * >Warning: Do not specify multiple instance IDs for batch queries. Otherwise, the query times out and fails.
+     * The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
+     * > <warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning>
      *
      * This parameter is required.
      *
@@ -15,8 +15,8 @@ export declare class DescribeDBInstanceAttributeRequest extends $dara.Model {
      * @remarks
      * The expiration status of the instance. Valid values:
      *
-     * * **True**: The instance has expired.
-     * * **False**: The instance has not expired.
+     * * **True**: Expired.
+     * * **False**: Not expired.
      *
      * @example
      * False

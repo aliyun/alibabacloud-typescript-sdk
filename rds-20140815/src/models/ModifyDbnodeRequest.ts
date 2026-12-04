@@ -45,7 +45,7 @@ export class ModifyDBNodeRequestDBNode extends $dara.Model {
 export class ModifyDBNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically pay for the order.
+   * Specifies whether to enable automatic payment.
    * Valid values:
    * 
    * 1. **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
@@ -82,7 +82,7 @@ export class ModifyDBNodeRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The new instance storage capacity. Unit: GB. For details, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+   * The new instance storage capacity. Unit: GB. For details, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
    * 
    * @example
    * 20
@@ -91,9 +91,9 @@ export class ModifyDBNodeRequest extends $dara.Model {
   /**
    * @remarks
    * The storage type of the instance. Valid values:
-   * * **cloud_essd**: PL1 ESSD.
-   * * **cloud_essd2**: PL2 ESSD.
-   * * **cloud_essd3**: PL3 ESSD.
+   * * **cloud_essd**: PL1 ESSD
+   * * **cloud_essd2**: PL2 ESSD
+   * * **cloud_essd3**: PL3 ESSD
    * 
    * @example
    * cloud_essd
@@ -107,9 +107,9 @@ export class ModifyDBNodeRequest extends $dara.Model {
   DBNode?: ModifyDBNodeRequestDBNode[];
   /**
    * @remarks
-   * Specifies whether to perform a precheck before the node modifications. Valid values:
-   * * **true**: A precheck is performed, but the modifications are not applied. The precheck includes checks on request parameters, request format, service limits, and inventory.
-   * * **false**: A normal request is sent, and the modifications are directly applied after the precheck is passed (default).
+   * Specifies whether to perform a precheck before the node modification. Valid values:
+   * * **true**: A precheck is performed, but the modification is not executed. The check items include request parameters, request format, business limits, and inventory.
+   * * **false**: A normal request is sent, and the modification is executed immediately after the request passes the precheck. This is the default value.
    * 
    * @example
    * false
@@ -118,7 +118,7 @@ export class ModifyDBNodeRequest extends $dara.Model {
   /**
    * @remarks
    * The effective period. Valid values:
-   * * **Immediate** (default): The modifications immediately take effect.
+   * * **Immediate** (default): The modifications take effect immediately.
    * * **MaintainTime**: The modifications take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
    * 
    * @example
@@ -129,11 +129,11 @@ export class ModifyDBNodeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Specifies whether to asynchronously apply the modifications. Valid values:
-   * * **true**: Only an order is generated, and the modifications are asynchronously applied (default).
-   * * **false**: The modifications are synchronously applied after the precheck is passed.
+   * Specifies whether to asynchronously execute the modification. Valid values:
+   * * **true**: Only an order is generated, and the modification is executed asynchronously. This is the default value.
+   * * **false**: The modification is executed synchronously after the request passes the check.
    * 
-   * > Default value: true. The modifications are asynchronously applied. If you set this parameter to false, the modifications are synchronously applied, and the API response time is relatively long.
+   * > Default value: true. The modification is executed asynchronously. If you set this parameter to false, the modification is executed synchronously, and the API response time is relatively long.
    * 
    * @example
    * true

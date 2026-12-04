@@ -2,9 +2,9 @@ import * as $dara from '@darabonba/typescript';
 export declare class AttachWhitelistTemplateToInstanceResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The returned status. Valid values:
-     * - **ok**: Normal.
-     * - **error**: Error.
+     * The return status. Valid values:
+     * - **ok**: normal response
+     * - **error**: error response
      *
      * @example
      * ok
@@ -25,11 +25,11 @@ export declare class AttachWhitelistTemplateToInstanceResponseBody extends $dara
     /**
      * @remarks
      * The response code. Valid values:
-     * - **200**: Normal.
-     * - **400**: Client error.
-     * - **401**: Authentication failed.
-     * - **404**: Requested page not found.
-     * - **500**: Server error.
+     * - **200**: Normal
+     * - **400**: client error
+     * - **401**: authentication failed
+     * - **404**: requested page not found
+     * - **500**: server error
      *
      * @example
      * 200
@@ -43,9 +43,9 @@ export declare class AttachWhitelistTemplateToInstanceResponseBody extends $dara
     /**
      * @remarks
      * The HTTP status code. Valid values:
-     * - **200**: Normal.
-     * - **400**: Client error.
-     * - **500**: Server error.
+     * - **200**: normal
+     * - **400**: client error
+     * - **500**: server error
      *
      * @example
      * 200
@@ -61,7 +61,7 @@ export declare class AttachWhitelistTemplateToInstanceResponseBody extends $dara
     message?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 08A3B71B-FE08-4B03-974F-CC7EA6DB1828
@@ -71,8 +71,8 @@ export declare class AttachWhitelistTemplateToInstanceResponseBody extends $dara
      * @remarks
      * Indicates whether the request was successful. Valid values:
      *
-     * - **true**: The request was successful.
-     * - **false**: The request failed.
+     * - **true**: successful
+     * - **false**: failed
      *
      * @example
      * true

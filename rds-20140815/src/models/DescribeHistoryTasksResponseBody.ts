@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The allowed operation information. In actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current status of the task does not support the operation. Example:
+   * The information about allowed operations. During actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current task status does not support the operation. Example:
    * ```
    *   "steps": [
    *     {
@@ -35,7 +35,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
    * - **modifySwitchTime**: Modify the switchover time or recovery time.
    * 
    * @example
-   * {\\"steps\\":[{\\"action_info\\":{\\"Waiting\\":[\\"modifySwitchTime\\"]},\\"step_name\\":\\"exec_task\\"}]}
+   * {\"steps\":[{\"action_info\":{\"Waiting\":[\"modifySwitchTime\"]},\"step_name\":\"exec_task\"}]}
    */
   actionInfo?: string;
   /**
@@ -58,7 +58,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   callerUid?: string;
   /**
    * @remarks
-   * The name of the current step. If this parameter is empty, the task has not started.
+   * The name of the currently executed step. If this parameter is empty, the task has not started.
    * 
    * @example
    * exec_task
@@ -122,10 +122,10 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The cause of the current task.
+   * The reason why the current task was initiated.
    * 
    * @example
-   * ****
+   * The user initiated an instance configuration change
    */
   reasonCode?: string;
   /**
@@ -156,9 +156,9 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
    * @remarks
    * The task status. Valid values:
    * - Scheduled: Pending execution.
-   * - Running: Running.
-   * - Succeed: Succeeded.
-   * - Failed: Failed.
+   * - Running: Executing.
+   * - Succeed: Executed successfully.
+   * - Failed: Execution failed.
    * - Cancelling: Cancelling.
    * - Canceled: Canceled.
    * - Waiting: Waiting for the scheduled time.
@@ -172,7 +172,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
    * The task details.
    * 
    * @example
-   * {\\"callerUid\\":\\"test\\"}
+   * {\"callerUid\":\"test\"}
    */
   taskDetail?: string;
   /**
@@ -266,7 +266,7 @@ export class DescribeHistoryTasksResponseBody extends $dara.Model {
   items?: DescribeHistoryTasksResponseBodyItems[];
   /**
    * @remarks
-   * The page number of the query result.
+   * The page number of the returned page.
    * 
    * @example
    * 1
@@ -282,7 +282,7 @@ export class DescribeHistoryTasksResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique request ID. If you encounter any issues, provide this request ID for troubleshooting.
+   * The unique ID of the request. If you encounter any issues, provide this request ID to the technical support team for troubleshooting.
    * 
    * @example
    * 5CD61041-35F7-10F7-BE94-33A48B22****

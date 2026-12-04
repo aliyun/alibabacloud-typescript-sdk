@@ -22,7 +22,7 @@ export declare class QueryRecommendByCodeResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Specifies whether the request is successful. Valid values:
+     * Indicates whether the request is successful. Valid values:
      *
      * - **true**: The request is successful.
      * - **false**: The request fails.

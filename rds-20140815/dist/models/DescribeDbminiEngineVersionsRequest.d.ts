@@ -29,8 +29,8 @@ export declare class DescribeDBMiniEngineVersionsRequest extends $dara.Model {
     /**
      * @remarks
      * The database engine version. Valid values:
-     * * MySQL: **8.0**, **5.7**, **5.6**, and **5.5**.
-     * * PostgreSQL: **17.0**, **16.0**, **15.0**, **14.0**, **13.0**, **12.0**, **11.0**, and **10.0**.
+     * * MySQL: **8.0**, **5.7**, **5.6**, and **5.5**
+     * * PostgreSQL: **17.0**, **16.0**, **15.0**, **14.0**, **13.0**, **12.0**, **11.0**, and **10.0**
      *
      * @example
      * 5.7
@@ -50,7 +50,7 @@ export declare class DescribeDBMiniEngineVersionsRequest extends $dara.Model {
      * @remarks
      * The instance edition. Valid values:
      * * **Basic**: Basic Edition.
-     * * **HighAvailability**: High-availability Edition.
+     * * **HighAvailability**: high-availability series.
      * * **cluster**: Cluster Edition.
      * * **Finance**: RDS Enterprise Edition.
      *
@@ -72,12 +72,12 @@ export declare class DescribeDBMiniEngineVersionsRequest extends $dara.Model {
     /**
      * @remarks
      * The instance storage type. Valid values:
-     * * **local_ssd**: premium local SSD.
-     * * **general_essd**: premium performance disk.
-     * * **cloud_ssd**: standard SSD.
-     * * **cloud_essd**: PL1 ESSD.
-     * * **cloud_essd2**: PL2 ESSD.
-     * * **cloud_essd3**: PL3 ESSD.
+     * * **local_ssd**: premium local SSD
+     * * **general_essd**: premium performance disk
+     * * **cloud_ssd**: standard SSD cloud disk
+     * * **cloud_essd**: PL1 ESSD cloud disk
+     * * **cloud_essd2**: PL2 ESSD cloud disk
+     * * **cloud_essd3**: PL3 ESSD cloud disk
      *
      * @example
      * local_ssd

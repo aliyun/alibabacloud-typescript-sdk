@@ -70,7 +70,7 @@ export class DescribeDBInstancesByExpireTimeResponseBody extends $dara.Model {
   items?: DescribeDBInstancesByExpireTimeResponseBodyItems;
   /**
    * @remarks
-   * The page number. Valid values: an integer greater than **0** and less than or equal to the maximum value of the Integer data type.
+   * The page number. Valid values: any integer greater than **0** and up to the maximum value of the Integer type.
    * 
    * Default value: **1**.
    * 
@@ -88,7 +88,7 @@ export class DescribeDBInstancesByExpireTimeResponseBody extends $dara.Model {
   pageRecordCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF

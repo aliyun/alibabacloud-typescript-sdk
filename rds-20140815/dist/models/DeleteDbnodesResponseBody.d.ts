@@ -10,7 +10,7 @@ export declare class DeleteDBNodesResponseBody extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The order ID.
+     * The ID of the order.
      *
      * @example
      * 100780000000000
@@ -18,7 +18,7 @@ export declare class DeleteDBNodesResponseBody extends $dara.Model {
     orderId?: number;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 8B993DA9-5272-5414-94E3-4CA8BA0146C2

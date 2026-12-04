@@ -14,8 +14,8 @@ export class DescribeHADiagnoseConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The availability detection method used by Alibaba Cloud for the ApsaraDB RDS instance. Valid values:
-   * - **LONG**: persistent connection.
-   * - **SHORT**: short-lived connection.
+   * - **LONG**: persistent connection
+   * - **SHORT**: short-lived connection
    * 
    * @example
    * LONG

@@ -10,7 +10,7 @@ export declare class ModifyDBInstanceNetworkTypeResponseBody extends $dara.Model
     connectionString?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -18,7 +18,7 @@ export declare class ModifyDBInstanceNetworkTypeResponseBody extends $dara.Model
     requestId?: string;
     /**
      * @remarks
-     * The ID of the task.
+     * The task ID.
      *
      * @example
      * 1025486523574

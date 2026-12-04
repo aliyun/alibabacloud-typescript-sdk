@@ -40,7 +40,7 @@ export declare class DescribeModifyParameterLogResponseBody extends $dara.Model 
     DBInstanceId?: string;
     /**
      * @remarks
-     * The database engine type.
+     * The database engine.
      *
      * @example
      * mysql
@@ -73,7 +73,7 @@ export declare class DescribeModifyParameterLogResponseBody extends $dara.Model 
     pageRecordCount?: number;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * C8E88DED-533F-4B3C-9207-731FBF394CCA

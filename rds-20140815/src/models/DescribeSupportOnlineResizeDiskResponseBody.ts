@@ -13,7 +13,7 @@ export class DescribeSupportOnlineResizeDiskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response dataset.
+   * The response result set.
    * 
    * @example
    * {
@@ -41,7 +41,7 @@ export class DescribeSupportOnlineResizeDiskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

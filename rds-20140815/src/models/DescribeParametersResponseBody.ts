@@ -198,7 +198,7 @@ export class DescribeParametersResponseBody extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The information about the parameter template.
+   * The parameter template information.
    */
   paramGroupInfo?: DescribeParametersResponseBodyParamGroupInfo;
   /**

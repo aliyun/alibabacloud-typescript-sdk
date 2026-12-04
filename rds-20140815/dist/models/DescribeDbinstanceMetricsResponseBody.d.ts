@@ -5,14 +5,14 @@ export declare class DescribeDBInstanceMetricsResponseBodyItems extends $dara.Mo
      * The description of the enhanced metric.
      *
      * @example
-     * sys CPU usage, sys CPU usage / total CPU capacity
+     * sys CPU utilization, sys CPU used / total CPU
      */
     description?: string;
     /**
      * @remarks
      * The category of the enhanced metric. Valid values:
-     * - **os**: operating system metrics.
-     * - **db**: database metrics.
+     * - **os**: Operating system metrics.
+     * - **db**: Database metrics.
      *
      * @example
      * os
@@ -31,15 +31,15 @@ export declare class DescribeDBInstanceMetricsResponseBodyItems extends $dara.Mo
      * The name of the group to which the enhanced metric belongs.
      *
      * @example
-     * CPU usage
+     * CPU utilization
      */
     groupKeyType?: string;
     /**
      * @remarks
-     * The statistical method for the enhanced metric. Valid values:
-     * - **avg**: average value.
-     * - **min**: minimum value.
-     * - **max**: maximum value.
+     * The statistical method of the enhanced metric. Valid values:
+     * - **avg**: Average value.
+     * - **min**: Minimum value.
+     * - **max**: Maximum value.
      *
      * @example
      * avg
@@ -104,7 +104,7 @@ export declare class DescribeDBInstanceMetricsResponseBody extends $dara.Model {
     items?: DescribeDBInstanceMetricsResponseBodyItems[];
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 318C3754-F6D0-54BB-A55C-23EAA04708B7

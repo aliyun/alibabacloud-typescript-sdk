@@ -12,7 +12,7 @@ export declare class DeleteAccountRequest extends $dara.Model {
     accountName?: string;
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *

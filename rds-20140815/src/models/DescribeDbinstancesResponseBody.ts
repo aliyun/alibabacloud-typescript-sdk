@@ -59,6 +59,7 @@ export class DescribeDBInstancesResponseBodyItemsDBInstance extends $dara.Model 
   burstingEnabled?: boolean;
   category?: string;
   coldDataEnabled?: boolean;
+  coldDataType?: string;
   connectionMode?: string;
   connectionString?: string;
   createTime?: string;
@@ -120,6 +121,7 @@ export class DescribeDBInstancesResponseBodyItemsDBInstance extends $dara.Model 
       burstingEnabled: 'BurstingEnabled',
       category: 'Category',
       coldDataEnabled: 'ColdDataEnabled',
+      coldDataType: 'ColdDataType',
       connectionMode: 'ConnectionMode',
       connectionString: 'ConnectionString',
       createTime: 'CreateTime',
@@ -184,6 +186,7 @@ export class DescribeDBInstancesResponseBodyItemsDBInstance extends $dara.Model 
       burstingEnabled: 'boolean',
       category: 'string',
       coldDataEnabled: 'boolean',
+      coldDataType: 'string',
       connectionMode: 'string',
       connectionString: 'string',
       createTime: 'string',
@@ -281,7 +284,7 @@ export class DescribeDBInstancesResponseBody extends $dara.Model {
   items?: DescribeDBInstancesResponseBodyItems;
   /**
    * @remarks
-   * The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
+   * The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
    * 
    * @example
    * o7PORW5o2TJg****
@@ -290,7 +293,6 @@ export class DescribeDBInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The page number.
-   * 
    * > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only **1** and can be ignored.
    * 
    * @example
@@ -316,7 +318,6 @@ export class DescribeDBInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The total number of records.
-   * 
    * > If you specify the **MaxResults** or **NextToken** parameter, this parameter returns only the number of records on the current page and can be ignored.
    * 
    * @example

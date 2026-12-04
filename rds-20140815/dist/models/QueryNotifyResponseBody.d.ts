@@ -10,9 +10,9 @@ export declare class QueryNotifyResponseBodyDataNotifyItemList extends $dara.Mod
     aliUid?: number;
     /**
      * @remarks
-     * Indicates whether the notification has been received. This indicates whether the [ConfirmNotify](https://help.aliyun.com/document_detail/610444.html) operation was called to mark the notification as confirmed. Valid values:
-     * * **true**: Yes.
-     * * **false**: No.
+     * Indicates whether the notification has been received. This means whether the [ConfirmNotify](https://help.aliyun.com/document_detail/610444.html) operation has been called to mark the notification as confirmed. Valid values:
+     * * **true**: The notification has been received.
+     * * **false**: The notification has not been received.
      *
      * @example
      * true
@@ -20,7 +20,7 @@ export declare class QueryNotifyResponseBodyDataNotifyItemList extends $dara.Mod
     confirmFlag?: boolean;
     /**
      * @remarks
-     * The UID of the user who received the notification under the current Alibaba Cloud account. This user called the [ConfirmNotify](https://help.aliyun.com/document_detail/610444.html) operation to mark the notification as confirmed.
+     * The UID of the user who received the notification under the current Alibaba Cloud account and called the [ConfirmNotify](https://help.aliyun.com/document_detail/610444.html) operation to mark the notification as confirmed.
      *
      * A value of **0** indicates that the notification was automatically received by the system.
      *
@@ -62,7 +62,7 @@ export declare class QueryNotifyResponseBodyDataNotifyItemList extends $dara.Mod
     idempotentCount?: string;
     /**
      * @remarks
-     * The ID used to ensure the idempotence of the notification and prevent duplicate notifications.
+     * The ID used to ensure the idempotence of the notification and prevent duplicate notifications from being sent.
      *
      * @example
      * ETnLKlblzczshOTUbOCz****
@@ -72,11 +72,11 @@ export declare class QueryNotifyResponseBodyDataNotifyItemList extends $dara.Mod
      * @remarks
      * The level of the notification. Valid values:
      * * **help**: Help level.
-     * * **success**: Success level.
+     * * **success**: Execution success level.
      * * **warning**: Warning level.
-     * * **error**: Error level.
-     * * **loading**: In progress.
-     * * **notice**: Notice level.
+     * * **error**: Execution failure level.
+     * * **loading**: Task in progress.
+     * * **notice**: Normal level.
      *
      * @example
      * error
@@ -84,16 +84,16 @@ export declare class QueryNotifyResponseBodyDataNotifyItemList extends $dara.Mod
     level?: string;
     /**
      * @remarks
-     * The elements in the notification template, which consist of a JSON string. The parameters contained in the JSON string vary based on the **TemplateName**.
-     * * If **TemplateName** is **RenewalRecommend**:
+     * The elements in the notification template. The elements are formatted as a JSON string. The parameters contained in the JSON string vary based on the **TemplateName** value.
+     * * If **TemplateName** is set to **RenewalRecommend**:
      *     * **instanceName**: the ID of the instance that is about to expire.
      *     * **reservedTime**: the number of remaining days.
-     * * If **TemplateName** is **InstanceCreateFailed**:
+     * * If **TemplateName** is set to **InstanceCreateFailed**:
      *     * **orderId**: the order ID for purchasing the instance.
      *     * **reason**: the reason why the instance failed to be created.
      *
      * @example
-     * {\\"orderId\\":21466****}
+     * {\"orderId\":21466****}
      */
     notifyElement?: string;
     /**

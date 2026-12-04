@@ -75,7 +75,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 1

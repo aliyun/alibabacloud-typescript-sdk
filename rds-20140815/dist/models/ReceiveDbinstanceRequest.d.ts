@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ReceiveDBInstanceRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the primary instance. You can call [DescribeDBInstances](https://help.aliyun.com/document_detail/26232.html) to query the instance ID.
+     * Instance ID of the primary instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/26232.html) operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class ReceiveDBInstanceRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The ID of the disaster recovery instance. You can call [DescribeDBInstances](https://help.aliyun.com/document_detail/26232.html) to query the instance ID.
+     * Instance ID of the disaster recovery instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/26232.html) operation to query instance ID.
      *
      * This parameter is required.
      *

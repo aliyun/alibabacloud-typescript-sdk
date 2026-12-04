@@ -2,11 +2,11 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The authentication method of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+     * The authentication method for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
      * - **cert**
      * - **prefer**
      * - **verify-ca**
-     * - **verify-full** (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+     * - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
      *
      * @example
      * cert
@@ -14,9 +14,10 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     ACL?: string;
     /**
      * @remarks
-     * The server certificate type of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
-     * - **aliyun**: The cloud certificate is used.
-     * - **custom**: A custom certificate is used.
+     * The server certificate type for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+     * - **aliyun**: Cloud certificate.
+     * - **custom**: Custom certificate.
+     * - **self-signed**: self-signing certificate. This value is returned for existing instances that use self-signing certificates.
      *
      * @example
      * aliyun
@@ -24,7 +25,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     CAType?: string;
     /**
      * @remarks
-     * The public key of the client certificate authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
      * -----BEGIN CERTIFICATE-----MIID*****viXk=-----END CERTIFICATE-----
@@ -32,17 +33,17 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     clientCACert?: string;
     /**
      * @remarks
-     * The expiration time of the public key of the client certificate authorization authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * The expiration time of the public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      *
      * This parameter is not supported. You can ignore this parameter.
      *
      * @example
-     * -
+     * 2027-11-09T00:00:00Z
      */
     clientCACertExpireTime?: string;
     /**
      * @remarks
-     * The client certificate revocation certificate file of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The client certificate revocation list file for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
      * -----BEGIN X509 CRL-----MIIB****19mg==-----END X509 CRL-----
@@ -50,7 +51,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     clientCertRevocationList?: string;
     /**
      * @remarks
-     * The endpoint that is protected by SSL.
+     * The SSL-protected endpoint.
      *
      * @example
      * rm-bp162dfr55g47****.mysql.rds.aliyuncs.com
@@ -58,7 +59,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     connectionString?: string;
     /**
      * @remarks
-     * Indicates whether the [forced Secure Sockets Layer (SSL) encryption feature](https://help.aliyun.com/document_detail/95715.html) is enabled for the ApsaraDB RDS for SQL Server instance. Valid values:
+     * Specifies whether the [forced SSL encryption](https://help.aliyun.com/document_detail/95715.html) feature is enabled for an ApsaraDB RDS for SQL Server instance. Valid values:
      *
      * - **1**: Enabled.
      * - **0**: Disabled.
@@ -69,10 +70,10 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     forceEncryption?: string;
     /**
      * @remarks
-     * The current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+     * The current SSL link configuration status for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
      *
      * - **success**: Successful.
-     * - **setting**: Being configured.
+     * - **setting**: Configuring.
      * - **failed**: Failed.
      *
      * @example
@@ -81,7 +82,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     lastModifyStatus?: string;
     /**
      * @remarks
-     * The reason for the current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The reason for the current SSL link configuration status of an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
      * Modify DB Instance SSL Config.
@@ -89,11 +90,11 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     modifyStatusReason?: string;
     /**
      * @remarks
-     * The authentication method for replication permissions of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+     * The authentication method for the replication permission of an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
      * - **cert**
      * - **prefer**
      * - **verify-ca**
-     * - **verify-full** (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+     * - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
      *
      * @example
      * cert
@@ -109,9 +110,9 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the SSL certificate needs to be updated. Valid values:
+     * Specifies whether the SSL certificate needs to be updated. Valid values:
      *
-     * > The SSL certificate is valid for one year. If the certificate is not renewed after it expires, client programs that use encrypted connections cannot connect to the instance.
+     * > An SSL certificate is valid for one year. If the certificate is not updated after it expires, client programs that use encrypted connections cannot connect to the instance.
      * <details>
      * <summary>MySQL and SQL Server</summary>
      *
@@ -133,26 +134,26 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     requireUpdate?: string;
     /**
      * @remarks
-     * The list of server certificates that need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The server certificate item that needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks. If an update is required, ServerCert is returned. If no update is required, this parameter is empty.
      *
      * @example
-     * -
+     * ServerCert
      */
     requireUpdateItem?: string;
     /**
      * @remarks
-     * The reason why the certificates need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The reason why the certificate needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
-     * -
+     * The server certificate is about to expire or has expired
      */
     requireUpdateReason?: string;
     /**
      * @remarks
-     * The creation time of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun.
+     * The time when the server certificate was created for an ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      *
      * @example
-     * -
+     * 2024-06-16T08:16:43Z
      */
     SSLCreateTime?: string;
     /**
@@ -187,15 +188,15 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     SSLExpireTime?: string;
     /**
      * @remarks
-     * The URL of the CA certificate that is used to issue the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The URL of the CA certificate that issued the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
-     * -
+     * https://example.com/rds/server-ca.pem
      */
     serverCAUrl?: string;
     /**
      * @remarks
-     * The content of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The content of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
      * -----BEGIN CERTIFICATE-----MIID*****QqEP-----END CERTIFICATE-----
@@ -203,7 +204,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     serverCert?: string;
     /**
      * @remarks
-     * The private key of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+     * The private key of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
      *
      * @example
      * -----BEGIN PRIVATE KEY-----MIIE****ihfg==-----END PRIVATE KEY-----
@@ -211,7 +212,7 @@ export declare class DescribeDBInstanceSSLResponseBody extends $dara.Model {
     serverKey?: string;
     /**
      * @remarks
-     * The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for the ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
+     * The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for an ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
      *
      * @example
      * 1.1

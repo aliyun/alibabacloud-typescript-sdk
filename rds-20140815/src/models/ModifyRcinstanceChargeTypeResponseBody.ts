@@ -66,7 +66,7 @@ export class ModifyRCInstanceChargeTypeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The expiration time.
-   * > This parameter is not returned if the billing method is changed to pay-as-you-go.
+   * >This parameter is not returned if the billing method is changed to pay-as-you-go.
    */
   expiredTime?: string[];
   /**

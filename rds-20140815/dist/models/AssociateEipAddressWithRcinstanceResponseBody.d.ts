@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class AssociateEipAddressWithRCInstanceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * EFFC7565-B3CF-5CFA-9E1F-164DD1E1F498

@@ -10,7 +10,7 @@ export declare class ModifyDBInstanceDelayedReplicationTimeResponseBody extends 
     DBInstanceId?: string;
     /**
      * @remarks
-     * The replication delay time of the read-only instance. Unit: seconds.
+     * The replication delay time for the read-only instance. Unit: seconds.
      *
      * @example
      * 100

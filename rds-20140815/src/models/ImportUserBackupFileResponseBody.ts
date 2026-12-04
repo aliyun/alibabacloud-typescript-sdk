@@ -16,7 +16,7 @@ export class ImportUserBackupFileResponseBody extends $dara.Model {
   backupId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A140DD14-DCC9-4548-9C72-52A49A58A310
@@ -24,7 +24,7 @@ export class ImportUserBackupFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the user backup is imported. If the import is successful, **true** is returned. Otherwise, an error message is returned.
+   * Indicates whether the user backup was imported. If the import was successful, **true** is returned. Otherwise, an error message is returned.
    * 
    * @example
    * true

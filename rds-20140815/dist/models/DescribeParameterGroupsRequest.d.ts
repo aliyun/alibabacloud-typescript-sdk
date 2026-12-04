@@ -2,11 +2,11 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeParameterGroupsRequest extends $dara.Model {
     /**
      * @remarks
-     * The parameter overview information.
+     * Specifies whether to return the parameter overview information. Valid values:
      *
-     * - **false**: Returns parameter overview information. This is the default value.
+     * - **false**: returns the parameter overview information. This is the default value.
      *
-     * - **true**: Does not return parameter overview information.
+     * - **true**: does not return the parameter overview information.
      *
      * @example
      * false
@@ -25,7 +25,7 @@ export declare class DescribeParameterGroupsRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID.
+     * The ID of the resource group.
      *
      * @example
      * rg-acfmy****

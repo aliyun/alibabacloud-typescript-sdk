@@ -21,9 +21,9 @@ export class AttachRCInstancesResponseBodyResponses extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The returned message of the request.
+   * The returned message.
    * 
-   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
+   * > If the request is successful, this parameter returns **Successful**. If the request fails, this parameter returns exception information, such as an error code.
    * 
    * @example
    * Successful

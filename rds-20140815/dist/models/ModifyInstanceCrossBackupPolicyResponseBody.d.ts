@@ -2,9 +2,9 @@ import * as $dara from '@darabonba/typescript';
 export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * Indicates whether the overall cross-region backup feature is enabled. Valid values:
-     * * **Disable**: The feature is disabled.
-     * * **Enable**: The feature is enabled.
+     * The status of the overall cross-region backup switch. Valid values:
+     * * **Disable**: disabled.
+     * * **Enable**: enabled.
      *
      * @example
      * Enable
@@ -12,7 +12,7 @@ export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.M
     backupEnabled?: string;
     /**
      * @remarks
-     * The ID of the destination region for cross-region backup.
+     * The ID of the destination region for cross-region backups.
      *
      * @example
      * cn-shanghai
@@ -20,7 +20,7 @@ export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.M
     crossBackupRegion?: string;
     /**
      * @remarks
-     * The retention type of cross-region backups. Default value: **1**, which indicates that all backups are retained.
+     * The retention type for cross-region backups. Default value: **1**, which indicates that all backups are retained.
      *
      * @example
      * 1
@@ -36,9 +36,9 @@ export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.M
     DBInstanceId?: string;
     /**
      * @remarks
-     * Indicates whether cross-region log backup is enabled. Valid values:
-     * * **Disable**: Cross-region log backup is disabled.
-     * * **Enable**: Cross-region log backup is enabled.
+     * The status of the cross-region log backup switch. Valid values:
+     * * **Disable**: disabled.
+     * * **Enable**: enabled.
      *
      * @example
      * Enable
@@ -54,7 +54,7 @@ export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.M
     regionId?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * 50A6059D-6DBB-46C6-A851-1EE93C9013CF
@@ -70,7 +70,7 @@ export declare class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.M
     retentType?: number;
     /**
      * @remarks
-     * The retention period of cross-region backups. Valid values: **7 to 1825**. Unit: days.
+     * The number of days to retain cross-region backups. Valid values: **7 to 1825**.
      *
      * @example
      * 15

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteReplicationLinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID of the disaster recovery instance.
+     * The ID of the disaster recovery instance.
      *
      * This parameter is required.
      *
@@ -14,8 +14,8 @@ export declare class DeleteReplicationLinkRequest extends $dara.Model {
      * @remarks
      * Specifies whether to delete the data synchronization link between the primary instance and the disaster recovery instance, and promote the disaster recovery instance to a primary instance. Valid values:
      *
-     * - **true**: Yes.
-     * - **false**: No.
+     * - **true**: yes.
+     * - **false**: no.
      *
      * This parameter is required.
      *

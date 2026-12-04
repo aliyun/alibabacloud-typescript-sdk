@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EvaluateLocalExtendDiskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the resource is available. Valid values:
+   * Specifies whether the disk space is available. Valid values:
    * 
    * - **true**: Available.
    * 
@@ -25,7 +25,7 @@ export class EvaluateLocalExtendDiskResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The transmission type of the database instance.
+   * The transfer type of the database instance.
    * 
    * @example
    * 0

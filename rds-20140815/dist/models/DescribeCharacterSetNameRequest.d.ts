@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeCharacterSetNameRequest extends $dara.Model {
     /**
      * @remarks
-     * The type of the database engine. Valid values:
+     * The database engine type. Valid values:
      *
      * - **mysql**: MySQL
      * - **mssql**: SQL Server
@@ -19,7 +19,7 @@ export declare class DescribeCharacterSetNameRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call DescribeRegions to query the region ID.
+     * The region ID. You can call the DescribeRegions operation to query the region ID.
      *
      * This parameter is required.
      *
@@ -29,7 +29,7 @@ export declare class DescribeCharacterSetNameRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID. You can call DescribeDBInstanceAttribute to query the resource group ID.
+     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy*****

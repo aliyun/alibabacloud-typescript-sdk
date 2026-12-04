@@ -18,7 +18,7 @@ export declare class CreateDBInstanceSecurityGroupRuleResponseBody extends $dara
     message?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 07F6177E-6DE4-408A-BB4F-0723301340F4

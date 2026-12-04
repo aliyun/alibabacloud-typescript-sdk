@@ -19,7 +19,7 @@ export declare class DescribeDBInstanceProxyConfigurationResponseBody extends $d
      *   * blocking_seconds: **30 to 3600**. Unit: seconds.
      *
      * @example
-     * {\\"check_interval_seconds\\":\\"0\\",\\"max_failed_login_attempts\\":\\"0\\",\\"blocking_seconds\\":\\"0\\",\\"status\\":\\"Disable\\"}
+     * {\"check_interval_seconds\":\"0\",\"max_failed_login_attempts\":\"0\",\"blocking_seconds\":\"0\",\"status\":\"Disable\"}
      */
     attacksProtectionConfiguration?: string;
     /**
@@ -33,7 +33,7 @@ export declare class DescribeDBInstanceProxyConfigurationResponseBody extends $d
      * 	{"status":"Disable"}.
      *
      * @example
-     * {\\"status\\":\\"Disable\\"}
+     * {\"status\":\"Disable\"}
      */
     persistentConnectionsConfiguration?: string;
     /**
@@ -55,7 +55,7 @@ export declare class DescribeDBInstanceProxyConfigurationResponseBody extends $d
      * 	{"status":"Enable"}.
      *
      * @example
-     * {\\"status\\":\\"Enable\\"}
+     * {\"status\":\"Enable\"}
      */
     transparentSwitchConfiguration?: string;
     static names(): {

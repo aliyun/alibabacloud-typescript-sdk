@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDTCSecurityIpHostsForSQLServerRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID. You can call DescribeDBInstances to query the instance ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class ModifyDTCSecurityIpHostsForSQLServerRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call DescribeDBInstanceAttribute to query the region ID.
+   * The region ID. You can call the DescribeDBInstanceAttribute operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -29,8 +29,8 @@ export class ModifyDTCSecurityIpHostsForSQLServerRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP addresses of ECS instances and the computer names of the Windows operating systems. Format: `ip,hostname`. Separate multiple instances with semicolons (;).
-   * >For more information about how to view the computer name, see [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html).
+   * The IP addresses of the ECS instances and the computer names of the Windows systems. Format: `ip,hostname`. Separate multiple instances with semicolons (;).
+   * >For more information about how to view the computer name, see [Set the distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html).
    * 
    * This parameter is required.
    * 

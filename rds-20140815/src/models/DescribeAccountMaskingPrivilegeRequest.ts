@@ -15,7 +15,7 @@ export class DescribeAccountMaskingPrivilegeRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * myDB
@@ -34,7 +34,7 @@ export class DescribeAccountMaskingPrivilegeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The account name. You can specify a specific account to query.
+   * The name of the account. You can specify an account to query.
    * 
    * @example
    * rds

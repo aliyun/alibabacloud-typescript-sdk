@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeBinlogFilesRequest extends $dara.Model {
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to query the instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *
@@ -14,7 +14,7 @@ export declare class DescribeBinlogFilesRequest extends $dara.Model {
      * @remarks
      * The end time of the query. The end time must be later than the start time.
      *
-     * Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+     * Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
      *
      * This parameter is required.
      *
@@ -26,7 +26,7 @@ export declare class DescribeBinlogFilesRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: any integer greater than 0 that does not exceed the maximum value of Integer.
+     * The page number. Valid values: any positive integer up to the maximum value of the Integer type.
      *
      * Default value: **1**.
      *
@@ -52,7 +52,7 @@ export declare class DescribeBinlogFilesRequest extends $dara.Model {
      * @remarks
      * The start time of the query.
      *
-     * Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+     * Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
      *
      * This parameter is required.
      *

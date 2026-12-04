@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig extends $dara.Model {
   /**
    * @remarks
-   * The basic protection Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+   * The basic DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
    * 
    * @example
    * 5200
@@ -13,7 +13,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   blackholeThreshold?: number;
   /**
    * @remarks
-   * The traffic scrubbing threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+   * The traffic scrubbing threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
    * 
    * @example
    * 300
@@ -21,7 +21,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   defenseBpsThreshold?: number;
   /**
    * @remarks
-   * The packet rate scrubbing threshold for the assets that are assigned public IP addresses. Unit: pps.
+   * The packet count scrubbing threshold of the assets that are assigned public IP addresses. Unit: pps.
    * 
    * @example
    * 70000
@@ -29,7 +29,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   defensePpsThreshold?: number;
   /**
    * @remarks
-   * The burstable Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+   * The burstable DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
    * 
    * @example
    * 12310
@@ -57,7 +57,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   ipStatus?: string;
   /**
    * @remarks
-   * The IP version of the instance. Valid values:
+   * The IP protocol version of the instance. Valid values:
    * 
    * - **v4**
    * - **v6**
@@ -68,7 +68,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   ipVersion?: string;
   /**
    * @remarks
-   * Indicates whether the public IP asset is attached to Anti-DDoS Origin. Valid values:
+   * Indicates whether the asset that is assigned a public IP address is bound to Anti-DDoS Origin. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -79,7 +79,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
   isBgppack?: boolean;
   /**
    * @remarks
-   * Indicates whether best-effort protection is enabled for the assets that are assigned public IP addresses in Anti-DDoS Origin. Valid values:
+   * Indicates whether the asset that is assigned a public IP address is protected by the best-effort protection feature of Anti-DDoS Origin. Valid values:
    * 
    * - **0**: Best-effort protection is disabled.
    * - **1**: Best-effort protection is enabled.
@@ -138,7 +138,7 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfi
 export class DescribeRCInstanceIpAddressResponseBodyRCInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the RDS Custom instance.
+   * The instance ID of the Custom instance.
    * 
    * @example
    * rc-kti8hw44yy0x53******
@@ -156,8 +156,8 @@ export class DescribeRCInstanceIpAddressResponseBodyRCInstanceList extends $dara
    * @remarks
    * The DDoS mitigation status of the instance. Valid values:
    * 
-   * - **normal**: Normal.
-   * - **abnormal**: Under attack.
+   * - **normal**: Normal
+   * - **abnormal**: Under attack
    * 
    * @example
    * normal

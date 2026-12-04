@@ -13,15 +13,15 @@ export class DescribeRCMetricListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The monitoring data points.
+   * The list of monitoring data.
    * 
    * @example
-   * [{\\"timestamp\\":1722909960000,\\"instanceId\\":\\"rc-dh2jf9n6j4s14926****\\",\\"userId\\":\\"1695619988******\\",\\"Minimum\\":0.097,\\"Maximum\\":0.097,\\"Average\\":0.097},{\\"timestamp\\":1722910020000,\\"instanceId\\":\\"rc-dh2jf9n6j4s14926****\\",\\"userId\\":\\"1695619988******\\",\\"Minimum\\":0.093,\\"Maximum\\":0.093,\\"Average\\":0.093}]
+   * [{\"timestamp\":1722909960000,\"instanceId\":\"rc-dh2jf9n6j4s14926****\",\"userId\":\"1695619988******\",\"Minimum\":0.097,\"Maximum\":0.097,\"Average\":0.097},{\"timestamp\":1722910020000,\"instanceId\":\"rc-dh2jf9n6j4s14926****\",\"userId\":\"1695619988******\",\"Minimum\":0.093,\"Maximum\":0.093,\"Average\":0.093}]
    */
   datapoints?: string;
   /**
    * @remarks
-   * The returned message.
+   * The message returned for the request.
    * 
    * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 

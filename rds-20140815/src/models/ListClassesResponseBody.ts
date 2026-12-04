@@ -21,7 +21,7 @@ export class ListClassesResponseBodyItems extends $dara.Model {
   classGroup?: string;
   /**
    * @remarks
-   * The number of CPU cores for the instance type. Unit: cores.
+   * The number of CPU cores for the instance type.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ListClassesResponseBodyItems extends $dara.Model {
   encryptedMemory?: string;
   /**
    * @remarks
-   * The architecture type of the instance type. Valid values:
+   * The architecture type of the instance type.
    * 
    * - If the instance uses the **x86** architecture, this parameter is left empty by default.
    * - If the instance uses the **arm** architecture, **arm** is returned.
@@ -56,7 +56,7 @@ export class ListClassesResponseBodyItems extends $dara.Model {
   maxConnections?: string;
   /**
    * @remarks
-   * The maximum I/O bandwidth for the instance type. Unit: Mbps.
+   * The maximum I/O bandwidth for the instance type. Unit: Mbit/s.
    * 
    * @example
    * 1024Mbps
@@ -83,10 +83,10 @@ export class ListClassesResponseBodyItems extends $dara.Model {
    * The price of the instance type.
    * 
    * <props="china">
-   * * Unit: cents (CNY).
+   * * Unit: cent (CNY).
    * 
    * <props="intl">
-   * * Unit: cents (USD).
+   * * Unit: cent (USD).
    * 
    * 
    * > * If you specify a pay-as-you-go commodity code for the **CommodityCode** parameter, this parameter displays the hourly price.
@@ -100,15 +100,15 @@ export class ListClassesResponseBodyItems extends $dara.Model {
    * @remarks
    * The instance edition. Valid values:
    * * Regular instances
-   *     * **Basic**: Basic Edition.
-   *     * **HighAvailability**: High-availability Edition.
-   *     * **cluster**: Cluster Edition for MySQL or PostgreSQL.
-   *     * **AlwaysOn**: Cluster Edition for SQL Server.
-   *     * **Finance**: RDS Enterprise Edition.
+   *     * **Basic**: Basic Edition
+   *     * **HighAvailability**: high-availability series
+   *     * **cluster**: Cluster Edition for MySQL or PostgreSQL
+   *     * **AlwaysOn**: Cluster Edition for SQL Server
+   *     * **Finance**: RDS Enterprise Edition
    * * Serverless instances
-   *     * **serverless_basic**: Serverless Basic Edition. (Applicable only to MySQL and PostgreSQL)
-   *     * **serverless_standard**: Serverless High-availability Edition. (Applicable only to MySQL and PostgreSQL)
-   *     * **serverless_ha**: Serverless High-availability Edition for SQL Server.
+   *     * **serverless_basic**: Serverless Basic Edition (applicable only to MySQL and PostgreSQL)
+   *     * **serverless_standard**: Serverless high-availability series (applicable only to MySQL and PostgreSQL)
+   *     * **serverless_ha**: SQL Server Serverless high-availability series
    * 
    * @example
    * Basic

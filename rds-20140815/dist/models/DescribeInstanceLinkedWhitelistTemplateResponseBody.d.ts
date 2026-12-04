@@ -62,7 +62,7 @@ export declare class DescribeInstanceLinkedWhitelistTemplateResponseBodyData ext
     insName?: string;
     /**
      * @remarks
-     * The paginated whitelist template information.
+     * The information about the whitelist templates returned in pages.
      */
     templates?: DescribeInstanceLinkedWhitelistTemplateResponseBodyDataTemplates[];
     static names(): {
@@ -127,7 +127,7 @@ export declare class DescribeInstanceLinkedWhitelistTemplateResponseBody extends
      * Indicates whether the request is successful. Valid values:
      *
      * - **true**: The request is successful.
-     * - **false**: The request failed.
+     * - **false**: The request fails.
      *
      * @example
      * true

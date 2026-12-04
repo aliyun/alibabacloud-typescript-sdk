@@ -3,7 +3,6 @@ export declare class DescribeRCImageListRequest extends $dara.Model {
     /**
      * @remarks
      * The system architecture of the image. Valid values:
-     *
      * - x86_64
      * - arm64
      *

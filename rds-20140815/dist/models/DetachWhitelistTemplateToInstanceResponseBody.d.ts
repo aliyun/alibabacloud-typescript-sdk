@@ -3,8 +3,8 @@ export declare class DetachWhitelistTemplateToInstanceResponseBodyData extends $
     /**
      * @remarks
      * The returned status. Valid values:
-     * - **ok**: Successful.
-     * - **error**: Failed.
+     * - **ok**: normal return
+     * - **error**: error return
      *
      * @example
      * ok
@@ -25,11 +25,11 @@ export declare class DetachWhitelistTemplateToInstanceResponseBody extends $dara
     /**
      * @remarks
      * The response code. Valid values:
-     * - **200**: Normal.
-     * - **400**: Client fault.
-     * - **401**: Failed to authenticate.
-     * - **404**: The requested page is not found.
-     * - **500**: Server fault.
+     * - **200**: normal
+     * - **400**: client fault
+     * - **401**: authentication failed
+     * - **404**: requested page not found
+     * - **500**: server fault
      *
      * @example
      * 200
@@ -43,9 +43,9 @@ export declare class DetachWhitelistTemplateToInstanceResponseBody extends $dara
     /**
      * @remarks
      * The HTTP status code. Valid values:
-     * - **200**: Successful.
-     * - **400**: Client error.
-     * - **500**: Server error.
+     * - **200**: normal
+     * - **400**: client error
+     * - **500**: server error
      *
      * @example
      * 200
@@ -71,8 +71,8 @@ export declare class DetachWhitelistTemplateToInstanceResponseBody extends $dara
      * @remarks
      * Indicates whether the request was successful. Valid values:
      *
-     * - **true**: The request was successful.
-     * - **false**: The request failed.
+     * - **true**: successful
+     * - **false**: failed
      *
      * @example
      * true

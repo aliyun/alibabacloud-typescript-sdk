@@ -28,9 +28,9 @@ export class ModifyHADiagnoseConfigRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The availability check method of the instance. Valid values:
-   * - **SHORT**: Short connection.
-   * - **LONG**: Long connection.
+   * The availability detection method of the instance. Valid values:
+   * - **SHORT**: short connection
+   * - **LONG**: long connection
    * 
    * @example
    * SHORT

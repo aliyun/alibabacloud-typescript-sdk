@@ -16,9 +16,8 @@ export class ModifyDBInstanceHAConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The High-availability Mode. Valid values:
-   * 
-   * - RPO: Data consistency is preferred. The instance ensures data reliability to the greatest extent, which minimizes the amount of data loss. Use RPO mode if you have high requirements for data consistency.
-   * - RTO: Instance availability is preferred. The instance recovers services as soon as possible, which maximizes the active time. Use RTO mode if you have high requirements for database uptime.
+   * - RPO: Recovery Point Objective. Data consistency is prioritized. The instance ensures data reliability to minimize data loss. This mode is suitable for users who have high requirements for data consistency.
+   * - RTO: Recovery Time Objective. Instance availability is prioritized. The instance restores services as quickly as possible to maximize available time. This mode is suitable for users who have high requirements for database online time.
    * 
    * This parameter is required.
    * 
@@ -32,8 +31,7 @@ export class ModifyDBInstanceHAConfigRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The data replication method. Valid values:
-   * 
+   * The data replication mode. Valid values:
    * - Semi-sync: semi-synchronous replication.
    * - Sync: synchronous replication.
    * - Async: asynchronous replication.

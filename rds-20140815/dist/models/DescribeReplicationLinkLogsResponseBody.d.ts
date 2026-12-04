@@ -5,12 +5,12 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
      * The task details.
      *
      * @example
-     * [Check rds empty]\\nCheck rds databases: success\\n[Check source connectivity]\\nCheck ip connectable: success\\nCheck port connectable: success\\nCheck database connectable: success\\nCheck account replication privilege: success\\nCheck account createrole privilege: success\\nCheck account monitor privilege: success\\n[Check source version]\\nCheck major version consistent: success\\n[Check source glibc version]\\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\\n[Check disk size]\\nCheck disk size enough: success\\n[Check wal keep size]\\nCheck wal keep size large enough: success\\n[Check spec params]\\nCheck if spec params too large: success\\n [Check triggers]\\nCheck triggers compatible: success\\n[Check user functions]\\nCheck user functions compatible: success\\n*Migrate check success*
+     * [Check rds empty]\nCheck rds databases: success\n[Check source connectivity]\nCheck ip connectable: success\nCheck port connectable: success\nCheck database connectable: success\nCheck account replication privilege: success\nCheck account createrole privilege: success\nCheck account monitor privilege: success\n[Check source version]\nCheck major version consistent: success\n[Check source glibc version]\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\n[Check disk size]\nCheck disk size enough: success\n[Check wal keep size]\nCheck wal keep size large enough: success\n[Check spec params]\nCheck if spec params too large: success\n [Check triggers]\nCheck triggers compatible: success\n[Check user functions]\nCheck user functions compatible: success\n*Migrate check success*
      */
     detail?: string;
     /**
      * @remarks
-     * The creation time (UTC).
+     * The creation time in UTC.
      *
      * @example
      * 2022-02-25T06:57:41Z
@@ -18,7 +18,7 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     gmtCreated?: string;
     /**
      * @remarks
-     * The modification time (UTC).
+     * The modification time in UTC.
      *
      * @example
      * 2022-03-01T06:39:51Z
@@ -26,7 +26,7 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     gmtModified?: string;
     /**
      * @remarks
-     * The synchronization information. This is a reserved field.
+     * The replication information. This is a reserved field.
      *
      * @example
      * None
@@ -34,11 +34,11 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     replicationInfo?: string;
     /**
      * @remarks
-     * The synchronization state. Valid values:
+     * The replication state. Valid values:
      *
-     * - **steaming**: Synchronization is in progress.
-     * - **finish**: Synchronization is completed.
-     * - **disconnect**: Synchronization is disconnected.
+     * - **steaming**: Synchronizing.
+     * - **finish**: Completed.
+     * - **disconnect**: Disconnected.
      *
      * @example
      * finish
@@ -46,7 +46,7 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     replicationState?: string;
     /**
      * @remarks
-     * The database account used for data synchronization.
+     * The database account used for data replication.
      *
      * @example
      * testdbuser
@@ -54,7 +54,7 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     replicatorAccount?: string;
     /**
      * @remarks
-     * The password of the synchronization account.
+     * The password of the replication account.
      *
      * @example
      * testpassword
@@ -72,8 +72,8 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
      * @remarks
      * The category of the source instance. Valid values:
      *
-     * - other: The source instance is of another type.
-     * - aliyunRDS: The source instance is an ApsaraDB RDS instance.
+     * - other: Other.
+     * - aliyunRDS: ApsaraDB RDS instance.
      *
      * @example
      * aliyunRDS
@@ -113,12 +113,12 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     taskName?: string;
     /**
      * @remarks
-     * The node stage. Valid values:
+     * The task stage. Valid values:
      *
-     * - **precheck**: The node is in the dry run stage.
-     * - **basebackup**: The node is in the basic backup stage.
-     * - **startup**: The node is in the startup stage.
-     * - **increment**: The node is in the incremental synchronization stage.
+     * - **precheck**: Precheck.
+     * - **basebackup**: Basic backup.
+     * - **startup**: Startup.
+     * - **increment**: Incremental synchronization.
      *
      * @example
      * increment
@@ -128,9 +128,9 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
      * @remarks
      * The task status. Valid values:
      *
-     * - **success**: The task is successful.
-     * - **failure**: The task failed.
-     * - **running**: The task is running.
+     * - **success**: Successful.
+     * - **failure**: Failed.
+     * - **running**: Running.
      *
      * @example
      * success
@@ -139,8 +139,8 @@ export declare class DescribeReplicationLinkLogsResponseBodyItems extends $dara.
     /**
      * @remarks
      * The task type. Valid values:
-     * - **create**: Creates a synchronization link.
-     * - **create-dryrun**: Performs a precheck for creating a synchronization link.
+     * - **create**: Creates a replication link.
+     * - **create-dryrun**: Performs a precheck for creating a replication link.
      *
      * @example
      * create

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRCImageListResponseBodyImagesDiskDeviceMappings extends $dara.Model {
   /**
    * @remarks
-   * The device information of the cloud disk, such as `/dev/xvdb`.
+   * The device name of the cloud disk, such as `/dev/xvdb`.
    * 
    * @example
    * /dev/xvdb
@@ -21,10 +21,9 @@ export class DescribeRCImageListResponseBodyImagesDiskDeviceMappings extends $da
   size?: string;
   /**
    * @remarks
-   * The property of the cloud disk. Valid values:
-   * 
-   * - **system**: System cloud disk.
-   * - **data**: Data cloud disk.
+   * The type of the cloud disk. Valid values:
+   * - **system**: system cloud disk
+   * - **data**: data cloud disk
    * 
    * @example
    * system
@@ -59,7 +58,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * The system architecture of the image. Valid values:
-   * 
    * - x86_64
    * - arm64
    * 
@@ -85,7 +83,7 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The mapping between cloud disks and snapshots included in the image.
+   * The mappings between cloud disks and snapshots in the image.
    */
   diskDeviceMappings?: DescribeRCImageListResponseBodyImagesDiskDeviceMappings[];
   /**
@@ -115,7 +113,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the image is a public image. Public images include public images provided by Alibaba Cloud and custom images that you have published as community images. Valid values:
-   * 
    * - **true**: The image is a public image.
    * - **false**: The image is not a public image.
    * 
@@ -126,7 +123,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the image supports RDS Custom instances. Valid values:
-   * 
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -153,7 +149,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * The operating system type. Valid values:
-   * 
    * - **windows**
    * - **linux**
    * 
@@ -180,7 +175,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * The status of the image. Valid values:
-   * 
    * - **UnAvailable**: The image is unavailable.
    * - **Available**: The image is available.
    * - **Creating**: The image is being created.
@@ -193,7 +187,6 @@ export class DescribeRCImageListResponseBodyImages extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the image is used by RDS Custom instances. Valid values:
-   * 
    * - **instance**: One or more RDS Custom instances are created.
    * - **none**: No RDS Custom instances are created.
    * 

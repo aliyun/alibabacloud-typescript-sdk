@@ -5,7 +5,7 @@ export declare class ResizeRCInstanceDiskRequest extends $dara.Model {
      * Specifies whether to enable automatic payment. Valid values:
      * - **true** (default): Automatic payment is enabled. Make sure that your account balance is sufficient.
      * - **false**: Only an order is generated and no payment is deducted.
-     * > If your payment method has an insufficient balance, you can set AutoPay to false. An unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
+     * > If your payment method has an insufficient balance, you can set the AutoPay parameter to false. An unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
      * >
      *
      * @example
@@ -22,9 +22,9 @@ export declare class ResizeRCInstanceDiskRequest extends $dara.Model {
     diskId?: string;
     /**
      * @remarks
-     * Specifies whether to perform a precheck on the operation. Valid values:
+     * Specifies whether to perform a precheck on this operation. Valid values:
      * * **true**: A precheck is performed, and the operation is not executed. Check items include request parameters, request format, business limits, and inventory.
-     * * **false** (default): A normal request is sent, and the operation is executed immediately after the precheck is passed.
+     * * **false** (default): A normal request is sent, and the operation is executed after the request passes the precheck.
      *
      * @example
      * false
@@ -40,7 +40,7 @@ export declare class ResizeRCInstanceDiskRequest extends $dara.Model {
     instanceId?: string;
     /**
      * @remarks
-     * The new size of the disk after expansion. Unit: GiB.
+     * The size of the cloud disk after expansion. Unit: GiB.
      *
      * @example
      * 100
@@ -56,9 +56,9 @@ export declare class ResizeRCInstanceDiskRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The method used to expand the disk. Valid values:
-     * - **offline** (default): Offline expansion. You must restart the instance for the expansion to take effect.
-     * - **online**: Online expansion. The expansion takes effect without restarting the instance.
+     * The method used to expand the cloud disk. Valid values:
+     * - **offline** (default): Offline expansion. After the expansion, you must restart the instance for the changes to take effect.
+     * - **online**: Online expansion. The expansion is completed without the need to restart the instance.
      *
      * @example
      * online

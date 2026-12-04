@@ -3,7 +3,7 @@ export declare class DeleteParameterGroupRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The parameter template ID. You can call the DescribeParameterGroups operation to query the parameter template ID.
+     * The ID of the parameter template. You can call the DescribeParameterGroups operation to query parameter template IDs.
      *
      * This parameter is required.
      *
@@ -13,7 +13,7 @@ export declare class DeleteParameterGroupRequest extends $dara.Model {
     parameterGroupId?: string;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query the region ID.
+     * The region ID. You can call the DescribeRegions operation to query region IDs.
      *
      * This parameter is required.
      *
@@ -23,7 +23,7 @@ export declare class DeleteParameterGroupRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+     * The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
      *
      * @example
      * rg-acfmy****

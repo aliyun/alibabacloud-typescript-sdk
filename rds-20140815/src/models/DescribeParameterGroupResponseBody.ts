@@ -193,7 +193,7 @@ export class DescribeParameterGroupResponseBody extends $dara.Model {
   relatedCustinsInfo?: DescribeParameterGroupResponseBodyRelatedCustinsInfo;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 498AE8CA-8C81-4A01-AF37-2B902014ED30

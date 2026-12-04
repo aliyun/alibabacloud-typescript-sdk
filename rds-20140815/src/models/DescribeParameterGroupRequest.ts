@@ -6,7 +6,7 @@ export class DescribeParameterGroupRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The parameter template ID. You can call the [DescribeParameterGroups](~~DescribeParameterGroups~~) operation to query the parameter template ID.
+   * The ID of the parameter template. You can call the DescribeParameterGroups operation to query the ID of the parameter template.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class DescribeParameterGroupRequest extends $dara.Model {
   parameterGroupId?: string;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the region ID.
+   * The region ID. You can call the DescribeRegions operation to query region IDs.
    * 
    * This parameter is required.
    * 

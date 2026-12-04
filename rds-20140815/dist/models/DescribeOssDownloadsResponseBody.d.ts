@@ -52,7 +52,7 @@ export declare class DescribeOssDownloadsResponseBody extends $dara.Model {
     migrateTaskId?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * A5409D02-D661-4BF3-8F3D-0A814D0574E7

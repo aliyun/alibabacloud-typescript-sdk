@@ -22,7 +22,7 @@ export declare class DescribeTasksRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: **1**.
+     * The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: **1**.
      *
      * @example
      * 1

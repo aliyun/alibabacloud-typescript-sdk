@@ -31,7 +31,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
    * The task level. Default value: all. Valid values:
    * 
    * - **all**: all tasks.
-   * - **S0**: exception recovery tasks.
+   * - **S0**: exception fix tasks.
    * - **S1**: system O&M tasks.
    * 
    * @example
@@ -40,7 +40,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   changeLevel?: string;
   /**
    * @remarks
-   * The database engine. Default value: all. Valid values: mysql, pgsql, mssql, and others.
+   * The database engine. Default value: all. Valid values include mysql, pgsql, and mssql.
    * 
    * @example
    * all
@@ -82,7 +82,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * The region ID of the pending event. You can call the DescribeRegions operation to query the region ID.
+   * The region ID of the pending event. You can call the DescribeRegions operation to obtain the region ID.
    * > A value of **all** specifies all region IDs.
    * 
    * @example
@@ -97,7 +97,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
    * The task status, which is used to filter the returned tasks. Valid values:
    * * **-1**: all tasks.
    * * **3**: pending tasks.
-   * * **4**: tasks in progress.
+   * * **4**: in-progress tasks.
    * * **5**: successfully completed tasks.
    * * **6**: failed tasks.
    * * **7**: canceled tasks.
@@ -110,9 +110,9 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
    * @remarks
    * The task type. Valid values:
    * 
-   * * **rds_apsaradb_ha**: primary and secondary node switch.
+   * * **rds_apsaradb_ha**: primary/secondary node switch.
    * * **rds_apsaradb_transfer**: instance migration.
-   * * **rds_apsaradb_upgrade**: minor engine version update.
+   * * **rds_apsaradb_upgrade**: minor version update.
    * * **rds_apsaradb_maxscale**: proxy minor version upgrade.
    * * **all**: all task types.
    * 

@@ -119,7 +119,7 @@ export declare class DescribeDBInstanceNetInfoResponseBody extends $dara.Model {
     /**
      * @remarks
      * The whitelist mode. Valid values:
-     * * **normal**: general mode.
+     * * **normal**: standard mode.
      * * **safety**: enhanced whitelist mode.
      *
      * @example

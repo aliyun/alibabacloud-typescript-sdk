@@ -27,8 +27,8 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
    * @remarks
    * The ID of the original instance.
    * 
-   * > * This parameter is not required when you restore data from a backup set (by specifying the BackupId parameter).
-   * > * This parameter is required when you restore data to a point in time (by specifying the RestoreTime parameter).
+   * > * This parameter is not required when you restore data from a backup set (that is, when you specify the BackupId parameter).
+   * > * This parameter is required when you restore data to a point in time (that is, when you specify the RestoreTime parameter).
    * 
    * @example
    * rm-bp18****
@@ -36,9 +36,9 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The storage capacity of the new instance. Unit: GB. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+   * The instance storage capacity of the new instance. Unit: GB. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
    * 
-   * > The storage capacity of the new instance cannot be less than that of the original instance.
+   * > The disk space of the new instance cannot be less than the disk space of the original instance.
    * 
    * @example
    * 40
@@ -46,7 +46,7 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   DBInstanceStorage?: number;
   /**
    * @remarks
-   * The storage type of the new instance. Valid values:
+   * The instance storage type of the new instance. Valid values:
    * * **local_ssd/ephemeral_ssd**: local SSD
    * * **cloud_ssd**: standard SSD
    * * **cloud_essd**: ESSD
@@ -73,7 +73,7 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
    * * **Classic**: classic network
    * * **VPC**: Virtual Private Cloud (VPC)
    * 
-   * The default value is the network type of the original instance.
+   * Default value: the network type of the original instance.
    * 
    * @example
    * VPC
@@ -92,10 +92,10 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The subscription period of the new subscription instance. Valid values:
-   * * **Year**: yearly subscription
-   * * **Month**: monthly subscription
+   * * **Year**: yearly
+   * * **Month**: monthly
    * 
-   * > This parameter is required if the **PayType** parameter is set to **Prepaid**.
+   * > This parameter is required when the **PayType** parameter is set to **Prepaid**.
    * 
    * @example
    * Month
@@ -103,7 +103,7 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   period?: string;
   /**
    * @remarks
-   * The internal IP address of the new instance. The IP address must be within the IP address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the **VPCId** and **VSwitchId** parameters.
+   * The internal IP address of the new instance. The IP address must be within the CIDR block of the specified vSwitch. By default, the system automatically allocates an IP address based on the **VPCId** and **VSwitchId** parameters.
    * 
    * @example
    * 172.XX.XX.69
@@ -133,10 +133,10 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * The subscription duration of the new instance. Valid values:
-   * * If the **Period** parameter is set to **Year**, the value of the **UsedTime** parameter ranges from **1** to **3**.
-   * * If the **Period** parameter is set to **Month**, the value of the **UsedTime** parameter ranges from **1** to **9**.
+   * * When the **Period** parameter is set to **Year**, the valid values of the **UsedTime** parameter are **1 to 3**.
+   * * When the **Period** parameter is set to **Month**, the valid values of the **UsedTime** parameter are **1 to 9**.
    * 
-   * > This parameter is required if the **PayType** parameter is set to **Prepaid**.
+   * > This parameter is required when the **PayType** parameter is set to **Prepaid**.
    * 
    * @example
    * 1
@@ -152,7 +152,7 @@ export class RecoveryDBInstanceRequest extends $dara.Model {
   VPCId?: string;
   /**
    * @remarks
-   * The vSwitch ID of the new instance. Separate multiple IDs with commas (,).
+   * The vSwitch ID of the new instance. Separate multiple vSwitch IDs with commas (,).
    * 
    * @example
    * vsw-****

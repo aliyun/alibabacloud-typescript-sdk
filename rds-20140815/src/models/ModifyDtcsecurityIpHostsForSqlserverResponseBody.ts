@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ApsaraDB RDS instance ID.
+   * The instance ID of the ApsaraDB RDS instance.
    * 
    * @example
    * rm-uf6wjk5****
@@ -13,9 +13,9 @@ export class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends $dara.Mode
   DBInstanceId?: string;
   /**
    * @remarks
-   * The result of configuring the whitelist. Valid values:
-   * * **Success**: The configuration is successful.
-   * * **Fail**: The configuration failed.
+   * The result of setting the whitelist. Valid values:
+   * * **Success**: The whitelist is set.
+   * * **Fail**: The whitelist fails to be set.
    * 
    * @example
    * Success
@@ -31,7 +31,7 @@ export class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * The task ID of the configuration task.
+   * The ID of the task.
    * 
    * @example
    * 178968983

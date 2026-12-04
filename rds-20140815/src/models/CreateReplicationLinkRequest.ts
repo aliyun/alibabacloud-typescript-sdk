@@ -15,10 +15,10 @@ export class CreateReplicationLinkRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run for creating the synchronization link of the disaster recovery instance. Valid values:
+   * Specifies whether to perform a dry run before creating the data synchronization link for the disaster recovery instance. Valid values:
    * 
-   * - **true**: Executes a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and inventory.
-   * - **false** (default): Sends a normal request and creates the instance after the check is passed.
+   * - **true**: performs a dry run without creating the instance. The system checks items such as request parameters, request format, service limits, and inventory.
+   * - **false** (default): sends a regular request and creates the instance directly if the request passes the check.
    * 
    * This parameter is required.
    * 
@@ -44,7 +44,7 @@ export class CreateReplicationLinkRequest extends $dara.Model {
   replicatorPassword?: string;
   /**
    * @remarks
-   * The endpoint of the PostgreSQL source instance or the IP address of the SQL Server source instance.
+   * The connection endpoint of the source PostgreSQL instance or the IP address of the source SQL Server instance.
    * 
    * @example
    * PostgreSQL：pgm-****.pg.rds.aliyuncs.com
@@ -54,8 +54,8 @@ export class CreateReplicationLinkRequest extends $dara.Model {
   /**
    * @remarks
    * The category of the source instance. Valid values:
-   * - **other**: Other. (**Not supported for SQL Server.**)
-   * - **aliyunRDS**: ApsaraDB RDS instance.
+   * - **other**: other instances. (**Not supported by SQL Server**)
+   * - **aliyunRDS**: ApsaraDB RDS instances.
    * 
    * @example
    * aliyunRDS
@@ -95,7 +95,7 @@ export class CreateReplicationLinkRequest extends $dara.Model {
   targetAddress?: string;
   /**
    * @remarks
-   * The ID of a successful dry run task.
+   * The ID of the successful dry run task.
    * 
    * @example
    * 43994****

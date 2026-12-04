@@ -127,13 +127,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.
+   * Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
    * 
    * @param request - ActivateMigrationTargetInstanceRequest
@@ -181,13 +181,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.
+   * Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
    * 
    * @param request - ActivateMigrationTargetInstanceRequest
@@ -202,7 +202,7 @@ export default class Client extends OpenApi {
    * Adds an instance to a deployment set.
    * 
    * @remarks
-   * By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
+   * By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
    * 
    * @param request - AddRCInstancesToDeploymentSetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -252,7 +252,7 @@ export default class Client extends OpenApi {
    * Adds an instance to a deployment set.
    * 
    * @remarks
-   * By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
+   * By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
    * 
    * @param request - AddRCInstancesToDeploymentSetRequest
    * @returns AddRCInstancesToDeploymentSetResponse
@@ -263,15 +263,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Binds tags to one or more instances.
+   * Binds tags to an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Usage notes
+   * ### Precautions
    * * Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.
    * * The values of TagKey and TagValue cannot start with aliyun.
    * * TagKey and TagValue are case-insensitive.
@@ -347,15 +347,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Binds tags to one or more instances.
+   * Binds tags to an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Usage notes
+   * ### Precautions
    * * Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.
    * * The values of TagKey and TagValue cannot start with aliyun.
    * * TagKey and TagValue are case-insensitive.
@@ -371,7 +371,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies for a public endpoint for an ApsaraDB RDS instance.
+   * Allocates a public endpoint for an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -380,11 +380,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Apply for a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * - [Allocate a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
    * 
    * @param request - AllocateInstancePublicConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -451,7 +451,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies for a public endpoint for an ApsaraDB RDS instance.
+   * Allocates a public endpoint for an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -460,11 +460,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Apply for a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
-   * - [Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * - [Allocate a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
+   * - [Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
    * 
    * @param request - AllocateInstancePublicConnectionRequest
    * @returns AllocateInstancePublicConnectionResponse
@@ -478,22 +478,21 @@ export default class Client extends OpenApi {
    * Applies for a read-only endpoint.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Feature description
-   * For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.
-   * ### Before you begin
-   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+   * You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.
+   * ### Prerequisites
+   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:
    * - The ApsaraDB RDS for MySQL instance uses a shared database proxy.
-   * - The instance status is Normal.
+   * - The instance is in the Running state.
    * - The instance has read-only instances.
-   * - The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.
+   * - The instance does not have any ongoing DTS migration tasks.
    * - The instance runs one of the following editions:
-   *     - ApsaraDB RDS for SQL Server Cluster Edition.
+   *     - ApsaraDB RDS for SQL Server Cluster Edition
    *     - ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)
    *     - ApsaraDB RDS for MySQL 5.6
-   * > To access this feature, the instance must be active and in high availability mode.
    * 
    * @param request - AllocateReadWriteSplittingConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -567,22 +566,21 @@ export default class Client extends OpenApi {
    * Applies for a read-only endpoint.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Feature description
-   * For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.
-   * ### Before you begin
-   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+   * You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.
+   * ### Prerequisites
+   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:
    * - The ApsaraDB RDS for MySQL instance uses a shared database proxy.
-   * - The instance status is Normal.
+   * - The instance is in the Running state.
    * - The instance has read-only instances.
-   * - The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.
+   * - The instance does not have any ongoing DTS migration tasks.
    * - The instance runs one of the following editions:
-   *     - ApsaraDB RDS for SQL Server Cluster Edition.
+   *     - ApsaraDB RDS for SQL Server Cluster Edition
    *     - ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)
    *     - ApsaraDB RDS for MySQL 5.6
-   * > To access this feature, the instance must be active and in high availability mode.
    * 
    * @param request - AllocateReadWriteSplittingConnectionRequest
    * @returns AllocateReadWriteSplittingConnectionResponse
@@ -593,17 +591,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Attaches an EIP to an RDS Custom instance.
+   * Attaches an EIP to a Custom instance to associate with an EIP.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
    * - [Introduction to RDS Custom for MySQL](https://help.aliyun.com/document_detail/2844223.html)
    * - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
    * ### Precautions
-   * If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.
+   * If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.
    * 
    * @param request - AssociateEipAddressWithRCInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -642,17 +640,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Attaches an EIP to an RDS Custom instance.
+   * Attaches an EIP to a Custom instance to associate with an EIP.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
    * - [Introduction to RDS Custom for MySQL](https://help.aliyun.com/document_detail/2844223.html)
    * - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
    * ### Precautions
-   * If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.
+   * If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.
    * 
    * @param request - AssociateEipAddressWithRCInstanceRequest
    * @returns AssociateEipAddressWithRCInstanceResponse
@@ -671,12 +669,12 @@ export default class Client extends OpenApi {
    * - When you attach a data cloud disk:
    *   - The destination RDS Custom instance must be in the Running or Stopped state.
    *   - If the cloud disk was purchased separately, its billing method must be pay-as-you-go.
-   *   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.
+   *   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.
    *   - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * - When you attach a system cloud disk:
    *   - The destination RDS Custom instance must be the source instance from which the system cloud disk was detached.
    *   - The destination RDS Custom instance must be in the Stopped state.
-   *   - You must configure the instance logon credentials.
+   *   - You must specify the logon credentials for the instance.
    *   - Elastic ephemeral disks cannot be attached as system cloud disks.
    * 
    * @param request - AttachRCDiskRequest
@@ -728,12 +726,12 @@ export default class Client extends OpenApi {
    * - When you attach a data cloud disk:
    *   - The destination RDS Custom instance must be in the Running or Stopped state.
    *   - If the cloud disk was purchased separately, its billing method must be pay-as-you-go.
-   *   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.
+   *   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.
    *   - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * - When you attach a system cloud disk:
    *   - The destination RDS Custom instance must be the source instance from which the system cloud disk was detached.
    *   - The destination RDS Custom instance must be in the Stopped state.
-   *   - You must configure the instance logon credentials.
+   *   - You must specify the logon credentials for the instance.
    *   - Elastic ephemeral disks cannot be attached as system cloud disks.
    * 
    * @param request - AttachRCDiskRequest
@@ -812,7 +810,7 @@ export default class Client extends OpenApi {
    * Associates a whitelist template with an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -869,7 +867,7 @@ export default class Client extends OpenApi {
    * Associates a whitelist template with an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -929,7 +927,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds rules to a specified security group.
+   * Adds one or more rules to a specified security group.
    * 
    * @param tmpReq - AuthorizeRCSecurityGroupPermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -978,7 +976,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds rules to a specified security group.
+   * Adds one or more rules to a specified security group.
    * 
    * @param request - AuthorizeRCSecurityGroupPermissionRequest
    * @returns AuthorizeRCSecurityGroupPermissionResponse
@@ -989,7 +987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the system weight allocation values.
+   * Queries the system-assigned weights.
    * 
    * @remarks
    * ### Supported engines
@@ -1000,8 +998,8 @@ export default class Client extends OpenApi {
    * ### Prerequisites
    * When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
    * * The MySQL instance uses the shared database proxy.
-   * * The instance runs one of the following engine versions:
-   *     * MySQL 5.7 High-availability Edition (local SSDs)
+   * * The instance runs one of the following editions:
+   *     * MySQL 5.7 High-availability Edition (with local SSDs)
    *     * MySQL 5.6
    *     * SQL Server Cluster Edition
    * 
@@ -1038,7 +1036,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the system weight allocation values.
+   * Queries the system-assigned weights.
    * 
    * @remarks
    * ### Supported engines
@@ -1049,8 +1047,8 @@ export default class Client extends OpenApi {
    * ### Prerequisites
    * When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
    * * The MySQL instance uses the shared database proxy.
-   * * The instance runs one of the following engine versions:
-   *     * MySQL 5.7 High-availability Edition (local SSDs)
+   * * The instance runs one of the following editions:
+   *     * MySQL 5.7 High-availability Edition (with local SSDs)
    *     * MySQL 5.6
    *     * SQL Server Cluster Edition
    * 
@@ -1063,25 +1061,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels proactive O&M tasks that have not yet started.
+   * Cancels O&M tasks that have not yet started.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
    * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
    * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
    * - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
    * ### Limits
-   * You cannot cancel a task in the following scenarios:
+   * A task cannot be canceled in the following scenarios:
    * - The allowCancel parameter is set to 0.
    * - The current time is later than the task start time.
-   * - The task status is not 3 (Pending Execution).
+   * - The task status is not 3 (Pending).
    * 
    * @param request - CancelActiveOperationTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1132,25 +1130,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels proactive O&M tasks that have not yet started.
+   * Cancels O&M tasks that have not yet started.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
    * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
    * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
    * - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
    * ### Limits
-   * You cannot cancel a task in the following scenarios:
+   * A task cannot be canceled in the following scenarios:
    * - The allowCancel parameter is set to 0.
    * - The current time is later than the task start time.
-   * - The task status is not 3 (Pending Execution).
+   * - The task status is not 3 (Pending).
    * 
    * @param request - CancelActiveOperationTasksRequest
    * @returns CancelActiveOperationTasksResponse
@@ -1161,14 +1159,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a database account name is available for an ApsaraDB RDS instance.
+   * Checks whether the specified account name is available for creation.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - CheckAccountNameAvailableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1219,14 +1217,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a database account name is available for an ApsaraDB RDS instance.
+   * Checks whether the specified account name is available for creation.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - CheckAccountNameAvailableRequest
    * @returns CheckAccountNameAvailableResponse
@@ -1237,7 +1235,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.
+   * Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.
    * 
    * @param request - CheckBackupEncryptionAuthorizedRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1272,7 +1270,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.
+   * Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.
    * 
    * @param request - CheckBackupEncryptionAuthorizedRequest
    * @returns CheckBackupEncryptionAuthorizedResponse
@@ -1371,7 +1369,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
+   * Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
    * 
    * @remarks
    * ### Supported engines
@@ -1379,7 +1377,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html), [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html), [Cross-region restoration for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206662.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html), [Cross-region restoration for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187924.html)
@@ -1465,7 +1463,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
+   * Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
    * 
    * @remarks
    * ### Supported engines
@@ -1473,7 +1471,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html), [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html), [Cross-region restoration for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206662.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html), [Cross-region restoration for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187924.html)
@@ -1487,14 +1485,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a database name is duplicate or does not comply with naming conventions.
+   * Checks whether a database name is duplicated or does not comply with naming conventions.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - CheckDBNameAvailableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1549,14 +1547,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether a database name is duplicate or does not comply with naming conventions.
+   * Checks whether a database name is duplicated or does not comply with naming conventions.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - CheckDBNameAvailableRequest
    * @returns CheckDBNameAvailableResponse
@@ -1567,7 +1565,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a specified ApsaraDB RDS instance exists.
+   * Queries whether the target ApsaraDB RDS instance exists.
    * 
    * @remarks
    * ### Supported engines
@@ -1617,7 +1615,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a specified ApsaraDB RDS instance exists.
+   * Queries whether the target ApsaraDB RDS instance exists.
    * 
    * @remarks
    * ### Supported engines
@@ -1735,10 +1733,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a service-linked role (SLR) has been created.
+   * Checks whether a service-linked role (SLR) has been created.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Applicable engines
    * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - CheckServiceLinkedRoleRequest
@@ -1790,10 +1788,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether a service-linked role (SLR) has been created.
+   * Checks whether a service-linked role (SLR) has been created.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Applicable engines
    * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - CheckServiceLinkedRoleRequest
@@ -1813,8 +1811,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Restore data for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96147.html)
    * - [Restore data for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96776.html)
    * - [Restore data for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95722.html)
@@ -1995,8 +1993,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Restore data for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96147.html)
    * - [Restore data for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96776.html)
    * - [Restore data for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95722.html)
@@ -2014,13 +2012,13 @@ export default class Client extends OpenApi {
    * Copies an ApsaraDB RDS parameter template to the current region or another region.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - CloneParameterGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2086,13 +2084,13 @@ export default class Client extends OpenApi {
    * Copies an ApsaraDB RDS parameter template to the current region or another region.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - CloneParameterGroupRequest
    * @returns CloneParameterGroupResponse
@@ -2103,16 +2101,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.
+   * Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Description
-   * You can call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.
+   * ### Feature description
+   * You can first call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.
    * 
    * @param tmpReq - ConfirmNotifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2153,16 +2151,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.
+   * Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Description
-   * You can call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.
+   * ### Feature description
+   * You can first call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.
    * 
    * @param request - ConfirmNotifyRequest
    * @returns ConfirmNotifyResponse
@@ -2173,7 +2171,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.
+   * Copies a database in ApsaraDB RDS for SQL Server 2008 R2.
    * 
    * @param request - CopyDatabaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2232,7 +2230,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.
+   * Copies a database in ApsaraDB RDS for SQL Server 2008 R2.
    * 
    * @param request - CopyDatabaseRequest
    * @returns CopyDatabaseResponse
@@ -2249,12 +2247,12 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * ### Related documentation
-   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * [Copy databases between ApsaraDB RDS for SQL Server instances](https://help.aliyun.com/document_detail/95702.html)
    * ### Limits
    * - The source and target instances must belong to the same Alibaba Cloud account.
-   * - The target instance **must not contain** a database that has the same name as the source database to be copied.
-   * - The available storage space of the target instance **must be greater than** the space occupied by the source database to be copied. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html).
+   * - The target instance **must not contain** a database that has the same name as the database to be copied from the source instance.
+   * - The available storage space of the target instance **must be greater than** the space occupied by the database to be copied in the source instance. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html) promptly.
    * - The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.
    * - The source and target instances do not support the [serverless instance](https://help.aliyun.com/document_detail/603466.html) type. To migrate a serverless instance, [use DTS](https://help.aliyun.com/document_detail/210947.html).
    * - When you call this operation, you **must specify** either the BackupId or RestoreTime parameter. If neither is specified, an error is returned.
@@ -2318,12 +2316,12 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * ### Related documentation
-   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * [Copy databases between ApsaraDB RDS for SQL Server instances](https://help.aliyun.com/document_detail/95702.html)
    * ### Limits
    * - The source and target instances must belong to the same Alibaba Cloud account.
-   * - The target instance **must not contain** a database that has the same name as the source database to be copied.
-   * - The available storage space of the target instance **must be greater than** the space occupied by the source database to be copied. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html).
+   * - The target instance **must not contain** a database that has the same name as the database to be copied from the source instance.
+   * - The available storage space of the target instance **must be greater than** the space occupied by the database to be copied in the source instance. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html) promptly.
    * - The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.
    * - The source and target instances do not support the [serverless instance](https://help.aliyun.com/document_detail/603466.html) type. To migrate a serverless instance, [use DTS](https://help.aliyun.com/document_detail/210947.html).
    * - When you call this operation, you **must specify** either the BackupId or RestoreTime parameter. If neither is specified, an error is returned.
@@ -2346,11 +2344,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Create an account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96089.html)
-   * - [Create an account for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96753.html)
-   * - [Create an account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95810.html)
-   * - [Create an account for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97132.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+   * - [Create an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96089.html)
+   * - [Create an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96753.html)
+   * - [Create an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95810.html)
+   * - [Create an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97132.html)
    * 
    * @param request - CreateAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2426,11 +2424,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Create an account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96089.html)
-   * - [Create an account for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96753.html)
-   * - [Create an account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95810.html)
-   * - [Create an account for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97132.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+   * - [Create an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96089.html)
+   * - [Create an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96753.html)
+   * - [Create an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95810.html)
+   * - [Create an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97132.html)
    * 
    * @param request - CreateAccountRequest
    * @returns CreateAccountResponse
@@ -2444,7 +2442,7 @@ export default class Client extends OpenApi {
    * Creates a backup set for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -2455,12 +2453,12 @@ export default class Client extends OpenApi {
    * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation will be failed:
    * - The instance status is Running.
    * - No backup nodes are being executed.
-   * - The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.
+   * - You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.
    * ### Related documentation
-   * - [Back up data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/378074.html)
-   * - [Back up data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
-   * - [Back up data for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
-   * - [Back up data for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
+   * - [Back up an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/378074.html)
+   * - [Back up an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
+   * - [Back up an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
+   * - [Back up an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
    * 
    * @param request - CreateBackupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2518,7 +2516,7 @@ export default class Client extends OpenApi {
    * Creates a backup set for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -2529,12 +2527,12 @@ export default class Client extends OpenApi {
    * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation will be failed:
    * - The instance status is Running.
    * - No backup nodes are being executed.
-   * - The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.
+   * - You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.
    * ### Related documentation
-   * - [Back up data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/378074.html)
-   * - [Back up data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
-   * - [Back up data for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
-   * - [Back up data for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
+   * - [Back up an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/378074.html)
+   * - [Back up an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
+   * - [Back up an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
+   * - [Back up an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
    * 
    * @param request - CreateBackupRequest
    * @returns CreateBackupResponse
@@ -2635,7 +2633,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
    * [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
    * 
    * @param request - CreateCloudMigrationTaskRequest
@@ -2701,7 +2699,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
    * [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
    * 
    * @param request - CreateCloudMigrationTaskRequest
@@ -2716,14 +2714,14 @@ export default class Client extends OpenApi {
    * Creates an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-   * If an error occurs when you call the API operation, you can search for the error message to view the cause.
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+   * If an error occurs when you call the API, you can search for the error message to find the cause.
    * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
    * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
    * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -2856,6 +2854,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.enableLakehouse)) {
+      query["EnableLakehouse"] = request.enableLakehouse;
     }
 
     if (!$dara.isNull(request.encryptionKey)) {
@@ -3019,14 +3021,14 @@ export default class Client extends OpenApi {
    * Creates an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-   * If an error occurs when you call the API operation, you can search for the error message to view the cause.
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+   * If an error occurs when you call the API, you can search for the error message to find the cause.
    * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
    * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
    * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -3170,12 +3172,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * <props="china">
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * <props="intl">RDS MySQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * - You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.
-   * - Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
+   * - You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.
+   * - Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
    * 
    * @param request - CreateDBInstanceEndpointAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3239,12 +3241,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * <props="china">
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * <props="intl">RDS MySQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * - You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.
-   * - Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
+   * - You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.
+   * - Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
    * 
    * @param request - CreateDBInstanceEndpointAddressRequest
    * @returns CreateDBInstanceEndpointAddressResponse
@@ -3258,17 +3260,17 @@ export default class Client extends OpenApi {
    * Rebuilds an instance that has been moved to the recycle bin.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
-   * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.
-   * - [Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin](https://help.aliyun.com/document_detail/96065.html)
-   * - [Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin](https://help.aliyun.com/document_detail/96752.html)
-   * - [Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin](https://help.aliyun.com/document_detail/95669.html)
-   * - [Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin](https://help.aliyun.com/document_detail/97131.html)
+   * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96065.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96752.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95669.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97131.html)
    * 
    * @param request - CreateDBInstanceForRebuildRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3382,17 +3384,17 @@ export default class Client extends OpenApi {
    * Rebuilds an instance that has been moved to the recycle bin.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
-   * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.
-   * - [Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin](https://help.aliyun.com/document_detail/96065.html)
-   * - [Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin](https://help.aliyun.com/document_detail/96752.html)
-   * - [Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin](https://help.aliyun.com/document_detail/95669.html)
-   * - [Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin](https://help.aliyun.com/document_detail/97131.html)
+   * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96065.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96752.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95669.html)
+   * - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97131.html)
    * 
    * @param request - CreateDBInstanceForRebuildRequest
    * @returns CreateDBInstanceForRebuildResponse
@@ -3568,7 +3570,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
    * <props="china">
    * - ApsaraDB RDS for MySQL: [Add nodes to an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464129.html)
    * - ApsaraDB RDS for PostgreSQL: [Add nodes to an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
@@ -3647,7 +3649,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
    * <props="china">
    * - ApsaraDB RDS for MySQL: [Add nodes to an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464129.html)
    * - ApsaraDB RDS for PostgreSQL: [Add nodes to an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
@@ -3666,11 +3668,11 @@ export default class Client extends OpenApi {
    * Creates a database proxy endpoint for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
    * - [Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
    * - [Create internal and public database proxy endpoints for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
    * 
@@ -3746,11 +3748,11 @@ export default class Client extends OpenApi {
    * Creates a database proxy endpoint for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
    * - [Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
    * - [Create internal and public database proxy endpoints for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
    * 
@@ -3766,13 +3768,13 @@ export default class Client extends OpenApi {
    * Creates a database on an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice>
    * - [Create a database on an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96105.html)
    * - [Create a database on an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96758.html)
    * - [Create a database on an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95698.html)
@@ -3850,13 +3852,13 @@ export default class Client extends OpenApi {
    * Creates a database on an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice>
    * - [Create a database on an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96105.html)
    * - [Create a database on an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96758.html)
    * - [Create a database on an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95698.html)
@@ -3871,7 +3873,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restores data across regions to a new instance.
+   * Restores data to a new instance across regions.
    * 
    * @remarks
    * ### Recommendations
@@ -3881,7 +3883,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -4043,7 +4045,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restores data across regions to a new instance.
+   * Restores data to a new instance across regions.
    * 
    * @remarks
    * ### Recommendations
@@ -4053,7 +4055,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -4067,14 +4069,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ApsaraDB RDS global active database cluster.
+   * Creates an ApsaraDB RDS global active database (GAD) cluster.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * <props="china">
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * [Create and release a global active database cluster](https://help.aliyun.com/document_detail/328592.html)
    * 
    * @param request - CreateGADInstanceRequest
@@ -4138,14 +4140,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ApsaraDB RDS global active database cluster.
+   * Creates an ApsaraDB RDS global active database (GAD) cluster.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * <props="china">
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * [Create and release a global active database cluster](https://help.aliyun.com/document_detail/328592.html)
    * 
    * @param request - CreateGADInstanceRequest
@@ -4163,7 +4165,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
    * <props="china">[Add or remove unit nodes](https://help.aliyun.com/document_detail/331851.html)
    * 
    * @param request - CreateGadInstanceMemberRequest
@@ -4225,7 +4227,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
    * <props="china">[Add or remove unit nodes](https://help.aliyun.com/document_detail/331851.html)
    * 
    * @param request - CreateGadInstanceMemberRequest
@@ -4423,19 +4425,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
+   * Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Applicable DPI engine
    * ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * [Upload self-managed SQL Server backup data to OSS](https://help.aliyun.com/document_detail/100019.html).
+   * [Self-managed SQL Server backup data is uploaded to OSS](https://help.aliyun.com/document_detail/100019.html).
    * ### Limits
    * - Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.
-   * - To migrate data across accounts, first [perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the **prerequisites**, **preparations**, and impacts of the operation.
-   * [Migrate data at the instance level to the cloud](https://help.aliyun.com/document_detail/100019.html)
+   * - To migrate data across accounts, first [perform data replication from the OSS of source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the **prerequisites**, **preparations**, and impacts of this operation.
+   * [Migrate a SQL Server instance to the cloud](https://help.aliyun.com/document_detail/100019.html)
    * 
    * @param request - CreateMigrateTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4510,19 +4512,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
+   * Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Applicable DPI engine
    * ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * [Upload self-managed SQL Server backup data to OSS](https://help.aliyun.com/document_detail/100019.html).
+   * [Self-managed SQL Server backup data is uploaded to OSS](https://help.aliyun.com/document_detail/100019.html).
    * ### Limits
    * - Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.
-   * - To migrate data across accounts, first [perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the **prerequisites**, **preparations**, and impacts of the operation.
-   * [Migrate data at the instance level to the cloud](https://help.aliyun.com/document_detail/100019.html)
+   * - To migrate data across accounts, first [perform data replication from the OSS of source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the **prerequisites**, **preparations**, and impacts of this operation.
+   * [Migrate a SQL Server instance to the cloud](https://help.aliyun.com/document_detail/100019.html)
    * 
    * @param request - CreateMigrateTaskRequest
    * @returns CreateMigrateTaskResponse
@@ -4539,7 +4541,7 @@ export default class Client extends OpenApi {
    * ### Supported database engines
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * This operation migrates backup data to the cloud. Read the following documents before you call this operation:
    * - [Migrate full backup data to the cloud (SQL Server 2008 R2)](https://help.aliyun.com/document_detail/95737.html)
    * - [Migrate full backup data to the cloud (SQL Server 2012, 2014, 2016, 2017, and 2019)](https://help.aliyun.com/document_detail/95738.html)
@@ -4616,7 +4618,7 @@ export default class Client extends OpenApi {
    * ### Supported database engines
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * This operation migrates backup data to the cloud. Read the following documents before you call this operation:
    * - [Migrate full backup data to the cloud (SQL Server 2008 R2)](https://help.aliyun.com/document_detail/95737.html)
    * - [Migrate full backup data to the cloud (SQL Server 2012, 2014, 2016, 2017, and 2019)](https://help.aliyun.com/document_detail/95738.html)
@@ -4637,7 +4639,7 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
    * 
    * @param tmpReq - CreateOrderForDeleteDBNodesRequest
@@ -4741,7 +4743,7 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
    * 
    * @param request - CreateOrderForDeleteDBNodesRequest
@@ -4753,16 +4755,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a parameter template for ApsaraDB RDS.
+   * Creates an ApsaraDB RDS parameter template.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for ApsaraDB RDS for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - CreateParameterGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4829,16 +4831,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a parameter template for ApsaraDB RDS.
+   * Creates an ApsaraDB RDS parameter template.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for ApsaraDB RDS for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - CreateParameterGroupRequest
    * @returns CreateParameterGroupResponse
@@ -4849,18 +4851,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs a specified plug-in in a destination database.
+   * Installs the specified extensions in a destination database.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.
-   * ### Supported engines
+   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * ### Applicable engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
-   * [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
+   * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * ### Precautions
-   * You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.
-   * - For information about supported plug-ins, see [Supported plug-ins](https://help.aliyun.com/document_detail/142340.html).
+   * You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.
+   * - For the supported extensions, see [Supported extensions](https://help.aliyun.com/document_detail/142340.html).
    * - You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to query the major engine version of the instance.
    * 
    * @param request - CreatePostgresExtensionsRequest
@@ -4936,18 +4938,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs a specified plug-in in a destination database.
+   * Installs the specified extensions in a destination database.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.
-   * ### Supported engines
+   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * ### Applicable engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
-   * [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
+   * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * ### Precautions
-   * You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.
-   * - For information about supported plug-ins, see [Supported plug-ins](https://help.aliyun.com/document_detail/142340.html).
+   * You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.
+   * - For the supported extensions, see [Supported extensions](https://help.aliyun.com/document_detail/142340.html).
    * - You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to query the major engine version of the instance.
    * 
    * @param request - CreatePostgresExtensionsRequest
@@ -5033,9 +5035,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).
-   * - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID (**InstanceId**) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
+   * - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID of a subscription instance (**InstanceId**) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
    * - You can create a pay-as-you-go (**Postpaid**) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.
-   * - The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.
+   * - The types and quantities of cloud disks that can be mounted vary based on instance specifications.
    * 
    * @param request - CreateRCDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5130,9 +5132,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).
-   * - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID (**InstanceId**) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
+   * - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID of a subscription instance (**InstanceId**) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
    * - You can create a pay-as-you-go (**Postpaid**) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.
-   * - The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.
+   * - The types and quantities of cloud disks that can be mounted vary based on instance specifications.
    * 
    * @param request - CreateRCDiskRequest
    * @returns CreateRCDiskResponse
@@ -5143,18 +5145,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom image for an RDS Custom instance.
+   * Creates a custom image for an ApsaraDB RDS Custom instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
    * - [Introduction to RDS Custom for MySQL](https://help.aliyun.com/document_detail/2844223.html)
    * - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
-   * ### Usage
-   * - Method 1: Create a custom image from a snapshot generated from a **system cloud disk**. When passing values, use SnapshotId and ImageName together.
-   * - Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.
+   * ### Usage methods
+   * - Method 1: Create a custom image from a snapshot of the **system cloud disk**. Specify both SnapshotId and ImageName.
+   * - Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.
    * 
    * @param request - CreateRCImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5197,18 +5199,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom image for an RDS Custom instance.
+   * Creates a custom image for an ApsaraDB RDS Custom instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
    * - [Introduction to RDS Custom for MySQL](https://help.aliyun.com/document_detail/2844223.html)
    * - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
-   * ### Usage
-   * - Method 1: Create a custom image from a snapshot generated from a **system cloud disk**. When passing values, use SnapshotId and ImageName together.
-   * - Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.
+   * ### Usage methods
+   * - Method 1: Create a custom image from a snapshot of the **system cloud disk**. Specify both SnapshotId and ImageName.
+   * - Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.
    * 
    * @param request - CreateRCImageRequest
    * @returns CreateRCImageResponse
@@ -5507,12 +5509,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
-   * - [Create a read-only ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/56991.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * - [Create a read-only instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/56991.html)
    * - [Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2950002.html)
-   * - [Create a read-only ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/108959.html)
+   * - [Create a read-only instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/108959.html)
    * - [Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2977241.html)
-   * - [Create a read-only ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/99005.html)
+   * - [Create a read-only instance for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/99005.html)
    * 
    * @param request - CreateReadOnlyDBInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5707,12 +5709,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
-   * - [Create a read-only ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/56991.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * - [Create a read-only instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/56991.html)
    * - [Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2950002.html)
-   * - [Create a read-only ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/108959.html)
+   * - [Create a read-only instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/108959.html)
    * - [Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2977241.html)
-   * - [Create a read-only ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/99005.html)
+   * - [Create a read-only instance for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/99005.html)
    * 
    * @param request - CreateReadOnlyDBInstanceRequest
    * @returns CreateReadOnlyDBInstanceResponse
@@ -5723,13 +5725,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data synchronization link for an RDS disaster recovery instance.
+   * Creates a data synchronization link for a disaster recovery instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * > The parameter requirements vary by engine. Specify parameters based on the engine type.
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * > Parameter requirements vary by engine. Specify parameters as required.
    * 
    * @param request - CreateReplicationLinkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5804,13 +5806,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a data synchronization link for an RDS disaster recovery instance.
+   * Creates a data synchronization link for a disaster recovery instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * > The parameter requirements vary by engine. Specify parameters based on the engine type.
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * > Parameter requirements vary by engine. Specify parameters as required.
    * 
    * @param request - CreateReplicationLinkRequest
    * @returns CreateReplicationLinkResponse
@@ -5922,12 +5924,12 @@ export default class Client extends OpenApi {
    * Creates a service-linked role (SLR).
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Service-linked role](https://help.aliyun.com/document_detail/342840.html)
+   * >Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * [Service-linked roles](https://help.aliyun.com/document_detail/342840.html)
    * 
    * @param request - CreateServiceLinkedRoleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5977,12 +5979,12 @@ export default class Client extends OpenApi {
    * Creates a service-linked role (SLR).
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Service-linked role](https://help.aliyun.com/document_detail/342840.html)
+   * >Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * [Service-linked roles](https://help.aliyun.com/document_detail/342840.html)
    * 
    * @param request - CreateServiceLinkedRoleRequest
    * @returns CreateServiceLinkedRoleResponse
@@ -5997,9 +5999,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engine
-   * ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)
+   * ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
    * [Restore SQL Server data by using a temporary instance](https://help.aliyun.com/document_detail/95724.html)
    * 
    * @param request - CreateTempDBInstanceRequest
@@ -6063,9 +6065,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engine
-   * ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)
+   * ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
    * [Restore SQL Server data by using a temporary instance](https://help.aliyun.com/document_detail/95724.html)
    * 
    * @param request - CreateTempDBInstanceRequest
@@ -6077,7 +6079,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Redeems a coupon.
+   * Claims a coupon.
    * 
    * @param request - CreateYouhuiForOrderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6128,7 +6130,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Redeems a coupon.
+   * Claims a coupon.
    * 
    * @param request - CreateYouhuiForOrderRequest
    * @returns CreateYouhuiForOrderResponse
@@ -6213,16 +6215,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Delete a database account from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96104.html)
-   * - [Delete a database account from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
-   * - [Delete a database account from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95694.html)
-   * - [Delete a database account from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97135.html)
+   * <notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice>
+   * - [Delete a database account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96104.html)
+   * - [Delete a database account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/147649.html)
+   * - [Delete a database account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95694.html)
+   * - [Delete a database account for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97135.html)
    * 
    * @param request - DeleteAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6277,16 +6279,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Delete a database account from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96104.html)
-   * - [Delete a database account from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
-   * - [Delete a database account from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95694.html)
-   * - [Delete a database account from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97135.html)
+   * <notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice>
+   * - [Delete a database account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96104.html)
+   * - [Delete a database account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/147649.html)
+   * - [Delete a database account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95694.html)
+   * - [Delete a database account for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97135.html)
    * 
    * @param request - DeleteAccountRequest
    * @returns DeleteAccountResponse
@@ -6297,20 +6299,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes data backup files of an ApsaraDB RDS instance.
+   * Deletes the data backup files of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * > Only High-availability Edition instances are supported.
-   * ### Description
-   * When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.
+   * ### Feature description
+   * Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.
    * ### Precautions
-   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
-   * - The instance status is active (Running).
-   * - If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.
-   * - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.
+   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:
+   * - The instance is in the Running state.
+   * - If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.
+   * - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.
    * 
    * @param request - DeleteBackupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6361,20 +6363,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes data backup files of an ApsaraDB RDS instance.
+   * Deletes the data backup files of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * > Only High-availability Edition instances are supported.
-   * ### Description
-   * When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.
+   * ### Feature description
+   * Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.
    * ### Precautions
-   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
-   * - The instance status is active (Running).
-   * - If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.
-   * - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.
+   * When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:
+   * - The instance is in the Running state.
+   * - If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.
+   * - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.
    * 
    * @param request - DeleteBackupRequest
    * @returns DeleteBackupResponse
@@ -6385,12 +6387,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.
+   * Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.
    * 
    * @remarks
-   * ### Supported engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * > **This operation is not available to new users.** You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.
+   * > **This operation is not supported for new users**. You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.
    * 
    * @param request - DeleteBackupFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6449,12 +6451,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.
+   * Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.
    * 
    * @remarks
-   * ### Supported engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * > **This operation is not available to new users.** You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.
+   * > **This operation is not supported for new users**. You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.
    * 
    * @param request - DeleteBackupFileRequest
    * @returns DeleteBackupFileResponse
@@ -6474,7 +6476,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
    * - [Release an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96749.html)
    * - [Release an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95662.html)
@@ -6538,7 +6540,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
    * - [Release an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96749.html)
    * - [Release an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95662.html)
@@ -6562,12 +6564,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
    * <props="china">
-   * - ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
-   * - ApsaraDB RDS for PostgreSQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/96788.html)
+   * - ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
+   * - ApsaraDB RDS for PostgreSQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/96788.html)
    * <props="intl">
-   * ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+   * ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
    * 
    * @param request - DeleteDBInstanceEndpointRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6619,12 +6621,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
    * <props="china">
-   * - ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
-   * - ApsaraDB RDS for PostgreSQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/96788.html)
+   * - ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
+   * - ApsaraDB RDS for PostgreSQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/96788.html)
    * <props="intl">
-   * ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+   * ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
    * 
    * @param request - DeleteDBInstanceEndpointRequest
    * @returns DeleteDBInstanceEndpointResponse
@@ -6638,13 +6640,13 @@ export default class Client extends OpenApi {
    * Releases the public endpoint of an endpoint for an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * <props="china">
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.
+   * Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.
    * 
    * @param request - DeleteDBInstanceEndpointAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6696,13 +6698,13 @@ export default class Client extends OpenApi {
    * Releases the public endpoint of an endpoint for an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * <props="china">
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.
+   * Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.
    * 
    * @param request - DeleteDBInstanceEndpointAddressRequest
    * @returns DeleteDBInstanceEndpointAddressResponse
@@ -6767,13 +6769,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.
+   * Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - DeleteDBInstanceSecurityGroupRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6832,13 +6834,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.
+   * Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - DeleteDBInstanceSecurityGroupRuleRequest
    * @returns DeleteDBInstanceSecurityGroupRuleResponse
@@ -6849,7 +6851,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes nodes from an ApsaraDB RDS Cluster Edition instance.
+   * Deletes a node from an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
    * ### Supported engines
@@ -6858,12 +6860,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
    * <props="china">
-   * - ApsaraDB RDS for MySQL: [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
-   * - ApsaraDB RDS for PostgreSQL: [Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
+   * - ApsaraDB RDS for MySQL: [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+   * - ApsaraDB RDS for PostgreSQL: [Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
    * <props="intl">
-   * [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+   * [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
    * 
    * @param tmpReq - DeleteDBNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6928,7 +6930,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes nodes from an ApsaraDB RDS Cluster Edition instance.
+   * Deletes a node from an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
    * ### Supported engines
@@ -6937,12 +6939,12 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
    * <props="china">
-   * - ApsaraDB RDS for MySQL: [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
-   * - ApsaraDB RDS for PostgreSQL: [Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
+   * - ApsaraDB RDS for MySQL: [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+   * - ApsaraDB RDS for PostgreSQL: [Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
    * <props="intl">
-   * [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+   * [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
    * 
    * @param request - DeleteDBNodesRequest
    * @returns DeleteDBNodesResponse
@@ -6953,16 +6955,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the database proxy endpoint of an ApsaraDB RDS instance.
+   * Deletes a database proxy endpoint of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice>
-   * - [Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
-   * - [Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * - [Configure a database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
+   * - [Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
    * 
    * @param request - DeleteDBProxyEndpointAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7013,16 +7015,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the database proxy endpoint of an ApsaraDB RDS instance.
+   * Deletes a database proxy endpoint of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice>
-   * - [Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
-   * - [Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * - [Configure a database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
+   * - [Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
    * 
    * @param request - DeleteDBProxyEndpointAddressRequest
    * @returns DeleteDBProxyEndpointAddressResponse
@@ -7033,20 +7035,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified database from an ApsaraDB RDS instance.
+   * Deletes a specified database in an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Delete a database from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96106.html)
-   * - [Delete a database from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96759.html)
-   * - [Delete a database from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95699.html)
-   * - [Delete a database from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97137.html)
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
+   * - [Delete a database for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96106.html)
+   * - [Delete a database for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96759.html)
+   * - [Delete a database for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95699.html)
+   * - [Delete a database for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97137.html)
    * 
    * @param request - DeleteDatabaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7085,20 +7087,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified database from an ApsaraDB RDS instance.
+   * Deletes a specified database in an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Delete a database from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96106.html)
-   * - [Delete a database from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96759.html)
-   * - [Delete a database from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95699.html)
-   * - [Delete a database from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97137.html)
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
+   * - [Delete a database for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96106.html)
+   * - [Delete a database for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96759.html)
+   * - [Delete a database for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95699.html)
+   * - [Delete a database for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97137.html)
    * 
    * @param request - DeleteDatabaseRequest
    * @returns DeleteDatabaseResponse
@@ -7112,11 +7114,11 @@ export default class Client extends OpenApi {
    * Deletes an ApsaraDB RDS global active database cluster.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * ### Precautions
-   * * A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.
-   * * Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) to manually release them.
+   * * After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.
+   * * Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) operation to manually release the instances.
    * 
    * @param request - DeleteGadInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7158,11 +7160,11 @@ export default class Client extends OpenApi {
    * Deletes an ApsaraDB RDS global active database cluster.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * ### Precautions
-   * * A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.
-   * * Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) to manually release them.
+   * * After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.
+   * * Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) operation to manually release the instances.
    * 
    * @param request - DeleteGadInstanceRequest
    * @returns DeleteGadInstanceResponse
@@ -7256,9 +7258,9 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DeleteParameterGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7316,9 +7318,9 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DeleteParameterGroupRequest
    * @returns DeleteParameterGroupResponse
@@ -7329,16 +7331,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the scheduled task for modifying instance parameters.
+   * Deletes a scheduled task for modifying instance parameters.
    * 
    * @remarks
    * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * <notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice>
-   * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * ### Related documentation
+   * >Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
    * 
    * @param request - DeleteParameterTimedScheduleTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7373,16 +7375,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the scheduled task for modifying instance parameters.
+   * Deletes a scheduled task for modifying instance parameters.
    * 
    * @remarks
    * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * <notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice>
-   * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * ### Related documentation
+   * >Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
    * 
    * @param request - DeleteParameterTimedScheduleTaskRequest
    * @returns DeleteParameterTimedScheduleTaskResponse
@@ -7393,14 +7395,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified extension from the target database of an instance.
+   * Deletes the specified extensions from the target database of an instance.
    * 
    * @remarks
    * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
-   * ### Supported engines
+   * ### Supported database engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
    * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - DeletePostgresExtensionsRequest
@@ -7464,14 +7466,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified extension from the target database of an instance.
+   * Deletes the specified extensions from the target database of an instance.
    * 
    * @remarks
    * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
-   * ### Supported engines
+   * ### Supported database engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
    * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - DeletePostgresExtensionsRequest
@@ -7593,13 +7595,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
+   * Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
    * 
    * @remarks
    * When you call this operation, note the following items:
-   * - Manual snapshots of the disk are retained.
-   * - The disk must be in the Available state when it is released.
-   * - If the disk with the specified ID does not exist, the request is ignored.
+   * - Manual snapshots of the cloud disk are retained.
+   * - The cloud disk must be in the Available state when it is released.
+   * - If the cloud disk with the specified ID does not exist, the request is ignored.
    * 
    * @param request - DeleteRCDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7634,13 +7636,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
+   * Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
    * 
    * @remarks
    * When you call this operation, note the following items:
-   * - Manual snapshots of the disk are retained.
-   * - The disk must be in the Available state when it is released.
-   * - If the disk with the specified ID does not exist, the request is ignored.
+   * - Manual snapshots of the cloud disk are retained.
+   * - The cloud disk must be in the Available state when it is released.
+   * - If the cloud disk with the specified ID does not exist, the request is ignored.
    * 
    * @param request - DeleteRCDiskRequest
    * @returns DeleteRCDiskResponse
@@ -7824,10 +7826,10 @@ export default class Client extends OpenApi {
    * Deletes a specified cloud disk snapshot.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you invoke this operation, note the following items:
    * - If the specified snapshot ID does not exist, the request is ignored.
-   * - If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.
-   * - If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.
+   * - If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.
+   * - If the snapshot has been used to create a cloud disk and the `Force` parameter is not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.
    * 
    * @param request - DeleteRCSnapshotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7869,10 +7871,10 @@ export default class Client extends OpenApi {
    * Deletes a specified cloud disk snapshot.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you invoke this operation, note the following items:
    * - If the specified snapshot ID does not exist, the request is ignored.
-   * - If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.
-   * - If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.
+   * - If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.
+   * - If the snapshot has been used to create a cloud disk and the `Force` parameter is not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.
    * 
    * @param request - DeleteRCSnapshotRequest
    * @returns DeleteRCSnapshotResponse
@@ -7989,7 +7991,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a Data API user credential by calling the DeleteSecret operation.
+   * Deletes a Data API user credential.
    * 
    * @param request - DeleteSecretRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8056,7 +8058,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a Data API user credential by calling the DeleteSecret operation.
+   * Deletes a Data API user credential.
    * 
    * @param request - DeleteSecretRequest
    * @returns DeleteSecretResponse
@@ -8070,10 +8072,10 @@ export default class Client extends OpenApi {
    * Deletes a specified replication slot of an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Precautions
-   * A replication slot can be deleted only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
+   * You can delete a replication slot only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
    * 
    * @param request - DeleteSlotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8139,10 +8141,10 @@ export default class Client extends OpenApi {
    * Deletes a specified replication slot of an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Precautions
-   * A replication slot can be deleted only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
+   * You can delete a replication slot only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
    * 
    * @param request - DeleteSlotRequest
    * @returns DeleteSlotResponse
@@ -8156,9 +8158,9 @@ export default class Client extends OpenApi {
    * Deletes a specified user backup of an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
-   * ### Features
+   * ### Description
    * * A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * This operation only deletes the specified user backup from the ApsaraDB RDS console and does not affect the original backup file in OSS. After the deletion, you can call the ImportUserBackupFile operation to re-import the user backup.
    * 
@@ -8214,9 +8216,9 @@ export default class Client extends OpenApi {
    * Deletes a specified user backup of an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
-   * ### Features
+   * ### Description
    * * A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * This operation only deletes the specified user backup from the ApsaraDB RDS console and does not affect the original backup file in OSS. After the deletion, you can call the ImportUserBackupFile operation to re-import the user backup.
    * 
@@ -8232,8 +8234,8 @@ export default class Client extends OpenApi {
    * Queries the instance migration status list.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * 
    * @param request - DescibeImportsFromDatabaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8315,8 +8317,8 @@ export default class Client extends OpenApi {
    * Queries the instance migration status list.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * 
    * @param request - DescibeImportsFromDatabaseRequest
    * @returns DescibeImportsFromDatabaseResponse
@@ -8397,12 +8399,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the encryption or masking permission configurations for accounts in a specified instance.
+   * Queries the encryption or data masking permission configurations for accounts in a specified instance.
    * 
    * @remarks
    * ## Request description
-   * - Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.
-   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.
+   * - Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.
+   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.
    * 
    * @param request - DescribeAccountMaskingPrivilegeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8457,12 +8459,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the encryption or masking permission configurations for accounts in a specified instance.
+   * Queries the encryption or data masking permission configurations for accounts in a specified instance.
    * 
    * @remarks
    * ## Request description
-   * - Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.
-   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.
+   * - Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.
+   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.
    * 
    * @param request - DescribeAccountMaskingPrivilegeRequest
    * @returns DescribeAccountMaskingPrivilegeResponse
@@ -8549,7 +8551,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether the historical events feature is enabled for ApsaraDB RDS.
+   * Queries whether the event history feature is enabled for ApsaraDB RDS.
    * 
    * @remarks
    * ### Applicable engines
@@ -8603,7 +8605,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whether the historical events feature is enabled for ApsaraDB RDS.
+   * Queries whether the event history feature is enabled for ApsaraDB RDS.
    * 
    * @remarks
    * ### Applicable engines
@@ -8621,7 +8623,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the O&M configuration information of a user, which currently includes the cycle window information for scheduled events.
+   * Retrieves the O&M configuration information of the user, including the periodic window information for planned events.
    * 
    * @param request - DescribeActiveOperationMaintainConfRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8668,7 +8670,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the O&M configuration information of a user, which currently includes the cycle window information for scheduled events.
+   * Retrieves the O&M configuration information of the user, including the periodic window information for planned events.
    * 
    * @param request - DescribeActiveOperationMaintainConfRequest
    * @returns DescribeActiveOperationMaintainConfResponse
@@ -8687,8 +8689,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
    * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
    * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
@@ -8791,8 +8793,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
    * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
    * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
@@ -8807,13 +8809,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whitelist templates in batches and supports fuzzy match.
+   * Queries whitelist templates in batches and supports fuzzy search.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * 
    * @param request - DescribeAllWhitelistTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8872,13 +8874,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries whitelist templates in batches and supports fuzzy match.
+   * Queries whitelist templates in batches and supports fuzzy search.
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * 
    * @param request - DescribeAllWhitelistTemplateRequest
    * @returns DescribeAllWhitelistTemplateResponse
@@ -8892,8 +8894,8 @@ export default class Client extends OpenApi {
    * Queries the number of analytical instances associated with an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported engine
-   * RDS MySQL
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
    * ### Related documentation
    * <props="china">[Create and view MySQL analytical instances](https://help.aliyun.com/document_detail/155180.html)
    * 
@@ -8945,8 +8947,8 @@ export default class Client extends OpenApi {
    * Queries the number of analytical instances associated with an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported engine
-   * RDS MySQL
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
    * ### Related documentation
    * <props="china">[Create and view MySQL analytical instances](https://help.aliyun.com/document_detail/155180.html)
    * 
@@ -8962,7 +8964,7 @@ export default class Client extends OpenApi {
    * Queries the available specifications and storage space of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9040,7 +9042,7 @@ export default class Client extends OpenApi {
    * Queries the available specifications and storage space of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9055,18 +9057,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the destination regions to which cross-region backups can be performed for a specified region.
+   * Queries the destination regions that support cross-region backup for the specified region.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
-   * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
-   * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * - [Cross-region backup for RDS MySQL](https://help.aliyun.com/document_detail/120824.html)
+   * - [Cross-region backup for RDS PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
+   * - [Cross-region backup for RDS SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * 
    * @param request - DescribeAvailableCrossRegionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9109,18 +9111,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the destination regions to which cross-region backups can be performed for a specified region.
+   * Queries the destination regions that support cross-region backup for the specified region.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
-   * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
-   * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * - [Cross-region backup for RDS MySQL](https://help.aliyun.com/document_detail/120824.html)
+   * - [Cross-region backup for RDS PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
+   * - [Cross-region backup for RDS SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * 
    * @param request - DescribeAvailableCrossRegionRequest
    * @returns DescribeAvailableCrossRegionResponse
@@ -9134,10 +9136,10 @@ export default class Client extends OpenApi {
    * Retrieves all enhanced monitoring metrics supported by an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
    * [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - DescribeAvailableMetricsRequest
@@ -9180,10 +9182,10 @@ export default class Client extends OpenApi {
    * Retrieves all enhanced monitoring metrics supported by an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
    * [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - DescribeAvailableMetricsRequest
@@ -9195,14 +9197,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the time range to which data can be restored from a specified cross-region backup file.
+   * Queries the restorable time range for a cross-region backup file.
    * 
    * @remarks
-   * > To view the time range to which data can be restored from a regular backup file, see DescribeBackups.
-   * ### Supported engines
+   * > To view the restorable time range of a regular backup file, see DescribeBackups.
+   * ### Supported database engines
    * ApsaraDB RDS for MySQL (instances with Premium Local SSDs)
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
    * [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * 
    * @param request - DescribeAvailableRecoveryTimeRequest
@@ -9258,14 +9260,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the time range to which data can be restored from a specified cross-region backup file.
+   * Queries the restorable time range for a cross-region backup file.
    * 
    * @remarks
-   * > To view the time range to which data can be restored from a regular backup file, see DescribeBackups.
-   * ### Supported engines
+   * > To view the restorable time range of a regular backup file, see DescribeBackups.
+   * ### Supported database engines
    * ApsaraDB RDS for MySQL (instances with Premium Local SSDs)
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
    * [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * 
    * @param request - DescribeAvailableRecoveryTimeRequest
@@ -9283,7 +9285,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   *   > This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
+   *   > This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * 
@@ -9354,7 +9356,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   *   > This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
+   *   > This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * 
@@ -9512,11 +9514,11 @@ export default class Client extends OpenApi {
    * Queries the backup tasks of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Supported database engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeBackupTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9586,11 +9588,11 @@ export default class Client extends OpenApi {
    * Queries the backup tasks of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Supported database engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeBackupTasksRequest
    * @returns DescribeBackupTasksResponse
@@ -9604,7 +9606,7 @@ export default class Client extends OpenApi {
    * Queries the backup sets of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9678,7 +9680,7 @@ export default class Client extends OpenApi {
    * Queries the backup sets of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9696,15 +9698,15 @@ export default class Client extends OpenApi {
    * Queries the binary logs of an ApsaraDB RDS for MySQL or ApsaraDB RDS for MariaDB instance, or the WAL logs of an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS MariaDB
+   * ### Supported DPI engine
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for MariaDB
    * ### Precautions
    * - If **DownloadLink** is NULL, ApsaraDB RDS does not provide a download URL.
-   * - If **DownloadLink** is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by **LinkExpiredTime**. Download the file before the expiration time.
-   * - To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see [Grant a read-only RAM user the permissions to download backup files](https://help.aliyun.com/document_detail/100043.html).
-   * - The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
+   * - If **DownloadLink** is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of **LinkExpiredTime**. Download the file before it expires.
+   * - When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see [Grant the permissions to download backup files to a read-only RAM user](https://help.aliyun.com/document_detail/100043.html).
+   * - The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.
    * 
    * @param request - DescribeBinlogFilesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9770,15 +9772,15 @@ export default class Client extends OpenApi {
    * Queries the binary logs of an ApsaraDB RDS for MySQL or ApsaraDB RDS for MariaDB instance, or the WAL logs of an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS MariaDB
+   * ### Supported DPI engine
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for MariaDB
    * ### Precautions
    * - If **DownloadLink** is NULL, ApsaraDB RDS does not provide a download URL.
-   * - If **DownloadLink** is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by **LinkExpiredTime**. Download the file before the expiration time.
-   * - To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see [Grant a read-only RAM user the permissions to download backup files](https://help.aliyun.com/document_detail/100043.html).
-   * - The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
+   * - If **DownloadLink** is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of **LinkExpiredTime**. Download the file before it expires.
+   * - When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see [Grant the permissions to download backup files to a read-only RAM user](https://help.aliyun.com/document_detail/100043.html).
+   * - The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.
    * 
    * @param request - DescribeBinlogFilesRequest
    * @returns DescribeBinlogFilesResponse
@@ -9792,7 +9794,7 @@ export default class Client extends OpenApi {
    * Queries the character sets supported by an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9854,7 +9856,7 @@ export default class Client extends OpenApi {
    * Queries the character sets supported by an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -9872,11 +9874,11 @@ export default class Client extends OpenApi {
    * Queries the details of an instance type by using the instance type code.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Applicable engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeClassDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9946,11 +9948,11 @@ export default class Client extends OpenApi {
    * Queries the details of an instance type by using the instance type code.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Applicable engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeClassDetailsRequest
    * @returns DescribeClassDetailsResponse
@@ -9961,11 +9963,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the pre-check report for one-click cloud migration.
+   * Queries the details of a cloud migration precheck report.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for PostgreSQL
+   * ### Supported engines
+   * - RDS PostgreSQL
    * 
    * @param request - DescribeCloudMigrationPrecheckResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10024,11 +10026,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the pre-check report for one-click cloud migration.
+   * Queries the details of a cloud migration precheck report.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for PostgreSQL
+   * ### Supported engines
+   * - RDS PostgreSQL
    * 
    * @param request - DescribeCloudMigrationPrecheckResultRequest
    * @returns DescribeCloudMigrationPrecheckResultResponse
@@ -10120,7 +10122,7 @@ export default class Client extends OpenApi {
    * Queries the character set collations and time zones supported by ApsaraDB RDS for SQL Server.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeCollationTimeZonesRequest
@@ -10163,7 +10165,7 @@ export default class Client extends OpenApi {
    * Queries the character set collations and time zones supported by ApsaraDB RDS for SQL Server.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeCollationTimeZonesRequest
@@ -10261,7 +10263,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
    * - [Cross-region backups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -10339,7 +10341,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
    * - [Cross-region backups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -10361,7 +10363,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -10427,7 +10429,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -10445,11 +10447,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
+   * - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **premium local SSDs**. Cloud disks are not supported.)
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
@@ -10536,11 +10538,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
+   * - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **premium local SSDs**. Cloud disks are not supported.)
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
@@ -10558,16 +10560,16 @@ export default class Client extends OpenApi {
    * Queries the list of cross-region log backup files.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL (the [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
-   * > To query cross-region data backup files, refer to DescribeCrossRegionBackups.
+   * > To query cross-region data backup files, see DescribeCrossRegionBackups.
    * 
    * @param request - DescribeCrossRegionLogBackupFilesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10637,16 +10639,16 @@ export default class Client extends OpenApi {
    * Queries the list of cross-region log backup files.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL (the [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
-   * > To query cross-region data backup files, refer to DescribeCrossRegionBackups.
+   * > To query cross-region data backup files, see DescribeCrossRegionBackups.
    * 
    * @param request - DescribeCrossRegionLogBackupFilesRequest
    * @returns DescribeCrossRegionLogBackupFilesResponse
@@ -10784,11 +10786,11 @@ export default class Client extends OpenApi {
    * Queries the details of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10830,11 +10832,11 @@ export default class Client extends OpenApi {
    * Queries the details of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @returns DescribeDBInstanceAttributeResponse
@@ -10941,8 +10943,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.
-   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.
+   * - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
+   * - If you receive the `ColumnEncryptionErrorCode.NOT_PURCHASED` error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
    * 
    * @param request - DescribeDBInstanceCLSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10993,8 +10995,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.
-   * - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.
+   * - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
+   * - If you receive the `ColumnEncryptionErrorCode.NOT_PURCHASED` error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
    * 
    * @param request - DescribeDBInstanceCLSRequest
    * @returns DescribeDBInstanceCLSResponse
@@ -11005,7 +11007,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the connectivity diagnostics information for an instance.
+   * Retrieves the link diagnostic information for an instance.
    * 
    * @param request - DescribeDBInstanceConnectivityRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11032,7 +11034,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the connectivity diagnostics information for an instance.
+   * Retrieves the link diagnostic information for an instance.
    * 
    * @param request - DescribeDBInstanceConnectivityRequest
    * @returns DescribeDBInstanceConnectivityResponse
@@ -11046,7 +11048,7 @@ export default class Client extends OpenApi {
    * Queries the details of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeDBInstanceDetailRequest
@@ -11105,7 +11107,7 @@ export default class Client extends OpenApi {
    * Queries the details of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeDBInstanceDetailRequest
@@ -11203,14 +11205,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.
+   * Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * <props="china">
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * <props="intl">RDS MySQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * <props="intl">ApsaraDB RDS for MySQL
    * 
    * @param request - DescribeDBInstanceEndpointsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11253,14 +11255,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.
+   * Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * <props="china">
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * <props="intl">RDS MySQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * <props="intl">ApsaraDB RDS for MySQL
    * 
    * @param request - DescribeDBInstanceEndpointsRequest
    * @returns DescribeDBInstanceEndpointsResponse
@@ -11275,11 +11277,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * - [Query the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
    * - [Query the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
    * - [Query the data replication mode of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/415433.html)
@@ -11333,11 +11335,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * - [Query the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
    * - [Query the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
    * - [Query the data replication mode of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/415433.html)
@@ -11419,19 +11421,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.
+   * Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * - Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition
-   * - Instance type: general-purpose or dedicated (shared instance types are not supported)
-   * - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.
+   * - Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.
+   * - Instance type: General-purpose or dedicated (shared instances are not supported).
+   * - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
    * - [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
-   * - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server](https://help.aliyun.com/document_detail/124188.html)
+   * - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/124188.html)
    * 
    * @param request - DescribeDBInstanceIpHostnameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11486,19 +11488,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.
+   * Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * - Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition
-   * - Instance type: general-purpose or dedicated (shared instance types are not supported)
-   * - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.
+   * - Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.
+   * - Instance type: General-purpose or dedicated (shared instances are not supported).
+   * - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
    * - [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
-   * - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server](https://help.aliyun.com/document_detail/124188.html)
+   * - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/124188.html)
    * 
    * @param request - DescribeDBInstanceIpHostnameRequest
    * @returns DescribeDBInstanceIpHostnameResponse
@@ -11515,8 +11517,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
-   * [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - DescribeDBInstanceMetricsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11561,8 +11563,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
-   * [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - DescribeDBInstanceMetricsRequest
    * @returns DescribeDBInstanceMetricsResponse
@@ -11573,13 +11575,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring frequency of an instance.
+   * Queries the monitoring frequency.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeDBInstanceMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11630,13 +11632,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the monitoring frequency of an instance.
+   * Queries the monitoring frequency.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeDBInstanceMonitorRequest
    * @returns DescribeDBInstanceMonitorResponse
@@ -11738,7 +11740,7 @@ export default class Client extends OpenApi {
    * Queries all endpoint information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -11804,7 +11806,7 @@ export default class Client extends OpenApi {
    * Queries all endpoint information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -11898,7 +11900,7 @@ export default class Client extends OpenApi {
    * Queries the promotional activities applied to an instance. This operation is deprecated and no longer maintained, but remains callable.
    * 
    * @remarks
-   * This operation is deprecated: **you can still call this operation, but Alibaba Cloud no longer maintains it**.
+   * This operation is deprecated: **the operation can still be called normally, but Alibaba Cloud no longer maintains it**.
    * 
    * @deprecated OpenAPI DescribeDBInstancePromoteActivity is deprecated
    * 
@@ -11954,7 +11956,7 @@ export default class Client extends OpenApi {
    * Queries the promotional activities applied to an instance. This operation is deprecated and no longer maintained, but remains callable.
    * 
    * @remarks
-   * This operation is deprecated: **you can still call this operation, but Alibaba Cloud no longer maintains it**.
+   * This operation is deprecated: **the operation can still be called normally, but Alibaba Cloud no longer maintains it**.
    * 
    * @deprecated OpenAPI DescribeDBInstancePromoteActivity is deprecated
    * 
@@ -12038,14 +12040,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status and configuration of a native replication instance.
+   * Queries the instance status and configuration of a native replication instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * ApsaraDB RDS for MySQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * [Native replication instances in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
    * 
    * @param request - DescribeDBInstanceReplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12084,14 +12086,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status and configuration of a native replication instance.
+   * Queries the instance status and configuration of a native replication instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * ApsaraDB RDS for MySQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * [Native replication instances in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
    * 
    * @param request - DescribeDBInstanceReplicationRequest
    * @returns DescribeDBInstanceReplicationResponse
@@ -12105,14 +12107,14 @@ export default class Client extends OpenApi {
    * Queries the SSL configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
    * 
    * @param request - DescribeDBInstanceSSLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12162,14 +12164,14 @@ export default class Client extends OpenApi {
    * Queries the SSL configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
-   * - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+   * - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
    * 
    * @param request - DescribeDBInstanceSSLRequest
    * @returns DescribeDBInstanceSSLResponse
@@ -12183,7 +12185,7 @@ export default class Client extends OpenApi {
    * Queries the security group rules of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
    * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
@@ -12236,7 +12238,7 @@ export default class Client extends OpenApi {
    * Queries the security group rules of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
    * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
@@ -12253,7 +12255,7 @@ export default class Client extends OpenApi {
    * Queries the primary/secondary switchover logs of an instance.
    * 
    * @remarks
-   * This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.
+   * This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.
    * 
    * @param request - DescribeDBInstanceSwitchLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12323,7 +12325,7 @@ export default class Client extends OpenApi {
    * Queries the primary/secondary switchover logs of an instance.
    * 
    * @remarks
-   * This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.
+   * This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.
    * 
    * @param request - DescribeDBInstanceSwitchLogRequest
    * @returns DescribeDBInstanceSwitchLogResponse
@@ -12408,10 +12410,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeDBInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12578,10 +12580,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeDBInstancesRequest
    * @returns DescribeDBInstancesResponse
@@ -12871,10 +12873,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries cloned database instances. **[Deprecated]** This operation can still be called, but it is no longer maintained.
+   * Queries cloned database instances. **[Deprecated]** This operation is no longer maintained. It remains callable but will not receive further updates.
    * 
    * @remarks
-   * This operation is no longer maintained: **the operation can still be called, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the details of new instances.
+   * This operation is deprecated: **the operation remains callable, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance details.
    * 
    * @deprecated OpenAPI DescribeDBInstancesForClone is deprecated, please use Rds::2014-08-15::DescribeDBInstances instead.
    * 
@@ -13007,10 +13009,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries cloned database instances. **[Deprecated]** This operation can still be called, but it is no longer maintained.
+   * Queries cloned database instances. **[Deprecated]** This operation is no longer maintained. It remains callable but will not receive further updates.
    * 
    * @remarks
-   * This operation is no longer maintained: **the operation can still be called, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the details of new instances.
+   * This operation is deprecated: **the operation remains callable, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance details.
    * 
    * @deprecated OpenAPI DescribeDBInstancesForClone is deprecated, please use Rds::2014-08-15::DescribeDBInstances instead.
    * 
@@ -13024,7 +13026,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of available minor engine versions for MySQL or PostgreSQL.
+   * Queries the list of available minor versions for MySQL or PostgreSQL.
    * 
    * @remarks
    * ### Applicable engines
@@ -13094,7 +13096,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of available minor engine versions for MySQL or PostgreSQL.
+   * Queries the list of available minor versions for MySQL or PostgreSQL.
    * 
    * @remarks
    * ### Applicable engines
@@ -13116,8 +13118,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - DescribeDBProxyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13180,8 +13182,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - DescribeDBProxyRequest
    * @returns DescribeDBProxyResponse
@@ -13282,11 +13284,11 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see [Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
-   * - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
-   * - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
+   * - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
    * 
    * @param request - DescribeDBProxyPerformanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13367,11 +13369,11 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see [Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
-   * - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
-   * - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
+   * - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
    * 
    * @param request - DescribeDBProxyPerformanceRequest
    * @returns DescribeDBProxyPerformanceResponse
@@ -13385,10 +13387,10 @@ export default class Client extends OpenApi {
    * Queries the distributed transaction whitelist information of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
    * [Configure a distributed transaction whitelist for SQL Server](https://help.aliyun.com/document_detail/124321.html)
    * 
    * @param request - DescribeDTCSecurityIpHostsForSQLServerRequest
@@ -13451,10 +13453,10 @@ export default class Client extends OpenApi {
    * Queries the distributed transaction whitelist information of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
    * [Configure a distributed transaction whitelist for SQL Server](https://help.aliyun.com/document_detail/124321.html)
    * 
    * @param request - DescribeDTCSecurityIpHostsForSQLServerRequest
@@ -13469,7 +13471,7 @@ export default class Client extends OpenApi {
    * Queries the database information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -13539,7 +13541,7 @@ export default class Client extends OpenApi {
    * Queries the database information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -13554,10 +13556,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of ApsaraDB RDS dedicated clusters.
+   * Queries the information about ApsaraDB dedicated clusters.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - DescribeDedicatedHostGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13608,10 +13610,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of ApsaraDB RDS dedicated clusters.
+   * Queries the information about ApsaraDB dedicated clusters.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - DescribeDedicatedHostGroupsRequest
    * @returns DescribeDedicatedHostGroupsResponse
@@ -13622,10 +13624,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the host information in a dedicated cluster.
+   * Queries the information about hosts in a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - DescribeDedicatedHostsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13696,10 +13698,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the host information in a dedicated cluster.
+   * Queries the information about hosts in a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - DescribeDedicatedHostsRequest
    * @returns DescribeDedicatedHostsResponse
@@ -13710,14 +13712,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the backup sets of a released ApsaraDB RDS for MySQL instance.
+   * Queries the backup sets of released ApsaraDB RDS for MySQL instances.
    * 
    * @remarks
-   * ### Supported database engine
+   * ### Supported DPI engines
    * ApsaraDB RDS for MySQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
-   * [Configure the backup retention policy for a released instance](https://help.aliyun.com/document_detail/2836955.html)
+   * >Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
+   * [Settings for the backup data retention policy for released instances](https://help.aliyun.com/document_detail/2836955.html)
    * 
    * @param request - DescribeDetachedBackupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13788,14 +13790,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the backup sets of a released ApsaraDB RDS for MySQL instance.
+   * Queries the backup sets of released ApsaraDB RDS for MySQL instances.
    * 
    * @remarks
-   * ### Supported database engine
+   * ### Supported DPI engines
    * ApsaraDB RDS for MySQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
-   * [Configure the backup retention policy for a released instance](https://help.aliyun.com/document_detail/2836955.html)
+   * >Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
+   * [Settings for the backup data retention policy for released instances](https://help.aliyun.com/document_detail/2836955.html)
    * 
    * @param request - DescribeDetachedBackupsRequest
    * @returns DescribeDetachedBackupsResponse
@@ -13894,7 +13896,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of historical event records for ApsaraDB RDS.
+   * Queries the list of historical event records for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -13903,7 +13905,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.
    * - [Historical events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/468953.html)
    * - [Historical events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2569306.html)
    * - [Historical events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2571444.html)
@@ -13966,7 +13968,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of historical event records for ApsaraDB RDS.
+   * Queries the list of historical event records for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -13975,7 +13977,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.
    * - [Historical events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/468953.html)
    * - [Historical events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2569306.html)
    * - [Historical events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2571444.html)
@@ -13990,10 +13992,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.
+   * Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * 
    * @param request - DescribeGadInstancesRequest
@@ -14033,10 +14035,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.
+   * Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * 
    * @param request - DescribeGadInstancesRequest
@@ -14057,7 +14059,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * [What is the availability detection method?](https://help.aliyun.com/document_detail/207467.html)
+   * [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html)
    * 
    * @param request - DescribeHADiagnoseConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14113,7 +14115,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * [What is the availability detection method?](https://help.aliyun.com/document_detail/207467.html)
+   * [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html)
    * 
    * @param request - DescribeHADiagnoseConfigRequest
    * @returns DescribeHADiagnoseConfigResponse
@@ -14196,7 +14198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the events in the Event Center.
+   * Queries the list of events in the Event Center.
    * 
    * @param request - DescribeHistoryEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14287,7 +14289,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the events in the Event Center.
+   * Queries the list of events in the Event Center.
    * 
    * @param request - DescribeHistoryEventsRequest
    * @returns DescribeHistoryEventsResponse
@@ -14298,7 +14300,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Counts historical events in the event center.
+   * Aggregates historical events in the Event Center.
    * 
    * @param request - DescribeHistoryEventsStatRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14345,7 +14347,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Counts historical events in the event center.
+   * Aggregates historical events in the Event Center.
    * 
    * @param request - DescribeHistoryEventsStatRequest
    * @returns DescribeHistoryEventsStatResponse
@@ -14356,7 +14358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries historical task records created within the last 30 days.
+   * Retrieves historical task records created within the last 30 days.
    * 
    * @remarks
    * ### Supported engines
@@ -14364,7 +14366,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [ApsaraDB RDS for MySQL task list](https://help.aliyun.com/document_detail/474275.html)
    * - [ApsaraDB RDS for PostgreSQL task list](https://help.aliyun.com/document_detail/474537.html)
    * - [ApsaraDB RDS for SQL Server task list](https://help.aliyun.com/document_detail/614826.html)
@@ -14462,7 +14464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries historical task records created within the last 30 days.
+   * Retrieves historical task records created within the last 30 days.
    * 
    * @remarks
    * ### Supported engines
@@ -14470,7 +14472,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [ApsaraDB RDS for MySQL task list](https://help.aliyun.com/document_detail/474275.html)
    * - [ApsaraDB RDS for PostgreSQL task list](https://help.aliyun.com/document_detail/474537.html)
    * - [ApsaraDB RDS for SQL Server task list](https://help.aliyun.com/document_detail/614826.html)
@@ -14732,10 +14734,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.
+   * Queries the details of a data import task for an ApsaraDB RDS native replication instance.
    * 
    * @remarks
-   * Queries the details of an import task.
+   * Queries the details of a data import task.
    * 
    * @param request - DescribeImportTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14778,10 +14780,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.
+   * Queries the details of a data import task for an ApsaraDB RDS native replication instance.
    * 
    * @remarks
-   * Queries the details of an import task.
+   * Queries the details of a data import task.
    * 
    * @param request - DescribeImportTaskRequest
    * @returns DescribeImportTaskResponse
@@ -14792,7 +14794,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the precheck details of an import task, including specific precheck items and check results.
+   * Queries the precheck details of an import task and returns the specific precheck items and results.
    * 
    * @remarks
    * Queries the precheck details of an import task.
@@ -14834,7 +14836,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the precheck details of an import task, including specific precheck items and check results.
+   * Queries the precheck details of an import task and returns the specific precheck items and results.
    * 
    * @remarks
    * Queries the precheck details of an import task.
@@ -14940,7 +14942,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the cross-region backup settings of an instance.
+   * Queries the cross-region backup settings.
    * 
    * @remarks
    * ### Supported engines
@@ -14948,7 +14950,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -14998,7 +15000,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the cross-region backup settings of an instance.
+   * Queries the cross-region backup settings.
    * 
    * @remarks
    * ### Supported engines
@@ -15006,7 +15008,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -15020,7 +15022,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.
+   * Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.
    * 
    * @remarks
    * ### Supported engines
@@ -15074,7 +15076,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.
+   * Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.
    * 
    * @remarks
    * ### Supported engines
@@ -15095,7 +15097,7 @@ export default class Client extends OpenApi {
    * Queries the whitelist templates associated with an instance based on the instance name.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -15148,7 +15150,7 @@ export default class Client extends OpenApi {
    * Queries the whitelist templates associated with an instance based on the instance name.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -15259,7 +15261,7 @@ export default class Client extends OpenApi {
    * Queries the restorable time range for backups of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for MariaDB
@@ -15316,7 +15318,7 @@ export default class Client extends OpenApi {
    * Queries the restorable time range for backups of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for MariaDB
@@ -15333,7 +15335,7 @@ export default class Client extends OpenApi {
    * Queries the log backup files of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * > To view log files of other engines, call DescribeBinlogFiles.
    * 
@@ -15401,7 +15403,7 @@ export default class Client extends OpenApi {
    * Queries the log backup files of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * > To view log files of other engines, call DescribeBinlogFiles.
    * 
@@ -15491,9 +15493,9 @@ export default class Client extends OpenApi {
    * Queries a list of encryption or masking rules for a specified instance.
    * 
    * @remarks
-   * ## Request notes
-   * - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
-   * - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
+   * ## Request description
+   * - Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.
+   * - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.
    * 
    * @param request - DescribeMaskingRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15551,9 +15553,9 @@ export default class Client extends OpenApi {
    * Queries a list of encryption or masking rules for a specified instance.
    * 
    * @remarks
-   * ## Request notes
-   * - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
-   * - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
+   * ## Request description
+   * - Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.
+   * - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.
    * 
    * @param request - DescribeMaskingRulesRequest
    * @returns DescribeMaskingRulesResponse
@@ -15567,7 +15569,7 @@ export default class Client extends OpenApi {
    * Queries the information about databases and tables that can be restored from a specified backup set.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * ApsaraDB RDS for MySQL
    * > Only MySQL 8.0, 5.7, and 5.6 High-availability Edition instances with local SSDs are supported.
    * ### Feature description
@@ -15653,7 +15655,7 @@ export default class Client extends OpenApi {
    * Queries the information about databases and tables that can be restored from a specified backup set.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * ApsaraDB RDS for MySQL
    * > Only MySQL 8.0, 5.7, and 5.6 High-availability Edition instances with local SSDs are supported.
    * ### Feature description
@@ -15668,7 +15670,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.
+   * Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
    * ### Supported engines
@@ -15723,7 +15725,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.
+   * Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
    * ### Supported engines
@@ -15741,12 +15743,12 @@ export default class Client extends OpenApi {
    * Queries the backup data migration tasks of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for SQL Server
    * ### Description
    * This operation queries the backup data migration tasks of an instance within the last week.
    * ### Precautions
-   * * The source backup file for a backup data migration task must be a full backup file.
+   * * The source backup file for migrating backup data to the cloud must be a full backup file.
    * * ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.
    * 
    * @param request - DescribeMigrateTasksRequest
@@ -15813,12 +15815,12 @@ export default class Client extends OpenApi {
    * Queries the backup data migration tasks of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for SQL Server
    * ### Description
    * This operation queries the backup data migration tasks of an instance within the last week.
    * ### Precautions
-   * * The source backup file for a backup data migration task must be a full backup file.
+   * * The source backup file for migrating backup data to the cloud must be a full backup file.
    * * ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.
    * 
    * @param request - DescribeMigrateTasksRequest
@@ -15830,7 +15832,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询PostgreSQL实例Hba配置变更日志
+   * Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * RDS PostgreSQL.
    * 
    * @param request - DescribeModifyPGHbaConfigLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15893,7 +15899,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询PostgreSQL实例Hba配置变更日志
+   * Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * RDS PostgreSQL.
    * 
    * @param request - DescribeModifyPGHbaConfigLogRequest
    * @returns DescribeModifyPGHbaConfigLogResponse
@@ -15999,11 +16009,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.
-   * - [Grant permissions to a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
-   * - [Grant permissions to a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
+   * ### Related feature documentation
+   * >Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Authorize a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+   * - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - DescribeOperatorPermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16057,11 +16067,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.
-   * - [Grant permissions to a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
-   * - [Grant permissions to a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
+   * ### Related feature documentation
+   * >Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+   * - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Authorize a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+   * - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - DescribeOperatorPermissionRequest
    * @returns DescribeOperatorPermissionResponse
@@ -16075,10 +16085,10 @@ export default class Client extends OpenApi {
    * Queries the file details of a backup data migration task for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for SQL Server
    * ### Precautions
-   * This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.
+   * This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.
    * 
    * @param request - DescribeOssDownloadsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16132,10 +16142,10 @@ export default class Client extends OpenApi {
    * Queries the file details of a backup data migration task for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for SQL Server
    * ### Precautions
-   * This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.
+   * This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.
    * 
    * @param request - DescribeOssDownloadsRequest
    * @returns DescribeOssDownloadsResponse
@@ -16146,7 +16156,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询PostgreSQL实例HBA配置
+   * Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * ApsaraDB RDS for PostgreSQL.
    * 
    * @param request - DescribePGHbaConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16201,7 +16215,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询PostgreSQL实例HBA配置
+   * Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * ApsaraDB RDS for PostgreSQL.
    * 
    * @param request - DescribePGHbaConfigRequest
    * @returns DescribePGHbaConfigResponse
@@ -16212,16 +16230,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a specified ApsaraDB RDS parameter template.
+   * Queries the details of a specified ApsaraDB RDS parameter template.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * - [Use parameter templates for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DescribeParameterGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16268,16 +16286,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about a specified ApsaraDB RDS parameter template.
+   * Queries the details of a specified ApsaraDB RDS parameter template.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * - [Use parameter templates for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DescribeParameterGroupRequest
    * @returns DescribeParameterGroupResponse
@@ -16288,16 +16306,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of parameter templates in a specified region.
+   * Queries the parameter templates in a specified region.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DescribeParameterGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16348,16 +16366,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of parameter templates in a specified region.
+   * Queries the parameter templates in a specified region.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
-   * - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+   * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
+   * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
    * @param request - DescribeParameterGroupsRequest
    * @returns DescribeParameterGroupsResponse
@@ -16371,11 +16389,11 @@ export default class Client extends OpenApi {
    * Queries database parameter templates.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeParameterTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16445,11 +16463,11 @@ export default class Client extends OpenApi {
    * Queries database parameter templates.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeParameterTemplatesRequest
    * @returns DescribeParameterTemplatesResponse
@@ -16463,13 +16481,13 @@ export default class Client extends OpenApi {
    * Queries the details of a scheduled task for modifying instance parameters.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+   * - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
    * 
    * @param request - DescribeParameterTimedScheduleTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16499,13 +16517,13 @@ export default class Client extends OpenApi {
    * Queries the details of a scheduled task for modifying instance parameters.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+   * - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
    * 
    * @param request - DescribeParameterTimedScheduleTaskRequest
    * @returns DescribeParameterTimedScheduleTaskResponse
@@ -16519,7 +16537,7 @@ export default class Client extends OpenApi {
    * Queries the current parameter settings of an instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -16577,7 +16595,7 @@ export default class Client extends OpenApi {
    * Queries the current parameter settings of an instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -16592,14 +16610,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about all extensions in the specified database of an instance.
+   * Queries the information about all extensions in the specified database of an instance.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * <props="china">You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.
    * ### Supported engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
    * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - DescribePostgresExtensionsRequest
@@ -16659,14 +16677,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about all extensions in the specified database of an instance.
+   * Queries the information about all extensions in the specified database of an instance.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * <props="china">You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.
    * ### Supported engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
    * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - DescribePostgresExtensionsRequest
@@ -17059,7 +17077,7 @@ export default class Client extends OpenApi {
    * Queries the KubeConfig of an RDS Custom ACK cluster.
    * 
    * @remarks
-   * KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.
+   * The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by credential exposure.
    * 
    * @param request - DescribeRCClusterConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17101,7 +17119,7 @@ export default class Client extends OpenApi {
    * Queries the KubeConfig of an RDS Custom ACK cluster.
    * 
    * @remarks
-   * KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.
+   * The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by credential exposure.
    * 
    * @param request - DescribeRCClusterConfigRequest
    * @returns DescribeRCClusterConfigResponse
@@ -17362,7 +17380,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom images available for creating RDS Custom instances.
+   * Queries the custom images available for creating RDS Custom instances.
    * 
    * @param request - DescribeRCImageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17389,7 +17407,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of custom images available for creating RDS Custom instances.
+   * Queries the custom images available for creating RDS Custom instances.
    * 
    * @param request - DescribeRCImageListRequest
    * @returns DescribeRCImageListResponse
@@ -17458,15 +17476,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.
+   * Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.
    * 
    * @remarks
-   * ### Supported engine
-   * ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * [RDS Custom overview](https://help.aliyun.com/document_detail/2864363.html)
+   * ### Applicable engine
+   * RDS SQL Server
+   * ### Related documentation
+   * [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
    * <props="china">
-   * > A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
+   * > A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
    * 
    * @param request - DescribeRCInstanceDdosCountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17505,15 +17523,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.
+   * Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.
    * 
    * @remarks
-   * ### Supported engine
-   * ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * [RDS Custom overview](https://help.aliyun.com/document_detail/2864363.html)
+   * ### Applicable engine
+   * RDS SQL Server
+   * ### Related documentation
+   * [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
    * <props="china">
-   * > A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
+   * > A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
    * 
    * @param request - DescribeRCInstanceDdosCountRequest
    * @returns DescribeRCInstanceDdosCountResponse
@@ -17626,14 +17644,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
+   * Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
    * 
    * @remarks
-   * ### Supported engine
-   * ApsaraDB RDS for SQL Server
+   * ### Applicable engine
+   * RDS SQL Server
    * ### Related feature documentation
    * [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
-   * > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.
+   * > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.
    * 
    * @param request - DescribeRCInstanceIpAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17700,14 +17718,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
+   * Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
    * 
    * @remarks
-   * ### Supported engine
-   * ApsaraDB RDS for SQL Server
+   * ### Applicable engine
+   * RDS SQL Server
    * ### Related feature documentation
    * [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
-   * > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.
+   * > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.
    * 
    * @param request - DescribeRCInstanceIpAddressRequest
    * @returns DescribeRCInstanceIpAddressResponse
@@ -17876,7 +17894,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.
+   * Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.
    * 
    * @param request - DescribeRCInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17963,7 +17981,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.
+   * Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.
    * 
    * @param request - DescribeRCInstancesRequest
    * @returns DescribeRCInstancesResponse
@@ -18476,10 +18494,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.
+   * Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.
    * 
    * @remarks
-   * This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.
+   * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
    * 
    * @deprecated OpenAPI DescribeRdsResourceSettings is deprecated
    * 
@@ -18524,10 +18542,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.
+   * Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.
    * 
    * @remarks
-   * This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.
+   * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
    * 
    * @deprecated OpenAPI DescribeRdsResourceSettings is deprecated
    * 
@@ -18621,10 +18639,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of available regions.
+   * Queries the list of regions.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -18675,10 +18693,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of available regions.
+   * Queries the list of regions.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -18756,7 +18774,7 @@ export default class Client extends OpenApi {
    * Queries the renewal fee for a subscription ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -18850,7 +18868,7 @@ export default class Client extends OpenApi {
    * Queries the renewal fee for a subscription ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -18865,11 +18883,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.
+   * Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS PostgreSQL
+   * ### Applicable engines
+   * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - DescribeReplicationLinkLogsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18920,11 +18938,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.
+   * Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
-   * - RDS PostgreSQL
+   * ### Applicable engines
+   * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - DescribeReplicationLinkLogsRequest
    * @returns DescribeReplicationLinkLogsResponse
@@ -19004,7 +19022,7 @@ export default class Client extends OpenApi {
    * Queries the storage usage information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -19062,7 +19080,7 @@ export default class Client extends OpenApi {
    * Queries the storage usage information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -19077,10 +19095,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.
+   * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
    * 
    * @remarks
-   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+   * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
    * 
    * @param request - DescribeSQLCollectorPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19135,10 +19153,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.
+   * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
    * 
    * @remarks
-   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+   * This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
    * 
    * @param request - DescribeSQLCollectorPolicyRequest
    * @returns DescribeSQLCollectorPolicyResponse
@@ -19149,10 +19167,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.
+   * *[Deprecated]** Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.
    * 
    * @remarks
-   * This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
    * 
    * @param request - DescribeSQLCollectorRetentionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19207,10 +19225,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.
+   * *[Deprecated]** Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.
    * 
    * @remarks
-   * This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
    * 
    * @param request - DescribeSQLCollectorRetentionRequest
    * @returns DescribeSQLCollectorRetentionResponse
@@ -19224,16 +19242,16 @@ export default class Client extends OpenApi {
    * Queries the list of exported files for SQL Explorer (SQL Audit). This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the DescribeSQLLogRecords operation with the Form request parameter set to File.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    *   > Only SQL Server 2008 R2 is supported.
    * ### Precautions
-   * - This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.
+   * - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
    * - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form** request parameter set to **File**.
    * - Files exported by using this operation are retained for only 2 days.
-   *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+   *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
    * 
    * @param request - DescribeSQLLogFilesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19295,16 +19313,16 @@ export default class Client extends OpenApi {
    * Queries the list of exported files for SQL Explorer (SQL Audit). This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the DescribeSQLLogRecords operation with the Form request parameter set to File.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    *   > Only SQL Server 2008 R2 is supported.
    * ### Precautions
-   * - This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.
+   * - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
    * - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form** request parameter set to **File**.
    * - Files exported by using this operation are retained for only 2 days.
-   *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+   *   > If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
    * 
    * @param request - DescribeSQLLogFilesRequest
    * @returns DescribeSQLLogFilesResponse
@@ -19315,13 +19333,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.
+   * Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
    * 
    * @remarks
-   * This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
+   * Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
    * ### Precautions
-   * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.
-   * - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.
+   * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
+   * - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
    * - When this API operation generates an audit file (the **Form** request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
    * 
    * @param request - DescribeSQLLogRecordsRequest
@@ -19409,13 +19427,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.
+   * Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
    * 
    * @remarks
-   * This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
+   * Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
    * ### Precautions
-   * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.
-   * - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.
+   * - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
+   * - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
    * - When this API operation generates an audit file (the **Form** request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
    * 
    * @param request - DescribeSQLLogRecordsRequest
@@ -19427,14 +19445,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SQL log running reports.
+   * Queries the list of SQL log operation reports.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeSQLLogReportListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19497,14 +19515,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SQL log running reports.
+   * Queries the list of SQL log operation reports.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * 
    * @param request - DescribeSQLLogReportListRequest
    * @returns DescribeSQLLogReportListResponse
@@ -19515,10 +19533,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
+   * Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
    * 
    * @remarks
-   * Supported engine:
+   * Applicable engines:
    * * SQL Server (only SQL Server 2016 and earlier versions are supported)
    * 
    * @param request - DescribeSQLServerUpgradeVersionsRequest
@@ -19570,10 +19588,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
+   * Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
    * 
    * @remarks
-   * Supported engine:
+   * Applicable engines:
    * * SQL Server (only SQL Server 2016 and earlier versions are supported)
    * 
    * @param request - DescribeSQLServerUpgradeVersionsRequest
@@ -19679,18 +19697,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the association between a specified ApsaraDB RDS instance and ECS security groups.
+   * Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
-   * - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
-   * - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Configure security groups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/201042.html)
+   * - [Configure security groups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206310.html)
+   * - [Configure security groups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - DescribeSecurityGroupConfigurationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19733,18 +19751,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the association between a specified ApsaraDB RDS instance and ECS security groups.
+   * Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
-   * - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
-   * - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Configure security groups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/201042.html)
+   * - [Configure security groups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206310.html)
+   * - [Configure security groups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - DescribeSecurityGroupConfigurationRequest
    * @returns DescribeSecurityGroupConfigurationResponse
@@ -20046,7 +20064,7 @@ export default class Client extends OpenApi {
    * Queries whether an ApsaraDB RDS for SQL Server instance supports online storage expansion.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeSupportOnlineResizeDiskRequest
@@ -20085,7 +20103,7 @@ export default class Client extends OpenApi {
    * Queries whether an ApsaraDB RDS for SQL Server instance supports online storage expansion.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - DescribeSupportOnlineResizeDiskRequest
@@ -20106,8 +20124,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Precautions
-   * * If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.
-   * * If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.
+   * * If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.
+   * * If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.
    * 
    * @param request - DescribeTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20183,8 +20201,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Precautions
-   * * If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.
-   * * If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.
+   * * If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.
+   * * If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.
    * 
    * @param request - DescribeTagsRequest
    * @returns DescribeTagsResponse
@@ -20195,12 +20213,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.
+   * Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html).
+   * > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html) to query tasks.
    * 
    * @param request - DescribeTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20271,12 +20289,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.
+   * Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported engines
    * ApsaraDB RDS for SQL Server
-   * > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html).
+   * > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html) to query tasks.
    * 
    * @param request - DescribeTasksRequest
    * @returns DescribeTasksResponse
@@ -20287,17 +20305,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
+   * Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
    * ### Applicable engines
    * ApsaraDB RDS for MySQL
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
-   * - [Check reports major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades](https://help.aliyun.com/document_detail/2794383.html)
    * - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
-   * - [Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/218391.html)
+   * - [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html)
    * 
    * @param request - DescribeUpgradeMajorVersionPrecheckTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20360,17 +20378,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
+   * Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
    * ### Applicable engines
    * ApsaraDB RDS for MySQL
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
-   * - [Check reports major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades](https://help.aliyun.com/document_detail/2794383.html)
    * - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
-   * - [Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/218391.html)
+   * - [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html)
    * 
    * @param request - DescribeUpgradeMajorVersionPrecheckTaskRequest
    * @returns DescribeUpgradeMajorVersionPrecheckTaskResponse
@@ -20521,10 +20539,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of vSwitches in a virtual private cloud (VPC).
+   * Queries the details of vSwitches in a VPC.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -20603,10 +20621,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of vSwitches in a virtual private cloud (VPC).
+   * Queries the details of vSwitches in a VPC.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
@@ -20621,7 +20639,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.
+   * Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.
    * 
    * @param request - DescribeVpcsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20696,7 +20714,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.
+   * Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.
    * 
    * @param request - DescribeVpcsRequest
    * @returns DescribeVpcsResponse
@@ -20711,9 +20729,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
    * 
    * @param request - DescribeWhitelistTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20764,9 +20782,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
    * 
    * @param request - DescribeWhitelistTemplateRequest
    * @returns DescribeWhitelistTemplateResponse
@@ -20781,9 +20799,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * 
    * @param request - DescribeWhitelistTemplateLinkedInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20836,9 +20854,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
    * 
    * @param request - DescribeWhitelistTemplateLinkedInstanceRequest
    * @returns DescribeWhitelistTemplateLinkedInstanceResponse
@@ -20914,7 +20932,7 @@ export default class Client extends OpenApi {
    * Removes a unit node from an ApsaraDB RDS global active database cluster.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * ### Precautions
    * Only unit nodes can be removed.
@@ -20963,7 +20981,7 @@ export default class Client extends OpenApi {
    * Removes a unit node from an ApsaraDB RDS global active database cluster.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * ### Precautions
    * Only unit nodes can be removed.
@@ -21155,7 +21173,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Evaluates the available disk space that can be unlocked by emergency local disk scaling.
+   * Evaluates the available disk space that can be unlocked through emergency local disk expansion.
    * 
    * @param request - EvaluateLocalExtendDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21210,7 +21228,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Evaluates the available disk space that can be unlocked by emergency local disk scaling.
+   * Evaluates the available disk space that can be unlocked through emergency local disk expansion.
    * 
    * @param request - EvaluateLocalExtendDiskRequest
    * @returns EvaluateLocalExtendDiskResponse
@@ -21224,7 +21242,7 @@ export default class Client extends OpenApi {
    * Queries the topology of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * ApsaraDB RDS for MySQL.
    * 
    * @param request - GetDBInstanceTopologyRequest
@@ -21267,7 +21285,7 @@ export default class Client extends OpenApi {
    * Queries the topology of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * ApsaraDB RDS for MySQL.
    * 
    * @param request - GetDBInstanceTopologyRequest
@@ -21345,16 +21363,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Modify account permissions for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96101.html)
-   * - [Modify account permissions for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95692.html)
-   * - [Modify account permissions for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97134.html)
-   * - [Permission details for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice>
+   * - [Modify account permissions for RDS MySQL](https://help.aliyun.com/document_detail/96101.html)
+   * - [Modify account permissions for RDS SQL Server](https://help.aliyun.com/document_detail/95692.html)
+   * - [Modify account permissions for RDS MariaDB](https://help.aliyun.com/document_detail/97134.html)
+   * - [Account permissions for RDS PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
    * 
    * @param request - GrantAccountPrivilegeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21405,16 +21423,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Modify account permissions for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96101.html)
-   * - [Modify account permissions for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95692.html)
-   * - [Modify account permissions for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97134.html)
-   * - [Permission details for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice>
+   * - [Modify account permissions for RDS MySQL](https://help.aliyun.com/document_detail/96101.html)
+   * - [Modify account permissions for RDS SQL Server](https://help.aliyun.com/document_detail/95692.html)
+   * - [Modify account permissions for RDS MariaDB](https://help.aliyun.com/document_detail/97134.html)
+   * - [Account permissions for RDS PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
    * 
    * @param request - GrantAccountPrivilegeRequest
    * @returns GrantAccountPrivilegeResponse
@@ -21425,16 +21443,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants permissions to a service account.
+   * Authorizes a service account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS SQL Server
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
-   * - [Grant permissions to a service account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
+   * - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - GrantOperatorPermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21489,16 +21507,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants permissions to a service account.
+   * Authorizes a service account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - RDS MySQL
-   * - RDS SQL Server
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
-   * - [Grant permissions to a service account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
+   * - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - GrantOperatorPermissionRequest
    * @returns GrantOperatorPermissionResponse
@@ -21509,15 +21527,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.
+   * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * ### Feature description
-   * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
+   * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
    * ### Precautions
-   * **Before you call this operation, make sure that the following conditions are met:**
+   * **To call this operation, you must meet the following requirements:**
    * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * 
@@ -21614,15 +21632,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.
+   * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * ### Feature description
-   * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
+   * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
    * ### Precautions
-   * **Before you call this operation, make sure that the following conditions are met:**
+   * **To call this operation, you must meet the following requirements:**
    * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * 
@@ -21687,7 +21705,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of all instance types for ApsaraDB RDS instances.
+   * Queries the details of all instance types for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -21757,7 +21775,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of all instance types for ApsaraDB RDS instances.
+   * Queries the details of all instance types for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -21881,10 +21899,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags that are bound to one or more ApsaraDB RDS instances.
+   * Queries the tags bound to one or more ApsaraDB RDS instances.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -21947,10 +21965,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags that are bound to one or more ApsaraDB RDS instances.
+   * Queries the tags bound to one or more ApsaraDB RDS instances.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -21970,7 +21988,7 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
-   * ### Features
+   * ### Description
    * * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * When you call the [CreateDBInstance](https://help.aliyun.com/document_detail/26228.html) operation to create an ApsaraDB RDS for MySQL instance for backup migration to the cloud, you can call this operation to query the user backup ID.
    * * You can call the [ImportUserBackupFile](https://help.aliyun.com/document_detail/260266.html) operation to import user backups to ApsaraDB RDS.
@@ -22045,7 +22063,7 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
-   * ### Features
+   * ### Description
    * * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
    * * When you call the [CreateDBInstance](https://help.aliyun.com/document_detail/26228.html) operation to create an ApsaraDB RDS for MySQL instance for backup migration to the cloud, you can call this operation to query the user backup ID.
    * * You can call the [ImportUserBackupFile](https://help.aliyun.com/document_detail/260266.html) operation to import user backups to ApsaraDB RDS.
@@ -22063,10 +22081,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engine
-   * RDS PostgreSQL
-   * ### Related documentation
-   * >Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
-   * [Lock an RDS PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
    * 
    * @param request - LockAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22117,10 +22135,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engine
-   * RDS PostgreSQL
-   * ### Related documentation
-   * >Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
-   * [Lock an RDS PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
    * 
    * @param request - LockAccountRequest
    * @returns LockAccountResponse
@@ -22138,8 +22156,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22196,8 +22214,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22214,7 +22232,7 @@ export default class Client extends OpenApi {
    * Migrates an ApsaraDB RDS instance within a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Dedicated cluster overview](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - MigrateDBInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22292,7 +22310,7 @@ export default class Client extends OpenApi {
    * Migrates an ApsaraDB RDS instance within a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Dedicated cluster overview](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - MigrateDBInstanceRequest
    * @returns MigrateDBInstanceResponse
@@ -22303,7 +22321,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.
+   * Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.
    * 
    * @param tmpReq - MigrateDBNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22376,7 +22394,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.
+   * Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.
    * 
    * @param request - MigrateDBNodesRequest
    * @returns MigrateDBNodesResponse
@@ -22387,16 +22405,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.
+   * Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
+   * - RDS MySQL
+   * - RDS PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96117.html)
-   * - [Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96767.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * - [Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96117.html)
+   * - [Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96767.html)
    * 
    * @param request - MigrateSecurityIPModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22439,16 +22457,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.
+   * Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
+   * - RDS MySQL
+   * - RDS PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96117.html)
-   * - [Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96767.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * - [Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96117.html)
+   * - [Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96767.html)
    * 
    * @param request - MigrateSecurityIPModeRequest
    * @returns MigrateSecurityIPModeResponse
@@ -22459,15 +22477,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates an ApsaraDB RDS instance to a different zone.
+   * Migrates an ApsaraDB RDS instance across zones.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
    * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22573,15 +22591,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates an ApsaraDB RDS instance to a different zone.
+   * Migrates an ApsaraDB RDS instance across zones.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
    * - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
    * - [Migrate an ApsaraDB RDS for PostgreSQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
    * - [Migrate an ApsaraDB RDS for SQL Server instance across zones](https://help.aliyun.com/document_detail/95658.html)
@@ -22600,9 +22618,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
-   * - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain](https://help.aliyun.com/document_detail/170734.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain](https://help.aliyun.com/document_detail/170734.html)
    * 
    * @param request - ModifyADInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22674,9 +22692,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
-   * - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain](https://help.aliyun.com/document_detail/170734.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain](https://help.aliyun.com/document_detail/170734.html)
    * 
    * @param request - ModifyADInfoRequest
    * @returns ModifyADInfoResponse
@@ -22687,14 +22705,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
+   * Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
    * ### Supported engines
-   * ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)
-   * > Before calling this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
+   * ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)
+   * > Before you call this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
    * ### Related documentation
-   * [Custom account password policies for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
+   * [Customize the account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
    * 
    * @param request - ModifyAccountCheckPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22757,14 +22775,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
+   * Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
    * ### Supported engines
-   * ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)
-   * > Before calling this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
+   * ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)
+   * > Before you call this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
    * ### Related documentation
-   * [Custom account password policies for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
+   * [Customize the account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
    * 
    * @param request - ModifyAccountCheckPolicyRequest
    * @returns ModifyAccountCheckPolicyResponse
@@ -22778,7 +22796,7 @@ export default class Client extends OpenApi {
    * Modifies the description of a database account.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -22840,7 +22858,7 @@ export default class Client extends OpenApi {
    * Modifies the description of a database account.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -22942,11 +22960,11 @@ export default class Client extends OpenApi {
    * Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
-   * ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)
+   * ### Supported DPI engine
+   * ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)
    * ### Related feature documentation
    * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-   * [Custom password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
+   * [Custom account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
    * 
    * @param request - ModifyAccountSecurityPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23008,11 +23026,11 @@ export default class Client extends OpenApi {
    * Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
-   * ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)
+   * ### Supported DPI engine
+   * ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)
    * ### Related feature documentation
    * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-   * [Custom password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
+   * [Custom account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
    * 
    * @param request - ModifyAccountSecurityPolicyRequest
    * @returns ModifyAccountSecurityPolicyResponse
@@ -23023,20 +23041,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the historical events feature for an ApsaraDB RDS instance.
+   * Enables or disables the event history feature for ApsaraDB RDS.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [ApsaraDB RDS for MySQL historical events](https://help.aliyun.com/document_detail/129759.html)
-   * - [ApsaraDB RDS for PostgreSQL historical events](https://help.aliyun.com/document_detail/131008.html)
-   * - [ApsaraDB RDS for SQL Server historical events](https://help.aliyun.com/document_detail/131013.html)
-   * - [ApsaraDB RDS for MariaDB historical events](https://help.aliyun.com/document_detail/131010.html)
+   * ### Related feature documentation
+   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Event history for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/129759.html)
+   * - [Event history for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/131008.html)
+   * - [Event history for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/131013.html)
+   * - [Event history for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/131010.html)
    * 
    * @param request - ModifyActionEventPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23083,20 +23101,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the historical events feature for an ApsaraDB RDS instance.
+   * Enables or disables the event history feature for ApsaraDB RDS.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [ApsaraDB RDS for MySQL historical events](https://help.aliyun.com/document_detail/129759.html)
-   * - [ApsaraDB RDS for PostgreSQL historical events](https://help.aliyun.com/document_detail/131008.html)
-   * - [ApsaraDB RDS for SQL Server historical events](https://help.aliyun.com/document_detail/131013.html)
-   * - [ApsaraDB RDS for MariaDB historical events](https://help.aliyun.com/document_detail/131010.html)
+   * ### Related feature documentation
+   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Event history for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/129759.html)
+   * - [Event history for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/131008.html)
+   * - [Event history for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/131013.html)
+   * - [Event history for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/131010.html)
    * 
    * @param request - ModifyActionEventPolicyRequest
    * @returns ModifyActionEventPolicyResponse
@@ -23110,17 +23128,17 @@ export default class Client extends OpenApi {
    * Modifies the switchover time of scheduled O&M tasks for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Scheduled events of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
-   * - [Scheduled events of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
-   * - [Scheduled events of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
-   * - [Scheduled events of ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
+   * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
+   * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
+   * - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
    * 
    * @param request - ModifyActiveOperationTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23182,17 +23200,17 @@ export default class Client extends OpenApi {
    * Modifies the switchover time of scheduled O&M tasks for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Scheduled events of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
-   * - [Scheduled events of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
-   * - [Scheduled events of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
-   * - [Scheduled events of ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
+   * - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
+   * - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
+   * - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
    * 
    * @param request - ModifyActiveOperationTasksRequest
    * @returns ModifyActiveOperationTasksResponse
@@ -23213,10 +23231,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
    * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
    * 
    * @param request - ModifyBackupPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23385,10 +23403,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
    * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
-   * - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+   * - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
    * 
    * @param request - ModifyBackupPolicyRequest
    * @returns ModifyBackupPolicyResponse
@@ -23470,10 +23488,10 @@ export default class Client extends OpenApi {
    * Modifies the system character set collation and time zone of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
    * [Modify the character set collation and time zone](https://help.aliyun.com/document_detail/95700.html)
    * 
    * @param request - ModifyCollationTimeZoneRequest
@@ -23528,10 +23546,10 @@ export default class Client extends OpenApi {
    * Modifies the system character set collation and time zone of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
    * [Modify the character set collation and time zone](https://help.aliyun.com/document_detail/95700.html)
    * 
    * @param request - ModifyCollationTimeZoneRequest
@@ -23739,10 +23757,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - ModifyDBDescriptionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23801,10 +23819,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Applicable engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * - RDS SQL Server
-   * - RDS MariaDB
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * - ApsaraDB RDS for SQL Server
+   * - ApsaraDB RDS for MariaDB
    * 
    * @param request - ModifyDBDescriptionRequest
    * @returns ModifyDBDescriptionResponse
@@ -23958,8 +23976,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96059.html)
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146895.html)
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/213582.html)
@@ -24020,8 +24038,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96059.html)
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146895.html)
    * - [Modify the automatic upgrade settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/213582.html)
@@ -24039,8 +24057,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.
-   * - If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.
+   * - Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.
+   * - If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.
    * 
    * @param request - ModifyDBInstanceCLSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24119,8 +24137,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.
-   * - If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.
+   * - Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.
+   * - If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.
    * 
    * @param request - ModifyDBInstanceCLSRequest
    * @returns ModifyDBInstanceCLSResponse
@@ -24137,7 +24155,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * > Currently supported configuration items include [ApsaraDB RDS for PostgreSQL PgBouncer](https://help.aliyun.com/document_detail/2398301.html), [ApsaraDB RDS for PostgreSQL cloud disk encryption](https://help.aliyun.com/document_detail/124822.html), [ApsaraDB RDS for SQL Server cloud disk encryption](https://help.aliyun.com/document_detail/135391.html)<props="china">, [ApsaraDB RDS for SQL Server simple recovery](https://help.aliyun.com/document_detail/2618484.html), and [ApsaraDB RDS for SQL Server error log cleanup](https://help.aliyun.com/document_detail/95645.html).
+   * > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
    * 
    * @param request - ModifyDBInstanceConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24214,7 +24232,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * > Currently supported configuration items include [ApsaraDB RDS for PostgreSQL PgBouncer](https://help.aliyun.com/document_detail/2398301.html), [ApsaraDB RDS for PostgreSQL cloud disk encryption](https://help.aliyun.com/document_detail/124822.html), [ApsaraDB RDS for SQL Server cloud disk encryption](https://help.aliyun.com/document_detail/135391.html)<props="china">, [ApsaraDB RDS for SQL Server simple recovery](https://help.aliyun.com/document_detail/2618484.html), and [ApsaraDB RDS for SQL Server error log cleanup](https://help.aliyun.com/document_detail/95645.html).
+   * > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
    * 
    * @param request - ModifyDBInstanceConfigRequest
    * @returns ModifyDBInstanceConfigResponse
@@ -24225,16 +24243,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages the endpoint and port of an instance.
+   * Manages the endpoints and ports of an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.
    * - [Modify the endpoint and port of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96163.html)
    * - [Modify the endpoint and port of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96788.html)
    * - [Modify the endpoint and port of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95740.html)
@@ -24317,16 +24335,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages the endpoint and port of an instance.
+   * Manages the endpoints and ports of an instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.
    * - [Modify the endpoint and port of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96163.html)
    * - [Modify the endpoint and port of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96788.html)
    * - [Modify the endpoint and port of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95740.html)
@@ -24344,11 +24362,11 @@ export default class Client extends OpenApi {
    * Sets the replication delay time for an ApsaraDB RDS for MySQL read-only instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Read-only instance delayed replication](https://help.aliyun.com/document_detail/96056.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Delayed replication for read-only instances](https://help.aliyun.com/document_detail/96056.html)
    * 
    * @param request - ModifyDBInstanceDelayedReplicationTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24398,11 +24416,11 @@ export default class Client extends OpenApi {
    * Sets the replication delay time for an ApsaraDB RDS for MySQL read-only instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * - RDS MySQL
+   * ### Supported engines
+   * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Read-only instance delayed replication](https://help.aliyun.com/document_detail/96056.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * - [Delayed replication for read-only instances](https://help.aliyun.com/document_detail/96056.html)
    * 
    * @param request - ModifyDBInstanceDelayedReplicationTimeRequest
    * @returns ModifyDBInstanceDelayedReplicationTimeResponse
@@ -24416,13 +24434,13 @@ export default class Client extends OpenApi {
    * Enables or disables release protection for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
    * - [Enable and disable release protection for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/414512.html)
    * - [Enable and disable release protection for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/471512.html)
    * - [Enable and disable release protection for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/416209.html)
@@ -24484,13 +24502,13 @@ export default class Client extends OpenApi {
    * Enables or disables release protection for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
    * - [Enable and disable release protection for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/414512.html)
    * - [Enable and disable release protection for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/471512.html)
    * - [Enable and disable release protection for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/416209.html)
@@ -24666,14 +24684,14 @@ export default class Client extends OpenApi {
    * Modifies the endpoint connection address of an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * <props="china">
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * - You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
-   * - When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.
+   * - You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
+   * - When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.
    * 
    * @param request - ModifyDBInstanceEndpointAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24743,14 +24761,14 @@ export default class Client extends OpenApi {
    * Modifies the endpoint connection address of an ApsaraDB RDS Cluster Edition instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * <props="china">
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * <props="intl">ApsaraDB RDS for MySQL
    * ### Precautions
-   * - You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
-   * - When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.
+   * - You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
+   * - When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.
    * 
    * @param request - ModifyDBInstanceEndpointAddressRequest
    * @returns ModifyDBInstanceEndpointAddressResponse
@@ -24761,16 +24779,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.
+   * Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Modify the data replication method of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
-   * - [Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * - [Modify the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
+   * - [Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
    * 
    * @param request - ModifyDBInstanceHAConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24825,16 +24843,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.
+   * Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Modify the data replication method of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
-   * - [Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+   * - [Modify the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
+   * - [Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
    * 
    * @param request - ModifyDBInstanceHAConfigRequest
    * @returns ModifyDBInstanceHAConfigResponse
@@ -24849,16 +24867,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Set the maintenance window of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
+   * >Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Set the maintenance window for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
    * 
    * @param request - ModifyDBInstanceMaintainTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24917,16 +24935,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Set the maintenance window of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
-   * - [Set the maintenance window of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
+   * >Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.
+   * - [Set the maintenance window for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
+   * - [Set the maintenance window for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
    * 
    * @param request - ModifyDBInstanceMaintainTimeRequest
    * @returns ModifyDBInstanceMaintainTimeResponse
@@ -24940,10 +24958,10 @@ export default class Client extends OpenApi {
    * Modifies the enhanced monitoring metrics displayed for an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
    * [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - ModifyDBInstanceMetricsRequest
@@ -24990,10 +25008,10 @@ export default class Client extends OpenApi {
    * Modifies the enhanced monitoring metrics displayed for an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engine
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
    * [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
    * 
    * @param request - ModifyDBInstanceMetricsRequest
@@ -25013,10 +25031,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * ### Precautions
    * Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/45020.html) of ApsaraDB RDS before you call this operation.
-   * ### Related documentation
+   * ### Related feature documentation
    * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * - [Set the monitoring frequency for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96112.html)
-   * - [Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95710.html)
+   * - [Set the monitoring frequency for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96112.html)
+   * - [Set the monitoring frequency for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95710.html)
    * 
    * @param request - ModifyDBInstanceMonitorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25079,10 +25097,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * ### Precautions
    * Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/45020.html) of ApsaraDB RDS before you call this operation.
-   * ### Related documentation
+   * ### Related feature documentation
    * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * - [Set the monitoring frequency for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96112.html)
-   * - [Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95710.html)
+   * - [Set the monitoring frequency for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96112.html)
+   * - [Set the monitoring frequency for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95710.html)
    * 
    * @param request - ModifyDBInstanceMonitorRequest
    * @returns ModifyDBInstanceMonitorResponse
@@ -25093,15 +25111,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the expiration time of a classic network endpoint in hybrid access mode.
+   * Modifies the expiration time of the classic network endpoint in hybrid access mode.
    * 
    * @remarks
    * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS SQL Server
    * ### Related documentation
-   * - [Temporary hybrid access solution for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96110.html)
-   * - [Temporary hybrid access solution for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95708.html)
+   * - [Temporary hybrid access solution for RDS MySQL](https://help.aliyun.com/document_detail/96110.html)
+   * - [Temporary hybrid access solution for RDS SQL Server](https://help.aliyun.com/document_detail/95708.html)
    * 
    * @param request - ModifyDBInstanceNetworkExpireTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25156,15 +25174,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the expiration time of a classic network endpoint in hybrid access mode.
+   * Modifies the expiration time of the classic network endpoint in hybrid access mode.
    * 
    * @remarks
    * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
+   * - RDS MySQL
+   * - RDS SQL Server
    * ### Related documentation
-   * - [Temporary hybrid access solution for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96110.html)
-   * - [Temporary hybrid access solution for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95708.html)
+   * - [Temporary hybrid access solution for RDS MySQL](https://help.aliyun.com/document_detail/96110.html)
+   * - [Temporary hybrid access solution for RDS SQL Server](https://help.aliyun.com/document_detail/95708.html)
    * 
    * @param request - ModifyDBInstanceNetworkExpireTimeRequest
    * @returns ModifyDBInstanceNetworkExpireTimeResponse
@@ -25175,7 +25193,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.
+   * Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.
    * 
    * @remarks
    * ### Supported database engines
@@ -25183,7 +25201,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
    * - [Change the network type of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96109.html)
    * - [Change the network type of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96761.html)
    * - [Change the network type of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95707.html)
@@ -25265,7 +25283,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.
+   * Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.
    * 
    * @remarks
    * ### Supported database engines
@@ -25273,7 +25291,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
    * - [Change the network type of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96109.html)
    * - [Change the network type of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96761.html)
    * - [Change the network type of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95707.html)
@@ -25287,20 +25305,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method of a pay-as-you-go instance to subscription.
+   * Changes the billing method of a pay-as-you-go database instance to subscription.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.
-   * - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
-   * - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
-   * - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
-   * - [Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
+   * ### Related feature documentation
+   * >Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.
+   * - [Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
+   * - [Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
+   * - [Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
+   * - [Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
    * 
    * @param request - ModifyDBInstancePayTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25347,20 +25365,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method of a pay-as-you-go instance to subscription.
+   * Changes the billing method of a pay-as-you-go database instance to subscription.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.
-   * - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
-   * - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
-   * - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
-   * - [Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
+   * ### Related feature documentation
+   * >Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.
+   * - [Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
+   * - [Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
+   * - [Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
+   * - [Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
    * 
    * @param request - ModifyDBInstancePayTypeRequest
    * @returns ModifyDBInstancePayTypeResponse
@@ -25374,7 +25392,7 @@ export default class Client extends OpenApi {
    * Enables or disables the native replication mode for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:
+   * An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:
    * - DPI engine version: MySQL 5.7
    * - Edition: Basic Edition
    * - Billing method: pay-as-you-go or subscription
@@ -25429,7 +25447,7 @@ export default class Client extends OpenApi {
    * Enables or disables the native replication mode for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:
+   * An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:
    * - DPI engine version: MySQL 5.7
    * - Edition: Basic Edition
    * - Billing method: pay-as-you-go or subscription
@@ -25448,12 +25466,12 @@ export default class Client extends OpenApi {
    * Modifies the SSL configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * ### Related documentation
+   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/229517.html)
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95715.html)
@@ -25566,12 +25584,12 @@ export default class Client extends OpenApi {
    * Modifies the SSL configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+   * ### Related documentation
+   * >Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/229517.html)
    * - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95715.html)
@@ -25591,7 +25609,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - ModifyDBInstanceSecurityGroupRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25664,7 +25682,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - ModifyDBInstanceSecurityGroupRuleRequest
    * @returns ModifyDBInstanceSecurityGroupRuleResponse
@@ -25678,14 +25696,14 @@ export default class Client extends OpenApi {
    * Modifies the specifications and storage capacity of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Billing
-   * This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
-   * ### Relevant feature documentation
+   * This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
+   * ### Related documentation
    * - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
    * - [Change the specifications of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96750.html)
    * - [Change the specifications of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95665.html)
@@ -25857,14 +25875,14 @@ export default class Client extends OpenApi {
    * Modifies the specifications and storage capacity of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Billing
-   * This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
-   * ### Relevant feature documentation
+   * This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
+   * ### Related documentation
    * - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
    * - [Change the specifications of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96750.html)
    * - [Change the specifications of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95665.html)
@@ -25879,18 +25897,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.
+   * Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.
    * 
    * @remarks
-   * ### Applicable DPI engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * - [Configure TDE for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
+   * - [Configure TDE for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
+   * - [Configure TDE for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
    * 
    * @param request - ModifyDBInstanceTDERequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25969,18 +25987,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.
+   * Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.
    * 
    * @remarks
-   * ### Applicable DPI engines
+   * ### Supported engines
    * - RDS MySQL
    * - RDS PostgreSQL
    * - RDS SQL Server
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
-   * - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * - [Configure TDE for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
+   * - [Configure TDE for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
+   * - [Configure TDE for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
    * 
    * @param request - ModifyDBInstanceTDERequest
    * @returns ModifyDBInstanceTDEResponse
@@ -25997,7 +26015,7 @@ export default class Client extends OpenApi {
    * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Vector storage for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2998661.html)
    * 
    * @param request - ModifyDBInstanceVectorSupportStatusRequest
@@ -26039,7 +26057,7 @@ export default class Client extends OpenApi {
    * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Vector storage for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2998661.html)
    * 
    * @param request - ModifyDBInstanceVectorSupportStatusRequest
@@ -26058,7 +26076,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
    *  [Modify node configurations](https://help.aliyun.com/document_detail/2627998.html)
-   * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning>
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
    * 
    * @param tmpReq - ModifyDBNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26150,7 +26168,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * ### Related documentation
    *  [Modify node configurations](https://help.aliyun.com/document_detail/2627998.html)
-   * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning>
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
    * 
    * @param request - ModifyDBNodeRequest
    * @returns ModifyDBNodeResponse
@@ -26164,14 +26182,14 @@ export default class Client extends OpenApi {
    * Enables or modifies the database proxy instance feature for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
-   * - [Enable the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
-   * - [Enable the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+   * ### Related documentation
+   * >Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+   * - [Enable database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
+   * - [Enable database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
    * 
    * @param tmpReq - ModifyDBProxyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26271,14 +26289,14 @@ export default class Client extends OpenApi {
    * Enables or modifies the database proxy instance feature for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported database engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
-   * - [Enable the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
-   * - [Enable the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+   * ### Related documentation
+   * >Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+   * - [Enable database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
+   * - [Enable database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
    * 
    * @param request - ModifyDBProxyRequest
    * @returns ModifyDBProxyResponse
@@ -26292,13 +26310,13 @@ export default class Client extends OpenApi {
    * Configures the access policy for the database proxy endpoint of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-   * - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
-   * - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
+   * - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
    * 
    * @param request - ModifyDBProxyEndpointRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26420,13 +26438,13 @@ export default class Client extends OpenApi {
    * Configures the access policy for the database proxy endpoint of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported DPI engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
-   * - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
-   * - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
+   * - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
    * 
    * @param request - ModifyDBProxyEndpointRequest
    * @returns ModifyDBProxyEndpointResponse
@@ -26441,12 +26459,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported database engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
-   * - [Configure the database proxy endpoint for RDS MySQL](https://help.aliyun.com/document_detail/184921.html)
-   * - [Configure the database proxy endpoint for RDS PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * - [Configure the database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
+   * - [Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
    * 
    * @param request - ModifyDBProxyEndpointAddressRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26517,12 +26535,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported database engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
-   * - [Configure the database proxy endpoint for RDS MySQL](https://help.aliyun.com/document_detail/184921.html)
-   * - [Configure the database proxy endpoint for RDS PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+   * - [Configure the database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
+   * - [Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
    * 
    * @param request - ModifyDBProxyEndpointAddressRequest
    * @returns ModifyDBProxyEndpointAddressResponse
@@ -26537,9 +26555,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see [Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see [Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
    * 
    * @param tmpReq - ModifyDBProxyInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26636,9 +26654,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - RDS MySQL
-   * - RDS PostgreSQL
-   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see [Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+   * - ApsaraDB RDS for MySQL
+   * - ApsaraDB RDS for PostgreSQL
+   * > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see [Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
    * 
    * @param request - ModifyDBProxyInstanceRequest
    * @returns ModifyDBProxyInstanceResponse
@@ -26649,14 +26667,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
+   * Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
+   * [Set the distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
    * 
    * @param request - ModifyDTCSecurityIpHostsForSQLServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26719,14 +26737,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
+   * Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS SQL Server
+   * ### Supported engines
+   * ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
+   * [Set the distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
    * 
    * @param request - ModifyDTCSecurityIpHostsForSQLServerRequest
    * @returns ModifyDTCSecurityIpHostsForSQLServerResponse
@@ -26737,7 +26755,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the automatic storage expansion feature for an ApsaraDB RDS instance.
+   * Configures automatic storage expansion for an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -26749,7 +26767,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * <props="china">
    * - [Automatic storage expansion for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/173826.html)
    * - [Automatic storage expansion for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/432496.html)
@@ -26815,7 +26833,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the automatic storage expansion feature for an ApsaraDB RDS instance.
+   * Configures automatic storage expansion for an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -26827,7 +26845,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * <props="china">
    * - [Automatic storage expansion for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/173826.html)
    * - [Automatic storage expansion for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/432496.html)
@@ -26851,8 +26869,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * The features supported by this operation include [Modifying the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archiving cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.
-   * >Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * This operation supports the following features: [Modify the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archive cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.
    * 
    * @param request - ModifyDatabaseConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26917,8 +26935,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * - ApsaraDB RDS for SQL Server
    * ### Related feature documentation
-   * The features supported by this operation include [Modifying the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archiving cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.
-   * >Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * This operation supports the following features: [Modify the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archive cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.
    * 
    * @param request - ModifyDatabaseConfigRequest
    * @returns ModifyDatabaseConfigResponse
@@ -26932,11 +26950,11 @@ export default class Client extends OpenApi {
    * Configures Secure Sockets Layer (SSL) encryption for the database proxy endpoint of an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engine
    * ApsaraDB RDS for MySQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
-   * [Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+   * [Configure database proxy SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
    * 
    * @param request - ModifyDbProxyInstanceSslRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26994,11 +27012,11 @@ export default class Client extends OpenApi {
    * Configures Secure Sockets Layer (SSL) encryption for the database proxy endpoint of an ApsaraDB RDS for MySQL instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engine
    * ApsaraDB RDS for MySQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
-   * [Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+   * [Configure database proxy SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
    * 
    * @param request - ModifyDbProxyInstanceSslRequest
    * @returns ModifyDbProxyInstanceSslResponse
@@ -27067,7 +27085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the availability check method of an ApsaraDB RDS instance.
+   * Modifies the availability detection method of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -27075,9 +27093,9 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * [What is the availability check method?](https://help.aliyun.com/document_detail/207467.html).
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+   * [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html).
    * 
    * @param request - ModifyHADiagnoseConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27128,7 +27146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the availability check method of an ApsaraDB RDS instance.
+   * Modifies the availability detection method of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -27136,9 +27154,9 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * [What is the availability check method?](https://help.aliyun.com/document_detail/207467.html).
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+   * [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html).
    * 
    * @param request - ModifyHADiagnoseConfigRequest
    * @returns ModifyHADiagnoseConfigResponse
@@ -27149,16 +27167,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.
+   * Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96054.html)
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96747.html)
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95659.html)
@@ -27217,16 +27235,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.
+   * Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96054.html)
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96747.html)
    * - [Automatic primary/secondary switchover for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95659.html)
@@ -27308,13 +27326,13 @@ export default class Client extends OpenApi {
    * Modifies the auto-renewal configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.
+   * ### Related documentation
+   * >Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
    * - [Auto-renewal for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96049.html)
    * - [Auto-renewal for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96740.html)
    * - [Auto-renewal for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95635.html)
@@ -27384,13 +27402,13 @@ export default class Client extends OpenApi {
    * Modifies the auto-renewal configuration of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
-   * ### Related feature documentation
-   * >Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.
+   * ### Related documentation
+   * >Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
    * - [Auto-renewal for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96049.html)
    * - [Auto-renewal for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96740.html)
    * - [Auto-renewal for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95635.html)
@@ -27413,7 +27431,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -27495,7 +27513,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
    * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -27607,7 +27625,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改PostgreSQL数据库的HBA配置文件
+   * Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+   * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+   * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
    * 
    * @param request - ModifyPGHbaConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27666,7 +27692,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改PostgreSQL数据库的HBA配置文件
+   * Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
+   * 
+   * @remarks
+   * ### Applicable engines
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+   * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+   * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
    * 
    * @param request - ModifyPGHbaConfigRequest
    * @returns ModifyPGHbaConfigResponse
@@ -27681,16 +27715,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Configure the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
-   * - [Configure the parameters of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
-   * - [Configure the parameters of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Configure the parameters of an RDS MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure the parameters of an RDS PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * - [Configure the parameters of an RDS SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
+   * - [Configure the parameters of an RDS MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
    * 
    * @param request - ModifyParameterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27765,16 +27799,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
-   * - [Configure the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
-   * - [Configure the parameters of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
-   * - [Configure the parameters of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Configure the parameters of an RDS MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+   * - [Configure the parameters of an RDS PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+   * - [Configure the parameters of an RDS SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
+   * - [Configure the parameters of an RDS MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
    * 
    * @param request - ModifyParameterRequest
    * @returns ModifyParameterResponse
@@ -27792,7 +27826,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
    * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
@@ -27868,7 +27902,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
    * - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
    * 
@@ -27881,14 +27915,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the effective time of a scheduled parameter modification task.
+   * Modifies the effective period of a scheduled parameter modification node.
    * 
    * @remarks
    * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
    * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
    * 
@@ -27929,14 +27963,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the effective time of a scheduled parameter modification task.
+   * Modifies the effective period of a scheduled parameter modification node.
    * 
    * @remarks
    * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
    * - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
    * 
@@ -28006,7 +28040,7 @@ export default class Client extends OpenApi {
    * Modifies the attributes of a block storage device, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior with the disk, automatic snapshot policy, and performance burst feature.
    * 
    * @remarks
-   * You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.
+   * You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.
    * 
    * @param request - ModifyRCDiskAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28060,7 +28094,7 @@ export default class Client extends OpenApi {
    * Modifies the attributes of a block storage device, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior with the disk, automatic snapshot policy, and performance burst feature.
    * 
    * @remarks
-   * You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.
+   * You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.
    * 
    * @param request - ModifyRCDiskAttributeRequest
    * @returns ModifyRCDiskAttributeResponse
@@ -28153,15 +28187,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.
+   * Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.
    * 
    * @remarks
    * >Notice: To minimize the impact on your business, perform Upgrade/Downgrade operations during off-peak hours.
    * When you invoke this operation, take note of the following items:
-   * - ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.
-   * - The ESSD cloud disk must be in the In_Use or Available state.
-   * - If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.
-   * - The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.
+   * - You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.
+   * - The ESSD must be in the In_Use or Available state.
+   * - If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.
+   * - The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.
    * 
    * @param request - ModifyRCDiskSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28212,15 +28246,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.
+   * Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.
    * 
    * @remarks
    * >Notice: To minimize the impact on your business, perform Upgrade/Downgrade operations during off-peak hours.
    * When you invoke this operation, take note of the following items:
-   * - ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.
-   * - The ESSD cloud disk must be in the In_Use or Available state.
-   * - If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.
-   * - The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.
+   * - You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.
+   * - The ESSD must be in the In_Use or Available state.
+   * - If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.
+   * - The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.
    * 
    * @param request - ModifyRCDiskSpecRequest
    * @returns ModifyRCDiskSpecResponse
@@ -28293,13 +28327,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the instance type of an RDS Custom instance.
+   * Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+   * Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
    * When you call this operation, take note of the following items:
-   * - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
-   * - Only **standard cloud disk instances** support instance type changes.
+   * - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
+   * - Only **Standard Edition cloud disk instances** support instance type changes.
    * - When you upgrade or downgrade the instance type, take note of the following items:
    *   - The instance must be in the **Running** or **Stopped** state.
    *   - The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
@@ -28374,13 +28408,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the instance type of an RDS Custom instance.
+   * Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+   * Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
    * When you call this operation, take note of the following items:
-   * - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
-   * - Only **standard cloud disk instances** support instance type changes.
+   * - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
+   * - Only **Standard Edition cloud disk instances** support instance type changes.
    * - When you upgrade or downgrade the instance type, take note of the following items:
    *   - The instance must be in the **Running** or **Stopped** state.
    *   - The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.
@@ -28487,14 +28521,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.
+   * Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.
    * 
    * @remarks
    * ### Precautions
-   * - Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.
-   * - Make sure that the target instance is in the **Running** or **Stopped** state and your account has no overdue payments.
-   * - Make sure that the cloud disk is in the **In_use** state and its billing method has not been modified in the last 15 minutes.
-   * - After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+   * - Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.
+   * - Make sure that the target instance is in the **Running** or **Stopped** state, and your account has no overdue payments.
+   * - Make sure that the cloud disk is in the **In_use** state, and its billing method has not been modified in the last 15 minutes.
+   * - After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.
    * ### Before you begin
    * Refer to the corresponding feature documentation:
    * - [Change the billing method of an instance](https://help.aliyun.com/document_detail/2878542.html)
@@ -28585,14 +28619,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.
+   * Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.
    * 
    * @remarks
    * ### Precautions
-   * - Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.
-   * - Make sure that the target instance is in the **Running** or **Stopped** state and your account has no overdue payments.
-   * - Make sure that the cloud disk is in the **In_use** state and its billing method has not been modified in the last 15 minutes.
-   * - After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+   * - Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.
+   * - Make sure that the target instance is in the **Running** or **Stopped** state, and your account has no overdue payments.
+   * - Make sure that the cloud disk is in the **In_use** state, and its billing method has not been modified in the last 15 minutes.
+   * - After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.
    * ### Before you begin
    * Refer to the corresponding feature documentation:
    * - [Change the billing method of an instance](https://help.aliyun.com/document_detail/2878542.html)
@@ -28607,7 +28641,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name of an RDS Custom instance.
+   * Modifies the name of an ApsaraDB RDS Custom instance.
    * 
    * @param request - ModifyRCInstanceDescriptionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28646,7 +28680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name of an RDS Custom instance.
+   * Modifies the name of an ApsaraDB RDS Custom instance.
    * 
    * @param request - ModifyRCInstanceDescriptionRequest
    * @returns ModifyRCInstanceDescriptionResponse
@@ -28953,15 +28987,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the latency threshold of a read/write splitting link and the read weights of instances.
+   * Modifies the latency threshold and read weights for a read/write splitting link.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
-   * * The MySQL instance uses a shared database proxy.
+   * When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:
+   * * The MySQL instance uses the shared database proxy.
    * * Read/write splitting is enabled for the MySQL instance.
    * * The instance runs one of the following editions:
    *     * MySQL 5.7 high availability series (with local SSDs)
@@ -29033,15 +29067,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the latency threshold of a read/write splitting link and the read weights of instances.
+   * Modifies the latency threshold and read weights for a read/write splitting link.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
-   * * The MySQL instance uses a shared database proxy.
+   * When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:
+   * * The MySQL instance uses the shared database proxy.
    * * Read/write splitting is enabled for the MySQL instance.
    * * The instance runs one of the following editions:
    *     * MySQL 5.7 high availability series (with local SSDs)
@@ -29060,11 +29094,11 @@ export default class Client extends OpenApi {
    * Modifies the delayed replication time of an ApsaraDB RDS for MySQL read-only instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Delayed replication of ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * [Delayed replication for ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
    * 
    * @param request - ModifyReadonlyInstanceDelayReplicationTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29118,11 +29152,11 @@ export default class Client extends OpenApi {
    * Modifies the delayed replication time of an ApsaraDB RDS for MySQL read-only instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Delayed replication of ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
+   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * [Delayed replication for ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
    * 
    * @param request - ModifyReadonlyInstanceDelayReplicationTimeRequest
    * @returns ModifyReadonlyInstanceDelayReplicationTimeResponse
@@ -29142,8 +29176,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Move resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * [Transfer resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
    * 
    * @param request - ModifyResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29211,8 +29245,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Move resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+   * [Transfer resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
    * 
    * @param request - ModifyResourceGroupRequest
    * @returns ModifyResourceGroupResponse
@@ -29223,7 +29257,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.
+   * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
    * 
    * @remarks
    * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
@@ -29281,7 +29315,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.
+   * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
    * 
    * @remarks
    * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
@@ -29295,10 +29329,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.
+   * Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.
    * 
    * @remarks
-   * This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
+   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
    * 
    * @param request - ModifySQLCollectorRetentionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29357,10 +29391,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.
+   * Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.
    * 
    * @remarks
-   * This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
+   * This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
    * 
    * @param request - ModifySQLCollectorRetentionRequest
    * @returns ModifySQLCollectorRetentionResponse
@@ -29378,11 +29412,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
-   * - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
-   * - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * ### Related feature documentation
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+   * - [Configure security groups for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+   * - [Configure security groups for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+   * - [Configure security groups for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - ModifySecurityGroupConfigurationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29436,11 +29470,11 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
-   * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
-   * - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
-   * - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+   * ### Related feature documentation
+   * >Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+   * - [Configure security groups for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+   * - [Configure security groups for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+   * - [Configure security groups for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
    * 
    * @param request - ModifySecurityGroupConfigurationRequest
    * @returns ModifySecurityGroupConfigurationResponse
@@ -29451,7 +29485,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.
+   * Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.
    * 
    * @remarks
    * ### Supported engines
@@ -29460,7 +29494,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Configure an IP whitelist for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96118.html)
    * - [Configure an IP whitelist for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/43187.html)
    * - [Configure an IP whitelist for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/43186.html)
@@ -29535,7 +29569,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.
+   * Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.
    * 
    * @remarks
    * ### Supported engines
@@ -29544,7 +29578,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related feature documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
    * - [Configure an IP whitelist for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96118.html)
    * - [Configure an IP whitelist for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/43187.html)
    * - [Configure an IP whitelist for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/43186.html)
@@ -29629,7 +29663,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Edits a whitelist template, including creating, modifying, and deleting whitelist templates.
+   * Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.
    * 
    * @remarks
    * ### Supported engines
@@ -29690,7 +29724,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Edits a whitelist template, including creating, modifying, and deleting whitelist templates.
+   * Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.
    * 
    * @remarks
    * ### Supported engines
@@ -29707,7 +29741,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a pre-check for creating an order to delete a node.
+   * Performs a pre-check before creating an order to delete a node.
    * 
    * @param tmpReq - PreCheckCreateOrderForDeleteDBNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29800,7 +29834,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a pre-check for creating an order to delete a node.
+   * Performs a pre-check before creating an order to delete a node.
    * 
    * @param request - PreCheckCreateOrderForDeleteDBNodesRequest
    * @returns PreCheckCreateOrderForDeleteDBNodesResponse
@@ -29811,13 +29845,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.
+   * Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * [DuckDB-based analytical instance](https://help.aliyun.com/document_detail/2977241.html)
+   * [DuckDB-based analytical instances](https://help.aliyun.com/document_detail/2977241.html)
    * 
    * @param request - PrecheckDuckDBDependencyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29864,13 +29898,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.
+   * Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engines
    * ApsaraDB RDS for PostgreSQL
    * ### Related feature documentation
-   * [DuckDB-based analytical instance](https://help.aliyun.com/document_detail/2977241.html)
+   * [DuckDB-based analytical instances](https://help.aliyun.com/document_detail/2977241.html)
    * 
    * @param request - PrecheckDuckDBDependencyRequest
    * @returns PrecheckDuckDBDependencyResponse
@@ -29881,19 +29915,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears the binary logs of an ApsaraDB RDS instance.
+   * Clears the local logs of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Description
-   * ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
-   * Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.
+   * ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
+   * This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.
    * ### Precautions
-   * - Uploading log backups does not affect data restoration.
-   * - The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.
-   * - The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.
+   * - Uploading log backups does not affect the data restoration feature.
+   * - This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.
+   * - The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.
    * 
    * @param request - PurgeDBInstanceLogRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29944,19 +29978,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears the binary logs of an ApsaraDB RDS instance.
+   * Clears the local logs of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Description
-   * ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
-   * Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.
+   * ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
+   * This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.
    * ### Precautions
-   * - Uploading log backups does not affect data restoration.
-   * - The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.
-   * - The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.
+   * - Uploading log backups does not affect the data restoration feature.
+   * - This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.
+   * - The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.
    * 
    * @param request - PurgeDBInstanceLogRequest
    * @returns PurgeDBInstanceLogResponse
@@ -29967,7 +30001,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries ApsaraDB RDS notifications.
+   * Queries notifications for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -30024,7 +30058,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries ApsaraDB RDS notifications.
+   * Queries notifications for ApsaraDB RDS.
    * 
    * @remarks
    * ### Supported engines
@@ -30271,10 +30305,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.
+   * Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - RebuildDBInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30333,10 +30367,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.
+   * Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.
    * 
    * @remarks
-   * The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+   * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
    * 
    * @param request - RebuildDBInstanceRequest
    * @returns RebuildDBInstanceResponse
@@ -30350,7 +30384,7 @@ export default class Client extends OpenApi {
    * Rebuilds the data synchronization link for an RDS disaster recovery instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - RebuildReplicationLinkRequest
@@ -30385,7 +30419,7 @@ export default class Client extends OpenApi {
    * Rebuilds the data synchronization link for an RDS disaster recovery instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported engines
    * - ApsaraDB RDS for PostgreSQL
    * 
    * @param request - RebuildReplicationLinkRequest
@@ -30397,7 +30431,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.
+   * Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.
    * 
    * @remarks
    * ### Applicable engine
@@ -30452,7 +30486,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.
+   * Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.
    * 
    * @remarks
    * ### Applicable engine
@@ -30471,9 +30505,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later) 
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+   * ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later) 
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * [Restore SQL Server data](https://help.aliyun.com/document_detail/95722.html)
    * 
    * @param request - RecoveryDBInstanceRequest
@@ -30569,9 +30603,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later) 
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+   * ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later) 
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * [Restore SQL Server data](https://help.aliyun.com/document_detail/95722.html)
    * 
    * @param request - RecoveryDBInstanceRequest
@@ -30723,12 +30757,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
    * - [Release the public endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
    * - [Release the public endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
    * - [Release the public endpoint of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
@@ -30787,12 +30821,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
    * - [Release the public endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
    * - [Release the public endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
    * - [Release the public endpoint of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
@@ -30807,14 +30841,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases the read/write splitting endpoint.
+   * Releases a read/write splitting endpoint.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
-   * ### Prerequisites
-   * When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
+   * ### Before you begin
+   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
    * * The MySQL instance uses the shared database proxy.
    * * Read/write splitting is enabled for the instance.
    * * The instance runs one of the following editions:
@@ -30871,14 +30905,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases the read/write splitting endpoint.
+   * Releases a read/write splitting endpoint.
    * 
    * @remarks
    * ### Supported engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
-   * ### Prerequisites
-   * When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
+   * ### Before you begin
+   * When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
    * * The MySQL instance uses the shared database proxy.
    * * Read/write splitting is enabled for the instance.
    * * The instance runs one of the following editions:
@@ -30895,7 +30929,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes ApsaraDB RDS Custom instances from a deployment set.
+   * Removes an ApsaraDB RDS Custom instance from a deployment set.
    * 
    * @remarks
    * Removing an instance from a deployment set is a lossless operation and does not cause the instance to restart.
@@ -30937,7 +30971,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes ApsaraDB RDS Custom instances from a deployment set.
+   * Removes an ApsaraDB RDS Custom instance from a deployment set.
    * 
    * @remarks
    * Removing an instance from a deployment set is a lossless operation and does not cause the instance to restart.
@@ -30951,19 +30985,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unbinds tags from an ApsaraDB RDS instance.
+   * Removes one or more tags from an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Precautions
-   * * You can unbind up to 10 tags at a time.
-   * * If all instances bound to a tag are unbound, the tag is automatically deleted.
-   * * If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.
-   * * You must specify at least one key-value pair or a single tag key.
+   * * You can remove up to 10 tags at a time.
+   * * If a tag is removed from all instances to which it is attached, the tag is automatically deleted.
+   * * If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.
+   * * You must specify at least one tag key-value pair or a single tag key.
    * 
    * @param request - RemoveTagsFromResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31034,19 +31068,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unbinds tags from an ApsaraDB RDS instance.
+   * Removes one or more tags from an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Precautions
-   * * You can unbind up to 10 tags at a time.
-   * * If all instances bound to a tag are unbound, the tag is automatically deleted.
-   * * If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.
-   * * You must specify at least one key-value pair or a single tag key.
+   * * You can remove up to 10 tags at a time.
+   * * If a tag is removed from all instances to which it is attached, the tag is automatically deleted.
+   * * If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.
+   * * You must specify at least one tag key-value pair or a single tag key.
    * 
    * @param request - RemoveTagsFromResourceRequest
    * @returns RemoveTagsFromResourceResponse
@@ -31060,13 +31094,13 @@ export default class Client extends OpenApi {
    * Manually renews a subscription ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.
    * - [Manually renew an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96050.html)
    * - [Manually renew an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96741.html)
    * - [Manually renew an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95637.html)
@@ -31144,13 +31178,13 @@ export default class Client extends OpenApi {
    * Manually renews a subscription ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.
    * - [Manually renew an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96050.html)
    * - [Manually renew an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96741.html)
    * - [Manually renew an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95637.html)
@@ -31340,12 +31374,12 @@ export default class Client extends OpenApi {
    * Resets the permissions of a privileged account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * [Reset the permissions of a privileged account](https://help.aliyun.com/document_detail/140724.html)
    * 
    * @param request - ResetAccountRequest
@@ -31404,12 +31438,12 @@ export default class Client extends OpenApi {
    * Resets the permissions of a privileged account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * [Reset the permissions of a privileged account](https://help.aliyun.com/document_detail/140724.html)
    * 
    * @param request - ResetAccountRequest
@@ -31424,17 +31458,17 @@ export default class Client extends OpenApi {
    * Resets the password of a database account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Reset the password of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96100.html)
-   * - [Reset the password of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96814.html)
-   * - [Reset the password of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95691.html)
-   * - [Reset the password of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97133.html)
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Reset the password of an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96100.html)
+   * - [Reset the password of an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96814.html)
+   * - [Reset the password of an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95691.html)
+   * - [Reset the password of an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97133.html)
    * 
    * @param request - ResetAccountPasswordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31492,17 +31526,17 @@ export default class Client extends OpenApi {
    * Resets the password of a database account.
    * 
    * @remarks
-   * ### Applicable engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * ### Supported engines
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Reset the password of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96100.html)
-   * - [Reset the password of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96814.html)
-   * - [Reset the password of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95691.html)
-   * - [Reset the password of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97133.html)
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+   * - [Reset the password of an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96100.html)
+   * - [Reset the password of an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96814.html)
+   * - [Reset the password of an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95691.html)
+   * - [Reset the password of an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97133.html)
    * 
    * @param request - ResetAccountPasswordRequest
    * @returns ResetAccountPasswordResponse
@@ -31516,7 +31550,7 @@ export default class Client extends OpenApi {
    * Expands the instance storage of an ApsaraDB RDS Custom instance.
    * 
    * @remarks
-   * Storage space changes are not supported for instances with local disks.
+   * Instances with local disks do not support storage space modifications.
    * 
    * @param request - ResizeRCInstanceDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31574,7 +31608,7 @@ export default class Client extends OpenApi {
    * Expands the instance storage of an ApsaraDB RDS Custom instance.
    * 
    * @remarks
-   * Storage space changes are not supported for instances with local disks.
+   * Instances with local disks do not support storage space modifications.
    * 
    * @param request - ResizeRCInstanceDiskRequest
    * @returns ResizeRCInstanceDiskResponse
@@ -31585,16 +31619,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manually restarts an ApsaraDB RDS instance.
+   * Restarts an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Restart an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96051.html)
    * - [Restart an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96798.html)
    * - [Restart an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95656.html)
@@ -31653,16 +31687,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manually restarts an ApsaraDB RDS instance.
+   * Restarts an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
-   * - ApsaraDB RDS for SQL Server
-   * - ApsaraDB RDS for MariaDB
+   * - RDS MySQL
+   * - RDS PostgreSQL
+   * - RDS SQL Server
+   * - RDS MariaDB
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
    * - [Restart an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96051.html)
    * - [Restart an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96798.html)
    * - [Restart an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95656.html)
@@ -31684,7 +31718,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
    * 
@@ -31772,7 +31806,7 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
    * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
    * - [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
    * 
@@ -31792,8 +31826,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Restore individual databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * - [Restore databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
    * - [Restore specific databases of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/613672.html)
    * 
    * @param request - RestoreTableRequest
@@ -31868,8 +31902,8 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Restore individual databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * - [Restore databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
    * - [Restore specific databases of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/613672.html)
    * 
    * @param request - RestoreTableRequest
@@ -31881,7 +31915,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the access permissions of an account on a database.
+   * Revokes the access permissions of an account to a database.
    * 
    * @remarks
    * ### Supported DPI engines
@@ -31893,7 +31927,7 @@ export default class Client extends OpenApi {
    * * The database is in the Running state.
    * ### Precautions
    * * The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.
-   * * This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.
+   * * This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.
    * 
    * @param request - RevokeAccountPrivilegeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31948,7 +31982,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the access permissions of an account on a database.
+   * Revokes the access permissions of an account to a database.
    * 
    * @remarks
    * ### Supported DPI engines
@@ -31960,7 +31994,7 @@ export default class Client extends OpenApi {
    * * The database is in the Running state.
    * ### Precautions
    * * The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.
-   * * This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.
+   * * This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.
    * 
    * @param request - RevokeAccountPrivilegeRequest
    * @returns RevokeAccountPrivilegeResponse
@@ -31971,7 +32005,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.
+   * Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -31979,10 +32013,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Grant permissions to the service account of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146887.html)
-   * - [Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * - [Grant permissions to service accounts for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+   * - [Grant permissions to service accounts for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - RevokeOperatorPermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32029,7 +32063,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.
+   * Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -32037,10 +32071,10 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Grant permissions to the service account of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
-   * - [Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146887.html)
-   * - [Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+   * >Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+   * - [Grant permissions to service accounts for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+   * - [Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+   * - [Grant permissions to service accounts for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
    * 
    * @param request - RevokeOperatorPermissionRequest
    * @returns RevokeOperatorPermissionResponse
@@ -32567,7 +32601,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
    * <props="china">
    * - [Start an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/427093.html)
    * - [Start an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/452314.html)
@@ -32676,7 +32710,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
    * <props="china">
    * - [Start an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/427093.html)
    * - [Start an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/452314.html)
@@ -32803,7 +32837,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * <props="china"> 
    * - [Pause an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/427093.html)
    * - [Pause an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/452314.html)
@@ -32864,7 +32898,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
    * <props="china"> 
    * - [Pause an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/427093.html)
    * - [Pause an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/452314.html)
@@ -32881,7 +32915,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.
+   * Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.
    * 
    * @param request - StopRCInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32924,7 +32958,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.
+   * Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.
    * 
    * @param request - StopRCInstanceRequest
    * @returns StopRCInstanceResponse
@@ -33098,16 +33132,16 @@ export default class Client extends OpenApi {
    * Switches the internal and public endpoints of a classic network instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * - The instance has only one of the following addresses: an internal endpoint or a public endpoint.
-   * - The instance is in the Running state.
-   * - The number of switchovers within the last 24 hours is less than 20.
+   * - The instance has only an internal network endpoint or a public endpoint.
+   * - The instance status is Running.
+   * - The number of switches within the last 24 hours is less than 20.
    * - The network type of the instance is classic network.
    * ### Precautions
-   * After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.
+   * After the switch, the endpoints change. You must update the endpoints in your code and restart your application.
    * 
    * @param request - SwitchDBInstanceNetTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33173,16 +33207,16 @@ export default class Client extends OpenApi {
    * Switches the internal and public endpoints of a classic network instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Supported DPI engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for SQL Server
    * ### Before you begin
-   * - The instance has only one of the following addresses: an internal endpoint or a public endpoint.
-   * - The instance is in the Running state.
-   * - The number of switchovers within the last 24 hours is less than 20.
+   * - The instance has only an internal network endpoint or a public endpoint.
+   * - The instance status is Running.
+   * - The number of switches within the last 24 hours is less than 20.
    * - The network type of the instance is classic network.
    * ### Precautions
-   * After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.
+   * After the switch, the endpoints change. You must update the endpoints in your code and restart your application.
    * 
    * @param request - SwitchDBInstanceNetTypeRequest
    * @returns SwitchDBInstanceNetTypeResponse
@@ -33196,15 +33230,15 @@ export default class Client extends OpenApi {
    * Switches the VPC and vSwitch of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * - [Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
-   * - [Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
-   * - [Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
+   * - [Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
+   * - [Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
    * 
    * @param request - SwitchDBInstanceVpcRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33254,15 +33288,15 @@ export default class Client extends OpenApi {
    * Switches the VPC and vSwitch of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Applicable engines
+   * ### Supported database engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-   * - [Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
-   * - [Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
-   * - [Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
+   * >Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+   * - [Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
+   * - [Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
+   * - [Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
    * 
    * @param request - SwitchDBInstanceVpcRequest
    * @returns SwitchDBInstanceVpcResponse
@@ -33276,7 +33310,7 @@ export default class Client extends OpenApi {
    * Switches traffic for zero-downtime major engine version upgrades of ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
-   * Applicable engines:
+   * Supported engines:
    * * ApsaraDB RDS for PostgreSQL
    * 
    * @param request - SwitchOverMajorVersionUpgradeRequest
@@ -33347,7 +33381,7 @@ export default class Client extends OpenApi {
    * Switches traffic for zero-downtime major engine version upgrades of ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
-   * Applicable engines:
+   * Supported engines:
    * * ApsaraDB RDS for PostgreSQL
    * 
    * @param request - SwitchOverMajorVersionUpgradeRequest
@@ -33362,7 +33396,7 @@ export default class Client extends OpenApi {
    * Switches the replication task of an ApsaraDB RDS for SQL Server primary instance to a disaster recovery instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - SwitchReplicationLinkRequest
@@ -33409,7 +33443,7 @@ export default class Client extends OpenApi {
    * Switches the replication task of an ApsaraDB RDS for SQL Server primary instance to a disaster recovery instance.
    * 
    * @remarks
-   * ### Applicable engine
+   * ### Supported engine
    * ApsaraDB RDS for SQL Server.
    * 
    * @param request - SwitchReplicationLinkRequest
@@ -33418,6 +33452,56 @@ export default class Client extends OpenApi {
   async switchReplicationLink(request: $_model.SwitchReplicationLinkRequest): Promise<$_model.SwitchReplicationLinkResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.switchReplicationLinkWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs an instance switchover to switch a disaster recovery instance to a primary instance.
+   * 
+   * @param request - SwitchToPrimaryInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SwitchToPrimaryInstanceResponse
+   */
+  async switchToPrimaryInstanceWithOptions(request: $_model.SwitchToPrimaryInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SwitchToPrimaryInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.effectiveTime)) {
+      query["EffectiveTime"] = request.effectiveTime;
+    }
+
+    if (!$dara.isNull(request.forceSwitch)) {
+      query["ForceSwitch"] = request.forceSwitch;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SwitchToPrimaryInstance",
+      version: "2014-08-15",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SwitchToPrimaryInstanceResponse>(await this.callApi(params, req, runtime), new $_model.SwitchToPrimaryInstanceResponse({}));
+  }
+
+  /**
+   * Performs an instance switchover to switch a disaster recovery instance to a primary instance.
+   * 
+   * @param request - SwitchToPrimaryInstanceRequest
+   * @returns SwitchToPrimaryInstanceResponse
+   */
+  async switchToPrimaryInstance(request: $_model.SwitchToPrimaryInstanceRequest): Promise<$_model.SwitchToPrimaryInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.switchToPrimaryInstanceWithOptions(request, runtime);
   }
 
   /**
@@ -33679,7 +33763,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the billing method of an ApsaraDB RDS instance.
+   * Modifies the billable method of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -33688,7 +33772,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
    * - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html) and [Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/161875.html)
    * - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html) and [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/162756.html)
    * - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html) and [Change the billing method of an ApsaraDB RDS for SQL Server instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/162755.html)
@@ -33771,7 +33855,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the billing method of an ApsaraDB RDS instance.
+   * Modifies the billable method of an ApsaraDB RDS instance.
    * 
    * @remarks
    * ### Supported engines
@@ -33780,7 +33864,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for SQL Server
    * - ApsaraDB RDS for MariaDB
    * ### Related documentation
-   * >Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
+   * >Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
    * - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html) and [Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/161875.html)
    * - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html) and [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/162756.html)
    * - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html) and [Change the billing method of an ApsaraDB RDS for SQL Server instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/162755.html)
@@ -33848,11 +33932,11 @@ export default class Client extends OpenApi {
    * Unlocks a database account of an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS PostgreSQL
+   * ### Supported engine
+   * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Lock an account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
    * 
    * @param request - UnlockAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33902,11 +33986,11 @@ export default class Client extends OpenApi {
    * Unlocks a database account of an ApsaraDB RDS for PostgreSQL instance.
    * 
    * @remarks
-   * ### Applicable engine
-   * RDS PostgreSQL
+   * ### Supported engine
+   * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Lock an account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+   * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+   * [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
    * 
    * @param request - UnlockAccountRequest
    * @returns UnlockAccountResponse
@@ -33917,7 +34001,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from a specified ApsaraDB RDS instance.
+   * Removes tags from the specified ApsaraDB RDS instances.
    * 
    * @remarks
    * ### Supported database engines
@@ -33986,7 +34070,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from a specified ApsaraDB RDS instance.
+   * Removes tags from the specified ApsaraDB RDS instances.
    * 
    * @remarks
    * ### Supported database engines
@@ -34007,13 +34091,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the replication channel of a native replication instance.
+   * Updates the replication channel for a native replication instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * RDS MySQL
-   * ### Related feature documentation
-   * >Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
    * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
    * 
    * @param request - UpdateDBInstanceReplicationRequest
@@ -34077,13 +34161,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the replication channel of a native replication instance.
+   * Updates the replication channel for a native replication instance.
    * 
    * @remarks
-   * ### Applicable engines
-   * RDS MySQL
-   * ### Related feature documentation
-   * >Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
+   * ### Related documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
    * [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
    * 
    * @param request - UpdateDBInstanceReplicationRequest
@@ -34095,15 +34179,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades specified plug-ins in a specified database.
+   * Upgrades the specified extensions in the target database.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.
-   * ### Supported engine
-   * RDS PostgreSQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * ### Supported engines
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
+   * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - UpdatePostgresExtensionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34166,15 +34250,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades specified plug-ins in a specified database.
+   * Upgrades the specified extensions in the target database.
    * 
    * @remarks
-   * <props="china">You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.
-   * ### Supported engine
-   * RDS PostgreSQL
-   * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-   * [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+   * <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+   * ### Supported engines
+   * ApsaraDB RDS for PostgreSQL
+   * ### Related feature documentation
+   * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
+   * [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
    * 
    * @param request - UpdatePostgresExtensionsRequest
    * @returns UpdatePostgresExtensionsResponse
@@ -34191,8 +34275,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
-   * >Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
+   * >Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.
    * 
    * @param request - UpdateUserBackupFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34257,8 +34341,8 @@ export default class Client extends OpenApi {
    * ### Supported engines
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
-   * >Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+   * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
+   * >Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.
    * 
    * @param request - UpdateUserBackupFileRequest
    * @returns UpdateUserBackupFileResponse
@@ -34275,8 +34359,8 @@ export default class Client extends OpenApi {
    * ### Applicable engine
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Upgrade the database engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
+   * [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
    * 
    * @param request - UpgradeDBInstanceEngineVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34341,8 +34425,8 @@ export default class Client extends OpenApi {
    * ### Applicable engine
    * ApsaraDB RDS for MySQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * [Upgrade the database engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
+   * >Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
+   * [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
    * 
    * @param request - UpgradeDBInstanceEngineVersionRequest
    * @returns UpgradeDBInstanceEngineVersionResponse
@@ -34361,7 +34445,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
    * - [Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96059.html)
    * - [Upgrade the minor engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146895.html)
    * - [Upgrade the minor engine version of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/213582.html)
@@ -34427,7 +34511,7 @@ export default class Client extends OpenApi {
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
    * ### Related documentation
-   * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+   * >Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
    * - [Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96059.html)
    * - [Upgrade the minor engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146895.html)
    * - [Upgrade the minor engine version of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/213582.html)
@@ -34447,8 +34531,8 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
-   * [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+   * This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+   * [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
    * 
    * @param request - UpgradeDBInstanceMajorVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34573,8 +34657,8 @@ export default class Client extends OpenApi {
    * ### Supported engine
    * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
-   * [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+   * This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+   * [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
    * 
    * @param request - UpgradeDBInstanceMajorVersionRequest
    * @returns UpgradeDBInstanceMajorVersionResponse
@@ -34585,15 +34669,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.
+   * Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
-   * ### Applicable engines
-   * RDS MySQL
-   * RDS PostgreSQL
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
+   * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Major engine version upgrade check report for RDS MySQL](https://help.aliyun.com/document_detail/2794383.html)
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
+   * - [Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
    * - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/2879540.html)
    * 
    * @param request - UpgradeDBInstanceMajorVersionPrecheckRequest
@@ -34637,15 +34721,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.
+   * Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
    * 
    * @remarks
-   * ### Applicable engines
-   * RDS MySQL
-   * RDS PostgreSQL
+   * ### Supported engines
+   * ApsaraDB RDS for MySQL
+   * ApsaraDB RDS for PostgreSQL
    * ### Related documentation
-   * >Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-   * - [Major engine version upgrade check report for RDS MySQL](https://help.aliyun.com/document_detail/2794383.html)
+   * >Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
+   * - [Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
    * - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/2879540.html)
    * 
    * @param request - UpgradeDBInstanceMajorVersionPrecheckRequest
@@ -34661,12 +34745,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
+   * - RDS MySQL
+   * - RDS PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-   * - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/197465.html)
-   * - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418469.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197465.html)
+   * - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418469.html)
    * 
    * @param request - UpgradeDBProxyInstanceKernelVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34729,12 +34813,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ### Supported engines
-   * - ApsaraDB RDS for MySQL
-   * - ApsaraDB RDS for PostgreSQL
+   * - RDS MySQL
+   * - RDS PostgreSQL
    * ### Related feature documentation
-   * >Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-   * - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/197465.html)
-   * - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418469.html)
+   * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+   * - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197465.html)
+   * - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418469.html)
    * 
    * @param request - UpgradeDBProxyInstanceKernelVersionRequest
    * @returns UpgradeDBProxyInstanceKernelVersionResponse
@@ -34745,10 +34829,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+   * Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
    * 
    * @remarks
-   * Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+   * Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
    * 
    * @param request - ValidateImportTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34823,10 +34907,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+   * Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
    * 
    * @remarks
-   * Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+   * Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
    * 
    * @param request - ValidateImportTaskRequest
    * @returns ValidateImportTaskResponse

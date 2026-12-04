@@ -45,7 +45,7 @@ export declare class DescribeMaskingRulesResponseBodyDataRules extends $dara.Mod
     enabled?: string;
     /**
      * @remarks
-     * The algorithms for the rule. Multiple algorithms are supported. Additional parameters can be added for masking algorithms. Format: {name: Algorithm 1}, {name: Algorithm 2, params: {encryption position, number of encrypted digits}}.
+     * The rule algorithms. Multiple algorithms can be selected. Additional parameters can be added for masking algorithms. Format: {name: algorithm 1}, {name: algorithm 2, params: {encryption position, number of encrypted digits}}.
      *
      * @example
      * [{"name": "aes-128-gcm"},

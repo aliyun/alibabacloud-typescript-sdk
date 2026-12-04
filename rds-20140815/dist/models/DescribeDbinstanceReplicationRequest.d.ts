@@ -22,7 +22,7 @@ export declare class DescribeDBInstanceReplicationRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The resource group ID. You can leave this parameter empty.
+     * The resource group ID. This parameter can be left empty.
      *
      * @example
      * rg-acfmx****

@@ -2,13 +2,13 @@ import * as $dara from '@darabonba/typescript';
 export declare class PrecheckDuckDBDependencyResponseBodyFailedCheckItems extends $dara.Model {
     /**
      * @remarks
-     * Indicates whether the issue can be fixed with one click.
+     * Specifies whether the item can be fixed with one click.
      *
-     * - **true**: Yes. You can call the [ModifyDBInstanceConfig](https://help.aliyun.com/document_detail/2623684.html) operation to fix the issue with one click.
+     * - **true**: Yes. You can call the [ModifyDBInstanceConfig](https://help.aliyun.com/document_detail/2623684.html) operation to fix the item with one click.
      * - **false**: No.
      *
      *
-     * >Notice: If the major version of the database instance does not meet the requirements, you must [manually upgrade](https://help.aliyun.com/document_detail/2623684.html) the major version.
+     * >Notice: If the major engine version of the database instance does not meet the requirements, you must [manually upgrade](https://help.aliyun.com/document_detail/2623684.html) the instance.
      *
      * @example
      * false
@@ -44,7 +44,7 @@ export declare class PrecheckDuckDBDependencyResponseBodyFailedCheckItems extend
      *
      * - **Parameter**: parameter.
      * - **MinorVersion**: minor engine version.
-     * - **MajorVersion**: major database version.
+     * - **MajorVersion**: major engine version.
      *
      * @example
      * Parameter
@@ -64,15 +64,15 @@ export declare class PrecheckDuckDBDependencyResponseBodyFailedCheckItems extend
 export declare class PrecheckDuckDBDependencyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The check items that do not meet the prerequisites for creating a DuckDB-based analytical instance.
+     * The items that do not meet the prerequisites for creating a DuckDB-based analytical instance.
      */
     failedCheckItems?: PrecheckDuckDBDependencyResponseBodyFailedCheckItems[];
     /**
      * @remarks
-     * Indicates whether the precheck for creating a DuckDB-based analytical instance is passed. Valid values:
+     * Specifies whether the primary instance passes the precheck for creating a DuckDB-based analytical instance. Valid values:
      *
-     * - **true**: Yes.
-     * - **false**: No.
+     * - **true**: yes.
+     * - **false**: no.
      *
      * @example
      * false

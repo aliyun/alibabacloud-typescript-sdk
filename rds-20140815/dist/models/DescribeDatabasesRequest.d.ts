@@ -22,7 +22,7 @@ export declare class DescribeDatabasesRequest extends $dara.Model {
      * @remarks
      * The status of the database. Valid values:
      * * **Creating**: The database is being created.
-     * * **Running**: The database is in use.
+     * * **Running**: The database is running.
      * * **Deleting**: The database is being deleted.
      *
      * @example
@@ -33,7 +33,7 @@ export declare class DescribeDatabasesRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.
+     * The page number. Valid values: a positive integer that does not exceed the maximum value of the Integer type.
      *
      * Default value: **1**.
      *

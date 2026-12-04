@@ -108,7 +108,7 @@ export class DescribeWhitelistTemplateResponseBody extends $dara.Model {
    * The response code. Valid values:
    * - **200**: Normal.
    * - **400**: Client fault.
-   * - **401**: Failed to authenticate during identity verification.
+   * - **401**: Authentication failed.
    * - **404**: The requested page is not found.
    * - **500**: Server fault.
    * 
@@ -142,7 +142,7 @@ export class DescribeWhitelistTemplateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * ED169A3E-1657-4104-82AB-24EA8CD0DB75
@@ -150,10 +150,10 @@ export class DescribeWhitelistTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

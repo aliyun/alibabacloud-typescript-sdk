@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyActiveOperationTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The O&M task IDs. Multiple IDs are separated with commas (,).
+   * The IDs of the O&M tasks. Separate multiple IDs with commas (,).
    * 
    * @example
    * 11111,22222

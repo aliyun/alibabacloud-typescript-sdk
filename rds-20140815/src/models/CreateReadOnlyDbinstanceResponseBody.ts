@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReadOnlyDBInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The internal database connection address of the read-only instance.
+   * The internal database endpoint of the created read-only instance.
    * 
    * @example
    * rr-****.mysql.rds.aliyuncs.com
@@ -13,7 +13,7 @@ export class CreateReadOnlyDBInstanceResponseBody extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The read-only instance ID.
+   * The instance ID of the created read-only instance.
    * 
    * @example
    * rr-uf6wjk5****
@@ -29,7 +29,7 @@ export class CreateReadOnlyDBInstanceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The internal database connection port of the read-only instance.
+   * The internal database port of the created read-only instance.
    * 
    * @example
    * 3306

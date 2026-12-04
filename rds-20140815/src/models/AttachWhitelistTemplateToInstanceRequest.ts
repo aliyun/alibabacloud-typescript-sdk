@@ -23,7 +23,7 @@ export class AttachWhitelistTemplateToInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID. For more information about resource groups, see What is a resource group.
+   * The ID of the resource group. For more information about resource groups, see What is a resource group?
    * 
    * @example
    * rg-acfmy*****

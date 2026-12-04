@@ -13,7 +13,7 @@ export class DescribeDBInstanceNetInfoRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to query the ID.
+   * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
    * 
    * This parameter is required.
    * 
@@ -38,12 +38,12 @@ export class DescribeDBInstanceNetInfoRequest extends $dara.Model {
    * The reserved parameter. You do not need to configure this parameter.
    * 
    * @example
-   * test
+   * 1
    */
   flag?: number;
   /**
    * @remarks
-   * The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in the dedicated cluster belongs.
+   * The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in a dedicated cluster belongs.
    * 
    * @example
    * rgc-2ze****

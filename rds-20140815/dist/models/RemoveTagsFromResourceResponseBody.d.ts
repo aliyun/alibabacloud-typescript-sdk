@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class RemoveTagsFromResourceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * AE00ACCD-1CF9-4920-9BB9-0175EFF43405

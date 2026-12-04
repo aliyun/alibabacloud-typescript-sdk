@@ -2,10 +2,10 @@ import * as $dara from '@darabonba/typescript';
 export declare class AuthorizeRCSecurityGroupPermissionShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The rule direction. Valid values:
+     * The direction of the rule. Valid values:
      *
-     * - **ingress**: inbound traffic to the security group.
-     * - **egress**: outbound traffic from the security group.
+     * - **ingress**: inbound
+     * - **egress**: outbound
      *
      * @example
      * ingress
@@ -29,7 +29,7 @@ export declare class AuthorizeRCSecurityGroupPermissionShrinkRequest extends $da
     securityGroupId?: string;
     /**
      * @remarks
-     * The security group information.
+     * The security group rules.
      */
     securityGroupPermissionsShrink?: string;
     static names(): {

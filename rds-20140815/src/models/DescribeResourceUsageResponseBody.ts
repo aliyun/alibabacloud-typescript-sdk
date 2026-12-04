@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourceUsageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The storage space occupied by archive backups. Unit: bytes.
+   * The storage space occupied by archived backups. Unit: bytes.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class DescribeResourceUsageResponseBody extends $dara.Model {
   archiveBackupSize?: number;
   /**
    * @remarks
-   * The total storage space occupied by data backups, excluding archive backups. Unit: bytes.
+   * The total storage space occupied by data backups, excluding archived backups. Unit: bytes.
    * 
    * > For **SQL Server** instances, this parameter indicates the total size of physical backups and snapshot backups.
    * 
@@ -23,7 +23,7 @@ export class DescribeResourceUsageResponseBody extends $dara.Model {
   backupDataSize?: number;
   /**
    * @remarks
-   * The storage space occupied by snapshot backups of **SQL Server** instances. Unit: bytes. A value of 0 indicates that no data is available.
+   * The storage space occupied by snapshot backups for **SQL Server** instances. Unit: bytes. A value of 0 indicates that no data is available.
    * 
    * @example
    * 0
@@ -31,7 +31,7 @@ export class DescribeResourceUsageResponseBody extends $dara.Model {
   backupEcsSnapshotSize?: string;
   /**
    * @remarks
-   * The total storage space occupied by log backups, excluding archive backups. Unit: bytes.
+   * The total storage space occupied by log backups, excluding archived backups. Unit: bytes.
    * 
    * @example
    * 45145563
@@ -97,7 +97,7 @@ export class DescribeResourceUsageResponseBody extends $dara.Model {
   diskUsed?: number;
   /**
    * @remarks
-   * The database engine.
+   * The database engine type.
    * 
    * @example
    * MySQL
@@ -113,7 +113,7 @@ export class DescribeResourceUsageResponseBody extends $dara.Model {
   logSize?: number;
   /**
    * @remarks
-   * The storage space occupied by backups that you are billed for after the free quota is deducted. Unit: bytes.
+   * The storage space occupied by backups that are billed after the free quota is deducted. Unit: bytes.
    * 
    * @example
    * 0

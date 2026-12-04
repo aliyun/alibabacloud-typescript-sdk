@@ -22,7 +22,7 @@ export declare class DeleteDBInstanceEndpointAddressRequest extends $dara.Model 
     connectionString?: string;
     /**
      * @remarks
-     * The ID of the endpoint. You can call the DescribeDBInstanceEndpoints operation to query the ID.
+     * The endpoint ID of the instance. You can call the DescribeDBInstanceEndpoints operation to query the endpoint ID.
      *
      * This parameter is required.
      *
@@ -32,7 +32,7 @@ export declare class DeleteDBInstanceEndpointAddressRequest extends $dara.Model 
     DBInstanceEndpointId?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *

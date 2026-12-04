@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CheckInstanceExistResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the specified instance exists. Valid values:
-   * * **true**: Target instance exists.
-   * * **false**: Target instance does not exist.
+   * Indicates whether the target instance exists. Valid values:
+   * - **true**: The instance exists.
+   * - **false**: The instance does not exist.
    * 
    * @example
    * true

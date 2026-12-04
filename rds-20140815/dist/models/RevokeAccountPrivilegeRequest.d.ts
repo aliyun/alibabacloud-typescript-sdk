@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class RevokeAccountPrivilegeRequest extends $dara.Model {
     /**
      * @remarks
-     * The account name.
+     * The name of the account.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class RevokeAccountPrivilegeRequest extends $dara.Model {
     accountName?: string;
     /**
      * @remarks
-     * The instance ID. You can call DescribeDBInstances to query the instance ID.
+     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
      *
      * This parameter is required.
      *
@@ -22,7 +22,7 @@ export declare class RevokeAccountPrivilegeRequest extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * The database name. All permissions of the account on this database are revoked. Separate multiple database names with commas (,).
+     * The name of the database from which you want to revoke all permissions of the account. Separate multiple database names with commas (,).
      *
      * This parameter is required.
      *

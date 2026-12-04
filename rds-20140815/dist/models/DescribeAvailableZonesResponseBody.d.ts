@@ -30,7 +30,7 @@ export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEn
     category?: string;
     /**
      * @remarks
-     * The list of available storage types.
+     * The list of supported storage types.
      */
     supportedStorageTypes?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorysSupportedStorageTypes[];
     static names(): {
@@ -47,7 +47,7 @@ export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEn
 export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions extends $dara.Model {
     /**
      * @remarks
-     * The list of available instance editions.
+     * The list of supported instance editions.
      */
     supportedCategorys?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorys[];
     /**
@@ -72,7 +72,7 @@ export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEn
 export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines extends $dara.Model {
     /**
      * @remarks
-     * The database engine.
+     * The database engine type.
      *
      * @example
      * MySQL
@@ -80,7 +80,7 @@ export declare class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEn
     engine?: string;
     /**
      * @remarks
-     * The list of available database engine versions.
+     * The list of supported database engine versions.
      */
     supportedEngineVersions?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions[];
     static names(): {
@@ -105,7 +105,7 @@ export declare class DescribeAvailableZonesResponseBodyAvailableZones extends $d
     regionId?: string;
     /**
      * @remarks
-     * The list of available database engines.
+     * The list of supported database engine types.
      */
     supportedEngines?: DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines[];
     /**

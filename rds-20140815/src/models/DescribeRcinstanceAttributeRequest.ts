@@ -21,10 +21,10 @@ export class DescribeRCInstanceAttributeRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * Specifies the maximum number of disks attached to the instance to return. Valid values: 10 to 500.
+   * The maximum number of disks of the instance to return. Valid values: 10 to 500.
    * - If this parameter is not specified, the default value is 20.
    * - If the specified value is less than 10, the value is fixed to 10.
-   * - If the specified value is greater than or equal to 10 and less than or equal to 500, the specified value takes effect.
+   * - If the specified value is greater than or equal to 10 and less than or equal to 500, the specified value is used.
    * 
    * @example
    * 20

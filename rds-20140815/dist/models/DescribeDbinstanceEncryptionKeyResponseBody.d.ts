@@ -18,7 +18,7 @@ export declare class DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyLis
     creator?: string;
     /**
      * @remarks
-     * The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+     * The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
      *
      * @example
      * 2022-05-08T08:14:16Z
@@ -86,10 +86,9 @@ export declare class DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyLis
     origin?: string;
     /**
      * @remarks
-     * The usage of the key:
-     *
-     * - **TDE**: transparent data encryption.
-     * - **DiskEncryption**: cloud disk encryption.
+     * The usage scenario of the key. Valid values:
+     * - **TDE**: transparent data encryption
+     * - **DiskEncryption**: cloud disk encryption
      *
      * @example
      * TDE
@@ -117,7 +116,7 @@ export declare class DescribeDBInstanceEncryptionKeyResponseBody extends $dara.M
     creator?: string;
     /**
      * @remarks
-     * The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+     * The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
      *
      * @example
      * 2022-05-08T08:14:16Z

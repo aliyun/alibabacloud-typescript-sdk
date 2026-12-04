@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PrecheckDuckDBDependencyRequest extends $dara.Model {
   /**
    * @remarks
-   * The primary instance ID.
+   * The instance ID of the primary instance.
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,11 @@ export class PrecheckDuckDBDependencyRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The target node mode for the precheck. primary indicates the primary node. readOnly indicates a read-only node. If you do not specify this parameter, the default value is readOnly.
+   * The target node mode for the precheck. Valid values:
+   * - primary: the primary node.
+   * - readOnly: a read-only node.
+   * 
+   * Default value: readOnly.
    * 
    * @example
    * readOnly

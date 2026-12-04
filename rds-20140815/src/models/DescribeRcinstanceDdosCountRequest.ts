@@ -21,7 +21,7 @@ export class DescribeRCInstanceDdosCountRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The region ID of the RDS Custom instance.
+   * The region ID of the Custom instance.
    * 
    * @example
    * cn-beijing

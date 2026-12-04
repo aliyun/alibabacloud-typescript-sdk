@@ -13,7 +13,7 @@ export declare class DescribeLocalAvailableRecoveryTimeRequest extends $dara.Mod
     ownerId?: number;
     /**
      * @remarks
-     * The region ID. You can call the DescribeRegions operation to query the region ID.
+     * The region ID. You can call the DescribeRegions operation to query available regions.
      *
      * @example
      * cn-hangzhou

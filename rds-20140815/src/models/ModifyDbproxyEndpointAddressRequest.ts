@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBProxyEndpointAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID. You can call the DescribeDBInstances operation to query the ID.
+   * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
    * 
    * This parameter is required.
    * 
@@ -20,7 +20,7 @@ export class ModifyDBProxyEndpointAddressRequest extends $dara.Model {
    * * **VPC** (default): VPC
    * 
    * 
-   * > This parameter is required when the database engine is RDS MySQL.
+   * > This parameter is required when the database engine is ApsaraDB RDS for MySQL.
    * 
    * @example
    * Public
@@ -38,7 +38,7 @@ export class ModifyDBProxyEndpointAddressRequest extends $dara.Model {
   DBProxyEndpointId?: string;
   /**
    * @remarks
-   * **[Deprecated]** You do not need to configure this parameter.
+   * Deprecated. You do not need to specify this parameter.
    * 
    * @example
    * normal
@@ -47,7 +47,7 @@ export class ModifyDBProxyEndpointAddressRequest extends $dara.Model {
   /**
    * @remarks
    * The prefix of the new database proxy endpoint. You can customize the prefix.
-   * >You must specify at least one of the **DBProxyNewConnectString** and **DBProxyNewConnectStringPort** parameters.
+   * > You must specify at least one of the **DBProxyNewConnectString** and **DBProxyNewConnectStringPort** parameters.
    * 
    * @example
    * test123456
@@ -56,7 +56,7 @@ export class ModifyDBProxyEndpointAddressRequest extends $dara.Model {
   /**
    * @remarks
    * The port of the new database proxy endpoint. You can customize the port.
-   * >You must specify at least one of the **DBProxyNewConnectString** and **DBProxyNewConnectStringPort** parameters.
+   * > You must specify at least one of the **DBProxyNewConnectString** and **DBProxyNewConnectStringPort** parameters.
    * 
    * @example
    * 3307

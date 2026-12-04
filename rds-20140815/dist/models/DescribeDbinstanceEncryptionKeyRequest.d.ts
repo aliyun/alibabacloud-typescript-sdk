@@ -20,7 +20,7 @@ export declare class DescribeDBInstanceEncryptionKeyRequest extends $dara.Model 
     ownerId?: number;
     /**
      * @remarks
-     * The region ID of the instance. You can call the DescribeRegions operation to query the region ID.
+     * The region ID of the instance. You can call the DescribeRegions operation to obtain the region ID.
      *
      * @example
      * cn-hangzhou
@@ -31,7 +31,7 @@ export declare class DescribeDBInstanceEncryptionKeyRequest extends $dara.Model 
     securityToken?: string;
     /**
      * @remarks
-     * The ID of the destination region. You can call the DescribeRegions operation to query the region ID.
+     * The ID of the destination region. You can call the DescribeRegions operation to obtain the region ID.
      *
      * @example
      * cn-qingdao

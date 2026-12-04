@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyReadonlyInstanceDelayReplicationTimeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the read-only instance.
+   * The ID of the read-only instance.
    * 
    * @example
    * rr-bp****

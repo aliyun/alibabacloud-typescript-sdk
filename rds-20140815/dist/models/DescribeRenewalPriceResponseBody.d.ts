@@ -18,7 +18,7 @@ export declare class DescribeRenewalPriceResponseBodyPriceInfoActivityInfo exten
     errorCode?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful.
+     * Indicates whether the request is successful.
      *
      * @example
      * Success
@@ -80,7 +80,7 @@ export declare class DescribeRenewalPriceResponseBodyPriceInfoRuleIds extends $d
 export declare class DescribeRenewalPriceResponseBodyPriceInfo extends $dara.Model {
     /**
      * @remarks
-     * The pricing information.
+     * The promotion information.
      */
     activityInfo?: DescribeRenewalPriceResponseBodyPriceInfoActivityInfo;
     coupons?: DescribeRenewalPriceResponseBodyPriceInfoCoupons;
@@ -159,12 +159,12 @@ export declare class DescribeRenewalPriceResponseBodyRules extends $dara.Model {
 export declare class DescribeRenewalPriceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The pricing information.
+     * The price information.
      */
     priceInfo?: DescribeRenewalPriceResponseBodyPriceInfo;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * DC9F4EF6-D038-4405-B497-1F48E722C9F2

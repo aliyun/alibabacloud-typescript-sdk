@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAllWhitelistTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable fuzzy match. Valid values:
+   * Specifies whether to enable fuzzy search. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: enables fuzzy search.
+   * - **false**: disables fuzzy search.
    * 
    * @example
    * true
@@ -26,7 +26,7 @@ export class DescribeAllWhitelistTemplateRequest extends $dara.Model {
   maxRecordsPerPage?: number;
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * This parameter is required.
    * 
@@ -54,7 +54,7 @@ export class DescribeAllWhitelistTemplateRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the whitelist template. Specify this parameter for fuzzy match. You can call the DescribeWhitelistTemplate operation to obtain the template name.
+   * The name of the whitelist template. Specify this parameter to perform a fuzzy search. You can call the DescribeWhitelistTemplate operation to obtain the template name.
    * 
    * @example
    * template

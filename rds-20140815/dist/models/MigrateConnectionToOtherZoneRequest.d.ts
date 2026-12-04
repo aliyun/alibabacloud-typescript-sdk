@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class MigrateConnectionToOtherZoneRequest extends $dara.Model {
     /**
      * @remarks
-     * The endpoint of the instance. This endpoint is specified during creation and is used to generate a connection string.
+     * The connection endpoint of the instance. This endpoint is specified during creation and is used to generate a connection string.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class MigrateConnectionToOtherZoneRequest extends $dara.Model {
     connectionString?: string;
     /**
      * @remarks
-     * Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+     * The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
      *
      * This parameter is required.
      *

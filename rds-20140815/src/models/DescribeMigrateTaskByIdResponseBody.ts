@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The type of the OSS backup migration task. Valid values:
+   * The type of the backup-to-cloud task. Valid values:
    * 
-   * - **FULL**: restores data by using a full log file.
-   * - **UPDF**: restores incremental data by using differential or log log files.
+   * - **FULL**: restores data by using a full backup file.
+   * - **UPDF**: restores incremental data by using an incremental backup file or a log file.
    * 
    * @example
    * FULL
@@ -16,7 +16,7 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   backupMode?: string;
   /**
    * @remarks
-   * The time when the OSS backup migration task was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The time when the backup-to-cloud task was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
    * 
    * @example
    * 2020-05-30T12:11:04Z
@@ -40,7 +40,7 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The description of the OSS backup migration task.
+   * The description of the backup-to-cloud task.
    * 
    * @example
    * Success to DBCC checkdb asynchronously
@@ -48,7 +48,7 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the OSS backup migration task ended. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The time when the backup-to-cloud task ended. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
    * 
    * @example
    * 2021-05-30T15:15:05Z
@@ -58,8 +58,8 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
    * @remarks
    * Specifies whether the import overwrites the existing database. Valid values: 
    * 
-   * - **False**: no
-   * - **True**: yes
+   * - **False**: no.
+   * - **True**: yes.
    * 
    * @example
    * False
@@ -67,7 +67,7 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   isDBReplaced?: string;
   /**
    * @remarks
-   * The ID of the OSS backup migration task.
+   * The ID of the OSS backup-to-cloud task.
    * 
    * @example
    * 235943
@@ -83,8 +83,7 @@ export class DescribeMigrateTaskByIdResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the OSS backup migration task. Valid values:
-   * 
+   * The status of the backup-to-cloud task. Valid values:
    * - **NoStart**: The task is not started.
    * - **Running**: The task is running.
    * - **Success**: The task is successful.

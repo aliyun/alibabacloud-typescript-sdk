@@ -63,7 +63,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token used to return more results. If a query does not return all results, pass in the token returned from the previous query to continue the query.
+   * The token used to retrieve the next page of results. If a query does not return all results, you can pass the token returned from the previous query to continue the query.
    * 
    * @example
    * 212db86sca4384811e0b5e8707ec21345
