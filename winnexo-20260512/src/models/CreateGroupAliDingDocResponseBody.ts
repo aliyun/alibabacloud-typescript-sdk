@@ -13,7 +13,7 @@ export class CreateGroupAliDingDocResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId
@@ -48,7 +48,7 @@ export class CreateGroupAliDingDocResponseBody extends $dara.Model {
    * The image name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
@@ -69,7 +69,7 @@ export class CreateGroupAliDingDocResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The original project ID.
+   * The source project ID.
    * 
    * @example
    * src_feishu_doc_1
@@ -77,7 +77,7 @@ export class CreateGroupAliDingDocResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The task running status.
+   * The running status of the task.
    * 
    * @example
    * {\"observedGeneration\": 7, \"servicesInstances\": {}, \"observedTime\": \"2025-12-17T11:57:07Z\", \"servicesWithPendingChanges\": [], \"latestEnvironmentDeploymentName\": \"manual-1765972627273-k7GZvr\"}

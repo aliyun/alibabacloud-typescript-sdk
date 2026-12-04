@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.
+   * The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -13,7 +13,7 @@ export class GetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $da
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -45,7 +45,7 @@ export class GetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $da
 export class GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.
+   * The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -53,7 +53,7 @@ export class GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends $
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -85,7 +85,7 @@ export class GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends $
 export class GetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.
+   * The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -93,7 +93,7 @@ export class GetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends $
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -125,7 +125,7 @@ export class GetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends $
 export class GetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.Model {
   /**
    * @remarks
-   * The override executor. A null value indicates that the default is used.
+   * The override executor. A null value indicates the default.
    * 
    * @example
    * {"type":"AGENT","id":"agent_1001"}
@@ -133,7 +133,7 @@ export class GetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.Mod
   executor?: GetWorkflowNodeConfigurationResponseBodyOverridesExecutor;
   /**
    * @remarks
-   * The override model runtime profile. A null value indicates that the default is used.
+   * The override model runtime profile. A null value indicates the default.
    * 
    * @example
    * qwen-max
@@ -141,7 +141,7 @@ export class GetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.Mod
   model?: string;
   /**
    * @remarks
-   * The list of override responsible user IDs. A null value indicates that the default is used.
+   * The list of override responsible user IDs. A null value indicates the default.
    * 
    * @example
    * [10001]
@@ -197,7 +197,7 @@ export class GetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The configuration version. It is used as the expectedVersion when updating or restoring the configuration.
+   * The configuration version. This value is used as the expectedVersion when updating or resuming.
    * 
    * @example
    * 3
@@ -277,7 +277,7 @@ export class GetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The override values for the instance. If a field is null, the default value of the template is used.
+   * The override values for the instance. If a field is null, the default value from the template is used.
    * 
    * @example
    * {"model":"qwen-max-plus"}
@@ -293,7 +293,7 @@ export class GetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The state refresh cursor. This cannot be used as a configuration version.
+   * The state refresh cursor. This value cannot be used as the configuration version.
    * 
    * @example
    * 8
@@ -301,7 +301,7 @@ export class GetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   stateVersion?: number;
   /**
    * @remarks
-   * The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.
+   * The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.
    * 
    * @example
    * 2026-11-05T08:00:00Z
@@ -309,7 +309,7 @@ export class GetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.
+   * The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.
    * 
    * @example
    * 10001

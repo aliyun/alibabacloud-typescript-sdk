@@ -13,7 +13,7 @@ export class UpdateSourceContentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -21,7 +21,7 @@ export class UpdateSourceContentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The username.
+   * The user name.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class UpdateSourceContentResponseBody extends $dara.Model {
    * @remarks
    * The source type of the dictionary file. Valid values:
    * - OSS: Object Storage Service (OSS).
-   * - ORIGIN: retains the previously uploaded dictionary.
+   * - ORIGIN: The previously uploaded dictionary is retained.
    * 
    * This parameter is required.
    * 

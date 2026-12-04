@@ -24,7 +24,7 @@ export class CreateUserWithGroupsResponseBody extends $dara.Model {
    * The display name of the user.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   displayName?: string;
   /**

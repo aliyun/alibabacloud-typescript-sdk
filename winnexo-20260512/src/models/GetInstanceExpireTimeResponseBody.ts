@@ -13,7 +13,7 @@ export class GetInstanceExpireTimeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether a standard package instance is found.
+   * Indicates whether the standard package instance is found.
    * 
    * @example
    * true
@@ -38,10 +38,10 @@ export class GetInstanceExpireTimeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The instance status. Valid values:
-   * - RUNNING: Running.
-   * - TERMINATED: Terminated.
-   * - COMPLETED: Completed.
-   * - ERROR: Error.
+   * - RUNNING: The instance is running.
+   * - TERMINATED: The instance is terminated.
+   * - COMPLETED: The instance is completed.
+   * - ERROR: An error occurred.
    * 
    * @example
    * string_value
@@ -49,7 +49,7 @@ export class GetInstanceExpireTimeResponseBody extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * ok

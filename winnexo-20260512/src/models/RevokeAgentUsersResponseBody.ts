@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAgentUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class RevokeAgentUsersResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This is empty when the call succeeds.
+   * The error message. This parameter is empty if the request is successful.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class RevokeAgentUsersResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -29,7 +29,7 @@ export class RevokeAgentUsersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of records successfully revoked in this call.
+   * The number of records successfully revoked in this request.
    * 
    * @example
    * 1

@@ -13,7 +13,7 @@ export class MoveGroupResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collaboration space ID.
+   * The ID of the collaboration workspace.
    * 
    * @example
    * group_example
@@ -29,7 +29,7 @@ export class MoveGroupResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -37,7 +37,7 @@ export class MoveGroupResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The directory ID before the move.
+   * The ID of the directory before the move.
    * 
    * @example
    * example
@@ -45,7 +45,7 @@ export class MoveGroupResourceResponseBody extends $dara.Model {
   sourceDirectoryId?: string;
   /**
    * @remarks
-   * The ID of the moved resource. This value remains unchanged before and after the move.
+   * The ID of the moved resource. The ID remains unchanged before and after the move.
    * 
    * @example
    * example
@@ -53,7 +53,7 @@ export class MoveGroupResourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The directory ID after the move.
+   * The ID of the directory after the move.
    * 
    * @example
    * example

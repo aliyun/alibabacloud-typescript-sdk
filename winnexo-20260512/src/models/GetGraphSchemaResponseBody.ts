@@ -13,7 +13,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The graph name.
+   * The name of the graph.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ok
@@ -39,7 +39,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The active QueryAgent registered schema ID corresponding to the graph. The value is null if not yet registered.
+   * The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.
    * 
    * @example
    * schema_123456
@@ -57,7 +57,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   schemaVersion?: string;
   /**
    * @remarks
-   * The raw YAML text of the Graph Schema trimmed by READ permissions, retaining $ref references within the authorized subgraph.
+   * The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class GrantAgentUsersResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of authorization records processed in this request, including both newly created and updated records.
+   * The number of authorization records processed in this request, including newly created and updated records.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class GrantAgentUsersResponseBody extends $dara.Model {
   grantedCount?: number;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful

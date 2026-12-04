@@ -13,15 +13,15 @@ export class SaveGroupOutputFileToGroupResourceResponseBodyResults extends $dara
   errorCode?: string;
   /**
    * @remarks
-   * The error description (internationalized based on the request locale), returned when the operation fails.
+   * The error description, returned when the operation fails. The description is internationalized based on the requested locale.
    * 
    * @example
-   * Group output does not exist
+   * The group deliverable does not exist
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The output item ID.
+   * The deliverable detail ID.
    * 
    * @example
    * item-1
@@ -29,7 +29,7 @@ export class SaveGroupOutputFileToGroupResourceResponseBodyResults extends $dara
   itemId?: string;
   /**
    * @remarks
-   * The sourceId of the newly created resource, returned when the operation is successful.
+   * The source ID of the newly created resource, returned when the operation is successful.
    * 
    * @example
    * exampleSourceId

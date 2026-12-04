@@ -13,7 +13,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   baseContentHash?: string;
   /**
    * @remarks
-   * The active schema version number on which the draft is based.
+   * The version number of the active schema on which the draft is based.
    * 
    * @example
    * 1.2.0
@@ -21,7 +21,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   baseSchemaVersion?: string;
   /**
    * @remarks
-   * The unique ID of the draft change. This ID is referenced when you revoke a draft or publish changes.
+   * The unique ID of the draft change, which is referenced when revoking or publishing the draft.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   draftChangeId?: number;
   /**
    * @remarks
-   * The hash of the online content on which the draft was based when it was saved (draft starting point). The value is a 64-character SHA-256 hexadecimal string.
+   * The online content hash on which the draft was based when it was saved, which serves as the starting point of the draft. The value is a 64-character SHA-256 hexadecimal string.
    * 
    * @example
    * a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
@@ -39,7 +39,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   draftContentHash?: string;
   /**
    * @remarks
-   * The edit mode. In the current implementation, the value is always YAML, which corresponds to sourceType.
+   * The edit mode. The current implementation is always YAML, which corresponds to sourceType.
    * 
    * @example
    * ADVANCED
@@ -47,7 +47,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   editMode?: string;
   /**
    * @remarks
-   * The actual publish effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
+   * The actual publishing effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
    * 
    * @example
    * UPDATE
@@ -55,7 +55,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   effectiveOperation?: string;
   /**
    * @remarks
-   * The element type. Currently, only text is supported.
+   * The element type. Only text is supported.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The last modification time in ISO 8601 format.
+   * The update time in ISO 8601 format.
    * 
    * @example
    * 2026-09-08T10:30:00+00:00
@@ -81,12 +81,14 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * Indicates whether the draft baseline has expired. The value is true if the hash of the online content at the time the draft was saved is inconsistent with the hash of the current active content. The ONLINE_CHANGED risk is prompted during publishing.
+   * Specifies whether the draft baseline has expired. If the online content hash when the draft was saved is inconsistent with the current active content hash, the value is true, which indicates an ONLINE_CHANGED risk during publishing. Valid values:
+   * - true: The draft baseline has expired.
+   * - false: The draft baseline has not expired.
    * 
    * This parameter is required.
    * 
    * @example
-   * true/false
+   * true
    */
   hasOnlineChanged?: boolean;
   /**
@@ -99,7 +101,7 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The resource name of the agent at runtime.
+   * The resource name in the agent runtime.
    * 
    * This parameter is required.
    * 
@@ -119,10 +121,10 @@ export class ListGraphDraftResourcesResponseBodyItems extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The online risk aggregation JSON text (risk_code / risk_message). The value is null if no risk exists.
+   * The aggregated JSON text of online risks, including risk_code and risk_message. If no risk exists, the value is null.
    * 
    * @example
-   * {"risk_code": "ONLINE_CHANGED", "risk_message": "The online content has changed."}
+   * {"risk_code": "ONLINE_CHANGED", "risk_message": "The online content has changed"}
    */
   risk?: string;
   /**
@@ -193,12 +195,12 @@ export class ListGraphDraftResourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The MCP card list.
+   * The list of MCP cards.
    */
   items?: ListGraphDraftResourcesResponseBodyItems[];
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * ok
@@ -206,7 +208,7 @@ export class ListGraphDraftResourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

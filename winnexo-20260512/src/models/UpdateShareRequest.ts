@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateShareRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class UpdateShareRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -21,7 +21,7 @@ export class UpdateShareRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -37,10 +37,10 @@ export class UpdateShareRequest extends $dara.Model {
   outputItemId?: string;
   /**
    * @remarks
-   * The name of the output item. This parameter must be used together with sessionId.
+   * The output name. This parameter must be used together with sessionId.
    * 
    * @example
-   * Quarterly Review.pptx
+   * Quarterly_Review.pptx
    */
   outputItemName?: string;
   /**
@@ -62,8 +62,8 @@ export class UpdateShareRequest extends $dara.Model {
   /**
    * @remarks
    * The sharing scope. Valid values:
-   * - PUBLIC: Accessible to all users.
-   * - SPECIFIED: Accessible to specified users or user groups.
+   * - PUBLIC: accessible to all users
+   * - SPECIFIED: accessible to specified users or user groups
    * 
    * @example
    * SPECIFIED
@@ -79,7 +79,7 @@ export class UpdateShareRequest extends $dara.Model {
   shareEnabled?: boolean;
   /**
    * @remarks
-   * The list of user group IDs within the specified scope. Pass an empty array to clear the list.
+   * The list of user group IDs for the specified scope. Pass an empty array to clear the list.
    * 
    * @example
    * ["group-1"]
@@ -87,7 +87,7 @@ export class UpdateShareRequest extends $dara.Model {
   shareUserGroupIds?: string[];
   /**
    * @remarks
-   * The list of platform user IDs within the specified scope. Pass an empty array to clear the list.
+   * The list of platform user IDs for the specified scope. Pass an empty array to clear the list.
    * 
    * @example
    * [10001]
@@ -96,9 +96,9 @@ export class UpdateShareRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the current permission. Valid values:
-   * - period: Period type.
-   * - objective: Objective type.
-   * - kr: Key result type.
+   * - period: period type
+   * - objective: objective type
+   * - kr: key result type
    * 
    * This parameter is required.
    * 

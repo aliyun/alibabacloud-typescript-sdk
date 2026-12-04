@@ -59,7 +59,7 @@ export class CreateKnowledgeBaseFeishuDocRequestObjectBindings extends $dara.Mod
 export class CreateKnowledgeBaseFeishuDocRequestSyncConfig extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for the timed scheduling task.
+   * The cron expression for the timed scheduling node.
    * 
    * @example
    * 0 * * * *
@@ -67,7 +67,7 @@ export class CreateKnowledgeBaseFeishuDocRequestSyncConfig extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable or disable synchronization.
+   * **Enable/Disable**
    * 
    * This parameter is required.
    * 
@@ -77,7 +77,7 @@ export class CreateKnowledgeBaseFeishuDocRequestSyncConfig extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The synchronization preset: hourly or daily_2am.
+   * The synchronization preset, such as hourly or daily_2am.
    * 
    * @example
    * custom
@@ -111,7 +111,7 @@ export class CreateKnowledgeBaseFeishuDocRequestSyncConfig extends $dara.Model {
 export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -127,7 +127,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * This parameter is required.
    * 
@@ -137,7 +137,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The document URL.
+   * The URL of the document.
    * 
    * This parameter is required.
    * 
@@ -150,15 +150,15 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
    * The mirror name.
    * 
    * @example
-   * Enterprise Policy
+   * Enterprise policies
    */
   name?: string;
   /**
    * @remarks
-   * The meeting notes content (optional). Used for auxiliary analysis.
+   * The content of the meeting notes (optional), which is used for auxiliary analysis.
    * 
    * @example
-   * Extract applicable scope and key clauses
+   * Extract the scope of application and key clauses
    */
   notes?: string;
   /**
@@ -168,7 +168,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   objectBindings?: CreateKnowledgeBaseFeishuDocRequestObjectBindings[];
   /**
    * @remarks
-   * The digital employee name (operating object name, optional).
+   * The name of the digital employee (operating object name, optional).
    * 
    * @example
    * Enterprise Knowledge Assistant
@@ -176,7 +176,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -184,7 +184,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -192,10 +192,10 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The resource tags (optional, a JSON string list such as ["tagA","tagB"]).
+   * The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
    * 
    * @example
-   * ["policy"]
+   * ["Policies"]
    */
   sourceTags?: string;
   /**
@@ -205,7 +205,7 @@ export class CreateKnowledgeBaseFeishuDocRequest extends $dara.Model {
   syncConfig?: CreateKnowledgeBaseFeishuDocRequestSyncConfig;
   /**
    * @remarks
-   * The tenant ID.
+   * The ID of the effective tenant.
    * 
    * @example
    * 10000

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the user who created the version.
+   * The user ID of the creator of the version.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   createdByUserId?: number;
   /**
    * @remarks
-   * The description of the template for this version. This can be used for display when version v1 has no version description.
+   * The template description of the version. This can be displayed when v1 has no version description.
    * 
    * @example
    * Automatically generate weekly reports
@@ -45,7 +45,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   gmtSubmitted?: string;
   /**
    * @remarks
-   * Indicates whether the version is the only current active version.
+   * Indicates whether this is the only current active version.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   isEffective?: boolean;
   /**
    * @remarks
-   * The name of the template for this version.
+   * The template name of the version.
    * 
    * @example
    * example
@@ -61,7 +61,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The submitted version number on which this version is based. This is empty for a newly created v1 version. Saving or submitting a draft retains the original source version.
+   * The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
    * 
    * @example
    * v1
@@ -69,7 +69,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   sourceVersion?: string;
   /**
    * @remarks
-   * The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).
+   * The version status. Valid values: DRAFT and SUBMITTED.
    * 
    * @example
    * DRAFT
@@ -77,7 +77,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   status?: string;
   /**
    * @remarks
-   * The number of steps in this version.
+   * The number of steps in the version.
    * 
    * @example
    * 3
@@ -85,7 +85,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   stepCount?: number;
   /**
    * @remarks
-   * The ID of the user who submitted the version. This is empty for a draft.
+   * The user ID of the user who submitted the version. This is empty for a draft.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   submittedByUserId?: number;
   /**
    * @remarks
-   * The ID of the user who last modified the version.
+   * The user ID of the last user who modified the version.
    * 
    * @example
    * 1
@@ -112,7 +112,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
    * The persisted version change description. An empty value indicates that no description is provided.
    * 
    * @example
-   * Added an approval step
+   * Added approval step
    */
   versionDescription?: string;
   static names(): { [key: string]: string } {
@@ -184,12 +184,12 @@ export class DeleteWorkflowTemplateVersionResponseBody extends $dara.Model {
    * All remaining versions after deletion, sorted in descending order by version number.
    * 
    * @example
-   * [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Add a review step"}]
+   * [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Added approval step"}]
    */
   items?: DeleteWorkflowTemplateVersionResponseBodyItems[];
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -205,7 +205,7 @@ export class DeleteWorkflowTemplateVersionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the template.
+   * The template ID.
    * 
    * @example
    * tpl_example

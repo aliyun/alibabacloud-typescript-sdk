@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupAliDingChatRequestUpdateFrequency extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for timed scheduling.
+   * The cron expression for the timed scheduling node.
    * 
    * @example
    * 0 2 * * *
@@ -57,7 +57,7 @@ export class CreateGroupAliDingChatRequestUpdateFrequency extends $dara.Model {
 export class CreateGroupAliDingChatRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -65,7 +65,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The session ID, typically used for JSSDK.
+   * The chat ID, typically used for JSSDK.
    * 
    * This parameter is required.
    * 
@@ -75,10 +75,10 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   chatId?: string;
   /**
    * @remarks
-   * The group chat name.
+   * The name of the group chat.
    * 
    * @example
-   * CustomerProjectGroup
+   * Customer Project Group
    */
   chatName?: string;
   /**
@@ -109,7 +109,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The start time for collecting chat history.
+   * The start time for collecting chat records.
    * 
    * This parameter is required.
    * 
@@ -119,15 +119,15 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   historyStartTime?: string;
   /**
    * @remarks
-   * The meeting notes content (optional). The notes are used for auxiliary analysis.
+   * The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
    * 
    * @example
-   * Focus on identifying customer demands and to-do items
+   * Focus on identifying customer demands and to-dos
    */
   notes?: string;
   /**
    * @remarks
-   * The name of the digital employee (operating object name, optional).
+   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * my-agent
@@ -135,7 +135,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -143,7 +143,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -151,15 +151,15 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The resource tags (optional, a JSON string list, such as ["tagA","tagB"]).
+   * The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
    * 
    * @example
-   * ["Customer","GroupChat"]
+   * ["Customer","Group chat"]
    */
   sourceTags?: string;
   /**
    * @remarks
-   * The tenant ID.
+   * The effective tenant ID.
    * 
    * @example
    * 10000

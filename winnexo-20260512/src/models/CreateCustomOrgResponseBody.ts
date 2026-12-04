@@ -21,7 +21,7 @@ export class CreateCustomOrgResponseBody extends $dara.Model {
   corpId?: string;
   /**
    * @remarks
-   * The organization name.
+   * The name of the organization.
    * 
    * @example
    * string_value
@@ -29,7 +29,7 @@ export class CreateCustomOrgResponseBody extends $dara.Model {
   corpName?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * successful

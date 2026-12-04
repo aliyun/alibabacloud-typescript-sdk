@@ -13,7 +13,7 @@ export class RenameKnowledgeBaseSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The last modified time.
+   * The last update time.
    * 
    * @example
    * string_value
@@ -37,7 +37,7 @@ export class RenameKnowledgeBaseSourceResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -53,7 +53,7 @@ export class RenameKnowledgeBaseSourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The data source status after re-parsing.
+   * The status of the data source after re-parsing.
    * 
    * @example
    * READY

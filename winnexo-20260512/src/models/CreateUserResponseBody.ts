@@ -53,7 +53,7 @@ export class CreateUserResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The user ID in the WINNEXO platform.
+   * The WINNEXO platform user ID.
    * 
    * @example
    * 1

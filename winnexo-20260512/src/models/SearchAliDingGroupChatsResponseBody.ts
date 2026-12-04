@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchAliDingGroupChatsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The conversation ID. This ID is typically used for JSSDK.
+   * The conversation ID, which is generally used for JSSDK.
    * 
    * @example
    * cid-example
@@ -13,11 +13,11 @@ export class SearchAliDingGroupChatsResponseBodyItems extends $dara.Model {
   chatId?: string;
   /**
    * @remarks
-   * The conversation type. Valid values:
-   * - **0**: one-on-one chat.
-   * - **1**: group chat.
+   * The type of the conversation:
+   * - **0**: One-on-one chat
+   * - **1**: Group chat
    * 
-   * > For a one-on-one chat, you do not need to specify **openConversationId**. Specify the employee ID in **receiverUserIdList**. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
+   * > For a one-on-one chat, **openConversationId** is not required. Set **receiverUserIdList** to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
    * 
    * @example
    * INTERNAL_GROUP
@@ -25,7 +25,7 @@ export class SearchAliDingGroupChatsResponseBodyItems extends $dara.Model {
   conversationType?: string;
   /**
    * @remarks
-   * Indicates whether the current user has enabled the Do Not Disturb mode.
+   * Indicates whether the current user has enabled the do-not-disturb mode.
    * 
    * @example
    * false
@@ -90,7 +90,7 @@ export class SearchAliDingGroupChatsResponseBody extends $dara.Model {
   items?: SearchAliDingGroupChatsResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

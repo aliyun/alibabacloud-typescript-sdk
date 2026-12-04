@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -23,7 +23,7 @@ export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The configuration version returned by the read API. This must be a non-negative integer. Refresh the data if a version conflict occurs.
+   * The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * The current physical plan ID.
+   * The ID of the current physical plan.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The business node key.
+   * The key of the business node.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -61,7 +61,7 @@ export class ResetWorkflowNodeConfigurationRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001

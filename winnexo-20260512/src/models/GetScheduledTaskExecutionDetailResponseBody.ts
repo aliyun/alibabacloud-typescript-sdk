@@ -126,7 +126,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The completion time (ISO 8601).
+   * The completion time (ISO8601).
    * 
    * @example
    * string_value
@@ -134,7 +134,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   completedAt?: string;
   /**
    * @remarks
-   * The complete execution content.
+   * The full execution content.
    * 
    * @example
    * Sample content
@@ -142,7 +142,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The ID of the actual session used for this task execution.
+   * The actual session ID used for this task execution.
    * 
    * @example
    * exampleConversationId
@@ -187,7 +187,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   files?: GetScheduledTaskExecutionDetailResponseBodyFiles[];
   /**
    * @remarks
-   * The creation time (ISO 8601).
+   * The creation time (ISO8601).
    * 
    * @example
    * string_value
@@ -232,7 +232,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   pushResult?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -248,7 +248,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   skillCodes?: string[];
   /**
    * @remarks
-   * The start time (ISO 8601).
+   * The start time (ISO8601).
    * 
    * @example
    * string_value

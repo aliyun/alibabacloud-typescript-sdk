@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendWorkItemMessageRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class SendWorkItemMessageRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The ID of the collaboration space.
+   * The collaboration space ID.
    * 
    * This parameter is required.
    * 
@@ -28,12 +28,12 @@ export class SendWorkItemMessageRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Compile a list of next steps based on the previous discussion
+   * Compile a list of next steps based on our recent discussion
    */
   content?: string;
   /**
    * @remarks
-   * The conversation ID returned by the API operation for creating a free exploration. You must specify at least one of this parameter and workItemId. If both are specified, they must match.
+   * The conversation ID returned when creating a free exploration session. You must specify at least one of workItemId and conversationId. If both are specified, they must be consistent.
    * 
    * @example
    * 01234567-89ab-4def-8123-456789abcdef
@@ -41,7 +41,7 @@ export class SendWorkItemMessageRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -49,7 +49,7 @@ export class SendWorkItemMessageRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -65,7 +65,7 @@ export class SendWorkItemMessageRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The ID of the free exploration work item. This parameter is compatible with the legacy-topic:<conversationId> format. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session.
+   * The free exploration work item ID. This parameter is compatible with the legacy-topic:<conversationId> format. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session.
    * 
    * @example
    * wi_0123456789abcdef0123456789abcdef

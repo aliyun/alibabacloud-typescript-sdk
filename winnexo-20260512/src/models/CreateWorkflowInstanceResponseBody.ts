@@ -13,7 +13,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNode extends $dara.Model {
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital worker.
+   * The identifier of the handler or digital employee.
    * 
    * @example
    * user_10086
@@ -32,7 +32,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNode extends $dara.Model {
    * The display name of the node.
    * 
    * @example
-   * Requirement Confirmation
+   * Requirement confirmation
    */
   nodeName?: string;
   /**
@@ -93,7 +93,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNodes extends $dara.Model 
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital worker.
+   * The identifier of the handler or digital employee.
    * 
    * @example
    * user_10086
@@ -112,7 +112,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNodes extends $dara.Model 
    * The display name of the node.
    * 
    * @example
-   * Requirement Confirmation
+   * Requirement confirmation
    */
   nodeName?: string;
   /**
@@ -173,7 +173,7 @@ export class CreateWorkflowInstanceResponseBodyProgress extends $dara.Model {
   completedCount?: number;
   /**
    * @remarks
-   * The total number of visible nodes in the current graph. This is not fixed to six nodes.
+   * The total number of visible nodes in the current graph. This value is not fixed to six nodes.
    * 
    * @example
    * 5
@@ -205,7 +205,7 @@ export class CreateWorkflowInstanceResponseBodyProgress extends $dara.Model {
 export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique external requirement ID in the workspace.
+   * The unique external requirement ID within the workspace.
    * 
    * @example
    * REQ-1001
@@ -221,7 +221,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collaboration workspace ID.
+   * The ID of the collaboration workspace.
    * 
    * @example
    * cg_20261016_abc123
@@ -237,7 +237,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The first active node. This value is null in the desired state.
+   * The first active node. This value is null in the terminal state.
    */
   currentNode?: CreateWorkflowInstanceResponseBodyCurrentNode;
   /**
@@ -247,7 +247,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   currentNodes?: CreateWorkflowInstanceResponseBodyCurrentNodes[];
   /**
    * @remarks
-   * The time when the current plan reached the desired state. This value is null if the plan has not ended.
+   * The time when the current plan reached the terminal state. This value is null if the plan has not ended.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -255,10 +255,10 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   endedAt?: string;
   /**
    * @remarks
-   * The external initiator label. This label is not used for authentication.
+   * The label of the external initiator. This field is not used for authentication.
    * 
    * @example
-   * External Initiator Zhang San
+   * External initiator Zhang San
    */
   initiator?: string;
   /**
@@ -287,7 +287,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   pauseScope?: string;
   /**
    * @remarks
-   * The current physical plan revision ID.
+   * The revision ID of the current physical plan.
    * 
    * @example
    * plan_20261016_abc123
@@ -295,7 +295,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The visible graph progress.
+   * The progress of the visible graph.
    */
   progress?: CreateWorkflowInstanceResponseBodyProgress;
   /**
@@ -316,7 +316,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   reviewStatus?: string;
   /**
    * @remarks
-   * The current physical plan revision number.
+   * The revision number of the current physical plan.
    * 
    * @example
    * 3
@@ -324,7 +324,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The current run ID. This ID changes after a restart.
+   * The ID of the current run. This ID changes after a restart.
    * 
    * @example
    * run_20261016_abc123
@@ -340,7 +340,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   runtimeStatus?: string;
   /**
    * @remarks
-   * The time when the current plan node started for the first time. This value is null if the node has not been executed.
+   * The time when the current plan node was first started. This value is null if the node has not been executed.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -364,7 +364,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The workflow template ID bound during creation.
+   * The ID of the workflow template bound at creation.
    * 
    * @example
    * wft_20261016_abc123
@@ -372,15 +372,15 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The current requirement title.
+   * The current title of the requirement.
    * 
    * @example
-   * Quarterly Business Analysis Report
+   * Quarterly business analysis report
    */
   title?: string;
   /**
    * @remarks
-   * The associated work item ID.
+   * The ID of the associated work item.
    * 
    * @example
    * wi_20261016_abc123

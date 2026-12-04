@@ -13,7 +13,7 @@ export class UpdateTenantDirectoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API operation.
+   * The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API.
    * 
    * @example
    * kb-example
@@ -21,7 +21,7 @@ export class UpdateTenantDirectoryResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The response message. The value is success if the request is successful. If the request fails, the message describes the cause of the error.
+   * The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.
    * 
    * @example
    * success

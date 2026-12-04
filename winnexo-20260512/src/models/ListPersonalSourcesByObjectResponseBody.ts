@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model {
   /**
    * @remarks
-   * 资源描述，可为空
+   * The pipeline description.
    * 
    * @example
    * user-data test user_data_test fa6c967-20260928141235
@@ -13,7 +13,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * 权限过滤后选择的代表目录 ID；不暴露不可读目录
+   * The ID of the enterprise knowledge base directory, which recursively includes failed resources in subdirectories.
    * 
    * @example
    * root
@@ -21,7 +21,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   directoryId?: string;
   /**
    * @remarks
-   * 资源名称
+   * The updated name of the filter view.
    * 
    * @example
    * openapi-personal-public-url-7vw69qzc
@@ -29,7 +29,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * 资源范围，固定为 PERSONAL
+   * The business travel scale of the integrated party.
    * 
    * @example
    * read:user,read:repo,write:repo,read:org,read:group
@@ -37,7 +37,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   scope?: string;
   /**
    * @remarks
-   * 资源 ID
+   * The ID of the data source.
    * 
    * @example
    * src-da170aem1hkj8qfor7ig
@@ -45,7 +45,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   sourceId?: string;
   /**
    * @remarks
-   * 资源类型，如 TEXT、FILE、ONLINE_DOC、VOICE_MEETING 等
+   * The type of the skill source.
    * 
    * @example
    * BUILTIN
@@ -53,7 +53,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
   sourceType?: string;
   /**
    * @remarks
-   * 资源实际处理状态，如 READY、RUNNING、PENDING、FAILED 等
+   * The status.
    * 
    * @example
    * Stopped
@@ -95,7 +95,7 @@ export class ListPersonalSourcesByObjectResponseBodySources extends $dara.Model 
 export class ListPersonalSourcesByObjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+   * The status code.
    * 
    * @example
    * 200
@@ -103,15 +103,15 @@ export class ListPersonalSourcesByObjectResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 错误描述，成功时为 success
+   * The description of the status code.
    * 
    * @example
-   * 请求的资源不存在
+   * The requested resource does not exist
    */
   message?: string;
   /**
    * @remarks
-   * 当前页码
+   * The current page number.
    * 
    * @example
    * 1
@@ -119,7 +119,7 @@ export class ListPersonalSourcesByObjectResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * 每页条数
+   * The page size.
    * 
    * @example
    * 10
@@ -127,7 +127,7 @@ export class ListPersonalSourcesByObjectResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * 请求追踪 ID
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -135,12 +135,12 @@ export class ListPersonalSourcesByObjectResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 当前页资源列表；空数组表示当前页没有可见匹配资源
+   * The referenced sources. The key is the project name, and the value is the list of selected Logstores under the project, which is consistent with the structure submitted during creation. `["*"]` indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no source is referenced, an empty object `{}` is returned.
    */
   sources?: ListPersonalSourcesByObjectResponseBodySources[];
   /**
    * @remarks
-   * 权限过滤并按 Source ID 去重后的匹配总数
+   * The total number of entries.
    * 
    * @example
    * 1

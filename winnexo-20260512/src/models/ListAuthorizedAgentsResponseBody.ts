@@ -8,7 +8,7 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
    * The agent names.
    * 
    * @example
-   * string_value
+   * ["weather"]
    */
   agentNames?: string[];
   /**
@@ -21,7 +21,7 @@ export class ListAuthorizedAgentsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

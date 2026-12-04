@@ -13,7 +13,7 @@ export class RunSkillResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The task creation time in ISO 8601 UTC format.
+   * The time when the task was created, in ISO 8601 UTC format.
    * 
    * @example
    * string_value
@@ -37,7 +37,7 @@ export class RunSkillResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The asynchronous task ID, used for querying with getSkillRun.
+   * The asynchronous task ID, which is used to query the task by calling getSkillRun.
    * 
    * @example
    * exampleRunId
@@ -45,7 +45,7 @@ export class RunSkillResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The skill code that was actually executed.
+   * The code of the executed skill.
    * 
    * @example
    * string_value
@@ -61,7 +61,7 @@ export class RunSkillResponseBody extends $dara.Model {
   skillName?: string;
   /**
    * @remarks
-   * The task status. Returns Running immediately upon submission.
+   * The task status. The value Running is returned immediately upon submission.
    * 
    * @example
    * READY

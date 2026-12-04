@@ -163,7 +163,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The time when the task was completed (ISO 8601 format).
+   * The task completion time in ISO 8601 format.
    * 
    * @example
    * string_value
@@ -184,7 +184,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   deptStats?: QuerySyncResultResponseBodyDeptStats;
   /**
    * @remarks
-   * The execution duration, in seconds.
+   * The execution duration in seconds.
    * 
    * @example
    * 1
@@ -205,7 +205,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   memberStats?: QuerySyncResultResponseBodyMemberStats;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -221,7 +221,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   platformType?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -229,7 +229,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The time when the task started (ISO 8601 format).
+   * The task execution start time in ISO 8601 format.
    * 
    * @example
    * string_value
@@ -245,7 +245,7 @@ export class QuerySyncResultResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the task was submitted (ISO 8601 format).
+   * The task submission time in ISO 8601 format.
    * 
    * @example
    * string_value

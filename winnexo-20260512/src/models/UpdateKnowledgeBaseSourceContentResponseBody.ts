@@ -39,7 +39,7 @@ export class UpdateKnowledgeBaseSourceContentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, that is, the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class UpdateKnowledgeBaseSourceContentResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The task running status.
+   * The running status of the task.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.
+   * The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The last modification time.
+   * The last update time.
    * 
    * @example
    * string_value
@@ -45,9 +45,9 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   granteeId?: string;
   /**
    * @remarks
-   * The object type of the authorization target. Valid values:
-   * - USER
-   * - USER_GROUP
+   * The authorization object type. Valid values:
+   * - USER: User.
+   * - USER_GROUP: User group.
    * 
    * @example
    * string_value
@@ -71,20 +71,20 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   memberCount?: number;
   /**
    * @remarks
-   * The permission member type. Valid values:
+   * The permission member types. Valid values:
    * 
-   * - **ORG**: enterprise.
+   * - **ORG**: Enterprise.
    * 
-   * - **DEPT**: department.
+   * - **DEPT**: Department.
    * 
-   * - **TAG**: custom tag.
+   * - **TAG**: Custom tag.
    * 
-   * - **CONVERSATION**: conversation.
+   * - **CONVERSATION**: Conversation.
    * 
-   * - **USER**: user.
+   * - **USER**: User.
    * 
    * @example
-   * string_value
+   * ["[]"]
    */
   permissions?: string[];
   /**
@@ -97,7 +97,7 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   userGroupId?: string;
   /**
    * @remarks
-   * The name of the user group.
+   * The user group name.
    * 
    * @example
    * string_value
@@ -191,7 +191,7 @@ export class ListAuthorizedUsersResponseBody extends $dara.Model {
   items?: ListAuthorizedUsersResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful

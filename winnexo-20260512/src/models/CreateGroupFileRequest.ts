@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupFileRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token (issued by the console). When provided, the operation is performed on behalf of the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -21,7 +21,7 @@ export class CreateGroupFileRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * dir_example
@@ -29,7 +29,7 @@ export class CreateGroupFileRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The file record ID. This parameter is optional and corresponds to settings.file_record_id.
+   * The file record ID (optional, corresponding to settings.file_record_id).
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class CreateGroupFileRequest extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * The project group ID.
+   * The group ID.
    * 
    * This parameter is required.
    * 
@@ -54,12 +54,12 @@ export class CreateGroupFileRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Project Files
+   * Project Materials
    */
   name?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserId; if both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -67,7 +67,7 @@ export class CreateGroupFileRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserCode; if both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -83,7 +83,7 @@ export class CreateGroupFileRequest extends $dara.Model {
   sourceTags?: string;
   /**
    * @remarks
-   * The tenant ID.
+   * The effective tenant ID.
    * 
    * @example
    * 10000

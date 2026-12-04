@@ -13,7 +13,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The OSS persistent address of the file after replacement.
+   * The OSS persistence address of the file after the replacement.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The OSS persistent address of the file after replacement.
+   * The OSS persistence address of the file after the replacement.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -29,7 +29,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   filePublicUrl?: string;
   /**
    * @remarks
-   * The file record ID after replacement.
+   * The file record ID after the replacement.
    * 
    * @example
    * exampleFileRecordId
@@ -37,7 +37,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -55,7 +55,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -73,7 +73,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The data source type. The value is fixed to FILE.
+   * The data source type. The value is fixed as FILE.
    * 
    * @example
    * string_value
@@ -81,7 +81,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The data source status after re-parsing.
+   * The data source status after reparsing.
    * 
    * @example
    * READY

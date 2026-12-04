@@ -13,7 +13,7 @@ export class RenameSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The last modified time in ISO 8601 format.
+   * The last modified time in ISO8601 format.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class RenameSourceResponseBody extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -37,7 +37,7 @@ export class RenameSourceResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

@@ -13,7 +13,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The text content. This field is used for the CONTENT preview type.
+   * The text content. This parameter is used for the CONTENT type.
    * 
    * @example
    * Sample content
@@ -21,14 +21,12 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Indicates whether the preview is degraded to a download, meaning the resource cannot be opened in the online previewer. Valid values:
-   * - true: The preview is degraded to a download.
-   * - false: The resource can be previewed online.
+   * Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
    */
   degraded?: boolean;
   /**
    * @remarks
-   * The file name extension. This field is used for the OSS_IMM preview type.
+   * The file name extension. This parameter is used for the OSS_IMM type.
    * 
    * @example
    * string_value
@@ -36,7 +34,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   fileExt?: string;
   /**
    * @remarks
-   * The file name. This field is used for the OSS_IMM preview type.
+   * The file name. This parameter is used for the OSS_IMM type.
    * 
    * @example
    * example.pdf
@@ -60,7 +58,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   previewType?: string;
   /**
    * @remarks
-   * The preview URL. This field is used for the OSS_IMM, DING_TALK, and VOICE_MEETING preview types.
+   * The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -68,7 +66,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   previewUrl?: string;
   /**
    * @remarks
-   * The public download URL of the file.
+   * The public download URL, which is the URL of the downloadable file.
    * 
    * @example
    * https://example.com/winnexo/resource

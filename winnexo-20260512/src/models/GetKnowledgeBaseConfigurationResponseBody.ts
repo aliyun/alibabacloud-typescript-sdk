@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeBaseConfigurationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 是否开启后续内容更新的 AI 版本摘要
+   * Specifies whether to enable the AI version summary for subsequent content updates. If this parameter was not configured historically, false is returned.
    */
   changeRecordEnabled?: boolean;
   /**
    * @remarks
-   * 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+   * The business status code. A value of 200 indicates success. If the call fails, a specific business error code is returned.
    * 
    * @example
    * 200
@@ -18,7 +18,7 @@ export class GetKnowledgeBaseConfigurationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 企业知识库根目录 ID
+   * The business ID of the root directory for the enterprise knowledge base. Subsequent configuration operations use this ID.
    * 
    * @example
    * kb-example
@@ -26,7 +26,7 @@ export class GetKnowledgeBaseConfigurationResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * 错误描述，成功时为 success
+   * The response message. The value is success if the call is successful. If the call fails, this parameter describes the cause of the error.
    * 
    * @example
    * success
@@ -34,7 +34,7 @@ export class GetKnowledgeBaseConfigurationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 数字员工可见模式；历史未显式设置 ALL 的配置按 SPECIFIED 返回
+   * The digital employee association mode. A value of ALL indicates that the knowledge base is visible to all digital employees. A value of SPECIFIED indicates that the knowledge base is associated based on an explicit list. If ALL was not explicitly configured historically, SPECIFIED is returned. You cannot infer the mode solely based on whether the list is empty.
    * 
    * @example
    * SPECIFIED
@@ -42,12 +42,12 @@ export class GetKnowledgeBaseConfigurationResponseBody extends $dara.Model {
   ooVisibilityMode?: string;
   /**
    * @remarks
-   * 显式关联的数字员工名称；ALL 返回空数组，SPECIFIED 空数组表示没有关联员工
+   * The internal names of the explicitly associated digital employees. The names are deduplicated and sorted. If the mode is ALL, an empty array is returned. If the mode is SPECIFIED, an empty array indicates that no employees are associated.
    */
   operatingObjectNames?: string[];
   /**
    * @remarks
-   * 请求追踪 ID
+   * The request tracking ID. You can use this ID to troubleshoot issues related to this call.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

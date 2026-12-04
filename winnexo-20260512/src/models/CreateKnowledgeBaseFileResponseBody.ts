@@ -53,9 +53,7 @@ export class CreateKnowledgeBaseFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The export scope. Valid values:
-   * - ALL: all.
-   * - SELECT: selected rows.
+   * The export scope. Valid values: ALL: all data. SELECT: selected rows.
    * 
    * @example
    * user_info projects pull_requests hook gists emails
@@ -63,7 +61,7 @@ export class CreateKnowledgeBaseFileResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, which is the business ID.
+   * The unique identifier in the business system, which is the business ID.
    * 
    * @example
    * 2001549

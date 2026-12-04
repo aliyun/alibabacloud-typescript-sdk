@@ -29,7 +29,7 @@ export class ReplaceKnowledgeBaseSourceFileResponseBody extends $dara.Model {
   filePublicUrl?: string;
   /**
    * @remarks
-   * The file record ID of the replacement file.
+   * The ID of the replacement file record.
    * 
    * @example
    * exampleFileRecordId
@@ -53,7 +53,7 @@ export class ReplaceKnowledgeBaseSourceFileResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -77,7 +77,7 @@ export class ReplaceKnowledgeBaseSourceFileResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The task status. The value Running is returned upon submission.
+   * The task status. The value Running is returned immediately after the task is submitted.
    * 
    * @example
    * READY

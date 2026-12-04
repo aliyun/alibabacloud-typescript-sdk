@@ -8,7 +8,7 @@ export class GetAliDingMinutesContentResponseBodyTranscription extends $dara.Mod
    * The returned content.
    * 
    * @example
-   * Meeting started
+   * Meeting starts
    */
   content?: string;
   /**
@@ -16,7 +16,7 @@ export class GetAliDingMinutesContentResponseBodyTranscription extends $dara.Mod
    * The speaker.
    * 
    * @example
-   * John
+   * Zhang San
    */
   speaker?: string;
   /**
@@ -83,7 +83,7 @@ export class GetAliDingMinutesContentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -91,7 +91,7 @@ export class GetAliDingMinutesContentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The DingTalk minutes ID.
+   * The DingTalk meeting minutes ID.
    * 
    * @example
    * 76327569643231383535353939365f3436383537393431335f32
@@ -107,7 +107,7 @@ export class GetAliDingMinutesContentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The intelligent meeting summary content.
+   * The content of the intelligent meeting summary.
    * 
    * @example
    * # Meeting Summary
@@ -118,12 +118,12 @@ export class GetAliDingMinutesContentResponseBody extends $dara.Model {
    * The new session title.
    * 
    * @example
-   * Weekly Project Meeting
+   * Project Weekly Meeting
    */
   title?: string;
   /**
    * @remarks
-   * The to-do item details.
+   * The content of the to-do details.
    * 
    * @example
    * {"dingtalkTodoList":[]}
@@ -131,7 +131,7 @@ export class GetAliDingMinutesContentResponseBody extends $dara.Model {
   todoContent?: string;
   /**
    * @remarks
-   * The speech-type execution parameters.
+   * The execution parameters for the speech type.
    */
   transcription?: GetAliDingMinutesContentResponseBodyTranscription[];
   static names(): { [key: string]: string } {

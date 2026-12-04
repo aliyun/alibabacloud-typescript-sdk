@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.Model {
   /**
    * @remarks
-   * The ID of the attachment.
+   * The attachment ID.
    * 
    * @example
    * file-1
@@ -13,7 +13,7 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   attachmentId?: string;
   /**
    * @remarks
-   * The total number of characters in the content.
+   * The total number of characters in the full content.
    * 
    * @example
    * 4
@@ -60,10 +60,10 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   failureCode?: string;
   /**
    * @remarks
-   * The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.
+   * The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.
    * 
    * @example
-   * Scheduling failed
+   * Scheduling failure
    */
   failureReason?: string;
   /**
@@ -71,12 +71,12 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
    * The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
    * 
    * @example
-   * Weekly_Report.pdf
+   * Weekly report.pdf
    */
   fileName?: string;
   /**
    * @remarks
-   * Specifies whether the standard package instance is found.
+   * Indicates whether the standard package instance is found.
    * 
    * @example
    * true
@@ -84,7 +84,7 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   found?: boolean;
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * msg-1
@@ -92,7 +92,7 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   messageId?: string;
   /**
    * @remarks
-   * The type of the attachment.
+   * The attachment type.
    * 
    * @example
    * doc
@@ -100,7 +100,7 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   modality?: string;
   /**
    * @remarks
-   * The status of the data source. Valid values:
+   * The data source status. Valid values:
    * - **1**: Online.
    * - **0**: Offline.
    * 
@@ -110,7 +110,7 @@ export class ListChatMessageContentsResponseBodyItemsAttachments extends $dara.M
   status?: string;
   /**
    * @remarks
-   * Specifies whether the scan result is truncated.
+   * Indicates whether the scan result is truncated.
    * 
    * @example
    * false
@@ -175,7 +175,7 @@ export class ListChatMessageContentsResponseBodyItems extends $dara.Model {
   attachments?: ListChatMessageContentsResponseBodyItemsAttachments[];
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * msg-1
@@ -187,7 +187,7 @@ export class ListChatMessageContentsResponseBodyItems extends $dara.Model {
    * - **MARKDOWN**: Markdown message.
    * - **ACTIONCARD**: Card message.
    * 
-   * > Message buttons cannot be used in Markdown messages.
+   * > Markdown messages do not support message buttons.
    * 
    * @example
    * POST
@@ -195,7 +195,7 @@ export class ListChatMessageContentsResponseBodyItems extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The ID of the service record.
+   * The service record ID.
    * 
    * @example
    * 123
@@ -282,7 +282,7 @@ export class ListChatMessageContentsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Specifies whether there is a next page.
+   * Indicates whether there is a next page.
    * 
    * @example
    * true
@@ -311,7 +311,7 @@ export class ListChatMessageContentsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The maximum number of data records returned in this request.
+   * The maximum number of data records returned in the current request.
    * 
    * @example
    * 20
@@ -327,7 +327,7 @@ export class ListChatMessageContentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the original project.
+   * The original project ID.
    * 
    * @example
    * source-chat-1

@@ -21,7 +21,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemAttachments extends $dara.M
   contentType?: string;
   /**
    * @remarks
-   * The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
    * 
    * @example
    * example
@@ -29,7 +29,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemAttachments extends $dara.M
   refUrl?: string;
   /**
    * @remarks
-   * The attachment resource ID.
+   * The resource ID of the attachment.
    * 
    * @example
    * example
@@ -37,7 +37,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemAttachments extends $dara.M
   resourceId?: string;
   /**
    * @remarks
-   * The attachment resource type.
+   * The resource type of the attachment.
    * 
    * @example
    * example
@@ -45,7 +45,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemAttachments extends $dara.M
   resourceKind?: string;
   /**
    * @remarks
-   * The attachment size in bytes.
+   * The size of the attachment in bytes.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemAttachments extends $dara.M
   sizeBytes?: number;
   /**
    * @remarks
-   * The attachment title.
+   * The title of the attachment.
    * 
    * @example
    * example
@@ -114,12 +114,12 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
    * The list of input attachments.
    * 
    * @example
-   * example
+   * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
    */
   attachments?: QueryWorkItemFeedResponseBodyEntriesItemAttachments[];
   /**
    * @remarks
-   * The business status (seven states).
+   * The business status, which includes seven states.
    * 
    * @example
    * PROCESSING
@@ -170,12 +170,12 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
    * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIds?: number[];
   /**
    * @remarks
-   * The associated conversation ID.
+   * The ID of the associated conversation.
    * 
    * @example
    * example
@@ -287,10 +287,10 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   legacyTopic?: boolean;
   /**
    * @remarks
-   * The list of user IDs of visible members.
+   * The list of user IDs of the visible members.
    * 
    * @example
-   * example
+   * [10001]
    */
   memberUserIds?: number[];
   /**
@@ -311,7 +311,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The pinned status for the caller.
+   * The personal pinning status for the caller.
    * 
    * @example
    * false
@@ -343,7 +343,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   progressTotal?: number;
   /**
    * @remarks
-   * The task execution ID.
+   * The execution ID of the task.
    * 
    * @example
    * example
@@ -351,7 +351,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   sourceExecutionId?: string;
   /**
    * @remarks
-   * The task source ID.
+   * The source ID of the task.
    * 
    * @example
    * example
@@ -359,7 +359,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   sourceTaskId?: string;
   /**
    * @remarks
-   * The task source name.
+   * The source name of the task.
    * 
    * @example
    * example
@@ -367,7 +367,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   sourceTaskName?: string;
   /**
    * @remarks
-   * The task trigger key.
+   * The trigger key of the task.
    * 
    * @example
    * example
@@ -375,7 +375,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   sourceTriggerKey?: string;
   /**
    * @remarks
-   * The task source type.
+   * The source type of the task.
    * 
    * @example
    * example
@@ -399,7 +399,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The task trigger time, in ISO 8601 format.
+   * The trigger time of the task, in ISO 8601 format.
    * 
    * @example
    * example
@@ -439,7 +439,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The workflow status projection (four states).
+   * The four-state projection of the workflow status.
    * 
    * @example
    * example
@@ -447,10 +447,10 @@ export class QueryWorkItemFeedResponseBodyEntriesItem extends $dara.Model {
   workflowStatus?: string;
   /**
    * @remarks
-   * The list of bound workflow template IDs.
+   * The list of IDs of the bound workflow templates.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIds?: string[];
   static names(): { [key: string]: string } {
@@ -593,7 +593,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemsAttachments extends $dara.
   contentType?: string;
   /**
    * @remarks
-   * The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
    * 
    * @example
    * example
@@ -601,7 +601,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemsAttachments extends $dara.
   refUrl?: string;
   /**
    * @remarks
-   * The attachment resource ID.
+   * The resource ID of the attachment.
    * 
    * @example
    * example
@@ -609,7 +609,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemsAttachments extends $dara.
   resourceId?: string;
   /**
    * @remarks
-   * The attachment resource type.
+   * The resource type of the attachment.
    * 
    * @example
    * example
@@ -617,7 +617,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemsAttachments extends $dara.
   resourceKind?: string;
   /**
    * @remarks
-   * The attachment size in bytes.
+   * The size of the attachment in bytes.
    * 
    * @example
    * 1
@@ -625,7 +625,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItemsAttachments extends $dara.
   sizeBytes?: number;
   /**
    * @remarks
-   * The attachment title.
+   * The title of the attachment.
    * 
    * @example
    * example
@@ -686,12 +686,12 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
    * The list of input attachments.
    * 
    * @example
-   * example
+   * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
    */
   attachments?: QueryWorkItemFeedResponseBodyEntriesItemsAttachments[];
   /**
    * @remarks
-   * The business status (seven states).
+   * The business status, which includes seven states.
    * 
    * @example
    * PROCESSING
@@ -742,12 +742,12 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
    * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIds?: number[];
   /**
    * @remarks
-   * The associated conversation ID.
+   * The ID of the associated conversation.
    * 
    * @example
    * example
@@ -859,10 +859,10 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   legacyTopic?: boolean;
   /**
    * @remarks
-   * The list of user IDs of visible members.
+   * The list of user IDs of the visible members.
    * 
    * @example
-   * example
+   * [10001]
    */
   memberUserIds?: number[];
   /**
@@ -883,7 +883,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The pinned status for the caller.
+   * The personal pinning status for the caller.
    * 
    * @example
    * false
@@ -915,7 +915,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   progressTotal?: number;
   /**
    * @remarks
-   * The task execution ID.
+   * The execution ID of the task.
    * 
    * @example
    * example
@@ -923,7 +923,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   sourceExecutionId?: string;
   /**
    * @remarks
-   * The task source ID.
+   * The source ID of the task.
    * 
    * @example
    * example
@@ -931,7 +931,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   sourceTaskId?: string;
   /**
    * @remarks
-   * The task source name.
+   * The source name of the task.
    * 
    * @example
    * example
@@ -939,7 +939,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   sourceTaskName?: string;
   /**
    * @remarks
-   * The task trigger key.
+   * The trigger key of the task.
    * 
    * @example
    * example
@@ -947,7 +947,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   sourceTriggerKey?: string;
   /**
    * @remarks
-   * The task source type.
+   * The source type of the task.
    * 
    * @example
    * example
@@ -971,7 +971,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The task trigger time, in ISO 8601 format.
+   * The trigger time of the task, in ISO 8601 format.
    * 
    * @example
    * example
@@ -1011,7 +1011,7 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The workflow status projection (four states).
+   * The four-state projection of the workflow status.
    * 
    * @example
    * example
@@ -1019,10 +1019,10 @@ export class QueryWorkItemFeedResponseBodyEntriesItems extends $dara.Model {
   workflowStatus?: string;
   /**
    * @remarks
-   * The list of bound workflow template IDs.
+   * The list of IDs of the bound workflow templates.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIds?: string[];
   static names(): { [key: string]: string } {
@@ -1157,7 +1157,7 @@ export class QueryWorkItemFeedResponseBodyEntries extends $dara.Model {
   entryType?: string;
   /**
    * @remarks
-   * Indicates whether more child items are available.
+   * Indicates whether there are more child items to be displayed.
    * 
    * @example
    * false
@@ -1168,7 +1168,7 @@ export class QueryWorkItemFeedResponseBodyEntries extends $dara.Model {
    * The content of a regular work item row.
    * 
    * @example
-   * example
+   * {"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}
    */
   item?: QueryWorkItemFeedResponseBodyEntriesItem;
   /**
@@ -1176,7 +1176,7 @@ export class QueryWorkItemFeedResponseBodyEntries extends $dara.Model {
    * The latest five work items in the task aggregation row.
    * 
    * @example
-   * example
+   * [{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}]
    */
   items?: QueryWorkItemFeedResponseBodyEntriesItems[];
   /**
@@ -1263,10 +1263,10 @@ export class QueryWorkItemFeedResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The entries on the current page. The entryType determines the effective fields: WORK_ITEM maps to item, and TASK_GROUP maps to aggregation fields.
+   * The entries on the current page. The entryType field determines which fields take effect: item for WORK_ITEM, and aggregation fields for TASK_GROUP.
    * 
    * @example
-   * example
+   * [{"entryType":"WORK_ITEM","hasMoreChildren":false,"item":{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]},"items":[{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}],"latestWorkItemAt":"example","matchedWorkItemCount":1,"sourceTaskId":"example","taskName":"example"}]
    */
   entries?: QueryWorkItemFeedResponseBodyEntries[];
   /**
@@ -1303,18 +1303,18 @@ export class QueryWorkItemFeedResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of items in the visible pool by personal scope.
+   * The counts of items in the visible pool by personal scope.
    * 
    * @example
-   * example
+   * {"ASSIGNED_TO_ME":2,"CREATED_BY_ME":1,"WAITING_FOR_ME":0}
    */
   scopeCounts?: { [key: string]: any };
   /**
    * @remarks
-   * The number of items in the visible pool by business status.
+   * The counts of items in the visible pool by business status.
    * 
    * @example
-   * example
+   * {"PROCESSING":2}
    */
   statusCounts?: { [key: string]: any };
   /**

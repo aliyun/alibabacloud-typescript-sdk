@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If this parameter is provided, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；缺省或 null 继承会话，空白重置为 none
+   * The AUTO preference. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is null, the session setting is inherited. An empty value resets the preference to none.
    * 
    * @example
    * credit
@@ -47,7 +47,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   contextItemsShrink?: string;
   /**
    * @remarks
-   * The list of digital employee names. For compatibility with the old format, a single string can also be passed.
+   * The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.
    * 
    * @example
    * ["pcitc-magent"]
@@ -55,7 +55,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   digitalEmployeeNameShrink?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use workMode=direct instead. If set to true, winnexo_chat is retained and processed in request-level direct mode.
+   * **[Deprecated]** Use workMode=direct instead. If this parameter is set to true, winnexo_chat is retained and the request is processed in direct mode at the request level.
    * 
    * @example
    * false
@@ -63,7 +63,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   directChat?: boolean;
   /**
    * @remarks
-   * The maximum number of history rounds referenced in the current turn for the direct mode. Valid values: integers from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.
+   * The maximum number of historical rounds referenced in the current turn for the direct mode. The value must be an integer from 0 to 100. Default value: 0. Invalid values fall back to the original single-round path. This parameter is ignored in non-direct modes.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   directMaxHistoryRounds?: any;
   /**
    * @remarks
-   * Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is passed), the task configuration prevails.
+   * Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is provided), the task configuration prevails.
    * 
    * @example
    * false
@@ -84,7 +84,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   filesShrink?: string;
   /**
    * @remarks
-   * The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If omitted, the current language behavior is retained and user settings are not modified.
+   * The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.
    * 
    * @example
    * en-US
@@ -92,7 +92,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   locale?: string;
   /**
    * @remarks
-   * The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If not specified, the model tier of the session is inherited. For a new session, the default value is standard.
+   * The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.
    * 
    * @example
    * quick
@@ -100,7 +100,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -108,7 +108,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -132,7 +132,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   segmentsShrink?: string;
   /**
    * @remarks
-   * The session ID. If not specified, a new session is created.
+   * The session ID. If this parameter is not provided, a new session is created.
    * 
    * @example
    * exampleSessionId
@@ -148,12 +148,12 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   stream?: boolean;
   /**
    * @remarks
-   * The task execution metadata returned by executeScheduledTask. If passed, the request is processed through the task execution pipeline.
+   * The task execution metadata returned by executeScheduledTask. If this parameter is provided, the request is processed through the task execution pipeline.
    */
   taskExecutionShrink?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+   * The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
    * 
    * @example
    * 10000
@@ -161,7 +161,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * 本轮显式覆盖是否思考；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关
+   * Specifies whether to explicitly override the thinking mode for the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
    * 
    * @example
    * true
@@ -169,7 +169,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   thinkingEnabled?: boolean;
   /**
    * @remarks
-   * 本轮显式覆盖思考强度；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关
+   * The explicit override for the thinking intensity in the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.
    * 
    * @example
    * high
@@ -177,7 +177,7 @@ export class SendAsyncChatMessageShrinkRequest extends $dara.Model {
   thinkingLevel?: string;
   /**
    * @remarks
-   * The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork. In multi-digital employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.
+   * The session work mode. Valid values: ask (quick Q&A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.
    * 
    * @example
    * work

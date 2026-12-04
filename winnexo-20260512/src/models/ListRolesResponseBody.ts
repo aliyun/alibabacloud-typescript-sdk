@@ -29,7 +29,7 @@ export class ListRolesResponseBodyItems extends $dara.Model {
   roleName?: string;
   /**
    * @remarks
-   * Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.
+   * Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.
    * 
    * @example
    * true
@@ -73,12 +73,12 @@ export class ListRolesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of MCP cards.
+   * The MCP card list.
    */
   items?: ListRolesResponseBodyItems[];
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * ok
@@ -86,7 +86,7 @@ export class ListRolesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

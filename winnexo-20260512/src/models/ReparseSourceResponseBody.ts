@@ -26,12 +26,12 @@ export class ReparseSourceResponseBody extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * SampleName.pdf
+   * Sample_name.pdf
    */
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -59,7 +59,7 @@ export class ReparseSourceResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The data source status after re-parsing.
+   * The data source status after reparsing.
    * 
    * This parameter is required.
    * 

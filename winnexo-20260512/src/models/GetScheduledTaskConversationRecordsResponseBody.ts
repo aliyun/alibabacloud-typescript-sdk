@@ -16,7 +16,7 @@ export class GetScheduledTaskConversationRecordsResponseBodyTasksConversations e
    * The name of the schedule location.
    * 
    * @example
-   * Daily sales weekly report
+   * Daily Sales Weekly Report
    */
   displayName?: string;
   /**
@@ -85,7 +85,7 @@ export class GetScheduledTaskConversationRecordsResponseBodyTasksConversations e
 export class GetScheduledTaskConversationRecordsResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
-   * Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.
+   * Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
    * 
    * @example
    * exampleCollaborationGroupId
@@ -93,7 +93,7 @@ export class GetScheduledTaskConversationRecordsResponseBodyTasks extends $dara.
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The list of sessions.
+   * The session list.
    * 
    * @example
    * []
@@ -117,7 +117,7 @@ export class GetScheduledTaskConversationRecordsResponseBodyTasks extends $dara.
   description?: string;
   /**
    * @remarks
-   * Indicates whether public access is enabled.
+   * Indicates whether public access is allowed.
    * 
    * @example
    * true
@@ -220,7 +220,7 @@ export class GetScheduledTaskConversationRecordsResponseBody extends $dara.Model
   code?: string;
   /**
    * @remarks
-   * Indicates whether a next page exists.
+   * Indicates whether there is a next page.
    * 
    * @example
    * true
@@ -244,7 +244,7 @@ export class GetScheduledTaskConversationRecordsResponseBody extends $dara.Model
   page?: number;
   /**
    * @remarks
-   * The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.
+   * The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
    * 
    * @example
    * 20
@@ -260,7 +260,7 @@ export class GetScheduledTaskConversationRecordsResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * The list of tasks.
+   * The task list.
    * 
    * @example
    * []

@@ -21,7 +21,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId
@@ -29,7 +29,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The full path of the category to which the knowledge item belongs.
+   * The full path of the categorization.
    * 
    * @example
    * string_value
@@ -45,7 +45,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The last modification time.
+   * The last update time.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -64,7 +64,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
    * The name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample_Name.pdf
    */
   name?: string;
   /**
@@ -77,7 +77,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, that is, the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * @example
    * exampleSourceId
@@ -85,7 +85,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+   * The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).
    * 
    * @example
    * string_value
@@ -93,7 +93,7 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   sourceKind?: string;
   /**
    * @remarks
-   * The resource tags. This is optional and is a JSON string list, such as ["tagA","tagB"].
+   * The resource tags. This parameter is optional and is a JSON string list, such as ["tagA","tagB"].
    * 
    * @example
    * string_value
@@ -103,11 +103,11 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
    * @remarks
    * The type of the resource source. Valid values:
    * 
-   * - ExportTaskId: the resource export ID.
+   * - ExportTaskId: the resource export ID
    * 
-   * - TaskId: the Module execution task ID.
+   * - TaskId: the Module execution task ID
    * 
-   * - StatePath: the OSS path where the resource state is stored.
+   * - StatePath: the OSS address where the resource status is stored
    * 
    * @example
    * string_value
@@ -116,8 +116,8 @@ export class GetKnowledgeBaseSourceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The data source status. Valid values:
-   * - **1**: online.
-   * - **0**: offline.
+   * - **1**: online
+   * - **0**: offline
    * 
    * @example
    * READY

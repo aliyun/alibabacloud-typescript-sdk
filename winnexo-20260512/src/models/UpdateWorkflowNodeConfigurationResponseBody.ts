@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $dara.Model {
   /**
    * @remarks
-   * The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -13,7 +13,7 @@ export class UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor extends 
   id?: string;
   /**
    * @remarks
-   * The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -45,7 +45,7 @@ export class UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor extends 
 export class UpdateWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends $dara.Model {
   /**
    * @remarks
-   * The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -53,7 +53,7 @@ export class UpdateWorkflowNodeConfigurationResponseBodyEffectiveExecutor extend
   id?: string;
   /**
    * @remarks
-   * The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -85,7 +85,7 @@ export class UpdateWorkflowNodeConfigurationResponseBodyEffectiveExecutor extend
 export class UpdateWorkflowNodeConfigurationResponseBodyOverridesExecutor extends $dara.Model {
   /**
    * @remarks
-   * The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -93,7 +93,7 @@ export class UpdateWorkflowNodeConfigurationResponseBodyOverridesExecutor extend
   id?: string;
   /**
    * @remarks
-   * The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -197,7 +197,7 @@ export class UpdateWorkflowNodeConfigurationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The configuration version. Use this value as the expectedVersion when updating or restoring.
+   * The configuration version. Use this value as the expectedVersion parameter when you update or restore configurations.
    * 
    * @example
    * 3
@@ -205,7 +205,7 @@ export class UpdateWorkflowNodeConfigurationResponseBody extends $dara.Model {
   configVersion?: number;
   /**
    * @remarks
-   * The default executor defined in the template.
+   * The default executor specified in the template.
    * 
    * @example
    * {"type":"AGENT","id":"agent_1001"}
@@ -213,7 +213,7 @@ export class UpdateWorkflowNodeConfigurationResponseBody extends $dara.Model {
   defaultExecutor?: UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor;
   /**
    * @remarks
-   * The default model profile defined in the template.
+   * The default model profile specified in the template.
    * 
    * @example
    * qwen-max
@@ -221,7 +221,7 @@ export class UpdateWorkflowNodeConfigurationResponseBody extends $dara.Model {
   defaultModel?: string;
   /**
    * @remarks
-   * The list of user IDs for the default owners defined in the template.
+   * The list of user IDs for the default owners specified in the template.
    * 
    * @example
    * [10001]
@@ -277,7 +277,7 @@ export class UpdateWorkflowNodeConfigurationResponseBody extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The instance override values. If a field is null, the default value defined in the template is used.
+   * The instance override values. If a field is set to null, the default value from the template is used.
    * 
    * @example
    * {"model":"qwen-max-plus"}

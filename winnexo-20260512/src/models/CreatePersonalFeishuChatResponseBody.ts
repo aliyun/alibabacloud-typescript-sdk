@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalFeishuChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The group chat session ID.
+   * The group chat ID.
    * 
    * @example
    * oc_abc123
@@ -77,10 +77,10 @@ export class CreatePersonalFeishuChatResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The signing status. Valid values:
-   * - CREATED: Created but not signed.
-   * - SUCCESS: Signed successfully.
-   * - STOP: Terminated.
+   * The subscription status. Valid values:
+   * - CREATED: Created but not subscribed.
+   * - SUCCESS: Subscribed.
+   * - STOP: Unsubscribed.
    * 
    * @example
    * RUNNING

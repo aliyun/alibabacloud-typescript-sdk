@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings extends $dara.Model {
   /**
    * @remarks
-   * The semantic graph name to which the object belongs. The object_id is unique within this graph.
+   * The name of the semantic graph to which the object belongs. The object_id is unique within this graph.
    * 
    * @example
    * product
@@ -37,7 +37,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings ext
   objectType?: string;
   /**
    * @remarks
-   * The display name of the object type (such as "Customer"), parsed from the graph schema. The value is null when the cache is missed.
+   * The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
    * 
    * @example
    * string_value
@@ -102,7 +102,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
    * The creation time.
    * 
    * @example
-   * 2025-11-14T02:18:27Z
+   * 1763086707000
    */
   gmtCreate?: number;
   /**
@@ -110,12 +110,12 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
    * The modification time.
    * 
    * @example
-   * 2025-11-26T08:46:25Z
+   * 1764146785000
    */
   gmtModified?: number;
   /**
    * @remarks
-   * The ID of the data item. When tabId and orgId are the same, itemId uniquely identifies a data item. The maximum length is 128 characters.
+   * The ID of the data item. If the tabId and orgId are the same, the itemId uniquely identifies a data item. The length cannot exceed 128 characters.
    * 
    * @example
    * 8525934734583554048_prod
@@ -144,7 +144,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
   objectBindings?: ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings[];
   /**
    * @remarks
-   * The number of resources in the FAILED state. This field is returned only when listing top-level knowledge base directories.
+   * The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -152,7 +152,9 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
   sourceFailedCount?: number;
   /**
    * @remarks
-   * The knowledge base affiliation type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+   * The ownership type of the knowledge base. Valid values:
+   * - aliding_kb_doc: DingTalk knowledge base document.
+   * - normal: Common knowledge.
    * 
    * @example
    * string_value
@@ -160,7 +162,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
   sourceKind?: string;
   /**
    * @remarks
-   * The number of resources in the READY state. This field is returned only when listing top-level knowledge base directories.
+   * The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -168,7 +170,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
   sourceReadyCount?: number;
   /**
    * @remarks
-   * The resource status. This field has a value only when itemType is resource.
+   * The resource status. This parameter has a value only when itemType is set to resource.
    * 
    * @example
    * string_value
@@ -176,7 +178,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBodyItems extends $dara.Mod
   sourceStatus?: string;
   /**
    * @remarks
-   * The total number of resources under the directory and its subdirectories. This field is returned only when listing top-level knowledge base directories.
+   * The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -290,7 +292,7 @@ export class ListVisibleKnowledgeBaseContentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of context libraries that match the query conditions.
+   * The total number of context libraries that meet the query conditions.
    * 
    * @example
    * 3

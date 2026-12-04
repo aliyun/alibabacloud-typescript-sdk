@@ -21,7 +21,7 @@ export class CancelTodoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -29,7 +29,7 @@ export class CancelTodoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -45,7 +45,7 @@ export class CancelTodoResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the canceled to-do item. This parameter is empty if the to-do item is located by workItemId.
+   * The ID of the canceled to-do item. This field is empty when the to-do item is located by workItemId.
    * 
    * @example
    * todo_abc123

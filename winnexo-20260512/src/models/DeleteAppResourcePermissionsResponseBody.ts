@@ -21,7 +21,7 @@ export class DeleteAppResourcePermissionsResponseBody extends $dara.Model {
   deletedCount?: number;
   /**
    * @remarks
-   * The error message. Empty if the request is successful.
+   * The error description. This field is empty if the request is successful.
    * 
    * @example
    * The requested resource does not exist
@@ -29,7 +29,7 @@ export class DeleteAppResourcePermissionsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

@@ -21,7 +21,7 @@ export class UpdateWorkItemResponseBodyAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
    * 
    * @example
    * example
@@ -114,7 +114,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
    * The list of input attachments.
    * 
    * @example
-   * example
+   * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
    */
   attachments?: UpdateWorkItemResponseBodyAttachments[];
   /**
@@ -178,7 +178,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
    * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIds?: number[];
   /**
@@ -207,7 +207,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The creation source. Valid values: DEFAULT and TASK.
+   * The creation source. Valid values: DEFAULT, TASK.
    * 
    * @example
    * DEFAULT
@@ -287,7 +287,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   lastProcessingAt?: string;
   /**
    * @remarks
-   * Indicates whether it is a free exploration topic during the compatibility period.
+   * Indicates whether the topic is a free exploration topic during the compatibility period.
    * 
    * @example
    * false
@@ -298,7 +298,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
    * The list of user IDs of visible members.
    * 
    * @example
-   * example
+   * [10001]
    */
   memberUserIds?: number[];
   /**
@@ -327,7 +327,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The personal pin status of the caller.
+   * The personal pin status for the caller.
    * 
    * @example
    * false
@@ -415,7 +415,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The task trigger time zone.
+   * The time zone for the task trigger.
    * 
    * @example
    * example
@@ -423,7 +423,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The task trigger time (ISO 8601).
+   * The time when the task was triggered (ISO 8601).
    * 
    * @example
    * example
@@ -447,7 +447,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+   * The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
    * 
    * @example
    * SELF
@@ -463,7 +463,7 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The workflow status projection (four states).
+   * The four-state projection of the workflow status.
    * 
    * @example
    * example
@@ -471,10 +471,10 @@ export class UpdateWorkItemResponseBody extends $dara.Model {
   workflowStatus?: string;
   /**
    * @remarks
-   * The list of IDs for the bound workflow templates.
+   * The list of associated workflow template IDs.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIds?: string[];
   static names(): { [key: string]: string } {

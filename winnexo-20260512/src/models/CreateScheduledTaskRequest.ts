@@ -29,10 +29,10 @@ export class CreateScheduledTaskRequestDescription extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The object ID. Pass the project task ID.
+   * The object ID. Set this parameter to the project task ID.
    * 
-   * - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API to obtain the taskId.
-   * - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API to obtain the taskId.
+   * - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API operation to obtain the taskId.
+   * - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API operation to obtain the taskId.
    * 
    * @example
    * exampleObjectId
@@ -40,7 +40,7 @@ export class CreateScheduledTaskRequestDescription extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The object type. Set the value to task, which indicates a project task.
+   * The object type. Set this parameter to the fixed value task, which indicates a project task.
    * 
    * @example
    * string_value
@@ -106,7 +106,7 @@ export class CreateScheduledTaskRequestSegments extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Specifies whether to enable the feature.
+   * Specifies whether the feature is enabled.
    * 
    * @example
    * true
@@ -122,7 +122,7 @@ export class CreateScheduledTaskRequestSegments extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the recommended item. The value can be a **feedId** or a mini-app ID.
+   * The ID of the recommended item, which can be a **feedId** or a micro-application ID.
    * 
    * @example
    * exampleObjectId
@@ -146,7 +146,7 @@ export class CreateScheduledTaskRequestSegments extends $dara.Model {
   skillCode?: string;
   /**
    * @remarks
-   * The billing type. Currently, only fixed is supported.
+   * The billing type. Only fixed is supported.
    * 
    * @example
    * text
@@ -204,10 +204,10 @@ export class CreateScheduledTaskRequestTaskDetailRelatedObjects extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * The object ID. Pass the project task ID.
+   * The object ID. Set this parameter to the project task ID.
    * 
-   * - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API to obtain the taskId.
-   * - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API to obtain the taskId.
+   * - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) API operation to obtain the taskId.
+   * - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) API operation to obtain the taskId.
    * 
    * @example
    * exampleObjectId
@@ -464,7 +464,7 @@ export class CreateScheduledTaskRequestTriggerConfigPushConfig extends $dara.Mod
   fileFormat?: string;
   /**
    * @remarks
-   * The name of the digital employee (the name of the operating object, optional).
+   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * string_value
@@ -472,11 +472,11 @@ export class CreateScheduledTaskRequestTriggerConfigPushConfig extends $dara.Mod
   operatingObjectName?: string;
   /**
    * @remarks
-   * The type of the file receiver. Valid values:
+   * The type of the file recipient. Valid values:
    * 
    * - 0: Private chat.
    * - 1: Group chat.
-   * - 2: DingTalk Drive.
+   * - 2: DingDrive.
    * - 3: Document.
    * 
    * @example
@@ -519,7 +519,7 @@ export class CreateScheduledTaskRequestTriggerConfigPushConfig extends $dara.Mod
 export class CreateScheduledTaskRequestTriggerConfig extends $dara.Model {
   /**
    * @remarks
-   * The periodic training information. The cron syntax is used (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.
+   * The periodic training information in cron syntax (Minutes Hours DayofMonth Month DayofWeek). If this parameter is empty, periodic training is not performed, which is the default value. In DayofWeek, 0 indicates Sunday.
    * 
    * @example
    * string_value
@@ -538,7 +538,7 @@ export class CreateScheduledTaskRequestTriggerConfig extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The list of task push channels. If this parameter is empty or no channel is enabled, no push is performed.
+   * The list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.
    */
   pushConfig?: CreateScheduledTaskRequestTriggerConfigPushConfig[];
   /**
@@ -598,7 +598,7 @@ export class CreateScheduledTaskRequestTriggerConfig extends $dara.Model {
 export class CreateScheduledTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -606,7 +606,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；创建缺省为 none，固定模型可保存但不生效
+   * The AUTO preference. Valid values: none (default), performance (performance first), and credit (cost first). The default value upon creation is none. This parameter can be saved for fixed models but does not take effect.
    * 
    * @example
    * performance
@@ -614,7 +614,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   autoPreference?: string;
   /**
    * @remarks
-   * The ID of the associated collaboration group (such as cg_101). If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+   * The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
    * 
    * @example
    * exampleCollaborationGroupId
@@ -661,7 +661,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -669,7 +669,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -703,12 +703,12 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The trigger configuration of the scheduled task. triggerMode supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, cron must be specified. timezone and language are injected by the server, and the client does not need to pass them. pushConfig is the list of task push channels. If it is empty or no channel is enabled, no push is performed.
+   * The trigger configuration of the scheduled task. The triggerMode parameter supports manual (manual trigger) and scheduled (scheduled trigger). If scheduled is used, the cron parameter must be specified. The timezone and language parameters are injected by the server, and the client does not need to pass them. The pushConfig parameter is the list of task push channels. If this parameter is empty or no channel is enabled, no push notification is sent.
    */
   triggerConfig?: CreateScheduledTaskRequestTriggerConfig;
   /**
    * @remarks
-   * The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.
+   * The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This parameter is ignored for personal tasks.
    * 
    * @example
    * PRIVATE
@@ -716,7 +716,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This field is ignored for personal tasks.
+   * The list of user IDs of collaboration members. This parameter takes effect only when visibility is set to COLLABORATIVE and is ignored for other values. A maximum of 1,000 user IDs can be specified. You do not need to pass the IDs of the task creator and group creator because they are covered by the authentication layer. This parameter is ignored for personal tasks.
    * 
    * @example
    * ["1002"]

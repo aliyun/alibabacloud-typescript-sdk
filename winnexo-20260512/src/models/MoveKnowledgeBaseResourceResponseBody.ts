@@ -13,7 +13,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The target knowledge base ID. This value is echoed from the request parameter.
+   * The target knowledge base ID, which is echoed back from the request parameters.
    * 
    * @example
    * exampleKnowledgeId
@@ -21,7 +21,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   knowledgeId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source directory ID. This value is echoed from the request parameter.
+   * The source directory ID, which is echoed back from the request parameters.
    * 
    * @example
    * exampleSourceDirectoryId
@@ -45,7 +45,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   sourceDirectoryId?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, that is, the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * @example
    * 2000358
@@ -53,7 +53,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The target directory ID. This value is echoed from the request parameter.
+   * The target directory ID, which is echoed back from the request parameters.
    * 
    * @example
    * exampleTargetDirectoryId

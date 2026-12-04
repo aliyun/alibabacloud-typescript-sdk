@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAppResourceUserPermissionsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The permission filter.
+   * The permission point filter.
    */
   permissions?: string[];
   /**
@@ -84,7 +84,7 @@ export class ListAppResourceUserPermissionsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The permission filter.
+   * The permission point filter.
    * 
    * @example
    * 20

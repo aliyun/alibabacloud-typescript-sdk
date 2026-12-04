@@ -61,7 +61,7 @@ export class CreatePersonalAliDingMeetingResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, that is, the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * @example
    * 2000358
@@ -71,7 +71,7 @@ export class CreatePersonalAliDingMeetingResponseBody extends $dara.Model {
    * @remarks
    * The signing status. Valid values:
    * - CREATED: Created but not signed.
-   * - SUCCESS: Signed.
+   * - SUCCESS: Signed successfully.
    * - STOP: Terminated.
    * 
    * @example

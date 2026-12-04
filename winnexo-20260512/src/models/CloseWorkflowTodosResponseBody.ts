@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CloseWorkflowTodosResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of closed to-do items. The value is 0 for idempotent repeated calls.
+   * The number of closed to-do items. For idempotent repeated calls, the value is 0.
    * 
    * @example
    * 3
@@ -37,7 +37,7 @@ export class CloseWorkflowTodosResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The workflow ID, returned as provided.
+   * The workflow ID, returned as is.
    * 
    * @example
    * wf-1

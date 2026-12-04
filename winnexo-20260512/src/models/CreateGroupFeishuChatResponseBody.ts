@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupFeishuChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The DingTalk group chat session ID.
+   * The group chat ID.
    * 
    * @example
    * cidxxxxxxxx
@@ -77,7 +77,7 @@ export class CreateGroupFeishuChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The original project ID.
+   * The source project ID.
    * 
    * @example
    * exampleSourceId

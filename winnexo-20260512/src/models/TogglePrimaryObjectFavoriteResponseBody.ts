@@ -13,7 +13,7 @@ export class TogglePrimaryObjectFavoriteResponseBodyResults extends $dara.Model 
   isFavorited?: boolean;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class TogglePrimaryObjectFavoriteResponseBodyResults extends $dara.Model 
   message?: string;
   /**
    * @remarks
-   * The ID of the aligned object: target ID or KR ID.
+   * The ID of the aligned object, which is the objective ID or KR ID.
    * 
    * @example
    * exampleObjectId
@@ -73,7 +73,7 @@ export class TogglePrimaryObjectFavoriteResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The total number of follows by the user for the specified object type.
+   * The total number of follows for the user for this object type.
    * 
    * @example
    * 1
@@ -81,7 +81,7 @@ export class TogglePrimaryObjectFavoriteResponseBody extends $dara.Model {
   favoriteCount?: number;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

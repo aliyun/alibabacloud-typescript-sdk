@@ -45,7 +45,7 @@ export class UpdateUserInfoResponseBodyUserTenantList extends $dara.Model {
 export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   /**
    * @remarks
-   * The profile picture URL of the user.
+   * The user profile picture URL.
    * 
    * @example
    * https://example.com/avatar.png
@@ -61,7 +61,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   isAdmin?: boolean;
   /**
    * @remarks
-   * Indicates whether the current logged-in tenant is a system tenant.
+   * Indicates whether the current logon tenant is a system tenant.
    * 
    * @example
    * true
@@ -69,7 +69,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   isSystemTenant?: boolean;
   /**
    * @remarks
-   * The language preference of the user.
+   * The user language preference.
    * 
    * @example
    * string_value
@@ -77,15 +77,15 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   languagePreference?: string;
   /**
    * @remarks
-   * The name of the user.
+   * The user name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample_Name.pdf
    */
   name?: string;
   /**
    * @remarks
-   * The service description of the user.
+   * The user service description.
    * 
    * @example
    * string_value
@@ -93,7 +93,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   offering?: string;
   /**
    * @remarks
-   * The parsed result of the user service in JSON format.
+   * The user service parsing result in JSON format.
    * 
    * @example
    * string_value
@@ -101,7 +101,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   parsedOffering?: string;
   /**
    * @remarks
-   * The role of the user.
+   * The user role.
    * 
    * @example
    * string_value
@@ -109,7 +109,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   profileRole?: string;
   /**
    * @remarks
-   * The role description of the user.
+   * The user role description.
    * 
    * @example
    * string_value
@@ -117,7 +117,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   profileRoleInfo?: string;
   /**
    * @remarks
-   * The self-introduction of the user.
+   * The user self-introduction.
    * 
    * @example
    * string_value
@@ -125,7 +125,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   selfIntroduction?: string;
   /**
    * @remarks
-   * The ID of the current tenant.
+   * The current tenant ID.
    * 
    * @example
    * 10000
@@ -138,7 +138,7 @@ export class UpdateUserInfoResponseBodyUser extends $dara.Model {
   tenantList?: UpdateUserInfoResponseBodyUserTenantList[];
   /**
    * @remarks
-   * The name of the current tenant.
+   * The current tenant name.
    * 
    * @example
    * string_value

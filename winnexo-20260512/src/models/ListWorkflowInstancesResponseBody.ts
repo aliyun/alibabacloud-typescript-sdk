@@ -173,7 +173,7 @@ export class ListWorkflowInstancesResponseBodyItemsProgress extends $dara.Model 
   completedCount?: number;
   /**
    * @remarks
-   * The total number of visible nodes in the current graph. This number is not fixed to six.
+   * The total number of visible nodes in the current graph. This number is not fixed at six.
    * 
    * @example
    * 5
@@ -205,7 +205,7 @@ export class ListWorkflowInstancesResponseBodyItemsProgress extends $dara.Model 
 export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The unique external requirement ID in the space.
+   * The unique external requirement ID within the space.
    * 
    * @example
    * REQ-1001
@@ -213,7 +213,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   businessId?: string;
   /**
    * @remarks
-   * The collaboration space ID.
+   * The ID of the collaboration space.
    * 
    * @example
    * cg_20261016_abc123
@@ -221,7 +221,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The time when the logical instance was created. The time is in the ISO 8601 format.
+   * The time when the logical instance was created. The time follows the ISO 8601 standard.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -229,7 +229,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The first active node. This value is null if the instance is in a terminal state.
+   * The first active node. The value is null if the instance is in a terminal state.
    */
   currentNode?: ListWorkflowInstancesResponseBodyItemsCurrentNode;
   /**
@@ -239,7 +239,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   currentNodes?: ListWorkflowInstancesResponseBodyItemsCurrentNodes[];
   /**
    * @remarks
-   * The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+   * The time when the current plan reached a terminal state. The value is null if the plan has not ended.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -316,7 +316,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   runtimeStatus?: string;
   /**
    * @remarks
-   * The time when the current plan node started for the first time. This value is null if the node has not been executed.
+   * The time when the current plan node started for the first time. The value is null if the node has not been executed.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -340,7 +340,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the workflow template bound at creation.
+   * The ID of the workflow template bound during creation.
    * 
    * @example
    * wft_20261016_abc123
@@ -448,7 +448,7 @@ export class ListWorkflowInstancesResponseBody extends $dara.Model {
   items?: ListWorkflowInstancesResponseBodyItems[];
   /**
    * @remarks
-   * The user-visible error message from the unified POP response wrapper.
+   * The user-visible error description from the unified POP response wrapper.
    * 
    * @example
    * The requested resource does not exist

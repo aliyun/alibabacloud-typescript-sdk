@@ -21,7 +21,7 @@ export class UpdateMemoryAutoExtractionSwitchResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The updated status of the automatic memory collection switch. A value of true indicates that the feature is enabled, and false indicates that it is disabled.
+   * The updated status of the automatic memory collection toggle. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled.
    * 
    * @example
    * false

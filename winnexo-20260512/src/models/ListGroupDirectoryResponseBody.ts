@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGroupDirectoryResponseBodyItemsObjectBindings extends $dara.Model {
   /**
    * @remarks
-   * The name of the knowledge graph to which the binding belongs.
+   * The name of the graph to which the binding belongs.
    * 
    * @example
    * example
@@ -75,7 +75,7 @@ export class ListGroupDirectoryResponseBodyItemsObjectBindings extends $dara.Mod
 export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The name of the directory creator or resource submitter.
+   * The name of the directory creator or the resource submitter.
    * 
    * @example
    * example
@@ -83,7 +83,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The directory ownership category. This follows the service output, such as normal.
+   * The directory ownership category. The output of the service is used, such as normal.
    * 
    * @example
    * example
@@ -91,7 +91,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   directoryKind?: string;
   /**
    * @remarks
-   * The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.
+   * The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
    * 
    * @example
    * example
@@ -115,7 +115,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The directoryId of a directory or the sourceId of a resource.
+   * The directoryId of the directory or the sourceId of the resource.
    * 
    * @example
    * source_example
@@ -123,7 +123,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   itemId?: string;
   /**
    * @remarks
-   * The content type. Valid values: directory (subdirectory) and resource.
+   * The content type. Valid values: directory and resource.
    * 
    * @example
    * resource
@@ -131,7 +131,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The name of the last modifier.
+   * The name of the user who last modified the item.
    * 
    * @example
    * example
@@ -139,15 +139,15 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   modifierName?: string;
   /**
    * @remarks
-   * The content name.
+   * The name of the content.
    * 
    * @example
-   * Project Resources
+   * Project resources
    */
   name?: string;
   /**
    * @remarks
-   * The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.
+   * The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.
    * 
    * @example
    * []
@@ -155,7 +155,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   objectBindings?: ListGroupDirectoryResponseBodyItemsObjectBindings[];
   /**
    * @remarks
-   * Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.
+   * Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
    * 
    * @example
    * false
@@ -163,7 +163,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The resource ownership category. This follows the service output.
+   * The resource ownership category. The output of the service is used.
    * 
    * @example
    * example
@@ -171,7 +171,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   sourceKind?: string;
   /**
    * @remarks
-   * The resource parsing status. This field has a value only for resource items.
+   * The resource parsing status. This parameter has a value for resource items.
    * 
    * @example
    * READY
@@ -179,7 +179,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   sourceStatus?: string;
   /**
    * @remarks
-   * The resource type. This field has a value only for resource items. The type display rules of the service are used.
+   * The resource type. This parameter has a value for resource items. The type display rules of the service are used.
    * 
    * @example
    * example
@@ -246,7 +246,7 @@ export class ListGroupDirectoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.
+   * The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.
    * 
    * @example
    * []
@@ -254,7 +254,7 @@ export class ListGroupDirectoryResponseBody extends $dara.Model {
   items?: ListGroupDirectoryResponseBodyItems[];
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * The requested resource does not exist
@@ -278,7 +278,7 @@ export class ListGroupDirectoryResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -286,7 +286,7 @@ export class ListGroupDirectoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.
+   * The total number of items before pagination after filtering, including matched physical content and referenced content.
    * 
    * @example
    * 10

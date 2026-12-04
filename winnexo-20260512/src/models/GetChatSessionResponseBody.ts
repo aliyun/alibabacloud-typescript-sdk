@@ -13,7 +13,7 @@ export class GetChatSessionResponseBodyMessages extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Indicates whether the LLM context was cleared after this message.
+   * Indicates whether the large language model (LLM) context is cleared after this message.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class GetChatSessionResponseBodyMessages extends $dara.Model {
   contextCleared?: boolean;
   /**
    * @remarks
-   * Indicates whether the message was copied from a shared conversation.
+   * Indicates whether the message is copied from a shared continued chat.
    * 
    * @example
    * true
@@ -40,7 +40,7 @@ export class GetChatSessionResponseBodyMessages extends $dara.Model {
    * The message metadata.
    * 
    * @example
-   * 1
+   * {"source":"openapi"}
    */
   metadata?: { [key: string]: any };
   /**
@@ -61,7 +61,7 @@ export class GetChatSessionResponseBodyMessages extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The username of the sharing source. This field has a value only when from_share is set to True.
+   * The username of the share source. This parameter has a value only when `from_share` is set to `True`.
    * 
    * @example
    * string_value
@@ -148,7 +148,7 @@ export class GetChatSessionResponseBodyMessages extends $dara.Model {
 export class GetChatSessionResponseBodySession extends $dara.Model {
   /**
    * @remarks
-   * 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+   * The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
    * 
    * @example
    * ACTIVE
@@ -156,7 +156,7 @@ export class GetChatSessionResponseBodySession extends $dara.Model {
   conversationArchiveStatus?: string;
   /**
    * @remarks
-   * 会话归档完成时间戳（秒）
+   * The timestamp when the conversation archiving is completed, in seconds.
    * 
    * @example
    * 1735689600
@@ -180,7 +180,7 @@ export class GetChatSessionResponseBodySession extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the creation time exceeds 30 days.
+   * Indicates whether the creation time is more than 30 days ago.
    * 
    * @example
    * true
@@ -188,15 +188,15 @@ export class GetChatSessionResponseBodySession extends $dara.Model {
   isExpired?: boolean;
   /**
    * @remarks
-   * The session metadata.
+   * The conversation metadata.
    * 
    * @example
-   * exampleObjectId
+   * {"source":"openapi"}
    */
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The abstract model name used by the session. Valid values: quick, standard, and flagship.
+   * The abstract model name used for the session (quick/standard/flagship).
    * 
    * @example
    * string_value
@@ -212,7 +212,7 @@ export class GetChatSessionResponseBodySession extends $dara.Model {
   object?: string;
   /**
    * @remarks
-   * The associated object ID.
+   * The ID of the associated object.
    * 
    * @example
    * 2676
@@ -223,7 +223,7 @@ export class GetChatSessionResponseBodySession extends $dara.Model {
    * The list of digital employee names.
    * 
    * @example
-   * string_value
+   * ["Customer"]
    */
   operatingObjectName?: string[];
   /**
@@ -310,7 +310,7 @@ export class GetChatSessionResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The message data details structure.
+   * The message data detail structure.
    */
   messages?: GetChatSessionResponseBodyMessages[];
   /**

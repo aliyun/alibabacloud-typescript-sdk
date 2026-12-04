@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveGroupOutputFileToPersonalResourceResponseBodyResults extends $dara.Model {
   /**
    * @remarks
-   * The business error code (i18n key) returned upon failure.
+   * The business error code (i18n key), returned when the operation fails.
    * 
    * @example
    * ERR.Robject.UserOutput.ItemNotFound
@@ -13,15 +13,15 @@ export class SaveGroupOutputFileToPersonalResourceResponseBodyResults extends $d
   errorCode?: string;
   /**
    * @remarks
-   * The error description returned upon failure. The description is internationalized based on the request locale.
+   * The error description, returned when the operation fails. The description is internationalized based on the requested locale.
    * 
    * @example
-   * Group output does not exist
+   * The group deliverable does not exist
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The output item ID.
+   * The deliverable detail ID.
    * 
    * @example
    * item-1
@@ -29,7 +29,7 @@ export class SaveGroupOutputFileToPersonalResourceResponseBodyResults extends $d
   itemId?: string;
   /**
    * @remarks
-   * The sourceId of the newly created resource, returned upon success.
+   * The source ID of the newly created resource, returned when the operation is successful.
    * 
    * @example
    * exampleSourceId
@@ -75,7 +75,7 @@ export class SaveGroupOutputFileToPersonalResourceResponseBodyResults extends $d
 export class SaveGroupOutputFileToPersonalResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -83,7 +83,7 @@ export class SaveGroupOutputFileToPersonalResourceResponseBody extends $dara.Mod
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -91,7 +91,7 @@ export class SaveGroupOutputFileToPersonalResourceResponseBody extends $dara.Mod
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

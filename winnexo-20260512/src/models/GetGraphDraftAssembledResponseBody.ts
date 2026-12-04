@@ -13,7 +13,7 @@ export class GetGraphDraftAssembledResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The knowledge graph name.
+   * The graph name.
    * 
    * @example
    * crm_graph
@@ -21,7 +21,7 @@ export class GetGraphDraftAssembledResponseBody extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * The current zone list is illegal.
@@ -45,7 +45,7 @@ export class GetGraphDraftAssembledResponseBody extends $dara.Model {
   schemaVersion?: string;
   /**
    * @remarks
-   * The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.
+   * The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
    * 
    * This parameter is required.
    * 

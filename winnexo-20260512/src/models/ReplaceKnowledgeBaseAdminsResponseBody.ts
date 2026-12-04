@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceKnowledgeBaseAdminsResponseBodyCreator extends $dara.Model {
   /**
    * @remarks
-   * 是否为不可移除的创建者
+   * The mutable property.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyCreator extends $dara.Model {
   immutable?: boolean;
   /**
    * @remarks
-   * 用户 ID 或用户组 ID
+   * The principal ID.
    * 
    * @example
    * 10001
@@ -21,15 +21,15 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyCreator extends $dara.Model {
   principalId?: string;
   /**
    * @remarks
-   * 主体显示名称，无法解析时为空
+   * The principal name.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   principalName?: string;
   /**
    * @remarks
-   * 主体类型：USER 或 USER_GROUP
+   * The principal type.
    * 
    * @example
    * USER
@@ -37,7 +37,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyCreator extends $dara.Model {
   principalType?: string;
   /**
    * @remarks
-   * 权限来源：CREATOR 或 DIRECT
+   * The content of the readme file.
    * 
    * @example
    * CREATOR
@@ -75,7 +75,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyCreator extends $dara.Model {
 export class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers extends $dara.Model {
   /**
    * @remarks
-   * 产生该审批权限的主体 ID 列表
+   * The list of principal IDs that grant the permissions.
    * 
    * @example
    * ["10001","group-1"]
@@ -83,7 +83,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers extends $d
   sourcePrincipalIds?: string[];
   /**
    * @remarks
-   * 有效审批用户 ID
+   * The user ID.
    * 
    * @example
    * 10001
@@ -91,10 +91,10 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers extends $d
   userId?: number;
   /**
    * @remarks
-   * 租户内显示名称，无法解析时为空
+   * The username.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -128,7 +128,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers extends $d
 export class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals extends $dara.Model {
   /**
    * @remarks
-   * 是否为不可移除的创建者
+   * The mutable property.
    * 
    * @example
    * true
@@ -136,7 +136,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals extends $dara.Mode
   immutable?: boolean;
   /**
    * @remarks
-   * 用户 ID 或用户组 ID
+   * The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.
    * 
    * @example
    * 10001
@@ -144,15 +144,15 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals extends $dara.Mode
   principalId?: string;
   /**
    * @remarks
-   * 主体显示名称，无法解析时为空
+   * The principal name.
    * 
    * @example
-   * 张三
+   * Zhang San
    */
   principalName?: string;
   /**
    * @remarks
-   * 主体类型：USER 或 USER_GROUP
+   * The principal type.
    * 
    * @example
    * USER
@@ -160,7 +160,9 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals extends $dara.Mode
   principalType?: string;
   /**
    * @remarks
-   * 权限来源：CREATOR 或 DIRECT
+   * The source of the knowledge base.
+   * 
+   * **XMD** represents a service group knowledge base.
    * 
    * @example
    * CREATOR
@@ -198,7 +200,7 @@ export class ReplaceKnowledgeBaseAdminsResponseBodyPrincipals extends $dara.Mode
 export class ReplaceKnowledgeBaseAdminsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 业务状态码：成功为 200，失败为后端错误码
+   * The response status code.
    * 
    * @example
    * 200
@@ -206,12 +208,12 @@ export class ReplaceKnowledgeBaseAdminsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 知识库创建者
+   * The creator.
    */
   creator?: ReplaceKnowledgeBaseAdminsResponseBodyCreator;
   /**
    * @remarks
-   * 已配置的知识库根目录业务 ID
+   * The folder ID.
    * 
    * @example
    * kb_001
@@ -219,12 +221,12 @@ export class ReplaceKnowledgeBaseAdminsResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * 用户组展开和去重后的有效审批人
+   * The effective approvers after user groups are expanded and deduplicated.
    */
   effectiveApprovers?: ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers[];
   /**
    * @remarks
-   * 错误描述，成功时为空
+   * The returned message.
    * 
    * @example
    * ok
@@ -232,12 +234,12 @@ export class ReplaceKnowledgeBaseAdminsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 配置完成后的管理员主体列表，包含创建者
+   * The configured administrator principals.
    */
   principals?: ReplaceKnowledgeBaseAdminsResponseBodyPrincipals[];
   /**
    * @remarks
-   * 请求追踪 ID
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

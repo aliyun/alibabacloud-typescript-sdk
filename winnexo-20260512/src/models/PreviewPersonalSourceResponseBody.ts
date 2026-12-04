@@ -61,7 +61,7 @@ export class PreviewPersonalSourceResponseBody extends $dara.Model {
   previewUrl?: string;
   /**
    * @remarks
-   * The public download URL of the file.
+   * The public download URL, which is the URL of the downloadable file.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -69,7 +69,7 @@ export class PreviewPersonalSourceResponseBody extends $dara.Model {
   publicUrl?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

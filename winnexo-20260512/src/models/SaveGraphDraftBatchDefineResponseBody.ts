@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The hash of the draft content itself, a 64-character SHA-256 hexadecimal string.
+   * The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
    * 
    * @example
    * a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
@@ -13,7 +13,7 @@ export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   baseContentHash?: string;
   /**
    * @remarks
-   * The active schema version number on which the draft is based.
+   * The version number of the active schema on which the draft is based.
    * 
    * @example
    * v1.0.3
@@ -21,7 +21,7 @@ export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   baseSchemaVersion?: string;
   /**
    * @remarks
-   * The unique draft change ID, referenced when revoking drafts or publishing.
+   * The unique ID of the draft change, which is referenced when revoking or publishing the draft.
    * 
    * @example
    * 401001
@@ -29,7 +29,7 @@ export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   draftChangeId?: number;
   /**
    * @remarks
-   * The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+   * The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
    * 
    * @example
    * e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -37,7 +37,7 @@ export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   draftContentHash?: string;
   /**
    * @remarks
-   * The element type. Currently, only text is supported.
+   * The element type. Only text is supported.
    * 
    * This parameter is required.
    * 
@@ -63,7 +63,7 @@ export class SaveGraphDraftBatchDefineResponseBodyItems extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The resource name of the agent runtime.
+   * The resource name during agent runtime.
    * 
    * This parameter is required.
    * 
@@ -160,7 +160,7 @@ export class SaveGraphDraftBatchDefineResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

@@ -13,7 +13,7 @@ export class DeleteSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the deletion is successful.
+   * Indicates whether the thread was deleted.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DeleteSourceResponseBody extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful

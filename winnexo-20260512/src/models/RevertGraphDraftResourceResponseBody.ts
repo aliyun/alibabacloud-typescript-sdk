@@ -13,7 +13,7 @@ export class RevertGraphDraftResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class RevertGraphDraftResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -29,7 +29,7 @@ export class RevertGraphDraftResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the draft is actually revoked (true / false).
+   * Indicates whether the draft was actually reverted.
    * 
    * This parameter is required.
    * 

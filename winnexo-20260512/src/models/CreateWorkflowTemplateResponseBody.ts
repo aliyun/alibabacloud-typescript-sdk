@@ -16,7 +16,7 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
    * The step name.
    * 
    * @example
-   * Customer Complaint Handling Process
+   * Customer complaint handling process
    */
   name?: string;
   /**
@@ -29,7 +29,7 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerAgentName?: string;
   /**
    * @remarks
-   * The type of the assignee. Valid values:
+   * The assignee type. Valid values:
    * - MEMBER: Human.
    * - AGENT: Agent.
    * 
@@ -47,7 +47,7 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.
+   * Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.
    * 
    * @example
    * false
@@ -55,7 +55,7 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
   reviewOutput?: boolean;
   /**
    * @remarks
-   * The list of user IDs of the reviewers.
+   * The list of reviewer user IDs.
    * 
    * @example
    * [10001]
@@ -71,7 +71,7 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
   sortOrder?: number;
   /**
    * @remarks
-   * The processing instructions for the step.
+   * The step processing instructions.
    * 
    * @example
    * Collect customer information and submit it to the assignee for review
@@ -79,10 +79,10 @@ export class CreateWorkflowTemplateResponseBodySteps extends $dara.Model {
   specification?: string;
   /**
    * @remarks
-   * The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+   * The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
    * 
    * @example
-   * [{\"type\":\"text\",\"text\":\"Collect customer information\"}]
+   * [{"type":"text","content":"Collect customer information"}]
    */
   specificationJson?: { [key: string]: any }[];
   /**
@@ -167,7 +167,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+   * The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.
    * 
    * @example
    * [{"from":"collect","to":"deliver"}]
@@ -199,7 +199,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -207,7 +207,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
   layout?: { [key: string]: any };
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * The requested resource does not exist
@@ -218,7 +218,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
    * The template name.
    * 
    * @example
-   * Customer Complaint Handling Process
+   * Customer complaint handling process
    */
   name?: string;
   /**
@@ -242,7 +242,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
    * The ordered steps.
    * 
    * @example
-   * [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
+   * [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
    */
   steps?: CreateWorkflowTemplateResponseBodySteps[];
   /**
@@ -263,7 +263,7 @@ export class CreateWorkflowTemplateResponseBody extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The change description of the version. If the description for v1 is empty, the template description can be displayed.
+   * The change description of the version. If this field is empty for v1, the template description can be displayed.
    * 
    * @example
    * Initial template creation

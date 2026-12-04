@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * dir_tenant_kb_child
@@ -21,7 +21,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The document URL.
+   * The URL of the document.
    * 
    * @example
    * https://example.feishu.cn/docx/doxcnExample
@@ -48,7 +48,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
    * The mirror name.
    * 
    * @example
-   * Enterprise Policy
+   * Enterprise policies
    */
   name?: string;
   /**
@@ -77,7 +77,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The data source status after re-parsing.
+   * The status of the data source after re-parsing.
    * 
    * @example
    * RUNNING

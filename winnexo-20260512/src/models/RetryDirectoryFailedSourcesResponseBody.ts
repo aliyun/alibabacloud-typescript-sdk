@@ -63,7 +63,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the enterprise knowledge base folder. Failed resources in subfolders are recursively included.
+   * The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
    * 
    * @example
    * exampleDirectoryId
@@ -82,12 +82,12 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
    * The list of source IDs that have been re-enqueued.
    * 
    * @example
-   * string_value
+   * ["ID"]
    */
   enqueuedIds?: string[];
   /**
    * @remarks
-   * The total number of failed resources in the folder.
+   * The total number of failed resources in the directory.
    * 
    * @example
    * 1
@@ -95,7 +95,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The list of failed data source IDs.
+   * The list of failed data sources.
    */
   failedSources?: RetryDirectoryFailedSourcesResponseBodyFailedSources[];
   /**
@@ -108,7 +108,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -116,7 +116,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of resources skipped because they are not in FAILED status.
+   * The number of skipped resources that are not in the FAILED state.
    * 
    * @example
    * 1

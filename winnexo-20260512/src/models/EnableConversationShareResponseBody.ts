@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableConversationShareResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class EnableConversationShareResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the source single-chat session.
+   * The source single-chat session ID.
    * 
    * @example
    * exampleSessionId
@@ -61,7 +61,7 @@ export class EnableConversationShareResponseBody extends $dara.Model {
   shareEnabledAt?: string;
   /**
    * @remarks
-   * The relative path for in-site sharing. This value is empty when sharing is disabled.
+   * The relative path for in-site sharing. This field is empty when sharing is disabled.
    * 
    * @example
    * /10001/share/chat/token
@@ -69,7 +69,7 @@ export class EnableConversationShareResponseBody extends $dara.Model {
   sharePath?: string;
   /**
    * @remarks
-   * The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.
+   * The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.
    * 
    * @example
    * exampleShareToken
@@ -77,7 +77,7 @@ export class EnableConversationShareResponseBody extends $dara.Model {
   shareToken?: string;
   /**
    * @remarks
-   * The absolute URL of the current sharing link. This value is empty when sharing is disabled.
+   * The absolute URL of the current share. This field is empty when sharing is disabled.
    * 
    * @example
    * https://example.com/10001/share/chat/token

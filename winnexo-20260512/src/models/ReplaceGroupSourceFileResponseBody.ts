@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceGroupSourceFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class ReplaceGroupSourceFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The OSS persistent storage path of the replacement file.
+   * The OSS persistence address of the replaced file.
    * 
    * @example
    * oss://example/new.txt
@@ -21,7 +21,7 @@ export class ReplaceGroupSourceFileResponseBody extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The OSS persistent storage path of the replacement file.
+   * The OSS persistence address of the replaced file.
    * 
    * @example
    * https://example.com/new.txt
@@ -29,7 +29,7 @@ export class ReplaceGroupSourceFileResponseBody extends $dara.Model {
   filePublicUrl?: string;
   /**
    * @remarks
-   * The file record ID of the replacement file.
+   * The record ID of the replaced file.
    * 
    * @example
    * file_example
@@ -48,12 +48,12 @@ export class ReplaceGroupSourceFileResponseBody extends $dara.Model {
    * The image name.
    * 
    * @example
-   * Project resources
+   * Project materials
    */
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * E68654BD-F7BA-5837-8686-5645D739A47C

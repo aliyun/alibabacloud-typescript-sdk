@@ -13,7 +13,7 @@ export class ReplaceManualMemoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The complete content of the manual memory after it is saved. If the memory is cleared, this value is an empty string.
+   * The complete content of the manual memory after it is saved. If the memory is successfully cleared, an empty string is returned.
    * 
    * @example
    * Prefers concise answers

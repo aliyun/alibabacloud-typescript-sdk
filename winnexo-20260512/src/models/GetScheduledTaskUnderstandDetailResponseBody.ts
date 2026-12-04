@@ -21,11 +21,11 @@ export class GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects extends 
   name?: string;
   /**
    * @remarks
-   * The object ID. Set this parameter to the project task ID.
+   * The object ID. Pass the project task ID.
    * 
-   * - For internal enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation.
+   * - For internal enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/orgapp-server/create-a-project-task) operation to obtain the taskId.
    * 
-   * - For third-party enterprise applications, this is the taskId obtained by calling the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation.
+   * - For third-party enterprise applications, call the [Create a project task](https://open.dingtalk.com/document/isvapp-server/create-a-project-task) operation to obtain the taskId.
    * 
    * @example
    * exampleObjectId
@@ -133,10 +133,10 @@ export class GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills extends $
   skillCode?: string;
   /**
    * @remarks
-   * The list of related skill source IDs.
+   * The source ID list of the related skill.
    * 
    * @example
-   * string_value
+   * ["10013,10024"]
    */
   sourceIds?: string[];
   static names(): { [key: string]: string } {
@@ -180,7 +180,7 @@ export class GetScheduledTaskUnderstandDetailResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

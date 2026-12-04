@@ -13,7 +13,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * Invalid request parameters
@@ -21,7 +21,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the output item.
+   * The output item ID.
    * 
    * @example
    * exampleOutputItemId
@@ -53,7 +53,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   shareEnabled?: boolean;
   /**
    * @remarks
-   * The time when sharing was last enabled.
+   * The time when sharing was most recently enabled.
    * 
    * @example
    * 2026-11-16T13:00:00+00:00
@@ -61,7 +61,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   shareEnabledAt?: string;
   /**
    * @remarks
-   * The relative path for in-site sharing. This parameter is empty if sharing is disabled.
+   * The relative path for in-site sharing. This field is empty when sharing is disabled.
    * 
    * @example
    * /10001/share/output/token
@@ -69,7 +69,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   sharePath?: string;
   /**
    * @remarks
-   * The share token. This token is returned when sharing is enabled and can be used to access the public share preview API operation.
+   * The share token, which is present when sharing is enabled. You can use this token to access the public share preview API.
    * 
    * @example
    * exampleShareToken
@@ -77,7 +77,7 @@ export class EnableOutputItemShareResponseBody extends $dara.Model {
   shareToken?: string;
   /**
    * @remarks
-   * The absolute URL of the current share. This parameter is empty if sharing is disabled.
+   * The absolute URL of the current share. This field is empty when sharing is disabled.
    * 
    * @example
    * https://example.com/10001/share/output/token

@@ -29,7 +29,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   durationMs?: number;
   /**
    * @remarks
-   * The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.
+   * The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
    * 
    * @example
    * Plan.pdf
@@ -37,7 +37,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   fileName?: string;
   /**
    * @remarks
-   * The file size, in **bytes**.
+   * The file size in **bytes**.
    * 
    * @example
    * 102400
@@ -45,7 +45,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   fileSize?: number;
   /**
    * @remarks
-   * The thumbnail height, in pixels.
+   * The thumbnail height in pixels.
    * 
    * @example
    * 1080
@@ -53,7 +53,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   height?: number;
   /**
    * @remarks
-   * The media type. The file name extension is in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
+   * The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
    * 
    * @example
    * application/pdf
@@ -61,7 +61,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   mimeType?: string;
   /**
    * @remarks
-   * The image width, in pixels.
+   * The image width in pixels.
    * 
    * @example
    * 1920
@@ -136,9 +136,9 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
    * @remarks
    * The message type. Valid values:
    * - **MARKDOWN**: Markdown message.
-   * - **ACTIONCARD**: card message.
+   * - **ACTIONCARD**: Card message.
    * 
-   * > Markdown messages do not support message buttons.
+   * > Message buttons are not supported in Markdown messages.
    * 
    * @example
    * FILE
@@ -146,7 +146,7 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The DingTalk ID of the business-side customer service representative.
+   * The DingTalk ID of the enterprise customer service representative.
    * 
    * @example
    * user-example
@@ -157,7 +157,7 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
    * The name of the message sender.
    * 
    * @example
-   * John
+   * John Doe
    */
   senderName?: string;
   static names(): { [key: string]: string } {
@@ -207,7 +207,7 @@ export class ListAliDingGroupMessagesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether more pages are available.
+   * Indicates whether there is a next page.
    * 
    * @example
    * false
@@ -220,7 +220,7 @@ export class ListAliDingGroupMessagesResponseBody extends $dara.Model {
   items?: ListAliDingGroupMessagesResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -228,7 +228,7 @@ export class ListAliDingGroupMessagesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The time when the next plan is scheduled.
+   * The time when next_plan is scheduled.
    * 
    * @example
    * 2026-09-08T09:01:00+08:00

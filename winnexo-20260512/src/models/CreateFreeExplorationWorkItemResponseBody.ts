@@ -29,7 +29,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.
+   * The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
    * 
    * @example
    * conv_20261105_9f2c
@@ -37,7 +37,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The user ID of the creator on the platform.
+   * The platform user ID of the creator.
    * 
    * @example
    * 10001
@@ -45,7 +45,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The work item mode. The value is fixed to FREE_EXPLORATION.
+   * The work item mode. The value is fixed as FREE_EXPLORATION.
    * 
    * @example
    * FREE_EXPLORATION
@@ -53,7 +53,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
+   * The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
    * 
    * @example
    * [43]
@@ -69,7 +69,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

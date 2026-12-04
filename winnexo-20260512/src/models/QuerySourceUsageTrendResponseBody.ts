@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class QuerySourceUsageTrendResponseBodyTrend extends $dara.Model {
   /**
    * @remarks
-   * The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.
+   * The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.
    * 
    * @example
-   * Start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime
+   * The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime
    */
   bucketStart?: string;
   /**
@@ -21,7 +21,7 @@ export class QuerySourceUsageTrendResponseBodyTrend extends $dara.Model {
   retrievalCount?: number;
   /**
    * @remarks
-   * The deduplicated number of sources with retrieval events.
+   * The deduplicated number of sources that have retrieval events.
    * 
    * @example
    * 5
@@ -37,7 +37,7 @@ export class QuerySourceUsageTrendResponseBodyTrend extends $dara.Model {
   sourceCount?: number;
   /**
    * @remarks
-   * The number of times used by the agent.
+   * The number of times used in agents.
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class QuerySourceUsageTrendResponseBodyTrend extends $dara.Model {
   usageCount?: number;
   /**
    * @remarks
-   * The deduplicated number of sources with usage events.
+   * The deduplicated number of sources that have usage events.
    * 
    * @example
    * 1

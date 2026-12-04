@@ -13,7 +13,7 @@ export class DeleteTenantDirectoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The deletion mode that is actually used.
+   * The actual deletion mode used.
    * 
    * @example
    * reject
@@ -29,7 +29,7 @@ export class DeleteTenantDirectoryResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

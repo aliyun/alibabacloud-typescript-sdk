@@ -13,7 +13,7 @@ export class ScheduleWorkItemResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether a new plan is created in this request.
+   * Indicates whether a plan is newly created in this request.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class ScheduleWorkItemResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the physical plan.
+   * The physical plan ID.
    * 
    * @example
    * example
@@ -69,7 +69,7 @@ export class ScheduleWorkItemResponseBody extends $dara.Model {
   runSeq?: number;
   /**
    * @remarks
-   * The ID of the work item.
+   * The work item ID.
    * 
    * @example
    * example

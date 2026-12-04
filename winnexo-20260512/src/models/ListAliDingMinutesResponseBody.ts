@@ -8,7 +8,7 @@ export class ListAliDingMinutesResponseBodyItems extends $dara.Model {
    * The name of the creator.
    * 
    * @example
-   * John Doe
+   * Zhang San
    */
   creatorName?: string;
   /**
@@ -29,7 +29,7 @@ export class ListAliDingMinutesResponseBodyItems extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The DingTalk meeting minutes ID.
+   * The ID of the DingTalk meeting transcript.
    * 
    * @example
    * 76327569643231383535353939365f3436383537393431335f32
@@ -45,7 +45,7 @@ export class ListAliDingMinutesResponseBodyItems extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status. Running is returned upon submission.
+   * The task status. The value Running is returned immediately after the task is submitted.
    * 
    * @example
    * FINISHED
@@ -56,7 +56,7 @@ export class ListAliDingMinutesResponseBodyItems extends $dara.Model {
    * The title of the scheduled meeting.
    * 
    * @example
-   * Weekly Project Meeting
+   * Project weekly meeting
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -103,7 +103,7 @@ export class ListAliDingMinutesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether more pages are available.
+   * Indicates whether there is a next page.
    * 
    * @example
    * false
@@ -111,12 +111,12 @@ export class ListAliDingMinutesResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The location clusters.
+   * The location clustering.
    */
   items?: ListAliDingMinutesResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

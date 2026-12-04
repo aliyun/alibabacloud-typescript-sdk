@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableConversationShareResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DisableConversationShareResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * Invalid request parameters
@@ -29,7 +29,7 @@ export class DisableConversationShareResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the source one-on-one session.
+   * The source one-on-one session ID.
    * 
    * @example
    * exampleSessionId
@@ -69,7 +69,7 @@ export class DisableConversationShareResponseBody extends $dara.Model {
   sharePath?: string;
   /**
    * @remarks
-   * The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.
+   * The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.
    * 
    * @example
    * null
@@ -85,7 +85,7 @@ export class DisableConversationShareResponseBody extends $dara.Model {
   shareUrl?: string;
   /**
    * @remarks
-   * The currently specified user group IDs.
+   * The currently specified user group ID.
    * 
    * @example
    * []
@@ -93,7 +93,7 @@ export class DisableConversationShareResponseBody extends $dara.Model {
   shareUserGroupIds?: string[];
   /**
    * @remarks
-   * The list of most recently specified user IDs.
+   * The list of recently specified user IDs.
    * 
    * @example
    * []

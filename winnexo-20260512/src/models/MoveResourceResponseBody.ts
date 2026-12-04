@@ -29,7 +29,7 @@ export class MoveResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source directory ID, which echoes the input parameter.
+   * The source directory ID, which is echoed back from the request parameter.
    * 
    * @example
    * exampleSourceDirectoryId
@@ -37,7 +37,7 @@ export class MoveResourceResponseBody extends $dara.Model {
   sourceDirectoryId?: string;
   /**
    * @remarks
-   * The resource ID, which echoes the input parameter.
+   * The resource ID, which is echoed back from the request parameter.
    * 
    * @example
    * 2000627
@@ -45,7 +45,7 @@ export class MoveResourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True
@@ -53,7 +53,7 @@ export class MoveResourceResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The target directory ID.
+   * The destination directory ID.
    * 
    * @example
    * exampleTargetDirectoryId

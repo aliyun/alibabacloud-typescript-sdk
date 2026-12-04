@@ -13,7 +13,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   submissionId?: string;
   /**
    * @remarks
-   * The user ID of the timesheet submitter.
+   * The user ID of the submitter.
    * 
    * @example
    * 1
@@ -106,7 +106,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
    * The description of the to-do card type.
    * 
    * @example
-   * Product materials and user instructions
+   * Product materials and instructions
    */
   description?: string;
   /**
@@ -159,7 +159,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   itemType?: string;
   /**
    * @remarks
-   * Indicates whether the resource has a pending knowledge base submission record.
+   * Indicates whether the resource has a pending knowledge base submission record for approval.
    * 
    * @example
    * false
@@ -188,7 +188,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   objectBindings?: { [key: string]: any }[];
   /**
    * @remarks
-   * The visibility mode of the knowledge base for digital employees.
+   * The visibility mode of the knowledge base for digital workers.
    * 
    * @example
    * PUBLIC
@@ -196,7 +196,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   ooVisibilityMode?: string;
   /**
    * @remarks
-   * Indicates whether the item is read-only.
+   * Indicates whether the resource is read-only.
    * 
    * @example
    * false
@@ -348,7 +348,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBody extends $dara.Mode
   items?: ListUserVisibleKnowledgeBaseContentsResponseBodyItems[];
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * successful

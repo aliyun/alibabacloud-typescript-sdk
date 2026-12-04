@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for the timed scheduling task.
+   * The cron expression for the timed scheduling node.
    * 
    * @example
    * 0 2 * * *
@@ -13,7 +13,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * **Enable/Disable**
+   * **Enable or disable**.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The synchronization preset: hourly or daily_2am.
+   * The synchronization preset. Valid values: hourly and daily_2am.
    * 
    * @example
    * hourly
@@ -55,7 +55,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
 export class CreateGroupFeishuChatRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -63,7 +63,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The DingTalk group chat session ID.
+   * The group chat ID.
    * 
    * This parameter is required.
    * 
@@ -99,7 +99,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The start time for historical messages. The value must be in the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format. If this parameter is not specified, all visible historical messages are retrieved.
+   * The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.
    * 
    * @example
    * 2026-08-01
@@ -107,7 +107,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   historyStartTime?: string;
   /**
    * @remarks
-   * The meeting notes content (optional). The notes are used for auxiliary analysis.
+   * The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
    * 
    * @example
    * Focus on identifying customer demands and to-do items
@@ -115,7 +115,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   notes?: string;
   /**
    * @remarks
-   * The digital employee name (operating object name, optional).
+   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * string_value
@@ -123,7 +123,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -131,7 +131,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -142,12 +142,12 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
    * The source tags.
    * 
    * @example
-   * ["Key","File"]
+   * ["Key", "File"]
    */
   sourceTags?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. You can pass it explicitly by using --tenant-id in winnexo-cli.
+   * The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.
    * 
    * @example
    * 10000

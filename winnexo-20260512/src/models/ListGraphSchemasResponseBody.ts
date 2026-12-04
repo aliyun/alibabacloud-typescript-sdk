@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.
+   * The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.
    * 
    * @example
    * 0.0.0
@@ -13,7 +13,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   activeVersion?: string;
   /**
    * @remarks
-   * The business description of the graph. An empty string is returned if this parameter is not configured.
+   * The business description of the graph. If not configured, an empty string is returned.
    * 
    * @example
    * Customer domain semantic graph
@@ -29,7 +29,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The graph name.
+   * The name of the graph.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   graphStatus?: string;
   /**
    * @remarks
-   * Indicates whether the graph contains a draft.
+   * Specifies whether a draft is included.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   hasDraft?: boolean;
   /**
    * @remarks
-   * Indicates whether this is the default group.
+   * Specifies whether it is the default group.
    * 
    * This parameter is required.
    * 
@@ -69,7 +69,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The number of object types. The value falls back to 0 if parsing fails.
+   * The number of object_type objects. If parsing fails, the default value is 0.
    * 
    * This parameter is required.
    * 
@@ -79,7 +79,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   objectTypeCount?: number;
   /**
    * @remarks
-   * The number of relations. The value falls back to 0 if parsing fails.
+   * The number of relations. If parsing fails, the default value is 0.
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class ListGraphSchemasResponseBodyItems extends $dara.Model {
   relationCount?: number;
   /**
    * @remarks
-   * The list of semantic tags. An empty array [] is returned if this parameter is not configured.
+   * The list of semantic tags. If not configured, an empty array [] is returned.
    * 
    * This parameter is required.
    */
@@ -152,7 +152,7 @@ export class ListGraphSchemasResponseBody extends $dara.Model {
   items?: ListGraphSchemasResponseBodyItems[];
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * ok

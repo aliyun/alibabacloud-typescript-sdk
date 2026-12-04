@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the user who created the version.
+   * The user ID of the creator of this version.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The template description for this version. This can be displayed when version v1 has no version description.
+   * The template description for this version. This can be used for display when v1 has no version description.
    * 
    * @example
    * Automatically generate weekly reports
@@ -21,7 +21,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The creation time of the version in ISO 8601 format.
+   * The time when the version was created, in ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -29,7 +29,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The modification time of the version in ISO 8601 format.
+   * The time when the version was last modified, in ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -37,7 +37,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The submission time of the version in ISO 8601 format. This is empty for drafts.
+   * The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -70,8 +70,8 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The version status. Valid values:
-   * - DRAFT: Draft.
-   * - SUBMITTED: Submitted.
+   * - DRAFT: draft
+   * - SUBMITTED: submitted
    * 
    * @example
    * DRAFT
@@ -87,7 +87,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   stepCount?: number;
   /**
    * @remarks
-   * The ID of the user who submitted the version. This is empty for drafts.
+   * The user ID of the user who submitted this version. This is empty for drafts.
    * 
    * @example
    * 1
@@ -95,7 +95,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   submittedByUserId?: number;
   /**
    * @remarks
-   * The ID of the user who last modified the version.
+   * The user ID of the user who last modified this version.
    * 
    * @example
    * 1
@@ -111,10 +111,10 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The persisted version change description. An empty value indicates that it is left blank.
+   * The persisted version change description. An empty value indicates that no description is provided.
    * 
    * @example
-   * Added an approval step
+   * Added approval step
    */
   versionDescription?: string;
   static names(): { [key: string]: string } {
@@ -175,7 +175,7 @@ export class ListWorkflowTemplateVersionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The current effective version number. An empty value indicates that only a draft exists.
+   * The current effective version number. An empty value indicates that only drafts exist.
    * 
    * @example
    * v1
@@ -186,7 +186,7 @@ export class ListWorkflowTemplateVersionsResponseBody extends $dara.Model {
    * All versions, sorted in descending order by version number.
    * 
    * @example
-   * [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Add a review step"}]
+   * [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Added approval step"}]
    */
   items?: ListWorkflowTemplateVersionsResponseBodyItems[];
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalFeishuDocResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class CreatePersonalFeishuDocResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ok
@@ -48,7 +48,7 @@ export class CreatePersonalFeishuDocResponseBody extends $dara.Model {
    * The name of the AI assistant.
    * 
    * @example
-   * ProjectPlan
+   * Project proposal
    */
   name?: string;
   /**

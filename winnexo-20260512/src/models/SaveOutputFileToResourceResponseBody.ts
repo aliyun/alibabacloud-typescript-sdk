@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveOutputFileToResourceResponseBodyResults extends $dara.Model {
   /**
    * @remarks
-   * The business error code (i18n key) returned on failure.
+   * The business error code, which is an i18n key. This field is returned only when the operation fails.
    * 
    * @example
    * string_value
@@ -13,7 +13,7 @@ export class SaveOutputFileToResourceResponseBodyResults extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error description returned on failure, localized based on the request locale.
+   * The error description, internationalized based on the request locale. This field is returned only when the operation fails.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class SaveOutputFileToResourceResponseBodyResults extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The output detail ID.
+   * The ID of the output detail.
    * 
    * @example
    * exampleItemId
@@ -29,7 +29,7 @@ export class SaveOutputFileToResourceResponseBodyResults extends $dara.Model {
   itemId?: string;
   /**
    * @remarks
-   * The sourceId of the newly created resource, returned on success.
+   * The sourceId of the newly created resource. This field is returned only when the operation is successful.
    * 
    * @example
    * exampleSourceId
@@ -75,7 +75,7 @@ export class SaveOutputFileToResourceResponseBodyResults extends $dara.Model {
 export class SaveOutputFileToResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* or InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
    * 
    * @example
    * 200
@@ -83,7 +83,7 @@ export class SaveOutputFileToResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This value is empty when the operation succeeds.
+   * The error description. This field is empty if the request is successful.
    * 
    * @example
    * The current zone list is illegal.
@@ -91,7 +91,7 @@ export class SaveOutputFileToResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -99,7 +99,7 @@ export class SaveOutputFileToResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The per-record results, in the same order as the input itemIds. A failure of a single record does not affect other records.
+   * The results for each record, in the same order as the itemIds input parameter. The failure of a single record does not affect other records.
    */
   results?: SaveOutputFileToResourceResponseBodyResults[];
   static names(): { [key: string]: string } {

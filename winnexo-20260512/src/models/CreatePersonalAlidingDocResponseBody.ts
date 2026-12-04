@@ -13,7 +13,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId
@@ -29,7 +29,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
   filePublicUrl?: string;
   /**
    * @remarks
-   * The timestamp when the customer group was created. Unit: milliseconds.
+   * The timestamp when the customer group was created, in milliseconds.
    * 
    * @example
    * 2026-04-22T08:15:28.000+00:00
@@ -69,7 +69,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique ID on the business system side, which is the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * @example
    * 2000413
@@ -78,8 +78,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
   /**
    * @remarks
    * The call status. Valid values:
-   * 
-   * - **PENDING**: Waiting for a receipt.
+   * - **PENDING**: Waiting for receipt.
    * - **SUCCESS**: Successful.
    * - **FAILED**: Failed.
    * - **TIMEOUT**: Timed out.

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddUserGroupMembersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of user group member relationships that were actually added.
+   * The actual number of user group member relationships added.
    * 
    * @example
    * 2
@@ -29,7 +29,7 @@ export class AddUserGroupMembersResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -37,7 +37,7 @@ export class AddUserGroupMembersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of requested members before deduplication.
+   * **The number of requested members before deduplication.**
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class AddUserGroupMembersResponseBody extends $dara.Model {
   requestedCount?: number;
   /**
    * @remarks
-   * The ID of the target user group.
+   * **The ID of the target user group.**
    * 
    * @example
    * 7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11

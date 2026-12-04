@@ -6,7 +6,7 @@ export class PreviewPersonalSourceHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * This parameter is required.
    * 

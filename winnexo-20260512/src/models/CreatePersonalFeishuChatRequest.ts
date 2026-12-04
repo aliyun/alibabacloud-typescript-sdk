@@ -13,7 +13,7 @@ export class CreatePersonalFeishuChatRequestUpdateFrequency extends $dara.Model 
   cron?: string;
   /**
    * @remarks
-   * Specifies whether to enable the scheduled synchronization.
+   * Specifies whether to enable the feature.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class CreatePersonalFeishuChatRequestUpdateFrequency extends $dara.Model 
   enabled?: boolean;
   /**
    * @remarks
-   * The synchronization preset: hourly or daily_2am.
+   * The synchronization preset. Valid values: hourly and daily_2am.
    * 
    * @example
    * hourly
@@ -55,7 +55,7 @@ export class CreatePersonalFeishuChatRequestUpdateFrequency extends $dara.Model 
 export class CreatePersonalFeishuChatRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -63,7 +63,7 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The group chat session ID.
+   * The group chat ID.
    * 
    * This parameter is required.
    * 
@@ -73,10 +73,10 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   chatId?: string;
   /**
    * @remarks
-   * The description of the source.
+   * The description.
    * 
    * @example
-   * Product R&D group chat records
+   * Product R&D group chat history
    */
   description?: string;
   /**
@@ -89,7 +89,7 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The start time for historical messages. Supports YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If not specified, all visible history is pulled.
+   * The start time of historical messages. The YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format is supported. If this parameter is not specified, all visible history is pulled.
    * 
    * @example
    * 2026-08-01 00:00:00
@@ -97,15 +97,15 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   historyStartTime?: string;
   /**
    * @remarks
-   * The meeting notes content (optional). Used for auxiliary analysis.
+   * The content of meeting notes. This parameter is optional and is used for auxiliary analysis.
    * 
    * @example
-   * Focus on extracting decisions and action items
+   * Extract key decisions and to-do items
    */
   notes?: string;
   /**
    * @remarks
-   * The digital employee name (operating object name, optional).
+   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * R&D Assistant
@@ -113,7 +113,7 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -121,7 +121,7 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -137,7 +137,7 @@ export class CreatePersonalFeishuChatRequest extends $dara.Model {
   sourceTags?: string;
   /**
    * @remarks
-   * The tenant ID to take effect.
+   * The ID of the effective tenant.
    * 
    * @example
    * 10000

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,10 +13,10 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The business status filter (seven states).
+   * The business status filter that supports seven states.
    * 
    * @example
-   * example
+   * ["PROCESSING"]
    */
   businessStatusesShrink?: string;
   /**
@@ -31,7 +31,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The pagination cursor. Use the nextCursor value from the previous response.
+   * The pagination cursor. Obtain the value from the nextCursor field in the previous response.
    * 
    * @example
    * example
@@ -42,7 +42,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
    * The work item type filter.
    * 
    * @example
-   * example
+   * ["WORKFLOW"]
    */
   itemTypesShrink?: string;
   /**
@@ -55,7 +55,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -63,7 +63,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -82,7 +82,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
    * The priority filter.
    * 
    * @example
-   * example
+   * ["HIGH"]
    */
   prioritiesShrink?: string;
   /**
@@ -95,7 +95,7 @@ export class QueryWorkItemFeedShrinkRequest extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The ID of the source task. If specified, the flat sub-items of the task are returned.
+   * The ID of the source task. If specified, the flat child items of the task are returned.
    * 
    * @example
    * example

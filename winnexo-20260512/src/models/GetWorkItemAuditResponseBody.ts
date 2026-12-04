@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The list of field change details. Each item includes the changed field and its values before and after the change.
+   * The list of field change details. Each item contains the changed field and its values before and after the change.
    * 
    * @example
    * [{"field":"title","before":"Old title","after":"New title"}]
@@ -13,7 +13,7 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   changes?: any;
   /**
    * @remarks
-   * The event description.
+   * The description of the event.
    * 
    * @example
    * The work item title is changed to Quarterly Sales Opportunity Review
@@ -29,7 +29,7 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
+   * The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
    * 
    * @example
    * WORK_ITEM_UPDATED
@@ -48,7 +48,7 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
    * The display name of the operator.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   operatorName?: string;
   /**
@@ -61,15 +61,15 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   operatorUserId?: string;
   /**
    * @remarks
-   * The list of questions to be confirmed related to the event.
+   * The list of pending questions involved in the event.
    * 
    * @example
-   * [{"question":"Whether to continue execution"}]
+   * [{"question":"Whether to continue the execution"}]
    */
   questions?: any[];
   /**
    * @remarks
-   * The event result payload as a JSON object. If no result is available, this field is empty.
+   * The result payload of the event, which is a JSON object. If no result is available, this value is empty.
    * 
    * @example
    * {"result":"ok"}
@@ -77,7 +77,7 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   resultPayload?: any;
   /**
    * @remarks
-   * The event status.
+   * The status of the event.
    * 
    * @example
    * ACTIVE
@@ -85,15 +85,15 @@ export class GetWorkItemAuditResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The event title.
+   * The title of the event.
    * 
    * @example
-   * Investigate sales opportunities
+   * Investigate sales opportunity
    */
   title?: string;
   /**
    * @remarks
-   * The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.
+   * The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.
    * 
    * @example
    * todo_20261105_0007
@@ -172,7 +172,7 @@ export class GetWorkItemAuditResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request tracking ID.
+   * The request trace ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

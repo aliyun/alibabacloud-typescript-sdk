@@ -16,7 +16,7 @@ export class GetWorkflowTemplateResponseBodySteps extends $dara.Model {
    * The name of the step.
    * 
    * @example
-   * Customer complaint handling process
+   * Customer Complaint Handling Process
    */
   name?: string;
   /**
@@ -29,7 +29,9 @@ export class GetWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerAgentName?: string;
   /**
    * @remarks
-   * The owner type. Valid values: MEMBER: Human. AGENT: Agent.
+   * The owner type. Valid values:
+   * - MEMBER: Human.
+   * - AGENT: Agent.
    * 
    * @example
    * MEMBER
@@ -45,7 +47,7 @@ export class GetWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether the output is manually reviewed. Default value: false. This feature can only be enabled for digital workers, and review to-do items are automatically sent to the owner.
+   * Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
    * 
    * @example
    * false
@@ -56,12 +58,12 @@ export class GetWorkflowTemplateResponseBodySteps extends $dara.Model {
    * The list of user IDs of the reviewers.
    * 
    * @example
-   * example
+   * [10086]
    */
   reviewerUserIds?: number[];
   /**
    * @remarks
-   * The sort order of the step.
+   * The order of the step.
    * 
    * @example
    * 1
@@ -77,7 +79,7 @@ export class GetWorkflowTemplateResponseBodySteps extends $dara.Model {
   specification?: string;
   /**
    * @remarks
-   * The structured segment array for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
+   * The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
    * 
    * @example
    * [{"type":"text","content":"Organize input materials"}]
@@ -165,7 +167,7 @@ export class GetWorkflowTemplateResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+   * The node dependency edges. Each item contains from and to fields that reference stable stepIds. An explicit empty array indicates no dependencies.
    * 
    * @example
    * [{"from":"collect","to":"deliver"}]
@@ -197,7 +199,7 @@ export class GetWorkflowTemplateResponseBody extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -205,7 +207,7 @@ export class GetWorkflowTemplateResponseBody extends $dara.Model {
   layout?: { [key: string]: any };
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -216,7 +218,7 @@ export class GetWorkflowTemplateResponseBody extends $dara.Model {
    * The name of the template.
    * 
    * @example
-   * Customer complaint handling process
+   * Customer Complaint Handling Process
    */
   name?: string;
   /**
@@ -269,7 +271,9 @@ export class GetWorkflowTemplateResponseBody extends $dara.Model {
   versionDescription?: string;
   /**
    * @remarks
-   * The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
+   * The version status. Valid values:
+   * - DRAFT: Draft.
+   * - SUBMITTED: Submitted.
    * 
    * @example
    * SUBMITTED

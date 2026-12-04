@@ -15,7 +15,7 @@ export class BatchOperateWorkItemsRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -23,7 +23,7 @@ export class BatchOperateWorkItemsRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The ID of the collaboration workspace.
+   * The collaboration workspace ID.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class BatchOperateWorkItemsRequest extends $dara.Model {
   idempotencyKey?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -51,7 +51,7 @@ export class BatchOperateWorkItemsRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -67,12 +67,12 @@ export class BatchOperateWorkItemsRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The IDs of the target work items. You can specify 1 to 100 IDs.
+   * The list of target work item IDs. Specify 1 to 100 IDs.
    * 
    * This parameter is required.
    * 
    * @example
-   * example
+   * ["wi_example"]
    */
   workItemIds?: string[];
   static names(): { [key: string]: string } {

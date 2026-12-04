@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTodoRequestQuestionsOptions extends $dara.Model {
   /**
    * @remarks
-   * The supplementary description of the option.
+   * The additional description of the option.
    * 
    * @example
-   * Supplementary description of the option
+   * Additional description for the option
    */
   description?: string;
   /**
    * @remarks
-   * The option text. This is a reference key.
+   * The text of the option. This is a reference key.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class CreateTodoRequestQuestions extends $dara.Model {
   customLabel?: string;
   /**
    * @remarks
-   * The maximum length of the custom input.
+   * The maximum length of custom input.
    * 
    * @example
    * 200
@@ -81,7 +81,7 @@ export class CreateTodoRequestQuestions extends $dara.Model {
   customMaxLength?: number;
   /**
    * @remarks
-   * The placeholder for the custom input.
+   * The placeholder for custom input.
    * 
    * @example
    * Please specify
@@ -107,7 +107,7 @@ export class CreateTodoRequestQuestions extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), supplementary description (description), and whether it is recommended (recommended).
+   * The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), additional description (description), and whether it is recommended (recommended).
    */
   options?: CreateTodoRequestQuestionsOptions[];
   /**
@@ -120,12 +120,12 @@ export class CreateTodoRequestQuestions extends $dara.Model {
   placeholder?: string;
   /**
    * @remarks
-   * The question text. This is a reference key and must be unique within the list.
+   * The text of the question. This is a reference key and must be unique within the list.
    * 
    * This parameter is required.
    * 
    * @example
-   * Whether to approve the request
+   * Whether to approve
    */
   question?: string;
   /**
@@ -181,7 +181,7 @@ export class CreateTodoRequestQuestions extends $dara.Model {
 export class CreateTodoRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -189,12 +189,12 @@ export class CreateTodoRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.
+   * The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.
    * 
    * This parameter is required.
    * 
    * @example
-   * 43
+   * ["10086","10087"]
    */
   assigneeUserIds?: string[];
   /**
@@ -207,7 +207,7 @@ export class CreateTodoRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -215,7 +215,7 @@ export class CreateTodoRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -231,22 +231,22 @@ export class CreateTodoRequest extends $dara.Model {
   priority?: string;
   /**
    * @remarks
-   * The list of questions.
+   * The list of questions. You can specify 1 to N questions.
    * 
    * This parameter is required.
    * 
    * @example
-   * example
+   * [{"question":"Whether to approve","mode":"SINGLE_CHOICE","required":"true","options":[{"label":"Approve","description":"Additional description for the option","recommended":"false"}],"allowCustom":"false","customLabel":"Other","customPlaceholder":"Please specify","customMaxLength":"200","placeholder":"Please enter","maxLength":"500"}]
    */
   questions?: CreateTodoRequestQuestions[];
   /**
    * @remarks
-   * The source context. The value is passed through and stored in the database as-is without validation.
+   * The source context. The value is passed through and stored in the database as-is without verification.
    * 
    * This parameter is required.
    * 
    * @example
-   * example
+   * {"source":"openapi"}
    */
   sourceContext?: { [key: string]: any };
   /**
@@ -269,7 +269,7 @@ export class CreateTodoRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The title of the to-do item. The maximum length is 200 characters.
+   * The title of the to-do item. The title can be up to 200 characters in length.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBodySteps extends $dara.M
   modelMode?: string;
   /**
    * @remarks
-   * The step name. This field can be left empty for a draft and is required upon submission.
+   * The step name. This field can be empty for a draft but is required upon submission.
    * 
    * @example
    * Customer complaint handling process
@@ -47,7 +47,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBodySteps extends $dara.M
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+   * Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.
    * 
    * @example
    * false
@@ -58,7 +58,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBodySteps extends $dara.M
    * The list of reviewer user IDs.
    * 
    * @example
-   * example
+   * [10086]
    */
   reviewerUserIds?: number[];
   /**
@@ -167,7 +167,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBody extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains a from and to field, referencing stable step IDs.
+   * The node dependency edges. Each item contains from and to fields that reference stable step IDs.
    * 
    * @example
    * []
@@ -199,7 +199,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBody extends $dara.Model 
   gmtModified?: string;
   /**
    * @remarks
-   * The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -215,7 +215,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBody extends $dara.Model 
   message?: string;
   /**
    * @remarks
-   * The step name. This field can be left empty for a draft and is required upon submission.
+   * The step name. This field can be empty for a draft but is required upon submission.
    * 
    * @example
    * Customer complaint handling process
@@ -231,7 +231,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The schema version of the template. The current value is 2, which is independent of the business version vN.
+   * The template schema version. The current value is 2, which is independent of the business version vN.
    * 
    * @example
    * 2
@@ -266,7 +266,7 @@ export class CreateWorkflowTemplateDraftVersionResponseBody extends $dara.Model 
    * The change description for this version. An empty value indicates that no description is provided.
    * 
    * @example
-   * Add a review step
+   * Added a review step
    */
   versionDescription?: string;
   /**

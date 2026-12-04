@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetScheduledTaskPushOptionsResponseBodyChannelsImGroups extends $dara.Model {
   /**
    * @remarks
-   * The external IM group ID.
+   * The ID of the external IM group.
    * 
    * This parameter is required.
    * 
@@ -15,15 +15,15 @@ export class GetScheduledTaskPushOptionsResponseBodyChannelsImGroups extends $da
   imGroupId?: string;
   /**
    * @remarks
-   * The external IM group name.
+   * The name of the external IM group.
    * 
    * @example
-   * Project Collaboration Group
+   * Project collaboration group
    */
   imGroupName?: string;
   /**
    * @remarks
-   * The binding record ID of the IM group.
+   * The ID of the IM group binding record.
    * 
    * This parameter is required.
    * 
@@ -59,15 +59,15 @@ export class GetScheduledTaskPushOptionsResponseBodyChannelsImGroups extends $da
 export class GetScheduledTaskPushOptionsResponseBodyChannelsMethods extends $dara.Model {
   /**
    * @remarks
-   * The reason why the option is grayed out.
+   * The reason why the option is disabled.
    * 
    * @example
-   * No push channel is bound
+   * No push channel bound
    */
   disabledReason?: string;
   /**
    * @remarks
-   * Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.
+   * Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
    * 
    * This parameter is required.
    * 
@@ -92,7 +92,7 @@ export class GetScheduledTaskPushOptionsResponseBodyChannelsMethods extends $dar
    * This parameter is required.
    * 
    * @example
-   * Group Chatbot
+   * Group chatbot
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -137,10 +137,10 @@ export class GetScheduledTaskPushOptionsResponseBodyChannels extends $dara.Model
    * @remarks
    * The notification method. Valid values:
    * 
-   * - **hdm_alarm_sms**: SMS.
-   * - **dingtalk**: DingTalk chatbot.
-   * - **hdm_alarm_sms_and_email**: SMS and email.
-   * - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
+   * - **hdm_alarm_sms**: SMS
+   * - **dingtalk**: DingTalk chatbot
+   * - **hdm_alarm_sms_and_email**: SMS and email
+   * - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
    * 
    * This parameter is required.
    * 
@@ -150,12 +150,12 @@ export class GetScheduledTaskPushOptionsResponseBodyChannels extends $dara.Model
   channelType?: string;
   /**
    * @remarks
-   * The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.
+   * The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.
    */
   imGroups?: GetScheduledTaskPushOptionsResponseBodyChannelsImGroups[];
   /**
    * @remarks
-   * The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.
+   * The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.
    */
   methods?: GetScheduledTaskPushOptionsResponseBodyChannelsMethods[];
   static names(): { [key: string]: string } {
@@ -207,15 +207,15 @@ export class GetScheduledTaskPushOptionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The hint displayed when no third-party accounts are bound.
+   * The prompt message displayed when no third-party account is bound.
    * 
    * @example
-   * No push channels are available
+   * No push channels available
    */
   emptyHint?: string;
   /**
    * @remarks
-   * The response message.
+   * The message.
    * 
    * @example
    * success

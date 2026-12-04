@@ -13,7 +13,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBodySteps extends $dara.
   modelMode?: string;
   /**
    * @remarks
-   * The step name. This can be empty for drafts but is required upon submission.
+   * The step name. This field can be empty for drafts but is required upon submission.
    * 
    * @example
    * Collect customer information
@@ -45,7 +45,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBodySteps extends $dara.
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review deliverables. This is disabled by default and can only be enabled for digital employees. Review tasks are automatically sent to the owner.
+   * Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.
    * 
    * @example
    * false
@@ -69,7 +69,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBodySteps extends $dara.
   sortOrder?: number;
   /**
    * @remarks
-   * The display text derived from ordered segments. Fixed titles are not added, and it is not stored independently.
+   * The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.
    * 
    * @example
    * Collect customer information and submit it to the owner for review
@@ -77,7 +77,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBodySteps extends $dara.
   specification?: string;
   /**
    * @remarks
-   * The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+   * The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
    * 
    * @example
    * [{"type":"text","text":"Collect customer information"}]
@@ -165,7 +165,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBody extends $dara.Model
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains a from and to field, referencing a stable stepId.
+   * The node dependency edges. Each item contains from and to fields that reference stable step IDs.
    * 
    * @example
    * []
@@ -173,7 +173,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBody extends $dara.Model
   edges?: { [key: string]: any }[];
   /**
    * @remarks
-   * The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
+   * The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
    * 
    * @example
    * v1
@@ -197,7 +197,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBody extends $dara.Model
   gmtModified?: string;
   /**
    * @remarks
-   * The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -213,7 +213,7 @@ export class SetWorkflowTemplateEffectiveVersionResponseBody extends $dara.Model
   message?: string;
   /**
    * @remarks
-   * The step name. This can be empty for drafts but is required upon submission.
+   * The step name. This field can be empty for drafts but is required upon submission.
    * 
    * @example
    * Customer complaint handling process

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalTextResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The response code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class CreatePersonalTextResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format.
+   * The creation time in ISO8601 format.
    * 
    * @example
    * 2026-05-22 18:18:56
@@ -53,7 +53,7 @@ export class CreatePersonalTextResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The travel scale of the partner.
+   * The business travel scale of the partner.
    * 
    * @example
    * read:user,read:repo,write:repo,read:org,read:group
@@ -69,14 +69,10 @@ export class CreatePersonalTextResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The filter status.
-   * 
+   * The filter status. Valid values:
    * - 0: All.
-   * 
    * - 1: Unconfirmed.
-   * 
    * - 3: Ignored.
-   * 
    * - 4: Rejected.
    * 
    * @example

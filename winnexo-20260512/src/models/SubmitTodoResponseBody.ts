@@ -13,7 +13,7 @@ export class SubmitTodoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.
+   * The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.
    * 
    * @example
    * 2026-10-12T02:00:00Z
@@ -53,7 +53,7 @@ export class SubmitTodoResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The answer array. The original text of the question must align with the to-do question.
+   * The answer array. The original text of the question must align with the to-do task question.
    * 
    * @example
    * todo_abc123

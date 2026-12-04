@@ -58,7 +58,7 @@ export class CreateTodoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.
+   * The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.
    * 
    * @example
    * 2026-10-12T15:00:00+08:00
@@ -66,7 +66,7 @@ export class CreateTodoResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * The requested resource does not exist

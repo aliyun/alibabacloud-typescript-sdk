@@ -37,9 +37,9 @@ export class UpdateDirectoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * - true: The call is successful.
-   * - false: The call fails.
+   * Indicates whether the API operation was successful. Valid values:
+   * - true: The API operation was successful.
+   * - false: The API operation failed.
    * 
    * @example
    * true

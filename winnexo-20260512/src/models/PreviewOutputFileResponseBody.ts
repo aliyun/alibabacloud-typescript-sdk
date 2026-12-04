@@ -38,9 +38,9 @@ export class PreviewOutputFileResponseBodySlides extends $dara.Model {
   /**
    * @remarks
    * The signing status. Valid values:
-   * - CREATED: created but not signed
-   * - SUCCESS: signed successfully
-   * - STOP: terminated
+   * - CREATED: Created but not signed.
+   * - SUCCESS: Signed.
+   * - STOP: Terminated.
    * 
    * @example
    * SUCCESS
@@ -78,7 +78,7 @@ export class PreviewOutputFileResponseBodySlides extends $dara.Model {
 export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the version can be opened in a browser.
+   * Specifies whether the version can be opened in a browser.
    * 
    * @example
    * true
@@ -86,7 +86,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canBrowserOpen?: boolean;
   /**
    * @remarks
-   * Indicates whether the version can be downloaded.
+   * Specifies whether the version can be downloaded.
    * 
    * @example
    * true
@@ -94,7 +94,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canDownload?: boolean;
   /**
    * @remarks
-   * Indicates whether the course can be edited or deleted.
+   * Specifies whether the course can be edited or deleted.
    * 
    * @example
    * false
@@ -102,7 +102,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canEdit?: boolean;
   /**
    * @remarks
-   * Indicates whether the version can be restored to the latest version.
+   * Specifies whether the version can be restored to the latest version.
    * 
    * @example
    * false
@@ -110,7 +110,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canRestore?: boolean;
   /**
    * @remarks
-   * Indicates whether the version can be saved as knowledge.
+   * Specifies whether the version can be saved as knowledge.
    * 
    * @example
    * true
@@ -118,7 +118,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canSaveAsKnowledge?: boolean;
   /**
    * @remarks
-   * Indicates whether the version can be shared.
+   * Specifies whether the version can be shared.
    * 
    * @example
    * true
@@ -166,7 +166,7 @@ export class PreviewOutputFileResponseBodyVersion extends $dara.Model {
   availability?: string;
   /**
    * @remarks
-   * Specifies whether the model supports multiple tool calls in a single response.
+   * Specifies whether the model supports initiating multiple tool calls in a single response.
    */
   capabilities?: PreviewOutputFileResponseBodyVersionCapabilities;
   /**
@@ -187,7 +187,7 @@ export class PreviewOutputFileResponseBodyVersion extends $dara.Model {
   isLatest?: boolean;
   /**
    * @remarks
-   * The ID of the current latest version.
+   * The ID of the latest version.
    * 
    * @example
    * exampleLatestVersionId
@@ -326,7 +326,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   fileExt?: string;
   /**
    * @remarks
-   * The modification time in ISO8601 format.
+   * The modification time in ISO 8601 format.
    * 
    * @example
    * 2026-11-16T13:00:00+00:00
@@ -353,7 +353,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
    * The message.
    * 
    * @example
-   * Invalid request parameters
+   * Invalid request parameter
    */
   message?: string;
   /**

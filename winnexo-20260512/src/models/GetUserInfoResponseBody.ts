@@ -30,9 +30,9 @@ export class GetUserInfoResponseBodyTenantList extends $dara.Model {
   /**
    * @remarks
    * The tenant type. Valid values:
-   * - user: individual
-   * - org: enterprise
-   * - group: group
+   * - user: Individual.
+   * - org: Enterprise.
+   * - group: Group.
    * 
    * @example
    * normal
@@ -100,7 +100,7 @@ export class GetUserInfoResponseBody extends $dara.Model {
   isAdmin?: boolean;
   /**
    * @remarks
-   * Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).
+   * Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).
    * 
    * @example
    * true
@@ -156,7 +156,7 @@ export class GetUserInfoResponseBody extends $dara.Model {
   profileRole?: string;
   /**
    * @remarks
-   * The personal profile.
+   * The profile summary.
    * 
    * @example
    * string_value
@@ -193,7 +193,7 @@ export class GetUserInfoResponseBody extends $dara.Model {
   tenantList?: GetUserInfoResponseBodyTenantList[];
   /**
    * @remarks
-   * The current tenant name.
+   * The name of the current tenant.
    * 
    * @example
    * string_value
@@ -202,9 +202,9 @@ export class GetUserInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The tenant type. Valid values:
-   * - user: individual
-   * - org: enterprise
-   * - group: group
+   * - user: Individual.
+   * - org: Enterprise.
+   * - group: Group.
    * 
    * @example
    * normal

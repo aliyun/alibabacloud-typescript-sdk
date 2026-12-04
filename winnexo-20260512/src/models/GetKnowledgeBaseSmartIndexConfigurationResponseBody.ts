@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights extends $dara.Model {
   /**
    * @remarks
-   * 产物资源业务 ID
+   * The business ID of the knowledge insights resource.
    * 
    * @example
    * 2001187
@@ -35,7 +35,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowled
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards extends $dara.Model {
   /**
    * @remarks
-   * 产物目录业务 ID
+   * The business ID of the topic cards artifact directory.
    * 
    * @example
    * kb-topic-cards-example
@@ -65,7 +65,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCa
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph extends $dara.Model {
   /**
    * @remarks
-   * 产物资源业务 ID
+   * The business ID of the topic graph resource.
    * 
    * @example
    * 2001085
@@ -95,7 +95,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGr
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview extends $dara.Model {
   /**
    * @remarks
-   * 产物资源业务 ID
+   * The business ID of the topic overview resource.
    * 
    * @example
    * 2001186
@@ -125,22 +125,22 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOv
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * 知识洞察
+   * The resource reference for knowledge insights. This value is empty if the artifact is not yet available.
    */
   knowledgeInsights?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights;
   /**
    * @remarks
-   * 主题卡片目录
+   * The reference to the directory where topic cards are located. This value is empty if the artifact is not yet available.
    */
   topicCards?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards;
   /**
    * @remarks
-   * 主题关系图
+   * The resource reference for the topic graph. This value is empty if the artifact is not yet available.
    */
   topicGraph?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph;
   /**
    * @remarks
-   * 主题概览
+   * The resource reference for the topic overview. This value is empty if the artifact is not yet available.
    */
   topicOverview?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview;
   static names(): { [key: string]: string } {
@@ -185,7 +185,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts extend
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule extends $dara.Model {
   /**
    * @remarks
-   * Cron 表达式；空表示手动执行
+   * The current five-part cron expression for the automatic execution plan. An empty value indicates manual execution.
    * 
    * @example
    * 0 2 * * *
@@ -193,7 +193,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule extends
   cronExpression?: string;
   /**
    * @remarks
-   * 下次计划执行时间，ISO 8601 格式
+   * The next scheduled execution time in ISO 8601 format. This value is empty if no automatic plan is configured.
    * 
    * @example
    * 2026-11-19T02:00:00+08:00
@@ -201,7 +201,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule extends
   nextRunAt?: string;
   /**
    * @remarks
-   * 计划使用的 IANA 时区
+   * The IANA time zone name for the execution plan. The default value is Asia/Shanghai if not configured.
    * 
    * @example
    * Asia/Shanghai
@@ -235,7 +235,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule extends
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $dara.Model {
   /**
    * @remarks
-   * 任务账单标识
+   * The bill ID corresponding to the task. The presence of a bill ID does not indicate that the deduction is complete.
    * 
    * @example
    * billing-example
@@ -243,7 +243,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   billingId?: string;
   /**
    * @remarks
-   * 任务计费状态
+   * The billing status of the task, such as PENDING (settlement is not complete) and ENDED (the billing process has ended). This status is returned separately from the task execution status.
    * 
    * @example
    * PENDING
@@ -251,7 +251,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   billingStatus?: string;
   /**
    * @remarks
-   * 任务执行状态
+   * The execution status of the task, such as QUEUED (queued), RUNNING (running), SUCCEEDED (succeeded), and FAILED (failed). Evaluate the build result based on the task status. A successful configuration save does not indicate a successful task.
    * 
    * @example
    * QUEUED
@@ -259,7 +259,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   executionStatus?: string;
   /**
    * @remarks
-   * 任务创建时间，ISO 8601 格式
+   * The creation time of the task in ISO 8601 format.
    * 
    * @example
    * 2026-11-18T09:00:00+00:00
@@ -267,7 +267,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   gmtCreate?: string;
   /**
    * @remarks
-   * 任务更新时间，ISO 8601 格式
+   * The update time of the task in ISO 8601 format.
    * 
    * @example
    * 2026-11-18T09:01:00+00:00
@@ -275,15 +275,15 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   gmtModified?: string;
   /**
    * @remarks
-   * 最近一次任务错误
+   * The description of the most recent task error. This value is empty if no errors occurred.
    * 
    * @example
-   * 任务执行失败
+   * Task execution failed
    */
   lastError?: string;
   /**
    * @remarks
-   * 任务操作类型
+   * The operation type of the smart index task. Valid values: full (full build) and incremental (incremental update).
    * 
    * @example
    * full
@@ -291,7 +291,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   operation?: string;
   /**
    * @remarks
-   * 任务执行进度
+   * The execution progress reported by the task. This value is empty if the task has not yet provided progress.
    * 
    * @example
    * 0
@@ -299,7 +299,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   progress?: number;
   /**
    * @remarks
-   * 任务结果上报状态
+   * The reporting status of the task result, such as pending (waiting to be reported) and not_required (no reporting required).
    * 
    * @example
    * pending
@@ -307,12 +307,12 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   reportStatus?: string;
   /**
    * @remarks
-   * 是否复用已有任务
+   * Specifies whether an existing task is reused. The value is false if no task is reused.
    */
   reused?: boolean;
   /**
    * @remarks
-   * 任务业务标识
+   * The business ID of the smart index task.
    * 
    * @example
    * 0123456789abcdef0123456789abcdef
@@ -320,7 +320,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   taskKey?: string;
   /**
    * @remarks
-   * 任务触发类型
+   * The trigger type of the task. Valid values: manual (manually triggered) and scheduled (triggered by an automatic plan). The build task generated upon initial enabling uses manual.
    * 
    * @example
    * manual
@@ -328,7 +328,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
   triggerType?: string;
   /**
    * @remarks
-   * 用量统计是否完成
+   * Specifies whether the task usage statistics are complete. This is independent of the task execution status and billing status.
    */
   usageComplete?: boolean;
   static names(): { [key: string]: string } {
@@ -379,12 +379,12 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends $da
 export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 已发布产物引用
+   * The references to published smart index artifacts. This value is empty if no artifacts are available or if the configuration is disabled. Internal storage credentials are not included.
    */
   artifacts?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts;
   /**
    * @remarks
-   * 当前或最近任务账单标识
+   * The bill ID of the current or most recent task. This value is empty if no corresponding task exists. The presence of a bill ID does not indicate that the deduction is complete.
    * 
    * @example
    * billing-example
@@ -392,7 +392,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   billingId?: string;
   /**
    * @remarks
-   * 业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）
+   * The business status code. A value of 200 indicates success. If the request fails, a specific business error code is returned.
    * 
    * @example
    * 200
@@ -400,7 +400,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   code?: string;
   /**
    * @remarks
-   * 企业知识库根目录业务 ID
+   * The business ID of the root directory of the enterprise knowledge base. Subsequent configuration operations use this ID.
    * 
    * @example
    * kb-example
@@ -408,7 +408,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   directoryId?: string;
   /**
    * @remarks
-   * 是否开启 LLM Wiki 智能索引
+   * Specifies whether the LLM Wiki smart index is enabled. This parameter indicates the configuration toggle and does not indicate that the build task is complete.
    * 
    * @example
    * true
@@ -416,15 +416,15 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   enabled?: boolean;
   /**
    * @remarks
-   * 最近一次配置或扫描错误
+   * The description of the most recent configuration or scan error. This value is empty if no errors occurred.
    * 
    * @example
-   * 自动扫描失败
+   * Automatic scan failed
    */
   lastError?: string;
   /**
    * @remarks
-   * 最近成功任务标识
+   * The business ID of the most recent successful build task. This value is empty if no successful task exists.
    * 
    * @example
    * 0123456789abcdef0123456789abcdef
@@ -432,7 +432,10 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   lastSuccessTaskId?: string;
   /**
    * @remarks
-   * 配置生命周期：DISABLED、ENABLED 或 DISABLING
+   * The configuration lifecycle. Valid values:
+   * - DISABLED: The configuration is disabled.
+   * - ENABLED: The configuration is enabled.
+   * - DISABLING: Artifacts are being cleaned up after the configuration is disabled.
    * 
    * @example
    * ENABLED
@@ -440,7 +443,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   lifecycle?: string;
   /**
    * @remarks
-   * 错误描述，成功时为 success
+   * The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.
    * 
    * @example
    * success
@@ -448,7 +451,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   message?: string;
   /**
    * @remarks
-   * 请求追踪 ID
+   * The request tracking ID. You can use this ID to troubleshoot issues with the current call.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -456,7 +459,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * 配置版本；更新时作为 expectedRevision 提交
+   * The current configuration version. Submit this value as expectedRevision during the next update. The value is 0 if not configured, and increments by 1 after each successful save.
    * 
    * @example
    * 1
@@ -464,12 +467,12 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   revision?: number;
   /**
    * @remarks
-   * 自动执行计划
+   * The automatic execution plan. If cronExpression is empty, manual execution is used.
    */
   schedule?: GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule;
   /**
    * @remarks
-   * 智能索引产物目录业务 ID
+   * The business ID of the smart index artifact directory. This value is empty if no artifact directory exists or if the configuration is disabled.
    * 
    * @example
    * kb-artifacts-example
@@ -477,7 +480,7 @@ export class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends $dara.M
   targetDirId?: string;
   /**
    * @remarks
-   * 当前或最近任务状态
+   * The task status generated by the current save operation, or the current or most recent task status returned by the read operation. This value is empty if no corresponding task exists.
    */
   task?: GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask;
   static names(): { [key: string]: string } {

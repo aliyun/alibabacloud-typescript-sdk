@@ -13,7 +13,7 @@ export class CreateGroupFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * dir_example
@@ -29,7 +29,7 @@ export class CreateGroupFileResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The project group ID.
+   * The group ID.
    * 
    * @example
    * group_example
@@ -48,7 +48,7 @@ export class CreateGroupFileResponseBody extends $dara.Model {
    * The image name.
    * 
    * @example
-   * Project Files
+   * Project Materials
    */
   name?: string;
   /**
@@ -77,10 +77,10 @@ export class CreateGroupFileResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The signing status. Valid values:
+   * The signing status.
    * - CREATED: Created but not signed.
-   * - SUCCESS: Signed successfully.
-   * - STOP: Terminated.
+   * - SUCCESS: Signing succeeded.
+   * - STOP: Unsigned (terminated).
    * 
    * @example
    * example

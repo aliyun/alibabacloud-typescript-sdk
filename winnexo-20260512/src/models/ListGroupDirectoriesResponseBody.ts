@@ -13,7 +13,7 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The directory ID, including the query root itself and its descendants.
+   * The directory ID, which includes the queried root directory and its descendants.
    * 
    * @example
    * dir_example
@@ -21,7 +21,7 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The original directory type. The value is GROUP for physical directories in the space. Referenced directories retain their original type.
+   * The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
    * 
    * @example
    * GROUP
@@ -32,12 +32,12 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
    * The directory name.
    * 
    * @example
-   * Project resources
+   * Project Materials
    */
   name?: string;
   /**
    * @remarks
-   * The parent directory ID. This value is empty for the internal root of the space.
+   * The parent directory ID. This value is empty for the internal root directory of the workspace.
    * 
    * @example
    * dir_parent
@@ -45,7 +45,7 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
   parentDirectoryId?: string;
   /**
    * @remarks
-   * Indicates whether the directory is a read-only referenced directory. A value of false still requires creator or administrator permissions to modify the directory. The internal root is always unmodifiable.
+   * Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
    * 
    * @example
    * false
@@ -93,7 +93,7 @@ export class ListGroupDirectoriesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The query root itself and all its descendant directories, including visible referenced directories in the space. The results are not paginated.
+   * The root directory and all its descendant directories, including visible referenced directories in the workspace. The results are not paginated.
    * 
    * @example
    * []
@@ -101,7 +101,7 @@ export class ListGroupDirectoriesResponseBody extends $dara.Model {
   directories?: ListGroupDirectoriesResponseBodyDirectories[];
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * The requested resource does not exist
@@ -109,7 +109,7 @@ export class ListGroupDirectoriesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -117,7 +117,7 @@ export class ListGroupDirectoriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of returned directories, which equals the length of the directories array.
+   * The number of returned directories, which is equal to the length of the directories array.
    * 
    * @example
    * 1

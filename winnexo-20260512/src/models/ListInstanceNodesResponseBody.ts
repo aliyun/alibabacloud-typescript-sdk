@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   /**
    * @remarks
-   * The conclusion of the node result. This field is empty if there is no conclusion.
+   * The conclusion of the node result. This parameter is empty if there is no conclusion.
    * 
    * @example
    * Analysis completed
@@ -13,7 +13,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   conclusion?: string;
   /**
    * @remarks
-   * The total number of seconds from the first run to the desired state. This field is empty if the time is missing.
+   * The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The time when the node was first run. This field is empty for historical nodes or nodes that have not run.
+   * The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -29,7 +29,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   enteredAt?: string;
   /**
    * @remarks
-   * The time when the node actually entered the desired state. This field is empty if the node has not finished.
+   * The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
    * 
    * @example
    * 2026-10-14T08:02:03Z
@@ -37,7 +37,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The display name of the node assignee. This field is empty if the assignee is unknown.
+   * The display name of the node handler. This parameter is empty if the handler is unknown.
    * 
    * @example
    * Customer Success Manager (CSM) Assistant
@@ -45,7 +45,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   handler?: string;
   /**
    * @remarks
-   * The lane of the node in the workflow graph.
+   * The lane position of the node in the workflow graph.
    * 
    * @example
    * 0
@@ -64,7 +64,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
    * The display name of the node.
    * 
    * @example
-   * Query signed contract amount
+   * Query the signed amount
    */
   nodeName?: string;
   /**
@@ -93,7 +93,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   rank?: number;
   /**
    * @remarks
-   * The original node running status, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
+   * The original running status of the node, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
    * 
    * @example
    * RUNNING
@@ -101,7 +101,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The wait reason: HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This field is empty when the node is not waiting.
+   * The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
    * 
    * @example
    * REVIEW
@@ -155,7 +155,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
 export class ListInstanceNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value 200 indicates success.
+   * The business status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -163,7 +163,7 @@ export class ListInstanceNodesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The physical workflow instance ID (planId).
+   * The physical workflow instance ID, which is the planId.
    * 
    * @example
    * plan_example
@@ -171,7 +171,7 @@ export class ListInstanceNodesResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -187,7 +187,7 @@ export class ListInstanceNodesResponseBody extends $dara.Model {
   nodes?: ListInstanceNodesResponseBodyNodes[];
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

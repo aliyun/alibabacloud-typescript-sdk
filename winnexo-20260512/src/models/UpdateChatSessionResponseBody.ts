@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateChatSessionResponseBodySession extends $dara.Model {
   /**
    * @remarks
-   * 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+   * The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
    * 
    * @example
    * ACTIVE
@@ -13,7 +13,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
   conversationArchiveStatus?: string;
   /**
    * @remarks
-   * 会话归档完成时间戳（秒）
+   * The timestamp when the session archiving is completed, in seconds.
    * 
    * @example
    * 1735689600
@@ -37,7 +37,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the creation time exceeds 30 days.
+   * Indicates whether the session has expired, which means the creation time is more than 30 days ago.
    * 
    * @example
    * true
@@ -48,12 +48,12 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
    * The associated object ID.
    * 
    * @example
-   * exampleObjectId
+   * {"source":"openapi"}
    */
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The abstract model name used by the session (quick/standard/flagship).
+   * The abstract model name used by the session, such as quick, standard, or flagship.
    * 
    * @example
    * string_value
@@ -77,10 +77,10 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The operating object name.
+   * The operation object name.
    * 
    * @example
-   * string_value
+   * ["string"]
    */
   operatingObjectName?: string[];
   /**
@@ -151,7 +151,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
 export class UpdateChatSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
    * 
    * @example
    * 200
@@ -159,7 +159,7 @@ export class UpdateChatSessionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This is empty when the request is successful.
+   * The error description. This field is empty if the request is successful.
    * 
    * @example
    * successful
@@ -167,7 +167,7 @@ export class UpdateChatSessionResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

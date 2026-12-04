@@ -13,7 +13,7 @@ export class ListChatSessionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether more pages are available.
+   * Indicates whether there is a next page.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class ListChatSessionsResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class ListChatSessionsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The number of entries returned per page. Default value: 10.
    * 
    * @example
    * 20
@@ -56,7 +56,7 @@ export class ListChatSessionsResponseBody extends $dara.Model {
    * The list of sessions.
    * 
    * @example
-   * {}
+   * ["[]"]
    */
   sessions?: any[];
   /**

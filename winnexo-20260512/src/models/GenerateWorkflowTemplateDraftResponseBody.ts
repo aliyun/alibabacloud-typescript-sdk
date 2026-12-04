@@ -13,10 +13,10 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
   modelMode?: string;
   /**
    * @remarks
-   * The name of the step.
+   * The step name.
    * 
    * @example
-   * Customer complaint handling process
+   * Customer Complaint Handling Process
    */
   name?: string;
   /**
@@ -29,9 +29,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
   ownerAgentName?: string;
   /**
    * @remarks
-   * The type of the owner. Valid values:
-   * - MEMBER: Human user.
-   * - AGENT: Agent.
+   * The owner type. Valid values: MEMBER (human) and AGENT (agent).
    * 
    * @example
    * MEMBER
@@ -47,7 +45,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
+   * Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers, and review tasks are automatically sent to the owner.
    * 
    * @example
    * false
@@ -58,12 +56,12 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
    * The list of user IDs of the reviewers.
    * 
    * @example
-   * example
+   * [10001]
    */
   reviewerUserIds?: number[];
   /**
    * @remarks
-   * The sort order of the step.
+   * The step order.
    * 
    * @example
    * 1
@@ -71,7 +69,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
   sortOrder?: number;
   /**
    * @remarks
-   * The processing instructions for the step.
+   * The step processing instructions.
    * 
    * @example
    * Collect customer information and submit it to the owner for review
@@ -79,10 +77,10 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
   specification?: string;
   /**
    * @remarks
-   * The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. This field preserves the referenced identities and the order.
+   * The ordered array of segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
    * 
    * @example
-   * [{"type":"text","text":"Collect customer information"}]
+   * [{"type":"text","content":"Collect customer information"}]
    */
   specificationJson?: { [key: string]: any }[];
   /**
@@ -143,7 +141,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraftSteps extends $dara.M
 export class GenerateWorkflowTemplateDraftResponseBodyDraft extends $dara.Model {
   /**
    * @remarks
-   * The description of the template.
+   * The template description.
    * 
    * @example
    * Standard process for handling customer complaints
@@ -151,7 +149,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraft extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains a from field and a to field, which reference stable step IDs.
+   * The node dependency edges. Each item contains from and to fields that reference stable step IDs.
    * 
    * @example
    * []
@@ -159,7 +157,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraft extends $dara.Model 
   edges?: { [key: string]: any }[];
   /**
    * @remarks
-   * The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -167,15 +165,15 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraft extends $dara.Model 
   layout?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the template.
+   * The template name.
    * 
    * @example
-   * Customer complaint handling process
+   * Customer Complaint Handling Process
    */
   name?: string;
   /**
    * @remarks
-   * The schema version of the template. The current value is 2, which is independent of the business version vN.
+   * The template structure version. The current value is 2, which is independent of the business version vN.
    * 
    * @example
    * 2
@@ -186,7 +184,7 @@ export class GenerateWorkflowTemplateDraftResponseBodyDraft extends $dara.Model 
    * The ordered steps.
    * 
    * @example
-   * [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
+   * [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
    */
   steps?: GenerateWorkflowTemplateDraftResponseBodyDraftSteps[];
   static names(): { [key: string]: string } {
@@ -243,12 +241,12 @@ export class GenerateWorkflowTemplateDraftResponseBody extends $dara.Model {
    * The generated non-persistent template draft.
    * 
    * @example
-   * {\"schemaVersion\":2,\"steps\":[]}
+   * {"schemaVersion":2,"steps":[]}
    */
   draft?: GenerateWorkflowTemplateDraftResponseBodyDraft;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -256,7 +254,7 @@ export class GenerateWorkflowTemplateDraftResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

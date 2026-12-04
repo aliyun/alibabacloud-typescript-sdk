@@ -13,7 +13,7 @@ export class ReparseGroupSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -24,12 +24,12 @@ export class ReparseGroupSourceResponseBody extends $dara.Model {
    * The file name.
    * 
    * @example
-   * ProjectResource
+   * Project materials
    */
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalFeishuMinuteResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -61,7 +61,7 @@ export class CreatePersonalFeishuMinuteResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The original project ID.
+   * The source item ID.
    * 
    * @example
    * 2001086

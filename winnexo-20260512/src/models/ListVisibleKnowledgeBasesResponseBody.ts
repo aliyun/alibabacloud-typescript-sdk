@@ -21,7 +21,7 @@ export class ListVisibleKnowledgeBasesResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.
+   * The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
    * 
    * @example
    * exampleDirectoryId
@@ -61,7 +61,7 @@ export class ListVisibleKnowledgeBasesResponseBodyItems extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.
+   * The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -69,7 +69,7 @@ export class ListVisibleKnowledgeBasesResponseBodyItems extends $dara.Model {
   sourceFailedCount?: number;
   /**
    * @remarks
-   * The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.
+   * The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class ListVisibleKnowledgeBasesResponseBodyItems extends $dara.Model {
   sourceReadyCount?: number;
   /**
    * @remarks
-   * The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.
+   * The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1

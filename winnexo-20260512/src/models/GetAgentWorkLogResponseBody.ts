@@ -13,15 +13,15 @@ export class GetAgentWorkLogResponseBodyLogs extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invocations and artifact metadata are JSON strings.
+   * The saved original record content. The metadata for tool invocations and artifacts is a JSON string.
    * 
    * @example
-   * The data query for the current round is completed
+   * The data query for this round is completed
    */
   detail?: string;
   /**
    * @remarks
-   * The time consumed by the operation record, in milliseconds. The value is 0 for artifact records.
+   * The duration of the operation record in milliseconds. The value is 0 for artifact records.
    * 
    * @example
    * 1200
@@ -37,7 +37,7 @@ export class GetAgentWorkLogResponseBodyLogs extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The event time of the record in ISO 8601 format. If the source record has no time, an empty string is returned.
+   * The event time of the record in ISO 8601 format. An empty string is returned if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -83,7 +83,7 @@ export class GetAgentWorkLogResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The agent operation records in reverse chronological order. If no records are saved, an empty list is returned.
+   * The agent operation records in reverse chronological order. An empty list is returned if no records are saved.
    * 
    * @example
    * []
@@ -99,7 +99,7 @@ export class GetAgentWorkLogResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number, starting from 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1

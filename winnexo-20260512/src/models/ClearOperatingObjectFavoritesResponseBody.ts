@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The graph name. You can call listGraphs to obtain the value.
+   * The name of the graph. You can call listGraphs to obtain the graph name.
    * 
    * @example
    * crm
@@ -21,7 +21,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The digital employee name (operating object name, optional).
+   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * customer_assistant
@@ -45,7 +45,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The number of remaining followed objects within the specified scope.
+   * The number of remaining subscribed objects in the exact scope.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   remainingCount?: number;
   /**
    * @remarks
-   * The number of physical follow records that were actually deleted.
+   * The number of physical subscription records that are actually deleted.
    * 
    * @example
    * 2
@@ -69,7 +69,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the remaining record count has been verified as zero within the same transaction.
+   * Specifies whether the remaining records have been verified to be zero within the same transaction.
    * 
    * @example
    * true

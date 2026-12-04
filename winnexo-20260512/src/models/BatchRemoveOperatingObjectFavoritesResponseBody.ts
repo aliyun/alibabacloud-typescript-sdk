@@ -21,7 +21,7 @@ export class BatchRemoveOperatingObjectFavoritesResponseBodyResults extends $dar
   objectId?: string;
   /**
    * @remarks
-   * Indicates whether the request has been processed.
+   * Indicates whether the request is processed.
    * 
    * @example
    * true
@@ -63,7 +63,7 @@ export class BatchRemoveOperatingObjectFavoritesResponseBody extends $dara.Model
   code?: string;
   /**
    * @remarks
-   * The graph name.
+   * The name of the graph.
    * 
    * @example
    * string_value
@@ -71,7 +71,7 @@ export class BatchRemoveOperatingObjectFavoritesResponseBody extends $dara.Model
   graphName?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ok
@@ -87,7 +87,7 @@ export class BatchRemoveOperatingObjectFavoritesResponseBody extends $dara.Model
   objectType?: string;
   /**
    * @remarks
-   * The digital worker name, which is the name of the operating object. This parameter is optional.
+   * The name of the digital worker, which is the name of the operating object. This parameter is optional.
    * 
    * @example
    * string_value
@@ -119,7 +119,7 @@ export class BatchRemoveOperatingObjectFavoritesResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * **The number of requested members before deduplication.**
+   * **The number of requested items before deduplication.**
    * 
    * @example
    * 2

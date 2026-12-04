@@ -14,17 +14,16 @@ export class UploadChatFileResponseBody extends $dara.Model {
   /**
    * @remarks
    * The content type of the file. Valid values:
-   * 
-   * - **image**: Image.
-   * - **document**: General document.
-   * - **alidoc**: Alibaba document.
-   * - **text**: Text.
-   * - **video**: Video.
-   * - **audio**: Audio.
-   * - **archive**: Archive.
-   * - **app**: Application.
-   * - **link**: Shortcut.
-   * - **other**: Other.
+   * - **image**: image
+   * - **document**: general document
+   * - **alidoc**: AliDoc
+   * - **text**: text
+   * - **video**: video
+   * - **audio**: audio
+   * - **archive**: archive
+   * - **app**: application
+   * - **link**: shortcut
+   * - **other**: other
    * 
    * @example
    * string_value
@@ -40,7 +39,7 @@ export class UploadChatFileResponseBody extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The publicly accessible URL of the AliDing online document.
+   * The publicly accessible URL of the DingTalk online document.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -56,7 +55,7 @@ export class UploadChatFileResponseBody extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * The Yida attachment address.
+   * The Yida attachment URL.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -64,7 +63,7 @@ export class UploadChatFileResponseBody extends $dara.Model {
   fileUrl?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -88,7 +87,7 @@ export class UploadChatFileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The signature URL.
+   * The signed URL.
    * 
    * @example
    * https://example.com/winnexo/resource

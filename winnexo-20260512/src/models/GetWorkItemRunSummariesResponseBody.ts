@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools extends $dara.Model {
   /**
    * @remarks
-   * The name of the tool.
+   * The tool name.
    * 
    * @example
    * Sales Analysis Assistant
@@ -45,7 +45,7 @@ export class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools extends $da
 export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the node attempt.
+   * The node attempt ID.
    * 
    * @example
    * attempt_1
@@ -53,7 +53,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   attemptId?: string;
   /**
    * @remarks
-   * The sequence number of the node attempt, starting from 1.
+   * The node attempt sequence number, starting from 1.
    * 
    * @example
    * 1
@@ -61,7 +61,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   attemptSeq?: number;
   /**
    * @remarks
-   * The ID of the executor.
+   * The executor ID.
    * 
    * @example
    * agent_1001
@@ -69,7 +69,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   executorId?: string;
   /**
    * @remarks
-   * The name of the executor.
+   * The executor name.
    * 
    * @example
    * Sales Analysis Assistant
@@ -85,7 +85,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   executorType?: string;
   /**
    * @remarks
-   * The end time of the node, in ISO 8601 format.
+   * The end time of the node, in ISO8601 format.
    * 
    * @example
    * 2026-11-05T08:05:00Z
@@ -101,7 +101,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   nodeKey?: string;
   /**
    * @remarks
-   * The name of the node.
+   * The node name.
    * 
    * @example
    * Query sales amount
@@ -125,7 +125,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The execution result of the node, as a JSON object.
+   * The node execution result, as a JSON object.
    * 
    * @example
    * {"rows":3}
@@ -133,15 +133,15 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   result?: any;
   /**
    * @remarks
-   * The content of the execution summary. This field is empty if the summary is not generated.
+   * The body of the run summary. This field is empty if the summary is not generated.
    * 
    * @example
-   * Completed the sales amount query, returning a total of 3 rows of data
+   * Sales amount query completed, returning 3 rows of data
    */
   runSummary?: any;
   /**
    * @remarks
-   * The reason for the execution summary failure. This field is empty if the generation is successful.
+   * The reason for the run summary failure. This field is empty if the generation is successful.
    * 
    * @example
    * Model invocation timed out
@@ -149,7 +149,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummaryError?: string;
   /**
    * @remarks
-   * The generation time of the execution summary, in ISO 8601 format.
+   * The generation time of the run summary, in ISO8601 format.
    * 
    * @example
    * 2026-11-05T08:06:00Z
@@ -157,7 +157,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummaryGeneratedAt?: string;
   /**
    * @remarks
-   * The list of data sources referenced in the execution summary.
+   * The list of data sources referenced by the run summary.
    * 
    * @example
    * [{"name":"report.md"}]
@@ -165,7 +165,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummarySources?: any[];
   /**
    * @remarks
-   * The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.
+   * The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.
    * 
    * @example
    * COMPLETED
@@ -173,7 +173,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummaryStatus?: string;
   /**
    * @remarks
-   * The list of tools used in the execution summary.
+   * The list of tools used by the run summary.
    * 
    * @example
    * [{"type":"SKILL","name":"sql_query"}]
@@ -181,7 +181,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   runSummaryTools?: GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools[];
   /**
    * @remarks
-   * The start time of the node, in ISO 8601 format.
+   * The start time of the node, in ISO8601 format.
    * 
    * @example
    * 2026-11-05T08:00:00Z
@@ -189,7 +189,7 @@ export class GetWorkItemRunSummariesResponseBodyItems extends $dara.Model {
   startedAt?: string;
   /**
    * @remarks
-   * The sequence number of the node turn, starting from 1.
+   * The node turn sequence number, starting from 1.
    * 
    * @example
    * 1
@@ -269,7 +269,7 @@ export class GetWorkItemRunSummariesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.
+   * The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.
    * 
    * @example
    * [{"attemptId":"attempt_1","planId":"plan_v3","nodeKey":"query.amount","nodeStatus":"COMPLETED"}]

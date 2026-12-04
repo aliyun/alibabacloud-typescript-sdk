@@ -21,7 +21,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the resource was created.
+   * The creation time.
    * 
    * @example
    * 2026-08-26T10:00:00+08:00
@@ -29,7 +29,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the resource was last modified, in ISO 8601 format.
+   * The last modification time in ISO 8601 format.
    * 
    * @example
    * 2026-08-20T14:00:00+08:00
@@ -45,7 +45,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * success
@@ -61,7 +61,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -85,10 +85,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The knowledge base ownership type. Valid values:
-   * 
-   * - aliding_kb_doc: DingTalk knowledge base document.
-   * - normal: Common knowledge.
+   * The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
    * 
    * @example
    * string_value
@@ -96,7 +93,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   sourceKind?: string;
   /**
    * @remarks
-   * The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+   * The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
    * 
    * @example
    * ["Important","Document"]
@@ -105,10 +102,9 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the resource source. Valid values:
-   * 
-   * - ExportTaskId: The resource export ID.
-   * - TaskId: The module execution task ID.
-   * - StatePath: The OSS path where the resource state is stored.
+   * - ExportTaskId: the resource export ID.
+   * - TaskId: the module execution task ID.
+   * - StatePath: the OSS address where the resource status is stored.
    * 
    * @example
    * string_value
@@ -116,7 +112,7 @@ export class GetGroupSourceResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The resource status. The initial status during the creation process is typically PENDING. If the on_create operation fails, the status is FAILED.
+   * The resource status. The initial status of the creation pipeline is typically PENDING. If the on_create operation fails, the status is FAILED.
    * 
    * @example
    * READY

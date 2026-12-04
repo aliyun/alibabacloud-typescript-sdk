@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendWorkItemMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. Other values indicate backend error codes.
+   * The business status code. The value is 200 for success, or a backend error code for failure.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class SendWorkItemMessageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the assistant message. The reply is generated asynchronously in the background.
+   * The assistant message ID. The reply is generated asynchronously in the background.
    * 
    * @example
    * 23456789-abcd-4ef0-8123-456789abcdef
@@ -45,7 +45,7 @@ export class SendWorkItemMessageResponseBody extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The ID of the user message.
+   * The user message ID.
    * 
    * @example
    * 12345678-9abc-4def-8123-456789abcdef

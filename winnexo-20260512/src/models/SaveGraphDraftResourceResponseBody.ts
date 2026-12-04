@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The draft change ID (the draftChangeId returned by listGraphDraftResources).
+   * The draft change ID, which is the draftChangeId returned by listGraphDraftResources.
    * 
    * @example
    * 401001
@@ -21,7 +21,7 @@ export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   draftChangeId?: number;
   /**
    * @remarks
-   * The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+   * The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.
    * 
    * @example
    * sha256:abc123
@@ -37,7 +37,7 @@ export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   elementType?: string;
   /**
    * @remarks
-   * The last modified time in ISO 8601 format.
+   * The last modification time in ISO 8601 format.
    * 
    * @example
    * 2026-09-08T10:30:00+00:00
@@ -53,7 +53,7 @@ export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * The current zone list is illegal.
@@ -69,7 +69,7 @@ export class SaveGraphDraftResourceResponseBody extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

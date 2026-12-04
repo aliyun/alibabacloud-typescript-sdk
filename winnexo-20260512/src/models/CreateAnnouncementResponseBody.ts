@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAnnouncementResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the notice.
+   * The business ID of the announcement.
    * 
    * @example
    * 1001
@@ -29,7 +29,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   createdBy?: number;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The publish time in ISO 8601 format. This field is empty for drafts.
+   * The publish time in ISO 8601 format. This parameter is empty for drafts.
    * 
    * @example
    * 2026-08-20T14:00:00+08:00
@@ -53,7 +53,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.
+   * The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
    * 
    * @example
    * PLATFORM
@@ -61,8 +61,8 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The refund status. You need to query and confirm the refund status during the refund process. Valid values:
-   * - SUCCESS: All succeeded.
+   * The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+   * - SUCCESS: All successful.
    * - FAIL: Failed.
    * - WAIT_PAY: Waiting for refund.
    * - EXPIRE: Expired.

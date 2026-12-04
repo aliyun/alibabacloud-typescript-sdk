@@ -21,7 +21,7 @@ export class ConvertDirectConversationToWorkResponseBody extends $dara.Model {
   conversionId?: string;
   /**
    * @remarks
-   * The number of converted conversation turns.
+   * The number of converted session rounds.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class ConvertDirectConversationToWorkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether retries are supported.
+   * Indicates whether retries are supported.
    * 
    * @example
    * false
@@ -93,7 +93,7 @@ export class ConvertDirectConversationToWorkResponseBody extends $dara.Model {
   targetSessionId?: string;
   /**
    * @remarks
-   * The cutoff message sequence number for the conversion.
+   * The message sequence number up to which the conversion is performed.
    * 
    * @example
    * 2

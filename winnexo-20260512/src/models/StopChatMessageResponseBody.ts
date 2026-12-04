@@ -13,7 +13,7 @@ export class StopChatMessageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The reason for stopping.
+   * The termination reason.
    * 
    * @example
    * string_value

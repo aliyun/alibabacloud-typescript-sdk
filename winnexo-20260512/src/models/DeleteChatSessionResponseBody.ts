@@ -21,7 +21,7 @@ export class DeleteChatSessionResponseBody extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * Indicates whether the session is hard-deleted.
+   * Indicates whether the session is hard deleted.
    * 
    * @example
    * true

@@ -13,7 +13,7 @@ export class GetSourceResponseBodyObjectBindings extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The ID of the recommended item. The value can be a **feedId** or a mini-app ID.
+   * The ID of the recommended item, which can be a **feedId** or a mini-app ID.
    * 
    * @example
    * exampleObjectId
@@ -21,7 +21,7 @@ export class GetSourceResponseBodyObjectBindings extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The object type, such as customer. This field has a value only when the type is mention.
+   * The object type, such as customer. This field has a value only when type is set to mention.
    * 
    * @example
    * string_value
@@ -55,7 +55,7 @@ export class GetSourceResponseBodyObjectBindings extends $dara.Model {
 export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   /**
    * @remarks
-   * The completion time in milliseconds.
+   * The completion time, in milliseconds.
    * 
    * @example
    * 2023-10-01T12:00:00Z
@@ -71,7 +71,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The ID of the file record. This field is optional and corresponds to settings.file_record_id.
+   * The file record ID. This field is optional and corresponds to settings.file_record_id.
    * 
    * @example
    * exampleFileRecordId
@@ -79,7 +79,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * The file type.
+   * The file type. Valid values:
    * - **file**: File.
    * - **folder**: Folder.
    * 
@@ -89,7 +89,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   fileType?: string;
   /**
    * @remarks
-   * The result of the session analysis in the form of an OSS URL. The URL expires in one hour.
+   * The session analysis result in the form of an OSS URL. The URL expires in one hour.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -97,7 +97,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   ossUrl?: string;
   /**
    * @remarks
-   * The semantic ID of DocumentAgent.
+   * The DocumentAgent semantic ID.
    * 
    * @example
    * exampleSemanticsId
@@ -145,7 +145,7 @@ export class GetSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The completion time in milliseconds.
+   * The completion time, in milliseconds.
    * 
    * @example
    * 2023-10-01T12:00:00Z
@@ -185,7 +185,7 @@ export class GetSourceResponseBody extends $dara.Model {
   hasNotes?: boolean;
   /**
    * @remarks
-   * Indicates whether settings configurations exist.
+   * Indicates whether the settings configuration exists.
    * 
    * @example
    * true
@@ -209,7 +209,7 @@ export class GetSourceResponseBody extends $dara.Model {
   hasUnstructuredDocs?: boolean;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -217,7 +217,7 @@ export class GetSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The username.
+   * The user name.
    * 
    * @example
    * SampleName.pdf
@@ -225,7 +225,7 @@ export class GetSourceResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The content of the meeting notes. This field is optional and is used for auxiliary analysis.
+   * The meeting notes content. This field is optional and is used for auxiliary analysis.
    * 
    * @example
    * string_value
@@ -246,7 +246,7 @@ export class GetSourceResponseBody extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The object type, such as customer. This field has a value only when the type is mention.
+   * The object type, such as customer. This field has a value only when type is set to mention.
    * 
    * @example
    * string_value
@@ -254,7 +254,7 @@ export class GetSourceResponseBody extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The name of the digital employee. This field is optional and represents the name of the operations object.
+   * The name of the digital employee (the name of the operations object, optional).
    * 
    * @example
    * string_value
@@ -270,7 +270,7 @@ export class GetSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scope of the task.
+   * The task scope.
    * 
    * @example
    * PERSONAL
@@ -286,7 +286,7 @@ export class GetSourceResponseBody extends $dara.Model {
   settings?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the skill output. This field is included when the output is saved as a resource.
+   * The skill output ID, which is included when the output is saved as a resource.
    * 
    * @example
    * exampleSkillOutputId
@@ -294,7 +294,7 @@ export class GetSourceResponseBody extends $dara.Model {
   skillOutputId?: string;
   /**
    * @remarks
-   * The ID of the data source.
+   * The data source ID.
    * 
    * @example
    * exampleSourceId

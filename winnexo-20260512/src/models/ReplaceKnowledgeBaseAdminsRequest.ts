@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * token
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * 企业知识库或内置帮助知识库根目录业务 ID
+   * The folder ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The code of the operator.
    * 
    * @example
    * alice
@@ -31,7 +31,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The ID of the operator.
    * 
    * @example
    * 10001
@@ -39,7 +39,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * 租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入
+   * The ID of the tenant.
    * 
    * @example
    * 10000
@@ -47,7 +47,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * 管理员用户组 ID 列表；默认空列表表示清空用户组管理员
+   * The list of user groups.
    * 
    * @example
    * ["group-1"]
@@ -55,7 +55,7 @@ export class ReplaceKnowledgeBaseAdminsRequest extends $dara.Model {
   userGroupIds?: string[];
   /**
    * @remarks
-   * 直接管理员的平台用户 ID 列表；默认空列表表示清空可变用户管理员，普通库创建者保留
+   * The list of users.
    * 
    * @example
    * [10001]

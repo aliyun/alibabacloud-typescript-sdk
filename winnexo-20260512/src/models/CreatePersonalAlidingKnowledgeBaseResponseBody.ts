@@ -21,7 +21,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   directoryId?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format.
+   * The creation time in ISO8601 format.
    * 
    * @example
    * 2025-11-14T02:18:27Z
@@ -29,7 +29,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   gmtCreate?: string;
   /**
    * @remarks
-   * The knowledge base URL. This echoes the input parameter for the caller to verify alignment.
+   * The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -37,7 +37,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   kbUrl?: string;
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * ok
@@ -53,7 +53,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   name?: string;
   /**
    * @remarks
-   * The name of the digital employee (operating object name, optional).
+   * The name of the digital employee, which is the operating object name. This parameter is optional.
    * 
    * @example
    * string_value
@@ -71,8 +71,8 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
    * @remarks
    * The status. Valid values:
    * 
-   * - 200: Succeeded.
-   * - 500: Failed.
+   * - 200: Success.
+   * - 500: Failure.
    * 
    * @example
    * 200

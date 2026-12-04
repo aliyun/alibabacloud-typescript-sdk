@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description.
+   * The schedule description.
    * 
    * @example
    * PublicApplication
@@ -21,7 +21,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId
@@ -29,7 +29,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The folder type.
+   * The directory type.
    * 
    * @example
    * string_value
@@ -45,7 +45,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The last modification time.
+   * The last update time.
    * 
    * @example
    * 1763086707
@@ -53,7 +53,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * ok
@@ -69,7 +69,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The name of the digital employee (operating object name, optional).
+   * The name of the digital employee (the name of the operating object, optional).
    * 
    * @example
    * string_value
@@ -77,7 +77,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * wd-lxykjnnw4lyl9eq
@@ -85,7 +85,7 @@ export class CreatePersonalDirectoryResponseBody extends $dara.Model {
   parentDirectoryId?: string;
   /**
    * @remarks
-   * The path.
+   * The table path.
    * 
    * @example
    * oss://clg-paimon-4a00f1ac43464714b86fb54ca41a84c9/db-abc73646-6a08-4b96-820f-3d1d547a1e3b.db/tbl-c8a33522-5398-4f8e-9a2a-fba1efad94d1

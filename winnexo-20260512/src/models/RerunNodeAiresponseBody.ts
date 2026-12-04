@@ -21,7 +21,7 @@ export class RerunNodeAIResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -37,7 +37,7 @@ export class RerunNodeAIResponseBody extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -45,7 +45,7 @@ export class RerunNodeAIResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the rerun request is accepted. A value of true indicates that the rerun is accepted, but does not mean that the AI has completed the task. Failures are returned through the Code and Message fields.
+   * Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.
    * 
    * @example
    * true

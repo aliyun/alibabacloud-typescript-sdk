@@ -23,7 +23,7 @@ export class BatchOperateWorkItemsResponseBodyItems extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the work item.
+   * The work item ID.
    * 
    * @example
    * example
@@ -65,15 +65,15 @@ export class BatchOperateWorkItemsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The results for each item. The order of the results matches the order of the items in the request.
+   * The item-by-item results. The order is the same as that in the request.
    * 
    * @example
-   * example
+   * [{"reason":"example","success":false,"workItemId":"example"}]
    */
   items?: BatchOperateWorkItemsResponseBodyItems[];
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -81,7 +81,7 @@ export class BatchOperateWorkItemsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -89,7 +89,7 @@ export class BatchOperateWorkItemsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of skipped or failed operations.
+   * The number of skipped or failed items.
    * 
    * @example
    * 1
@@ -97,7 +97,7 @@ export class BatchOperateWorkItemsResponseBody extends $dara.Model {
   skipped?: number;
   /**
    * @remarks
-   * The number of successful operations.
+   * The number of successful items.
    * 
    * @example
    * 1

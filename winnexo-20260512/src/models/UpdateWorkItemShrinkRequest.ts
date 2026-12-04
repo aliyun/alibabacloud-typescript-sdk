@@ -13,7 +13,7 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   acceptanceCriteria?: string;
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -21,10 +21,10 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The stable references for the attachments.
+   * The stable references for the input attachments.
    * 
    * @example
-   * example
+   * [{"contentType":"application/pdf","refUrl":"example","resourceId":"res_example","resourceKind":"attachment","sizeBytes":1024,"title":"example"}]
    */
   attachmentsShrink?: string;
   /**
@@ -42,7 +42,7 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
    * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIdsShrink?: string;
   /**
@@ -73,7 +73,7 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -81,7 +81,7 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -89,7 +89,7 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The user ID of the owner. If not specified, the user ID of the caller is used.
+   * The user ID of the owner. If not specified, the default value is the ID of the caller.
    * 
    * @example
    * 1
@@ -133,10 +133,10 @@ export class UpdateWorkItemShrinkRequest extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The list of bound workflow template IDs. If not specified, the existing bindings are retained. If an empty array is provided, the bindings are cleared.
+   * The list of IDs of the bound workflow templates. If this parameter is not specified, the existing bindings are retained. If an empty array is passed, the bindings are cleared.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIdsShrink?: string;
   static names(): { [key: string]: string } {

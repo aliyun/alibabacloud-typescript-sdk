@@ -13,7 +13,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   announcementId?: number;
   /**
    * @remarks
-   * Indicates whether the status was changed.
+   * Indicates whether a change was made.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * successful
@@ -53,7 +53,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The data source status after re-parsing.
+   * The status of the re-parsed data source.
    * 
    * @example
    * OFFLINE
@@ -61,7 +61,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The user who performed the update.
+   * The updater.
    * 
    * @example
    * 10001

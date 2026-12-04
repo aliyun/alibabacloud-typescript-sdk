@@ -21,7 +21,7 @@ export class PauseWorkItemResponseBodyAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL of the attachment (OpenAPI 302 redirect).
    * 
    * @example
    * example
@@ -29,7 +29,7 @@ export class PauseWorkItemResponseBodyAttachments extends $dara.Model {
   refUrl?: string;
   /**
    * @remarks
-   * The resource ID of the attachment.
+   * The attachment resource ID.
    * 
    * @example
    * example
@@ -37,7 +37,7 @@ export class PauseWorkItemResponseBodyAttachments extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource type of the attachment.
+   * The attachment resource type.
    * 
    * @example
    * example
@@ -45,7 +45,7 @@ export class PauseWorkItemResponseBodyAttachments extends $dara.Model {
   resourceKind?: string;
   /**
    * @remarks
-   * The size of the attachment in bytes.
+   * The attachment size in bytes.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class PauseWorkItemResponseBodyAttachments extends $dara.Model {
   sizeBytes?: number;
   /**
    * @remarks
-   * The title of the attachment.
+   * The attachment title.
    * 
    * @example
    * example
@@ -114,7 +114,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
    * The list of input attachments.
    * 
    * @example
-   * example
+   * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
    */
   attachments?: PauseWorkItemResponseBodyAttachments[];
   /**
@@ -127,7 +127,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * Specifies whether the caller can delete the item.
+   * Indicates whether the caller can delete the work item.
    * 
    * @example
    * false
@@ -135,7 +135,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   canDelete?: boolean;
   /**
    * @remarks
-   * Specifies whether the caller can manage the item.
+   * Indicates whether the caller can manage the work item.
    * 
    * @example
    * false
@@ -143,7 +143,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   canManage?: boolean;
   /**
    * @remarks
-   * Specifies whether the visibility scope can be adjusted independently.
+   * Indicates whether the visibility scope can be adjusted independently.
    * 
    * @example
    * false
@@ -151,7 +151,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   canManageVisibility?: boolean;
   /**
    * @remarks
-   * Specifies whether the caller can rename the item.
+   * Indicates whether the caller can rename the work item.
    * 
    * @example
    * false
@@ -167,7 +167,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collaboration space ID.
+   * The collaboration workspace ID.
    * 
    * @example
    * example
@@ -175,10 +175,10 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The list of user IDs of collaborators.
+   * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIds?: number[];
   /**
@@ -191,7 +191,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The creation time (ISO8601).
+   * The creation time, in ISO 8601 format.
    * 
    * @example
    * example
@@ -207,7 +207,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The creation source. Valid values: DEFAULT and TASK.
+   * The creation source. Valid values: DEFAULT, TASK.
    * 
    * @example
    * DEFAULT
@@ -279,7 +279,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The time when the item last entered the processing state (ISO8601).
+   * The time when the work item last entered the processing state, in ISO 8601 format.
    * 
    * @example
    * example
@@ -287,7 +287,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   lastProcessingAt?: string;
   /**
    * @remarks
-   * Specifies whether the topic is a free exploration topic during the compatibility period.
+   * Indicates whether the topic is a free exploration topic during the compatibility period.
    * 
    * @example
    * false
@@ -298,7 +298,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
    * The list of user IDs of visible members.
    * 
    * @example
-   * example
+   * [10001]
    */
   memberUserIds?: number[];
   /**
@@ -311,7 +311,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The modification time (ISO8601).
+   * The modification time, in ISO 8601 format.
    * 
    * @example
    * example
@@ -327,7 +327,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The personal pinning status for the caller.
+   * The personal pin status of the caller.
    * 
    * @example
    * false
@@ -367,7 +367,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The execution ID of the task.
+   * The task execution ID.
    * 
    * @example
    * example
@@ -375,7 +375,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   sourceExecutionId?: string;
   /**
    * @remarks
-   * The source ID of the task.
+   * The task source ID.
    * 
    * @example
    * example
@@ -383,7 +383,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   sourceTaskId?: string;
   /**
    * @remarks
-   * The source name of the task.
+   * The task source name.
    * 
    * @example
    * example
@@ -391,7 +391,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   sourceTaskName?: string;
   /**
    * @remarks
-   * The trigger key of the task.
+   * The task trigger key.
    * 
    * @example
    * example
@@ -399,7 +399,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   sourceTriggerKey?: string;
   /**
    * @remarks
-   * The source type of the task.
+   * The task source type.
    * 
    * @example
    * example
@@ -423,7 +423,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The trigger time of the task (ISO8601).
+   * The task trigger time, in ISO 8601 format.
    * 
    * @example
    * example
@@ -447,7 +447,7 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+   * The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
    * 
    * @example
    * SELF
@@ -471,10 +471,10 @@ export class PauseWorkItemResponseBody extends $dara.Model {
   workflowStatus?: string;
   /**
    * @remarks
-   * The list of IDs of bound workflow templates.
+   * The list of bound workflow template IDs.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIds?: string[];
   static names(): { [key: string]: string } {

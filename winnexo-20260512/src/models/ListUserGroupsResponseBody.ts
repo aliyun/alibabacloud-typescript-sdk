@@ -18,7 +18,7 @@ export class ListUserGroupsResponseBody extends $dara.Model {
   items?: any[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

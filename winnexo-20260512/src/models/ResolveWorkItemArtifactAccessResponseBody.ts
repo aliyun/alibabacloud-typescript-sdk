@@ -13,7 +13,7 @@ export class ResolveWorkItemArtifactAccessResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The short-term signed download URL of the artifact. You can send a GET request directly to this URL before it expires.
+   * The short-term signed download URL for the artifact. You can send a GET request to this URL before it expires.
    * 
    * @example
    * example
@@ -29,7 +29,7 @@ export class ResolveWorkItemArtifactAccessResponseBody extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -37,7 +37,7 @@ export class ResolveWorkItemArtifactAccessResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

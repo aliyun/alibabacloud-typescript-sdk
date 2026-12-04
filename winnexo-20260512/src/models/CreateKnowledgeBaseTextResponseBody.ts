@@ -13,7 +13,7 @@ export class CreateKnowledgeBaseTextResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId

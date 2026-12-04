@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveUserGroupMembersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of member relationships actually removed.
+   * **The actual number of removed memberships.**
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class RemoveUserGroupMembersResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class RemoveUserGroupMembersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of requested members before deduplication.
+   * **The number of requested members before deduplication.**
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class RemoveUserGroupMembersResponseBody extends $dara.Model {
   requestedCount?: number;
   /**
    * @remarks
-   * The ID of the target user group.
+   * **The ID of the target user group.**
    * 
    * @example
    * 7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11

@@ -21,7 +21,7 @@ export class GetWorkItemResponseBodyAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
    * 
    * @example
    * example
@@ -111,15 +111,15 @@ export class GetWorkItemResponseBody extends $dara.Model {
   appliedStatusVersion?: number;
   /**
    * @remarks
-   * The list of input attachments.
+   * The list of attachments.
    * 
    * @example
-   * example
+   * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
    */
   attachments?: GetWorkItemResponseBodyAttachments[];
   /**
    * @remarks
-   * The business status (seven states).
+   * The business status, which consists of seven states.
    * 
    * @example
    * PROCESSING
@@ -178,12 +178,12 @@ export class GetWorkItemResponseBody extends $dara.Model {
    * The list of user IDs of the collaborators.
    * 
    * @example
-   * example
+   * [10001]
    */
   collaboratorUserIds?: number[];
   /**
    * @remarks
-   * The ID of the associated session.
+   * The ID of the associated conversation.
    * 
    * @example
    * example
@@ -207,7 +207,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The creation source. Valid values: DEFAULT, TASK.
+   * The creation source. Valid values: DEFAULT and TASK.
    * 
    * @example
    * DEFAULT
@@ -287,7 +287,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   lastProcessingAt?: string;
   /**
    * @remarks
-   * Indicates whether it is a legacy free exploration topic.
+   * Indicates whether the work item is a legacy free exploration topic during the compatibility period.
    * 
    * @example
    * false
@@ -298,7 +298,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
    * The list of user IDs of the visible members.
    * 
    * @example
-   * example
+   * [10001]
    */
   memberUserIds?: number[];
   /**
@@ -327,7 +327,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The personal pin status for the caller.
+   * The pin status for the caller.
    * 
    * @example
    * false
@@ -431,7 +431,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   triggeredAt?: string;
   /**
    * @remarks
-   * The optimistic version number.
+   * The optimistic lock version number.
    * 
    * @example
    * 1
@@ -447,7 +447,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
+   * The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
    * 
    * @example
    * SELF
@@ -463,7 +463,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The four-state projection of the workflow status.
+   * The workflow status projection, which consists of four states.
    * 
    * @example
    * example
@@ -474,7 +474,7 @@ export class GetWorkItemResponseBody extends $dara.Model {
    * The list of IDs of the bound workflow templates.
    * 
    * @example
-   * example
+   * ["tpl_example"]
    */
   workflowTemplateIds?: string[];
   static names(): { [key: string]: string } {

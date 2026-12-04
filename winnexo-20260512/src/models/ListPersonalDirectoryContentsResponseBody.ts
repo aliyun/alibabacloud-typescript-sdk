@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extends $dara.Model {
   /**
    * @remarks
-   * The bound object ID.
+   * The ID of the bound object.
    * 
    * @example
    * exampleObjectId
@@ -13,7 +13,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectId?: string;
   /**
    * @remarks
-   * The object name.
+   * The name of the object.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectName?: string;
   /**
    * @remarks
-   * The bound object type, such as customer or project.
+   * The object type of the attached object, such as customer or project.
    * 
    * @example
    * string_value
@@ -29,7 +29,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectType?: string;
   /**
    * @remarks
-   * The display name of the object type, such as "Customer", resolved from the graph schema. The value is null when there is a cache miss.
+   * The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
    * 
    * @example
    * string_value
@@ -97,7 +97,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   gmtCreate?: number;
   /**
    * @remarks
-   * The last modification time.
+   * The last update time.
    * 
    * @example
    * 1
@@ -134,7 +134,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   objectBindings?: ListPersonalDirectoryContentsResponseBodyItemsObjectBindings[];
   /**
    * @remarks
-   * The number of resources with the FAILED status. This parameter is returned only when the top-level KB directory is listed.
+   * The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -142,7 +142,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   sourceFailedCount?: number;
   /**
    * @remarks
-   * The knowledge base (KB) ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+   * The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
    * 
    * @example
    * string_value
@@ -150,7 +150,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   sourceKind?: string;
   /**
    * @remarks
-   * The number of resources with the READY status. This parameter is returned only when the top-level KB directory is listed.
+   * The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -158,7 +158,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   sourceReadyCount?: number;
   /**
    * @remarks
-   * The resource status. This parameter has a value only when itemType is resource.
+   * The resource status. This parameter has a value only when itemType is set to resource.
    * 
    * @example
    * string_value
@@ -166,7 +166,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   sourceStatus?: string;
   /**
    * @remarks
-   * The total number of resources under the directory and its subdirectories. This parameter is returned only when the top-level KB directory is listed.
+   * The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
    * 
    * @example
    * 1
@@ -256,7 +256,7 @@ export class ListPersonalDirectoryContentsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number.
+   * The total number of pages.
    * 
    * @example
    * 1
@@ -264,7 +264,7 @@ export class ListPersonalDirectoryContentsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: 10.
+   * The number of items returned per page. Default value: 10.
    * 
    * @example
    * 20

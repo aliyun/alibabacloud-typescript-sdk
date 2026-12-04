@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupAliDingChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The session ID, typically used for JSSDK.
+   * The chat ID, typically used for JSSDK.
    * 
    * @example
    * cidxxxxxxxx
@@ -53,10 +53,10 @@ export class CreateGroupAliDingChatResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The bot name.
+   * The name of the bot.
    * 
    * @example
-   * CustomerProjectGroup
+   * Customer Project Group
    */
   name?: string;
   /**
@@ -77,7 +77,7 @@ export class CreateGroupAliDingChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, that is, the business ID.
+   * The unique identifier in the business system, which is the business ID.
    * 
    * @example
    * exampleSourceId
@@ -87,7 +87,7 @@ export class CreateGroupAliDingChatResponseBody extends $dara.Model {
    * @remarks
    * The signing status. Valid values:
    * - CREATED: Created but not signed.
-   * - SUCCESS: Signed.
+   * - SUCCESS: Signed successfully.
    * - STOP: Terminated.
    * 
    * @example

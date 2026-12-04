@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StreamChatMessageRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class StreamChatMessageRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The last received SSE event ID, used for resuming delivery after a disconnection. If this parameter is not specified, full replay starts from the beginning.
+   * The ID of the last received Server-Sent Events (SSE) event, used for resuming the stream after a disconnection. If not specified, the full stream is replayed from the beginning.
    * 
    * @example
    * 5-1683456789012
@@ -21,7 +21,7 @@ export class StreamChatMessageRequest extends $dara.Model {
   lastEventId?: string;
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -29,7 +29,7 @@ export class StreamChatMessageRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -37,7 +37,7 @@ export class StreamChatMessageRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the tenant for which the subscription takes effect.
+   * The tenant ID.
    * 
    * @example
    * 10000

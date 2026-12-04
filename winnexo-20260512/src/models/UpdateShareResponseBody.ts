@@ -61,7 +61,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareEnabled?: boolean;
   /**
    * @remarks
-   * The time when sharing was most recently enabled, in ISO 8601 format.
+   * The time when sharing was last enabled, in ISO 8601 format.
    * 
    * @example
    * 2026-11-16T13:00:00+00:00
@@ -77,7 +77,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   sharePath?: string;
   /**
    * @remarks
-   * The sharing token, which is returned when sharing is enabled. You can use this token to access the public sharing preview API.
+   * The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
    * 
    * @example
    * exampleShareToken
@@ -85,7 +85,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareToken?: string;
   /**
    * @remarks
-   * The absolute URL of the current sharing link. This parameter is empty when sharing is disabled.
+   * The current absolute sharing URL. This parameter is empty when sharing is disabled.
    * 
    * @example
    * https://example.com/10001/share/output/token
@@ -93,7 +93,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareUrl?: string;
   /**
    * @remarks
-   * The list of currently specified user group IDs.
+   * The current list of specified user group IDs.
    * 
    * @example
    * []
@@ -101,7 +101,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareUserGroupIds?: string[];
   /**
    * @remarks
-   * The list of currently specified user IDs.
+   * The current list of specified user IDs.
    * 
    * @example
    * [10001]
@@ -110,9 +110,9 @@ export class UpdateShareResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the current permission. Valid values:
-   * - period: Period type.
-   * - objective: Objective type.
-   * - kr: Key result type.
+   * - period: period type
+   * - objective: objective type
+   * - kr: key result type
    * 
    * @example
    * outputItem

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SyncOrgStructureResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class SyncOrgStructureResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This value is empty when the request is successful.
+   * The error description. This field is empty when the request is successful.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class SyncOrgStructureResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -37,7 +37,7 @@ export class SyncOrgStructureResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The asynchronous synchronization task ID, used for polling the status through querySyncResult.
+   * The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
    * 
    * @example
    * 1

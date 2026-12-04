@@ -37,7 +37,7 @@ export class ListAppResourcePermissionRecordsResponseBodyItems extends $dara.Mod
   granteeId?: string;
   /**
    * @remarks
-   * The principal name.
+   * The grantee name.
    * 
    * @example
    * Zhang San
@@ -53,7 +53,7 @@ export class ListAppResourcePermissionRecordsResponseBodyItems extends $dara.Mod
   granteeTenantId?: string;
   /**
    * @remarks
-   * The principal ID filter.
+   * The grantee ID filter.
    * 
    * @example
    * USER
@@ -158,7 +158,7 @@ export class ListAppResourcePermissionRecordsResponseBody extends $dara.Model {
   items?: ListAppResourcePermissionRecordsResponseBodyItems[];
   /**
    * @remarks
-   * The error message. This parameter is empty if the request is successful.
+   * The error description. This field is empty if the request is successful.
    * 
    * @example
    * The requested resource does not exist
@@ -166,7 +166,7 @@ export class ListAppResourcePermissionRecordsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 1
@@ -174,7 +174,7 @@ export class ListAppResourcePermissionRecordsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The principal type filter.
+   * The grantee type filter.
    * 
    * @example
    * 20

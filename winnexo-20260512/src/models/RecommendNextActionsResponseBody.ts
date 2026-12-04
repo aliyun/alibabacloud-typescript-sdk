@@ -24,7 +24,7 @@ export class RecommendNextActionsResponseBodyNextActions extends $dara.Model {
    * The skill name.
    * 
    * @example
-   * SampleSkill
+   * Sample skill
    */
   skillName?: string;
   /**
@@ -65,7 +65,7 @@ export class RecommendNextActionsResponseBodyNextActions extends $dara.Model {
 export class RecommendNextActionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
    * 
    * @example
    * 200
@@ -73,7 +73,7 @@ export class RecommendNextActionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * successful
@@ -94,7 +94,7 @@ export class RecommendNextActionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scheduled meeting title.
+   * The title of the scheduled meeting.
    * 
    * @example
    * Sample session title

@@ -37,7 +37,7 @@ export class GetUserResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * Indicates whether the account is activated. Valid values:
+   * Specifies whether the account is activated. Valid values:
    * - **true**: Activated.
    * - **false**: Not activated.
    * 
@@ -87,7 +87,7 @@ export class GetUserResponseBody extends $dara.Model {
   userGroupIds?: string[];
   /**
    * @remarks
-   * The user ID on the WINNEXO platform.
+   * The WINNEXO platform user ID.
    * 
    * @example
    * 1

@@ -13,7 +13,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources extends $d
   name?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * exampleSourceId
@@ -21,7 +21,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources extends $d
   sourceId?: string;
   /**
    * @remarks
-   * The data source type.
+   * The type of the data source.
    * 
    * @example
    * string_value
@@ -55,7 +55,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources extends $d
 export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).
+   * The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -71,7 +71,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The number of data sources successfully enqueued for retry.
+   * The number of resources successfully enqueued for retry.
    * 
    * @example
    * 1
@@ -79,15 +79,15 @@ export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   enqueuedCount?: number;
   /**
    * @remarks
-   * The list of knowledge base source IDs that have been re-enqueued.
+   * The list of IDs of the knowledge base sources that have been re-enqueued.
    * 
    * @example
-   * string_value
+   * ["ID"]
    */
   enqueuedIds?: string[];
   /**
    * @remarks
-   * The total number of failed resources under the directory.
+   * The total number of failed resources in the directory.
    * 
    * @example
    * 1
@@ -100,7 +100,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   failedSources?: RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources[];
   /**
    * @remarks
-   * The error description. This value is empty on success.
+   * The error message. This parameter is empty if the request is successful.
    * 
    * @example
    * ok
@@ -108,7 +108,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -116,7 +116,7 @@ export class RetryKnowledgeBaseFailedSourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of data sources skipped because they are not in FAILED status.
+   * The number of skipped resources that are not in the FAILED state.
    * 
    * @example
    * 1

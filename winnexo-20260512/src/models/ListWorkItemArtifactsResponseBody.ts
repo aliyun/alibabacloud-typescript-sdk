@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
   /**
    * @remarks
-   * The artifact ID.
+   * The ID of the artifact.
    * 
    * @example
    * example
@@ -21,7 +21,7 @@ export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The OpenAPI artifact access endpoint.
+   * The OpenAPI access URL for the artifact.
    * 
    * @example
    * example
@@ -55,7 +55,7 @@ export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
 export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The artifact ID.
+   * The ID of the artifact.
    * 
    * @example
    * example
@@ -71,7 +71,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   artifactKey?: string;
   /**
    * @remarks
-   * The node attempt sequence number.
+   * The attempt sequence number of the node.
    * 
    * @example
    * 1
@@ -103,7 +103,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   nodeKey?: string;
   /**
    * @remarks
-   * The plan ID.
+   * The ID of the plan.
    * 
    * @example
    * example
@@ -114,12 +114,12 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
    * The reference information.
    * 
    * @example
-   * example
+   * {"id":"example","kind":"WORK_ITEM_ARTIFACT","url":"example"}
    */
   ref?: ListWorkItemArtifactsResponseBodyItemsRef;
   /**
    * @remarks
-   * The run ID.
+   * The ID of the run.
    * 
    * @example
    * example
@@ -135,7 +135,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   sha256?: string;
   /**
    * @remarks
-   * The artifact size in bytes.
+   * The size of the artifact in bytes.
    * 
    * @example
    * 1
@@ -159,7 +159,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The session turn sequence number.
+   * The turn sequence number of the session.
    * 
    * @example
    * 1
@@ -175,7 +175,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The work item ID.
+   * The ID of the work item.
    * 
    * @example
    * example
@@ -249,12 +249,12 @@ export class ListWorkItemArtifactsResponseBody extends $dara.Model {
    * The list of historical artifacts.
    * 
    * @example
-   * example
+   * [{"artifactId":"example","artifactKey":"example","attemptSeq":1,"contentType":"example","createdAt":"example","nodeKey":"example","planId":"example","ref":{"id":"example","kind":"WORK_ITEM_ARTIFACT","url":"example"},"runId":"example","sha256":"example","sizeBytes":1,"summary":"example","title":"example","turnSeq":1,"type":"example","workItemId":"example"}]
    */
   items?: ListWorkItemArtifactsResponseBodyItems[];
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -262,7 +262,7 @@ export class ListWorkItemArtifactsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SyncOrgStructureRequestDepartments extends $dara.Model {
   /**
    * @remarks
-   * The department ID. This is an external identifier. The client is responsible for ensuring uniqueness.
+   * The department ID. This is an external identifier, and the client must ensure its uniqueness.
    * 
    * @example
    * exampleDeptId
@@ -29,7 +29,7 @@ export class SyncOrgStructureRequestDepartments extends $dara.Model {
   order?: number;
   /**
    * @remarks
-   * The parent department ID. A value of null indicates a top-level department or root department.
+   * The parent department ID. A value of null indicates a level-1 or root department.
    * 
    * @example
    * exampleParentDeptId
@@ -65,7 +65,7 @@ export class SyncOrgStructureRequestDepartments extends $dara.Model {
 export class SyncOrgStructureRequestMembers extends $dara.Model {
   /**
    * @remarks
-   * The user identifier. In the SAML scenario, this is an email address or UPN, which must match rbj_user_account.account_id.
+   * The user identifier. In SAML scenarios, this is the email address or UPN, which must match rbj_user_account.account_id.
    * 
    * @example
    * exampleAccountId
@@ -73,7 +73,7 @@ export class SyncOrgStructureRequestMembers extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The department ID to which the member belongs. This value must correspond to a deptId in the departments list.
+   * The ID of the department to which the member belongs. The value must correspond to a deptId in departments.
    * 
    * @example
    * exampleDeptId
@@ -81,7 +81,7 @@ export class SyncOrgStructureRequestMembers extends $dara.Model {
   deptId?: string;
   /**
    * @remarks
-   * The username for display purposes. This parameter is optional.
+   * The user display name. This parameter is optional.
    * 
    * @example
    * SampleName.pdf
@@ -115,7 +115,7 @@ export class SyncOrgStructureRequestMembers extends $dara.Model {
 export class SyncOrgStructureRequest extends $dara.Model {
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -123,7 +123,7 @@ export class SyncOrgStructureRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.
+   * The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.
    * 
    * This parameter is required.
    * 
@@ -133,19 +133,19 @@ export class SyncOrgStructureRequest extends $dara.Model {
   corpId?: string;
   /**
    * @remarks
-   * The department list. At least one root department must be included.
+   * The list of departments. The list must contain at least one root department.
    * 
    * This parameter is required.
    */
   departments?: SyncOrgStructureRequestDepartments[];
   /**
    * @remarks
-   * The member list. This parameter is required when syncMembers is set to true.
+   * The list of members. This parameter is required when syncMembers is set to true.
    */
   members?: SyncOrgStructureRequestMembers[];
   /**
    * @remarks
-   * 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -153,7 +153,7 @@ export class SyncOrgStructureRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -161,7 +161,7 @@ export class SyncOrgStructureRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The platform type. Valid values: saml, oauth2, or custom.
+   * The platform type. Valid values: saml, oauth2, and custom.
    * 
    * This parameter is required.
    * 
@@ -171,7 +171,7 @@ export class SyncOrgStructureRequest extends $dara.Model {
   platformType?: string;
   /**
    * @remarks
-   * The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
+   * The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
    * 
    * @example
    * exampleSsoSettingsId
@@ -179,7 +179,7 @@ export class SyncOrgStructureRequest extends $dara.Model {
   ssoSettingsId?: string;
   /**
    * @remarks
-   * Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.
+   * Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.
    * 
    * @example
    * false

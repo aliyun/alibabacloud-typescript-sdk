@@ -29,7 +29,7 @@ export class GetUserCreditUsageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The remaining credits in real time.
+   * The real-time remaining credits.
    * 
    * @example
    * string_value
@@ -53,7 +53,7 @@ export class GetUserCreditUsageResponseBody extends $dara.Model {
   shadowCreditLimit?: string;
   /**
    * @remarks
-   * The remaining shadow credits in real time.
+   * The real-time remaining shadow credits.
    * 
    * @example
    * string_value
@@ -61,7 +61,7 @@ export class GetUserCreditUsageResponseBody extends $dara.Model {
   shadowRemainingCredits?: string;
   /**
    * @remarks
-   * The consumed shadow credits in real time.
+   * The real-time consumed shadow credits.
    * 
    * @example
    * string_value
@@ -77,7 +77,7 @@ export class GetUserCreditUsageResponseBody extends $dara.Model {
   tenantId?: number;
   /**
    * @remarks
-   * The consumed credits in real time.
+   * The real-time consumed credits.
    * 
    * @example
    * string_value
