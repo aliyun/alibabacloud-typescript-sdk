@@ -2,10 +2,40 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class UpdateCloudAccountRequestCloudAccountOwner extends $dara.Model {
+  /**
+   * @remarks
+   * The list of owner user IDs.
+   */
+  userIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      userIds: 'UserIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      userIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.userIds)) {
+      $dara.Model.validateArray(this.userIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateCloudAccountRequest extends $dara.Model {
   /**
    * @remarks
-   * Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the parameter value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see References: [How to ensure idempotence](https://www.alibabacloud.com/help/zh/ecs/developer-reference/how-to-ensure-idempotence).
+   * Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the parameter value is unique among different requests. The ClientToken can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see References: [How to ensure idempotence](https://www.alibabacloud.com/help/zh/ecs/developer-reference/how-to-ensure-idempotence).
    * 
    * This parameter is required.
    * 
@@ -27,12 +57,15 @@ export class UpdateCloudAccountRequest extends $dara.Model {
    * @remarks
    * The cloud account name.
    * 
-   * This parameter is required.
-   * 
    * @example
    * cloud_account_xxx
    */
   cloudAccountName?: string;
+  /**
+   * @remarks
+   * The cloud account approval owner.
+   */
+  cloudAccountOwner?: UpdateCloudAccountRequestCloudAccountOwner;
   /**
    * @remarks
    * The instance ID.
@@ -48,6 +81,7 @@ export class UpdateCloudAccountRequest extends $dara.Model {
       clientToken: 'ClientToken',
       cloudAccountId: 'CloudAccountId',
       cloudAccountName: 'CloudAccountName',
+      cloudAccountOwner: 'CloudAccountOwner',
       instanceId: 'InstanceId',
     };
   }
@@ -57,11 +91,15 @@ export class UpdateCloudAccountRequest extends $dara.Model {
       clientToken: 'string',
       cloudAccountId: 'string',
       cloudAccountName: 'string',
+      cloudAccountOwner: UpdateCloudAccountRequestCloudAccountOwner,
       instanceId: 'string',
     };
   }
 
   validate() {
+    if(this.cloudAccountOwner && typeof (this.cloudAccountOwner as any).validate === 'function') {
+      (this.cloudAccountOwner as any).validate();
+    }
     super.validate();
   }
 

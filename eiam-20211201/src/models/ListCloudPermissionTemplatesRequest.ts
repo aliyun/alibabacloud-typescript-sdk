@@ -57,7 +57,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -65,7 +65,7 @@ export class ListCloudPermissionTemplatesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token, which is the value of the NextToken parameter returned by the previous API call.
+   * The query token. The value is the NextToken parameter value returned by the previous API call.
    * 
    * @example
    * NTxxxxxexample

@@ -45,12 +45,12 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResul
 export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult extends $dara.Model {
   /**
    * @remarks
-   * The error reason. This field returns a value when the health check status is unhealthy.
+   * The error cause. This field returns a value when the health check status is unhealthy.
    */
   errorReason?: GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason;
   /**
    * @remarks
-   * The last check time in UNIX timestamp format. Unit: milliseconds.
+   * The last check time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830226000
@@ -58,10 +58,10 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResul
   lastCheckTime?: number;
   /**
    * @remarks
-   * The cloud account health check result. Valid values:
+   * The health check result of the cloud account. Valid values:
    * 
-   * - success: Success.
-   * - failed: Failure.
+   * - success: Succeeded.
+   * - failed: Failed.
    * 
    * @example
    * success
@@ -86,6 +86,36 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResul
   validate() {
     if(this.errorReason && typeof (this.errorReason as any).validate === 'function') {
       (this.errorReason as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetCloudAccountResponseBodyCloudAccountCloudAccountOwner extends $dara.Model {
+  /**
+   * @remarks
+   * The user IDs of the owners. If not configured, an empty array is returned.
+   */
+  userIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      userIds: 'UserIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      userIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.userIds)) {
+      $dara.Model.validateArray(this.userIds);
     }
     super.validate();
   }
@@ -122,7 +152,7 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig e
   issuer?: string;
   /**
    * @remarks
-   * The public key endpoint for signature verification.
+   * The signature verification public key endpoint.
    * 
    * @example
    * https://xxxxx.aliyunidaas.com/api/v2/iauths_system/oauth2/jwks
@@ -206,7 +236,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   cloudAccountExternalId?: string;
   /**
    * @remarks
-   * The cloud account health status. Valid values:
+   * The health status of the cloud account. Valid values:
    * - healthy: Healthy.
    * - unhealthy: Unhealthy.
    * - unknown: Unknown.
@@ -217,7 +247,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   cloudAccountHealth?: string;
   /**
    * @remarks
-   * The cloud account health check result.
+   * The health check result of the cloud account.
    */
   cloudAccountHealthCheckResult?: GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult;
   /**
@@ -236,6 +266,11 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
    * cloud_accout_xxxx
    */
   cloudAccountName?: string;
+  /**
+   * @remarks
+   * The approval owner of the cloud account.
+   */
+  cloudAccountOwner?: GetCloudAccountResponseBodyCloudAccountCloudAccountOwner;
   /**
    * @remarks
    * The identity provider configuration information.
@@ -271,7 +306,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   cloudAccountVendorType?: string;
   /**
    * @remarks
-   * The creation time in UNIX timestamp format. Unit: milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -279,7 +314,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The cloud account description.
+   * The description of the cloud account.
    * 
    * @example
    * cloud_accout_description
@@ -305,13 +340,13 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   privilegeHostingError?: GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError;
   /**
    * @remarks
-   * The cloud account hosting state. Default value: hosting_unmanaged. Valid values:
+   * The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
    * - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-   * - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
-   * - hosting_completed: Hosting completed. The cloud account hosting process is executed successfully, and the related permission templates and hosting bindings are in effect.
+   * - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+   * - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
    * - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-   * - hosting_removing: Removing. The remove hosting task is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
-   * - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+   * - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
+   * - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
    * 
    * @example
    * hosting_unmanaged
@@ -319,9 +354,9 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   privilegeHostingState?: string;
   /**
    * @remarks
-   * The privilege status. Valid values:
-   * - enabled: Enabled. The resource is in effect and can be used normally.
-   * - disabled: Disabled. The resource is deactivated and no longer in effect. You can re-enable it to restore it.
+   * The privilege switch status. Valid values:
+   * - enabled: Enabled. The resource is in the effective state and can be used normally.
+   * - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
    * 
    * @example
    * enabled
@@ -329,7 +364,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   privilegeStatus?: string;
   /**
    * @remarks
-   * The last update time in UNIX timestamp format. Unit: milliseconds.
+   * The last update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830227000
@@ -342,6 +377,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
       cloudAccountHealthCheckResult: 'CloudAccountHealthCheckResult',
       cloudAccountId: 'CloudAccountId',
       cloudAccountName: 'CloudAccountName',
+      cloudAccountOwner: 'CloudAccountOwner',
       cloudAccountProviderConfig: 'CloudAccountProviderConfig',
       cloudAccountProviderName: 'CloudAccountProviderName',
       cloudAccountSite: 'CloudAccountSite',
@@ -364,6 +400,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
       cloudAccountHealthCheckResult: GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult,
       cloudAccountId: 'string',
       cloudAccountName: 'string',
+      cloudAccountOwner: GetCloudAccountResponseBodyCloudAccountCloudAccountOwner,
       cloudAccountProviderConfig: GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig,
       cloudAccountProviderName: 'string',
       cloudAccountSite: 'string',
@@ -382,6 +419,9 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   validate() {
     if(this.cloudAccountHealthCheckResult && typeof (this.cloudAccountHealthCheckResult as any).validate === 'function') {
       (this.cloudAccountHealthCheckResult as any).validate();
+    }
+    if(this.cloudAccountOwner && typeof (this.cloudAccountOwner as any).validate === 'function') {
+      (this.cloudAccountOwner as any).validate();
     }
     if(this.cloudAccountProviderConfig && typeof (this.cloudAccountProviderConfig as any).validate === 'function') {
       (this.cloudAccountProviderConfig as any).validate();

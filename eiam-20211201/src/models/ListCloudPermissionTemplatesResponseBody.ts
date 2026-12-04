@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope extends $dara.Model {
   /**
    * @remarks
-   * The list of specified group IDs. This parameter is returned only when ScopeType is set to custom.
+   * The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
    */
   groupIds?: string[];
   /**
    * @remarks
-   * The list of specified organizational unit IDs. This parameter is returned only when ScopeType is set to custom.
+   * The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
    */
   organizationalUnitIds?: string[];
   /**
    * @remarks
-   * The type of the application scope. Valid values: global and custom.
+   * The type of the applicable scope. Valid values: global and custom.
    * 
    * @example
    * custom
@@ -23,7 +23,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApp
   scopeType?: string;
   /**
    * @remarks
-   * The list of specified user IDs. This parameter is returned only when ScopeType is set to custom.
+   * The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -115,7 +115,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when initialization fails.
+   * The error code returned when the initialization fails.
    * 
    * @example
    * CloudPermissionTemplate.AsyncInitError
@@ -123,10 +123,10 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when initialization fails.
+   * The error message returned when the initialization fails.
    * 
    * @example
-   * Permission template initialization failed. Try again later
+   * Failed to initialize the permission template. Try again later
    */
   errorMessage?: string;
   /**
@@ -165,17 +165,25 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply.
+   * Specifies whether users are allowed to apply for the template.
    */
   allowRequest?: boolean;
   /**
    * @remarks
-   * The application scope of the permission template.
+   * The applicable scope of the permission template.
    */
   applicableScope?: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope;
   /**
    * @remarks
-   * The ID of the associated cloud account.
+   * The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+   * 
+   * @example
+   * disabled
+   */
+  approvalExemptStatus?: string;
+  /**
+   * @remarks
+   * The ID of the cloud account to which the template belongs.
    * 
    * @example
    * ca_01kmegjc11qa1txxxxx
@@ -233,7 +241,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   cloudPermissionTemplateSharingMode?: string;
   /**
    * @remarks
-   * The usage type of the permission template. Valid values: user (privilege elevation for human users) and application (privilege elevation for M2M applications).
+   * The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
    * 
    * @example
    * user
@@ -252,7 +260,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
    * The description of the permission template.
    * 
    * @example
-   * Administrator permission template for managing cloud accounts
+   * The administrator permission template used to manage cloud accounts
    */
   description?: string;
   /**
@@ -297,7 +305,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   status?: string;
   /**
    * @remarks
-   * The last update time. The value is a UNIX timestamp in milliseconds.
+   * The last update time in UNIX timestamp format, in milliseconds.
    * 
    * @example
    * 1649830227000
@@ -307,6 +315,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
     return {
       allowRequest: 'AllowRequest',
       applicableScope: 'ApplicableScope',
+      approvalExemptStatus: 'ApprovalExemptStatus',
       cloudAccountId: 'CloudAccountId',
       cloudPermissionTemplateCreator: 'CloudPermissionTemplateCreator',
       cloudPermissionTemplateId: 'CloudPermissionTemplateId',
@@ -331,6 +340,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
     return {
       allowRequest: 'boolean',
       applicableScope: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope,
+      approvalExemptStatus: 'string',
       cloudAccountId: 'string',
       cloudPermissionTemplateCreator: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateCreator,
       cloudPermissionTemplateId: 'string',
@@ -377,7 +387,7 @@ export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   cloudPermissionTemplates?: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates[];
   /**
    * @remarks
-   * The maximum number of entries per page during paging in a paged query.
+   * The maximum number of entries per page for a paged query.
    * 
    * @example
    * 20
@@ -385,7 +395,7 @@ export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned by the current request for subsequent queries.
+   * The pagination token returned by the current request for the next paged query.
    * 
    * @example
    * NTxxxexample
@@ -401,7 +411,7 @@ export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of items.
+   * The total number of entries in the list.
    * 
    * @example
    * 100

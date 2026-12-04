@@ -110,6 +110,7 @@ export { GetBrandResponseBodyBrand } from './GetBrandResponseBody';
 export { GetClientPublicKeyResponseBodyClientPublicKey } from './GetClientPublicKeyResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult } from './GetCloudAccountResponseBody';
+export { GetCloudAccountResponseBodyCloudAccountCloudAccountOwner } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccount } from './GetCloudAccountResponseBody';
@@ -515,6 +516,7 @@ export { UpdateApplicationSsoFormParamsRequestApplicationTemplateParams } from '
 export { UpdateAuthorizationRuleApplicationAttachmentRequestValidityPeriod } from './UpdateAuthorizationRuleApplicationAttachmentRequest';
 export { UpdateAuthorizationRuleGroupAttachmentRequestValidityPeriod } from './UpdateAuthorizationRuleGroupAttachmentRequest';
 export { UpdateAuthorizationRuleUserAttachmentRequestValidityPeriod } from './UpdateAuthorizationRuleUserAttachmentRequest';
+export { UpdateCloudAccountRequestCloudAccountOwner } from './UpdateCloudAccountRequest';
 export { UpdateCloudPermissionTemplateRequestApplicableScope } from './UpdateCloudPermissionTemplateRequest';
 export { UpdateCloudPermissionTemplateRequestCloudAccountResources } from './UpdateCloudPermissionTemplateRequest';
 export { UpdateConditionalAccessPolicyRequestConditionsConfigApplications } from './UpdateConditionalAccessPolicyRequest';

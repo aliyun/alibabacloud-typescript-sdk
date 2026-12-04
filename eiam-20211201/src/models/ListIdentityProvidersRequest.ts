@@ -13,6 +13,14 @@ export class ListIdentityProvidersRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
+   * Filters identity providers by an exact identity provider type URN. This parameter can be used with Direction. If this parameter is omitted, all visible types are queried.
+   * 
+   * @example
+   * urn:alibaba:idaas:idp:alibaba:dingtalk:orgapp:pull
+   */
+  identityProviderType?: string;
+  /**
+   * @remarks
    * The instance ID.
    * 
    * This parameter is required.
@@ -40,6 +48,7 @@ export class ListIdentityProvidersRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       direction: 'Direction',
+      identityProviderType: 'IdentityProviderType',
       instanceId: 'InstanceId',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
@@ -49,6 +58,7 @@ export class ListIdentityProvidersRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       direction: 'string',
+      identityProviderType: 'string',
       instanceId: 'string',
       pageNumber: 'number',
       pageSize: 'number',

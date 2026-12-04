@@ -104,7 +104,7 @@ export class CreateCloudPermissionTemplateRequestCloudAccountResources extends $
 export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the permission template. Default value: true.
+   * Specifies whether users can apply for the template. Default value: true.
    * 
    * @example
    * true
@@ -112,12 +112,20 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   allowRequest?: boolean;
   /**
    * @remarks
-   * The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
+   * The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
    */
   applicableScope?: CreateCloudPermissionTemplateRequestApplicableScope;
   /**
    * @remarks
-   * Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
+   * The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+   * 
+   * @example
+   * disabled
+   */
+  approvalExemptStatus?: string;
+  /**
+   * @remarks
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * client-token-example
@@ -178,6 +186,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
     return {
       allowRequest: 'AllowRequest',
       applicableScope: 'ApplicableScope',
+      approvalExemptStatus: 'ApprovalExemptStatus',
       clientToken: 'ClientToken',
       cloudAccountId: 'CloudAccountId',
       cloudAccountResources: 'CloudAccountResources',
@@ -192,6 +201,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
     return {
       allowRequest: 'boolean',
       applicableScope: CreateCloudPermissionTemplateRequestApplicableScope,
+      approvalExemptStatus: 'string',
       clientToken: 'string',
       cloudAccountId: 'string',
       cloudAccountResources: { 'type': 'array', 'itemType': CreateCloudPermissionTemplateRequestCloudAccountResources },

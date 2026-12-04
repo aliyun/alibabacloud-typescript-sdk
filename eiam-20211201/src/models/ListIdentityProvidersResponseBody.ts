@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the advanced configuration capability is enabled. Valid values:
+   * Specifies whether the advanced configuration feature is enabled. Valid values:
    * 
    * - disabled: Disabled.
    * 
@@ -17,7 +17,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   advancedStatus?: string;
   /**
    * @remarks
-   * The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+   * The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:
    * 
    * - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
    * 
@@ -41,7 +41,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   authnSourceSupplier?: string;
   /**
    * @remarks
-   * The authentication method type, which can be OIDC or SAML. Valid values:
+   * The authentication method type, such as OIDC or SAML. Valid values:
    * 
    * - urn:alibaba:idaas:authntype:oidc: OIDC.
    * 
@@ -53,7 +53,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   authnSourceType?: string;
   /**
    * @remarks
-   * Specifies whether the IdP supports authentication. Valid values:
+   * Specifies whether the corresponding IdP supports authentication. Valid values:
    * 
    * - disabled: Disabled.
    * 
@@ -105,7 +105,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   identityProviderName?: string;
   /**
    * @remarks
-   * The identity provider synchronization type. Valid values:
+   * The synchronization type of the identity provider. Valid values:
    * 
    * - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
    * 
@@ -115,7 +115,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
    * 
    * - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
    * 
-   * - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.
+   * - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
    * 
    * - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
    * 
@@ -129,7 +129,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   identityProviderType?: string;
   /**
    * @remarks
-   * The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
+   * The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:
    * 
    * - disabled: Disabled.
    * 
@@ -157,7 +157,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   lastStatusCheckJobResult?: string;
   /**
    * @remarks
-   * The lock reason.
+   * The reason for locking.
    * 
    * @example
    * financial
@@ -173,7 +173,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   logoUrl?: string;
   /**
    * @remarks
-   * The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.
+   * The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.
    * 
    * @example
    * disabled
@@ -201,7 +201,7 @@ export class ListIdentityProvidersResponseBodyIdentityProviders extends $dara.Mo
   udPullTargetScope?: string;
   /**
    * @remarks
-   * Specifies whether the outbound synchronization capability is enabled. Valid values:
+   * Specifies whether the outbound synchronization feature is enabled. Valid values:
    * 
    * - disabled: Disabled.
    * 

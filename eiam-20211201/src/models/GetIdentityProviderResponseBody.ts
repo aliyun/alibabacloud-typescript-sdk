@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig extends $dara.Model {
   /**
    * @remarks
+   * The AgentId of the DingTalk first-party inbound application.
+   * 
+   * @example
+   * 1289xxxxx
+   */
+  agentId?: string;
+  /**
+   * @remarks
    * The AppKey of the DingTalk first-party application.
    * 
    * @example
@@ -29,7 +37,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppCon
   corpId?: string;
   /**
    * @remarks
-   * The DingTalk scan-to-logon version.
+   * The DingTalk QR code logon version.
    * 
    * @example
    * old_version
@@ -38,7 +46,9 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppCon
   /**
    * @remarks
    * The DingTalk version. Valid values:
+   * 
    * - public_dingtalk: Standard DingTalk.
+   * 
    * - private_dingtalk: Exclusive DingTalk.
    * 
    * @example
@@ -63,6 +73,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppCon
   verificationToken?: string;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       appKey: 'AppKey',
       appSecret: 'AppSecret',
       corpId: 'CorpId',
@@ -75,6 +86,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppCon
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       appKey: 'string',
       appSecret: 'string',
       corpId: 'string',
@@ -145,7 +157,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkProvis
   name?: string;
   /**
    * @remarks
-   * The ID of the DingTalk user.
+   * The user ID of the DingTalk user.
    * 
    * @example
    * 130308333929200479
@@ -287,7 +299,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailEndpointMetada
 export class GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig extends $dara.Model {
   /**
    * @remarks
-   * The App ID of the Lark custom application.
+   * The CorpId of the Lark custom application.
    * 
    * @example
    * cli_a7a99f53a317100c
@@ -373,8 +385,10 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig ext
   administratorUsername?: string;
   /**
    * @remarks
-   * Specifies whether to verify the certificate fingerprint. Valid values:
+   * Specifies whether the certificate fingerprint is verified. Valid values:
+   * 
    * - disabled: Disabled.
+   * 
    * - enabled: Enabled.
    * 
    * @example
@@ -396,7 +410,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig ext
   ldapProtocol?: string;
   /**
    * @remarks
-   * The AD/LDAP server address.
+   * The address of the AD/LDAP server.
    * 
    * @example
    * 127.xx.xx.100
@@ -404,7 +418,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig ext
   ldapServerHost?: string;
   /**
    * @remarks
-   * The AD/LDAP server address.
+   * The address of the AD/LDAP server.
    * 
    * @example
    * 389
@@ -471,7 +485,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuth
   authnMethod?: string;
   /**
    * @remarks
-   * The OIDC client ID.
+   * The ID of the OIDC client.
    * 
    * @example
    * mkv7rgt4d7i4u7zqtzev2mxxxx
@@ -479,7 +493,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuth
   clientId?: string;
   /**
    * @remarks
-   * The OIDC client secret.
+   * The secret of the OIDC client.
    * 
    * @example
    * CSEHDddddddxxxxuxkJEHPveWRXBGqVqRsxxxx
@@ -529,7 +543,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndp
   issuer?: string;
   /**
    * @remarks
-   * The OIDC JWKS URI.
+   * The URI of the OIDC JWKS.
    * 
    * @example
    * https://example.com/oauth/jwks
@@ -545,7 +559,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndp
   tokenEndpoint?: string;
   /**
    * @remarks
-   * The OIDC userinfo endpoint.
+   * The OIDC user information endpoint.
    * 
    * @example
    * https://example.com/oauth/userinfo
@@ -583,12 +597,12 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndp
 export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig extends $dara.Model {
   /**
    * @remarks
-   * The OIDC client authentication configuration.
+   * The authentication configuration for the OIDC client.
    */
   authnParam?: GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuthnParam;
   /**
    * @remarks
-   * The OIDC endpoint configuration.
+   * The endpoint configuration for OIDC.
    */
   endpointConfig?: GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointConfig;
   /**
@@ -611,7 +625,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig ext
    * @remarks
    * The PKCE algorithm. Valid values:
    * 
-   * - S256: SHA-256.
+   * - SHA256: S256.
    * 
    * - plain: Plaintext.
    * 
@@ -621,7 +635,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig ext
   pkceChallengeMethod?: string;
   /**
    * @remarks
-   * Specifies whether to use PKCE in the authorization code mode.
+   * Specifies whether PKCE is used in the Authorization Code grant mode.
    * 
    * @example
    * true
@@ -787,7 +801,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailSamlConfig ext
   maxClockSkew?: number;
   /**
    * @remarks
-   * Specifies whether requests are required to be signed.
+   * Specifies whether requests must be signed.
    * 
    * @example
    * true
@@ -795,7 +809,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailSamlConfig ext
   requireRequestSigned?: boolean;
   /**
    * @remarks
-   * Specifies whether the external IdP is required to sign the assertion.
+   * Specifies whether the external IdP must sign assertions.
    * 
    * @example
    * true
@@ -803,7 +817,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailSamlConfig ext
   wantAssertionsSigned?: boolean;
   /**
    * @remarks
-   * Specifies whether the external IdP is required to sign the response.
+   * Specifies whether the external IdP must sign responses.
    * 
    * @example
    * true
@@ -914,7 +928,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfig e
   incrementalCallbackStatus?: string;
   /**
    * @remarks
-   * The synchronization scope configuration information.
+   * The synchronization scope configuration.
    */
   udSyncScopeConfig?: GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfigUdSyncScopeConfig;
   static names(): { [key: string]: string } {
@@ -1028,7 +1042,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailUdPushConfig e
 export class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the WeCom custom application.
+   * The ID of the WeCom self-built application.
    * 
    * @example
    * 1242350
@@ -1044,7 +1058,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig ex
   authorizeCallbackDomain?: string;
   /**
    * @remarks
-   * The WeCom address book secret.
+   * The secret of the WeCom address book.
    * 
    * @example
    * mPLLiWv-_9witxxxEJCpk1xkF5hOgBzpRt4kBkxxxx
@@ -1052,7 +1066,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig ex
   contactSecret?: string;
   /**
    * @remarks
-   * The CorpId of the WeCom custom application.
+   * The corpId of the WeCom self-built application.
    * 
    * @example
    * 3562012953454577801
@@ -1060,7 +1074,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig ex
   corpId?: string;
   /**
    * @remarks
-   * The CorpSecret of the WeCom custom application.
+   * The corpSecret of the WeCom self-built application.
    * 
    * @example
    * weaseiszjskejskaj12sjeszojxxxx
@@ -1109,7 +1123,9 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   /**
    * @remarks
    * The advanced configuration capabilities. Valid values:
+   * 
    * - disabled: Disabled.
+   * 
    * - enabled: Enabled.
    * 
    * @example
@@ -1119,13 +1135,21 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   /**
    * @remarks
    * The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+   * 
    * - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
+   * 
    * - urn:alibaba:idaas:idp:unknown:ldap: LDAP.
+   * 
    * - urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.
+   * 
    * - urn:alibaba:idaas:idp:tencent:wecom: WeCom.
+   * 
    * - urn:alibaba:idaas:idp:bytedance:lark: Lark.
+   * 
    * - urn:alibaba:idaas:idp:microsoft:ad: Active Directory.
+   * 
    * - urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.
+   * 
    * - urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.
    * 
    * @example
@@ -1135,7 +1159,9 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   /**
    * @remarks
    * The authentication method type, such as OIDC or SAML. Valid values:
+   * 
    * - urn:alibaba:idaas:authntype:oidc: OIDC.
+   * 
    * - urn:alibaba:idaas:authntype:saml2: SAML.
    * 
    * @example
@@ -1145,7 +1171,9 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   /**
    * @remarks
    * Specifies whether the corresponding IdP supports authentication. Valid values:
+   * 
    * - disabled: Disabled.
+   * 
    * - enabled: Enabled.
    * 
    * @example
@@ -1210,13 +1238,21 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   /**
    * @remarks
    * The synchronization type of the identity provider. Valid values:
+   * 
    * - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
+   * 
    * - urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.
+   * 
    * - urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.
+   * 
    * - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
+   * 
    * - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
+   * 
    * - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
+   * 
    * - urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.
+   * 
    * - urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.
    * 
    * @example
@@ -1251,7 +1287,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   ldapConfig?: GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig;
   /**
    * @remarks
-   * The lock reason.
+   * The reason for the lock.
    * 
    * @example
    * financial
@@ -1267,7 +1303,7 @@ export class GetIdentityProviderResponseBodyIdentityProviderDetail extends $dara
   logoUrl?: string;
   /**
    * @remarks
-   * The network endpoint ID.
+   * The ID of the network endpoint.
    * 
    * @example
    * nae_mx4vsadfe6govkqkwckxxxx

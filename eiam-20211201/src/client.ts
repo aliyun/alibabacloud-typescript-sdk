@@ -1857,6 +1857,10 @@ export default class Client extends OpenApi {
       query["ApplicableScope"] = request.applicableScope;
     }
 
+    if (!$dara.isNull(request.approvalExemptStatus)) {
+      query["ApprovalExemptStatus"] = request.approvalExemptStatus;
+    }
+
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
     }
@@ -8922,7 +8926,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a permission template.
+   * Queries permission templates.
    * 
    * @param request - GetCloudPermissionTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8961,7 +8965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a permission template.
+   * Queries permission templates.
    * 
    * @param request - GetCloudPermissionTemplateRequest
    * @returns GetCloudPermissionTemplateResponse
@@ -12309,7 +12313,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+   * Queries the information of one or more permission templates by using paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12368,7 +12372,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+   * Queries the information of one or more permission templates by using paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @returns ListCloudPermissionTemplatesResponse
@@ -13418,7 +13422,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of identity providers.
+   * Queries a list of identity providers.
    * 
    * @param request - ListIdentityProvidersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13429,6 +13433,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.direction)) {
       query["Direction"] = request.direction;
+    }
+
+    if (!$dara.isNull(request.identityProviderType)) {
+      query["IdentityProviderType"] = request.identityProviderType;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -13461,7 +13469,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of identity providers.
+   * Queries a list of identity providers.
    * 
    * @param request - ListIdentityProvidersRequest
    * @returns ListIdentityProvidersResponse
@@ -18515,6 +18523,10 @@ export default class Client extends OpenApi {
       query["CloudAccountName"] = request.cloudAccountName;
     }
 
+    if (!$dara.isNull(request.cloudAccountOwner)) {
+      query["CloudAccountOwner"] = request.cloudAccountOwner;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -18678,6 +18690,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.applicableScope)) {
       query["ApplicableScope"] = request.applicableScope;
+    }
+
+    if (!$dara.isNull(request.approvalExemptStatus)) {
+      query["ApprovalExemptStatus"] = request.approvalExemptStatus;
     }
 
     if (!$dara.isNull(request.clientToken)) {
@@ -19478,7 +19494,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the basic configuration of an identity provider.
+   * Updates the basic configuration information of an identity provider.
    * 
    * @param request - UpdateIdentityProviderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19553,7 +19569,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the basic configuration of an identity provider.
+   * Updates the basic configuration information of an identity provider.
    * 
    * @param request - UpdateIdentityProviderRequest
    * @returns UpdateIdentityProviderResponse

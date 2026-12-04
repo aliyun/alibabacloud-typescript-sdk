@@ -21,7 +21,7 @@ export class UpdateCloudPermissionTemplateRequestApplicableScope extends $dara.M
   organizationalUnitIds?: string[];
   /**
    * @remarks
-   * The application scope type. Valid values: global and custom.
+   * The type of the application scope. Valid values: global and custom.
    * 
    * @example
    * global
@@ -117,7 +117,15 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   applicableScope?: UpdateCloudPermissionTemplateRequestApplicableScope;
   /**
    * @remarks
-   * The idempotency token.
+   * The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+   * 
+   * @example
+   * disabled
+   */
+  approvalExemptStatus?: string;
+  /**
+   * @remarks
+   * The client token that is used to ensure idempotence.
    * 
    * @example
    * client-token-example
@@ -178,6 +186,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
     return {
       allowRequest: 'AllowRequest',
       applicableScope: 'ApplicableScope',
+      approvalExemptStatus: 'ApprovalExemptStatus',
       clientToken: 'ClientToken',
       cloudAccountId: 'CloudAccountId',
       cloudAccountResources: 'CloudAccountResources',
@@ -192,6 +201,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
     return {
       allowRequest: 'boolean',
       applicableScope: UpdateCloudPermissionTemplateRequestApplicableScope,
+      approvalExemptStatus: 'string',
       clientToken: 'string',
       cloudAccountId: 'string',
       cloudAccountResources: { 'type': 'array', 'itemType': UpdateCloudPermissionTemplateRequestCloudAccountResources },

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCloudPermissionTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The permission template ID.
+   * The ID of the permission template.
    * 
    * @example
    * cpt_01l8dagf2iablhigj75l1n99xxxxx

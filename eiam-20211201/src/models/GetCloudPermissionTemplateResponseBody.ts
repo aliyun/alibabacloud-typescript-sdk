@@ -5,19 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope extends $dara.Model {
   /**
    * @remarks
-   * The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
+   * The list of specified group IDs. This field has a value only when ScopeType is set to custom.
    */
   groupIds?: string[];
   /**
    * @remarks
-   * The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
+   * The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.
    */
   organizationalUnitIds?: string[];
   /**
    * @remarks
-   * The scope type. Valid values:
-   * - global
-   * - custom
+   * The type of the applicable scope. Valid values: global and custom.
    * 
    * @example
    * global
@@ -25,7 +23,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplic
   scopeType?: string;
   /**
    * @remarks
-   * The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
+   * The list of specified user IDs. This field has a value only when ScopeType is set to custom.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -83,9 +81,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
   creatorName?: string;
   /**
    * @remarks
-   * The creator type. Valid values:
-   * - idaas_admin: Created by an administrator.
-   * - idaas_user: Created by a user.
+   * The type of the creator. Valid values: idaas_admin and idaas_user.
    * 
    * @example
    * idaas_user
@@ -135,9 +131,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
   errorMessage?: string;
   /**
    * @remarks
-   * The initialization result. Valid values:
-   * - success
-   * - failed
+   * The initialization result. Valid values: success and failed.
    * 
    * @example
    * success
@@ -171,7 +165,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
 export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the permission template.
+   * Specifies whether users are allowed to apply.
    * 
    * @example
    * true
@@ -184,7 +178,15 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   applicableScope?: GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope;
   /**
    * @remarks
-   * The cloud account ID.
+   * The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.
+   * 
+   * @example
+   * disabled
+   */
+  approvalExemptStatus?: string;
+  /**
+   * @remarks
+   * The ID of the cloud account.
    * 
    * @example
    * ca_01kq1us6frlbo3rr8m216vj3bkak2
@@ -205,7 +207,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   cloudPermissionTemplateId?: string;
   /**
    * @remarks
-   * The initialization result. This parameter is returned only when the status is init_failed.
+   * The initialization result. This field is returned only when the status is init_failed.
    */
   cloudPermissionTemplateInitResult?: GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult;
   /**
@@ -218,7 +220,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   cloudPermissionTemplateName?: string;
   /**
    * @remarks
-   * The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+   * The ID of the application to which the exclusive template belongs. This field is empty for shared templates.
    * 
    * @example
    * user_01kexamplexxxx
@@ -226,10 +228,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   cloudPermissionTemplateOwnerId?: string;
   /**
    * @remarks
-   * The owner type of the exclusive template. Valid values:
-   * - application: M2M application.
-   * - user: Human user.
-   * This parameter is empty for shared templates.
+   * The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.
    * 
    * @example
    * user
@@ -237,9 +236,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   cloudPermissionTemplateOwnerType?: string;
   /**
    * @remarks
-   * The sharing mode of the permission template. Valid values:
-   * - shared: Shared.
-   * - exclusive: Exclusive.
+   * The sharing mode of the permission template. Valid values: shared and exclusive.
    * 
    * @example
    * shared
@@ -247,9 +244,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   cloudPermissionTemplateSharingMode?: string;
   /**
    * @remarks
-   * The usage type of the permission template. Valid values:
-   * - user: Privilege escalation for human users.
-   * - application: Privilege escalation for M2M applications.
+   * The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).
    * 
    * @example
    * user
@@ -297,7 +292,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   permissionEntityId?: string;
   /**
    * @remarks
-   * The permission entity type. Fixed value: cloud_account_role.
+   * The type of the permission entity. Fixed value: cloud_account_role.
    * 
    * @example
    * cloud_account_role
@@ -305,11 +300,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   permissionEntityType?: string;
   /**
    * @remarks
-   * The status of the permission template. Valid values:
-   * - initializing
-   * - init_failed
-   * - enabled
-   * - disabled
+   * The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
    * 
    * @example
    * enabled
@@ -327,6 +318,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
     return {
       allowRequest: 'AllowRequest',
       applicableScope: 'ApplicableScope',
+      approvalExemptStatus: 'ApprovalExemptStatus',
       cloudAccountId: 'CloudAccountId',
       cloudPermissionTemplateCreator: 'CloudPermissionTemplateCreator',
       cloudPermissionTemplateId: 'CloudPermissionTemplateId',
@@ -351,6 +343,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
     return {
       allowRequest: 'boolean',
       applicableScope: GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope,
+      approvalExemptStatus: 'string',
       cloudAccountId: 'string',
       cloudPermissionTemplateCreator: GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateCreator,
       cloudPermissionTemplateId: 'string',
