@@ -14,10 +14,10 @@ export class DeleteDataSourceRequest extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The language of the response message. Valid values:
+   * The language of the returned message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
-   * Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty.".
+   * Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty."
    * 
    * @example
    * zh
@@ -25,9 +25,9 @@ export class DeleteDataSourceRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside China.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * - cn-shanghai: The actual data storage region.
    * 
    * @example

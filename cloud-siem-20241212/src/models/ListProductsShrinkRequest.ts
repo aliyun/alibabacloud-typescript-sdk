@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListProductsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual calls. If this parameter is not specified, the service returns a 400 error: "The specified Lang can not be empty." Explicitly pass a language code.
+   * Note: This parameter is required when you call this operation. If this parameter is not specified, the service returns a 400 error "The specified Lang can not be empty.". Specify a language code explicitly.
    * 
    * @example
    * zh
@@ -17,7 +17,7 @@ export class ListProductsShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of entries to return in the current request.
    * 
    * @example
    * 50
@@ -28,7 +28,7 @@ export class ListProductsShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+   * The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -59,9 +59,9 @@ export class ListProductsShrinkRequest extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The region where the threat analysis data management center is located. Specify the management center based on the region of your assets. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland or Hong Kong (China).
-   * - ap-southeast-1: The assets are located outside China.
+   * The region where the data management center of Threat Analysis is located. You must select the management center region based on the region where your assets reside. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland and the Hong Kong region.
+   * - ap-southeast-1: Assets are located in regions outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -69,7 +69,7 @@ export class ListProductsShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member to which the administrator switches the view.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 173326*******

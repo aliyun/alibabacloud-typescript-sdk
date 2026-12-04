@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic discovery of new users is enabled. Valid values:
+   * Specifies whether to automatically discover new users. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -15,7 +15,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   autoScanNew?: string;
   /**
    * @remarks
-   * The creation time. This value is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -23,7 +23,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   createTime?: number;
   /**
    * @remarks
-   * The data source origin. Valid values:
+   * The data source. Valid values:
    * - center
    * - custom
    * 
@@ -33,7 +33,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   dataSourceFrom?: string;
   /**
    * @remarks
-   * Indicates whether automatic discovery of new data sources is enabled.
+   * Specifies whether to automatically discover new datasources.
    * 
    * @example
    * true
@@ -41,7 +41,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   dataSourceRecognizeEnabled?: boolean;
   /**
    * @remarks
-   * The data source recognizer.
+   * The datasource recognizer.
    * 
    * @example
    * alibaba_cloud_actiontrail_event_ingestion
@@ -49,7 +49,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   dataSourceRecognizer?: string;
   /**
    * @remarks
-   * The data source template ID.
+   * The datasource template ID.
    * 
    * @example
    * alibaba_cloud_actiontrail_event_ingestion
@@ -57,7 +57,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   dataSourceTemplateId?: string;
   /**
    * @remarks
-   * The data source template name.
+   * The datasource template name.
    * 
    * @example
    * alibaba_cloud_actiontrail_event_ingestion
@@ -91,7 +91,7 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
   logUserIds?: string[];
   /**
    * @remarks
-   * The update time. This value is a UNIX timestamp in milliseconds.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -149,12 +149,12 @@ export class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends $dar
 export class ListDataSourceTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of data source templates.
+   * The list of datasource templates.
    */
   dataSourceTemplates?: ListDataSourceTemplatesResponseBodyDataSourceTemplates[];
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 1

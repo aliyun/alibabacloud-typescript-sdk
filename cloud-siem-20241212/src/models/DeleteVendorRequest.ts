@@ -15,9 +15,9 @@ export class DeleteVendorRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou

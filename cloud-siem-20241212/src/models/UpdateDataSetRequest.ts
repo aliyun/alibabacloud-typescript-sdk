@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataSetRequestIpWhitelistRecognizers extends $dara.Model {
   /**
    * @remarks
-   * The automatic detection status. Valid values:
-   * 
-   * - enabled: Enabled.
-   * 
-   * - disabled: Disabled.
+   * The automatic recognition status. Valid values:
+   * - enabled: enabled
+   * - disabled: disabled
    * 
    * @example
    * enabled
@@ -17,25 +15,16 @@ export class UpdateDataSetRequestIpWhitelistRecognizers extends $dara.Model {
   autoRecognizeStatus?: string;
   /**
    * @remarks
-   * The IP address type that the recognizer can detect. Valid values:
-   * 
-   * - sas_vulnerability_scanner_ip: The IP addresses of the Security Center web vulnerability scanner.
-   * 
-   * - waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).
-   * 
-   * - ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.
-   * 
-   * - esa_back_source_ip: The back-to-origin IP addresses of Edge Security Acceleration (ESA) nodes.
-   * 
-   * - ecs_public_ip: The public IP addresses of Elastic Compute Service (ECS) instances.
-   * 
-   * - slb_public_ip: The public IP addresses of Server Load Balancer (SLB).
-   * 
-   * - vpc_eip: The elastic IP addresses (EIPs).
-   * 
-   * - cdn_back_source_ip: The back-to-origin IP addresses of Alibaba Cloud CDN.
-   * 
-   * - ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).
+   * The type of IP address recognized by the recognizer. Valid values:
+   * - sas_vulnerability_scanner_ip: the IP address of the Security Center web vulnerability scanner
+   * - waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF)
+   * - ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS
+   * - esa_back_source_ip: the back-to-origin node IP addresses of Edge Security Acceleration (ESA)
+   * - ecs_public_ip: the public IP addresses of Elastic Computing Service (ECS) servers
+   * - slb_public_ip: the public IP addresses of load balancing SLB instances
+   * - vpc_eip: the elastic IP address (EIP)
+   * - cdn_back_source_ip: the back-to-origin IP addresses of Content Delivery Network (CDN)
+   * - ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA)
    * 
    * @example
    * cdn_back_source_ip
@@ -43,11 +32,9 @@ export class UpdateDataSetRequestIpWhitelistRecognizers extends $dara.Model {
   ipWhitelistRecognizerType?: string;
   /**
    * @remarks
-   * The detection scope. Valid values:
-   * 
-   * - current_account: The current account only.
-   * 
-   * - rd_accounts: Multiple accounts are enabled.
+   * The recognition scope. Valid values:
+   * - current_account: the current account only
+   * - rd_accounts: accounts in the resource directory
    * 
    * @example
    * current_account
@@ -81,7 +68,7 @@ export class UpdateDataSetRequestIpWhitelistRecognizers extends $dara.Model {
 export class UpdateDataSetRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the dataset.
+   * The dataset description.
    * 
    * @example
    * lmftest desc
@@ -97,7 +84,7 @@ export class UpdateDataSetRequest extends $dara.Model {
   dataSetFileName?: string;
   /**
    * @remarks
-   * The ID of the dataset.
+   * The dataset ID.
    * 
    * This parameter is required.
    * 
@@ -107,7 +94,7 @@ export class UpdateDataSetRequest extends $dara.Model {
   dataSetId?: string;
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * @example
    * lmftest
@@ -115,11 +102,9 @@ export class UpdateDataSetRequest extends $dara.Model {
   dataSetName?: string;
   /**
    * @remarks
-   * The status of the dataset. Valid values:
-   * 
-   * - 0: Delete.
-   * 
-   * - 1: Enable.
+   * The dataset status. Valid values:
+   * - 0: deleted
+   * - 1: enabled
    * 
    * @example
    * 1
@@ -127,16 +112,14 @@ export class UpdateDataSetRequest extends $dara.Model {
   dataSetStatus?: number;
   /**
    * @remarks
-   * The IP address types that the recognizer can detect.
+   * The types of IP addresses recognized by the recognizer.
    */
   ipWhitelistRecognizers?: UpdateDataSetRequestIpWhitelistRecognizers[];
   /**
    * @remarks
    * The language of the response message. Valid values:
-   * 
-   * - **zh** (default): Chinese.
-   * 
-   * - **en**: English.
+   * - **zh** (default): Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -144,11 +127,9 @@ export class UpdateDataSetRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The region where the Data Management center for threat analysis is located. Select a region based on the location of your assets. Valid values:
-   * 
-   * - cn-hangzhou: Assets are in the Chinese mainland.
-   * 
-   * - ap-southeast-1: Assets are in a region outside China.
+   * The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -156,7 +137,7 @@ export class UpdateDataSetRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of a member. An administrator can use this parameter to switch to the member\"s view.
+   * The ID of the member whose perspective the administrator assumes.
    * 
    * @example
    * 113091674488****

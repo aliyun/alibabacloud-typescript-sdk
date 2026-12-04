@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -13,7 +13,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
   createTime?: number;
   /**
    * @remarks
-   * The normalization rule expression.
+   * The expression of the normalization rule.
    * 
    * @example
    * * | pack-fields -include=\"[\s\S]+\" as extend_content
@@ -21,7 +21,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
   normalizationRuleExpression?: string;
   /**
    * @remarks
-   * The normalization rule ID.
+   * The ID of the normalization rule.
    * 
    * @example
    * nr-z0b2ssjteut85uoh9nzp
@@ -37,7 +37,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
   normalizationRuleVersion?: number;
   /**
    * @remarks
-   * The update time.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -75,7 +75,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
 export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return.
+   * The maximum number of entries returned for this request.
    * 
    * @example
    * 50
@@ -83,7 +83,7 @@ export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+   * The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -96,7 +96,7 @@ export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   normalizationRuleVersions?: ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****
@@ -104,7 +104,7 @@ export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of records. The current operation response does not return this field.
    * 
    * @example
    * 57

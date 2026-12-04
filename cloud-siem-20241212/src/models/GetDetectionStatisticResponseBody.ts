@@ -37,6 +37,14 @@ export class GetDetectionStatisticResponseBodyDetectionStatistic extends $dara.M
   detectionRuleTestCount?: number;
   /**
    * @remarks
+   * The number of entity aggregation rules.
+   * 
+   * @example
+   * 2
+   */
+  entityAggregationRuleCount?: number;
+  /**
+   * @remarks
    * The number of graph computing rules.
    * 
    * @example
@@ -53,6 +61,14 @@ export class GetDetectionStatisticResponseBodyDetectionStatistic extends $dara.M
   passthroughRuleCount?: number;
   /**
    * @remarks
+   * The number of scheduled aggregation rules.
+   * 
+   * @example
+   * 2
+   */
+  scheduleRuleCount?: number;
+  /**
+   * @remarks
    * The number of same-type aggregation rules.
    * 
    * @example
@@ -65,8 +81,10 @@ export class GetDetectionStatisticResponseBodyDetectionStatistic extends $dara.M
       detectionRuleOnlineCount: 'DetectionRuleOnlineCount',
       detectionRuleTemplateCount: 'DetectionRuleTemplateCount',
       detectionRuleTestCount: 'DetectionRuleTestCount',
+      entityAggregationRuleCount: 'EntityAggregationRuleCount',
       graphComputeRuleCount: 'GraphComputeRuleCount',
       passthroughRuleCount: 'PassthroughRuleCount',
+      scheduleRuleCount: 'ScheduleRuleCount',
       windowRuleCount: 'WindowRuleCount',
     };
   }
@@ -77,8 +95,10 @@ export class GetDetectionStatisticResponseBodyDetectionStatistic extends $dara.M
       detectionRuleOnlineCount: 'number',
       detectionRuleTemplateCount: 'number',
       detectionRuleTestCount: 'number',
+      entityAggregationRuleCount: 'number',
       graphComputeRuleCount: 'number',
       passthroughRuleCount: 'number',
+      scheduleRuleCount: 'number',
       windowRuleCount: 'number',
     };
   }
@@ -95,7 +115,7 @@ export class GetDetectionStatisticResponseBodyDetectionStatistic extends $dara.M
 export class GetDetectionStatisticResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detection rule counts.
+   * The counts of detection rules.
    */
   detectionStatistic?: GetDetectionStatisticResponseBodyDetectionStatistic;
   /**

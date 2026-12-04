@@ -13,7 +13,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   abnormalDataIngestionCount?: number;
   /**
    * @remarks
-   * The activation time.
+   * The activation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -21,7 +21,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   activeTime?: number;
   /**
    * @remarks
-   * Indicates whether data collection can be added.
+   * Indicates whether data ingestion can be added.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   allowAddDataIngestion?: boolean;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -37,9 +37,9 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The accessed state of data ingestion. Valid values:
-   * - enabled: Enabled.
-   * - disabled: Disabled.
+   * The data ingestion status. Valid values:
+   * - enabled: enabled.
+   * - disabled: disabled.
    * 
    * @example
    * enabled
@@ -71,7 +71,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not need to be specified.
+   * This parameter is deprecated. You can ignore this parameter.
    * 
    * @example
    * sas
@@ -97,7 +97,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   totalDataIngestionCount?: number;
   /**
    * @remarks
-   * The update time.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -169,7 +169,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
 export class ListProductsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of entries to return in the current request.
    * 
    * @example
    * 50
@@ -177,7 +177,7 @@ export class ListProductsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+   * The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -190,7 +190,7 @@ export class ListProductsResponseBody extends $dara.Model {
   products?: ListProductsResponseBodyProducts[];
   /**
    * @remarks
-   * The request ID.
+   * The request message ID.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataSourceTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically discover new users.
-   * 
+   * Specifies whether to automatically discover new users. Valid values:
    * - enabled: Enabled.
-   * 
    * - disabled: Disabled.
    * 
    * @example
@@ -42,9 +40,7 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the response message. Valid values:
-   * 
    * - **zh** (default): Chinese.
-   * 
    * - **en**: English.
    * 
    * @example
@@ -53,7 +49,7 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The matching rule for the names of Simple Log Service projects.
+   * The matching rule for Simple Log Service project names.
    * 
    * @example
    * aliyun-cloudsiem-data-173326*******
@@ -61,7 +57,7 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   logProjectPattern?: string;
   /**
    * @remarks
-   * The list of IDs of log storage regions.
+   * The list of log storage region IDs.
    * 
    * @example
    * cn-hangzhou
@@ -69,7 +65,7 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   logRegionIds?: string;
   /**
    * @remarks
-   * The matching rule for the names of Simple Log Service Logstores.
+   * The matching rule for Simple Log Service Logstore names.
    * 
    * @example
    * audit-activity
@@ -77,16 +73,14 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   logStorePattern?: string;
   /**
    * @remarks
-   * The list of user IDs for batch data access.
+   * The list of user IDs for batch data ingestion.
    */
   logUserIds?: string[];
   /**
    * @remarks
-   * The region where the Management Hub of threat analysis is located. Select a region based on the region where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: Assets are in the Chinese mainland.
-   * 
-   * - ap-southeast-1: Assets are outside the Chinese mainland.
+   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located in regions outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -94,7 +88,7 @@ export class UpdateDataSourceTemplateRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member. This parameter lets an administrator switch to the perspective of the member.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 173326*******

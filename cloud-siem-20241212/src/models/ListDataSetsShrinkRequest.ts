@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataSetsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The dataset ID.
+   * The data set ID.
    * 
    * @example
    * dataset-qt0n8246gs9nackg****
@@ -13,12 +13,12 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   dataSetId?: string;
   /**
    * @remarks
-   * The list of dataset IDs.
+   * The list of data set IDs.
    */
   dataSetIdsShrink?: string;
   /**
    * @remarks
-   * The dataset name.
+   * The data set name.
    * 
    * @example
    * lmftest
@@ -26,9 +26,9 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   dataSetName?: string;
   /**
    * @remarks
-   * The dataset status. Valid values:
-   * - 0: deleted.
-   * - 1: enabled.
+   * The status of the data set. Valid values:
+   * - 0: Deleted.
+   * - 1: Enabled.
    * 
    * @example
    * 0
@@ -36,9 +36,9 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   dataSetStatus?: number;
   /**
    * @remarks
-   * The dataset type. Valid values:
-   * - custom: custom dataset.
-   * - preset: predefined dataset.
+   * The type of the data set. Valid values:
+   * - custom: Custom.
+   * - preset: Preset.
    * 
    * @example
    * custom
@@ -46,10 +46,10 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   dataSetType?: string;
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
-   * This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.
+   * This parameter is actually required. If this parameter is not specified, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.
    * 
    * @example
    * zh
@@ -57,7 +57,7 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.
+   * The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.
    * 
    * @example
    * 50
@@ -65,7 +65,7 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query.
+   * The token to start the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -73,9 +73,9 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The sort order. Valid values:
-   * - **asc** (default): ascending order.
-   * - **desc**: descending order.
+   * The sort direction. Valid values:
+   * - **asc** (default): Ascending order.
+   * - **desc**: Descending order.
    * 
    * @example
    * asc
@@ -83,9 +83,9 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   orderDirection?: string;
   /**
    * @remarks
-   * The field used for sorting. Valid values:
-   * - GmtCreate: creation time.
-   * - GmtModified: update time.
+   * The sort field. Valid values:
+   * - GmtCreate: Creation time.
+   * - GmtModified: Update time.
    * 
    * @example
    * GmtCreate
@@ -109,9 +109,9 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:
-   * - cn-hangzhou: The assets reside in the Chinese mainland.
-   * - ap-southeast-1: The assets reside outside China.
+   * The location of the data management center for Threat Analysis. Select the location based on the region of the assets. Valid values:
+   * - cn-hangzhou: The assets are in the Chinese mainland.
+   * - ap-southeast-1: The assets are outside China.
    * 
    * @example
    * cn-hangzhou
@@ -119,7 +119,7 @@ export class ListDataSetsShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the member to which the administrator switches the view.
+   * The user ID of the member whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****

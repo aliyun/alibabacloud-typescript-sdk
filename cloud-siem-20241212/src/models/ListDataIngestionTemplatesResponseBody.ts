@@ -31,7 +31,7 @@ export class ListDataIngestionTemplatesResponseBodyDataIngestionTemplates extend
   dataIngestionMode?: string;
   /**
    * @remarks
-   * The data accessed state. Valid values:
+   * The accessed state of data ingestion. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -143,12 +143,12 @@ export class ListDataIngestionTemplatesResponseBodyDataIngestionTemplates extend
 export class ListDataIngestionTemplatesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of data ingestion templates.
+   * The data ingestion templates.
    */
   dataIngestionTemplates?: ListDataIngestionTemplatesResponseBodyDataIngestionTemplates[];
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -164,7 +164,7 @@ export class ListDataIngestionTemplatesResponseBody extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

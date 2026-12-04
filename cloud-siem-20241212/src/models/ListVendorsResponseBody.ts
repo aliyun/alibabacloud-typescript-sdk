@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVendorsResponseBodyVendors extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -13,7 +13,7 @@ export class ListVendorsResponseBodyVendors extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -88,7 +88,7 @@ export class ListVendorsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+   * The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is available. If a subsequent query is available, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -96,7 +96,7 @@ export class ListVendorsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

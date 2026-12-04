@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
   /**
    * @remarks
-   * The data source. Valid values:
+   * The source of the data. Valid values:
    * - center
    * - custom
    * 
@@ -15,7 +15,7 @@ export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
   dataSourceStoreFrom?: string;
   /**
    * @remarks
-   * The log storage ID.
+   * The ID of the log storage.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
   dataSourceStoreId?: string;
   /**
    * @remarks
-   * The Simple Log Service project name.
+   * The name of the Simple Log Service project.
    * 
    * @example
    * aliyun-cloudsiem-data-173326*******-cn-hangzhou
@@ -31,7 +31,7 @@ export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
   logProjectName?: string;
   /**
    * @remarks
-   * The ID of the log storage region.
+   * The log storage region ID.
    * 
    * @example
    * cn-hangzhou
@@ -39,7 +39,7 @@ export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
   logRegionId?: string;
   /**
    * @remarks
-   * The Simple Log Service Logstore name.
+   * The name of the Simple Log Service Logstore.
    * 
    * @example
    * cn-rds-sqlaudit
@@ -77,7 +77,7 @@ export class UpdateDataSourceRequestDataSourceStores extends $dara.Model {
 export class UpdateDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The data source. Valid values:
+   * The source of the data. Valid values:
    * - center
    * - custom
    * 
@@ -87,7 +87,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   dataSourceFrom?: string;
   /**
    * @remarks
-   * The data source ID. This parameter is required and specifies the ID of the data source to update. If it is not provided, the API returns a 400 error.
+   * The ID of the data source. Note: This parameter is actually required and is used to specify the ID of the data source to be updated. If you do not specify this parameter, the API returns a 400 error.
    * 
    * @example
    * ds-014frtpy28m5ct2eoyo1
@@ -95,7 +95,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * ActiontrailLog
@@ -116,9 +116,9 @@ export class UpdateDataSourceRequest extends $dara.Model {
   dataSourceStores?: UpdateDataSourceRequestDataSourceStores[];
   /**
    * @remarks
-   * The language of the response messages. Valid values:
+   * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
-   * - **en**: English. This parameter is required. If it is not provided, the service returns a 400 error.
+   * - **en**: English. This parameter is actually required. If you do not specify this parameter, the service returns a 400 error.
    * 
    * @example
    * zh
@@ -126,7 +126,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The Simple Log Service project name.
+   * The name of the Simple Log Service project.
    * 
    * @example
    * aliyun-cloudsiem-data-173326*******-cn-hangzhou
@@ -134,7 +134,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   logProjectName?: string;
   /**
    * @remarks
-   * The ID of the log storage region.
+   * The log storage region ID.
    * 
    * @example
    * cn-hangzhou
@@ -142,7 +142,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   logRegionId?: string;
   /**
    * @remarks
-   * The Simple Log Service Logstore name.
+   * The name of the Simple Log Service Logstore.
    * 
    * @example
    * cn-rds-sqlaudit
@@ -150,7 +150,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   logStoreName?: string;
   /**
    * @remarks
-   * The user ID for data ingestion.
+   * The ID of the user for data ingestion.
    * 
    * @example
    * 173326*******
@@ -159,8 +159,8 @@ export class UpdateDataSourceRequest extends $dara.Model {
   /**
    * @remarks
    * The field used to sort the rule list. Valid values:
-   * - GmtModified: Sort by modification time.
-   * - Id: Sort by rule ID (default).
+   * - GmtModified: Sorts by modification time.
+   * - Id: Sorts by rule ID (default).
    * 
    * @example
    * Id
@@ -168,9 +168,9 @@ export class UpdateDataSourceRequest extends $dara.Model {
   orderField?: string;
   /**
    * @remarks
-   * The region where the data management center of the threat analysis service is located. Select the management center region based on the region where your assets reside. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside China.
+   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -178,7 +178,7 @@ export class UpdateDataSourceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member account that the administrator switches to.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 173326*******

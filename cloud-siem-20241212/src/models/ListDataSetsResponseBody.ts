@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataSetsResponseBodyDataSetsDataSetReferences extends $dara.Model {
   /**
    * @remarks
-   * The dataset ID.
+   * The data set ID.
    * 
    * @example
    * dataset-nhcrmjpx1zsorlaq****
@@ -13,7 +13,7 @@ export class ListDataSetsResponseBodyDataSetsDataSetReferences extends $dara.Mod
   dataSetId?: string;
   /**
    * @remarks
-   * The ID of the rule or playbook associated with the dataset.
+   * The ID of the rule or playbook associated with the data set.
    * 
    * @example
    * 456232
@@ -21,7 +21,7 @@ export class ListDataSetsResponseBodyDataSetsDataSetReferences extends $dara.Mod
   dataSetReferenceId?: string;
   /**
    * @remarks
-   * The name of the rule or playbook associated with the dataset.
+   * The name of the rule or playbook associated with the data set.
    * 
    * @example
    * playbook_name
@@ -29,9 +29,9 @@ export class ListDataSetsResponseBodyDataSetsDataSetReferences extends $dara.Mod
   dataSetReferenceName?: string;
   /**
    * @remarks
-   * The type of service associated with the dataset. Valid values:
-   * - custom_rule: custom rule.
-   * - playbook: playbook.
+   * The type of the service associated with the data set. Valid values:
+   * - custom_rule: Custom rule.
+   * - playbook: Playbook.
    * 
    * @example
    * playbook
@@ -68,8 +68,8 @@ export class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers extends $dar
   /**
    * @remarks
    * The automatic recognition status. Valid values:
-   * - enabled: enabled.
-   * - disabled: disabled.
+   * - enabled: Enabled.
+   * - disabled: Disabled.
    * 
    * @example
    * enabled
@@ -77,16 +77,16 @@ export class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers extends $dar
   autoRecognizeStatus?: string;
   /**
    * @remarks
-   * The IP type identified by the recognizer. Valid values:
-   * - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
-   * - waf_back_source_ip: back-to-origin IP addresses of Web Application Firewall (WAF).
-   * - ddos_back_source_ip: back-to-origin IP addresses of Anti-DDoS.
-   * - esa_back_source_ip: back-to-origin node IP addresses of Edge Security Acceleration (ESA).
-   * - ecs_public_ip: public IP addresses of Elastic Compute Service (ECS) instances.
-   * - slb_public_ip: public IP addresses of Server Load Balancer (SLB) instances.
-   * - vpc_eip: elastic IP addresses (EIPs).
-   * - cdn_back_source_ip: back-to-origin IP addresses of Content Delivery Network (CDN).
-   * - ga_back_source_ip: back-to-origin IP addresses of Global Accelerator (GA).
+   * The type of IP address recognized by the recognizer. Valid values:
+   * - sas_vulnerability_scanner_ip: The IP addresses of the web vulnerability scanner in Security Center.
+   * - waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).
+   * - ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.
+   * - esa_back_source_ip: The back-to-origin node IP addresses of Edge secure acceleration (ESA).
+   * - ecs_public_ip: The public IP addresses of Elastic Computing Service (ECS) servers.
+   * - slb_public_ip: The public IP addresses of load balancing SLB instances.
+   * - vpc_eip: The elastic IP addresses (EIPs).
+   * - cdn_back_source_ip: The back-to-origin IP addresses of Content Delivery Network (CDN).
+   * - ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).
    * 
    * @example
    * waf_back_source_ip
@@ -95,8 +95,8 @@ export class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers extends $dar
   /**
    * @remarks
    * The recognition scope. Valid values:
-   * - current_account: current account only.
-   * - rd_accounts: multi-account enabled.
+   * - current_account: Current account only.
+   * - rd_accounts: Multi-account enabled.
    * 
    * @example
    * current_account
@@ -104,7 +104,7 @@ export class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers extends $dar
   recognizeScope?: string;
   /**
    * @remarks
-   * The update time. This value is a UNIX timestamp in milliseconds.
+   * The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1713787368000
@@ -140,7 +140,7 @@ export class ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers extends $dar
 export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   /**
    * @remarks
-   * The creation time. This value is a UNIX timestamp in milliseconds.
+   * The time when the data set was created. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1713787368000
@@ -148,7 +148,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The dataset description.
+   * The description of the data set.
    * 
    * @example
    * lmftest desc
@@ -156,7 +156,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetDescription?: string;
   /**
    * @remarks
-   * The unique key name of the dataset.
+   * The unique key name of the data set.
    * 
    * @example
    * ip
@@ -164,7 +164,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetFieldKeyName?: string;
   /**
    * @remarks
-   * The field names of the dataset.
+   * The field names of the data set.
    * 
    * @example
    * ["ip","region"]
@@ -172,7 +172,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetFieldNames?: string;
   /**
    * @remarks
-   * The name of the uploaded dataset file.
+   * The name of the uploaded data set file.
    * 
    * @example
    * cloudsiem-dataset/1358117679873357_174338773****.csv
@@ -180,7 +180,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetFileName?: string;
   /**
    * @remarks
-   * The dataset ID.
+   * The data set ID.
    * 
    * @example
    * dataset-t8ha6p7k61rmniqw****
@@ -188,7 +188,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetId?: string;
   /**
    * @remarks
-   * The dataset name.
+   * The data set name.
    * 
    * @example
    * lmftest
@@ -196,14 +196,14 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetName?: string;
   /**
    * @remarks
-   * The dataset reference data.
+   * The references of the data set.
    */
   dataSetReferences?: ListDataSetsResponseBodyDataSetsDataSetReferences[];
   /**
    * @remarks
-   * The dataset status. Valid values:
-   * - 0: deleted.
-   * - 1: enabled.
+   * The status of the data set. Valid values:
+   * - 0: Deleted.
+   * - 1: Enabled.
    * 
    * @example
    * 1
@@ -211,9 +211,9 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   dataSetStatus?: number;
   /**
    * @remarks
-   * The dataset type. Valid values:
-   * - custom: custom dataset.
-   * - preset: predefined dataset.
+   * The type of the data set. Valid values:
+   * - custom: Custom.
+   * - preset: Preset.
    * 
    * @example
    * preset
@@ -226,7 +226,7 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
   ipWhitelistRecognizers?: ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers[];
   /**
    * @remarks
-   * The update time. This value is a UNIX timestamp in milliseconds.
+   * The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
    * 
    * @example
    * 1713787368000
@@ -284,12 +284,12 @@ export class ListDataSetsResponseBodyDataSets extends $dara.Model {
 export class ListDataSetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of datasets.
+   * The list of data sets.
    */
   dataSets?: ListDataSetsResponseBodyDataSets[];
   /**
    * @remarks
-   * The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.
+   * The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.
    * 
    * @example
    * 50
@@ -297,7 +297,7 @@ export class ListDataSetsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query.
+   * The token to start the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -329,7 +329,7 @@ export class ListDataSetsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 57

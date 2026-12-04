@@ -16,8 +16,8 @@ export class DeleteDataSetRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the response message. Valid values:
-   * - **zh** (default): Chinese
-   * - **en**: English
+   * - **zh** (default): Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh

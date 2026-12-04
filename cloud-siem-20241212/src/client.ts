@@ -1395,7 +1395,7 @@ export default class Client extends OpenApi {
    * Creates a product.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - CreateProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1445,7 +1445,7 @@ export default class Client extends OpenApi {
    * Creates a product.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - CreateProductRequest
    * @returns CreateProductResponse
@@ -1555,8 +1555,7 @@ export default class Client extends OpenApi {
    * Creates a vendor.
    * 
    * @remarks
-   * Creates a vendor.
-   * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
+   * Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error "The order doesn\\"t exist or is expired.". Purchase or renew the service before you call this operation.
    * 
    * @param request - CreateVendorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1602,8 +1601,7 @@ export default class Client extends OpenApi {
    * Creates a vendor.
    * 
    * @remarks
-   * Creates a vendor.
-   * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \\"The order doesn\\"t exist or is expired.\\". Purchase or renew the service before calling this operation.
+   * Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error "The order doesn\\"t exist or is expired.". Purchase or renew the service before you call this operation.
    * 
    * @param request - CreateVendorRequest
    * @returns CreateVendorResponse
@@ -1617,7 +1615,7 @@ export default class Client extends OpenApi {
    * Deletes an ingestion policy.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - DeleteDataIngestionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1663,7 +1661,7 @@ export default class Client extends OpenApi {
    * Deletes an ingestion policy.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - DeleteDataIngestionRequest
    * @returns DeleteDataIngestionResponse
@@ -1790,7 +1788,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Deletes a specified data source.
-   * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
+   * Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.
    * 
    * @param request - DeleteDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1837,7 +1835,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Deletes a specified data source.
-   * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.
+   * Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.
    * 
    * @param request - DeleteDataSourceRequest
    * @returns DeleteDataSourceResponse
@@ -1985,7 +1983,7 @@ export default class Client extends OpenApi {
    * Deletes a normalization rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteNormalizationRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2031,7 +2029,7 @@ export default class Client extends OpenApi {
    * Deletes a normalization rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteNormalizationRuleRequest
    * @returns DeleteNormalizationRuleResponse
@@ -2045,7 +2043,7 @@ export default class Client extends OpenApi {
    * Deletes a normalization rule version.
    * 
    * @remarks
-   * The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteNormalizationRuleVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2095,7 +2093,7 @@ export default class Client extends OpenApi {
    * Deletes a normalization rule version.
    * 
    * @remarks
-   * The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteNormalizationRuleVersionRequest
    * @returns DeleteNormalizationRuleVersionResponse
@@ -2173,7 +2171,7 @@ export default class Client extends OpenApi {
    * Deletes a product.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2219,7 +2217,7 @@ export default class Client extends OpenApi {
    * Deletes a product.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - DeleteProductRequest
    * @returns DeleteProductResponse
@@ -2297,7 +2295,7 @@ export default class Client extends OpenApi {
    * Deletes a vendor.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - DeleteVendorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2347,7 +2345,7 @@ export default class Client extends OpenApi {
    * Deletes a vendor.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - DeleteVendorRequest
    * @returns DeleteVendorResponse
@@ -2358,11 +2356,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a collection policy.
+   * Stops the ingestion policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - DisableDataIngestionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2405,11 +2402,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops a collection policy.
+   * Stops the ingestion policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - DisableDataIngestionRequest
    * @returns DisableDataIngestionResponse
@@ -2423,7 +2419,7 @@ export default class Client extends OpenApi {
    * Starts the access policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - EnableDataIngestionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2473,7 +2469,7 @@ export default class Client extends OpenApi {
    * Starts the access policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - EnableDataIngestionRequest
    * @returns EnableDataIngestionResponse
@@ -3125,7 +3121,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the count of detection rules.
+   * Retrieves the counts of detection rules.
    * 
    * @param request - GetDetectionStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3164,7 +3160,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the count of detection rules.
+   * Retrieves the counts of detection rules.
    * 
    * @param request - GetDetectionStatisticRequest
    * @returns GetDetectionStatisticResponse
@@ -3493,10 +3489,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the normalization rule version information.
+   * Retrieves the information about a standardization rule version.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - GetNormalizationRuleVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3543,10 +3539,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the normalization rule version information.
+   * Retrieves the information about a standardization rule version.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - GetNormalizationRuleVersionRequest
    * @returns GetNormalizationRuleVersionResponse
@@ -4212,7 +4208,7 @@ export default class Client extends OpenApi {
    * Queries data ingestion templates.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - ListDataIngestionTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4274,7 +4270,7 @@ export default class Client extends OpenApi {
    * Queries data ingestion templates.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - ListDataIngestionTemplatesRequest
    * @returns ListDataIngestionTemplatesResponse
@@ -4459,7 +4455,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of datasets.
+   * Retrieves the list of data sets.
    * 
    * @param tmpReq - ListDataSetsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4548,7 +4544,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of datasets.
+   * Retrieves the list of data sets.
    * 
    * @param request - ListDataSetsRequest
    * @returns ListDataSetsResponse
@@ -4559,11 +4555,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries data source templates.
+   * Queries datasource templates.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param tmpReq - ListDataSourceTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4620,11 +4615,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries data source templates.
+   * Queries datasource templates.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - ListDataSourceTemplatesRequest
    * @returns ListDataSourceTemplatesResponse
@@ -5489,10 +5483,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of normalization rule versions.
+   * Retrieves the list of normalization rule versions.
    * 
    * @remarks
-   * The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - ListNormalizationRuleVersionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5543,10 +5537,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of normalization rule versions.
+   * Retrieves the list of normalization rule versions.
    * 
    * @remarks
-   * The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - ListNormalizationRuleVersionsRequest
    * @returns ListNormalizationRuleVersionsResponse
@@ -5821,10 +5815,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of products.
+   * List products
    * 
    * @remarks
-   * The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param tmpReq - ListProductsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5893,10 +5887,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of products.
+   * List products
    * 
    * @remarks
-   * The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - ListProductsRequest
    * @returns ListProductsResponse
@@ -6385,11 +6379,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of vendors.
+   * Retrieves a list of vendors.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param tmpReq - ListVendorsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6454,11 +6447,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of vendors.
+   * Retrieves a list of vendors.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - ListVendorsRequest
    * @returns ListVendorsResponse
@@ -7149,10 +7141,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data ingestion policy.
+   * Updates the ingestion policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
+   * Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - UpdateDataIngestionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7207,10 +7199,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data ingestion policy.
+   * Updates the ingestion policy.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.
+   * Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
    * 
    * @param request - UpdateDataIngestionRequest
    * @returns UpdateDataIngestionResponse
@@ -7221,10 +7213,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data ingestion template.
+   * Updates the data ingestion template.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - UpdateDataIngestionTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7279,10 +7271,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a data ingestion template.
+   * Updates the data ingestion template.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - UpdateDataIngestionTemplateRequest
    * @returns UpdateDataIngestionTemplateResponse
@@ -7296,7 +7288,7 @@ export default class Client extends OpenApi {
    * Updates a dataset.
    * 
    * @remarks
-   * Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
+   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - UpdateDataSetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7367,7 +7359,7 @@ export default class Client extends OpenApi {
    * Updates a dataset.
    * 
    * @remarks
-   * Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.
+   * Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - UpdateDataSetRequest
    * @returns UpdateDataSetResponse
@@ -7449,7 +7441,7 @@ export default class Client extends OpenApi {
    * Updates a data source.
    * 
    * @remarks
-   * The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7536,7 +7528,7 @@ export default class Client extends OpenApi {
    * Updates a data source.
    * 
    * @remarks
-   * The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateDataSourceRequest
    * @returns UpdateDataSourceResponse
@@ -7550,7 +7542,7 @@ export default class Client extends OpenApi {
    * Modifies a data source template.
    * 
    * @remarks
-   * The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param tmpReq - UpdateDataSourceTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7632,7 +7624,7 @@ export default class Client extends OpenApi {
    * Modifies a data source template.
    * 
    * @remarks
-   * The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateDataSourceTemplateRequest
    * @returns UpdateDataSourceTemplateResponse
@@ -8276,7 +8268,7 @@ export default class Client extends OpenApi {
    * Updates a product.
    * 
    * @remarks
-   * The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateProductRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8330,7 +8322,7 @@ export default class Client extends OpenApi {
    * Updates a product.
    * 
    * @remarks
-   * The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateProductRequest
    * @returns UpdateProductResponse

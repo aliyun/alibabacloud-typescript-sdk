@@ -14,9 +14,7 @@ export class UpdateDataIngestionRequest extends $dara.Model {
   /**
    * @remarks
    * The data ingestion mode. Valid values:
-   * 
    * - realtime
-   * 
    * - scan
    * 
    * @example
@@ -33,10 +31,8 @@ export class UpdateDataIngestionRequest extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The language of the response messages. Valid values:
-   * 
+   * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
-   * 
    * - **en**: English.
    * 
    * @example
@@ -53,11 +49,9 @@ export class UpdateDataIngestionRequest extends $dara.Model {
   normalizationRuleId?: string;
   /**
    * @remarks
-   * The region of the Data Management center for threat analysis. Select the region where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: The assets are in the Chinese mainland.
-   * 
-   * - ap-southeast-1: The assets are in a region outside China.
+   * The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -65,7 +59,7 @@ export class UpdateDataIngestionRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of a member. An administrator can perform operations on behalf of this member.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 173326*******
