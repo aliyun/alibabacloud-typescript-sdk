@@ -24,7 +24,7 @@ export class CreateChatFlowRequest extends $dara.Model {
    * The source flow code.
    * 
    * @example
-   * Example value
+   * Sample value
    */
   createFromFlowCode?: string;
   /**
@@ -32,7 +32,7 @@ export class CreateChatFlowRequest extends $dara.Model {
    * The source flow version.
    * 
    * @example
-   * Example value example value example value
+   * Sample value
    */
   createFromFlowVersion?: string;
   /**
@@ -60,20 +60,28 @@ export class CreateChatFlowRequest extends $dara.Model {
    * The lifecycle extension input parameters.
    */
   lifeCycleExtendDataV2?: { [key: string]: any };
+  /**
+   * @remarks
+   * The creation mode.
+   * 
+   * @example
+   * AI
+   */
+  mode?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The flow remark.
+   * The remark of the flow.
    * 
    * @example
-   * Trigger and deliver a verification template through the API
+   * Trigger verification template delivery via API
    */
   remark?: string;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The flow title.
+   * The title of the flow.
    * 
    * @example
    * WhatsApp auto-reply
@@ -88,6 +96,7 @@ export class CreateChatFlowRequest extends $dara.Model {
       flowTriggerType: 'FlowTriggerType',
       lifeCycleExtendData: 'LifeCycleExtendData',
       lifeCycleExtendDataV2: 'LifeCycleExtendDataV2',
+      mode: 'Mode',
       ownerId: 'OwnerId',
       remark: 'Remark',
       resourceOwnerAccount: 'ResourceOwnerAccount',
@@ -105,6 +114,7 @@ export class CreateChatFlowRequest extends $dara.Model {
       flowTriggerType: 'string',
       lifeCycleExtendData: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       lifeCycleExtendDataV2: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      mode: 'string',
       ownerId: 'number',
       remark: 'string',
       resourceOwnerAccount: 'string',

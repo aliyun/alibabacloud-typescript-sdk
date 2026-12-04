@@ -21,7 +21,7 @@ export class CreateChatFlowByImportShrinkRequest extends $dara.Model {
   bizExtendShrink?: string;
   /**
    * @remarks
-   * The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas to export and view it as a JSON data file.
+   * The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click **Settings** > **Export** in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.
    * 
    * @example
    * {
@@ -40,7 +40,7 @@ export class CreateChatFlowByImportShrinkRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The remark of the flow.
+   * The flow remark.
    * 
    * @example
    * Trigger subscription
@@ -50,7 +50,15 @@ export class CreateChatFlowByImportShrinkRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The title of the flow.
+   * The template ID.
+   * 
+   * @example
+   * 12
+   */
+  templateId?: number;
+  /**
+   * @remarks
+   * The flow title.
    * 
    * @example
    * WhatsApp trigger subscription
@@ -65,6 +73,7 @@ export class CreateChatFlowByImportShrinkRequest extends $dara.Model {
       remark: 'Remark',
       resourceOwnerAccount: 'ResourceOwnerAccount',
       resourceOwnerId: 'ResourceOwnerId',
+      templateId: 'TemplateId',
       title: 'Title',
     };
   }
@@ -78,6 +87,7 @@ export class CreateChatFlowByImportShrinkRequest extends $dara.Model {
       remark: 'string',
       resourceOwnerAccount: 'string',
       resourceOwnerId: 'number',
+      templateId: 'number',
       title: 'string',
     };
   }

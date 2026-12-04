@@ -45,7 +45,7 @@ export class ChatappBindWabaResponseBodyData extends $dara.Model {
 export class ChatappBindWabaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details about the access denial.
    * 
    * @example
    * None
@@ -53,7 +53,7 @@ export class ChatappBindWabaResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The request status code.
+   * The status code of the request.
    * 
    * - A value of OK indicates that the request is successful.
    * 

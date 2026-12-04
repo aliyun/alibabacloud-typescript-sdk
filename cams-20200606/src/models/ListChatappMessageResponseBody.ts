@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListChatappMessageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The business number.
+   * The business phone number.
    * 
    * @example
    * 86183********
@@ -63,9 +63,9 @@ export class ListChatappMessageResponseBodyData extends $dara.Model {
    * @remarks
    * The name of the upstream or downstream message. Valid values:
    * 
-   * - DOWN: downstream message.
+   * - DOWN: Downstream message.
    * 
-   * - UP: upstream message.
+   * - UP: Upstream message.
    * 
    * @example
    * DOWN
@@ -81,7 +81,7 @@ export class ListChatappMessageResponseBodyData extends $dara.Model {
   failBackContent?: string;
   /**
    * @remarks
-   * Specifies whether the message falls back to SMS. Valid values:
+   * Specifies whether to fall back to SMS. Valid values:
    * 
    * - Y: Yes.
    * 
@@ -173,7 +173,7 @@ export class ListChatappMessageResponseBodyData extends $dara.Model {
   month?: string;
   /**
    * @remarks
-   * The sending time in ISO 8601 format, including the time zone offset.
+   * The sending time, in ISO 8601 format with a time zone offset.
    * 
    * @example
    * 2025-07-11T01:16:49.761+00:00
@@ -293,7 +293,7 @@ export class ListChatappMessageResponseBodyData extends $dara.Model {
 export class ListChatappMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details.
+   * The access denial details.
    * 
    * @example
    * None
@@ -334,9 +334,9 @@ export class ListChatappMessageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * - **true**: The call is successful.
-   * - **false**: The call fails.
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * false

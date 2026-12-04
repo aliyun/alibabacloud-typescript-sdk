@@ -37,7 +37,7 @@ export class CreateChatFlowResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 90E63D28-E31D-1EB2-8939-A94866411B2O
@@ -55,9 +55,9 @@ export class CreateChatFlowResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: The operation is successful.
    * 
-   * - false: Failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListChatappMessageShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The business number.
+   * The business phone number.
    * 
-   * - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
+   * - For a WhatsApp channel, you can view the business phone number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **WABA Management** > **Number Management** page.
    * 
    * <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Service Account Management** page.
    * 
@@ -21,9 +21,9 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
    * @remarks
    * The channel type. Valid values:
    * 
-   * - **whatsapp**
+   * - **whatsapp**.
    * 
-   * - **viber**
+   * - **viber**.
    * 
    * This parameter is required.
    * 
@@ -68,8 +68,8 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The message type. Valid values:
-   * - DOWN: downstream message.
-   * - UP: upstream message.
+   * - DOWN: Downstream message.
+   * - UP: Upstream message.
    * 
    * @example
    * UP
@@ -77,15 +77,18 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
   eventAction?: string;
   /**
    * @remarks
-   * The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Sending List** page.
+   * The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management** > **Message List** > **Batch Send List** page.
    * 
    * @example
    * 9292****
    */
   groupMessageId?: string;
   /**
+   * @remarks
+   * The message item.
+   * 
    * @example
-   * 示例值
+   * Sample value
    */
   messageItem?: string;
   /**
@@ -132,7 +135,7 @@ export class ListChatappMessageShrinkRequest extends $dara.Model {
   templateCode?: string;
   /**
    * @remarks
-   * The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Message Sending** page.
+   * The user phone number. This is the phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management** > **Send Messages** page.
    * 
    * @example
    * 86138***
