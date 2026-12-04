@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UnTagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag that you want to remove. The tag key can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+   * The key of the tag to delete. The key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * env
@@ -13,7 +13,7 @@ export class UnTagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag that you want to remove. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+   * The value of the tag to delete. The value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * product
@@ -45,10 +45,10 @@ export class UnTagResourcesRequestTag extends $dara.Model {
 export class UnTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to remove all tags from the specified resource. Valid values:
+   * Specifies whether to unbind all tags from the resource. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: Unbinds all tags from the resource.
+   * - **false** (default): Does not unbind all tags from the resource.
    * 
    * @example
    * false
@@ -56,22 +56,25 @@ export class UnTagResourcesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The IDs of the resources from which you want to remove tags.
+   * The IDs of the resources from which to delete tags.
    * 
    * This parameter is required.
    * 
    * @example
-   * acl-123
+   * ["acl-eo60p****7qf4a79nn"]
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The resource type. Valid values:
    * 
-   * *   **acl**: an access control list (ACL)
-   * *   **loadbalancer**: an Application Load Balancer (ALB) instance
-   * *   **securitypolicy**: a security policy
-   * *   **servergroup**: a server group
+   * - **acl**: access control
+   * 
+   * - **loadbalancer**: application load balancing instance
+   * 
+   * - **securitypolicy**: security policy
+   * 
+   * - **servergroup**: server group
    * 
    * This parameter is required.
    * 
@@ -81,15 +84,15 @@ export class UnTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags that you want to remove.
+   * The list of tags to delete.
    * 
    * @example
-   * test
+   * [{"Key":"purpose","Value":"codexcheck"}]
    */
   tag?: UnTagResourcesRequestTag[];
   /**
    * @remarks
-   * The keys of the tags that you want to remove.
+   * The list of tag keys to delete.
    */
   tagKey?: string[];
   static names(): { [key: string]: string } {

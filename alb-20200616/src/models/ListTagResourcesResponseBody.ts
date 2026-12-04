@@ -5,20 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
-   * d-2ze1ot4ah7xjyv0d****
+   * alb-gws76zijb0******
    */
   resourceId?: string;
   /**
    * @remarks
-   * The type of the resource. Valid values:
+   * The resource type. Valid values:
    * 
-   * *   **acl**: an ACL
-   * *   **loadbalancer**: an ALB instance
-   * *   **securitypolicy**: a security policy
-   * *   **servergroup**: a server group
+   * - **acl**: Access control.
+   * 
+   * - **loadbalancer**: Application load balancing instance.
+   * 
+   * - **securitypolicy**: Security policy.
+   * 
+   * - **servergroup**: Server group.
    * 
    * @example
    * loadbalancer
@@ -70,7 +73,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page in a paginated query.
    * 
    * @example
    * 20
@@ -78,10 +81,9 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
-   * 
-   * *   If **NextToken** is empty, no next page exists.
-   * *   If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+   * The pagination token for the next query. Valid values:
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** is returned, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -92,12 +94,12 @@ export class ListTagResourcesResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+   * 593B0448-D13E-4C56-AC0D-FDF0FD******
    */
   requestId?: string;
   /**
    * @remarks
-   * The tags that match the specified keys and values.
+   * The tags that match the specified tag keys and tag values.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateServerGroupAttributeRequestConnectionDrainConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable connection draining. Valid values:
+   * Specifies whether to enable connection draining.
    * 
    * - **true**: enables connection draining.
    * - **false**: disables connection draining.
@@ -50,18 +50,18 @@ export class UpdateServerGroupAttributeRequestConnectionDrainConfig extends $dar
 export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Model {
   /**
    * @remarks
-   * The list of status codes that indicate a successful health check.
+   * The list of normal status codes for health checks.
    */
   healthCheckCodes?: string[];
   /**
    * @remarks
-   * The port of the backend server that is used for health checks.
+   * The port of the backend server for the health check.
    * 
    * Valid values: **0** to **65535**.
    * 
-   * A value of **0** indicates that the port of the backend server is used for health checks.
+   * A value of **0** indicates that the port of the backend server is used for the health check.
    * 
-   * > The parameter settings take effect only when **HealthCheckEnabled** is set to **true** for the server group.
+   * > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
    * 
    * @example
    * 80
@@ -81,19 +81,19 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
    * @remarks
    * The domain name that is used for health checks.
    * 
-   * - **Internal IP address of the backend server** (default): The internal IP address of the backend server is used as the domain name for health checks.
+   * - **Use the internal IP address of the backend server** (default): The internal IP address of the backend server is used as the domain name for health checks.
    * 
-   * - **Custom domain name**: Enter a domain name.
+   * - **Specify a domain name**: Enter a domain name.
    * 
    *   - The domain name must be 1 to 80 characters in length.
    * 
    *   - It can contain lowercase letters, digits, hyphens (-), and periods (.).
    * 
-   *   - It must contain at least one period (.), and the period (.) cannot be at the beginning or end.
+   *   - It must contain at least one period (.), and cannot start or end with a period (.).
    * 
    *   - The rightmost domain label can contain only letters, and cannot contain digits or hyphens (-).
    * 
-   *   - The domain name cannot start or end with a hyphen (-).
+   *   - It cannot start or end with a hyphen (-).
    * 
    * > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC**.
    * 
@@ -103,7 +103,7 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
   healthCheckHost?: string;
   /**
    * @remarks
-   * The HTTP version that is used for health checks. Valid values:
+   * The HTTP version for health checks. Valid values:
    * 
    * - **HTTP1.0**
    * - **HTTP1.1**
@@ -116,11 +116,11 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
   healthCheckHttpVersion?: string;
   /**
    * @remarks
-   * The interval between two consecutive health checks. Unit: seconds. 
+   * The time interval for the health check. Unit: seconds. 
    * 
    * Valid values: **1** to **50**.
    * 
-   * > The parameter settings take effect only when **HealthCheckEnabled** is set to **true** for the server group.
+   * > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
    * 
    * @example
    * 5
@@ -130,11 +130,11 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
    * @remarks
    * The HTTP method that is used for health checks. Valid values:
    * 
-   * - **GET**: If the length of the response message exceeds 8 KB, the message is truncated. However, the health check result is not affected.
+   * - **GET**: If the length of the response packet exceeds 8 KB, the packet is truncated. However, the truncation does not affect the health check result.
    * 
-   * - **POST**: The POST method is used by default for gRPC listener health checks.
+   * - **POST**: By default, gRPC listeners use the POST method for health checks.
    * 
-   * - **HEAD**: The HEAD method is used by default for HTTP and HTTPS listener health checks.
+   * - **HEAD**: By default, HTTP and HTTPS listeners use the HEAD method for health checks.
    * 
    * > This parameter takes effect only when **HealthCheckEnabled** is set to true and **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, or **gRPC** for the server group.
    * 
@@ -144,11 +144,11 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
   healthCheckMethod?: string;
   /**
    * @remarks
-   * The path that is used for health checks.
+   * The path of the forwarding rule for the health check.
    * 
-   * The path must be 1 to 80 characters in length, and can contain only letters, digits, the characters `-/.%?#&=`, and the extension characters `_;~!()*[]@$^:\",+`. The path must start with a forward slash.
+   * The value must be 1 to 80 characters in length and can contain only letters, digits, and the following special characters: `-/.%?#&=` and `_;~!()*[]@$^:\",+`. The URL must start with `/`.
    * 
-   * > This parameter takes effect only when **HealthCheckEnabled** is set to **true** and the **HealthCheckProtocol** settings are **HTTP** or **HTTPS** for the server group.
+   * > This parameter takes effect only when **HealthCheckEnabled** is **true** and **HealthCheckProtocol** is set to **HTTP** or **HTTPS** for the current server group.
    * 
    * @example
    * /test/index.html
@@ -156,11 +156,11 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
   healthCheckPath?: string;
   /**
    * @remarks
-   * The protocol that is used for health checks. Valid values:
+   * The health check protocol. Valid values:
    * 
-   * - **HTTP**: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy.
+   * - **HTTP**: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy.
    * 
-   * - **HTTPS**: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy. (Data encryption makes it more secure than HTTP.)
+   * - **HTTPS**: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy. (Data is encrypted, making it more secure than HTTP.)
    * 
    * - **TCP**: sends SYN handshake packets to check whether the server port is alive.
    * 
@@ -172,11 +172,11 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
   healthCheckProtocol?: string;
   /**
    * @remarks
-   * The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is failed. Unit: seconds.
+   * The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is determined as failed. Unit: seconds.
    * 
    * Valid values: **1** to **300**.
    * 
-   * > The parameter settings take effect only when **HealthCheckEnabled** is set to **true** for the server group.
+   * > The parameter settings take effect only when **HealthCheckEnabled** is **true** for the current server group.
    * 
    * @example
    * 3
@@ -261,7 +261,7 @@ export class UpdateServerGroupAttributeRequestSlowStartConfig extends $dara.Mode
   slowStartDuration?: number;
   /**
    * @remarks
-   * Specifies whether to enable slow start. Valid values:
+   * Specifies whether to enable slow start.
    * 
    * - **true**: enables slow start.
    * - **false**: disables slow start.
@@ -296,7 +296,7 @@ export class UpdateServerGroupAttributeRequestSlowStartConfig extends $dara.Mode
 export class UpdateServerGroupAttributeRequestStickySessionConfig extends $dara.Model {
   /**
    * @remarks
-   * The cookie configured on the server.
+   * The cookie that is configured on the server.
    * 
    * The cookie must be 1 to 200 characters in length, and can contain only ASCII letters and digits. It cannot contain commas (,), semicolons (;), or spaces, and cannot start with a dollar sign ($).
    * 
@@ -322,8 +322,8 @@ export class UpdateServerGroupAttributeRequestStickySessionConfig extends $dara.
    * @remarks
    * Specifies whether to enable session persistence. Valid values:
    * 
-   * - **true**: enables session persistence.
-   * - **false**: disables session persistence.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -331,14 +331,14 @@ export class UpdateServerGroupAttributeRequestStickySessionConfig extends $dara.
   stickySessionEnabled?: boolean;
   /**
    * @remarks
-   * The method that is used to handle cookies. Valid values:
+   * The processing method for the Cookie. Valid values:
    * 
-   * - **Insert**: inserts a cookie.
-   * When a client accesses the server for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. The next time the client accesses the server with this cookie, the load balancing service forwards the request to the recorded backend server.
-   * - **Server**: rewrites a cookie.
-   * When ALB detects a user-defined cookie, it rewrites the original cookie. The next time the client accesses the server with the new cookie, ALB forwards the request to the recorded backend server.
+   * - **Insert**: inserts a Cookie.
+   * When a client accesses for the first time, load balancing inserts a Cookie into the returned request (that is, inserts SERVERID into the HTTP or HTTPS response packet). The next time the client accesses with this Cookie, load balancing forwards the request to the previously recorded backend server.
+   * - **Server**: rewrites a Cookie.
+   * When load balancing detects a user-defined Cookie, it rewrites the original Cookie. The next time the client accesses with the new Cookie, load balancing forwards the request to the previously recorded backend server.
    * 
-   * > This parameter takes effect only when **StickySessionEnabled** is set to **true** for the server group.
+   * > This parameter takes effect only when **StickySessionEnabled** is **true** for the current server group.
    * 
    * @example
    * Insert
@@ -420,7 +420,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
    * 
@@ -430,26 +430,26 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The graceful connection break configuration.
+   * The connection draining configuration.
    * 
-   * After the graceful connection break is enabled, load balancing allows existing connections to be normally transmitted within a specified period after a backend server is removed or a health check is failed.
+   * After you enable connection draining, load balancing enables normal transmission of existing connections within a specified period of time after a backend server is removed or a health check fails.
    * > 
-   * > - Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support this feature.
-   * > - Server group types that support connection draining include server type and IP type. Function Compute type is not supported.
+   * > - Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.
+   * > - Server groups of the server type and IP type support connection draining. Function Compute types do not support it.
    */
   connectionDrainConfig?: UpdateServerGroupAttributeRequestConnectionDrainConfig;
   /**
    * @remarks
-   * Specifies whether to enable cross-zone load balancing for the server group. Valid values:
+   * Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
    * 
-   * - **true**: enables cross-zone load balancing (default).
+   * - **true**: enables cross-AZ load balancing (default).
    * 
-   * - **false**: disables cross-zone load balancing.
+   * - **false**: disables cross-AZ load balancing.
    * 
    * > 
-   * > - Basic Edition instances do not support server groups with cross-zone load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support this feature.
-   * > - Server group types that support disabling cross-zone load balancing include server type and IP type. Function Compute type is not supported.
-   * > - Session persistence cannot be enabled when cross-zone load balancing is disabled.
+   * > - Basic Edition instances do not support attaching server groups with cross-AZ load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support it.
+   * > - Server groups of the server type and IP type support disabling cross-AZ load balancing. Function Compute types do not support it.
+   * > - When cross-AZ load balancing is disabled, session persistence cannot be enabled.
    * 
    * @example
    * true
@@ -457,9 +457,9 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   crossZoneEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
-   * - **true**: performs only a dry run and does not modify resources. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * - **false** (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP `2xx` status code is returned and the operation is performed.
+   * Specifies whether to only precheck the request. Valid values:
+   * - **true**: prechecks the request without modifying the resources. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **false** (default): sends the request. If the request passes the precheck, the HTTP `2xx` status code is returned and the operation is performed.
    * 
    * @example
    * true
@@ -468,15 +468,12 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   /**
    * @remarks
    * The health check configuration struct.
-   * 
-   * @example
-   * true
    */
   healthCheckConfig?: UpdateServerGroupAttributeRequestHealthCheckConfig;
   /**
    * @remarks
    * The IP version affinity mode. Valid values:
-   * - NonAffinity (default): no affinity mode.
+   * - NonAffinity (default): non-affinity mode.
    * - Affinity: affinity mode.  
    * 
    * This parameter takes effect only when Ipv6Enabled is set to true.
@@ -487,10 +484,15 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   ipVersionAffinityMode?: string;
   /**
    * @remarks
+   * Specifies whether to enable IPv6.
+   */
+  ipv6Enabled?: boolean;
+  /**
+   * @remarks
    * The scheduling algorithm. Valid values:
    * 
    * - **Wrr**: weighted round-robin. Backend servers with higher weights receive more requests.
-   * - **Wlc**: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If backend servers have the same weight, the server with the fewest connections receives more requests.
+   * - **Wlc**: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
    * - **Sch**: consistent hashing. Requests with the same hash factor are scheduled to the same backend server. If the UchConfig parameter is not configured, the default hash factor is the source IP address, and requests from the same source IP address are distributed to the same backend server. If the UchConfig parameter is configured, the hash factor is the URL parameter, and requests with the same URL parameter are distributed to the same backend server.
    * 
    * @example
@@ -509,9 +511,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   serverGroupId?: string;
   /**
    * @remarks
-   * The name of the server group.
-   * 
-   * The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter or a digit.
+   * The name of the server group. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter, a Chinese character, or a digit.
    * 
    * @example
    * test
@@ -519,7 +519,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   serverGroupName?: string;
   /**
    * @remarks
-   * This parameter is applicable only to ALB Ingress scenarios and specifies the name of the `K8s Service` that corresponds to the server group.
+   * The name of the `K8s Service` that corresponds to the server group. This parameter applies only to ALB Ingress scenarios.
    * 
    * @example
    * test2
@@ -529,11 +529,11 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
    * @remarks
    * The slow start configuration.
    * 
-   * After slow start is enabled, newly added backend servers in the backend server group are warmed up within the specified time period, and the number of requests forwarded to the servers increases linearly.
+   * After you enable slow start, the number of requests forwarded to newly added backend servers in the backend server group linearly increases within the specified warm-up period.
    * >
-   * > - Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support this feature.
-   * > - Server group types that support slow start include server type and IP type. Function Compute type is not supported.
-   * > - Slow start can be enabled only when the backend scheduling algorithm is weighted round-robin polling.
+   * > - Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support it.
+   * > - Server groups of the server type and IP type support slow start. Function Compute types do not support it.
+   * > - Slow start can only be enabled when the backend scheduling algorithm is the weighted round-robin algorithm.
    */
   slowStartConfig?: UpdateServerGroupAttributeRequestSlowStartConfig;
   /**
@@ -548,7 +548,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
   uchConfig?: UpdateServerGroupAttributeRequestUchConfig;
   /**
    * @remarks
-   * Specifies whether to enable backend keep-alive. Valid values:
+   * Specifies whether to enable backend keep-alive.
    * 
    * - **true**: enables backend keep-alive.
    * 
@@ -566,6 +566,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
       dryRun: 'DryRun',
       healthCheckConfig: 'HealthCheckConfig',
       ipVersionAffinityMode: 'IpVersionAffinityMode',
+      ipv6Enabled: 'Ipv6Enabled',
       scheduler: 'Scheduler',
       serverGroupId: 'ServerGroupId',
       serverGroupName: 'ServerGroupName',
@@ -585,6 +586,7 @@ export class UpdateServerGroupAttributeRequest extends $dara.Model {
       dryRun: 'boolean',
       healthCheckConfig: UpdateServerGroupAttributeRequestHealthCheckConfig,
       ipVersionAffinityMode: 'string',
+      ipv6Enabled: 'boolean',
       scheduler: 'string',
       serverGroupId: 'string',
       serverGroupName: 'string',
