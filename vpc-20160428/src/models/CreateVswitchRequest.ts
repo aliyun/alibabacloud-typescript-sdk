@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateVSwitchRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+   * The tag key of the resource. You can specify a maximum of 20 tag keys. If you specify this parameter, you cannot specify an empty string.
    * 
    * A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -15,7 +15,7 @@ export class CreateVSwitchRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+   * The tag value of the resource. You can specify a maximum of 20 tag values. If you specify this parameter, you can specify an empty string.
    * 
    * A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
@@ -49,9 +49,9 @@ export class CreateVSwitchRequestTag extends $dara.Model {
 export class CreateVSwitchRequest extends $dara.Model {
   /**
    * @remarks
-   * The CIDR block of the vSwitch. The vSwitch CIDR block must meet the following requirements: 
+   * The CIDR block of the vSwitch. The CIDR block of the vSwitch must meet the following requirements: 
    * 
-   * - The mask length of the vSwitch CIDR block ranges from 16 to 29 bits.  
+   * - The mask length of the vSwitch CIDR block must be 16 to 29 bits.  
    * 
    * - The vSwitch CIDR block must be a subset of the VPC CIDR block. 
    * 
@@ -68,7 +68,7 @@ export class CreateVSwitchRequest extends $dara.Model {
   /**
    * @remarks
    * The subnet mask of the IPv4 CIDR block of the vSwitch.
-   * > The mask length of the IPv4 CIDR block of the vSwitch ranges from 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.
+   * > The mask length of the IPv4 CIDR block of the vSwitch must be 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.
    * 
    * @example
    * 24
@@ -118,7 +118,7 @@ export class CreateVSwitchRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to create an IPv6-only vSwitch. Valid values:
-   * - false (default): creates a regular vSwitch (not IPv6-only).
+   * - false: creates a standard vSwitch. This is the default value.
    * 
    * - true: creates an IPv6-only vSwitch.
    * 

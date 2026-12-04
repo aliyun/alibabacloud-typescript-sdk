@@ -7,9 +7,9 @@ export class DescribeVpnGatewayRequest extends $dara.Model {
    * @remarks
    * Specifies whether to include pending order data. Valid values:
    * 
-   * - **false** (default): does not include pending order data.
+   * - **false** (default): Does not include pending order data.
    * 
-   * - **true**: includes pending order data.
+   * - **true**: Includes pending order data.
    * 
    * @example
    * true
@@ -19,9 +19,9 @@ export class DescribeVpnGatewayRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the VPN gateway. 
+   * The region ID of the VPN gateway.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class DescribeVpnGatewayRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The instance ID of the VPN gateway.
+   * The ID of the VPN gateway instance.
    * 
    * This parameter is required.
    * 

@@ -397,6 +397,7 @@ export { DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfig
 export { DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfigTunnelConfig } from './DownloadVpnConnectionConfigResponseBody';
 export { DownloadVpnConnectionConfigResponseBodyVpnConnectionConfigTunnelsConfig } from './DownloadVpnConnectionConfigResponseBody';
 export { DownloadVpnConnectionConfigResponseBodyVpnConnectionConfig } from './DownloadVpnConnectionConfigResponseBody';
+export { GetAvailableVSwitchCidrResponseBodyAvailableCidrs } from './GetAvailableVswitchCidrResponseBody';
 export { GetDhcpOptionsSetResponseBodyAssociateVpcs } from './GetDhcpOptionsSetResponseBody';
 export { GetDhcpOptionsSetResponseBodyDhcpOptions } from './GetDhcpOptionsSetResponseBody';
 export { GetDhcpOptionsSetResponseBodyTags } from './GetDhcpOptionsSetResponseBody';
@@ -1288,6 +1289,9 @@ export { EnableVpcClassicLinkResponse } from './EnableVpcClassicLinkResponse';
 export { EnableVpcIpv4GatewayRequest } from './EnableVpcIpv4gatewayRequest';
 export { EnableVpcIpv4GatewayResponseBody } from './EnableVpcIpv4gatewayResponseBody';
 export { EnableVpcIpv4GatewayResponse } from './EnableVpcIpv4gatewayResponse';
+export { GetAvailableVSwitchCidrRequest } from './GetAvailableVswitchCidrRequest';
+export { GetAvailableVSwitchCidrResponseBody } from './GetAvailableVswitchCidrResponseBody';
+export { GetAvailableVSwitchCidrResponse } from './GetAvailableVswitchCidrResponse';
 export { GetDhcpOptionsSetRequest } from './GetDhcpOptionsSetRequest';
 export { GetDhcpOptionsSetResponseBody } from './GetDhcpOptionsSetResponseBody';
 export { GetDhcpOptionsSetResponse } from './GetDhcpOptionsSetResponse';

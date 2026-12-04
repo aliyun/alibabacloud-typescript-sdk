@@ -31,9 +31,9 @@ export class DescribeVpnGatewayResponseBodyEniInstanceIds extends $dara.Model {
 export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
   /**
    * @remarks
-   * If the pending order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the revert time for the temporary upgrade.
+   * If the pending order type is **TEMP_UPGRADE** (temporary upgrade), this parameter indicates the restoration time for the temporary upgrade.
    * 
-   * If the pending order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the effective period when the renewal or renewal with specification change takes effect.
+   * If the pending order type is **RENEWCHANGE** (renewal with specification change) or **RENEW** (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
    * 
    * @example
    * 2020-07-20T16:00:00Z
@@ -41,11 +41,11 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
   reservationEndTime?: string;
   /**
    * @remarks
-   * The enabling status of the IPsec-VPN feature for the pending order. Valid values:
+   * The IPsec-VPN feature status of the pending order. Valid values:
    * 
-   * - **enable**: enabled.
+   * - **enable**: Enabled.
    * 
-   * - **disable**: disabled.
+   * - **disable**: Disabled.
    * 
    * @example
    * enable
@@ -53,7 +53,7 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
   reservationIpsec?: string;
   /**
    * @remarks
-   * The maximum number of concurrent SSL-VPN connections of the pending order.
+   * The maximum number of concurrent SSL-VPN connections for the pending order.
    * 
    * @example
    * 5
@@ -63,11 +63,11 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
    * @remarks
    * The type of the pending order. Valid values:
    * 
-   * - **RENEWCHANGE**: renewal with specification change.
+   * - **RENEWCHANGE**: Renewal with specification change.
    * 
-   * - **TEMP_UPGRADE**: temporary upgrade.
+   * - **TEMP_UPGRADE**: Temporary upgrade.
    * 
-   * - **RENEW**: renewal.
+   * - **RENEW**: Renewal.
    * 
    * @example
    * TEMP_UPGRADE
@@ -75,7 +75,7 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
   reservationOrderType?: string;
   /**
    * @remarks
-   * The bandwidth specification of the pending order. Unit: Mbit/s.
+   * The bandwidth specification of the pending order. Unit: Mbps.
    * 
    * @example
    * 5
@@ -83,11 +83,11 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
   reservationSpec?: string;
   /**
    * @remarks
-   * The enabling status of the SSL-VPN feature for the pending order. Valid values:
+   * The SSL-VPN feature status of the pending order. Valid values:
    * 
-   * - **enable**: enabled.
+   * - **enable**: Enabled.
    * 
-   * - **disable**: disabled.
+   * - **disable**: Disabled.
    * 
    * @example
    * enable
@@ -97,9 +97,9 @@ export class DescribeVpnGatewayResponseBodyReservationData extends $dara.Model {
    * @remarks
    * The status of the pending order. Valid values:
    * 
-   * - **1**: the renewal or renewal with specification change order has not taken effect.
+   * - **1**: Indicates that the renewal or renewal with specification change order has not taken effect.
    * 
-   * - **2**: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** indicate the specification before the temporary upgrade.
+   * - **2**: Indicates that the temporary upgrade order has taken effect. After the restoration time is reached, the system will restore the VPN gateway specification to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl** represent the specifications before the temporary upgrade of the VPN gateway.
    * 
    * @example
    * 1
@@ -193,11 +193,11 @@ export class DescribeVpnGatewayResponseBodyTags extends $dara.Model {
 export class DescribeVpnGatewayResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic propagation is enabled for the VPN gateway. Valid values:
+   * Indicates whether the automatic route propagation feature is enabled for the VPN gateway. Valid values:
    * 
-   * - **true**: enabled.
+   * - **true**: Enabled.
    * 
-   * - **false**: disabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -205,11 +205,11 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   autoPropagate?: boolean;
   /**
    * @remarks
-   * The payment status of the VPN gateway. Valid values:
+   * The billing status of the VPN gateway. Valid values:
    * 
    * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: locked due to overdue payment.
+   * - **FinancialLocked**: Locked due to overdue payment.
    * 
    * @example
    * Normal
@@ -217,23 +217,23 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The billing method. Value:
+   * The billing method. Valid values:
    * 
-   * <props="intl">**POSTPAY**: pay-as-you-go billing method.
+   * <props="intl">**POSTPAY**: Pay-as-you-go.
    * 
-   * <props="partner">**POSTPAY**: pay-as-you-go billing method.
+   * <props="partner">**POSTPAY**: Pay-as-you-go.
    * 
-   * <props="china">**Prepay**: subscription.
+   * <props="china">**Prepay**: Subscription.
    * 
    * @example
-   * China site example: Prepay, International site example: POSTPAY
+   * China site example value: Prepay, International site example value: POSTPAY
    */
   chargeType?: string;
   /**
    * @remarks
    * The timestamp when the VPN gateway was created. Unit: milliseconds.
    * 
-   * The timestamp follows the UNIX time format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the creation time of the VPN gateway.
    * 
    * @example
    * 1495382400000
@@ -251,7 +251,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The second IP address assigned by the system to the VPN gateway instance for creating IPsec-VPN connections.
    * 
-   * This parameter is returned only for VPN gateway instances that support creating dual-tunnel IPsec-VPN connections.
+   * This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
    * 
    * @example
    * 47.91.XX.XX
@@ -261,7 +261,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The ID of the second vSwitch associated with the VPN gateway instance.
    * 
-   * This parameter is returned only for VPN gateway instances that support creating dual-tunnel IPsec-VPN connections.
+   * This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
    * 
    * @example
    * vsw-p0w95ql6tmr2ludkt****
@@ -269,11 +269,11 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   disasterRecoveryVSwitchId?: string;
   /**
    * @remarks
-   * The enabling status of the BGP feature for the VPN gateway. Valid values:
+   * The BGP feature status of the VPN gateway. Valid values:
    * 
-   * - **true**: enabled.
+   * - **true**: Enabled.
    * 
-   * - **false**: disabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -281,9 +281,9 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   enableBgp?: boolean;
   /**
    * @remarks
-   * The timestamp when the VPN gateway expires. Unit: milliseconds.
+   * The expiration timestamp of the VPN gateway. Unit: milliseconds.
    * 
-   * The timestamp follows the UNIX time format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the expiration time of the VPN gateway.
    * 
    * @example
    * 1544666102000
@@ -292,9 +292,9 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   eniInstanceIds?: DescribeVpnGatewayResponseBodyEniInstanceIds;
   /**
    * @remarks
-   * The type of the VPN gateway. Valid values:
-   * - **Traditional**: traditional VPN gateway that supports both IPsec and SSL features.
-   * - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway that supports only the IPsec feature.
+   * The VPN gateway type. Valid values:
+   * - **Traditional**: Traditional VPN gateway, covering both IPsec and SSL features.
+   * - **Enhanced.SiteToSite**: Enhanced site-to-cloud VPN, covering only IPsec features.
    * 
    * @example
    * Enhanced.SiteToSite
@@ -302,11 +302,11 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * - If the VPN gateway instance supports creating single-tunnel IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.
+   * - In scenarios where the VPN gateway instance supports creating single-tunnel mode IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.
    * 
-   * - If the VPN gateway instance supports creating dual-tunnel IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.
+   * - In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.
    * 
-   *     If the VPN gateway instance supports creating dual-tunnel IPsec-VPN connections, the system assigns two IPsec IP addresses to the VPN gateway instance for creating dual-tunnel IPsec-VPN connections.
+   *     In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway instance for creating dual-tunnel mode IPsec-VPN connections.
    * 
    * @example
    * 47.22.XX.XX
@@ -316,9 +316,9 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the IPsec-VPN feature is enabled. Valid values:
    * 
-   * - **enable**: enabled.
+   * - **enable**: Enabled.
    * 
-   * - **disable**: disabled.
+   * - **disable**: Disabled.
    * 
    * @example
    * enable
@@ -336,8 +336,8 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The network type of the VPN gateway.
    * 
-   * - **public**: public VPN gateway.
-   * - **private**: private VPN gateway.
+   * - **public**: Public VPN gateway.
+   * - **private**: Private VPN gateway.
    * 
    * @example
    * public
@@ -362,7 +362,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The ID of the resource group to which the VPN gateway belongs.
    * 
-   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) API to query resource group information.
    * 
    * @example
    * rg-acfmzs372yg****
@@ -370,7 +370,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The bandwidth specification of the VPN gateway. Unit: Mbit/s.
+   * The bandwidth specification of the VPN gateway. Unit: Mbps.
    * 
    * @example
    * 5
@@ -386,11 +386,11 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   sslMaxConnections?: number;
   /**
    * @remarks
-   * The enabling status of the SSL-VPN feature. Valid values:
+   * The status of the SSL-VPN feature. Valid values:
    * 
-   * - **enable**: enabled.
+   * - **enable**: Enabled.
    * 
-   * - **disable**: disabled.
+   * - **disable**: Disabled.
    * 
    * @example
    * enable
@@ -400,7 +400,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The IP address for SSL-VPN connections.
    * 
-   * This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.
+   * This parameter is returned only when SSL-VPN is enabled on a public-network VPN gateway instance that supports creating dual-tunnel mode IPsec-VPN connections.
    * 
    * @example
    * 47.74.XX.XX
@@ -410,15 +410,15 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
    * @remarks
    * The status of the VPN gateway. Valid values:
    * 
-   * - **init**: initializing.
+   * - **init**: Initializing.
    * 
-   * - **provisioning**: preparing.
+   * - **provisioning**: Preparing.
    * 
    * - **active**: Normal.
    * 
-   * - **updating**: updating.
+   * - **updating**: Updating.
    * 
-   * - **deleting**: deleting.
+   * - **deleting**: Deleting.
    * 
    * @example
    * init
@@ -426,25 +426,25 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The system-generated labels of the VPN gateway.
+   * The system-generated tags of the VPN gateway.
    * 
-   * - **VpnEnableBgp**: indicates whether the VPN gateway supports the BGP feature.
-   *     - **true**: supported.
-   *     - **false**: not supported.
-   * - **VisuallySsl**: indicates whether the VPN gateway supports viewing connection information of SSL clients.
-   *     - **true**: supported.
-   *     - **false**: not supported.
-   * - **PbrPriority**: indicates whether the VPN gateway supports configuring policy priority for policy-based routing.
-   *     - **true**: supported.
-   *     - **false**: not supported.
-   * - **VpnNewImage**: indicates whether the VPN gateway is a new-generation VPN gateway.
-   *     - **true**: yes.
-   *     - **false**: no.
-   * - **description**: the description of the VPN gateway, which is used only for internal system purposes.
-   * - **VpnVersion**: the version number of the VPN gateway.
-   * - **IDaaSNewVersion**: indicates whether the VPN gateway supports attaching to an EIAM 2.0 instance.
-   *     - **true**: supported.
-   *     - **false**: not supported.
+   * - **VpnEnableBgp**: Indicates whether the VPN gateway supports the BGP feature.
+   *     - **true**: Supported.
+   *     - **false**: Not supported.
+   * - **VisuallySsl**: Indicates whether the VPN gateway supports viewing SSL client connection information.
+   *     - **true**: Supported.
+   *     - **false**: Not supported.
+   * - **PbrPriority**: Indicates whether the VPN gateway supports configuring policy priorities for policy-based routes.
+   *     - **true**: Supported.
+   *     - **false**: Not supported.
+   * - **VpnNewImage**: Indicates whether the VPN gateway is a new-generation VPN gateway.
+   *     - **true**: Yes.
+   *     - **false**: No.
+   * - **description**: The description of the VPN gateway, used for internal system purposes only.
+   * - **VpnVersion**: The version number of the VPN gateway.
+   * - **IDaaSNewVersion**: Indicates whether the VPN gateway supports binding to EIAM 2.0 instances.
+   *     - **true**: Supported.
+   *     - **false**: Not supported.
    * 
    * @example
    * {\"VpnEnableBgp\":\"true\",\"VisuallySsl\":\"true\",\"PbrPriority\":\"true\",\"VpnNewImage\":\"true\",\"description\":\"Forwarding 1.3.24\",\"VpnVersion\":\"v1.2.4\",\"IDaaSNewVersion\":\"true\"}
@@ -469,7 +469,7 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The instance ID of the VPN gateway.
+   * The ID of the VPN gateway instance.
    * 
    * @example
    * vpn-bp1r3v1xqkl0w519g****
@@ -477,15 +477,15 @@ export class DescribeVpnGatewayResponseBody extends $dara.Model {
   vpnGatewayId?: string;
   /**
    * @remarks
-   * <props="intl">The type of the VPN gateway. Value: **Normal**, which indicates a standard VPN gateway.
+   * <props="intl">The type of the VPN gateway. Value: **Normal**, indicating a standard type.
    * 
    * <props="china">
    * 
    * The type of the VPN gateway. Valid values:
    * 
-   * - **Normal**: standard.
+   * - **Normal**: Standard type.
    * 
-   * - **NationalStandard**: Chinese SM-based.
+   * - **NationalStandard**: Chinese national cryptographic algorithm type.
    * 
    * @example
    * Normal

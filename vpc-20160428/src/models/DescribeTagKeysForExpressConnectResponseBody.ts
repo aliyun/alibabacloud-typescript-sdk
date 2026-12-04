@@ -58,8 +58,8 @@ export class DescribeTagKeysForExpressConnectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The token for the next query. Valid values:
-   * - If **NextToken** is empty, no next query exists.
-   * - If **NextToken** has a return value, the value indicates the token for the next query.
+   * - If **NextToken** is empty, no next query is required.
+   * - If **NextToken** returns a value, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

@@ -19,7 +19,7 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
    * @remarks
    * The description of the router interface. 
    * 
-   * The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+   * The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
    * 
    * @example
    * Router interface
@@ -27,9 +27,9 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The health check interval. Unit: milliseconds. The recommended value is **2000**. This value specifies the time interval at which consecutive probe packets are sent during a health check.
+   * The health check interval. Unit: milliseconds. The recommended value is **2000**. This parameter specifies the time interval at which consecutive probe packets are sent during a health check.
    * 
-   * In this example, **HcThreshold** is set to **8** and **HcRate** is set to **2000**. This means that a probe packet is sent from **HealthCheckSourceIp** (the source IP address for health checks) to **HealthCheckTargetIp** (the destination IP address for health checks) every 2,000 milliseconds during a health check. If no response is received for eight consecutive probe packets, the health check fails.
+   * In this example, **HcThreshold** is set to **8** and **HcRate** is set to **2000**. This means that a probe packet is sent from **HealthCheckSourceIp** (the source IP address for health checks) to **HealthCheckTargetIp** (the destination IP address for health checks) every 2,000 milliseconds. If no response is received for eight consecutive probe packets, the health check fails.
    * 
    * @example
    * 2000
@@ -37,7 +37,7 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
   hcRate?: number;
   /**
    * @remarks
-   * The health check threshold. Unit: packets. The recommended value is **8**. This value specifies the number of probe packets sent during a health check.
+   * The health check threshold. Unit: count. The recommended value is **8**. This parameter specifies the number of probe packets sent during a health check.
    * 
    * @example
    * 8
@@ -67,7 +67,7 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
    * @remarks
    * The name of the router interface.
    * 
-   * The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
+   * The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).
    * 
    * @example
    * TEST
@@ -99,11 +99,11 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
   oppositeRouterId?: string;
   /**
    * @remarks
-   * The type of the vRouter to which the peer router interface belongs. Valid values:
+   * The type of the router to which the peer router interface belongs. Valid values:
    * 
    * - **VRouter**: vRouter.
    * 
-   * - **VBR** (default): Virtual Border Router (VBR).
+   * - **VBR** (default): Virtual Border Router.
    * 
    * @example
    * VBR
@@ -114,7 +114,7 @@ export class ModifyRouterInterfaceAttributeRequest extends $dara.Model {
    * @remarks
    * The region ID of the router interface.
    * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 

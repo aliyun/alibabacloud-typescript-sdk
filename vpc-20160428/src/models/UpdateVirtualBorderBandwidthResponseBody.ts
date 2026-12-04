@@ -15,8 +15,10 @@ export class UpdateVirtualBorderBandwidthResponseBody extends $dara.Model {
    * @remarks
    * The HTTP status code.
    * 
+   * > This field returns 0 when the call is successful. To determine whether the modification is successful, check whether Success is true and Code is "200". Do not use a value of 0 for this field to determine failure.
+   * 
    * @example
-   * 200
+   * 0
    */
   httpStatusCode?: number;
   /**
