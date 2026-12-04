@@ -2,12 +2,12 @@ import * as $dara from '@darabonba/typescript';
 export declare class SetAgentCreditQuotaRequest extends $dara.Model {
     /**
      * @remarks
-     * The list of Agent IDs.
+     * The list of agent IDs.
      */
     agentIds?: string[];
     /**
      * @remarks
-     * The Agent type.
+     * The agent type.
      *
      * @example
      * JVSClaw
@@ -31,10 +31,10 @@ export declare class SetAgentCreditQuotaRequest extends $dara.Model {
     creditQuota?: number;
     /**
      * @remarks
-     * The operator scenarios type. Valid values:
-     * - If this parameter is not specified or is set to NaturalMonthlyOwn: calendar month exclusive.
-     * - JzYearlyShare: Jiaozi yearly shared.
-     * - JzYearlyOwn: Jiaozi yearly exclusive.
+     * The type of operator scenarios. Valid values:
+     * - NaturalMonthlyOwn or not specified: natural monthly exclusive
+     * - JzYearlyShare: Jz yearly shared
+     * - JzYearlyOwn: Jz yearly exclusive
      *
      * @example
      * NaturalMonthlyOwn

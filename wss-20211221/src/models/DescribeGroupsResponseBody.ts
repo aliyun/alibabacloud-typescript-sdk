@@ -10,7 +10,7 @@ export class DescribeGroupsResponseBodyGroupsInstancesUsageAlertRule extends $da
   contactGroupNames?: string[];
   /**
    * @remarks
-   * The last trigger time.
+   * The last time the alert was triggered.
    * 
    * @example
    * 2026-07-23 10:20:30
@@ -63,7 +63,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The expiration time. The time is in ISO 8601 format and the UTC time zone.
+   * The expiration time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2026-09-05T15:59Z
@@ -95,7 +95,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The purchase period.
+   * The purchase cycle.
    * 
    * @example
    * 1
@@ -103,7 +103,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2026-10-01 00:00:00
@@ -111,7 +111,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   periodEndTime?: string;
   /**
    * @remarks
-   * The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2026-09-01 00:00:00
@@ -119,7 +119,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   periodStartTime?: string;
   /**
    * @remarks
-   * The period unit.
+   * The cycle unit.
    * 
    * @example
    * Year
@@ -143,7 +143,7 @@ export class DescribeGroupsResponseBodyGroupsInstances extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The start time. The time is in ISO 8601 format and the UTC time zone.
+   * The start time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2026-08-05T02:31Z

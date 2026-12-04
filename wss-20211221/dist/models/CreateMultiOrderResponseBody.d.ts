@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateMultiOrderResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The list of order IDs.
+     * The order IDs.
      */
     orderIds?: number[];
     /**

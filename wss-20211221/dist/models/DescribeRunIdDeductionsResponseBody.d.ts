@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeRunIdDeductionsResponseBodyDeductions extends $dara.Model {
     /**
      * @remarks
-     * The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+     * The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
      *
      * @example
      * OpenClaw
@@ -10,7 +10,7 @@ export declare class DescribeRunIdDeductionsResponseBodyDeductions extends $dara
     agentType?: string;
     /**
      * @remarks
-     * The end time of the period. The time is in ISO 8601 format and displayed in UTC.
+     * The end time of the period. The time is in ISO 8601 format and UTC time zone.
      *
      * @example
      * 2024-07-31T03:00Z
@@ -42,7 +42,7 @@ export declare class DescribeRunIdDeductionsResponseBodyDeductions extends $dara
     model?: string;
     /**
      * @remarks
-     * The ID of the credit or package.
+     * The credit or package ID.
      *
      * @example
      * crp-xxx
@@ -74,7 +74,7 @@ export declare class DescribeRunIdDeductionsResponseBodyDeductions extends $dara
     runId?: string;
     /**
      * @remarks
-     * The start time. The time is in ISO 8601 format and displayed in UTC.
+     * The start time. The time is in ISO 8601 format and UTC time zone.
      *
      * @example
      * 2025-12-16T02:10:00Z
@@ -90,7 +90,7 @@ export declare class DescribeRunIdDeductionsResponseBodyDeductions extends $dara
     summary?: string;
     /**
      * @remarks
-     * The usage duration. Unit: seconds. Do not use this field in AI scenarios.
+     * The usage duration. Unit: seconds. Do not use this field for AI scenarios.
      *
      * @example
      * 360000000
@@ -131,7 +131,7 @@ export declare class DescribeRunIdDeductionsResponseBody extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+     * The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
      *
      * @example
      * eyJvZmZzZXQiOjIwfQ==
@@ -147,7 +147,7 @@ export declare class DescribeRunIdDeductionsResponseBody extends $dara.Model {
     pageNum?: number;
     /**
      * @remarks
-     * The Settings for the number of entries per page during paging in a paged query.
+     * The paging Settings for the number of entries per page in a paged query.
      *
      * @example
      * 100
@@ -171,7 +171,7 @@ export declare class DescribeRunIdDeductionsResponseBody extends $dara.Model {
     totalCount?: number;
     /**
      * @remarks
-     * The total usage duration. Unit: seconds. Do not use this field in AI scenarios.
+     * The total usage duration. Unit: seconds. Do not use this field for AI scenarios.
      *
      * @example
      * 100000
@@ -179,7 +179,7 @@ export declare class DescribeRunIdDeductionsResponseBody extends $dara.Model {
     totalUsedTime?: number;
     /**
      * @remarks
-     * The total used credits that meet the conditions.
+     * The total credits used that meet the specified conditions.
      *
      * @example
      * 1.23

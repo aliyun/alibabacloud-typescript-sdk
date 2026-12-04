@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of sold instance IDs, which is used to specify the instances for this operation.
+   * The list of sold instance IDs. This parameter is used to specify the instances for the current operation.
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The maximum number of records to return per query.
+   * The maximum number of entries to return per query.
    * 
    * @example
    * 20
@@ -18,7 +18,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+   * The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k=
@@ -28,12 +28,12 @@ export class DescribeInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to query only instances that are not associated with a business resource ID. Valid values:
    * - true: Queries only unassociated instances.
-   * - false or empty: Does not filter by this condition.
+   * - false or not specified: Does not filter by this condition.
    */
   noResourceId?: boolean;
   /**
    * @remarks
-   * The list of instance property names to be filtered.
+   * The list of instance property names for filtering.
    */
   propertyKeyList?: string[];
   /**
@@ -43,7 +43,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   resourceIds?: string[];
   /**
    * @remarks
-   * The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+   * The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of instance statuses used for filtering. You can use NORMAL, DELETED, PENDING, and EXPIRED. ARCHIVED indicates the historical archived status.
+   * The list of instance statuses for filtering. Valid values: NORMAL, DELETED, PENDING, EXPIRED, and ARCHIVED. ARCHIVED indicates the historical archived status.
    */
   stateList?: string[];
   static names(): { [key: string]: string } {

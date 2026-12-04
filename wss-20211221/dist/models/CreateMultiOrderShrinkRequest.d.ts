@@ -24,9 +24,9 @@ export declare class CreateMultiOrderShrinkRequestOrderItemsComponents extends $
      *    - Linux
      * - RootDiskSize (GiB): 80
      * - RootDiskCategory: [Enum]
-     *    - cloud_efficiency (ultra cloud disk)
-     *    - cloud_auto (ESSD AutoPL cloud disk)
-     *    - cloud_essd (enhanced standard SSD, supported only by specific instance types)
+     *    - cloud_efficiency (Ultra cloud disk)
+     *    - cloud_auto (Auto cloud disk)
+     *    - cloud_essd (Enhanced standard SSD, supported only by specific instance types)
      * - RootPerformanceLevel: [Enum]
      *    - PL0
      *    - PL1
@@ -91,7 +91,7 @@ export declare class CreateMultiOrderShrinkRequestOrderItems extends $dara.Model
     components?: CreateMultiOrderShrinkRequestOrderItemsComponents[];
     /**
      * @remarks
-     * The list of instance IDs.
+     * The instance IDs.
      */
     instanceIds?: string[];
     /**
@@ -106,9 +106,9 @@ export declare class CreateMultiOrderShrinkRequestOrderItems extends $dara.Model
      * @remarks
      * The subscription period. Valid values:
      *
-     * - If `PeriodUnit` is set to `Year`, valid values are 1, 2, 3, and 5.
+     * - When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.
      *
-     * - If `PeriodUnit` is set to `Month`, valid values are 1, 2, 3, and 6.
+     * - When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
      *
      * @example
      * 1
@@ -116,7 +116,7 @@ export declare class CreateMultiOrderShrinkRequestOrderItems extends $dara.Model
     period?: number;
     /**
      * @remarks
-     * The unit of the subscription period for the subscription instance.
+     * The unit of the subscription period for subscription instances.
      *
      * > This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.
      *
@@ -126,7 +126,7 @@ export declare class CreateMultiOrderShrinkRequestOrderItems extends $dara.Model
     periodUnit?: string;
     /**
      * @remarks
-     * The ID of the promotion.
+     * The promotion ID.
      *
      * @example
      * youhuiquan_promotion_option_id_for_blank
@@ -134,8 +134,8 @@ export declare class CreateMultiOrderShrinkRequestOrderItems extends $dara.Model
     promotionId?: string;
     /**
      * @remarks
-     * The list of resource IDs.
-     * > For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to `create`.
+     * The resource IDs.
+     * > For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.
      */
     resourceIds?: string[];
     /**
@@ -193,6 +193,9 @@ export declare class CreateMultiOrderShrinkRequest extends $dara.Model {
     /**
      * @remarks
      * The extended properties.
+     *
+     * @example
+     * {"PackageUsedUpStrategyKey":"Postpaid"}
      */
     propertiesShrink?: string;
     /**

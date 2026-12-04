@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     /**
      * @remarks
-     * The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+     * The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
      *
      * @example
      * JVSCopilot、JVSClaw、OpenClaw
@@ -39,7 +39,7 @@ export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     consumeWyId?: string;
     /**
      * @remarks
-     * The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.
+     * The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.
      */
     consumeWyIds?: string[];
     /**
@@ -65,7 +65,7 @@ export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     endTime?: number;
     /**
      * @remarks
-     * The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.
+     * The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.
      */
     groupByFields?: string[];
     /**
@@ -99,7 +99,7 @@ export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     instanceIdType?: string;
     /**
      * @remarks
-     * The list of cloud computer IDs. If this field is specified, the PackageIds field is required.
+     * The list of cloud computer IDs. If this field is specified, the `PackageIds` field is required.
      */
     instanceIds?: string[];
     /**
@@ -120,7 +120,7 @@ export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     model?: string;
     /**
      * @remarks
-     * The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+     * The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
      *
      * @example
      * eyJvZmZzZXQiOjIwfQ==
@@ -141,7 +141,7 @@ export declare class DescribeRunIdDeductionsRequest extends $dara.Model {
     pageNum?: number;
     /**
      * @remarks
-     * The Settings for the number of entries per page during paging in a paged query.
+     * The paging Settings for the number of entries per page in a paged query.
      *
      * @example
      * 100

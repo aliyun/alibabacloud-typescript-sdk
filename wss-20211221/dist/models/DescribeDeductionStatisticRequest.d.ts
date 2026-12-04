@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeDeductionStatisticRequestPeriods extends $dara.Model {
     /**
      * @remarks
-     * The base time in the YYYY-MM-DD format.
+     * The base time. The format is YYYY-MM-DD.
      *
      * @example
      * 2024-01-01
@@ -10,7 +10,7 @@ export declare class DescribeDeductionStatisticRequestPeriods extends $dara.Mode
     baseTime?: string;
     /**
      * @remarks
-     * The time period unit. For more information, see the `PeriodUnit` enumeration.
+     * The unit of the time period. For more information, see the PeriodUnit enum.
      *
      * @example
      * Year
@@ -30,7 +30,7 @@ export declare class DescribeDeductionStatisticRequestPeriods extends $dara.Mode
 export declare class DescribeDeductionStatisticRequest extends $dara.Model {
     /**
      * @remarks
-     * The end time of the query. UNIX timestamp, in milliseconds.
+     * The end time of the query. The value is a UNIX timestamp in milliseconds.
      *
      * @example
      * 1749176040000
@@ -38,12 +38,12 @@ export declare class DescribeDeductionStatisticRequest extends $dara.Model {
     endTime?: number;
     /**
      * @remarks
-     * The list of instance IDs in JSON array format.
+     * The list of instance IDs. The value is a JSON array.
      */
     instanceIds?: string[];
     /**
      * @remarks
-     * The list of time periods in JSON array format. Each element is a `PeriodParam` object.
+     * The list of time periods. The value is a JSON array, and each element is a PeriodParam object.
      *
      * **if can be null:**
      * true
@@ -51,12 +51,12 @@ export declare class DescribeDeductionStatisticRequest extends $dara.Model {
     periods?: DescribeDeductionStatisticRequestPeriods[];
     /**
      * @remarks
-     * The list of resource types in JSON array format.
+     * The list of resource types. The value is a JSON array.
      */
     resourceTypes?: string[];
     /**
      * @remarks
-     * The start time of the query. UNIX timestamp, in milliseconds.
+     * The start time of the query. The value is a UNIX timestamp in milliseconds.
      *
      * @example
      * 1774022400000

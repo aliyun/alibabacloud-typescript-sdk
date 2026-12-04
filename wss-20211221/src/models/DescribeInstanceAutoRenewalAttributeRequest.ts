@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceAutoRenewalAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+   * The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
    */
   autoRenewal?: boolean;
   /**
    * @remarks
-   * The list of instance IDs for which to query the auto-renewal status.
+   * The list of instance IDs for which you want to query the auto-renewal status.
    */
   instanceIdList?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return per query.
+   * The maximum number of records to return for a single query.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class DescribeInstanceAutoRenewalAttributeRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+   * The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k=
@@ -47,7 +47,7 @@ export class DescribeInstanceAutoRenewalAttributeRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The resource type. Valid value: CorePackage (core-hour package).
+   * The resource type. Valid value: CorePackage for core-hour packages.
    * 
    * @example
    * CorePackage

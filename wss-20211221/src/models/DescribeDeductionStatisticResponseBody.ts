@@ -13,7 +13,7 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
   aliUid?: number;
   /**
    * @remarks
-   * The creation time in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-01-01 00:00:00
@@ -21,7 +21,7 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
   createTime?: string;
   /**
    * @remarks
-   * The end time in the YYYY-MM-DD HH:mm:ss format.
+   * The end time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-31 23:59:59
@@ -29,7 +29,7 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
   endTime?: string;
   /**
    * @remarks
-   * The expiration time in the YYYY-MM-DD HH:mm:ss format.
+   * The expiration time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-12-31 23:59:59
@@ -53,15 +53,15 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
   groupResourceType?: string;
   /**
    * @remarks
-   * Indicates whether LingXiao is excluded.
+   * Specifies whether Lingxiao is not used.
    */
   noLx?: boolean;
   /**
    * @remarks
-   * The source when LingXiao is excluded.
+   * The source when Lingxiao is not used.
    * 
    * @example
-   * 无凌霄来源示例值
+   * Sample value for the source when Lingxiao is not used
    */
   noLxSource?: string;
   /**
@@ -82,7 +82,7 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
   resourceType?: string;
   /**
    * @remarks
-   * The start time in the YYYY-MM-DD HH:mm:ss format.
+   * The start time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-01-01 00:00:00
@@ -162,7 +162,7 @@ export class DescribeDeductionStatisticResponseBodyDataAvailableCorePackages ext
 export class DescribeDeductionStatisticResponseBodyDataDeductions extends $dara.Model {
   /**
    * @remarks
-   * The consumption duration, in seconds.
+   * The consumption duration in seconds.
    * 
    * @example
    * 7000
@@ -170,7 +170,7 @@ export class DescribeDeductionStatisticResponseBodyDataDeductions extends $dara.
   consumeSecond?: number;
   /**
    * @remarks
-   * The deduction date in the YYYY-MM-DD format.
+   * The deduction date. The format is YYYY-MM-DD.
    * 
    * @example
    * 2024-01-01
@@ -212,7 +212,7 @@ export class DescribeDeductionStatisticResponseBodyDataDeductions extends $dara.
 export class DescribeDeductionStatisticResponseBodyDataUsages extends $dara.Model {
   /**
    * @remarks
-   * **The consumption duration, in seconds.**
+   * **The consumption duration in seconds.**
    * 
    * @example
    * 6000
@@ -262,17 +262,17 @@ export class DescribeDeductionStatisticResponseBodyDataUsages extends $dara.Mode
 export class DescribeDeductionStatisticResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * **The list of available core-hour package resources.**
+   * **The active core-hour package resources.**
    */
   availableCorePackages?: DescribeDeductionStatisticResponseBodyDataAvailableCorePackages[];
   /**
    * @remarks
-   * The deduction details.
+   * The details of the deduction data.
    */
   deductions?: DescribeDeductionStatisticResponseBodyDataDeductions[];
   /**
    * @remarks
-   * **The list of usage records.**
+   * **The usage list.**
    */
   usages?: DescribeDeductionStatisticResponseBodyDataUsages[];
   static names(): { [key: string]: string } {

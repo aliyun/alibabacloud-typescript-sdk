@@ -13,7 +13,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute e
   aliUid?: number;
   /**
    * @remarks
-   * The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+   * The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
    */
   autoRenewal?: boolean;
   /**
@@ -52,7 +52,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute e
 export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of records that meet the query conditions.
    * 
    * @example
    * 10
@@ -60,12 +60,12 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * The list of instances and their auto-renewal status.
+   * The list of instances and their auto-renewal statuses.
    */
   instanceAttribute?: DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute[];
   /**
    * @remarks
-   * The maximum number of entries to return per query.
+   * The maximum number of records to return for a single query.
    * 
    * @example
    * 20
@@ -73,7 +73,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   maxResults?: number;
   /**
    * @remarks
-   * The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+   * The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k=
@@ -81,7 +81,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   nextToken?: string;
   /**
    * @remarks
-   * The page number for paging, starting from 1.
+   * The page number of the paging query, starting from 1.
    * 
    * @example
    * 1
@@ -89,7 +89,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   pageNo?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page.
+   * The maximum number of records returned per page.
    * 
    * @example
    * 20
@@ -97,7 +97,7 @@ export class DescribeInstanceAutoRenewalAttributeResponseBody extends $dara.Mode
   pageSize?: number;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to troubleshoot issues.
+   * The unique ID of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 72481C12-69AB-5CE1-8A35-A8EFA921****

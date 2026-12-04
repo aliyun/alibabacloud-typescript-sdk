@@ -2,10 +2,10 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeGroupsRequest extends $dara.Model {
     /**
      * @remarks
-     * The end time of the period.
+     * The end time of the cycle. Use a UNIX timestamp in milliseconds.
      *
      * @example
-     * 2026-03-28T02:06:00Z
+     * 1785205179000
      */
     endTime?: number;
     /**
@@ -51,10 +51,10 @@ export declare class DescribeGroupsRequest extends $dara.Model {
     resourceIds?: string[];
     /**
      * @remarks
-     * The start time of the period.
+     * The start time of the cycle. Use a UNIX timestamp in milliseconds.
      *
      * @example
-     * 2026-03-25 10:26:44
+     * 1785205179000
      */
     startTime?: number;
     /**
@@ -64,10 +64,12 @@ export declare class DescribeGroupsRequest extends $dara.Model {
     states?: string[];
     /**
      * @remarks
-     * The effective period used for the query.
+     * Specifies whether to query by the effective cycle of the resource. Valid values:
+     * - true: Uses StartTime and EndTime to filter the start time of the cycle.
+     * - false: Filters the creation time.
      *
      * @example
-     * true/false
+     * true
      */
     timeUsingPeriod?: boolean;
     static names(): {

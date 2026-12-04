@@ -34,7 +34,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     deductionType?: string;
     /**
      * @remarks
-     * The Cloud Desktop ID.
+     * The cloud desktop ID.
      *
      * @example
      * ecd-6wye9optu0kag****
@@ -77,7 +77,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
      * The instance ID.
      *
      * @example
-     * A specific instance ID
+     * Specific instance ID
      */
     instanceId?: string;
     /**
@@ -90,7 +90,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     instanceState?: string;
     /**
      * @remarks
-     * The instance specifications for the deduction.
+     * The instance specifications of the deduction.
      *
      * @example
      * ec.agentbay-pc
@@ -98,7 +98,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     instanceType?: string;
     /**
      * @remarks
-     * The memory. Unit: MB.
+     * The memory size. Unit: MB.
      *
      * @example
      * 8192
@@ -122,7 +122,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     osType?: string;
     /**
      * @remarks
-     * The ID of the credit package.
+     * The credit package ID.
      *
      * @example
      * crp-xxx
@@ -194,7 +194,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     usedTime?: number;
     /**
      * @remarks
-     * The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.
+     * The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.
      *
      * @example
      * 1.0000
@@ -202,7 +202,7 @@ export declare class DescribePackageDeductionsResponseBodyDeductions extends $da
     usedTimeDecimal?: string;
     /**
      * @remarks
-     * The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
+     * The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
      *
      * @example
      * 3600
@@ -235,7 +235,7 @@ export declare class DescribePackageDeductionsResponseBody extends $dara.Model {
     pageNum?: number;
     /**
      * @remarks
-     * The number of entries per page in the Settings for paging during a paged query.
+     * The number of entries per page in a paged query.
      *
      * @example
      * 100
@@ -251,7 +251,7 @@ export declare class DescribePackageDeductionsResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The total number of core-hour package deduction details queried.
+     * The total number of deduction details of the core-hour package.
      *
      * @example
      * 100
@@ -259,7 +259,7 @@ export declare class DescribePackageDeductionsResponseBody extends $dara.Model {
     totalCount?: number;
     /**
      * @remarks
-     * The total deducted core-hours.
+     * The total number of deducted core-hours.
      *
      * @example
      * 10.1
@@ -275,7 +275,7 @@ export declare class DescribePackageDeductionsResponseBody extends $dara.Model {
     totalUsedTime?: number;
     /**
      * @remarks
-     * The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
+     * The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
      *
      * @example
      * 10.0000

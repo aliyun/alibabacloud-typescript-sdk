@@ -26,7 +26,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+   * The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
    * 
    * @example
    * fb4dc579c48ffbea
@@ -34,7 +34,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   consumeWyId?: string;
   /**
    * @remarks
-   * The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+   * The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
    */
   consumeWyIds?: string[];
   /**
@@ -60,7 +60,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The list of resource group types.
+   * The list of group resource types.
    */
   groupResourceTypes?: string[];
   /**
@@ -81,7 +81,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   instanceIdType?: string;
   /**
    * @remarks
-   * The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.
+   * The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.
    */
   instanceIds?: string[];
   /**
@@ -107,7 +107,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.
+   * The number of entries per page in the paging settings for a paged query. Maximum value: 100.
    * 
    * @example
    * 100
@@ -149,7 +149,7 @@ export class DescribePackageDeductionsRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+   * The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
    * 
    * @example
    * fb4dc579c48ffbea

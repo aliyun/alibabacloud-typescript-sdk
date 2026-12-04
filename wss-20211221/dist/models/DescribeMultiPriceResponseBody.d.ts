@@ -10,7 +10,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsMod
     discountPrice?: number;
     /**
      * @remarks
-     * The module code.
+     * The code of the module.
      *
      * @example
      * DesktopType
@@ -18,15 +18,15 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsMod
     moduleCode?: string;
     /**
      * @remarks
-     * The module name.
+     * The name of the module.
      *
      * @example
-     * Enterprise Office - 8C32G
+     * Enterprise Office-8C32G
      */
     moduleName?: string;
     /**
      * @remarks
-     * The module value.
+     * The value of the module.
      *
      * @example
      * eds.enterprise_office.8c32g
@@ -42,7 +42,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsMod
     originalPrice?: number;
     /**
      * @remarks
-     * The savings plan discount price.
+     * The discount price of the savings plan.
      *
      * @example
      * 0
@@ -94,7 +94,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsPri
     resourceType?: string;
     /**
      * @remarks
-     * The savings plan recommended price.
+     * The recommended price of the savings plan.
      *
      * @example
      * 0
@@ -152,7 +152,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePriceDetails ex
 export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions extends $dara.Model {
     /**
      * @remarks
-     * The promotion activity ID.
+     * The ID of the promotion activity.
      *
      * @example
      * 123456****
@@ -181,7 +181,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
     optionCode?: string;
     /**
      * @remarks
-     * The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.
+     * The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.
      *
      * @example
      * 10.00
@@ -189,7 +189,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
     priceBreakReduceValue?: string;
     /**
      * @remarks
-     * The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.
+     * The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.
      *
      * @example
      * 100.00
@@ -197,7 +197,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
     priceBreakThreshold?: string;
     /**
      * @remarks
-     * The description of the promotion.
+     * The description of the promotion information.
      *
      * @example
      * Promotion
@@ -205,7 +205,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
     promotionDesc?: string;
     /**
      * @remarks
-     * The promotion ID.
+     * The ID of the promotion activity.
      *
      * @example
      * youhuiquan_promotion_option_id_for_blank
@@ -213,15 +213,15 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
     promotionId?: string;
     /**
      * @remarks
-     * The promotion name.
+     * The name of the promotion activity.
      *
      * @example
-     * Promotion name
+     * Promotion activity name
      */
     promotionName?: string;
     /**
      * @remarks
-     * Indicates whether the promotion is selected.
+     * Indicates whether the promotion activity is selected.
      *
      * @example
      * true
@@ -249,7 +249,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPricePromotions exte
 export declare class DescribeMultiPriceResponseBodyPriceInfoPrice extends $dara.Model {
     /**
      * @remarks
-     * The currency unit. CNY for the China site. USD for the international site.
+     * The currency unit. CNY for the Chinese site and USD for the international site.
      *
      * @example
      * CNY
@@ -284,6 +284,9 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoPrice extends $dara.
     /**
      * @remarks
      * The unsubscribed instances and pricing details.
+     *
+     * @example
+     * {"ecd-1234567890abcdefg":100}
      */
     refundInstanceIdPriceMap?: {
         [key: string]: number;
@@ -326,7 +329,7 @@ export declare class DescribeMultiPriceResponseBodyPriceInfoRules extends $dara.
     description?: string;
     /**
      * @remarks
-     * The pricing rule ID. The value is an integer.
+     * The ID of the pricing rule. The value is an integer.
      *
      * @example
      * 1001

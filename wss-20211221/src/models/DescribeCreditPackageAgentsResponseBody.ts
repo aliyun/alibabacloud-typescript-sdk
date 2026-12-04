@@ -13,7 +13,7 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The time when the instance was created, in the YYYY-MM-DD HH:mm:ss format.
+   * The instance creation time in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2026-04-01 10:00:00
@@ -21,7 +21,7 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * **The ID of the currently active credit package instance.**
+   * **ID of the currently active credit package instance**
    * 
    * @example
    * cp-inst-001
@@ -45,7 +45,7 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * **The total number of credits.**
+   * **Total credits**
    * 
    * @example
    * 2000
@@ -53,7 +53,7 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
   totalCredit?: number;
   /**
    * @remarks
-   * **The number of credits used.**
+   * **Used credits**
    * 
    * @example
    * 100
@@ -61,7 +61,7 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
   usedCredit?: number;
   /**
    * @remarks
-   * **The alert threshold percentage (0–100).**
+   * **Alert threshold percentage (0-100)**
    * 
    * @example
    * 80
@@ -105,12 +105,12 @@ export class DescribeCreditPackageAgentsResponseBodyAgents extends $dara.Model {
 export class DescribeCreditPackageAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The agent list.
+   * The list of agents.
    */
   agents?: DescribeCreditPackageAgentsResponseBodyAgents[];
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries per page.
    * 
    * @example
    * 20
@@ -118,7 +118,7 @@ export class DescribeCreditPackageAgentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the `nextToken` value from the previous response.
+   * The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==
@@ -126,7 +126,7 @@ export class DescribeCreditPackageAgentsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request trace ID, which is used for troubleshooting.
+   * The request tracking ID for troubleshooting.
    * 
    * @example
    * xxxx-xxxx-xxxx

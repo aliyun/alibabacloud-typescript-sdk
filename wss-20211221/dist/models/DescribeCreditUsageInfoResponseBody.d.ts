@@ -30,7 +30,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoCr
 export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo extends $dara.Model {
     /**
      * @remarks
-     * The number of instances being deducted.
+     * The number of instances currently being deducted.
      *
      * @example
      * 23
@@ -58,7 +58,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRe
 export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo extends $dara.Model {
     /**
      * @remarks
-     * The number of currently available instances for the reported resources.
+     * The number of currently available instances for the registered resources.
      *
      * @example
      * 9976.00
@@ -76,7 +76,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     creditTrendList?: DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoCreditTrendList[];
     /**
      * @remarks
-     * The time when the current instance expires, in the `YYYY-MM-DD HH:mm:ss` format.
+     * The time when the current instance expires, in the YYYY-MM-DD HH:mm:ss format.
      *
      * @example
      * 2026-12-02 00:00:00
@@ -95,7 +95,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The remaining amount of the currently active credit package.
      *
      * @example
-     * Remaining credits for the current period
+     * 180
      */
     currentRemainCredit?: number;
     /**
@@ -103,7 +103,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The total amount of the currently active credit package.
      *
      * @example
-     * Credit quota for the current period
+     * 300
      */
     currentTotalCredit?: number;
     /**
@@ -111,7 +111,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The used amount of the currently active credit package.
      *
      * @example
-     * Credits consumed in the current period
+     * 120
      */
     currentUsedCredit?: number;
     /**
@@ -119,12 +119,12 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The credit usage in the last day.
      *
      * @example
-     * Credits consumed in the last day
+     * 12
      */
     dayUsedCredit?: number;
     /**
      * @remarks
-     * The last trigger time.
+     * The last triggered time.
      *
      * @example
      * 2026-05-02 10:10:10
@@ -132,7 +132,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     lastTriggeredAt?: string;
     /**
      * @remarks
-     * The credit quota for the current period.
+     * The credit quota in the current period.
      *
      * @example
      * 2000
@@ -140,7 +140,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     periodCreditQuota?: number;
     /**
      * @remarks
-     * The pay-as-you-go credits consumed in the current period.
+     * The pay-as-you-go credit consumption in the current period.
      *
      * @example
      * 240
@@ -148,7 +148,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     periodPayGoUsedCredit?: number;
     /**
      * @remarks
-     * The shared credits consumed in the current period.
+     * The shared credit consumption in the current period.
      *
      * @example
      * 120
@@ -164,7 +164,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     periodTotalCredit?: number;
     /**
      * @remarks
-     * The total credits consumed in the current period.
+     * The total credit consumption in the current period.
      *
      * @example
      * 360
@@ -183,7 +183,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The cumulative remaining billable credits.
      *
      * @example
-     * Remaining credits
+     * 640
      */
     remainCredit?: number;
     /**
@@ -193,7 +193,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     remainCreditInfo?: DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo;
     /**
      * @remarks
-     * The used quota for today.
+     * The used quota today.
      *
      * @example
      * 200
@@ -201,10 +201,10 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
     todayUsed?: string;
     /**
      * @remarks
-     * The cumulative total credits.
+     * The total cumulative credits.
      *
      * @example
-     * Credit quota
+     * 1000
      */
     totalCredit?: number;
     /**
@@ -220,7 +220,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The cumulative credit usage.
      *
      * @example
-     * Total credits consumed
+     * 360
      */
     totalUsedCredit?: number;
     /**
@@ -236,7 +236,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo e
      * The credit usage in the last week.
      *
      * @example
-     * Credits consumed in the last week
+     * 84
      */
     weekUsedCredit?: number;
     static names(): {
@@ -258,7 +258,7 @@ export declare class DescribeCreditUsageInfoResponseBodyUsageInfoList extends $d
     usageInfo?: DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo;
     /**
      * @remarks
-     * The primary key for usage. The value is `aliUid` when `UsageType` is `User`, the credit package instance ID when `UsageType` is `CreditPackage`, and the agent ID when `UsageType` is `Agent`.
+     * The primary key for usage. The value is `aliUid` when `UsageType=User`, the credit package instance ID when `UsageType=CreditPackage`, and `AgentId` when `UsageType=Agent`.
      *
      * @example
      * agent-abc
