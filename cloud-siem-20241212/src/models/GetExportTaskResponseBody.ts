@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetExportTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The task status. Valid values:
+   * The status of the task. Valid values:
    * - success: The export is successful.
    * - exporting: The export is in progress.
    * 
@@ -16,7 +16,7 @@ export class GetExportTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * The export type. Valid values:
-   * - incident_list: incident list.
+   * - incident_list: Event list.
    * 
    * @example
    * incident_list
@@ -24,7 +24,7 @@ export class GetExportTaskResponseBody extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * The file name.
+   * The name of the file.
    * 
    * @example
    * event_1193842352994186_17344888****.xlsx
@@ -40,7 +40,7 @@ export class GetExportTaskResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The export task ID.
+   * The ID of the export task.
    * 
    * @example
    * 400185
@@ -48,7 +48,7 @@ export class GetExportTaskResponseBody extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The download URL of the exported Excel file.
+   * The download link for the exported Excel file.
    * 
    * @example
    * https://cloud-siem-user-dataset.oss-cn-shanghai.aliyuncs.com/export_file/17661858******5/event_17661858******5_175748****.xlsx
@@ -64,7 +64,7 @@ export class GetExportTaskResponseBody extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9AAA9ED9-78F4-5021-86DC-D51C7511****

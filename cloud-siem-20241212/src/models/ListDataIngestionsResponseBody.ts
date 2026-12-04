@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   /**
    * @remarks
-   * The activation time. This value is a UNIX timestamp in milliseconds.
+   * The activation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -21,7 +21,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   capacityCount?: number;
   /**
    * @remarks
-   * The creation time. This value is a UNIX timestamp in milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123
@@ -47,7 +47,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionMode?: string;
   /**
    * @remarks
-   * Indicates whether the data ingestion mode is editable.
+   * Indicates whether the data ingestion mode can be edited.
    * 
    * @example
    * true
@@ -66,7 +66,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionState?: string;
   /**
    * @remarks
-   * The error code for the data ingestion exception state.
+   * The data ingestion exception status code.
    * 
    * @example
    * UserUnauthorized
@@ -74,7 +74,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionStateCode?: string;
   /**
    * @remarks
-   * The accessed state of data ingestion. Valid values:
+   * The data accessed state. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -102,7 +102,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionType?: string;
   /**
    * @remarks
-   * Indicates whether the data source is editable.
+   * Indicates whether the data source can be edited.
    * 
    * @example
    * true
@@ -118,7 +118,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * Indicates whether the normalization rule is editable.
+   * Indicates whether the normalization rule can be edited.
    * 
    * @example
    * true
@@ -158,7 +158,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   streamJobId?: string;
   /**
    * @remarks
-   * The update time. This value is a UNIX timestamp in milliseconds.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1733269771123

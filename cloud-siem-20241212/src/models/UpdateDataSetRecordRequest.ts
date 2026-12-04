@@ -26,8 +26,8 @@ export class UpdateDataSetRecordRequest extends $dara.Model {
    * The content of the dataset records in JSON array format.
    * 
    * @example
-   * [{\\"ip\\":\\"1.1.1.1\\",\\"userid\\":\\"1234\\",\\"name\\":\\"a12401\\"},
-   *  {\\"ip\\":\\"2.2.2.2\\",\\"userid\\":\\"33333\\",\\"name\\":\\"a12401\\"}]
+   * [{\"ip\":\"1.1.1.1\",\"userid\":\"1234\",\"name\":\"a12401\"},
+   *  {\"ip\":\"2.2.2.2\",\"userid\":\"33333\",\"name\":\"a12401\"}]
    */
   dataSetRecords?: string;
   /**

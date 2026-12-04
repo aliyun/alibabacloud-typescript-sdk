@@ -31,7 +31,7 @@ export class UpdateDataStorageTtlRequest extends $dara.Model {
   logStoreHotTtl?: string;
   /**
    * @remarks
-   * The name of the Logstore for Threat Analysis.
+   * The name of the user Logstore for Threat Analysis. Valid values are the Logstore names returned in NormalizationLogStores (normalized data Logstores) or SasLogStores (Security Center raw Logstores) by the GetDataStorage operation. You cannot configure the storage duration for record Logstores in RecordLogStores.
    * 
    * @example
    * network-activity
@@ -48,8 +48,8 @@ export class UpdateDataStorageTtlRequest extends $dara.Model {
   /**
    * @remarks
    * The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou

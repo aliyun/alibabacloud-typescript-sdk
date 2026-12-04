@@ -32,7 +32,7 @@ export class SetDefaultNormalizationRuleVersionResponseBodyNormalizationRuleVers
    * The expression of the normalization rule.
    * 
    * @example
-   * * | pack-fields -include=\\"[\\s\\S]+\\" as extend_content
+   * * | pack-fields -include=\"[\s\S]+\" as extend_content
    */
   normalizationRuleExpression?: string;
   /**

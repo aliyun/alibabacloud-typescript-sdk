@@ -10,7 +10,7 @@ export class ExecuteLogQueryResponseBody extends $dara.Model {
   queryResult?: any[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

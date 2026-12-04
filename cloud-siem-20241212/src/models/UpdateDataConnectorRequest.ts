@@ -32,7 +32,7 @@ export class UpdateDataConnectorRequest extends $dara.Model {
    * The configuration information of the collector.
    * 
    * @example
-   * {\\"regionId\\":\\"cn-hangzhou\\",\\"bucket\\":\\"actiontrail-logs-1481501495248334-d776c375\\",\\"format\\":{\\"type\\":\\"JSON\\"},\\"encoding\\":\\"UTF-8\\",\\"compressFormat\\":\\"autoDetect\\",\\"interval\\":\\"5m\\"}
+   * {\"regionId\":\"cn-hangzhou\",\"bucket\":\"actiontrail-logs-1481501495248334-d776c375\",\"format\":{\"type\":\"JSON\"},\"encoding\":\"UTF-8\",\"compressFormat\":\"autoDetect\",\"interval\":\"5m\"}
    */
   dataConnectorConfig?: string;
   /**

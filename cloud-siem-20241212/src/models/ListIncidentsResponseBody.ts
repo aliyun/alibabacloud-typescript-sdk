@@ -61,7 +61,7 @@ export class ListIncidentsResponseBodyIncidents extends $dara.Model {
    * The description of the incident.
    * 
    * @example
-   * Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user
+   * Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user
    */
   incidentDescription?: string;
   /**
@@ -83,10 +83,10 @@ export class ListIncidentsResponseBodyIncidents extends $dara.Model {
   /**
    * @remarks
    * The status of the incident. Valid values:
-   * - 0: Unprocessed.
+   * - 0: Unhandled.
    * - 1: Processing.
    * - 5: Processing failed.
-   * - 10: Processed.
+   * - 10: Handled.
    * 
    * @example
    * 0
@@ -249,7 +249,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   incidents?: ListIncidentsResponseBodyIncidents[];
   /**
    * @remarks
-   * The maximum number of entries to return in this call.
+   * The maximum number of entries to return in this request.
    * 
    * @example
    * 50
@@ -257,7 +257,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+   * The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -265,7 +265,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The current page number.
+   * The page number of the current page.
    * 
    * @example
    * 1
@@ -281,7 +281,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request message ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

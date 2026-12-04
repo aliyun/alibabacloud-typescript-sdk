@@ -216,9 +216,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
    * @remarks
    * The ID of the alert template for the detection rule. Valid values:
    * - ALERT_ACTIVITY: other alerts
-   * - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
+   * - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
    * - FIREWALL_ALERT_ACTIVITY: firewall alerts
-   * - WAF_ALERT_ACTIVITY: web application firewall alerts
+   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
    * 
    * @example
    * ALERT_ACTIVITY
@@ -269,12 +269,12 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
    * The alerting type mapping.
    * 
    * @example
-   * 进程异常行为
+   * Abnormal process behavior
    */
   alertTypeMapping?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1794302020000
@@ -286,17 +286,17 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
    * 
    * @example
    * *|set session mode=scan;SELECT * FROM log
-   * WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+   * WHERE schema = \"PROCESS_START_ACTIVITY\"
    * AND (
-   *     proc_path LIKE \\"%/groups\\"
+   *     proc_path LIKE \"%/groups\"
    *     OR (
    *         (
-   *             proc_path LIKE \\"%/cat\\"
-   *             OR proc_path LIKE \\"%/head\\"
-   *             OR proc_path LIKE \\"%/tail\\"
-   *             OR proc_path LIKE \\"%/more\\"
+   *             proc_path LIKE \"%/cat\"
+   *             OR proc_path LIKE \"%/head\"
+   *             OR proc_path LIKE \"%/tail\"
+   *             OR proc_path LIKE \"%/more\"
    *         )
-   *         AND cmdline LIKE \\"%/etc/group%\\"
+   *         AND cmdline LIKE \"%/etc/group%\"
    *     )
    * )
    */
@@ -346,6 +346,28 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   detectionRuleStatus?: string;
   /**
    * @remarks
+   * The ID of the detection rule template.
+   * 
+   * @example
+   * cfw-out-ip_aegis-netstat
+   * 
+   * **if can be null:**
+   * true
+   */
+  detectionRuleTemplateId?: string;
+  /**
+   * @remarks
+   * The version of the detection rule template.
+   * 
+   * @example
+   * v1.0.0
+   * 
+   * **if can be null:**
+   * true
+   */
+  detectionRuleTemplateVersion?: string;
+  /**
+   * @remarks
    * The type of the detection rule. Valid values:
    * - preset: preset detection rule
    * - custom: custom detection rule
@@ -362,7 +384,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   entityMappings?: ListDetectionRulesResponseBodyDetectionRulesEntityMappings[];
   /**
    * @remarks
-   * The event aggregation period configuration.
+   * The incident aggregation period configuration.
    * 
    * @example
    * 5m
@@ -370,12 +392,12 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   incidentAggregationExpression?: string;
   /**
    * @remarks
-   * The event aggregation type. Valid values:
-   * - none: no event generation
-   * - graph_compute: graph computing (supported by predefined rules)
-   * - expert: expert rules
+   * The incident aggregation type. Valid values:
+   * - none: no event generated
+   * - graph_compute: graph computing (supported by preset rules)
+   * - expert: expert rule
    * - passthrough: alerting pass-through (one-to-one)
-   * - window: similar event aggregation (window)
+   * - window: homogeneous aggregation (window)
    * 
    * @example
    * passthrough
@@ -404,7 +426,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   playbook?: ListDetectionRulesResponseBodyDetectionRulesPlaybook;
   /**
    * @remarks
-   * The custom parameters of the playbook.
+   * The user-defined parameters of the playbook.
    * 
    * @example
    * {
@@ -424,7 +446,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The start time of the schedule. The value is a 13-digit timestamp.
+   * The start time of the schedule. The value is a 13-digit UNIX timestamp.
    * 
    * @example
    * 1733269771123
@@ -440,7 +462,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleExpression?: string;
   /**
    * @remarks
-   * The maximum number of retries for a timeout. Valid values: 1 to 100.
+   * The maximum number of retries after a timeout. Valid values: 1 to 100.
    * 
    * @example
    * 1
@@ -456,7 +478,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleMaxTimeout?: number;
   /**
    * @remarks
-   * The schedule type. Valid values:
+   * The scheduling type. Valid values:
    * - fixed_rate: fixed interval
    * - cron: cron expression
    * 
@@ -466,7 +488,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * The length of the schedule window.
+   * The length of the scheduling window.
    * 
    * @example
    * 5m
@@ -474,7 +496,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleWindow?: string;
   /**
    * @remarks
-   * The update time.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1794302022000
@@ -502,6 +524,8 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
       detectionRuleId: 'DetectionRuleId',
       detectionRuleName: 'DetectionRuleName',
       detectionRuleStatus: 'DetectionRuleStatus',
+      detectionRuleTemplateId: 'DetectionRuleTemplateId',
+      detectionRuleTemplateVersion: 'DetectionRuleTemplateVersion',
       detectionRuleType: 'DetectionRuleType',
       entityMappings: 'EntityMappings',
       incidentAggregationExpression: 'IncidentAggregationExpression',
@@ -543,6 +567,8 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
       detectionRuleId: 'string',
       detectionRuleName: 'string',
       detectionRuleStatus: 'string',
+      detectionRuleTemplateId: 'string',
+      detectionRuleTemplateVersion: 'string',
       detectionRuleType: 'string',
       entityMappings: { 'type': 'array', 'itemType': ListDetectionRulesResponseBodyDetectionRulesEntityMappings },
       incidentAggregationExpression: 'string',
@@ -593,7 +619,7 @@ export class ListDetectionRulesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to start the next query.
+   * The token for the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****

@@ -47,7 +47,7 @@ export class ListTrafficStatisticsShrinkRequest extends $dara.Model {
   regionTag?: number;
   /**
    * @remarks
-   * The user ID that the administrator switches to when viewing from another member\\"s perspective.
+   * The user ID that the administrator switches to when viewing from another member\"s perspective.
    * 
    * @example
    * 173326*******

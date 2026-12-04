@@ -45,17 +45,17 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldName?: string;
   /**
    * @remarks
-   * Specifies whether the key of a JSON normalization field is required.
+   * Indicates whether the key for a JSON normalization field is required.
    */
   normalizationFieldRequired?: boolean;
   /**
    * @remarks
-   * Specifies whether the normalization field name is a system built-in name.
+   * Indicates whether the key is a system built-in standard field name.
    */
   normalizationFieldReserved?: boolean;
   /**
    * @remarks
-   * Specifies whether the key of a JSON normalization field is tokenized.
+   * Indicates whether the key for a JSON normalization field is tokenized.
    */
   normalizationFieldTokenize?: boolean;
   /**
@@ -140,9 +140,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldExample?: string;
   /**
    * @remarks
-   * The source of the normalization field. Valid values:
-   * - preset: built-in.
-   * - custom: custom.
+   * The source of the normalization field. Valid values: preset and custom.
    * 
    * @example
    * preset
@@ -150,7 +148,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldFrom?: string;
   /**
    * @remarks
-   * Specifies whether indexes are created for all keys of a JSON normalization field.
+   * Indicates whether indexes are created for all keys of a JSON normalization field.
    */
   normalizationFieldJsonIndexAll?: boolean;
   /**
@@ -168,12 +166,12 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldName?: string;
   /**
    * @remarks
-   * Specifies whether the field is required.
+   * Indicates whether the field is required.
    */
   normalizationFieldRequired?: boolean;
   /**
    * @remarks
-   * Specifies whether the normalization field is required.
+   * Indicates whether the normalization field is required.
    * 
    * @example
    * true
@@ -181,7 +179,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldRequirement?: boolean;
   /**
    * @remarks
-   * Specifies whether the normalization field is reserved.
+   * Indicates whether the normalization field is reserved.
    * 
    * @example
    * true
@@ -189,7 +187,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationF
   normalizationFieldReserved?: boolean;
   /**
    * @remarks
-   * Specifies whether the normalization field is tokenized.
+   * Indicates whether the normalization field is tokenized.
    */
   normalizationFieldTokenize?: boolean;
   /**
@@ -300,7 +298,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchema extends $dara
   createTime?: number;
   /**
    * @remarks
-   * The ID of the normalized rule category.
+   * The ID of the normalization rule category.
    * 
    * @example
    * NETWORK_CATEGORY
@@ -308,7 +306,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchema extends $dara
   normalizationCategoryId?: string;
   /**
    * @remarks
-   * The source of the field. Valid values: normalized: normalized field, native: native field.
+   * The field source. Valid values: normalized: Normalized field, native: Native field.
    * 
    * @example
    * native
@@ -321,7 +319,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchema extends $dara
   normalizationFields?: GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields[];
   /**
    * @remarks
-   * The description of the normalization schema.
+   * The normalization schema description.
    * 
    * @example
    * Network 5-Tuple Logs
@@ -329,9 +327,7 @@ export class GetNormalizationSchemaResponseBodyNormalizationSchema extends $dara
   normalizationSchemaDescription?: string;
   /**
    * @remarks
-   * The source of the normalization schema. Valid values:
-   * - preset: predefined.
-   * - custom: custom.
+   * The source of the normalization schema. Valid values: preset and custom.
    * 
    * @example
    * preset

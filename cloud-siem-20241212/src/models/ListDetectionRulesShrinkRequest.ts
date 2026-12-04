@@ -94,8 +94,8 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
    * - none: No events are generated.
    * - graph_compute: Graph computing (supported by preset rules).
    * - expert: Expert rules.
-   * - passthrough: alerting pass-through (one-to-one).
-   * - window: Similar aggregation (window).
+   * - passthrough: Alerting pass-through (one-to-one).
+   * - window: Same-type aggregation (window).
    * 
    * @example
    * graph_compute
@@ -107,7 +107,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+   * Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
    * 
    * @example
    * zh
@@ -131,7 +131,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   logSchemaId?: string;
   /**
    * @remarks
-   * The collection of log schema IDs, which matches any schema by its full ID. If this parameter is not provided, this condition is not applied. If an explicit empty array is provided, zero records are returned. If both this parameter and LogSchemaId are provided, the intersection is used.
+   * The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.
    */
   logSchemaIdsShrink?: string;
   /**
@@ -144,7 +144,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to start the next query.
+   * The token for the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -188,7 +188,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: The assets are located in the Chinese mainland.
    * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
@@ -198,7 +198,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user whose perspective the administrator assumes.
+   * The ID of the user whose view the administrator switches to.
    * 
    * @example
    * 113091674488****

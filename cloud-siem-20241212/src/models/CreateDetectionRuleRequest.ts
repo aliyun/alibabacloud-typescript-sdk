@@ -122,17 +122,17 @@ export class CreateDetectionRuleRequest extends $dara.Model {
    * 
    * @example
    * *|set session mode=scan;SELECT * FROM log
-   * WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+   * WHERE schema = \"PROCESS_START_ACTIVITY\"
    * AND (
-   *     proc_path LIKE \\"%/groups\\"
+   *     proc_path LIKE \"%/groups\"
    *     OR (
    *         (
-   *             proc_path LIKE \\"%/cat\\"
-   *             OR proc_path LIKE \\"%/head\\"
-   *             OR proc_path LIKE \\"%/tail\\"
-   *             OR proc_path LIKE \\"%/more\\"
+   *             proc_path LIKE \"%/cat\"
+   *             OR proc_path LIKE \"%/head\"
+   *             OR proc_path LIKE \"%/tail\"
+   *             OR proc_path LIKE \"%/more\"
    *         )
-   *         AND cmdline LIKE \\"%/etc/group%\\"
+   *         AND cmdline LIKE \"%/etc/group%\"
    *     )
    * )
    */
@@ -208,7 +208,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
    * The entity mapping configuration.
    * 
    * @example
-   * [{\\"NormalizationSchemaId\\":\\"host\\",\\"NormalizationFieldMappings\\":[{\\"NormalizationFieldName\\":\\"uuid\\",\\"MappingFieldName\\":\\"host\\",\\"NormalizationFieldType\\":\\"varchar\\"}]}]
+   * [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
    */
   entityMappings?: string;
   /**

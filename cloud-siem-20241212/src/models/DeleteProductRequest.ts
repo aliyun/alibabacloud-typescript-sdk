@@ -3,9 +3,41 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteProductRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The language of the response message. Valid values:
+   * - **zh** (default): Chinese.
+   * - **en**: English.
+   * 
+   * @example
+   * zh
+   */
   lang?: string;
+  /**
+   * @remarks
+   * The product ID.
+   * 
+   * @example
+   * alibaba_cloud_sas
+   */
   productId?: string;
+  /**
+   * @remarks
+   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside China.
+   * 
+   * @example
+   * cn-hangzhou
+   */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the user whose perspective the administrator switches to.
+   * 
+   * @example
+   * 173326*******
+   */
   roleFor?: number;
   static names(): { [key: string]: string } {
     return {

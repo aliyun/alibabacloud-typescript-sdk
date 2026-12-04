@@ -35,10 +35,10 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the incident. Valid values:
-   * - 0: Unprocessed.
+   * - 0: Unhandled.
    * - 1: Processing.
    * - 5: Processing failed.
-   * - 10: Processed.
+   * - 10: Handled.
    * 
    * @example
    * 0
@@ -57,12 +57,12 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
    * The tags of the incident.
    * 
    * @example
-   * [{\\"data_source\\":[\\"sas\\"]}]
+   * [{\"data_source\":[\"sas\"]}]
    */
   incidentTags?: string;
   /**
    * @remarks
-   * The list of incident UUIDs. Separate multiple UUIDs with commas.
+   * The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
    */
   incidentUuidsShrink?: string;
   /**
@@ -71,7 +71,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+   * Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
    * 
    * @example
    * zh
@@ -79,7 +79,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return in this call.
+   * The maximum number of entries to return in this request.
    * 
    * @example
    * 10
@@ -87,7 +87,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+   * The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
    * 
    * @example
    * AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****
@@ -105,8 +105,8 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   orderDirection?: string;
   /**
    * @remarks
-   * The name of the field used to sort the list. Valid values:
-   * - GmtModified: The time when the incident was updated. This is the default value.
+   * The field used to sort the list. Valid values:
+   * - GmtModified: The time when the incident was updated (default).
    * - ThreatScore: The threat score.
    * 
    * @example
@@ -120,7 +120,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   owners?: string[];
   /**
    * @remarks
-   * The current page number.
+   * The page number of the current page.
    * 
    * This parameter is required.
    * 
@@ -140,9 +140,9 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside China.
+   * The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -166,7 +166,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   relateEntityId?: string;
   /**
    * @remarks
-   * The ID of the user whose view the administrator switches to.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -200,7 +200,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
    * - 1: Informational.
    * 
    * @example
-   * 5
+   * ["5","4"]
    */
   threatLevel?: string[];
   static names(): { [key: string]: string } {

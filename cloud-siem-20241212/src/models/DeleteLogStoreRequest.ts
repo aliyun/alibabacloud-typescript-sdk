@@ -8,7 +8,7 @@ export class DeleteLogStoreRequest extends $dara.Model {
    * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
-   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "The specified Lang can not be empty.".
+   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty."
    * 
    * @example
    * zh
@@ -16,11 +16,11 @@ export class DeleteLogStoreRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
-   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "SLS log project name is empty.".
+   * The name of the Simple Log Service project. Only channel-type projects are supported. The format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects.
+   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "SLS log project name is empty."
    * 
    * @example
-   * aliyun-cloudsiem-data-173326*******-cn-hangzhou
+   * aliyun-cloudsiem-channel-173326*******-cn-hangzhou
    */
   logProjectName?: string;
   /**
@@ -49,9 +49,9 @@ export class DeleteLogStoreRequest extends $dara.Model {
   logUserId?: number;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * The region where the data management center of Cloud Threat Detection and Response is located. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou

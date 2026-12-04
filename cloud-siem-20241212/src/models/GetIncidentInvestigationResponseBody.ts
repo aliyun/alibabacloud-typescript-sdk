@@ -48,7 +48,7 @@ export class GetIncidentInvestigationResponseBodyIncidentInvestigation extends $
    * The output content of the AI investigation, which is a JSON-formatted string. It may contain fields such as investigation_report (the investigation process and evidence body, which can be in Markdown format). This parameter is empty if no corresponding output is generated. Internal fields may change with report versions.
    * 
    * @example
-   * {"investigation_report":"### Investigation results\\nA suspicious file was detected, but execution evidence is missing."}
+   * {"investigation_report":"### Investigation results\nA suspicious file was detected, but execution evidence is missing."}
    */
   incidentInvestigationOutput?: string;
   /**

@@ -9,7 +9,7 @@ export class GetDataStorageRequest extends $dara.Model {
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+   * Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
    * 
    * @example
    * zh
@@ -18,8 +18,8 @@ export class GetDataStorageRequest extends $dara.Model {
   /**
    * @remarks
    * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -35,7 +35,7 @@ export class GetDataStorageRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * Specifies whether to read the auto-discovered index configuration of each Logstore. This operation requires accessing Simple Log Service (SLS) for each Logstore. Default value: false. Set this parameter to true only on the storage management page.
+   * Specifies whether to read the auto-discovery index configuration of each Logstore. This operation requires accessing Simple Log Service for each Logstore. Default value: false. Set this parameter to true only on the storage management page.
    */
   withAutoKeyDetect?: boolean;
   static names(): { [key: string]: string } {

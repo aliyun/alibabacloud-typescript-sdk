@@ -44,7 +44,7 @@ export class ValidateNormalizationRuleResponseBodyValidateResult extends $dara.M
    * - OperationDenied.TheValueLessThanMin: The field value is less than the specified minimum value.
    * - OperationDenied.TheValueMoreThanMax: The field value is greater than the specified maximum value.
    * - OperationDenied.TheValueNotMatchRegularExpression: The field value fails the regular expression match.
-   * - success: The validation passed.
+   * - success: Validation passed.
    * 
    * @example
    * success
@@ -52,7 +52,9 @@ export class ValidateNormalizationRuleResponseBodyValidateResult extends $dara.M
   message?: string;
   /**
    * @remarks
-   * The source of the normalized field. Valid values: preset and custom.
+   * The source of the normalized field. Valid values:
+   * - preset: Built-in.
+   * - custom: Custom.
    * 
    * @example
    * preset
@@ -76,7 +78,7 @@ export class ValidateNormalizationRuleResponseBodyValidateResult extends $dara.M
   normalizationFieldRequired?: boolean;
   /**
    * @remarks
-   * Indicates whether the normalized field name is built into the system.
+   * Specifies whether the normalized field name is a system built-in name.
    */
   normalizationFieldReserved?: boolean;
   /**
@@ -89,7 +91,7 @@ export class ValidateNormalizationRuleResponseBodyValidateResult extends $dara.M
   normalizationFieldType?: string;
   /**
    * @remarks
-   * The reason why the normalized field fails the validation.
+   * The reason why the normalized field fails validation.
    * 
    * @example
    * OperationDenied.TheValueIsRequired
@@ -106,9 +108,9 @@ export class ValidateNormalizationRuleResponseBodyValidateResult extends $dara.M
   /**
    * @remarks
    * The validation result. Valid values:
-   * - 1: The validation passed.
-   * - 0: A warning is returned.
-   * - 1: The validation failed.
+   * - 1: Validation passed.
+   * - 0: Warning.
+   * - 1: Validation failed.
    * 
    * @example
    * 1

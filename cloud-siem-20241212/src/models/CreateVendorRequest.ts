@@ -3,9 +3,42 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CreateVendorRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The language of the response message. Valid values:
+   * - **zh** (default): Chinese.
+   * - **en**: English.
+   * Note: This parameter is actually required. If it is omitted, the API returns a 400 error with the message \"The specified Lang can not be empty.\".
+   * 
+   * @example
+   * en
+   */
   lang?: string;
+  /**
+   * @remarks
+   * The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * 
+   * @example
+   * cn-hangzhou
+   */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the user whose perspective the administrator switches to.
+   * 
+   * @example
+   * 173326*******
+   */
   roleFor?: number;
+  /**
+   * @remarks
+   * The name of the vendor.
+   * 
+   * @example
+   * 111
+   */
   vendorName?: string;
   static names(): { [key: string]: string } {
     return {

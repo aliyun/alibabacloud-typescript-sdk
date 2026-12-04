@@ -40,6 +40,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The alert level mapping.
+   * 
+   * @example
+   * $alert_level$
    */
   alertLevelMapping?: string;
   /**
@@ -76,7 +79,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of fields for the alert threshold. Separate multiple fields with commas (,).
+   * The list of alert threshold fields, separated by commas.
    * 
    * @example
    * alert_type,ip
@@ -101,6 +104,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The alerting type mapping.
+   * 
+   * @example
+   * Abnormal process behavior
    */
   alertTypeMapping?: string;
   /**
@@ -109,17 +115,17 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
    * 
    * @example
    * *|set session mode=scan;SELECT * FROM log
-   * WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+   * WHERE schema = \"PROCESS_START_ACTIVITY\"
    * AND (
-   *     proc_path LIKE \\"%/groups\\"
+   *     proc_path LIKE \"%/groups\"
    *     OR (
    *         (
-   *             proc_path LIKE \\"%/cat\\"
-   *             OR proc_path LIKE \\"%/head\\"
-   *             OR proc_path LIKE \\"%/tail\\"
-   *             OR proc_path LIKE \\"%/more\\"
+   *             proc_path LIKE \"%/cat\"
+   *             OR proc_path LIKE \"%/head\"
+   *             OR proc_path LIKE \"%/tail\"
+   *             OR proc_path LIKE \"%/more\"
    *         )
-   *         AND cmdline LIKE \\"%/etc/group%\\"
+   *         AND cmdline LIKE \"%/etc/group%\"
    *     )
    * )
    */
@@ -168,6 +174,22 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   detectionRuleStatus?: string;
   /**
    * @remarks
+   * The ID of the detection rule template.
+   * 
+   * @example
+   * cfw-out-ip_aegis-netstat
+   */
+  detectionRuleTemplateId?: string;
+  /**
+   * @remarks
+   * The version of the detection rule template.
+   * 
+   * @example
+   * v1.0.0
+   */
+  detectionRuleTemplateVersion?: string;
+  /**
+   * @remarks
    * The type of the detection rule. Valid values:
    * - preset: preset detection rule
    * - custom: custom detection rule
@@ -184,7 +206,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
    * The entity mapping configuration.
    * 
    * @example
-   * [{\\"NormalizationSchemaId\\":\\"host\\",\\"NormalizationFieldMappings\\":[{\\"NormalizationFieldName\\":\\"uuid\\",\\"MappingFieldName\\":\\"host\\",\\"NormalizationFieldType\\":\\"varchar\\"}]}]
+   * [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
    */
   entityMappings?: string;
   /**
@@ -198,11 +220,11 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The event summaries type. Valid values:
-   * - none: No event is generated.
-   * - graph_compute: graph computing (supported by preset rules)
+   * - none: No events are generated.
+   * - graph_compute: graph computing (supported by predefined rules)
    * - expert: expert rule
    * - passthrough: alerting pass-through (one-to-one)
-   * - window: homogeneous aggregation (window)
+   * - window: similar aggregation (window)
    * 
    * @example
    * window
@@ -256,9 +278,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+   * - cn-hangzhou: Assets are deployed in the Chinese mainland.
+   * - ap-southeast-1: Assets are deployed outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -266,7 +288,15 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The start time of the schedule. The value is a 13-digit timestamp.
+   * The ID of the user whose perspective the administrator switches to.
+   * 
+   * @example
+   * 113091674488****
+   */
+  roleFor?: number;
+  /**
+   * @remarks
+   * The start time of the scheduling. The value is a 13-digit timestamp.
    * 
    * @example
    * 1733269771123
@@ -335,6 +365,8 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
       detectionRuleId: 'DetectionRuleId',
       detectionRuleName: 'DetectionRuleName',
       detectionRuleStatus: 'DetectionRuleStatus',
+      detectionRuleTemplateId: 'DetectionRuleTemplateId',
+      detectionRuleTemplateVersion: 'DetectionRuleTemplateVersion',
       detectionRuleType: 'DetectionRuleType',
       entityMappings: 'EntityMappings',
       incidentAggregationExpression: 'IncidentAggregationExpression',
@@ -345,6 +377,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
       playbookParameters: 'PlaybookParameters',
       playbookUuid: 'PlaybookUuid',
       regionId: 'RegionId',
+      roleFor: 'RoleFor',
       scheduleBeginTime: 'ScheduleBeginTime',
       scheduleExpression: 'ScheduleExpression',
       scheduleMaxRetries: 'ScheduleMaxRetries',
@@ -375,6 +408,8 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
       detectionRuleId: 'string',
       detectionRuleName: 'string',
       detectionRuleStatus: 'string',
+      detectionRuleTemplateId: 'string',
+      detectionRuleTemplateVersion: 'string',
       detectionRuleType: 'string',
       entityMappings: 'string',
       incidentAggregationExpression: 'string',
@@ -385,6 +420,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
       playbookParameters: 'string',
       playbookUuid: 'string',
       regionId: 'string',
+      roleFor: 'number',
       scheduleBeginTime: 'number',
       scheduleExpression: 'string',
       scheduleMaxRetries: 'number',

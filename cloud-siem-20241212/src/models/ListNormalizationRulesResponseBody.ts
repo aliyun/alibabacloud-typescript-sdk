@@ -91,7 +91,7 @@ export class ListNormalizationRulesResponseBodyNormalizationRules extends $dara.
    * The normalization rule expression.
    * 
    * @example
-   * * | pack-fields -include=\\"[\\s\\S]+\\" as extend_content
+   * * | pack-fields -include=\"[\s\S]+\" as extend_content
    */
   normalizationRuleExpression?: string;
   /**

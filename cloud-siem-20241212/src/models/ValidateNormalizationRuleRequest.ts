@@ -13,7 +13,7 @@ export class ValidateNormalizationRuleRequest extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The storage mode for extended fields. Valid values: flat, pack, and reject.
+   * The storage mode of extended fields. Valid values: flat, pack, and reject.
    * 
    * @example
    * flat
@@ -25,7 +25,7 @@ export class ValidateNormalizationRuleRequest extends $dara.Model {
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+   * Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty.". Explicitly specify the language code.
    * 
    * @example
    * zh
@@ -52,7 +52,7 @@ export class ValidateNormalizationRuleRequest extends $dara.Model {
    * The expression of the normalization rule.
    * 
    * @example
-   * *
+   * * | pack-fields -include=\"[\s\S]+\" as extend_content
    */
   normalizationRuleExpression?: string;
   /**
@@ -65,7 +65,7 @@ export class ValidateNormalizationRuleRequest extends $dara.Model {
   normalizationRuleMode?: string;
   /**
    * @remarks
-   * The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.
+   * The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
    * 
    * @example
    * HTTP_ACTIVITY

@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetLogTicketRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual calls. If this parameter is not specified, the service returns a 400 error "The specified Lang can not be empty." Explicitly pass in the language code.
+   * Note: This parameter is required in actual calls. If you do not specify this parameter, the service returns a 400 error: "The specified Lang can not be empty.". Explicitly specify the language code.
    * 
    * @example
    * zh
@@ -17,7 +17,7 @@ export class GetLogTicketRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user ID for data access.
+   * The ID of the data ingestion user.
    * 
    * @example
    * 173326*******
@@ -25,7 +25,7 @@ export class GetLogTicketRequest extends $dara.Model {
   logUserId?: number;
   /**
    * @remarks
-   * The region where the Cloud Threat Detection and Response (CTDR) data management center is located. Specify the management center based on the region of your assets. Valid values:
+   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: The assets are located in the Chinese mainland.
    * - ap-southeast-1: The assets are located outside China.
    * 
@@ -35,7 +35,7 @@ export class GetLogTicketRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID that the administrator switches to when viewing as another member.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 173326*******

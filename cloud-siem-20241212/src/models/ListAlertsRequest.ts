@@ -110,7 +110,7 @@ export class ListAlertsRequest extends $dara.Model {
    *     - If both **Min** and **Max** are specified, queries with an execution duration greater than or equal to **Min** and less than or equal to **Max** are returned.
    * 
    * @example
-   * {\\"Type\\":\\"cost\\",\\"Max\\":\\"200\\"}
+   * {\"Type\":\"cost\",\"Max\":\"200\"}
    */
   queryCondition?: string;
   /**

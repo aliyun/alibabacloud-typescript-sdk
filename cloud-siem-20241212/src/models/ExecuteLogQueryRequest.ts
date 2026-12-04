@@ -13,7 +13,7 @@ export class ExecuteLogQueryRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Specifies whether to pack non-standard fields into the extend_content field. Valid values:
+   * Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:
    * - enabled: Enabled.
    * - disabled: Disabled.
    * 
@@ -36,12 +36,12 @@ export class ExecuteLogQueryRequest extends $dara.Model {
    * The log query conditions.
    * 
    * @example
-   * {\\"alert_level\\":[\\"5\\",\\"4\\",\\"3\\",\\"2\\",\\"1\\"]}
+   * {\"alert_level\":[\"5\",\"4\",\"3\",\"2\",\"1\"]}
    */
   logCondition?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project. This parameter is required when executing a log query.
+   * The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
    * 
    * @example
    * slsaudit-center-173326*******-cn-hangzhou
@@ -52,7 +52,7 @@ export class ExecuteLogQueryRequest extends $dara.Model {
    * The Simple Log Service query statement.
    * 
    * @example
-   * *
+   * src_ip: 192.0.2.10 and dst_ip: 198.51.100.20 | select count(*) as total
    */
   logQuery?: string;
   /**
@@ -65,7 +65,7 @@ export class ExecuteLogQueryRequest extends $dara.Model {
   logRegionId?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project. This parameter is required when executing a log query.
+   * The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
    * 
    * @example
    * huawei-cn-cfw
@@ -81,7 +81,7 @@ export class ExecuteLogQueryRequest extends $dara.Model {
   logUserId?: number;
   /**
    * @remarks
-   * The normalization schema ID. This parameter is required if packing is enabled.
+   * The ID of the normalization schema. This parameter is required if packing is enabled.
    * 
    * @example
    * WAF_ALERT_ACTIVITY
@@ -90,8 +90,8 @@ export class ExecuteLogQueryRequest extends $dara.Model {
   /**
    * @remarks
    * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou

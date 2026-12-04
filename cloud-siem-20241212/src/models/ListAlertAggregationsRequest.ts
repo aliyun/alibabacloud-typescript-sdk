@@ -77,7 +77,7 @@ export class ListAlertAggregationsRequest extends $dara.Model {
    *     - If both **Min** and **Max** are specified, the system queries the queries whose execution duration is greater than or equal to the value of **Min** and less than or equal to the value of **Max**.
    * 
    * @example
-   * {\\"Type\\":\\"cost\\",\\"Max\\":\\"200\\"}
+   * {\"Type\":\"cost\",\"Max\":\"200\"}
    */
   queryCondition?: string;
   /**

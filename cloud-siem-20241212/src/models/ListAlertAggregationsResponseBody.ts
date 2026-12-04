@@ -170,7 +170,7 @@ export class ListAlertAggregationsResponseBodyAlertAggregations extends $dara.Mo
   /**
    * @remarks
    * The collection of event source codes.
-   * > Example: [\\\\\\"MRM\\\\\\"]
+   * > Example: [\\\"MRM\\\"]
    */
   sourceCodes?: string[];
   /**

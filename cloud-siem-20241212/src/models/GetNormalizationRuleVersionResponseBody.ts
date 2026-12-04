@@ -3,21 +3,137 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion extends $dara.Model {
+  /**
+   * @remarks
+   * The creation time. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1733269771123
+   */
   createTime?: number;
+  /**
+   * @remarks
+   * The ID of the normalization rule category.
+   * 
+   * @example
+   * NETWORK_CATEGORY
+   */
   normalizationCategoryId?: string;
+  /**
+   * @remarks
+   * The description of the normalization rule.
+   * 
+   * @example
+   * normalization_rule_Z57np
+   */
   normalizationRuleDescription?: string;
+  /**
+   * @remarks
+   * The expression of the normalization rule.
+   * 
+   * @example
+   * * | pack-fields -include=\"[\s\S]+\" as extend_content
+   */
   normalizationRuleExpression?: string;
+  /**
+   * @remarks
+   * The format of the normalization rule.
+   * 
+   * @example
+   * SPL
+   */
   normalizationRuleFormat?: string;
+  /**
+   * @remarks
+   * The ID of the normalization rule.
+   * 
+   * @example
+   * nr-z0b2ssjteut85uoh9nzp
+   */
   normalizationRuleId?: string;
+  /**
+   * @remarks
+   * The name of the normalization rule.
+   * 
+   * @example
+   * normalization_rule_Z57np
+   */
   normalizationRuleName?: string;
+  /**
+   * @remarks
+   * The status of the normalization rule.
+   * 
+   * @example
+   * started
+   */
   normalizationRuleStatus?: string;
+  /**
+   * @remarks
+   * The type of the normalization rule. Valid values:
+   * - predefined: Predefined normalization rule.
+   * - custom: Custom normalization rule.
+   * 
+   * @example
+   * predefined
+   */
   normalizationRuleType?: string;
+  /**
+   * @remarks
+   * The version of the normalization rule.
+   * 
+   * @example
+   * V1
+   */
   normalizationRuleVersion?: number;
+  /**
+   * @remarks
+   * The version name of the normalization rule.
+   * 
+   * @example
+   * v1
+   */
   normalizationRuleVersionName?: string;
+  /**
+   * @remarks
+   * The ID of the normalization schema.
+   * 
+   * @example
+   * HTTP_ACTIVITY
+   */
   normalizationSchemaId?: string;
+  /**
+   * @remarks
+   * The ID of the product.
+   * 
+   * @example
+   * alibaba_cloud_sas
+   */
   productId?: string;
+  /**
+   * @remarks
+   * The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * 
+   * @example
+   * cn-hangzhou
+   */
   regionId?: string;
+  /**
+   * @remarks
+   * The update time. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1733269771123
+   */
   updateTime?: number;
+  /**
+   * @remarks
+   * The ID of the vendor corresponding to the normalization rule.
+   * 
+   * @example
+   * alibaba_cloud
+   */
   vendorId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -71,7 +187,18 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
 }
 
 export class GetNormalizationRuleVersionResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The version of the normalization rule.
+   */
   normalizationRuleVersion?: GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion;
+  /**
+   * @remarks
+   * The ID of the request.
+   * 
+   * @example
+   * 6276D891-*****-55B2-87B9-74D413F7****
+   */
   requestId?: string;
   static names(): { [key: string]: string } {
     return {
