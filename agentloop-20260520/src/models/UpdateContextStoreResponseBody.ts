@@ -10,7 +10,7 @@ export class UpdateContextStoreResponseBodyConfig extends $dara.Model {
   runtimeRecallEnabled?: boolean;
   /**
    * @remarks
-   * The version of the runtime recall attributes that takes effect after the current update.
+   * The runtime recall attribute version that takes effect after this update.
    * 
    * @example
    * 1
@@ -42,12 +42,12 @@ export class UpdateContextStoreResponseBodyConfig extends $dara.Model {
 export class UpdateContextStoreResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The attributes returned after the runtime recall switch is updated. This block is not returned for other library update operations.
+   * The attributes after updating the runtime recall switch. This block is not returned for other library update operations.
    */
   config?: UpdateContextStoreResponseBodyConfig;
   /**
    * @remarks
-   * The request ID. It is used to locate the request when you troubleshoot issues.
+   * The request ID. Used to locate this request during troubleshooting.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
@@ -55,7 +55,7 @@ export class UpdateContextStoreResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The strategy version number that takes effect after the update for the memory type. If the strategy remains unchanged, the version is the same as the one before the update.
+   * The policy version number that takes effect after the update for the memory type. If the policy remains unchanged, the version number is the same as before the update.
    * 
    * @example
    * 2

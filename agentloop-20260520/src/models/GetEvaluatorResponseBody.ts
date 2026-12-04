@@ -13,10 +13,10 @@ export class GetEvaluatorResponseBodyEvaluatorSkills extends $dara.Model {
   currentVersion?: string;
   /**
    * @remarks
-   * The description of the skill purpose.
+   * The skill purpose description.
    * 
    * @example
-   * Verify the factual basis in the response
+   * Verifies the factual basis in the response
    */
   description?: string;
   /**
@@ -24,12 +24,12 @@ export class GetEvaluatorResponseBodyEvaluatorSkills extends $dara.Model {
    * The display name of the skill.
    * 
    * @example
-   * Fact-checking
+   * Fact checking
    */
   displayName?: string;
   /**
    * @remarks
-   * Indicates whether the skill is enabled in the queried evaluator version.
+   * Specifies whether the skill is enabled in the queried evaluator version.
    * 
    * @example
    * true
@@ -83,7 +83,7 @@ export class GetEvaluatorResponseBodyEvaluatorVersions extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+   * Specifies whether this version can be selected when creating an evaluation task or experiment plan.
    * 
    * @example
    * true
@@ -91,7 +91,7 @@ export class GetEvaluatorResponseBodyEvaluatorVersions extends $dara.Model {
   selectable?: boolean;
   /**
    * @remarks
-   * The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+   * The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
    * 
    * @example
    * PUBLISHED
@@ -174,12 +174,12 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
    * The current version configuration.
    * 
    * @example
-   * {"prompt":"Evaluate the task completion"}
+   * {"prompt":"Evaluate the task completion rate"}
    */
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in seconds.
+   * The time when the evaluator was created. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -187,7 +187,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The current version number.
+   * The currently returned version number.
    * 
    * @example
    * 1.0.0
@@ -198,7 +198,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
    * The evaluator description.
    * 
    * @example
-   * Determines whether the agent completed the user task
+   * Determines whether the agent completes the user task
    */
   description?: string;
   /**
@@ -206,7 +206,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
    * The display name.
    * 
    * @example
-   * Workflow task completion
+   * Workflow task completion rate
    */
   displayName?: string;
   /**
@@ -243,7 +243,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
   properties?: { [key: string]: any };
   /**
    * @remarks
-   * Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+   * Specifies whether this version can be selected when creating an evaluation task or experiment plan.
    * 
    * @example
    * true
@@ -254,12 +254,12 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
    * The list of business skill summaries for the queried evaluator version.
    * 
    * @example
-   * [{"skillName":"fact-check","displayName":"Fact-checking","description":"Verify the factual basis in the response","enable":true,"currentVersion":"1770386951147366810"}]
+   * [{"skillName":"fact-check","displayName":"事实核查","description":"核对回答中的事实依据","enable":true,"currentVersion":"1770386951147366810"}]
    */
   skills?: GetEvaluatorResponseBodyEvaluatorSkills[];
   /**
    * @remarks
-   * The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+   * The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
    * 
    * @example
    * PUBLISHED
@@ -275,7 +275,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp in seconds.
+   * The time when the evaluator was last updated. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600
@@ -283,7 +283,7 @@ export class GetEvaluatorResponseBodyEvaluator extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The list of versions.
+   * The version list.
    * 
    * @example
    * [{"version":"1.0.0"}]

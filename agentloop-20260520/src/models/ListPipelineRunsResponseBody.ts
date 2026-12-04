@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace where the run is located.
+   * The name of the AgentSpace to which the run belongs.
    * 
    * @example
    * my-agent-space
@@ -29,7 +29,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
+   * The error message.
    * 
    * @example
    * Failed to evaluate filter expression in node \"node-1\": column \"score\" does not exist.
@@ -47,7 +47,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The start time of the data window in UNIX seconds.
+   * The start time of the data window. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1735660800
@@ -99,9 +99,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
-   * 
-   * For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
+   * The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens). For OSS import, row-level billing uses `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped). Package-level failures are billed separately. The value of `work_failed` can be `0` only when package-level failures occur.
    * 
    * @example
    * {"processedRows":1000,"elapsedMs":2500}
@@ -125,7 +123,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
   taskVersion?: number;
   /**
    * @remarks
-   * The end time of the data window in UNIX seconds.
+   * The end time of the data window. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1735747200
@@ -218,7 +216,7 @@ export class ListPipelineRunsResponseBodyRuns extends $dara.Model {
 export class ListPipelineRunsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page specified in the request. This is an echoed value.
+   * The maximum number of entries per page specified in the request.
    * 
    * @example
    * 50
@@ -234,7 +232,7 @@ export class ListPipelineRunsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID, which is used to locate the request during troubleshooting.
+   * The request ID, which can be used to locate the request when you troubleshoot issues.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M

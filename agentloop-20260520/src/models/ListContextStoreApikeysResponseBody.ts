@@ -85,7 +85,7 @@ export class ListContextStoreAPIKeysResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page. An empty string indicates that the current page is the last page.
+   * The token for the next page. An empty string indicates that the last page is reached.
    * 
    * @example
    * MTIzNDU2Nzg5MA==

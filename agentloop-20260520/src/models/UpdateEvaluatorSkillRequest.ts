@@ -25,10 +25,10 @@ export class UpdateEvaluatorSkillRequestFiles extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The remark for the file.
+   * The remark of the file.
    * 
    * @example
-   * Main skill description
+   * Primary skill description
    */
   remark?: string;
   static names(): { [key: string]: string } {
@@ -72,7 +72,7 @@ export class UpdateEvaluatorSkillRequest extends $dara.Model {
    * The description of the skill.
    * 
    * @example
-   * Read trace context to assist evaluation
+   * Reads trace context to assist evaluation
    */
   description?: string;
   /**
@@ -80,7 +80,7 @@ export class UpdateEvaluatorSkillRequest extends $dara.Model {
    * The display name of the skill.
    * 
    * @example
-   * Read trace context
+   * Trace Context Reader
    */
   displayName?: string;
   /**
@@ -101,15 +101,15 @@ export class UpdateEvaluatorSkillRequest extends $dara.Model {
   evaluatorVersion?: string;
   /**
    * @remarks
-   * The list of skill files. If specified, the content of the skill files is updated.
+   * The list of skill files. The content of the skill files is updated when this parameter is specified.
    * 
    * @example
-   * [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Main skill description"}]
+   * [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Primary skill description"}]
    */
   files?: UpdateEvaluatorSkillRequestFiles[];
   /**
    * @remarks
-   * The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
+   * The idempotency token. This query parameter is declared in CloudSpec, but the backend does not currently perform idempotency checks.
    * 
    * @example
    * a1b2c3d4-1234-5678-90ab-cdef12345678

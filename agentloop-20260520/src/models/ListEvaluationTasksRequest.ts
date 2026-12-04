@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEvaluationTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace.
+   * The AgentSpace name.
    * 
    * @example
    * prod-agentspace
@@ -29,7 +29,7 @@ export class ListEvaluationTasksRequest extends $dara.Model {
   dataType?: string;
   /**
    * @remarks
-   * The number of entries to return per page. The default value is 20, and the maximum value is 100.
+   * The number of entries to return per page. The backend default is 20, and the maximum is 100.
    * 
    * @example
    * 20
@@ -53,7 +53,7 @@ export class ListEvaluationTasksRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The mode of the evaluation task. If not specified, the backend defaults to batch.
+   * The evaluation task mode. If not specified, the backend defaults to batch.
    * 
    * @example
    * batch

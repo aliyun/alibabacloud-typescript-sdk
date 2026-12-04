@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteContextStoreRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to simultaneously delete the memory output dataset (memory type). Default value: false.
+   * Specifies whether to simultaneously delete the memory output dataset of the memory type. Default value: false.
    * 
    * @example
    * false

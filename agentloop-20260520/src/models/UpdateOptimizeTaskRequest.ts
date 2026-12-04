@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOptimizeTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The type-related configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+   * The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
    * 
    * @example
    * {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
@@ -13,7 +13,7 @@ export class UpdateOptimizeTaskRequest extends $dara.Model {
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The status of the task. Valid values: Enabled and Disabled.
+   * The task status. Valid values: Enabled, Disabled.
    * 
    * @example
    * Disabled

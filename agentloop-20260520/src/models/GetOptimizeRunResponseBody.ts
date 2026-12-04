@@ -66,7 +66,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   maxAttempts?: number;
   /**
    * @remarks
-   * The ID of the execution instance.
+   * The execution instance ID.
    * 
    * @example
    * or-20260812-0001
@@ -74,7 +74,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   optimizeRunId?: string;
   /**
    * @remarks
-   * The name of the optimization task.
+   * The optimization task name.
    * 
    * @example
    * efficiency-analysis
@@ -95,7 +95,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The initial start time.
+   * The first start time.
    * 
    * @example
    * 2026-08-12T10:00:01Z
@@ -111,7 +111,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The number of analysis trajectories.
+   * The number of analyzed trajectories.
    * 
    * @example
    * 100
@@ -135,7 +135,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The end time of the analysis window, in UNIX seconds.
+   * The end time of the analysis window in UNIX seconds.
    * 
    * @example
    * 1786432690000
@@ -143,7 +143,7 @@ export class GetOptimizeRunResponseBody extends $dara.Model {
   windowEndTime?: number;
   /**
    * @remarks
-   * The start time of the analysis window, in UNIX seconds.
+   * The start time of the analysis window in UNIX seconds.
    * 
    * @example
    * 1786432688000

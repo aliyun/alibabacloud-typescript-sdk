@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. Format requirements are as follows:
+   * The tag key. The format requirements are as follows:
    * 
    * - The length must be 1 to 128 characters.
    * - It cannot contain "http://" or "https://".
@@ -17,7 +17,7 @@ export class TagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. Format requirements are as follows:
+   * The tag value. The format requirements are as follows:
    * 
    * - The length must be 1 to 128 characters.
    * - It cannot contain "http://" or "https://".
@@ -72,7 +72,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of tags. You can specify up to 20 tag key-value pairs at a time.
+   * The list of tags. Up to 20 tag key-value pairs are supported at a time.
    * 
    * @example
    * [{

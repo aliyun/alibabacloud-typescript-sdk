@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOptimizeRunsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results to return. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListOptimizeRunsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The status used to filter the results.
+   * The status used to filter results.
    * 
    * @example
    * Succeeded

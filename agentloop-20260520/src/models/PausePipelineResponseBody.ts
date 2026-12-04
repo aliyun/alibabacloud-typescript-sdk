@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PausePipelineResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace where the pipeline is located.
+   * The name of the AgentSpace.
    * 
    * @example
    * my-agent-space
@@ -47,7 +47,7 @@ export class PausePipelineResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scheduling status, which is fixed to Paused.
+   * The scheduling status. The value is fixed to Paused.
    * 
    * @example
    * Paused

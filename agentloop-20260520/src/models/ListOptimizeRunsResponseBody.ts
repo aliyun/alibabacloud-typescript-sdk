@@ -45,7 +45,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.
+   * The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
    * 
    * @example
    * {
@@ -120,7 +120,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The number of analysis trajectories.
+   * The number of analyzed trajectories.
    * 
    * @example
    * 100
@@ -136,7 +136,7 @@ export class ListOptimizeRunsResponseBodyOptimizeRuns extends $dara.Model {
   triggerType?: string;
   /**
    * @remarks
-   * The task type snapshot.
+   * The snapshot of the task type.
    * 
    * @example
    * EfficiencyAnalysis
@@ -251,7 +251,7 @@ export class ListOptimizeRunsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total count.
+   * The total number of entries.
    * 
    * @example
    * 1

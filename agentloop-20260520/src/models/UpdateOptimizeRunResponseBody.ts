@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOptimizeRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the execution instance.
+   * The ID of the run instance.
    * 
    * @example
    * or-20260812-0001
@@ -13,7 +13,7 @@ export class UpdateOptimizeRunResponseBody extends $dara.Model {
   optimizeRunId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M

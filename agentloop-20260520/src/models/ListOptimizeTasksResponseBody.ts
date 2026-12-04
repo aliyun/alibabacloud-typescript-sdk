@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
   /**
    * @remarks
-   * The scheduling checkpoint, which stores states such as the general scheduling watermark.
+   * The scheduling checkpoint, which stores states such as the general scheduling progress.
    * 
    * @example
    * {
@@ -19,7 +19,7 @@ export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
   checkpoint?: { [key: string]: any };
   /**
    * @remarks
-   * The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+   * The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
    * 
    * @example
    * {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
@@ -27,7 +27,7 @@ export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The time when the task was created.
+   * The creation time.
    * 
    * @example
    * 2026-08-12T10:00:00Z
@@ -35,7 +35,7 @@ export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The next scheduled trigger time.
+   * The next scheduling trigger time.
    * 
    * @example
    * 2026-08-13T16:00:00Z
@@ -75,7 +75,7 @@ export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the task was updated.
+   * The update time.
    * 
    * @example
    * 2026-08-12T10:00:00Z
@@ -127,7 +127,7 @@ export class ListOptimizeTasksResponseBodyOptimizeTasks extends $dara.Model {
 export class ListOptimizeTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results returned per page.
+   * The maximum number of entries per page.
    * 
    * @example
    * 20
@@ -156,7 +156,7 @@ export class ListOptimizeTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of tasks.
+   * The total number of entries.
    * 
    * @example
    * 1

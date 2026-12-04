@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEvaluationRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 3FE4CD1E-FF41-56BE-B590-7A021D9C1524

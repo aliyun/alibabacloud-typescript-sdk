@@ -13,7 +13,7 @@ export class CreateEvaluationTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The evaluation task status. After creation, the status is typically `Pending`. After asynchronous orchestration, the status may change to `Running` or `Scheduling`.
+   * The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.
    * 
    * @example
    * Pending
@@ -21,7 +21,7 @@ export class CreateEvaluationTaskResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The evaluation task ID.
+   * The ID of the evaluation task.
    * 
    * @example
    * eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25

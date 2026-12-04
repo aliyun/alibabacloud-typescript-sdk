@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEvaluationRunResponseBodyEvaluatorProgress extends $dara.Model {
   /**
    * @remarks
-   * The name of the evaluator.
+   * The evaluator name.
    * 
    * @example
    * Builtin.agent_task_completion
@@ -65,7 +65,7 @@ export class GetEvaluationRunResponseBodyEvaluatorProgress extends $dara.Model {
 export class GetEvaluationRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp in seconds.
+   * The creation time, specified as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -73,7 +73,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The end time of the run data window. The value is a UNIX timestamp in seconds.
+   * The end time of the data window for the run, specified as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782902400
@@ -81,7 +81,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   dataEndTime?: number;
   /**
    * @remarks
-   * The start time of the run data window. The value is a UNIX timestamp in seconds.
+   * The start time of the data window for the run, specified as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -89,7 +89,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   dataStartTime?: number;
   /**
    * @remarks
-   * The progress list by evaluator dimension.
+   * The progress list for each evaluator.
    * 
    * @example
    * [{"evaluatorName":"Builtin.agent_task_completion","totalCount":100,"successCount":96,"failedCount":4}]
@@ -97,7 +97,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   evaluatorProgress?: GetEvaluationRunResponseBodyEvaluatorProgress[];
   /**
    * @remarks
-   * The snapshot of the evaluator configuration when the run is created. The value is a JSON string.
+   * The snapshot of the evaluator configuration when the run was created. The value is a JSON string.
    * 
    * @example
    * [{"evaluatorRef":"Builtin.agent_task_completion"}]
@@ -113,7 +113,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The snapshot of the evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
+   * The snapshot of evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
    * 
    * @example
    * {}
@@ -121,7 +121,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   qualityMetrics?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
@@ -129,7 +129,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the run.
+   * The run ID.
    * 
    * @example
    * eval-run-4fd47f3d7e684e15b1d3d178c6a5b81a
@@ -137,7 +137,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The name of the run.
+   * The run name.
    * 
    * @example
    * trace_task_completion_eval-backfill
@@ -145,7 +145,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   runName?: string;
   /**
    * @remarks
-   * The type of the run.
+   * The run type.
    * 
    * @example
    * backfill
@@ -153,7 +153,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   runType?: string;
   /**
    * @remarks
-   * The status of the run.
+   * The run status.
    * 
    * @example
    * Running
@@ -169,7 +169,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   successCount?: number;
   /**
    * @remarks
-   * The ID of the evaluation task.
+   * The evaluation task ID.
    * 
    * @example
    * eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25
@@ -177,7 +177,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The total number of evaluated items.
+   * The total number of evaluation items.
    * 
    * @example
    * 100
@@ -185,7 +185,7 @@ export class GetEvaluationRunResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp in seconds.
+   * The update time, specified as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600

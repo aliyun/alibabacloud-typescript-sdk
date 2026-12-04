@@ -14,7 +14,7 @@ export class ListEvaluationTasksResponseBodyEvaluationTasks extends $dara.Model 
   config?: { [key: string]: string };
   /**
    * @remarks
-   * The creation time, represented as a UNIX timestamp in seconds.
+   * The creation time, in seconds as a UNIX timestamp.
    * 
    * @example
    * 1782816000
@@ -94,7 +94,7 @@ export class ListEvaluationTasksResponseBodyEvaluationTasks extends $dara.Model 
   taskName?: string;
   /**
    * @remarks
-   * The last update time, represented as a UNIX timestamp in seconds.
+   * The last update time, in seconds as a UNIX timestamp.
    * 
    * @example
    * 1782816600
@@ -171,7 +171,7 @@ export class ListEvaluationTasksResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page. An empty value indicates that there is no next page.
+   * The pagination token for the next page. An empty value indicates that there are no more pages.
    * 
    * @example
    * eyJsYXN0SWQiOjEwMSwib2Zmc2V0IjoyMH0=
@@ -187,7 +187,7 @@ export class ListEvaluationTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.
+   * The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.
    * 
    * @example
    * 126

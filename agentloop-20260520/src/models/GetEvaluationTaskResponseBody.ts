@@ -23,7 +23,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   channel?: string;
   /**
    * @remarks
-   * The data source and execution configurations. Tasks with `dataType=trace` typically include the `project`, `storeName`, and `dataScope` fields populated by the backend.
+   * The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.
    * 
    * @example
    * {"project":"agentspace-project","storeName":"logstore-tracing","dataScope":"trace"}
@@ -31,7 +31,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   config?: { [key: string]: string };
   /**
    * @remarks
-   * The creation time, represented as a UNIX timestamp in seconds.
+   * The creation time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -39,7 +39,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The filter conditions for evaluation data. The backend returns this value as a JSON string.
+   * The filter conditions for the evaluation data. The backend returns this value as a JSON string.
    * 
    * @example
    * {"query":"serviceName=\"checkout-service\"","maxRecords":10,"samplingRate":100}
@@ -71,7 +71,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   evaluators?: Evaluator[];
   /**
    * @remarks
-   * The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.
+   * The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.
    * 
    * @example
    * {}
@@ -111,7 +111,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The key-value pairs of task tags. This field is empty when no tags are set.
+   * The key-value pairs of the task tags. This field is empty if no tags are set.
    * 
    * @example
    * {"serviceId":"checkout-service","env":"prod"}
@@ -143,7 +143,7 @@ export class GetEvaluationTaskResponseBody extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The last update time, represented as a UNIX timestamp in seconds.
+   * The last update time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600

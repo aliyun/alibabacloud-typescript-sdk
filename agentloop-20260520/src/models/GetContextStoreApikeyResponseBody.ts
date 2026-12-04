@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetContextStoreAPIKeyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the associated AgentSpace.
+   * The name of the AgentSpace to which the API key belongs.
    * 
    * @example
    * my-agent-space
@@ -21,7 +21,7 @@ export class GetContextStoreAPIKeyResponseBody extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The name of the associated context store.
+   * The name of the context store to which the API key belongs.
    * 
    * @example
    * my-context-store
@@ -47,7 +47,7 @@ export class GetContextStoreAPIKeyResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The region ID of the API key.
+   * The ID of the region where the API key resides.
    * 
    * @example
    * cn-hangzhou
@@ -55,7 +55,7 @@ export class GetContextStoreAPIKeyResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The request ID, which is used to locate the request during troubleshooting.
+   * The request ID used to locate the request during troubleshooting.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M

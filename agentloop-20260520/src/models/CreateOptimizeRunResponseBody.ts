@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOptimizeRunResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.
+   * The details of the created run. You can call GetOptimizeRun to query the subsequent status.
    * 
    * @example
    * {"optimizeRunId":"opr-20261014","status":"Pending"}

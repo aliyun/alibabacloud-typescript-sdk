@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEvaluatorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The name of the evaluator.
+   * The evaluator name.
    * 
    * @example
    * trace_task_completion

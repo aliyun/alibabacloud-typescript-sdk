@@ -29,7 +29,7 @@ export class ListContextStoresResponseBodyResults extends $dara.Model {
   contextType?: string;
   /**
    * @remarks
-   * The time when the context store was created. The time is displayed in ISO 8601 UTC format.
+   * The time when the context store was created. The time is in ISO 8601 UTC format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -63,7 +63,7 @@ export class ListContextStoresResponseBodyResults extends $dara.Model {
   serviceNames?: string[];
   /**
    * @remarks
-   * The memory data source type. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.
+   * The memory data source type, such as manual, trajectory, or dataset. This parameter has a value only for the memory type.
    * 
    * @example
    * trajectory
@@ -79,7 +79,7 @@ export class ListContextStoresResponseBodyResults extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The memory storage mode. Valid values: event and upsert. This parameter has a value only for the memory type.
+   * The memory storage mode, such as event or upsert. This parameter has a value only for the memory type.
    * 
    * @example
    * upsert
@@ -92,7 +92,7 @@ export class ListContextStoresResponseBodyResults extends $dara.Model {
   storageModes?: string[];
   /**
    * @remarks
-   * The time when the context store was last updated. The time is displayed in ISO 8601 UTC format.
+   * The time when the context store was last updated. The time is in ISO 8601 UTC format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -152,7 +152,7 @@ export class ListContextStoresResponseBodyResults extends $dara.Model {
 export class ListContextStoresResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page specified in the request. This value is echoed in the response.
+   * The maximum number of results per page specified in the request. This value is echoed in the response.
    * 
    * @example
    * 20
@@ -160,7 +160,7 @@ export class ListContextStoresResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page. An empty string indicates that the current page is the last page.
+   * The token for the next page. An empty string indicates that the last page is reached.
    * 
    * @example
    * MTIzNDU2Nzg5MA==

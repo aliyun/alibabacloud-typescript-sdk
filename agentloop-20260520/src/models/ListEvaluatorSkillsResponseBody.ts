@@ -13,10 +13,10 @@ export class ListEvaluatorSkillsResponseBodySkills extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The skill description.
+   * The description of the skill.
    * 
    * @example
-   * Read trace context to assist evaluation
+   * Reads the trace context to assist in evaluation
    */
   description?: string;
   /**
@@ -24,12 +24,12 @@ export class ListEvaluatorSkillsResponseBodySkills extends $dara.Model {
    * The display name.
    * 
    * @example
-   * Read trace context
+   * Trace context reader
    */
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether the skill is enabled.
+   * Indicates whether the skill is enabled.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class ListEvaluatorSkillsResponseBodySkills extends $dara.Model {
   latestVersion?: string;
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * @example
    * trace_context_loader
@@ -95,7 +95,7 @@ export class ListEvaluatorSkillsResponseBodySkills extends $dara.Model {
 export class ListEvaluatorSkillsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page used in this request.
+   * The maximum number of items per page used in the current request.
    * 
    * @example
    * 20
@@ -122,7 +122,7 @@ export class ListEvaluatorSkillsResponseBody extends $dara.Model {
    * The list of skill summaries.
    * 
    * @example
-   * [{"skillName":"trace_context_loader","displayName":"Read trace context","enable":true}]
+   * [{"skillName":"trace_context_loader","displayName":"Trace context reader","enable":true}]
    */
   skills?: ListEvaluatorSkillsResponseBodySkills[];
   /**

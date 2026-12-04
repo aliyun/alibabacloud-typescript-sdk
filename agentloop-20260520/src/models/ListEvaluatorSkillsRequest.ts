@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEvaluatorSkillsRequest extends $dara.Model {
   /**
    * @remarks
-   * The AgentSpace name.
+   * The name of the AgentSpace.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListEvaluatorSkillsRequest extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+   * The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.
    * 
    * @example
    * v2
@@ -23,7 +23,7 @@ export class ListEvaluatorSkillsRequest extends $dara.Model {
   evaluatorVersion?: string;
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The maximum number of items per page.
    * 
    * @example
    * 20

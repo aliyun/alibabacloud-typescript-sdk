@@ -14,7 +14,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The time when the resource was created, in RFC 3339 format.
+   * The time when the resource was created in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -66,7 +66,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D
@@ -94,7 +94,15 @@ export class GetDatasetResponseBody extends $dara.Model {
   schema?: { [key: string]: IndexKey };
   /**
    * @remarks
-   * The time when the resource was last updated, in RFC 3339 format.
+   * The data retention period in days.
+   * 
+   * @example
+   * 7
+   */
+  ttlDays?: number;
+  /**
+   * @remarks
+   * The time when the resource was last updated in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -113,6 +121,7 @@ export class GetDatasetResponseBody extends $dara.Model {
       regionId: 'regionId',
       requestId: 'requestId',
       schema: 'schema',
+      ttlDays: 'ttlDays',
       updateTime: 'updateTime',
     };
   }
@@ -128,6 +137,7 @@ export class GetDatasetResponseBody extends $dara.Model {
       regionId: 'string',
       requestId: 'string',
       schema: { 'type': 'map', 'keyType': 'string', 'valueType': IndexKey },
+      ttlDays: 'number',
       updateTime: 'string',
     };
   }

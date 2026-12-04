@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEvaluatorRequest extends $dara.Model {
   /**
    * @remarks
-   * The version to delete. If this parameter is not specified, the entire evaluator is deleted.
+   * Specifies the version to delete. If this parameter is not specified, the entire evaluator is deleted.
    * 
    * @example
    * 1.0.0

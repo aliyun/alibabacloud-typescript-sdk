@@ -13,7 +13,7 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The time when the resource was created. The time follows the RFC 3339 format.
+   * The time when the resource was created, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -62,7 +62,15 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The time when the resource was last updated. The time follows the RFC 3339 format.
+   * The data retention period in days.
+   * 
+   * @example
+   * 7
+   */
+  ttlDays?: number;
+  /**
+   * @remarks
+   * The time when the resource was last updated, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -79,6 +87,7 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
       isFavorite: 'isFavorite',
       labels: 'labels',
       regionId: 'regionId',
+      ttlDays: 'ttlDays',
       updateTime: 'updateTime',
     };
   }
@@ -92,6 +101,7 @@ export class ListDatasetsResponseBodyDatasets extends $dara.Model {
       isFavorite: 'boolean',
       labels: { 'type': 'map', 'keyType': 'string', 'valueType': { 'type': 'array', 'itemType': 'string' } },
       regionId: 'string',
+      ttlDays: 'number',
       updateTime: 'string',
     };
   }
@@ -124,9 +134,7 @@ export class ListDatasetsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of query results.
-   * 
-   * If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+   * The token for the next page of query results. If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
    * 
    * @example
    * umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=

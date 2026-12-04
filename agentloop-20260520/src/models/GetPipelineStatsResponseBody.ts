@@ -13,7 +13,7 @@ export class GetPipelineStatsResponseBodySummary extends $dara.Model {
   avgElapsedMs?: number;
   /**
    * @remarks
-   * The number of cancelled runs.
+   * The number of canceled runs.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class GetPipelineStatsResponseBodySummary extends $dara.Model {
   failedRuns?: number;
   /**
    * @remarks
-   * The schedule lag in seconds, calculated as the current time minus the watermark.
+   * The scheduling lag in seconds, calculated as now minus the watermark.
    * 
    * @example
    * 120
@@ -45,7 +45,7 @@ export class GetPipelineStatsResponseBodySummary extends $dara.Model {
   scheduleLagSeconds?: number;
   /**
    * @remarks
-   * The number of succeeded runs.
+   * The number of successful runs.
    * 
    * @example
    * 44
@@ -93,7 +93,7 @@ export class GetPipelineStatsResponseBodySummary extends $dara.Model {
   totalProcessedRows?: number;
   /**
    * @remarks
-   * The total number of runs in the window.
+   * The total number of runs within the window.
    * 
    * @example
    * 44
@@ -193,7 +193,7 @@ export class GetPipelineStatsResponseBodyTimeSeries extends $dara.Model {
   runs?: number;
   /**
    * @remarks
-   * The number of succeeded runs.
+   * The number of successful runs.
    * 
    * @example
    * 5
@@ -261,7 +261,7 @@ export class GetPipelineStatsResponseBody extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * The name of the pipeline.
+   * The pipeline name.
    * 
    * @example
    * my-pipeline
@@ -269,7 +269,7 @@ export class GetPipelineStatsResponseBody extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The request ID used to locate the request during troubleshooting.
+   * The request ID, which is used to locate the request during troubleshooting.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M

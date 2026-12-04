@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEvaluatorSkillRequestFiles extends $dara.Model {
   /**
    * @remarks
-   * The content of the skill file.
+   * The skill file content.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateEvaluatorSkillRequestFiles extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The name of the skill file.
+   * The skill file name.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class CreateEvaluatorSkillRequestFiles extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The remark of the file.
+   * The file remark.
    * 
    * @example
    * Main skill description
@@ -59,7 +59,7 @@ export class CreateEvaluatorSkillRequestFiles extends $dara.Model {
 export class CreateEvaluatorSkillRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the AgentSpace.
+   * The AgentSpace name.
    * 
    * This parameter is required.
    * 
@@ -69,10 +69,10 @@ export class CreateEvaluatorSkillRequest extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The description of the skill.
+   * The skill description.
    * 
    * @example
-   * Read trace context to assist evaluation
+   * Reads trace context to assist evaluation
    */
   description?: string;
   /**
@@ -80,7 +80,7 @@ export class CreateEvaluatorSkillRequest extends $dara.Model {
    * The display name of the skill.
    * 
    * @example
-   * Read Trace Context
+   * Trace Context Loader
    */
   displayName?: string;
   /**
@@ -93,7 +93,7 @@ export class CreateEvaluatorSkillRequest extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+   * The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.
    * 
    * @example
    * v2
@@ -111,7 +111,7 @@ export class CreateEvaluatorSkillRequest extends $dara.Model {
   files?: CreateEvaluatorSkillRequestFiles[];
   /**
    * @remarks
-   * The name of the skill.
+   * The skill name.
    * 
    * This parameter is required.
    * 

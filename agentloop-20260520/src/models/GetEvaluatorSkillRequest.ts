@@ -15,7 +15,7 @@ export class GetEvaluatorSkillRequest extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * The version number of the custom evaluator to which the queried skill belongs. If omitted, the latestVersion of the evaluator is used. The revision number of the skill itself is specified by version.
+   * The version number of the custom evaluator to which the skill to query belongs. If omitted, the latestVersion of the evaluator is used. The revision number of the skill itself is specified by version.
    * 
    * @example
    * v2

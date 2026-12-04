@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEvaluationRunsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page. Default value: 20. Maximum value: 100.
+   * The maximum number of results to return per page. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListEvaluationRunsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The run type filter condition.
+   * The run type filter.
    * 
    * @example
    * backfill
@@ -29,7 +29,7 @@ export class ListEvaluationRunsRequest extends $dara.Model {
   runType?: string;
   /**
    * @remarks
-   * The run status filter condition.
+   * The run status filter.
    * 
    * @example
    * Running

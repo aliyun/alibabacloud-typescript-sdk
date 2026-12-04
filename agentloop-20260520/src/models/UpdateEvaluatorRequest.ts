@@ -10,7 +10,7 @@ export class UpdateEvaluatorRequestSkillsFiles extends $dara.Model {
    * @example
    * ---
    * name: fact-check
-   * description: Verify factual basis in responses
+   * description: Verify the factual basis in the response
    * ---
    * Verify the facts in the response item by item and list the basis
    */
@@ -52,7 +52,7 @@ export class UpdateEvaluatorRequestSkills extends $dara.Model {
    * The description of the skill purpose.
    * 
    * @example
-   * Verify factual basis in responses
+   * Verify the factual basis in the response
    */
   description?: string;
   /**
@@ -60,7 +60,7 @@ export class UpdateEvaluatorRequestSkills extends $dara.Model {
    * The display name of the skill.
    * 
    * @example
-   * Fact-checking
+   * Fact checking
    */
   displayName?: string;
   /**
@@ -76,12 +76,12 @@ export class UpdateEvaluatorRequestSkills extends $dara.Model {
    * The complete list of files for the skill, which must include SKILL.md in the root directory.
    * 
    * @example
-   * [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis."}]
+   * [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]
    */
   files?: UpdateEvaluatorRequestSkillsFiles[];
   /**
    * @remarks
-   * The name of the skill, which must be unique in the list of skills submitted in this request.
+   * The name of the skill, which must be unique within the list of skills submitted in this request.
    * 
    * @example
    * fact-check
@@ -130,15 +130,15 @@ export class UpdateEvaluatorRequest extends $dara.Model {
   annotations?: string[];
   /**
    * @remarks
-   * The configuration for the new version. This parameter is typically required when version is specified.
+   * The configuration for the new version. This parameter is typically required when `version` is specified.
    * 
    * @example
-   * {"prompt":"Evaluate task completion more strictly"}
+   * {"prompt":"Please evaluate the task completion more strictly"}
    */
   config?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
+   * Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
    * 
    * @example
    * true
@@ -149,7 +149,7 @@ export class UpdateEvaluatorRequest extends $dara.Model {
    * The description of the evaluator.
    * 
    * @example
-   * Determines whether the agent completes the user task
+   * Determines whether the agent has completed the user task
    */
   description?: string;
   /**
@@ -157,7 +157,7 @@ export class UpdateEvaluatorRequest extends $dara.Model {
    * The display name.
    * 
    * @example
-   * Pipeline task completion
+   * Pipeline Task Completion
    */
   displayName?: string;
   /**
@@ -173,7 +173,7 @@ export class UpdateEvaluatorRequest extends $dara.Model {
    * The complete list of business skills saved for the standard agent evaluator in this request. Pass an empty array to clear the business skills for this version.
    * 
    * @example
-   * [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis."}]}]
+   * [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]}]
    */
   skills?: UpdateEvaluatorRequestSkills[];
   /**

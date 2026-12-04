@@ -13,7 +13,7 @@ export class ListEvaluatorsResponseBodyEvaluators extends $dara.Model {
   annotations?: string[];
   /**
    * @remarks
-   * The creation time, as a UNIX timestamp in seconds.
+   * The creation time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -24,7 +24,7 @@ export class ListEvaluatorsResponseBodyEvaluators extends $dara.Model {
    * The evaluator description.
    * 
    * @example
-   * Determines whether the agent completes the user task
+   * Determines whether the agent has completed the user task
    */
   description?: string;
   /**
@@ -32,7 +32,7 @@ export class ListEvaluatorsResponseBodyEvaluators extends $dara.Model {
    * The display name.
    * 
    * @example
-   * Pipeline task completion rate
+   * Workflow task completion rate
    */
   displayName?: string;
   /**
@@ -69,7 +69,7 @@ export class ListEvaluatorsResponseBodyEvaluators extends $dara.Model {
   properties?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+   * Specifies whether the evaluator has a default version that can be selected for new evaluation tasks or experiment plans.
    * 
    * @example
    * true
@@ -93,7 +93,7 @@ export class ListEvaluatorsResponseBodyEvaluators extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The update time, as a UNIX timestamp in seconds.
+   * The update time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600

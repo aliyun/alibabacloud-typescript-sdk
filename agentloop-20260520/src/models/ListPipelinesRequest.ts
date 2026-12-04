@@ -13,7 +13,7 @@ export class ListPipelinesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Pass the nextToken value from the previous response to retrieve the next page. Do not specify this parameter for the first request.
+   * The pagination token. Pass the nextToken value from the previous response to retrieve the next page of results. Do not specify this parameter for the first request.
    * 
    * @example
    * MTIzNDU2Nzg5MA==
@@ -21,7 +21,7 @@ export class ListPipelinesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.
+   * Filters the results by pipeline kind. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.
    * 
    * @example
    * ORCHESTRATION
@@ -29,7 +29,7 @@ export class ListPipelinesRequest extends $dara.Model {
   pipelineKind?: string;
   /**
    * @remarks
-   * The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.
+   * Filters the results by pipeline name. Supports exact match. If you do not specify this parameter, no filtering is applied.
    * 
    * @example
    * my-pipeline
@@ -37,7 +37,7 @@ export class ListPipelinesRequest extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.
+   * Filters the results by schedule status. Valid values: None (no schedule), Active (active), Paused (paused), and Terminated (terminated). If you do not specify this parameter, no filtering is applied.
    * 
    * @example
    * Active
@@ -45,7 +45,7 @@ export class ListPipelinesRequest extends $dara.Model {
   scheduleStatus?: string;
   /**
    * @remarks
-   * The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.
+   * Filters the results by schedule type. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, no filtering is applied.
    * 
    * @example
    * RunOnce
@@ -53,7 +53,7 @@ export class ListPipelinesRequest extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.
+   * Filters the results by the exact name of the output dataset. Matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.
    * 
    * @example
    * my-dataset

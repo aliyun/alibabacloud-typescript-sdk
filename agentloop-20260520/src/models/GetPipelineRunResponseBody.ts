@@ -93,7 +93,7 @@ export class GetPipelineRunResponseBodyAsyncNodes extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * Specifies whether the node is routed to the downstream stage.
+   * Indicates whether the node has been routed to the downstream stage.
    * 
    * @example
    * false
@@ -363,7 +363,7 @@ export class GetPipelineRunResponseBodyNodeExecutions extends $dara.Model {
   attempt?: number;
   /**
    * @remarks
-   * The completion event ID.
+   * The completion event identifier.
    * 
    * @example
    * evt-001
@@ -781,7 +781,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The inline run results. This field is returned only when output.inline is set to true during triggering.
+   * The inline run results. This field is returned only when output.inline is set to true during the trigger.
    * 
    * @example
    * {"outputRows": 100, "summary": "processed 100 rows, 92 matched", "passed": true}
@@ -823,7 +823,7 @@ export class GetPipelineRunResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The frozen task version number.
+   * The frozen node version number.
    * 
    * @example
    * 1

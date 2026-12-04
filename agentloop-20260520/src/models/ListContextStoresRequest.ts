@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListContextStoresRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the context store used to filter results. Exact match is supported. If you do not specify this parameter, no filtering is applied.
+   * The name of the context store to filter by. Exact match is supported. If this parameter is not specified, no filtering is applied.
    * 
    * @example
    * my-context-store
@@ -13,7 +13,7 @@ export class ListContextStoresRequest extends $dara.Model {
   contextStoreName?: string;
   /**
    * @remarks
-   * The type of the context store used to filter results, such as experience or memory. If you do not specify this parameter, no filtering is applied.
+   * The type of the context store to filter by, such as experience or memory. If this parameter is not specified, no filtering is applied.
    * 
    * @example
    * experience
@@ -21,7 +21,7 @@ export class ListContextStoresRequest extends $dara.Model {
   contextType?: string;
   /**
    * @remarks
-   * The maximum number of context stores to return in the current request. Default value: 20. Maximum value: 100.
+   * The maximum number of context stores to return in this request. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -37,7 +37,7 @@ export class ListContextStoresRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The memory data source type used to filter results. Valid values: manual, trajectory, and dataset. If you do not specify this parameter, no filtering is applied.
+   * The memory data source type to filter by, such as manual, trajectory, or dataset. If this parameter is not specified, no filtering is applied.
    * 
    * @example
    * trajectory

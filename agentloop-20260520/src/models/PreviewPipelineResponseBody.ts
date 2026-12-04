@@ -6,7 +6,7 @@ import { MetaSchemaValue } from "./MetaSchemaValue";
 export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   /**
    * @remarks
-   * The Search Processing Language (SPL) statement for aggregation analysis.
+   * The SPL statement for aggregation analysis.
    * 
    * @example
    * * | SELECT status, count(*) AS cnt GROUP BY status
@@ -14,7 +14,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   aggQuery?: string;
   /**
    * @remarks
-   * meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
+   * The `meta.columnTypes` field provides a mapping from column names to data types, such as string, long, double, and json.
    * 
    * @example
    * ["long","string"]
@@ -22,7 +22,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   columnTypes?: string[];
   /**
    * @remarks
-   * The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
+   * The number of matched log entries. For OSS sources, the actual number of sample rows is returned.
    * 
    * @example
    * 100
@@ -86,7 +86,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   keys?: string[];
   /**
    * @remarks
-   * The maximum number of returned result rows.
+   * The maximum number of rows returned in the result.
    * 
    * @example
    * 5
@@ -118,7 +118,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   processedRows?: number;
   /**
    * @remarks
-   * The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
+   * The SLS query progress. A value of Complete indicates that the query is completed.
    * 
    * @example
    * Complete
@@ -134,7 +134,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
   scanBytes?: number;
   /**
    * @remarks
-   * The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
+   * The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.
    * 
    * @example
    * {"status":{"type":"long"}}
@@ -238,7 +238,7 @@ export class PreviewPipelineResponseBodyMeta extends $dara.Model {
 export class PreviewPipelineResponseBody extends $dara.Model {
   /**
    * @remarks
-   * data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
+   * The `data` field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
    * 
    * @example
    * [{"status":"200","method":"POST"}]
@@ -251,7 +251,7 @@ export class PreviewPipelineResponseBody extends $dara.Model {
   meta?: PreviewPipelineResponseBodyMeta;
   /**
    * @remarks
-   * The request ID, which is used to locate the request during troubleshooting.
+   * The request ID used to locate the request during troubleshooting.
    * 
    * @example
    * 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M

@@ -7,7 +7,7 @@ import { RunStrategies } from "./RunStrategies";
 export class UpdateEvaluationTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The new task configuration. Some fields that are set during creation cannot be modified.
+   * The new task configuration. Some fields specified during creation cannot be modified.
    * 
    * @example
    * {"dataScope":"trace"}
@@ -15,7 +15,7 @@ export class UpdateEvaluationTaskRequest extends $dara.Model {
   config?: { [key: string]: string };
   /**
    * @remarks
-   * The filter conditions for evaluation data. JSON objects and JSON strings are supported.
+   * The filter conditions for evaluation data. Supports JSON objects or JSON strings.
    * 
    * @example
    * {"query":"serviceName=\"checkout-service\" AND status=\"OK\"","maxRecords":10,"samplingRate":50}
@@ -26,12 +26,12 @@ export class UpdateEvaluationTaskRequest extends $dara.Model {
    * The description of the evaluation task.
    * 
    * @example
-   * Updated trace link task completion evaluation
+   * Updated completion evaluation for the trace task
    */
   description?: string;
   /**
    * @remarks
-   * The new list of evaluator configurations. When specified, this list entirely replaces the existing evaluator list of the task, and the system re-validates evaluator uniqueness and variable mappings.
+   * The new list of evaluator configurations. When specified, this list completely replaces the existing evaluator list for the task and revalidates evaluator uniqueness and variable mappings.
    * 
    * @example
    * [{"evaluatorRef":"Builtin.agent_task_completion","resultName":"agent_task_completion","resultType":"score","variableMapping":{"input":"trace.input","output":"trace.output","agent_trajectory":"trace.agent_trajectory"}}]
@@ -39,12 +39,12 @@ export class UpdateEvaluationTaskRequest extends $dara.Model {
   evaluators?: Evaluator[];
   /**
    * @remarks
-   * The new task execution strategies. JSON objects and JSON strings are supported. If the task is in the `Completed`, `Terminated`, or `Failed` state and the new strategy enables backfill or continuous mode, the backend restores the task to the `Pending` state and triggers orchestration.
+   * The new task execution strategies. Supports JSON objects or JSON strings. If the task is in the `Completed`, `Terminated`, or `Failed` state and the new strategy enables backfill or continuous execution, the backend restores the task to the `Pending` state and triggers orchestration.
    */
   runStrategies?: RunStrategies;
   /**
    * @remarks
-   * The task status. Currently, the backend only allows users to manually set this to `Terminated`. Other statuses are managed by the system.
+   * The task status. Currently, the backend only allows users to manually set the status to `Terminated`. Other statuses are advanced by the system.
    * 
    * @example
    * Terminated
@@ -52,7 +52,7 @@ export class UpdateEvaluationTaskRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The key-value pairs of task tags. You do not need to specify this parameter by default. Specify this parameter only when you want to associate or filter tasks by business tags.
+   * The key-value pairs of task tags. This parameter is not required by default. Specify it only when you need to associate or filter tasks by business tags.
    * 
    * @example
    * {"env":"prod","serviceId":"checkout-service","planId":"plan-20260703"}

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in seconds-level UNIX timestamp.
+   * The creation time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -13,7 +13,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The end time of the data window for this run, in seconds-level UNIX timestamp.
+   * The end time of the data window for this run. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782902400
@@ -21,7 +21,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   dataEndTime?: number;
   /**
    * @remarks
-   * The start time of the data window for this run, in seconds-level UNIX timestamp.
+   * The start time of the data window for this run. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -29,7 +29,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   dataStartTime?: number;
   /**
    * @remarks
-   * The number of failed entries.
+   * The number of failed evaluations.
    * 
    * @example
    * 4
@@ -69,7 +69,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The number of successful entries.
+   * The number of successful evaluations.
    * 
    * @example
    * 96
@@ -85,7 +85,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The total number of evaluation entries.
+   * The total number of evaluations.
    * 
    * @example
    * 100
@@ -93,7 +93,7 @@ export class ListEvaluationRunsResponseBodyEvaluationRuns extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The update time, in seconds-level UNIX timestamp.
+   * The update time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600
@@ -153,7 +153,7 @@ export class ListEvaluationRunsResponseBody extends $dara.Model {
   evaluationRuns?: ListEvaluationRunsResponseBodyEvaluationRuns[];
   /**
    * @remarks
-   * The number of entries per page used in this request.
+   * The maximum number of results per page used in this request.
    * 
    * @example
    * 20
@@ -177,7 +177,7 @@ export class ListEvaluationRunsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of runs that match the filter conditions.
+   * The total number of runs that meet the conditions.
    * 
    * @example
    * 3

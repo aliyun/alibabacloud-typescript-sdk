@@ -55,7 +55,7 @@ export class GetEvaluatorSkillResponseBodySkillFiles extends $dara.Model {
 export class GetEvaluatorSkillResponseBodySkillVersions extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the version. UNIX timestamp in seconds.
+   * The creation time of the version, as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -74,7 +74,7 @@ export class GetEvaluatorSkillResponseBodySkillVersions extends $dara.Model {
    * The version description.
    * 
    * @example
-   * Initial release
+   * Initial release version
    */
   versionDescription?: string;
   static names(): { [key: string]: string } {
@@ -105,7 +105,7 @@ export class GetEvaluatorSkillResponseBodySkillVersions extends $dara.Model {
 export class GetEvaluatorSkillResponseBodySkill extends $dara.Model {
   /**
    * @remarks
-   * The creation time. UNIX timestamp in seconds.
+   * The creation time, as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816000
@@ -124,7 +124,7 @@ export class GetEvaluatorSkillResponseBodySkill extends $dara.Model {
    * The skill description.
    * 
    * @example
-   * Read trace context to assist evaluation
+   * Reads trace context to assist evaluation
    */
   description?: string;
   /**
@@ -132,7 +132,7 @@ export class GetEvaluatorSkillResponseBodySkill extends $dara.Model {
    * The display name.
    * 
    * @example
-   * Read trace context
+   * Trace context reading
    */
   displayName?: string;
   /**
@@ -169,7 +169,7 @@ export class GetEvaluatorSkillResponseBodySkill extends $dara.Model {
   skillName?: string;
   /**
    * @remarks
-   * The update time. UNIX timestamp in seconds.
+   * The update time, as a UNIX timestamp in seconds.
    * 
    * @example
    * 1782816600
@@ -180,7 +180,7 @@ export class GetEvaluatorSkillResponseBodySkill extends $dara.Model {
    * The list of skill versions.
    * 
    * @example
-   * [{"version":"1782816000000","versionDescription":"Initial release"}]
+   * [{"version":"1782816000000","versionDescription":"Initial release version"}]
    */
   versions?: GetEvaluatorSkillResponseBodySkillVersions[];
   static names(): { [key: string]: string } {
