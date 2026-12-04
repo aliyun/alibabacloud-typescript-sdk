@@ -85,7 +85,7 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigProjec
 export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules 
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -283,7 +283,7 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeM
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -363,12 +363,12 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope 
   conditions?: UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The scope of metric names.
+   * The scope of the metric name.
    */
   metricName?: UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricName;
   /**
    * @remarks
-   * The scope of service names.
+   * The service name scope.
    */
   serviceName?: UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeServiceName;
   static names(): { [key: string]: string } {
@@ -441,6 +441,30 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelect
 export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -512,7 +542,7 @@ export class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfig exten
   rules?: UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules[];
   /**
    * @remarks
-   * The effective scope of the pipeline processing.
+   * The effective scope of the pipeline processing processor.
    */
   scope?: UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope;
   /**
@@ -774,7 +804,7 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigProjections e
 export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the prefix to retain.
+   * The length of the retained prefix.
    * 
    * @example
    * 2
@@ -782,7 +812,7 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigRules extends
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the suffix to retain.
+   * The length of the retained suffix.
    * 
    * @example
    * 2
@@ -972,7 +1002,7 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricNa
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -1052,12 +1082,12 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScope extends
   conditions?: UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The scope of metric names.
+   * The scope of the metric name.
    */
   metricName?: UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName;
   /**
    * @remarks
-   * The scope of service names.
+   * The service name scope.
    */
   serviceName?: UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeServiceName;
   static names(): { [key: string]: string } {
@@ -1130,6 +1160,30 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigSelector exte
 export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class UpdateDataPipelineResponseBodyPipelineProcessorsConfigTarget extend
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1461,7 +1521,7 @@ export class UpdateDataPipelineResponseBodyPipelineSourceConfig extends $dara.Mo
   runMode?: string;
   /**
    * @remarks
-   * The start point for reading.
+   * The read start point.
    * 
    * @example
    * latest
@@ -1469,7 +1529,7 @@ export class UpdateDataPipelineResponseBodyPipelineSourceConfig extends $dara.Mo
   startFrom?: string;
   /**
    * @remarks
-   * The time range for backfilling.
+   * The backfill time range.
    */
   timeRange?: UpdateDataPipelineResponseBodyPipelineSourceConfigTimeRange;
   static names(): { [key: string]: string } {
@@ -1543,7 +1603,7 @@ export class UpdateDataPipelineResponseBodyPipelineSource extends $dara.Model {
 export class UpdateDataPipelineResponseBodyPipeline extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC and ISO 8601 format, for example, 2026-08-10T05:00:00Z.
+   * The creation time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1639,7 +1699,7 @@ export class UpdateDataPipelineResponseBodyPipeline extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in UTC and ISO 8601 format, for example, 2026-08-10T05:10:00Z.
+   * The update time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 

@@ -85,7 +85,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigProjec
 export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules 
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -114,7 +114,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules 
   maskChar?: string;
   /**
    * @remarks
-   * The masking mode.
+   * The data masking mode.
    * 
    * @example
    * keyword
@@ -283,7 +283,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeM
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -363,7 +363,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope 
   conditions?: CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of metric names.
    */
   metricName?: CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricName;
   /**
@@ -441,6 +441,30 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelect
 export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -494,7 +524,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfig exten
   fields?: string[];
   /**
    * @remarks
-   * The extension parameters.
+   * The extended parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -654,7 +684,7 @@ export class CreateDataPipelineResponseBodyPipelineOutputsProcessors extends $da
 export class CreateDataPipelineResponseBodyPipelineOutputs extends $dara.Model {
   /**
    * @remarks
-   * The output name.
+   * The name of the output.
    * 
    * @example
    * checkout_route
@@ -774,7 +804,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigProjections e
 export class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -782,7 +812,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules extends
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -803,7 +833,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigRules extends
   maskChar?: string;
   /**
    * @remarks
-   * The masking mode.
+   * The data masking mode.
    * 
    * @example
    * keyword
@@ -972,7 +1002,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricNa
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -1052,7 +1082,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigScope extends
   conditions?: CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of metric names.
    */
   metricName?: CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName;
   /**
@@ -1130,6 +1160,30 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigSelector exte
 export class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget extend
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1183,7 +1243,7 @@ export class CreateDataPipelineResponseBodyPipelineProcessorsConfig extends $dar
   fields?: string[];
   /**
    * @remarks
-   * The extension parameters.
+   * The extended parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -1508,7 +1568,7 @@ export class CreateDataPipelineResponseBodyPipelineSource extends $dara.Model {
   config?: CreateDataPipelineResponseBodyPipelineSourceConfig;
   /**
    * @remarks
-   * The type of the data source.
+   * The data source type.
    * 
    * @example
    * traces-default
@@ -1543,7 +1603,7 @@ export class CreateDataPipelineResponseBodyPipelineSource extends $dara.Model {
 export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:00:00Z.
+   * The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1555,7 +1615,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the pipeline.
+   * The pipeline description.
    * 
    * @example
    * Export selected trace services to the target workspace.
@@ -1563,7 +1623,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The type of the pipeline.
+   * The pipeline type.
    * 
    * This parameter is required.
    * 
@@ -1580,7 +1640,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   outputs?: CreateDataPipelineResponseBodyPipelineOutputs[];
   /**
    * @remarks
-   * The name of the pipeline.
+   * The pipeline name.
    * 
    * This parameter is required.
    * 
@@ -1607,7 +1667,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   signalType?: string;
   /**
    * @remarks
-   * The output destinations.
+   * The output destination.
    * 
    * This parameter is required.
    */
@@ -1639,7 +1699,7 @@ export class CreateDataPipelineResponseBodyPipeline extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:10:00Z.
+   * The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 

@@ -181,7 +181,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditionsFie
   kind?: string;
   /**
    * @remarks
-   * The name of the field or dimension.
+   * The field or dimension name.
    * 
    * @example
    * service.name
@@ -283,7 +283,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName ex
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -363,7 +363,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigScope extends $dar
   conditions?: PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of the metric name.
    */
   metricName?: PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName;
   /**
@@ -408,7 +408,7 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigScope extends $dar
 export class PreviewDataPipelineRequestOutputsProcessorsConfigSelector extends $dara.Model {
   /**
    * @remarks
-   * The service name list.
+   * The list of service names.
    * 
    * @example
    * ["checkout-*","order-service"]
@@ -441,6 +441,30 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigSelector extends $
 export class PreviewDataPipelineRequestOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfigTarget extends $da
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -604,12 +634,12 @@ export class PreviewDataPipelineRequestOutputsProcessorsConfig extends $dara.Mod
 export class PreviewDataPipelineRequestOutputsProcessors extends $dara.Model {
   /**
    * @remarks
-   * The processor configuration.
+   * The configuration of the processor.
    */
   config?: PreviewDataPipelineRequestOutputsProcessorsConfig;
   /**
    * @remarks
-   * The processor name.
+   * The name of the processor.
    * 
    * @example
    * drop-health-check
@@ -617,7 +647,7 @@ export class PreviewDataPipelineRequestOutputsProcessors extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The processor type.
+   * The type of the processor.
    * 
    * @example
    * filter
@@ -870,7 +900,7 @@ export class PreviewDataPipelineRequestProcessorsConfigScopeConditionsField exte
   kind?: string;
   /**
    * @remarks
-   * The name of the field or dimension.
+   * The field or dimension name.
    * 
    * @example
    * service.name
@@ -972,7 +1002,7 @@ export class PreviewDataPipelineRequestProcessorsConfigScopeMetricName extends $
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -1052,7 +1082,7 @@ export class PreviewDataPipelineRequestProcessorsConfigScope extends $dara.Model
   conditions?: PreviewDataPipelineRequestProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of the metric name.
    */
   metricName?: PreviewDataPipelineRequestProcessorsConfigScopeMetricName;
   /**
@@ -1097,7 +1127,7 @@ export class PreviewDataPipelineRequestProcessorsConfigScope extends $dara.Model
 export class PreviewDataPipelineRequestProcessorsConfigSelector extends $dara.Model {
   /**
    * @remarks
-   * The service name list.
+   * The list of service names.
    * 
    * @example
    * ["checkout-*","order-service"]
@@ -1130,6 +1160,30 @@ export class PreviewDataPipelineRequestProcessorsConfigSelector extends $dara.Mo
 export class PreviewDataPipelineRequestProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class PreviewDataPipelineRequestProcessorsConfigTarget extends $dara.Mode
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1293,12 +1353,12 @@ export class PreviewDataPipelineRequestProcessorsConfig extends $dara.Model {
 export class PreviewDataPipelineRequestProcessors extends $dara.Model {
   /**
    * @remarks
-   * The processor configuration.
+   * The configuration of the processor.
    */
   config?: PreviewDataPipelineRequestProcessorsConfig;
   /**
    * @remarks
-   * The processor name.
+   * The name of the processor.
    * 
    * @example
    * drop-health-check
@@ -1306,7 +1366,7 @@ export class PreviewDataPipelineRequestProcessors extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The processor type.
+   * The type of the processor.
    * 
    * @example
    * filter
@@ -1343,7 +1403,7 @@ export class PreviewDataPipelineRequestProcessors extends $dara.Model {
 export class PreviewDataPipelineRequestSinks extends $dara.Model {
   /**
    * @remarks
-   * The dataset list.
+   * The list of datasets.
    */
   datasets?: string[];
   /**
@@ -1356,7 +1416,7 @@ export class PreviewDataPipelineRequestSinks extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The output destination name.
+   * The name of the output destination.
    * 
    * @example
    * error-archive
@@ -1372,7 +1432,7 @@ export class PreviewDataPipelineRequestSinks extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The output destination type.
+   * The type of the output destination.
    * 
    * @example
    * logstore
@@ -1461,7 +1521,7 @@ export class PreviewDataPipelineRequestSourceConfig extends $dara.Model {
   runMode?: string;
   /**
    * @remarks
-   * The read start position.
+   * The read start point.
    * 
    * @example
    * latest
@@ -1508,7 +1568,7 @@ export class PreviewDataPipelineRequestSource extends $dara.Model {
   config?: PreviewDataPipelineRequestSourceConfig;
   /**
    * @remarks
-   * The data source type.
+   * The type of the data source.
    * 
    * @example
    * traces-default
@@ -1572,7 +1632,7 @@ export class PreviewDataPipelineRequest extends $dara.Model {
   outputs?: PreviewDataPipelineRequestOutputs[];
   /**
    * @remarks
-   * The pipeline name.
+   * The name of the pipeline.
    * 
    * @example
    * trace-archive-routing
@@ -1595,7 +1655,7 @@ export class PreviewDataPipelineRequest extends $dara.Model {
   source?: PreviewDataPipelineRequestSource;
   /**
    * @remarks
-   * The end time for the preview, specified as a UNIX timestamp in seconds.
+   * The end time of the preview. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1784566800

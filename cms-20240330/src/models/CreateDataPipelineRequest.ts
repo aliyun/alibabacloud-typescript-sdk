@@ -85,7 +85,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigProjections extends
 export class CreateDataPipelineRequestOutputsProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -93,7 +93,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigRules extends $dara
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -114,7 +114,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigRules extends $dara
   maskChar?: string;
   /**
    * @remarks
-   * The masking mode.
+   * The data masking mode.
    * 
    * @example
    * keyword
@@ -283,7 +283,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigScopeMetricName ext
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -363,7 +363,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigScope extends $dara
   conditions?: CreateDataPipelineRequestOutputsProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of metric names.
    */
   metricName?: CreateDataPipelineRequestOutputsProcessorsConfigScopeMetricName;
   /**
@@ -441,6 +441,30 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigSelector extends $d
 export class CreateDataPipelineRequestOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class CreateDataPipelineRequestOutputsProcessorsConfigTarget extends $dar
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -494,7 +524,7 @@ export class CreateDataPipelineRequestOutputsProcessorsConfig extends $dara.Mode
   fields?: string[];
   /**
    * @remarks
-   * The extension parameters.
+   * The extended parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -654,7 +684,7 @@ export class CreateDataPipelineRequestOutputsProcessors extends $dara.Model {
 export class CreateDataPipelineRequestOutputs extends $dara.Model {
   /**
    * @remarks
-   * The output name.
+   * The name of the output.
    * 
    * @example
    * checkout_route
@@ -774,7 +804,7 @@ export class CreateDataPipelineRequestProcessorsConfigProjections extends $dara.
 export class CreateDataPipelineRequestProcessorsConfigRules extends $dara.Model {
   /**
    * @remarks
-   * The length of the retained prefix.
+   * The length of the prefix to retain.
    * 
    * @example
    * 2
@@ -782,7 +812,7 @@ export class CreateDataPipelineRequestProcessorsConfigRules extends $dara.Model 
   keepPrefix?: number;
   /**
    * @remarks
-   * The length of the retained suffix.
+   * The length of the suffix to retain.
    * 
    * @example
    * 2
@@ -803,7 +833,7 @@ export class CreateDataPipelineRequestProcessorsConfigRules extends $dara.Model 
   maskChar?: string;
   /**
    * @remarks
-   * The masking mode.
+   * The data masking mode.
    * 
    * @example
    * keyword
@@ -972,7 +1002,7 @@ export class CreateDataPipelineRequestProcessorsConfigScopeMetricName extends $d
   matchType?: string;
   /**
    * @remarks
-   * The metric names.
+   * The metric name.
    * 
    * @example
    * ["http_requests_total"]
@@ -1052,7 +1082,7 @@ export class CreateDataPipelineRequestProcessorsConfigScope extends $dara.Model 
   conditions?: CreateDataPipelineRequestProcessorsConfigScopeConditions[];
   /**
    * @remarks
-   * The metric name scope.
+   * The scope of metric names.
    */
   metricName?: CreateDataPipelineRequestProcessorsConfigScopeMetricName;
   /**
@@ -1130,6 +1160,30 @@ export class CreateDataPipelineRequestProcessorsConfigSelector extends $dara.Mod
 export class CreateDataPipelineRequestProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class CreateDataPipelineRequestProcessorsConfigTarget extends $dara.Model
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1183,7 +1243,7 @@ export class CreateDataPipelineRequestProcessorsConfig extends $dara.Model {
   fields?: string[];
   /**
    * @remarks
-   * The extension parameters.
+   * The extended parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -1508,7 +1568,7 @@ export class CreateDataPipelineRequestSource extends $dara.Model {
   config?: CreateDataPipelineRequestSourceConfig;
   /**
    * @remarks
-   * The type of the data source.
+   * The data source type.
    * 
    * @example
    * traces-default
@@ -1543,7 +1603,7 @@ export class CreateDataPipelineRequestSource extends $dara.Model {
 export class CreateDataPipelineRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the pipeline.
+   * The pipeline description.
    * 
    * @example
    * Export selected trace services to the target workspace.
@@ -1551,7 +1611,7 @@ export class CreateDataPipelineRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The type of the pipeline.
+   * The pipeline type.
    * 
    * @example
    * export
@@ -1564,7 +1624,7 @@ export class CreateDataPipelineRequest extends $dara.Model {
   outputs?: CreateDataPipelineRequestOutputs[];
   /**
    * @remarks
-   * The name of the pipeline.
+   * The pipeline name.
    * 
    * @example
    * export-traces-to-prod
@@ -1577,7 +1637,7 @@ export class CreateDataPipelineRequest extends $dara.Model {
   processors?: CreateDataPipelineRequestProcessors[];
   /**
    * @remarks
-   * The output destinations.
+   * The output destination.
    */
   sinks?: CreateDataPipelineRequestSinks[];
   /**

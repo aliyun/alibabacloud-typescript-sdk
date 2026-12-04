@@ -122,7 +122,7 @@ export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules ext
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive data type.
+   * The built-in sensitive types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -441,6 +441,30 @@ export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector 
 export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget ex
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -811,7 +841,7 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfigRules extends $d
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive data type.
+   * The built-in sensitive types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -1130,6 +1160,30 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfigSelector extends
 export class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends $
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1201,7 +1261,7 @@ export class GetDataPipelineResponseBodyPipelineProcessorsConfig extends $dara.M
   rules?: GetDataPipelineResponseBodyPipelineProcessorsConfigRules[];
   /**
    * @remarks
-   * The effective scope of pipeline processing.
+   * The effective scope of the pipeline processing.
    */
   scope?: GetDataPipelineResponseBodyPipelineProcessorsConfigScope;
   /**
@@ -1543,7 +1603,7 @@ export class GetDataPipelineResponseBodyPipelineSource extends $dara.Model {
 export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   /**
    * @remarks
-   * The creation time in UTC, following the ISO 8601 format, such as 2026-08-10T05:00:00Z.
+   * The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1573,7 +1633,7 @@ export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The named outputs.
+   * The named output.
    * 
    * This parameter is required.
    */
@@ -1639,7 +1699,7 @@ export class GetDataPipelineResponseBodyPipeline extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in UTC, following the ISO 8601 format, such as 2026-08-10T05:10:00Z.
+   * The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 

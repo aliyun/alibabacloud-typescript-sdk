@@ -109,7 +109,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules 
    * The mask character.
    * 
    * @example
-   * *
+   * #
    */
   maskChar?: string;
   /**
@@ -122,7 +122,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules 
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive types.
+   * The built-in sensitive data types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -176,7 +176,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigScopeC
    * The reference data type.
    * 
    * @example
-   * ifconfig
+   * field
    */
   kind?: string;
   /**
@@ -441,6 +441,30 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigSelect
 export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -449,12 +473,18 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -494,7 +524,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig exten
   fields?: string[];
   /**
    * @remarks
-   * The extended parameters.
+   * The extension parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -604,7 +634,7 @@ export class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig exten
 export class ListDataPipelinesResponseBodyPipelinesOutputsProcessors extends $dara.Model {
   /**
    * @remarks
-   * The processor configuration.
+   * The configuration of the processor.
    */
   config?: ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig;
   /**
@@ -798,7 +828,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules extends
    * The mask character.
    * 
    * @example
-   * *
+   * #
    */
   maskChar?: string;
   /**
@@ -811,7 +841,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules extends
   mode?: string;
   /**
    * @remarks
-   * The built-in sensitive types.
+   * The built-in sensitive data types.
    */
   types?: string[];
   static names(): { [key: string]: string } {
@@ -865,7 +895,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigScopeConditio
    * The reference data type.
    * 
    * @example
-   * Namespace
+   * field
    */
   kind?: string;
   /**
@@ -1130,6 +1160,30 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigSelector exte
 export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extends $dara.Model {
   /**
    * @remarks
+   * The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+   * 
+   * @example
+   * target-license-key
+   */
+  licenseKey?: string;
+  /**
+   * @remarks
+   * The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  userId?: string;
+  /**
+   * @remarks
    * The target workspace.
    * 
    * @example
@@ -1138,12 +1192,18 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extend
   workspace?: string;
   static names(): { [key: string]: string } {
     return {
+      licenseKey: 'licenseKey',
+      regionId: 'regionId',
+      userId: 'userId',
       workspace: 'workspace',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      licenseKey: 'string',
+      regionId: 'string',
+      userId: 'string',
       workspace: 'string',
     };
   }
@@ -1183,7 +1243,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfig extends $dar
   fields?: string[];
   /**
    * @remarks
-   * The extended parameters.
+   * The extension parameters.
    * 
    * @example
    * {"vendor":"example"}
@@ -1293,7 +1353,7 @@ export class ListDataPipelinesResponseBodyPipelinesProcessorsConfig extends $dar
 export class ListDataPipelinesResponseBodyPipelinesProcessors extends $dara.Model {
   /**
    * @remarks
-   * The processor configuration.
+   * The configuration of the processor.
    */
   config?: ListDataPipelinesResponseBodyPipelinesProcessorsConfig;
   /**
@@ -1356,7 +1416,7 @@ export class ListDataPipelinesResponseBodyPipelinesSinks extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The name of the sink.
+   * The name of the output destination.
    * 
    * @example
    * error-archive
@@ -1372,7 +1432,7 @@ export class ListDataPipelinesResponseBodyPipelinesSinks extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The type of the sink.
+   * The type of the output destination.
    * 
    * @example
    * logstore
@@ -1461,7 +1521,7 @@ export class ListDataPipelinesResponseBodyPipelinesSourceConfig extends $dara.Mo
   runMode?: string;
   /**
    * @remarks
-   * The read start point.
+   * The start point for reading.
    * 
    * @example
    * latest
@@ -1469,7 +1529,7 @@ export class ListDataPipelinesResponseBodyPipelinesSourceConfig extends $dara.Mo
   startFrom?: string;
   /**
    * @remarks
-   * The backfill time range.
+   * The time range for backfilling.
    */
   timeRange?: ListDataPipelinesResponseBodyPipelinesSourceConfigTimeRange;
   static names(): { [key: string]: string } {
@@ -1543,7 +1603,7 @@ export class ListDataPipelinesResponseBodyPipelinesSource extends $dara.Model {
 export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
+   * The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
    * 
    * This parameter is required.
    * 
@@ -1607,7 +1667,7 @@ export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
   signalType?: string;
   /**
    * @remarks
-   * The sinks.
+   * The output destinations.
    * 
    * This parameter is required.
    */
@@ -1639,7 +1699,7 @@ export class ListDataPipelinesResponseBodyPipelines extends $dara.Model {
   statusMessage?: string;
   /**
    * @remarks
-   * The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
+   * The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
    * 
    * This parameter is required.
    * 
@@ -1727,7 +1787,7 @@ export class ListDataPipelinesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next token.
+   * The next page token.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==

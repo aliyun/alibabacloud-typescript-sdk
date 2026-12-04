@@ -7985,10 +7985,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of data pipelines.
+   * Queries the list of DataPipelines.
    * 
    * @remarks
-   * Performs a paged query of data streams in a specified workspace. Supports paging.
+   * Queries data pipelines in a specified workspace by using paging.
    * 
    * @param request - ListDataPipelinesRequest
    * @param headers - map
@@ -8025,10 +8025,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of data pipelines.
+   * Queries the list of DataPipelines.
    * 
    * @remarks
-   * Performs a paged query of data streams in a specified workspace. Supports paging.
+   * Queries data pipelines in a specified workspace by using paging.
    * 
    * @param request - ListDataPipelinesRequest
    * @returns ListDataPipelinesResponse
@@ -11521,7 +11521,7 @@ export default class Client extends OpenApi {
    * Updates a data pipeline.
    * 
    * @remarks
-   * Modifies the specified data pipeline by using a complete candidate configuration.
+   * Updates the specified data pipeline with the full candidate configuration.
    * 
    * @param request - UpdateDataPipelineRequest
    * @param headers - map
@@ -11581,7 +11581,7 @@ export default class Client extends OpenApi {
    * Updates a data pipeline.
    * 
    * @remarks
-   * Modifies the specified data pipeline by using a complete candidate configuration.
+   * Updates the specified data pipeline with the full candidate configuration.
    * 
    * @param request - UpdateDataPipelineRequest
    * @returns UpdateDataPipelineResponse
