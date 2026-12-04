@@ -90,6 +90,204 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds a custom image from Container Registry. You can call GetImage to query the initialization status.
+   * 
+   * @param request - AddImageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddImageResponse
+   */
+  async addImageWithOptions(request: $_model.AddImageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AddImageResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.name)) {
+      query["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddImage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/images`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddImageResponse>(await this.callApi(params, req, runtime), new $_model.AddImageResponse({}));
+  }
+
+  /**
+   * Adds a custom image from Container Registry. You can call GetImage to query the initialization status.
+   * 
+   * @param request - AddImageRequest
+   * @returns AddImageResponse
+   */
+  async addImage(request: $_model.AddImageRequest): Promise<$_model.AddImageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.addImageWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Adds a specified MaxCompute project or quota to the focus list of the current caller. The server retrieves the caller identity and the associated tenant from the call context. Call ListMyFocusResource to view the focused resources and RemoveMyFocusResource to remove resources from the focus list.
+   * 
+   * @param request - AddMyFocusResourceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddMyFocusResourceResponse
+   */
+  async addMyFocusResourceWithOptions(request: $_model.AddMyFocusResourceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AddMyFocusResourceResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.resExt)) {
+      body["resExt"] = request.resExt;
+    }
+
+    if (!$dara.isNull(request.resName)) {
+      body["resName"] = request.resName;
+    }
+
+    if (!$dara.isNull(request.resType)) {
+      body["resType"] = request.resType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddMyFocusResource",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/myFocusResource`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddMyFocusResourceResponse>(await this.callApi(params, req, runtime), new $_model.AddMyFocusResourceResponse({}));
+  }
+
+  /**
+   * Adds a specified MaxCompute project or quota to the focus list of the current caller. The server retrieves the caller identity and the associated tenant from the call context. Call ListMyFocusResource to view the focused resources and RemoveMyFocusResource to remove resources from the focus list.
+   * 
+   * @param request - AddMyFocusResourceRequest
+   * @returns AddMyFocusResourceResponse
+   */
+  async addMyFocusResource(request: $_model.AddMyFocusResourceRequest): Promise<$_model.AddMyFocusResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.addMyFocusResourceWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Adds multiple users to a specified MaxCompute tenant and optionally grants existing tenant roles to the added users.
+   * 
+   * @param request - AddTenantUsersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddTenantUsersResponse
+   */
+  async addTenantUsersWithOptions(request: $_model.AddTenantUsersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AddTenantUsersResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddTenantUsers",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/users`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddTenantUsersResponse>(await this.callApi(params, req, runtime), new $_model.AddTenantUsersResponse({}));
+  }
+
+  /**
+   * Adds multiple users to a specified MaxCompute tenant and optionally grants existing tenant roles to the added users.
+   * 
+   * @param request - AddTenantUsersRequest
+   * @returns AddTenantUsersResponse
+   */
+  async addTenantUsers(request: $_model.AddTenantUsersRequest): Promise<$_model.AddTenantUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.addTenantUsersWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Applies the clustering suggestions for a specified analysis batch. Only partitioned tables are supported. You can call GetAutoClusterSuggestion to view the recommended configurations and table modification SQL statements before calling this operation. This operation returns a response after the table modification is successfully executed.
+   * 
+   * @param request - ApplyAutoClusterRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ApplyAutoClusterResponse
+   */
+  async applyAutoClusterWithOptions(project: string, table: string, request: $_model.ApplyAutoClusterRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ApplyAutoClusterResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ApplyAutoCluster",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/tables/${$dara.URL.percentEncode(table)}/autoCluster`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ApplyAutoClusterResponse>(await this.callApi(params, req, runtime), new $_model.ApplyAutoClusterResponse({}));
+  }
+
+  /**
+   * Applies the clustering suggestions for a specified analysis batch. Only partitioned tables are supported. You can call GetAutoClusterSuggestion to view the recommended configurations and table modification SQL statements before calling this operation. This operation returns a response after the table modification is successfully executed.
+   * 
+   * @param request - ApplyAutoClusterRequest
+   * @returns ApplyAutoClusterResponse
+   */
+  async applyAutoCluster(project: string, table: string, request: $_model.ApplyAutoClusterRequest): Promise<$_model.ApplyAutoClusterResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.applyAutoClusterWithOptions(project, table, request, headers, runtime);
+  }
+
+  /**
    * Immediately activates a quota plan.
    * 
    * @remarks
@@ -251,6 +449,10 @@ export default class Client extends OpenApi {
       query["source"] = request.source;
     }
 
+    if (!$dara.isNull(request.workflowRequest)) {
+      query["workflowRequest"] = request.workflowRequest;
+    }
+
     let realHeaders : {[key: string ]: string} = { };
     if (!$dara.isNull(headers.commonHeaders)) {
       realHeaders = headers.commonHeaders;
@@ -362,6 +564,10 @@ export default class Client extends OpenApi {
       query["source"] = request.source;
     }
 
+    if (!$dara.isNull(request.workflowRequest)) {
+      query["workflowRequest"] = request.workflowRequest;
+    }
+
     let realHeaders : {[key: string ]: string} = { };
     if (!$dara.isNull(headers.commonHeaders)) {
       realHeaders = headers.commonHeaders;
@@ -406,6 +612,90 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers = new $_model.ChatSseHeaders({ });
     return await this.chatSseWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Checks whether a specified Resource Access Management (RAM) role under the current account can be assumed by MaxCompute.
+   * 
+   * @param request - CheckRamRoleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckRamRoleResponse
+   */
+  async checkRamRoleWithOptions(roleName: string, request: $_model.CheckRamRoleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CheckRamRoleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.check)) {
+      query["check"] = request.check;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckRamRole",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/ramRole/${$dara.URL.percentEncode(roleName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckRamRoleResponse>(await this.callApi(params, req, runtime), new $_model.CheckRamRoleResponse({}));
+  }
+
+  /**
+   * Checks whether a specified Resource Access Management (RAM) role under the current account can be assumed by MaxCompute.
+   * 
+   * @param request - CheckRamRoleRequest
+   * @returns CheckRamRoleResponse
+   */
+  async checkRamRole(roleName: string, request: $_model.CheckRamRoleRequest): Promise<$_model.CheckRamRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.checkRamRoleWithOptions(roleName, request, headers, runtime);
+  }
+
+  /**
+   * Queries whether Tunnel overlay quota is enabled for the current tenant.
+   * 
+   * @param request - CheckTunnelAdditionalRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckTunnelAdditionalResponse
+   */
+  async checkTunnelAdditionalWithOptions(request: $_model.CheckTunnelAdditionalRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CheckTunnelAdditionalResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckTunnelAdditional",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tunnel/additional/check`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckTunnelAdditionalResponse>(await this.callApi(params, req, runtime), new $_model.CheckTunnelAdditionalResponse({}));
+  }
+
+  /**
+   * Queries whether Tunnel overlay quota is enabled for the current tenant.
+   * 
+   * @param request - CheckTunnelAdditionalRequest
+   * @returns CheckTunnelAdditionalResponse
+   */
+  async checkTunnelAdditional(request: $_model.CheckTunnelAdditionalRequest): Promise<$_model.CheckTunnelAdditionalResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.checkTunnelAdditionalWithOptions(request, headers, runtime);
   }
 
   /**
@@ -477,6 +767,229 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createComputeQuotaPlanWithOptions(nickname, request, headers, runtime);
+  }
+
+  /**
+   * Creates a cross-region replication task for a specified MaxCompute project and returns the task ID upon success. Each project can have at most one cross-region replication task. The backup region must be different from the source region, and the current tenant must have an available secondary quota in the backup region. Before creating the task, call ListAvailableReplicationRegions to query the available destination regions for the project.
+   * 
+   * @param request - CreateCrossRegionReplicationRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCrossRegionReplicationResponse
+   */
+  async createCrossRegionReplicationWithOptions(request: $_model.CreateCrossRegionReplicationRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCrossRegionReplicationResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backupRegion)) {
+      body["backupRegion"] = request.backupRegion;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      body["projectName"] = request.projectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCrossRegionReplication",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCrossRegionReplicationResponse>(await this.callApi(params, req, runtime), new $_model.CreateCrossRegionReplicationResponse({}));
+  }
+
+  /**
+   * Creates a cross-region replication task for a specified MaxCompute project and returns the task ID upon success. Each project can have at most one cross-region replication task. The backup region must be different from the source region, and the current tenant must have an available secondary quota in the backup region. Before creating the task, call ListAvailableReplicationRegions to query the available destination regions for the project.
+   * 
+   * @param request - CreateCrossRegionReplicationRequest
+   * @returns CreateCrossRegionReplicationResponse
+   */
+  async createCrossRegionReplication(request: $_model.CreateCrossRegionReplicationRequest): Promise<$_model.CreateCrossRegionReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createCrossRegionReplicationWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+   * 
+   * @param request - CreateDisasterRecoveryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDisasterRecoveryResponse
+   */
+  async createDisasterRecoveryWithOptions(request: $_model.CreateDisasterRecoveryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDisasterRecoveryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.projectName)) {
+      body["projectName"] = request.projectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDisasterRecovery",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDisasterRecoveryResponse>(await this.callApi(params, req, runtime), new $_model.CreateDisasterRecoveryResponse({}));
+  }
+
+  /**
+   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+   * 
+   * @param request - CreateDisasterRecoveryRequest
+   * @returns CreateDisasterRecoveryResponse
+   */
+  async createDisasterRecovery(request: $_model.CreateDisasterRecoveryRequest): Promise<$_model.CreateDisasterRecoveryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createDisasterRecoveryWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a Livy server asynchronously in a specified MaxCompute project. After the creation request is returned, call GetLivyServer to query the status and wait for the server to enter the Running state.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+   * 
+   * @param request - CreateLivyServerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateLivyServerResponse
+   */
+  async createLivyServerWithOptions(request: $_model.CreateLivyServerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateLivyServerResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.config)) {
+      body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      body["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.quotaNickName)) {
+      body["quotaNickName"] = request.quotaNickName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateLivyServer",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateLivyServerResponse>(await this.callApi(params, req, runtime), new $_model.CreateLivyServerResponse({}));
+  }
+
+  /**
+   * Creates a Livy server asynchronously in a specified MaxCompute project. After the creation request is returned, call GetLivyServer to query the status and wait for the server to enter the Running state.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+   * 
+   * @param request - CreateLivyServerRequest
+   * @returns CreateLivyServerResponse
+   */
+  async createLivyServer(request: $_model.CreateLivyServerRequest): Promise<$_model.CreateLivyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createLivyServerWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a materialized view based on recommendations in a specified project and returns the instance ID of the creation job. You can call GetMaterializedViewStatus to query the creation progress.
+   * 
+   * @param request - CreateMaterializedViewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateMaterializedViewResponse
+   */
+  async createMaterializedViewWithOptions(projectName: string, request: $_model.CreateMaterializedViewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateMaterializedViewResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateMaterializedView",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViews`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateMaterializedViewResponse>(await this.callApi(params, req, runtime), new $_model.CreateMaterializedViewResponse({}));
+  }
+
+  /**
+   * Creates a materialized view based on recommendations in a specified project and returns the instance ID of the creation job. You can call GetMaterializedViewStatus to query the creation progress.
+   * 
+   * @param request - CreateMaterializedViewRequest
+   * @returns CreateMaterializedViewResponse
+   */
+  async createMaterializedView(projectName: string, request: $_model.CreateMaterializedViewRequest): Promise<$_model.CreateMaterializedViewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createMaterializedViewWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -864,6 +1377,46 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates network connectivity of a specified type for the current MaxCompute tenant. You can invoke GetNetworkLink to query the connectivity status.
+   * 
+   * @param request - CreateNetworkLinkRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateNetworkLinkResponse
+   */
+  async createNetworkLinkWithOptions(request: $_model.CreateNetworkLinkRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateNetworkLinkResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateNetworkLink",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/networklinks`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateNetworkLinkResponse>(await this.callApi(params, req, runtime), new $_model.CreateNetworkLinkResponse({}));
+  }
+
+  /**
+   * Creates network connectivity of a specified type for the current MaxCompute tenant. You can invoke GetNetworkLink to query the connectivity status.
+   * 
+   * @param request - CreateNetworkLinkRequest
+   * @returns CreateNetworkLinkResponse
+   */
+  async createNetworkLink(request: $_model.CreateNetworkLinkRequest): Promise<$_model.CreateNetworkLinkResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createNetworkLinkWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a package.
    * 
    * @param request - CreatePackageRequest
@@ -1063,6 +1616,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a routing rule under a specified sub-quota. The rule name must be unique within the sub-quota.
+   * 
+   * @param request - CreateQuotaRoutingRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateQuotaRoutingRuleResponse
+   */
+  async createQuotaRoutingRuleWithOptions(request: $_model.CreateQuotaRoutingRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateQuotaRoutingRuleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pathType)) {
+      query["pathType"] = request.pathType;
+    }
+
+    if (!$dara.isNull(request.quotaPath)) {
+      query["quotaPath"] = request.quotaPath;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateQuotaRoutingRule",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotaRoutingRules`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateQuotaRoutingRuleResponse>(await this.callApi(params, req, runtime), new $_model.CreateQuotaRoutingRuleResponse({}));
+  }
+
+  /**
+   * Creates a routing rule under a specified sub-quota. The rule name must be unique within the sub-quota.
+   * 
+   * @param request - CreateQuotaRoutingRuleRequest
+   * @returns CreateQuotaRoutingRuleResponse
+   */
+  async createQuotaRoutingRule(request: $_model.CreateQuotaRoutingRuleRequest): Promise<$_model.CreateQuotaRoutingRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createQuotaRoutingRuleWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a project-level role in MaxCompute.
    * 
    * @param request - CreateRoleRequest
@@ -1103,6 +1706,168 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a schema in a specified MaxCompute project. You can add a comment to the schema.
+   * 
+   * @param request - CreateSchemaRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSchemaResponse
+   */
+  async createSchemaWithOptions(projectName: string, schemaName: string, request: $_model.CreateSchemaRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSchemaResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.comment)) {
+      query["comment"] = request.comment;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSchema",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/schemas/${$dara.URL.percentEncode(schemaName)}`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSchemaResponse>(await this.callApi(params, req, runtime), new $_model.CreateSchemaResponse({}));
+  }
+
+  /**
+   * Creates a schema in a specified MaxCompute project. You can add a comment to the schema.
+   * 
+   * @param request - CreateSchemaRequest
+   * @returns CreateSchemaResponse
+   */
+  async createSchema(projectName: string, schemaName: string, request: $_model.CreateSchemaRequest): Promise<$_model.CreateSchemaResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSchemaWithOptions(projectName, schemaName, request, headers, runtime);
+  }
+
+  /**
+   * Creates a Spark session asynchronously in a specified MaxCompute project. The service binds a specified Livy server based on the request or matches an available server from the pool. Call GetSparkSession with the returned ticketId to query the result.
+   * 
+   * @remarks
+   * *Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute before you use this operation.**
+   * 
+   * @param request - CreateSparkSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSparkSessionResponse
+   */
+  async createSparkSessionWithOptions(request: $_model.CreateSparkSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSparkSessionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.livyConfig)) {
+      body["livyConfig"] = request.livyConfig;
+    }
+
+    if (!$dara.isNull(request.livyName)) {
+      body["livyName"] = request.livyName;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      body["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.quotaNickName)) {
+      body["quotaNickName"] = request.quotaNickName;
+    }
+
+    if (!$dara.isNull(request.sparkConfig)) {
+      body["sparkConfig"] = request.sparkConfig;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSparkSession",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/sparksessions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSparkSessionResponse>(await this.callApi(params, req, runtime), new $_model.CreateSparkSessionResponse({}));
+  }
+
+  /**
+   * Creates a Spark session asynchronously in a specified MaxCompute project. The service binds a specified Livy server based on the request or matches an available server from the pool. Call GetSparkSession with the returned ticketId to query the result.
+   * 
+   * @remarks
+   * *Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute before you use this operation.**
+   * 
+   * @param request - CreateSparkSessionRequest
+   * @returns CreateSparkSessionResponse
+   */
+  async createSparkSession(request: $_model.CreateSparkSessionRequest): Promise<$_model.CreateSparkSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSparkSessionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a role in a specified MaxCompute tenant and optionally attaches a policy to the role.
+   * 
+   * @param request - CreateTenantRoleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateTenantRoleResponse
+   */
+  async createTenantRoleWithOptions(request: $_model.CreateTenantRoleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateTenantRoleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateTenantRole",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/roles/`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateTenantRoleResponse>(await this.callApi(params, req, runtime), new $_model.CreateTenantRoleResponse({}));
+  }
+
+  /**
+   * Creates a role in a specified MaxCompute tenant and optionally attaches a policy to the role.
+   * 
+   * @param request - CreateTenantRoleRequest
+   * @returns CreateTenantRoleResponse
+   */
+  async createTenantRole(request: $_model.CreateTenantRoleRequest): Promise<$_model.CreateTenantRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createTenantRoleWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Deletes a MaxCompute compute quota plan.
    * 
    * @param headers - map
@@ -1135,6 +1900,186 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.deleteComputeQuotaPlanWithOptions(nickname, planName, headers, runtime);
+  }
+
+  /**
+   * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+   * 
+   * @param request - DeleteCrossRegionReplicationRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteCrossRegionReplicationResponse
+   */
+  async deleteCrossRegionReplicationWithOptions(projectName: string, request: $_model.DeleteCrossRegionReplicationRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteCrossRegionReplicationResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteCrossRegionReplication",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications/${$dara.URL.percentEncode(projectName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteCrossRegionReplicationResponse>(await this.callApi(params, req, runtime), new $_model.DeleteCrossRegionReplicationResponse({}));
+  }
+
+  /**
+   * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+   * 
+   * @param request - DeleteCrossRegionReplicationRequest
+   * @returns DeleteCrossRegionReplicationResponse
+   */
+  async deleteCrossRegionReplication(projectName: string, request: $_model.DeleteCrossRegionReplicationRequest): Promise<$_model.DeleteCrossRegionReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteCrossRegionReplicationWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+   * 
+   * @param request - DeleteDisasterRecoveryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDisasterRecoveryResponse
+   */
+  async deleteDisasterRecoveryWithOptions(projectName: string, request: $_model.DeleteDisasterRecoveryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDisasterRecoveryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDisasterRecovery",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries/${$dara.URL.percentEncode(projectName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDisasterRecoveryResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDisasterRecoveryResponse({}));
+  }
+
+  /**
+   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+   * 
+   * @param request - DeleteDisasterRecoveryRequest
+   * @returns DeleteDisasterRecoveryResponse
+   */
+  async deleteDisasterRecovery(projectName: string, request: $_model.DeleteDisasterRecoveryRequest): Promise<$_model.DeleteDisasterRecoveryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteDisasterRecoveryWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Deletes Livy server records that are in the Terminated or Failed state. For a running server, call UpdateLivyServer to stop the server first, and then delete the record after you confirm that the state is Terminated.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for Data Transmission Service and elastic reserved compute resources.
+   * 
+   * @param request - DeleteLivyServerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteLivyServerResponse
+   */
+  async deleteLivyServerWithOptions(livyServerName: string, request: $_model.DeleteLivyServerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteLivyServerResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteLivyServer",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/${$dara.URL.percentEncode(livyServerName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteLivyServerResponse>(await this.callApi(params, req, runtime), new $_model.DeleteLivyServerResponse({}));
+  }
+
+  /**
+   * Deletes Livy server records that are in the Terminated or Failed state. For a running server, call UpdateLivyServer to stop the server first, and then delete the record after you confirm that the state is Terminated.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for Data Transmission Service and elastic reserved compute resources.
+   * 
+   * @param request - DeleteLivyServerRequest
+   * @returns DeleteLivyServerResponse
+   */
+  async deleteLivyServer(livyServerName: string, request: $_model.DeleteLivyServerRequest): Promise<$_model.DeleteLivyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteLivyServerWithOptions(livyServerName, request, headers, runtime);
+  }
+
+  /**
+   * Deletes a materialized view from a specified project and schema, and removes the corresponding creation record.
+   * 
+   * @param request - DeleteMaterializedViewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteMaterializedViewResponse
+   */
+  async deleteMaterializedViewWithOptions(projectName: string, name: string, request: $_model.DeleteMaterializedViewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteMaterializedViewResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteMaterializedView",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViews/${$dara.URL.percentEncode(name)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteMaterializedViewResponse>(await this.callApi(params, req, runtime), new $_model.DeleteMaterializedViewResponse({}));
+  }
+
+  /**
+   * Deletes a materialized view from a specified project and schema, and removes the corresponding creation record.
+   * 
+   * @param request - DeleteMaterializedViewRequest
+   * @returns DeleteMaterializedViewResponse
+   */
+  async deleteMaterializedView(projectName: string, name: string, request: $_model.DeleteMaterializedViewRequest): Promise<$_model.DeleteMaterializedViewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteMaterializedViewWithOptions(projectName, name, request, headers, runtime);
   }
 
   /**
@@ -1382,6 +2327,728 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a schema in a specified MaxCompute project. The project name and schema name are used to locate the resource.
+   * 
+   * @param request - DeleteSchemaRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSchemaResponse
+   */
+  async deleteSchemaWithOptions(projectName: string, schemaName: string, request: $_model.DeleteSchemaRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSchemaResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSchema",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/schemas/${$dara.URL.percentEncode(schemaName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSchemaResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSchemaResponse({}));
+  }
+
+  /**
+   * Deletes a schema in a specified MaxCompute project. The project name and schema name are used to locate the resource.
+   * 
+   * @param request - DeleteSchemaRequest
+   * @returns DeleteSchemaResponse
+   */
+  async deleteSchema(projectName: string, schemaName: string, request: $_model.DeleteSchemaRequest): Promise<$_model.DeleteSchemaResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSchemaWithOptions(projectName, schemaName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the list of MaxCompute regions to retrieve region IDs, display names, and endpoints. The response varies based on the account used to invoke the API and the requested language.
+   * 
+   * @param request - DescribeRegionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeRegionsResponse
+   */
+  async describeRegionsWithOptions(request: $_model.DescribeRegionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeRegionsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeRegions",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/spi/regions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeRegionsResponse>(await this.callApi(params, req, runtime), new $_model.DescribeRegionsResponse({}));
+  }
+
+  /**
+   * Queries the list of MaxCompute regions to retrieve region IDs, display names, and endpoints. The response varies based on the account used to invoke the API and the requested language.
+   * 
+   * @param request - DescribeRegionsRequest
+   * @returns DescribeRegionsResponse
+   */
+  async describeRegions(request: $_model.DescribeRegionsRequest): Promise<$_model.DescribeRegionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.describeRegionsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Checks whether the account that initiates the current call already has an instance of the specified commodity in the current region based on the commodity code.
+   * 
+   * @param request - ExistLxResourcesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ExistLxResourcesResponse
+   */
+  async existLxResourcesWithOptions(commodityCode: string, request: $_model.ExistLxResourcesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ExistLxResourcesResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ExistLxResources",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/lxResources/${$dara.URL.percentEncode(commodityCode)}/exist`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ExistLxResourcesResponse>(await this.callApi(params, req, runtime), new $_model.ExistLxResourcesResponse({}));
+  }
+
+  /**
+   * Checks whether the account that initiates the current call already has an instance of the specified commodity in the current region based on the commodity code.
+   * 
+   * @param request - ExistLxResourcesRequest
+   * @returns ExistLxResourcesResponse
+   */
+  async existLxResources(commodityCode: string, request: $_model.ExistLxResourcesRequest): Promise<$_model.ExistLxResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.existLxResourcesWithOptions(commodityCode, request, headers, runtime);
+  }
+
+  /**
+   * Checks whether the current caller identity has the ACL permissions for a specified operation on a group of objects of the same type in a specified project. Returns the check result for each object.
+   * 
+   * @param request - GetAclAuthInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAclAuthInfoResponse
+   */
+  async getAclAuthInfoWithOptions(projectName: string, request: $_model.GetAclAuthInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAclAuthInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.actionType)) {
+      query["actionType"] = request.actionType;
+    }
+
+    if (!$dara.isNull(request.objectType)) {
+      query["objectType"] = request.objectType;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAclAuthInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/auth`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAclAuthInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetAclAuthInfoResponse({}));
+  }
+
+  /**
+   * Checks whether the current caller identity has the ACL permissions for a specified operation on a group of objects of the same type in a specified project. Returns the check result for each object.
+   * 
+   * @param request - GetAclAuthInfoRequest
+   * @returns GetAclAuthInfoResponse
+   */
+  async getAclAuthInfo(projectName: string, request: $_model.GetAclAuthInfoRequest): Promise<$_model.GetAclAuthInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAclAuthInfoWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+   * 
+   * @param request - GetAutoClusterEstimatedUtilityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterEstimatedUtilityResponse
+   */
+  async getAutoClusterEstimatedUtilityWithOptions(request: $_model.GetAutoClusterEstimatedUtilityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterEstimatedUtilityResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterEstimatedUtility",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/autoCluster/estimatedUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterEstimatedUtilityResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterEstimatedUtilityResponse({}));
+  }
+
+  /**
+   * Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+   * 
+   * @param request - GetAutoClusterEstimatedUtilityRequest
+   * @returns GetAutoClusterEstimatedUtilityResponse
+   */
+  async getAutoClusterEstimatedUtility(request: $_model.GetAutoClusterEstimatedUtilityRequest): Promise<$_model.GetAutoClusterEstimatedUtilityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterEstimatedUtilityWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the number of optimizable jobs and the estimated volume of saved shuffle data for a project in a specified analysis batch. You can filter the results by schema and table.
+   * 
+   * @param request - GetAutoClusterEstimatedUtilityByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterEstimatedUtilityByProjectResponse
+   */
+  async getAutoClusterEstimatedUtilityByProjectWithOptions(project: string, request: $_model.GetAutoClusterEstimatedUtilityByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterEstimatedUtilityByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterEstimatedUtilityByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/autoCluster/estimatedUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterEstimatedUtilityByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterEstimatedUtilityByProjectResponse({}));
+  }
+
+  /**
+   * Queries the number of optimizable jobs and the estimated volume of saved shuffle data for a project in a specified analysis batch. You can filter the results by schema and table.
+   * 
+   * @param request - GetAutoClusterEstimatedUtilityByProjectRequest
+   * @returns GetAutoClusterEstimatedUtilityByProjectResponse
+   */
+  async getAutoClusterEstimatedUtilityByProject(project: string, request: $_model.GetAutoClusterEstimatedUtilityByProjectRequest): Promise<$_model.GetAutoClusterEstimatedUtilityByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterEstimatedUtilityByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Queries the current clustering configuration and actual benefits of a table, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Returns the current configuration of the table even if no benefit records exist.
+   * 
+   * @param request - GetAutoClusterInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterInfoResponse
+   */
+  async getAutoClusterInfoWithOptions(project: string, table: string, request: $_model.GetAutoClusterInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/tables/${$dara.URL.percentEncode(table)}/autoCluster/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterInfoResponse({}));
+  }
+
+  /**
+   * Queries the current clustering configuration and actual benefits of a table, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Returns the current configuration of the table even if no benefit records exist.
+   * 
+   * @param request - GetAutoClusterInfoRequest
+   * @returns GetAutoClusterInfoResponse
+   */
+  async getAutoClusterInfo(project: string, table: string, request: $_model.GetAutoClusterInfoRequest): Promise<$_model.GetAutoClusterInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterInfoWithOptions(project, table, request, headers, runtime);
+  }
+
+  /**
+   * Queries the current clustering configuration, recommended configuration, and estimated shuffle benefits of a specified table. You can view the corresponding table modification SQL statement when a recommendation is available.
+   * 
+   * @param request - GetAutoClusterSuggestionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterSuggestionResponse
+   */
+  async getAutoClusterSuggestionWithOptions(project: string, table: string, request: $_model.GetAutoClusterSuggestionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterSuggestionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterSuggestion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/tables/${$dara.URL.percentEncode(table)}/autoCluster/suggestion`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterSuggestionResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterSuggestionResponse({}));
+  }
+
+  /**
+   * Queries the current clustering configuration, recommended configuration, and estimated shuffle benefits of a specified table. You can view the corresponding table modification SQL statement when a recommendation is available.
+   * 
+   * @param request - GetAutoClusterSuggestionRequest
+   * @returns GetAutoClusterSuggestionResponse
+   */
+  async getAutoClusterSuggestion(project: string, table: string, request: $_model.GetAutoClusterSuggestionRequest): Promise<$_model.GetAutoClusterSuggestionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterSuggestionWithOptions(project, table, request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+   * 
+   * @param request - GetAutoClusterUtilityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterUtilityResponse
+   */
+  async getAutoClusterUtilityWithOptions(request: $_model.GetAutoClusterUtilityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterUtilityResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterUtility",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/autoCluster/utility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterUtilityResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterUtilityResponse({}));
+  }
+
+  /**
+   * Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+   * 
+   * @param request - GetAutoClusterUtilityRequest
+   * @returns GetAutoClusterUtilityResponse
+   */
+  async getAutoClusterUtility(request: $_model.GetAutoClusterUtilityRequest): Promise<$_model.GetAutoClusterUtilityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterUtilityWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the actual benefits of auto-clustering for a project, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can filter the results by schema and table.
+   * 
+   * @param request - GetAutoClusterUtilityByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoClusterUtilityByProjectResponse
+   */
+  async getAutoClusterUtilityByProjectWithOptions(project: string, request: $_model.GetAutoClusterUtilityByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoClusterUtilityByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoClusterUtilityByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/autoCluster/utility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoClusterUtilityByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoClusterUtilityByProjectResponse({}));
+  }
+
+  /**
+   * Summarizes the actual benefits of auto-clustering for a project, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can filter the results by schema and table.
+   * 
+   * @param request - GetAutoClusterUtilityByProjectRequest
+   * @returns GetAutoClusterUtilityByProjectResponse
+   */
+  async getAutoClusterUtilityByProject(project: string, request: $_model.GetAutoClusterUtilityByProjectRequest): Promise<$_model.GetAutoClusterUtilityByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoClusterUtilityByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Queries the latest statistics information of an automatic materialized view in a specified project, including the definition, storage size, and row count.
+   * 
+   * @param request - GetAutoMvDetailRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoMvDetailResponse
+   */
+  async getAutoMvDetailWithOptions(project: string, name: string, request: $_model.GetAutoMvDetailRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoMvDetailResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoMvDetail",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(project)}/autoMv/${$dara.URL.percentEncode(name)}/detail`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoMvDetailResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoMvDetailResponse({}));
+  }
+
+  /**
+   * Queries the latest statistics information of an automatic materialized view in a specified project, including the definition, storage size, and row count.
+   * 
+   * @param request - GetAutoMvDetailRequest
+   * @returns GetAutoMvDetailResponse
+   */
+  async getAutoMvDetail(project: string, name: string, request: $_model.GetAutoMvDetailRequest): Promise<$_model.GetAutoMvDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoMvDetailWithOptions(project, name, request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the benefits and average storage usage of automatic materialized views for the current tenant within a specified date range.
+   * 
+   * @param request - GetAutoMvUtilityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoMvUtilityResponse
+   */
+  async getAutoMvUtilityWithOptions(request: $_model.GetAutoMvUtilityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoMvUtilityResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoMvUtility",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/autoMv/utility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoMvUtilityResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoMvUtilityResponse({}));
+  }
+
+  /**
+   * Summarizes the benefits and average storage usage of automatic materialized views for the current tenant within a specified date range.
+   * 
+   * @param request - GetAutoMvUtilityRequest
+   * @returns GetAutoMvUtilityResponse
+   */
+  async getAutoMvUtility(request: $_model.GetAutoMvUtilityRequest): Promise<$_model.GetAutoMvUtilityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoMvUtilityWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the benefits and average storage usage of automatic materialized views for a specified project within a specified date range.
+   * 
+   * @param request - GetAutoMvUtilityByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoMvUtilityByProjectResponse
+   */
+  async getAutoMvUtilityByProjectWithOptions(project: string, request: $_model.GetAutoMvUtilityByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoMvUtilityByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoMvUtilityByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(project)}/autoMv/utility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoMvUtilityByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoMvUtilityByProjectResponse({}));
+  }
+
+  /**
+   * Summarizes the benefits and average storage usage of automatic materialized views for a specified project within a specified date range.
+   * 
+   * @param request - GetAutoMvUtilityByProjectRequest
+   * @returns GetAutoMvUtilityByProjectResponse
+   */
+  async getAutoMvUtilityByProject(project: string, request: $_model.GetAutoMvUtilityByProjectRequest): Promise<$_model.GetAutoMvUtilityByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoMvUtilityByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Queries the daily statistics of automatic materialized view metrics for the current tenant within a specified date range. You can view daily or cumulative values.
+   * 
+   * @param request - GetAutoMvUtilityTrendRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoMvUtilityTrendResponse
+   */
+  async getAutoMvUtilityTrendWithOptions(request: $_model.GetAutoMvUtilityTrendRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoMvUtilityTrendResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.isAccumulate)) {
+      query["isAccumulate"] = request.isAccumulate;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoMvUtilityTrend",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/autoMv/trend`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoMvUtilityTrendResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoMvUtilityTrendResponse({}));
+  }
+
+  /**
+   * Queries the daily statistics of automatic materialized view metrics for the current tenant within a specified date range. You can view daily or cumulative values.
+   * 
+   * @param request - GetAutoMvUtilityTrendRequest
+   * @returns GetAutoMvUtilityTrendResponse
+   */
+  async getAutoMvUtilityTrend(request: $_model.GetAutoMvUtilityTrendRequest): Promise<$_model.GetAutoMvUtilityTrendResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoMvUtilityTrendWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the daily automatic materialized view metrics for a specified project within a specified date range, supporting both daily and cumulative values.
+   * 
+   * @param request - GetAutoMvUtilityTrendByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAutoMvUtilityTrendByProjectResponse
+   */
+  async getAutoMvUtilityTrendByProjectWithOptions(project: string, request: $_model.GetAutoMvUtilityTrendByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAutoMvUtilityTrendByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.isAccumulate)) {
+      query["isAccumulate"] = request.isAccumulate;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAutoMvUtilityTrendByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(project)}/autoMv/trend`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAutoMvUtilityTrendByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetAutoMvUtilityTrendByProjectResponse({}));
+  }
+
+  /**
+   * Queries the daily automatic materialized view metrics for a specified project within a specified date range, supporting both daily and cumulative values.
+   * 
+   * @param request - GetAutoMvUtilityTrendByProjectRequest
+   * @returns GetAutoMvUtilityTrendByProjectResponse
+   */
+  async getAutoMvUtilityTrendByProject(project: string, request: $_model.GetAutoMvUtilityTrendByProjectRequest): Promise<$_model.GetAutoMvUtilityTrendByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAutoMvUtilityTrendByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the active compute quota plan.
    * 
    * @param headers - map
@@ -1550,6 +3217,518 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+   * 
+   * @param request - GetCrossRegionReplicationTrendsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCrossRegionReplicationTrendsResponse
+   */
+  async getCrossRegionReplicationTrendsWithOptions(projectName: string, request: $_model.GetCrossRegionReplicationTrendsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetCrossRegionReplicationTrendsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backupRegion)) {
+      query["backupRegion"] = request.backupRegion;
+    }
+
+    if (!$dara.isNull(request.endDate)) {
+      query["endDate"] = request.endDate;
+    }
+
+    if (!$dara.isNull(request.startDate)) {
+      query["startDate"] = request.startDate;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCrossRegionReplicationTrends",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications/${$dara.URL.percentEncode(projectName)}/repTrends`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCrossRegionReplicationTrendsResponse>(await this.callApi(params, req, runtime), new $_model.GetCrossRegionReplicationTrendsResponse({}));
+  }
+
+  /**
+   * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+   * 
+   * @param request - GetCrossRegionReplicationTrendsRequest
+   * @returns GetCrossRegionReplicationTrendsResponse
+   */
+  async getCrossRegionReplicationTrends(projectName: string, request: $_model.GetCrossRegionReplicationTrendsRequest): Promise<$_model.GetCrossRegionReplicationTrendsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getCrossRegionReplicationTrendsWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the planned and actual resource usage of Elastic Compute Service (ECS) quotas for the tenant and region of the current call. You can aggregate CPU and memory metrics by average or maximum value. The maximum query time range is 7 days.
+   * 
+   * @param request - GetEcsQuotaUsageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetEcsQuotaUsageResponse
+   */
+  async getEcsQuotaUsageWithOptions(nickname: string, request: $_model.GetEcsQuotaUsageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetEcsQuotaUsageResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.aggMethod)) {
+      query["aggMethod"] = request.aggMethod;
+    }
+
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.subQuotaNickname)) {
+      query["subQuotaNickname"] = request.subQuotaNickname;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetEcsQuotaUsage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotas/ecs/${$dara.URL.percentEncode(nickname)}/usage`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetEcsQuotaUsageResponse>(await this.callApi(params, req, runtime), new $_model.GetEcsQuotaUsageResponse({}));
+  }
+
+  /**
+   * Queries the planned and actual resource usage of Elastic Compute Service (ECS) quotas for the tenant and region of the current call. You can aggregate CPU and memory metrics by average or maximum value. The maximum query time range is 7 days.
+   * 
+   * @param request - GetEcsQuotaUsageRequest
+   * @returns GetEcsQuotaUsageResponse
+   */
+  async getEcsQuotaUsage(nickname: string, request: $_model.GetEcsQuotaUsageRequest): Promise<$_model.GetEcsQuotaUsageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getEcsQuotaUsageWithOptions(nickname, request, headers, runtime);
+  }
+
+  /**
+   * Queries the active plan for a specified MaxCompute quota and returns the plan name and quota group configurations. The result includes sub-quota configurations if sub-quotas exist.
+   * 
+   * @param request - GetEffectivePlanRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetEffectivePlanResponse
+   */
+  async getEffectivePlanWithOptions(nickname: string, request: $_model.GetEffectivePlanRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetEffectivePlanResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetEffectivePlan",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotas/${$dara.URL.percentEncode(nickname)}/effectivePlan/`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetEffectivePlanResponse>(await this.callApi(params, req, runtime), new $_model.GetEffectivePlanResponse({}));
+  }
+
+  /**
+   * Queries the active plan for a specified MaxCompute quota and returns the plan name and quota group configurations. The result includes sub-quota configurations if sub-quotas exist.
+   * 
+   * @param request - GetEffectivePlanRequest
+   * @returns GetEffectivePlanResponse
+   */
+  async getEffectivePlan(nickname: string, request: $_model.GetEffectivePlanRequest): Promise<$_model.GetEffectivePlanResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getEffectivePlanWithOptions(nickname, request, headers, runtime);
+  }
+
+  /**
+   * Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
+   * 
+   * @param request - GetExistUserResourceRegionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetExistUserResourceRegionResponse
+   */
+  async getExistUserResourceRegionWithOptions(request: $_model.GetExistUserResourceRegionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetExistUserResourceRegionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.billingMethod)) {
+      query["billingMethod"] = request.billingMethod;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetExistUserResourceRegion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/userResources/regions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetExistUserResourceRegionResponse>(await this.callApi(params, req, runtime), new $_model.GetExistUserResourceRegionResponse({}));
+  }
+
+  /**
+   * Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
+   * 
+   * @param request - GetExistUserResourceRegionRequest
+   * @returns GetExistUserResourceRegionResponse
+   */
+  async getExistUserResourceRegion(request: $_model.GetExistUserResourceRegionRequest): Promise<$_model.GetExistUserResourceRegionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getExistUserResourceRegionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the metadata of a function based on the project, schema, and function name, including the implementation class, referenced resources, owner, and creation time.
+   * 
+   * @param request - GetFunctionInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFunctionInfoResponse
+   */
+  async getFunctionInfoWithOptions(projectName: string, functionName: string, request: $_model.GetFunctionInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetFunctionInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFunctionInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/functions/${$dara.URL.percentEncode(functionName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFunctionInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetFunctionInfoResponse({}));
+  }
+
+  /**
+   * Queries the metadata of a function based on the project, schema, and function name, including the implementation class, referenced resources, owner, and creation time.
+   * 
+   * @param request - GetFunctionInfoRequest
+   * @returns GetFunctionInfoResponse
+   */
+  async getFunctionInfo(projectName: string, functionName: string, request: $_model.GetFunctionInfoRequest): Promise<$_model.GetFunctionInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getFunctionInfoWithOptions(projectName, functionName, request, headers, runtime);
+  }
+
+  /**
+   * Queries whether the current tenant supports creating multi-zone MaxCompute projects in the requested region.
+   * 
+   * @param request - GetIfSupportMultiAzRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetIfSupportMultiAzResponse
+   */
+  async getIfSupportMultiAzWithOptions(request: $_model.GetIfSupportMultiAzRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetIfSupportMultiAzResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetIfSupportMultiAz",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/multiAz/support`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetIfSupportMultiAzResponse>(await this.callApi(params, req, runtime), new $_model.GetIfSupportMultiAzResponse({}));
+  }
+
+  /**
+   * Queries whether the current tenant supports creating multi-zone MaxCompute projects in the requested region.
+   * 
+   * @param request - GetIfSupportMultiAzRequest
+   * @returns GetIfSupportMultiAzResponse
+   */
+  async getIfSupportMultiAz(request: $_model.GetIfSupportMultiAzRequest): Promise<$_model.GetIfSupportMultiAzResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getIfSupportMultiAzWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the details of an image by name and type. You can view the status and source for custom images, and the version and labels for built-in images.
+   * 
+   * @param request - GetImageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetImageResponse
+   */
+  async getImageWithOptions(name: string, request: $_model.GetImageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetImageResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetImage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/images/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetImageResponse>(await this.callApi(params, req, runtime), new $_model.GetImageResponse({}));
+  }
+
+  /**
+   * Queries the details of an image by name and type. You can view the status and source for custom images, and the version and labels for built-in images.
+   * 
+   * @param request - GetImageRequest
+   * @returns GetImageResponse
+   */
+  async getImage(name: string, request: $_model.GetImageRequest): Promise<$_model.GetImageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getImageWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * @param request - GetJobAnalyzeQuotaDistributionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobAnalyzeQuotaDistributionResponse
+   */
+  async getJobAnalyzeQuotaDistributionWithOptions(request: $_model.GetJobAnalyzeQuotaDistributionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobAnalyzeQuotaDistributionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.project)) {
+      query["project"] = request.project;
+    }
+
+    if (!$dara.isNull(request.quotaNickname)) {
+      query["quotaNickname"] = request.quotaNickname;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.timestamp)) {
+      query["timestamp"] = request.timestamp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobAnalyzeQuotaDistribution",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/analyze/quota/distribution`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobAnalyzeQuotaDistributionResponse>(await this.callApi(params, req, runtime), new $_model.GetJobAnalyzeQuotaDistributionResponse({}));
+  }
+
+  /**
+   * @param request - GetJobAnalyzeQuotaDistributionRequest
+   * @returns GetJobAnalyzeQuotaDistributionResponse
+   */
+  async getJobAnalyzeQuotaDistribution(request: $_model.GetJobAnalyzeQuotaDistributionRequest): Promise<$_model.GetJobAnalyzeQuotaDistributionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobAnalyzeQuotaDistributionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * @param request - GetJobAnalyzeQuotaUsageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobAnalyzeQuotaUsageResponse
+   */
+  async getJobAnalyzeQuotaUsageWithOptions(request: $_model.GetJobAnalyzeQuotaUsageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobAnalyzeQuotaUsageResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.project)) {
+      query["project"] = request.project;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobAnalyzeQuotaUsage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/analyze/quota/usage`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobAnalyzeQuotaUsageResponse>(await this.callApi(params, req, runtime), new $_model.GetJobAnalyzeQuotaUsageResponse({}));
+  }
+
+  /**
+   * @param request - GetJobAnalyzeQuotaUsageRequest
+   * @returns GetJobAnalyzeQuotaUsageResponse
+   */
+  async getJobAnalyzeQuotaUsage(request: $_model.GetJobAnalyzeQuotaUsageRequest): Promise<$_model.GetJobAnalyzeQuotaUsageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobAnalyzeQuotaUsageWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * @param request - GetJobCountRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobCountResponse
+   */
+  async getJobCountWithOptions(request: $_model.GetJobCountRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobCountResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobCount",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/count`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobCountResponse>(await this.callApi(params, req, runtime), new $_model.GetJobCountResponse({}));
+  }
+
+  /**
+   * @param request - GetJobCountRequest
+   * @returns GetJobCountResponse
+   */
+  async getJobCount(request: $_model.GetJobCountRequest): Promise<$_model.GetJobCountResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobCountWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves the basic information of a single job.
    * 
    * @param headers - map
@@ -1582,6 +3761,55 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getJobInfoWithOptions(instanceId, headers, runtime);
+  }
+
+  /**
+   * @param request - GetJobLogViewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobLogViewResponse
+   */
+  async getJobLogViewWithOptions(instanceId: string, request: $_model.GetJobLogViewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobLogViewResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobLogView",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/${$dara.URL.percentEncode(instanceId)}/logView`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobLogViewResponse>(await this.callApi(params, req, runtime), new $_model.GetJobLogViewResponse({}));
+  }
+
+  /**
+   * @param request - GetJobLogViewRequest
+   * @returns GetJobLogViewResponse
+   */
+  async getJobLogView(instanceId: string, request: $_model.GetJobLogViewRequest): Promise<$_model.GetJobLogViewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobLogViewWithOptions(instanceId, request, headers, runtime);
   }
 
   /**
@@ -1656,6 +3884,105 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * @param request - GetJobSummaryByPreComputeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobSummaryByPreComputeResponse
+   */
+  async getJobSummaryByPreComputeWithOptions(request: $_model.GetJobSummaryByPreComputeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobSummaryByPreComputeResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobSummaryByPreCompute",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/summarizeByPreCompute`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobSummaryByPreComputeResponse>(await this.callApi(params, req, runtime), new $_model.GetJobSummaryByPreComputeResponse({}));
+  }
+
+  /**
+   * @param request - GetJobSummaryByPreComputeRequest
+   * @returns GetJobSummaryByPreComputeResponse
+   */
+  async getJobSummaryByPreCompute(request: $_model.GetJobSummaryByPreComputeRequest): Promise<$_model.GetJobSummaryByPreComputeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobSummaryByPreComputeWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the running status and configuration of a Livy server by name, or refreshes the access token.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the billing methods and pricing of exclusive resource groups and elastic reserved compute resources for data transfer <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+   * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing).
+   * 
+   * @param request - GetLivyServerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLivyServerResponse
+   */
+  async getLivyServerWithOptions(livyServerName: string, request: $_model.GetLivyServerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLivyServerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.refreshToken)) {
+      query["refresh_token"] = request.refreshToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLivyServer",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/${$dara.URL.percentEncode(livyServerName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLivyServerResponse>(await this.callApi(params, req, runtime), new $_model.GetLivyServerResponse({}));
+  }
+
+  /**
+   * Queries the running status and configuration of a Livy server by name, or refreshes the access token.
+   * 
+   * @remarks
+   * Before you call this operation, make sure that you fully understand the billing methods and pricing of exclusive resource groups and elastic reserved compute resources for data transfer <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+   * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing).
+   * 
+   * @param request - GetLivyServerRequest
+   * @returns GetLivyServerResponse
+   */
+  async getLivyServer(livyServerName: string, request: $_model.GetLivyServerRequest): Promise<$_model.GetLivyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLivyServerWithOptions(livyServerName, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.
    * 
    * @remarks
@@ -1724,6 +4051,202 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getLogviewDownloadUrlWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
+   * Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
+   * 
+   * @param request - GetMaterializedViewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMaterializedViewResponse
+   */
+  async getMaterializedViewWithOptions(projectName: string, name: string, request: $_model.GetMaterializedViewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMaterializedViewResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMaterializedView",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViews/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMaterializedViewResponse>(await this.callApi(params, req, runtime), new $_model.GetMaterializedViewResponse({}));
+  }
+
+  /**
+   * Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
+   * 
+   * @param request - GetMaterializedViewRequest
+   * @returns GetMaterializedViewResponse
+   */
+  async getMaterializedView(projectName: string, name: string, request: $_model.GetMaterializedViewRequest): Promise<$_model.GetMaterializedViewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMaterializedViewWithOptions(projectName, name, request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+   * 
+   * @param request - GetMaterializedViewsUtilityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMaterializedViewsUtilityResponse
+   */
+  async getMaterializedViewsUtilityWithOptions(request: $_model.GetMaterializedViewsUtilityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMaterializedViewsUtilityResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMaterializedViewsUtility",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/materializedViewsUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMaterializedViewsUtilityResponse>(await this.callApi(params, req, runtime), new $_model.GetMaterializedViewsUtilityResponse({}));
+  }
+
+  /**
+   * Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+   * 
+   * @param request - GetMaterializedViewsUtilityRequest
+   * @returns GetMaterializedViewsUtilityResponse
+   */
+  async getMaterializedViewsUtility(request: $_model.GetMaterializedViewsUtilityRequest): Promise<$_model.GetMaterializedViewsUtilityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMaterializedViewsUtilityWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Summarizes the usage count, saved compute resource usage, saved duration, and estimated computing costs of materialized views in a specified project.
+   * 
+   * @param request - GetMaterializedViewsUtilityByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMaterializedViewsUtilityByProjectResponse
+   */
+  async getMaterializedViewsUtilityByProjectWithOptions(projectName: string, request: $_model.GetMaterializedViewsUtilityByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMaterializedViewsUtilityByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMaterializedViewsUtilityByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViewsUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMaterializedViewsUtilityByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetMaterializedViewsUtilityByProjectResponse({}));
+  }
+
+  /**
+   * Summarizes the usage count, saved compute resource usage, saved duration, and estimated computing costs of materialized views in a specified project.
+   * 
+   * @param request - GetMaterializedViewsUtilityByProjectRequest
+   * @returns GetMaterializedViewsUtilityByProjectResponse
+   */
+  async getMaterializedViewsUtilityByProject(projectName: string, request: $_model.GetMaterializedViewsUtilityByProjectRequest): Promise<$_model.GetMaterializedViewsUtilityByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMaterializedViewsUtilityByProjectWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * @param request - GetMetricRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMetricResponse
+   */
+  async getMetricWithOptions(category: string, metric: string, request: $_model.GetMetricRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMetricResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.period)) {
+      query["period"] = request.period;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.selectInfo)) {
+      query["selectInfo"] = request.selectInfo;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMetric",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/metric/${$dara.URL.percentEncode(category)}/${$dara.URL.percentEncode(metric)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMetricResponse>(await this.callApi(params, req, runtime), new $_model.GetMetricResponse({}));
+  }
+
+  /**
+   * @param request - GetMetricRequest
+   * @returns GetMetricResponse
+   */
+  async getMetric(category: string, metric: string, request: $_model.GetMetricRequest): Promise<$_model.GetMetricResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMetricWithOptions(category, metric, request, headers, runtime);
   }
 
   /**
@@ -2149,6 +4672,172 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paging query on the materialized view recommendation records associated with the current tenant based on the recommendation ID.
+   * 
+   * @param request - GetMvRecommendationRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMvRecommendationResponse
+   */
+  async getMvRecommendationWithOptions(id: string, request: $_model.GetMvRecommendationRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMvRecommendationResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMvRecommendation",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/mvRecommendations/${$dara.URL.percentEncode(id)}/projects`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMvRecommendationResponse>(await this.callApi(params, req, runtime), new $_model.GetMvRecommendationResponse({}));
+  }
+
+  /**
+   * Performs a paging query on the materialized view recommendation records associated with the current tenant based on the recommendation ID.
+   * 
+   * @param request - GetMvRecommendationRequest
+   * @returns GetMvRecommendationResponse
+   */
+  async getMvRecommendation(id: string, request: $_model.GetMvRecommendationRequest): Promise<$_model.GetMvRecommendationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMvRecommendationWithOptions(id, request, headers, runtime);
+  }
+
+  /**
+   * Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+   * 
+   * @param request - GetMvRecommendationsUtilityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMvRecommendationsUtilityResponse
+   */
+  async getMvRecommendationsUtilityWithOptions(request: $_model.GetMvRecommendationsUtilityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMvRecommendationsUtilityResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMvRecommendationsUtility",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/mvRecommendationsUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMvRecommendationsUtilityResponse>(await this.callApi(params, req, runtime), new $_model.GetMvRecommendationsUtilityResponse({}));
+  }
+
+  /**
+   * Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+   * 
+   * @param request - GetMvRecommendationsUtilityRequest
+   * @returns GetMvRecommendationsUtilityResponse
+   */
+  async getMvRecommendationsUtility(request: $_model.GetMvRecommendationsUtilityRequest): Promise<$_model.GetMvRecommendationsUtilityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMvRecommendationsUtilityWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the recommendation statistics for the latest day of a specified project, including the proportion of jobs that may benefit and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
+   * 
+   * @param request - GetMvRecommendationsUtilityByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMvRecommendationsUtilityByProjectResponse
+   */
+  async getMvRecommendationsUtilityByProjectWithOptions(projectName: string, request: $_model.GetMvRecommendationsUtilityByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMvRecommendationsUtilityByProjectResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMvRecommendationsUtilityByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/mvRecommendationsUtility`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMvRecommendationsUtilityByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetMvRecommendationsUtilityByProjectResponse({}));
+  }
+
+  /**
+   * Queries the recommendation statistics for the latest day of a specified project, including the proportion of jobs that may benefit and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
+   * 
+   * @param request - GetMvRecommendationsUtilityByProjectRequest
+   * @returns GetMvRecommendationsUtilityByProjectResponse
+   */
+  async getMvRecommendationsUtilityByProject(projectName: string, request: $_model.GetMvRecommendationsUtilityByProjectRequest): Promise<$_model.GetMvRecommendationsUtilityByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMvRecommendationsUtilityByProjectWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the network connectivity in the current tenant by name and returns the connection status, associated VPC, and network configurations of the corresponding type.
+   * 
+   * @param request - GetNetworkLinkRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetNetworkLinkResponse
+   */
+  async getNetworkLinkWithOptions(networkLinkName: string, request: $_model.GetNetworkLinkRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetNetworkLinkResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetNetworkLink",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/networklinks/${$dara.URL.percentEncode(networkLinkName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetNetworkLinkResponse>(await this.callApi(params, req, runtime), new $_model.GetNetworkLinkResponse({}));
+  }
+
+  /**
+   * Queries the network connectivity in the current tenant by name and returns the connection status, associated VPC, and network configurations of the corresponding type.
+   * 
+   * @param request - GetNetworkLinkRequest
+   * @returns GetNetworkLinkResponse
+   */
+  async getNetworkLink(networkLinkName: string, request: $_model.GetNetworkLinkRequest): Promise<$_model.GetNetworkLinkResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getNetworkLinkWithOptions(networkLinkName, request, headers, runtime);
+  }
+
+  /**
    * Obtains the information about a package.
    * 
    * @param request - GetPackageRequest
@@ -2191,6 +4880,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getPackageWithOptions(projectName, packageName, request, headers, runtime);
+  }
+
+  /**
+   * 查看周期性任务详情
+   * 
+   * @param request - GetPeriodicTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetPeriodicTaskResponse
+   */
+  async getPeriodicTaskWithOptions(project: string, name: string, request: $_model.GetPeriodicTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetPeriodicTaskResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetPeriodicTask",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/periodicTasks/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetPeriodicTaskResponse>(await this.callApi(params, req, runtime), new $_model.GetPeriodicTaskResponse({}));
+  }
+
+  /**
+   * 查看周期性任务详情
+   * 
+   * @param request - GetPeriodicTaskRequest
+   * @returns GetPeriodicTaskResponse
+   */
+  async getPeriodicTask(project: string, name: string, request: $_model.GetPeriodicTaskRequest): Promise<$_model.GetPeriodicTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getPeriodicTaskWithOptions(project, name, request, headers, runtime);
   }
 
   /**
@@ -2402,6 +5136,55 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the routing rule configurations under a specified sub-quota, including matching conditions, routing modes, and additional settings.
+   * 
+   * @param request - GetQuotaRoutingRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetQuotaRoutingRuleResponse
+   */
+  async getQuotaRoutingRuleWithOptions(ruleName: string, request: $_model.GetQuotaRoutingRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetQuotaRoutingRuleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pathType)) {
+      query["pathType"] = request.pathType;
+    }
+
+    if (!$dara.isNull(request.quotaPath)) {
+      query["quotaPath"] = request.quotaPath;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetQuotaRoutingRule",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotaRoutingRules/${$dara.URL.percentEncode(ruleName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetQuotaRoutingRuleResponse>(await this.callApi(params, req, runtime), new $_model.GetQuotaRoutingRuleResponse({}));
+  }
+
+  /**
+   * Queries the routing rule configurations under a specified sub-quota, including matching conditions, routing modes, and additional settings.
+   * 
+   * @param request - GetQuotaRoutingRuleRequest
+   * @returns GetQuotaRoutingRuleResponse
+   */
+  async getQuotaRoutingRule(ruleName: string, request: $_model.GetQuotaRoutingRuleRequest): Promise<$_model.GetQuotaRoutingRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime);
+  }
+
+  /**
    * Obtains the scheduling plan for a quota plan.
    * 
    * @param request - GetQuotaScheduleRequest
@@ -2542,6 +5325,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the metadata of a MaxCompute resource based on the project, schema, and resource name, including the resource type, size, and owner.
+   * 
+   * @param request - GetResourceInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetResourceInfoResponse
+   */
+  async getResourceInfoWithOptions(projectName: string, resourceName: string, request: $_model.GetResourceInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetResourceInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetResourceInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/resources/${$dara.URL.percentEncode(resourceName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetResourceInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetResourceInfoResponse({}));
+  }
+
+  /**
+   * Queries the metadata of a MaxCompute resource based on the project, schema, and resource name, including the resource type, size, and owner.
+   * 
+   * @param request - GetResourceInfoRequest
+   * @returns GetResourceInfoResponse
+   */
+  async getResourceInfo(projectName: string, resourceName: string, request: $_model.GetResourceInfoRequest): Promise<$_model.GetResourceInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getResourceInfoWithOptions(projectName, resourceName, request, headers, runtime);
+  }
+
+  /**
    * Obtains the ACL-based permissions that is granted to a project-level role.
    * 
    * @param headers - map
@@ -2661,7 +5489,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the running state data of jobs that are in the running state in a specified period of time.
+   * Queries the runtime data of all running jobs within a specified time range.
    * 
    * @param tmpReq - GetRunningJobsRequest
    * @param headers - map
@@ -2724,7 +5552,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the running state data of jobs that are in the running state in a specified period of time.
+   * Queries the runtime data of all running jobs within a specified time range.
    * 
    * @param request - GetRunningJobsRequest
    * @returns GetRunningJobsResponse
@@ -2733,6 +5561,53 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getRunningJobsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
+   * 
+   * @remarks
+   * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+   * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.
+   * 
+   * @param request - GetSparkSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSparkSessionResponse
+   */
+  async getSparkSessionWithOptions(ticketId: string, request: $_model.GetSparkSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSparkSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSparkSession",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/sparksessions/${$dara.URL.percentEncode(ticketId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSparkSessionResponse>(await this.callApi(params, req, runtime), new $_model.GetSparkSessionResponse({}));
+  }
+
+  /**
+   * Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
+   * 
+   * @remarks
+   * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+   * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.
+   * 
+   * @param request - GetSparkSessionRequest
+   * @returns GetSparkSessionResponse
+   */
+  async getSparkSession(ticketId: string, request: $_model.GetSparkSessionRequest): Promise<$_model.GetSparkSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSparkSessionWithOptions(ticketId, request, headers, runtime);
   }
 
   /**
@@ -2895,6 +5770,489 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+   * 
+   * @param request - GetStorageSuggestionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionResponse
+   */
+  async getStorageSuggestionWithOptions(request: $_model.GetStorageSuggestionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.ascOrder)) {
+      query["ascOrder"] = request.ascOrder;
+    }
+
+    if (!$dara.isNull(request.orderColumn)) {
+      query["orderColumn"] = request.orderColumn;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectPrefix)) {
+      query["projectPrefix"] = request.projectPrefix;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionResponse({}));
+  }
+
+  /**
+   * Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+   * 
+   * @param request - GetStorageSuggestionRequest
+   * @returns GetStorageSuggestionResponse
+   */
+  async getStorageSuggestion(request: $_model.GetStorageSuggestionRequest): Promise<$_model.GetStorageSuggestionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries storage optimization suggestions for tables or partitions in a specified project. You can filter the results by storage type and paginate the response.
+   * 
+   * @param request - GetStorageSuggestionByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionByProjectResponse
+   */
+  async getStorageSuggestionByProjectWithOptions(project: string, request: $_model.GetStorageSuggestionByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.ascOrder)) {
+      query["ascOrder"] = request.ascOrder;
+    }
+
+    if (!$dara.isNull(request.orderColumn)) {
+      query["orderColumn"] = request.orderColumn;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.partition)) {
+      query["partition"] = request.partition;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.suggestType)) {
+      query["suggestType"] = request.suggestType;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/${$dara.URL.percentEncode(project)}/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionByProjectResponse({}));
+  }
+
+  /**
+   * Queries storage optimization suggestions for tables or partitions in a specified project. You can filter the results by storage type and paginate the response.
+   * 
+   * @param request - GetStorageSuggestionByProjectRequest
+   * @returns GetStorageSuggestionByProjectResponse
+   */
+  async getStorageSuggestionByProject(project: string, request: $_model.GetStorageSuggestionByProjectRequest): Promise<$_model.GetStorageSuggestionByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Exports tiered storage suggestions that meet the specified conditions within a project. If both thresholds are set to -1, platform suggestions are exported. Otherwise, the estimated results of the custom plan are exported. The file is generated asynchronously.
+   * 
+   * @param request - GetStorageSuggestionDownloadUrlRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionDownloadUrlResponse
+   */
+  async getStorageSuggestionDownloadUrlWithOptions(project: string, request: $_model.GetStorageSuggestionDownloadUrlRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionDownloadUrlResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.ascOrder)) {
+      query["ascOrder"] = request.ascOrder;
+    }
+
+    if (!$dara.isNull(request.dayToLongTerm)) {
+      query["dayToLongTerm"] = request.dayToLongTerm;
+    }
+
+    if (!$dara.isNull(request.dayToLowFrequency)) {
+      query["dayToLowFrequency"] = request.dayToLowFrequency;
+    }
+
+    if (!$dara.isNull(request.orderColumn)) {
+      query["orderColumn"] = request.orderColumn;
+    }
+
+    if (!$dara.isNull(request.partition)) {
+      query["partition"] = request.partition;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.suggestType)) {
+      query["suggestType"] = request.suggestType;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    if (!$dara.isNull(request.useVpcEndpoint)) {
+      query["useVpcEndpoint"] = request.useVpcEndpoint;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionDownloadUrl",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/${$dara.URL.percentEncode(project)}/downloadUrl`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionDownloadUrlResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionDownloadUrlResponse({}));
+  }
+
+  /**
+   * Exports tiered storage suggestions that meet the specified conditions within a project. If both thresholds are set to -1, platform suggestions are exported. Otherwise, the estimated results of the custom plan are exported. The file is generated asynchronously.
+   * 
+   * @param request - GetStorageSuggestionDownloadUrlRequest
+   * @returns GetStorageSuggestionDownloadUrlResponse
+   */
+  async getStorageSuggestionDownloadUrl(project: string, request: $_model.GetStorageSuggestionDownloadUrlRequest): Promise<$_model.GetStorageSuggestionDownloadUrlResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionDownloadUrlWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Estimates the cost changes of tables and partitions in a project based on custom infrequent access and long-term storage thresholds. The first query may trigger a calculation.
+   * 
+   * @param request - GetStorageSuggestionEstimateInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionEstimateInfoResponse
+   */
+  async getStorageSuggestionEstimateInfoWithOptions(project: string, request: $_model.GetStorageSuggestionEstimateInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionEstimateInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.ascOrder)) {
+      query["ascOrder"] = request.ascOrder;
+    }
+
+    if (!$dara.isNull(request.dayToLongTerm)) {
+      query["dayToLongTerm"] = request.dayToLongTerm;
+    }
+
+    if (!$dara.isNull(request.dayToLowFrequency)) {
+      query["dayToLowFrequency"] = request.dayToLowFrequency;
+    }
+
+    if (!$dara.isNull(request.orderColumn)) {
+      query["orderColumn"] = request.orderColumn;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.partition)) {
+      query["partition"] = request.partition;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.suggestType)) {
+      query["suggestType"] = request.suggestType;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionEstimateInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/${$dara.URL.percentEncode(project)}/estimateInfo`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionEstimateInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionEstimateInfoResponse({}));
+  }
+
+  /**
+   * Estimates the cost changes of tables and partitions in a project based on custom infrequent access and long-term storage thresholds. The first query may trigger a calculation.
+   * 
+   * @param request - GetStorageSuggestionEstimateInfoRequest
+   * @returns GetStorageSuggestionEstimateInfoResponse
+   */
+  async getStorageSuggestionEstimateInfo(project: string, request: $_model.GetStorageSuggestionEstimateInfoRequest): Promise<$_model.GetStorageSuggestionEstimateInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionEstimateInfoWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Estimates the storage and access costs of a project based on custom thresholds for infrequent access and long-term storage. The first query may trigger computation.
+   * 
+   * @param request - GetStorageSuggestionEstimateSummaryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionEstimateSummaryResponse
+   */
+  async getStorageSuggestionEstimateSummaryWithOptions(project: string, request: $_model.GetStorageSuggestionEstimateSummaryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionEstimateSummaryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dayToLongTerm)) {
+      query["dayToLongTerm"] = request.dayToLongTerm;
+    }
+
+    if (!$dara.isNull(request.dayToLowFrequency)) {
+      query["dayToLowFrequency"] = request.dayToLowFrequency;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionEstimateSummary",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/${$dara.URL.percentEncode(project)}/estimateSummary`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionEstimateSummaryResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionEstimateSummaryResponse({}));
+  }
+
+  /**
+   * Estimates the storage and access costs of a project based on custom thresholds for infrequent access and long-term storage. The first query may trigger computation.
+   * 
+   * @param request - GetStorageSuggestionEstimateSummaryRequest
+   * @returns GetStorageSuggestionEstimateSummaryResponse
+   */
+  async getStorageSuggestionEstimateSummary(project: string, request: $_model.GetStorageSuggestionEstimateSummaryRequest): Promise<$_model.GetStorageSuggestionEstimateSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionEstimateSummaryWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Queries the tiered storage recommendation summary for the current tenant in a specified region, including the storage volume and costs for each storage type and the overall total.
+   * 
+   * @param request - GetStorageSuggestionSummaryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionSummaryResponse
+   */
+  async getStorageSuggestionSummaryWithOptions(request: $_model.GetStorageSuggestionSummaryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionSummaryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionSummary",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/summary`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionSummaryResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionSummaryResponse({}));
+  }
+
+  /**
+   * Queries the tiered storage recommendation summary for the current tenant in a specified region, including the storage volume and costs for each storage type and the overall total.
+   * 
+   * @param request - GetStorageSuggestionSummaryRequest
+   * @returns GetStorageSuggestionSummaryResponse
+   */
+  async getStorageSuggestionSummary(request: $_model.GetStorageSuggestionSummaryRequest): Promise<$_model.GetStorageSuggestionSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionSummaryWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the tiered storage suggestion summary for a specified project and compares the current storage volume and costs with the estimated results of the suggested plan.
+   * 
+   * @param request - GetStorageSuggestionSummaryByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetStorageSuggestionSummaryByProjectResponse
+   */
+  async getStorageSuggestionSummaryByProjectWithOptions(project: string, request: $_model.GetStorageSuggestionSummaryByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetStorageSuggestionSummaryByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetStorageSuggestionSummaryByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/storage/cost/${$dara.URL.percentEncode(project)}/summary`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetStorageSuggestionSummaryByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetStorageSuggestionSummaryByProjectResponse({}));
+  }
+
+  /**
+   * Queries the tiered storage suggestion summary for a specified project and compares the current storage volume and costs with the estimated results of the suggested plan.
+   * 
+   * @param request - GetStorageSuggestionSummaryByProjectRequest
+   * @returns GetStorageSuggestionSummaryByProjectResponse
+   */
+  async getStorageSuggestionSummaryByProject(project: string, request: $_model.GetStorageSuggestionSummaryByProjectRequest): Promise<$_model.GetStorageSuggestionSummaryByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getStorageSuggestionSummaryByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the year-over-year changes in storage trends.
    * 
    * @param tmpReq - GetStorageSummaryComparedRequest
@@ -3011,6 +6369,198 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the MaxCompute tenant ID and the settings for a specified region.
+   * 
+   * @param request - GetTenantRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTenantResponse
+   */
+  async getTenantWithOptions(request: $_model.GetTenantRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTenant",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTenantResponse>(await this.callApi(params, req, runtime), new $_model.GetTenantResponse({}));
+  }
+
+  /**
+   * Queries the MaxCompute tenant ID and the settings for a specified region.
+   * 
+   * @param request - GetTenantRequest
+   * @returns GetTenantResponse
+   */
+  async getTenant(request: $_model.GetTenantRequest): Promise<$_model.GetTenantResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTenantWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the policy of a specified tenant role. Returns an empty policy document if no policy is set.
+   * 
+   * @param request - GetTenantRolePolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTenantRolePolicyResponse
+   */
+  async getTenantRolePolicyWithOptions(roleName: string, request: $_model.GetTenantRolePolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantRolePolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTenantRolePolicy",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/roles/${$dara.URL.percentEncode(roleName)}/policy`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTenantRolePolicyResponse>(await this.callApi(params, req, runtime), new $_model.GetTenantRolePolicyResponse({}));
+  }
+
+  /**
+   * Queries the policy of a specified tenant role. Returns an empty policy document if no policy is set.
+   * 
+   * @param request - GetTenantRolePolicyRequest
+   * @returns GetTenantRolePolicyResponse
+   */
+  async getTenantRolePolicy(roleName: string, request: $_model.GetTenantRolePolicyRequest): Promise<$_model.GetTenantRolePolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTenantRolePolicyWithOptions(roleName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the setting switches for a specified MaxCompute tenant and region.
+   * 
+   * @param request - GetTenantSettingRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTenantSettingResponse
+   */
+  async getTenantSettingWithOptions(request: $_model.GetTenantSettingRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantSettingResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTenantSetting",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/settings`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTenantSettingResponse>(await this.callApi(params, req, runtime), new $_model.GetTenantSettingResponse({}));
+  }
+
+  /**
+   * Queries the setting switches for a specified MaxCompute tenant and region.
+   * 
+   * @param request - GetTenantSettingRequest
+   * @returns GetTenantSettingResponse
+   */
+  async getTenantSetting(request: $_model.GetTenantSettingRequest): Promise<$_model.GetTenantSettingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTenantSettingWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries a user in the current tenant by account ID and returns the account information and associated tenant roles.
+   * 
+   * @param request - GetTenantUserRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTenantUserResponse
+   */
+  async getTenantUserWithOptions(request: $_model.GetTenantUserRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTenantUserResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accountId)) {
+      query["accountId"] = request.accountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTenantUser",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/user`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTenantUserResponse>(await this.callApi(params, req, runtime), new $_model.GetTenantUserResponse({}));
+  }
+
+  /**
+   * Queries a user in the current tenant by account ID and returns the account information and associated tenant roles.
+   * 
+   * @param request - GetTenantUserRequest
+   * @returns GetTenantUserResponse
+   */
+  async getTenantUser(request: $_model.GetTenantUserRequest): Promise<$_model.GetTenantUserResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTenantUserWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Obtains the trusted projects of the current project.
    * 
    * @param headers - map
@@ -3043,6 +6593,45 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getTrustedProjectsWithOptions(projectName, headers, runtime);
+  }
+
+  /**
+   * Queries the name and security level of a single project member based on the project name and user ID.
+   * 
+   * @param request - GetUserInfoByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetUserInfoByProjectResponse
+   */
+  async getUserInfoByProjectWithOptions(projectName: string, userId: string, request: $_model.GetUserInfoByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetUserInfoByProjectResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetUserInfoByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/usersInfo/${$dara.URL.percentEncode(userId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetUserInfoByProjectResponse>(await this.callApi(params, req, runtime), new $_model.GetUserInfoByProjectResponse({}));
+  }
+
+  /**
+   * Queries the name and security level of a single project member based on the project name and user ID.
+   * 
+   * @param request - GetUserInfoByProjectRequest
+   * @returns GetUserInfoByProjectResponse
+   */
+  async getUserInfoByProject(projectName: string, userId: string, request: $_model.GetUserInfoByProjectRequest): Promise<$_model.GetUserInfoByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getUserInfoByProjectWithOptions(projectName, userId, request, headers, runtime);
   }
 
   /**
@@ -3105,6 +6694,55 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.killJobsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+   * 
+   * @param request - ListAllTenantRolesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAllTenantRolesResponse
+   */
+  async listAllTenantRolesWithOptions(request: $_model.ListAllTenantRolesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAllTenantRolesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAllTenantRoles",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/roles`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAllTenantRolesResponse>(await this.callApi(params, req, runtime), new $_model.ListAllTenantRolesResponse({}));
+  }
+
+  /**
+   * Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+   * 
+   * @param request - ListAllTenantRolesRequest
+   * @returns ListAllTenantRolesResponse
+   */
+  async listAllTenantRoles(request: $_model.ListAllTenantRolesRequest): Promise<$_model.ListAllTenantRolesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAllTenantRolesWithOptions(request, headers, runtime);
   }
 
   /**
@@ -3174,6 +6812,610 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listArtifactsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+   * 
+   * @param request - ListAutoClusterInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterInfoResponse
+   */
+  async listAutoClusterInfoWithOptions(request: $_model.ListAutoClusterInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/autoCluster/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterInfoResponse({}));
+  }
+
+  /**
+   * Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+   * 
+   * @param request - ListAutoClusterInfoRequest
+   * @returns ListAutoClusterInfoResponse
+   */
+  async listAutoClusterInfo(request: $_model.ListAutoClusterInfoRequest): Promise<$_model.ListAutoClusterInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterInfoWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query for tables that have actual benefit records of auto-clustering in a project, and returns the clustering application dates and actual benefits. You can filter the results by schema and table, or call GetAutoClusterInfo to view the current clustering configuration of a table.
+   * 
+   * @param request - ListAutoClusterInfoByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterInfoByProjectResponse
+   */
+  async listAutoClusterInfoByProjectWithOptions(project: string, request: $_model.ListAutoClusterInfoByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterInfoByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterInfoByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/autoCluster/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterInfoByProjectResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterInfoByProjectResponse({}));
+  }
+
+  /**
+   * Performs a paging query for tables that have actual benefit records of auto-clustering in a project, and returns the clustering application dates and actual benefits. You can filter the results by schema and table, or call GetAutoClusterInfo to view the current clustering configuration of a table.
+   * 
+   * @param request - ListAutoClusterInfoByProjectRequest
+   * @returns ListAutoClusterInfoByProjectResponse
+   */
+  async listAutoClusterInfoByProject(project: string, request: $_model.ListAutoClusterInfoByProjectRequest): Promise<$_model.ListAutoClusterInfoByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterInfoByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query on the actual benefits of auto-clustering for a specified table. The paging records are aggregated by job signature and include saved CU hours, shuffle data volume, and job duration.
+   * 
+   * @param request - ListAutoClusterJobInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterJobInfoResponse
+   */
+  async listAutoClusterJobInfoWithOptions(project: string, table: string, request: $_model.ListAutoClusterJobInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterJobInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sinceCreated)) {
+      query["sinceCreated"] = request.sinceCreated;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterJobInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/tables/${$dara.URL.percentEncode(table)}/autoCluster/jobInfo`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterJobInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterJobInfoResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the actual benefits of auto-clustering for a specified table. The paging records are aggregated by job signature and include saved CU hours, shuffle data volume, and job duration.
+   * 
+   * @param request - ListAutoClusterJobInfoRequest
+   * @returns ListAutoClusterJobInfoResponse
+   */
+  async listAutoClusterJobInfo(project: string, table: string, request: $_model.ListAutoClusterJobInfoRequest): Promise<$_model.ListAutoClusterJobInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterJobInfoWithOptions(project, table, request, headers, runtime);
+  }
+
+  /**
+   * Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+   * 
+   * @param request - ListAutoClusterSuggestionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterSuggestionResponse
+   */
+  async listAutoClusterSuggestionWithOptions(request: $_model.ListAutoClusterSuggestionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterSuggestionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterSuggestion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/autoCluster/suggestion`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterSuggestionResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterSuggestionResponse({}));
+  }
+
+  /**
+   * Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+   * 
+   * @param request - ListAutoClusterSuggestionRequest
+   * @returns ListAutoClusterSuggestionResponse
+   */
+  async listAutoClusterSuggestion(request: $_model.ListAutoClusterSuggestionRequest): Promise<$_model.ListAutoClusterSuggestionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterSuggestionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query for the auto-clustering recommendations for a project in a specified analysis batch, and returns the recommended configurations, recommendation scores, and estimated Shuffle data savings. The results can be filtered by schema and table.
+   * 
+   * @param request - ListAutoClusterSuggestionByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterSuggestionByProjectResponse
+   */
+  async listAutoClusterSuggestionByProjectWithOptions(project: string, request: $_model.ListAutoClusterSuggestionByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterSuggestionByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["table"] = request.table;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterSuggestionByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/autoCluster/suggestion`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterSuggestionByProjectResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterSuggestionByProjectResponse({}));
+  }
+
+  /**
+   * Performs a paging query for the auto-clustering recommendations for a project in a specified analysis batch, and returns the recommended configurations, recommendation scores, and estimated Shuffle data savings. The results can be filtered by schema and table.
+   * 
+   * @param request - ListAutoClusterSuggestionByProjectRequest
+   * @returns ListAutoClusterSuggestionByProjectResponse
+   */
+  async listAutoClusterSuggestionByProject(project: string, request: $_model.ListAutoClusterSuggestionByProjectRequest): Promise<$_model.ListAutoClusterSuggestionByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterSuggestionByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query to retrieve the job instances that can benefit from the specified table in a selected analysis batch and the estimated shuffle data volume that can be saved for each instance.
+   * 
+   * @param request - ListAutoClusterSuggestionJobInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoClusterSuggestionJobInfoResponse
+   */
+  async listAutoClusterSuggestionJobInfoWithOptions(project: string, table: string, request: $_model.ListAutoClusterSuggestionJobInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoClusterSuggestionJobInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.date)) {
+      query["date"] = request.date;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoClusterSuggestionJobInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/tables/${$dara.URL.percentEncode(table)}/autoCluster/suggestion/jobInfo`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoClusterSuggestionJobInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoClusterSuggestionJobInfoResponse({}));
+  }
+
+  /**
+   * Performs a paging query to retrieve the job instances that can benefit from the specified table in a selected analysis batch and the estimated shuffle data volume that can be saved for each instance.
+   * 
+   * @param request - ListAutoClusterSuggestionJobInfoRequest
+   * @returns ListAutoClusterSuggestionJobInfoResponse
+   */
+  async listAutoClusterSuggestionJobInfo(project: string, table: string, request: $_model.ListAutoClusterSuggestionJobInfoRequest): Promise<$_model.ListAutoClusterSuggestionJobInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoClusterSuggestionJobInfoWithOptions(project, table, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query to retrieve the automatic materialized view benefit records for the current tenant within a specified date range, and supports paging and sorting by metrics such as the hit count.
+   * 
+   * @param request - ListAutoMvRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoMvResponse
+   */
+  async listAutoMvWithOptions(request: $_model.ListAutoMvRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoMvResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoMv",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/autoMv/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoMvResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoMvResponse({}));
+  }
+
+  /**
+   * Performs a paged query to retrieve the automatic materialized view benefit records for the current tenant within a specified date range, and supports paging and sorting by metrics such as the hit count.
+   * 
+   * @param request - ListAutoMvRequest
+   * @returns ListAutoMvResponse
+   */
+  async listAutoMv(request: $_model.ListAutoMvRequest): Promise<$_model.ListAutoMvResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoMvWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the benefit records of automatic materialized views for a specified project within a specified date range by using paging. The records support sorting by metrics such as the hit count.
+   * 
+   * @param request - ListAutoMvByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoMvByProjectResponse
+   */
+  async listAutoMvByProjectWithOptions(project: string, request: $_model.ListAutoMvByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoMvByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoMvByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(project)}/autoMv/info`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoMvByProjectResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoMvByProjectResponse({}));
+  }
+
+  /**
+   * Queries the benefit records of automatic materialized views for a specified project within a specified date range by using paging. The records support sorting by metrics such as the hit count.
+   * 
+   * @param request - ListAutoMvByProjectRequest
+   * @returns ListAutoMvByProjectResponse
+   */
+  async listAutoMvByProject(project: string, request: $_model.ListAutoMvByProjectRequest): Promise<$_model.ListAutoMvByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoMvByProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+   * 
+   * @param request - ListAutoMvProjectsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAutoMvProjectsResponse
+   */
+  async listAutoMvProjectsWithOptions(request: $_model.ListAutoMvProjectsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAutoMvProjectsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.prefix)) {
+      query["prefix"] = request.prefix;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAutoMvProjects",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/autoMv/properties`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAutoMvProjectsResponse>(await this.callApi(params, req, runtime), new $_model.ListAutoMvProjectsResponse({}));
+  }
+
+  /**
+   * Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+   * 
+   * @param request - ListAutoMvProjectsRequest
+   * @returns ListAutoMvProjectsResponse
+   */
+  async listAutoMvProjects(request: $_model.ListAutoMvProjectsRequest): Promise<$_model.ListAutoMvProjectsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAutoMvProjectsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the destination regions available for cross-region replication for a specified MaxCompute project and returns a list of region IDs. You can call this operation before configuring cross-region replication for a project to confirm the available destination regions. This operation is free of charge.
+   * 
+   * @param request - ListAvailableReplicationRegionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAvailableReplicationRegionsResponse
+   */
+  async listAvailableReplicationRegionsWithOptions(projectName: string, request: $_model.ListAvailableReplicationRegionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAvailableReplicationRegionsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAvailableReplicationRegions",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications/${$dara.URL.percentEncode(projectName)}/availableReplicationRegions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAvailableReplicationRegionsResponse>(await this.callApi(params, req, runtime), new $_model.ListAvailableReplicationRegionsResponse({}));
+  }
+
+  /**
+   * Queries the destination regions available for cross-region replication for a specified MaxCompute project and returns a list of region IDs. You can call this operation before configuring cross-region replication for a project to confirm the available destination regions. This operation is free of charge.
+   * 
+   * @param request - ListAvailableReplicationRegionsRequest
+   * @returns ListAvailableReplicationRegionsResponse
+   */
+  async listAvailableReplicationRegions(projectName: string, request: $_model.ListAvailableReplicationRegionsRequest): Promise<$_model.ListAvailableReplicationRegionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAvailableReplicationRegionsWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -3441,6 +7683,120 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+   * 
+   * @param request - ListCrossRegionReplicationsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossRegionReplicationsResponse
+   */
+  async listCrossRegionReplicationsWithOptions(request: $_model.ListCrossRegionReplicationsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossRegionReplicationsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backupRegion)) {
+      query["backupRegion"] = request.backupRegion;
+    }
+
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossRegionReplications",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossRegionReplicationsResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossRegionReplicationsResponse({}));
+  }
+
+  /**
+   * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+   * 
+   * @param request - ListCrossRegionReplicationsRequest
+   * @returns ListCrossRegionReplicationsResponse
+   */
+  async listCrossRegionReplications(request: $_model.ListCrossRegionReplicationsRequest): Promise<$_model.ListCrossRegionReplicationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listCrossRegionReplicationsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the supported MaxCompute service endpoints and Tunnel data transfer endpoints in a specified region. Results are grouped by Internet, VPC, and Alibaba Cloud product interconnect network. Only configured network types for the region are returned.
+   * 
+   * @param request - ListEndpointByRegionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListEndpointByRegionResponse
+   */
+  async listEndpointByRegionWithOptions(request: $_model.ListEndpointByRegionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListEndpointByRegionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListEndpointByRegion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/endpoints`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListEndpointByRegionResponse>(await this.callApi(params, req, runtime), new $_model.ListEndpointByRegionResponse({}));
+  }
+
+  /**
+   * Queries the supported MaxCompute service endpoints and Tunnel data transfer endpoints in a specified region. Results are grouped by Internet, VPC, and Alibaba Cloud product interconnect network. Only configured network types for the region are returned.
+   * 
+   * @param request - ListEndpointByRegionRequest
+   * @returns ListEndpointByRegionResponse
+   */
+  async listEndpointByRegion(request: $_model.ListEndpointByRegionRequest): Promise<$_model.ListEndpointByRegionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listEndpointByRegionWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Obtains functions in a MaxCompute project.
    * 
    * @param request - ListFunctionsRequest
@@ -3495,6 +7851,63 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listFunctionsWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query for images by image type and name prefix.
+   * 
+   * @param request - ListImagesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListImagesResponse
+   */
+  async listImagesWithOptions(request: $_model.ListImagesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListImagesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.prefix)) {
+      query["prefix"] = request.prefix;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListImages",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/images`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListImagesResponse>(await this.callApi(params, req, runtime), new $_model.ListImagesResponse({}));
+  }
+
+  /**
+   * Performs a paging query for images by image type and name prefix.
+   * 
+   * @param request - ListImagesRequest
+   * @returns ListImagesResponse
+   */
+  async listImages(request: $_model.ListImagesRequest): Promise<$_model.ListImagesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listImagesWithOptions(request, headers, runtime);
   }
 
   /**
@@ -3875,6 +8288,201 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listJobSnapshotInfosWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists the Livy servers of the current caller. Supports filtering by status, project, compute quota, image type, and configuration.
+   * 
+   * @param request - ListLivyServerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListLivyServerResponse
+   */
+  async listLivyServerWithOptions(request: $_model.ListLivyServerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListLivyServerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.imageType)) {
+      query["imageType"] = request.imageType;
+    }
+
+    if (!$dara.isNull(request.livyConfig)) {
+      query["livyConfig"] = request.livyConfig;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.quotaNickName)) {
+      query["quotaNickName"] = request.quotaNickName;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListLivyServer",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListLivyServerResponse>(await this.callApi(params, req, runtime), new $_model.ListLivyServerResponse({}));
+  }
+
+  /**
+   * Lists the Livy servers of the current caller. Supports filtering by status, project, compute quota, image type, and configuration.
+   * 
+   * @param request - ListLivyServerRequest
+   * @returns ListLivyServerResponse
+   */
+  async listLivyServer(request: $_model.ListLivyServerRequest): Promise<$_model.ListLivyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listLivyServerWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+   * 
+   * @param request - ListMaterializedViewJobInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMaterializedViewJobInfoResponse
+   */
+  async listMaterializedViewJobInfoWithOptions(projectName: string, name: string, request: $_model.ListMaterializedViewJobInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMaterializedViewJobInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMaterializedViewJobInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViews/${$dara.URL.percentEncode(name)}/jobs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMaterializedViewJobInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListMaterializedViewJobInfoResponse({}));
+  }
+
+  /**
+   * Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+   * 
+   * @param request - ListMaterializedViewJobInfoRequest
+   * @returns ListMaterializedViewJobInfoResponse
+   */
+  async listMaterializedViewJobInfo(projectName: string, name: string, request: $_model.ListMaterializedViewJobInfoRequest): Promise<$_model.ListMaterializedViewJobInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMaterializedViewJobInfoWithOptions(projectName, name, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+   * 
+   * @param request - ListMaterializedViewsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMaterializedViewsResponse
+   */
+  async listMaterializedViewsWithOptions(projectName: string, request: $_model.ListMaterializedViewsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMaterializedViewsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.mvFilter)) {
+      query["mvFilter"] = request.mvFilter;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.owner)) {
+      query["owner"] = request.owner;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMaterializedViews",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/materializedViews`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMaterializedViewsResponse>(await this.callApi(params, req, runtime), new $_model.ListMaterializedViewsResponse({}));
+  }
+
+  /**
+   * Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+   * 
+   * @param request - ListMaterializedViewsRequest
+   * @returns ListMaterializedViewsResponse
+   */
+  async listMaterializedViews(projectName: string, request: $_model.ListMaterializedViewsRequest): Promise<$_model.ListMaterializedViewsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMaterializedViewsWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -4594,6 +9202,326 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the job instances in a specified project that may benefit from the materialized view recommendation by using paging.
+   * 
+   * @param request - ListMvRecommendationJobInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMvRecommendationJobInfoResponse
+   */
+  async listMvRecommendationJobInfoWithOptions(projectName: string, id: string, request: $_model.ListMvRecommendationJobInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMvRecommendationJobInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMvRecommendationJobInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/mvRecommendations/${$dara.URL.percentEncode(id)}/jobs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMvRecommendationJobInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListMvRecommendationJobInfoResponse({}));
+  }
+
+  /**
+   * Queries the job instances in a specified project that may benefit from the materialized view recommendation by using paging.
+   * 
+   * @param request - ListMvRecommendationJobInfoRequest
+   * @returns ListMvRecommendationJobInfoResponse
+   */
+  async listMvRecommendationJobInfo(projectName: string, id: string, request: $_model.ListMvRecommendationJobInfoRequest): Promise<$_model.ListMvRecommendationJobInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMvRecommendationJobInfoWithOptions(projectName, id, request, headers, runtime);
+  }
+
+  /**
+   * Queries the materialized view recommendations for the current tenant by using paging. You can filter the results by analysis date and query operation type.
+   * 
+   * @param request - ListMvRecommendationsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMvRecommendationsResponse
+   */
+  async listMvRecommendationsWithOptions(request: $_model.ListMvRecommendationsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMvRecommendationsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMvRecommendations",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/mvRecommendations/projects`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMvRecommendationsResponse>(await this.callApi(params, req, runtime), new $_model.ListMvRecommendationsResponse({}));
+  }
+
+  /**
+   * Queries the materialized view recommendations for the current tenant by using paging. You can filter the results by analysis date and query operation type.
+   * 
+   * @param request - ListMvRecommendationsRequest
+   * @returns ListMvRecommendationsResponse
+   */
+  async listMvRecommendations(request: $_model.ListMvRecommendationsRequest): Promise<$_model.ListMvRecommendationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMvRecommendationsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query on the materialized view recommendations associated with a specified project. You can filter the paging results by analysis date and query operation type.
+   * 
+   * @param request - ListMvRecommendationsByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMvRecommendationsByProjectResponse
+   */
+  async listMvRecommendationsByProjectWithOptions(projectName: string, request: $_model.ListMvRecommendationsByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMvRecommendationsByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMvRecommendationsByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/mvRecommendations/projects/${$dara.URL.percentEncode(projectName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMvRecommendationsByProjectResponse>(await this.callApi(params, req, runtime), new $_model.ListMvRecommendationsByProjectResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the materialized view recommendations associated with a specified project. You can filter the paging results by analysis date and query operation type.
+   * 
+   * @param request - ListMvRecommendationsByProjectRequest
+   * @returns ListMvRecommendationsByProjectResponse
+   */
+  async listMvRecommendationsByProject(projectName: string, request: $_model.ListMvRecommendationsByProjectRequest): Promise<$_model.ListMvRecommendationsByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMvRecommendationsByProjectWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the watchlist of the current caller. You can filter the results by resource type. If no watched resources match the filter conditions, an empty list is returned.
+   * 
+   * @param tmpReq - ListMyFocusResourceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMyFocusResourceResponse
+   */
+  async listMyFocusResourceWithOptions(tmpReq: $_model.ListMyFocusResourceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMyFocusResourceResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListMyFocusResourceShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resTypes)) {
+      request.resTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resTypes, "resTypes", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.resTypesShrink)) {
+      query["resTypes"] = request.resTypesShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMyFocusResource",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/myFocusResource`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMyFocusResourceResponse>(await this.callApi(params, req, runtime), new $_model.ListMyFocusResourceResponse({}));
+  }
+
+  /**
+   * Queries the watchlist of the current caller. You can filter the results by resource type. If no watched resources match the filter conditions, an empty list is returned.
+   * 
+   * @param request - ListMyFocusResourceRequest
+   * @returns ListMyFocusResourceResponse
+   */
+  async listMyFocusResource(request: $_model.ListMyFocusResourceRequest): Promise<$_model.ListMyFocusResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMyFocusResourceWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the network connectivity of the current tenant in a specified region and returns the connectivity name, type, status, and associated VPC. To retrieve the connectivity configuration, invoke GetNetworkLink.
+   * 
+   * @param request - ListNetworkLinksRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListNetworkLinksResponse
+   */
+  async listNetworkLinksWithOptions(request: $_model.ListNetworkLinksRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListNetworkLinksResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListNetworkLinks",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/networklinks`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListNetworkLinksResponse>(await this.callApi(params, req, runtime), new $_model.ListNetworkLinksResponse({}));
+  }
+
+  /**
+   * Queries the network connectivity of the current tenant in a specified region and returns the connectivity name, type, status, and associated VPC. To retrieve the connectivity configuration, invoke GetNetworkLink.
+   * 
+   * @param request - ListNetworkLinksRequest
+   * @returns ListNetworkLinksResponse
+   */
+  async listNetworkLinks(request: $_model.ListNetworkLinksRequest): Promise<$_model.ListNetworkLinksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listNetworkLinksWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the accessible internet addresses configured for a specified MaxCompute project.
+   * 
+   * @param request - ListOutboundInternetAddressRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListOutboundInternetAddressResponse
+   */
+  async listOutboundInternetAddressWithOptions(projectName: string, request: $_model.ListOutboundInternetAddressRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListOutboundInternetAddressResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListOutboundInternetAddress",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/outboundInternetAddress`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListOutboundInternetAddressResponse>(await this.callApi(params, req, runtime), new $_model.ListOutboundInternetAddressResponse({}));
+  }
+
+  /**
+   * Queries the accessible internet addresses configured for a specified MaxCompute project.
+   * 
+   * @param request - ListOutboundInternetAddressRequest
+   * @returns ListOutboundInternetAddressResponse
+   */
+  async listOutboundInternetAddress(projectName: string, request: $_model.ListOutboundInternetAddressRequest): Promise<$_model.ListOutboundInternetAddressResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listOutboundInternetAddressWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
    * Retrieves the list of packages in a MaxCompute project.
    * 
    * @param headers - map
@@ -4626,6 +9554,221 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listPackagesWithOptions(projectName, headers, runtime);
+  }
+
+  /**
+   * 查看周期性任务作业列表
+   * 
+   * @param request - ListPeriodicTaskJobsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListPeriodicTaskJobsResponse
+   */
+  async listPeriodicTaskJobsWithOptions(project: string, name: string, request: $_model.ListPeriodicTaskJobsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListPeriodicTaskJobsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListPeriodicTaskJobs",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/periodicTasks/${$dara.URL.percentEncode(name)}/jobs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListPeriodicTaskJobsResponse>(await this.callApi(params, req, runtime), new $_model.ListPeriodicTaskJobsResponse({}));
+  }
+
+  /**
+   * 查看周期性任务作业列表
+   * 
+   * @param request - ListPeriodicTaskJobsRequest
+   * @returns ListPeriodicTaskJobsResponse
+   */
+  async listPeriodicTaskJobs(project: string, name: string, request: $_model.ListPeriodicTaskJobsRequest): Promise<$_model.ListPeriodicTaskJobsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listPeriodicTaskJobsWithOptions(project, name, request, headers, runtime);
+  }
+
+  /**
+   * 查看周期性任务列表
+   * 
+   * @param request - ListPeriodicTasksRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListPeriodicTasksResponse
+   */
+  async listPeriodicTasksWithOptions(project: string, request: $_model.ListPeriodicTasksRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListPeriodicTasksResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.taskNamePrefix)) {
+      query["taskNamePrefix"] = request.taskNamePrefix;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListPeriodicTasks",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(project)}/periodicTasks`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListPeriodicTasksResponse>(await this.callApi(params, req, runtime), new $_model.ListPeriodicTasksResponse({}));
+  }
+
+  /**
+   * 查看周期性任务列表
+   * 
+   * @param request - ListPeriodicTasksRequest
+   * @returns ListPeriodicTasksResponse
+   */
+  async listPeriodicTasks(project: string, request: $_model.ListPeriodicTasksRequest): Promise<$_model.ListPeriodicTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listPeriodicTasksWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
+   * 
+   * @param request - ListProjectMvRecommendationsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListProjectMvRecommendationsResponse
+   */
+  async listProjectMvRecommendationsWithOptions(projectName: string, request: $_model.ListProjectMvRecommendationsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListProjectMvRecommendationsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["order"] = request.order;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["sortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.tableName)) {
+      query["tableName"] = request.tableName;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListProjectMvRecommendations",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(projectName)}/mvRecommendations`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListProjectMvRecommendationsResponse>(await this.callApi(params, req, runtime), new $_model.ListProjectMvRecommendationsResponse({}));
+  }
+
+  /**
+   * Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
+   * 
+   * @param request - ListProjectMvRecommendationsRequest
+   * @returns ListProjectMvRecommendationsResponse
+   */
+  async listProjectMvRecommendations(projectName: string, request: $_model.ListProjectMvRecommendationsRequest): Promise<$_model.ListProjectMvRecommendationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listProjectMvRecommendationsWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -4753,6 +9896,55 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the names of the routing rules configured for a specified sub-quota of the current tenant in the requested region.
+   * 
+   * @param request - ListQuotaRoutingRulesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListQuotaRoutingRulesResponse
+   */
+  async listQuotaRoutingRulesWithOptions(request: $_model.ListQuotaRoutingRulesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListQuotaRoutingRulesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pathType)) {
+      query["pathType"] = request.pathType;
+    }
+
+    if (!$dara.isNull(request.quotaPath)) {
+      query["quotaPath"] = request.quotaPath;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListQuotaRoutingRules",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotaRoutingRules`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListQuotaRoutingRulesResponse>(await this.callApi(params, req, runtime), new $_model.ListQuotaRoutingRulesResponse({}));
+  }
+
+  /**
+   * Queries the names of the routing rules configured for a specified sub-quota of the current tenant in the requested region.
+   * 
+   * @param request - ListQuotaRoutingRulesRequest
+   * @returns ListQuotaRoutingRulesResponse
+   */
+  async listQuotaRoutingRules(request: $_model.ListQuotaRoutingRulesRequest): Promise<$_model.ListQuotaRoutingRulesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listQuotaRoutingRulesWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves a list of quotas.
    * 
    * @param request - ListQuotasRequest
@@ -4871,6 +10063,45 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the MaxCompute resource plans and the instance status of resource plan instances that belong to the current Alibaba Cloud account.
+   * 
+   * @param request - ListResourcePackageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListResourcePackageResponse
+   */
+  async listResourcePackageWithOptions(request: $_model.ListResourcePackageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListResourcePackageResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListResourcePackage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/resourcePackages/`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListResourcePackageResponse>(await this.callApi(params, req, runtime), new $_model.ListResourcePackageResponse({}));
+  }
+
+  /**
+   * Queries the MaxCompute resource plans and the instance status of resource plan instances that belong to the current Alibaba Cloud account.
+   * 
+   * @param request - ListResourcePackageRequest
+   * @returns ListResourcePackageResponse
+   */
+  async listResourcePackage(request: $_model.ListResourcePackageRequest): Promise<$_model.ListResourcePackageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listResourcePackageWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Retrieves a list of resources in a MaxCompute project.
    * 
    * @param request - ListResourcesRequest
@@ -4960,6 +10191,136 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listRolesWithOptions(projectName, headers, runtime);
+  }
+
+  /**
+   * Queries a list of schemas in a project. You can filter the schemas by name prefix and use a pagination cursor to retrieve subsequent results.
+   * 
+   * @param request - ListSchemasRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSchemasResponse
+   */
+  async listSchemasWithOptions(projectName: string, request: $_model.ListSchemasRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSchemasResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.prefix)) {
+      query["prefix"] = request.prefix;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSchemas",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/schemas`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSchemasResponse>(await this.callApi(params, req, runtime), new $_model.ListSchemasResponse({}));
+  }
+
+  /**
+   * Queries a list of schemas in a project. You can filter the schemas by name prefix and use a pagination cursor to retrieve subsequent results.
+   * 
+   * @param request - ListSchemasRequest
+   * @returns ListSchemasResponse
+   */
+  async listSchemas(projectName: string, request: $_model.ListSchemasRequest): Promise<$_model.ListSchemasResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSchemasWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * 查看相似性作业列表
+   * 
+   * @param request - ListSimilarJobInfosRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSimilarJobInfosResponse
+   */
+  async listSimilarJobInfosWithOptions(request: $_model.ListSimilarJobInfosRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListSimilarJobInfosResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.ascOrder)) {
+      query["ascOrder"] = request.ascOrder;
+    }
+
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.orderColumn)) {
+      query["orderColumn"] = request.orderColumn;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSimilarJobInfos",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobs/similarJobs`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSimilarJobInfosResponse>(await this.callApi(params, req, runtime), new $_model.ListSimilarJobInfosResponse({}));
+  }
+
+  /**
+   * 查看相似性作业列表
+   * 
+   * @param request - ListSimilarJobInfosRequest
+   * @returns ListSimilarJobInfosResponse
+   */
+  async listSimilarJobInfos(request: $_model.ListSimilarJobInfosRequest): Promise<$_model.ListSimilarJobInfosResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listSimilarJobInfosWithOptions(request, headers, runtime);
   }
 
   /**
@@ -5218,6 +10579,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the partitions of a specified table. You can filter results by partition specification and use a pagination cursor to retrieve subsequent results.
+   * 
+   * @param request - ListTablePartitionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTablePartitionsResponse
+   */
+  async listTablePartitionsWithOptions(projectName: string, tableName: string, request: $_model.ListTablePartitionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTablePartitionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.partitionSpec)) {
+      query["partitionSpec"] = request.partitionSpec;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTablePartitions",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/tables/${$dara.URL.percentEncode(tableName)}/partitions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTablePartitionsResponse>(await this.callApi(params, req, runtime), new $_model.ListTablePartitionsResponse({}));
+  }
+
+  /**
+   * Queries the partitions of a specified table. You can filter results by partition specification and use a pagination cursor to retrieve subsequent results.
+   * 
+   * @param request - ListTablePartitionsRequest
+   * @returns ListTablePartitionsResponse
+   */
+  async listTablePartitions(projectName: string, tableName: string, request: $_model.ListTablePartitionsRequest): Promise<$_model.ListTablePartitionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTablePartitionsWithOptions(projectName, tableName, request, headers, runtime);
+  }
+
+  /**
    * Retrieves a list of tables in a MaxCompute project.
    * 
    * @param request - ListTablesRequest
@@ -5276,6 +10694,323 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listTablesWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the tag bindings of MaxCompute resources by region and resource type. You can filter the results by resource ID or tag, and use NextToken to query the next page.
+   * 
+   * @param tmpReq - ListTagResourcesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTagResourcesResponse
+   */
+  async listTagResourcesWithOptions(tmpReq: $_model.ListTagResourcesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTagResourcesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListTagResourcesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resourceId)) {
+      request.resourceIdShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resourceId, "ResourceId", "simple");
+    }
+
+    if (!$dara.isNull(tmpReq.tag)) {
+      request.tagShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.tag, "Tag", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceIdShrink)) {
+      query["ResourceId"] = request.resourceIdShrink;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["ResourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.tagShrink)) {
+      query["Tag"] = request.tagShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTagResources",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/tags`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTagResourcesResponse>(await this.callApi(params, req, runtime), new $_model.ListTagResourcesResponse({}));
+  }
+
+  /**
+   * Queries the tag bindings of MaxCompute resources by region and resource type. You can filter the results by resource ID or tag, and use NextToken to query the next page.
+   * 
+   * @param request - ListTagResourcesRequest
+   * @returns ListTagResourcesResponse
+   */
+  async listTagResources(request: $_model.ListTagResourcesRequest): Promise<$_model.ListTagResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTagResourcesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries resources bound to a project, or projects bound to a tenant resource. The server reads association details in parallel and returns the current page of results in a single call.
+   * 
+   * @param request - ListTenantObjectBindingsByAsyncRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTenantObjectBindingsByAsyncResponse
+   */
+  async listTenantObjectBindingsByAsyncWithOptions(request: $_model.ListTenantObjectBindingsByAsyncRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTenantObjectBindingsByAsyncResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.key)) {
+      query["key"] = request.key;
+    }
+
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTenantObjectBindingsByAsync",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/objectBindingsByAsync`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTenantObjectBindingsByAsyncResponse>(await this.callApi(params, req, runtime), new $_model.ListTenantObjectBindingsByAsyncResponse({}));
+  }
+
+  /**
+   * Queries resources bound to a project, or projects bound to a tenant resource. The server reads association details in parallel and returns the current page of results in a single call.
+   * 
+   * @param request - ListTenantObjectBindingsByAsyncRequest
+   * @returns ListTenantObjectBindingsByAsyncResponse
+   */
+  async listTenantObjectBindingsByAsync(request: $_model.ListTenantObjectBindingsByAsyncRequest): Promise<$_model.ListTenantObjectBindingsByAsyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTenantObjectBindingsByAsyncWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the users and their granted tenant roles in a specified MaxCompute tenant.
+   * 
+   * @param request - ListTenantUsersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTenantUsersResponse
+   */
+  async listTenantUsersWithOptions(request: $_model.ListTenantUsersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTenantUsersResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTenantUsers",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/users`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTenantUsersResponse>(await this.callApi(params, req, runtime), new $_model.ListTenantUsersResponse({}));
+  }
+
+  /**
+   * Queries the users and their granted tenant roles in a specified MaxCompute tenant.
+   * 
+   * @param request - ListTenantUsersRequest
+   * @returns ListTenantUsersResponse
+   */
+  async listTenantUsers(request: $_model.ListTenantUsersRequest): Promise<$_model.ListTenantUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTenantUsersWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * @param tmpReq - ListTopJobInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTopJobInfoResponse
+   */
+  async listTopJobInfoWithOptions(metric: string, tmpReq: $_model.ListTopJobInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTopJobInfoResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListTopJobInfoShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.projectList)) {
+      request.projectListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.projectList, "projectList", "simple");
+    }
+
+    if (!$dara.isNull(tmpReq.quotaNicknameList)) {
+      request.quotaNicknameListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.quotaNicknameList, "quotaNicknameList", "simple");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.jobInfoType)) {
+      query["jobInfoType"] = request.jobInfoType;
+    }
+
+    if (!$dara.isNull(request.projectListShrink)) {
+      query["projectList"] = request.projectListShrink;
+    }
+
+    if (!$dara.isNull(request.quotaNicknameListShrink)) {
+      query["quotaNicknameList"] = request.quotaNicknameListShrink;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    if (!$dara.isNull(request.topN)) {
+      query["topN"] = request.topN;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTopJobInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/analysis/job/${$dara.URL.percentEncode(metric)}/topN`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTopJobInfoResponse>(await this.callApi(params, req, runtime), new $_model.ListTopJobInfoResponse({}));
+  }
+
+  /**
+   * @param request - ListTopJobInfoRequest
+   * @returns ListTopJobInfoResponse
+   */
+  async listTopJobInfo(metric: string, request: $_model.ListTopJobInfoRequest): Promise<$_model.ListTopJobInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTopJobInfoWithOptions(metric, request, headers, runtime);
+  }
+
+  /**
+   * Queries the MaxCompute user resources of the current account. You can filter the resources by billing method and region ID.
+   * 
+   * @param request - ListUserResourceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUserResourceResponse
+   */
+  async listUserResourceWithOptions(request: $_model.ListUserResourceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListUserResourceResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.billingMethod)) {
+      query["billingMethod"] = request.billingMethod;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUserResource",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/userResources/`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUserResourceResponse>(await this.callApi(params, req, runtime), new $_model.ListUserResourceResponse({}));
+  }
+
+  /**
+   * Queries the MaxCompute user resources of the current account. You can filter the resources by billing method and region ID.
+   * 
+   * @param request - ListUserResourceRequest
+   * @returns ListUserResourceResponse
+   */
+  async listUserResource(request: $_model.ListUserResourceRequest): Promise<$_model.ListUserResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listUserResourceWithOptions(request, headers, runtime);
   }
 
   /**
@@ -5360,6 +11095,339 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listUsersByRoleWithOptions(projectName, roleName, headers, runtime);
+  }
+
+  /**
+   * Queries the members of a project along with their user IDs and names. To filter by user conditions and paginate the results, use PageQueryProjectUserInfo.
+   * 
+   * @param request - ListUsersInfoByProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUsersInfoByProjectResponse
+   */
+  async listUsersInfoByProjectWithOptions(projectName: string, request: $_model.ListUsersInfoByProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListUsersInfoByProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.marker)) {
+      query["marker"] = request.marker;
+    }
+
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUsersInfoByProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/usersInfo`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUsersInfoByProjectResponse>(await this.callApi(params, req, runtime), new $_model.ListUsersInfoByProjectResponse({}));
+  }
+
+  /**
+   * Queries the members of a project along with their user IDs and names. To filter by user conditions and paginate the results, use PageQueryProjectUserInfo.
+   * 
+   * @param request - ListUsersInfoByProjectRequest
+   * @returns ListUsersInfoByProjectResponse
+   */
+  async listUsersInfoByProject(projectName: string, request: $_model.ListUsersInfoByProjectRequest): Promise<$_model.ListUsersInfoByProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listUsersInfoByProjectWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the vSwitch zones supported in a specified region for configuring external server networks. If the region is omitted, the region of the current request is used.
+   * 
+   * @param request - ListVswZonesByRegionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListVswZonesByRegionResponse
+   */
+  async listVswZonesByRegionWithOptions(request: $_model.ListVswZonesByRegionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListVswZonesByRegionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["regionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListVswZonesByRegion",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/listVswZonesByRegion`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListVswZonesByRegionResponse>(await this.callApi(params, req, runtime), new $_model.ListVswZonesByRegionResponse({}));
+  }
+
+  /**
+   * Queries the vSwitch zones supported in a specified region for configuring external server networks. If the region is omitted, the region of the current request is used.
+   * 
+   * @param request - ListVswZonesByRegionRequest
+   * @returns ListVswZonesByRegionResponse
+   */
+  async listVswZonesByRegion(request: $_model.ListVswZonesByRegionRequest): Promise<$_model.ListVswZonesByRegionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listVswZonesByRegionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Forwards supported requests to a Livy server in the Running state for the current calling user. Determines the result of the Livy request based on the data.code field in the response.
+   * 
+   * @remarks
+   * Retrieves instances that require cost analysis.
+   * 
+   * @param request - LivyProxyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns LivyProxyResponse
+   */
+  async livyProxyWithOptions(livyServerName: string, request: $_model.LivyProxyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.LivyProxyResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.body)) {
+      body["body"] = request.body;
+    }
+
+    if (!$dara.isNull(request.headers)) {
+      body["headers"] = request.headers;
+    }
+
+    if (!$dara.isNull(request.method)) {
+      body["method"] = request.method;
+    }
+
+    if (!$dara.isNull(request.uri)) {
+      body["uri"] = request.uri;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "LivyProxy",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/${$dara.URL.percentEncode(livyServerName)}/livy-proxy`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.LivyProxyResponse>(await this.callApi(params, req, runtime), new $_model.LivyProxyResponse({}));
+  }
+
+  /**
+   * Forwards supported requests to a Livy server in the Running state for the current calling user. Determines the result of the Livy request based on the data.code field in the response.
+   * 
+   * @remarks
+   * Retrieves instances that require cost analysis.
+   * 
+   * @param request - LivyProxyRequest
+   * @returns LivyProxyResponse
+   */
+  async livyProxy(livyServerName: string, request: $_model.LivyProxyRequest): Promise<$_model.LivyProxyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.livyProxyWithOptions(livyServerName, request, headers, runtime);
+  }
+
+  /**
+   * Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
+   * 
+   * @param request - OperateOdpsCatalogRequest
+   * @param headers - OperateOdpsCatalogHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OperateOdpsCatalogResponse
+   */
+  async operateOdpsCatalogWithOptions(request: $_model.OperateOdpsCatalogRequest, headers: $_model.OperateOdpsCatalogHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.OperateOdpsCatalogResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.body)) {
+      body["body"] = request.body;
+    }
+
+    if (!$dara.isNull(request.headers)) {
+      body["headers"] = request.headers;
+    }
+
+    if (!$dara.isNull(request.method)) {
+      body["method"] = request.method;
+    }
+
+    if (!$dara.isNull(request.pathName)) {
+      body["pathName"] = request.pathName;
+    }
+
+    if (!$dara.isNull(request.searchParams)) {
+      body["searchParams"] = request.searchParams;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.akProven)) {
+      realHeaders["AkProven"] = String(headers.akProven);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OperateOdpsCatalog",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/odpsCatalogs`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OperateOdpsCatalogResponse>(await this.callApi(params, req, runtime), new $_model.OperateOdpsCatalogResponse({}));
+  }
+
+  /**
+   * Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
+   * 
+   * @param request - OperateOdpsCatalogRequest
+   * @returns OperateOdpsCatalogResponse
+   */
+  async operateOdpsCatalog(request: $_model.OperateOdpsCatalogRequest): Promise<$_model.OperateOdpsCatalogResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.OperateOdpsCatalogHeaders({ });
+    return await this.operateOdpsCatalogWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Filters project members by name or user ID, sorts them by username, and returns a specified page. If both filter conditions are specified, members matching either condition are returned.
+   * 
+   * @param request - PageQueryProjectUserInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PageQueryProjectUserInfoResponse
+   */
+  async pageQueryProjectUserInfoWithOptions(projectName: string, request: $_model.PageQueryProjectUserInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.PageQueryProjectUserInfoResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.userId)) {
+      query["userId"] = request.userId;
+    }
+
+    if (!$dara.isNull(request.userName)) {
+      query["userName"] = request.userName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PageQueryProjectUserInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/userInfo/pageQuery`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PageQueryProjectUserInfoResponse>(await this.callApi(params, req, runtime), new $_model.PageQueryProjectUserInfoResponse({}));
+  }
+
+  /**
+   * Filters project members by name or user ID, sorts them by username, and returns a specified page. If both filter conditions are specified, members matching either condition are returned.
+   * 
+   * @param request - PageQueryProjectUserInfoRequest
+   * @returns PageQueryProjectUserInfoResponse
+   */
+  async pageQueryProjectUserInfo(projectName: string, request: $_model.PageQueryProjectUserInfoRequest): Promise<$_model.PageQueryProjectUserInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.pageQueryProjectUserInfoWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries partial data and column information of a specified table to view the table structure and sample results. You can specify the maximum number of rows to return.
+   * 
+   * @param request - PreviewTableRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PreviewTableResponse
+   */
+  async previewTableWithOptions(projectName: string, tableName: string, request: $_model.PreviewTableRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.PreviewTableResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxItem)) {
+      query["maxItem"] = request.maxItem;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PreviewTable",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/tables/${$dara.URL.percentEncode(tableName)}/rows`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PreviewTableResponse>(await this.callApi(params, req, runtime), new $_model.PreviewTableResponse({}));
+  }
+
+  /**
+   * Queries partial data and column information of a specified table to view the table structure and sample results. You can specify the maximum number of rows to return.
+   * 
+   * @param request - PreviewTableRequest
+   * @returns PreviewTableResponse
+   */
+  async previewTable(projectName: string, tableName: string, request: $_model.PreviewTableRequest): Promise<$_model.PreviewTableResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.previewTableWithOptions(projectName, tableName, request, headers, runtime);
   }
 
   /**
@@ -5513,6 +11581,73 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.queryDataAnalysisGraphWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+   * 
+   * @param request - QueryParentTunnelMetricRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns QueryParentTunnelMetricResponse
+   */
+  async queryParentTunnelMetricWithOptions(metric: string, request: $_model.QueryParentTunnelMetricRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.QueryParentTunnelMetricResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.strategy)) {
+      query["strategy"] = request.strategy;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.groupList)) {
+      body["groupList"] = request.groupList;
+    }
+
+    if (!$dara.isNull(request.interval)) {
+      body["interval"] = request.interval;
+    }
+
+    if (!$dara.isNull(request.parentQuotaNickname)) {
+      body["parentQuotaNickname"] = request.parentQuotaNickname;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "QueryParentTunnelMetric",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/observations/tunnel/${$dara.URL.percentEncode(metric)}/forParent`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.QueryParentTunnelMetricResponse>(await this.callApi(params, req, runtime), new $_model.QueryParentTunnelMetricResponse({}));
+  }
+
+  /**
+   * Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+   * 
+   * @param request - QueryParentTunnelMetricRequest
+   * @returns QueryParentTunnelMetricResponse
+   */
+  async queryParentTunnelMetric(metric: string, request: $_model.QueryParentTunnelMetricRequest): Promise<$_model.QueryParentTunnelMetricResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryParentTunnelMetricWithOptions(metric, request, headers, runtime);
   }
 
   /**
@@ -5911,6 +12046,320 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Synchronizes the RAM user information of the current Alibaba Cloud account to the MaxCompute tenant. You can call this operation after adding new RAM users to the tenant.
+   * 
+   * @param request - RefreshSubUsersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RefreshSubUsersResponse
+   */
+  async refreshSubUsersWithOptions(request: $_model.RefreshSubUsersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RefreshSubUsersResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RefreshSubUsers",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/user/refreshSubUsers`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RefreshSubUsersResponse>(await this.callApi(params, req, runtime), new $_model.RefreshSubUsersResponse({}));
+  }
+
+  /**
+   * Synchronizes the RAM user information of the current Alibaba Cloud account to the MaxCompute tenant. You can call this operation after adding new RAM users to the tenant.
+   * 
+   * @param request - RefreshSubUsersRequest
+   * @returns RefreshSubUsersResponse
+   */
+  async refreshSubUsers(request: $_model.RefreshSubUsersRequest): Promise<$_model.RefreshSubUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.refreshSubUsersWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Removes a custom image registered by the current tenant in MaxCompute by name.
+   * 
+   * @param request - RemoveImageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveImageResponse
+   */
+  async removeImageWithOptions(name: string, request: $_model.RemoveImageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveImageResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveImage",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/images/${$dara.URL.percentEncode(name)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveImageResponse>(await this.callApi(params, req, runtime), new $_model.RemoveImageResponse({}));
+  }
+
+  /**
+   * Removes a custom image registered by the current tenant in MaxCompute by name.
+   * 
+   * @param request - RemoveImageRequest
+   * @returns RemoveImageResponse
+   */
+  async removeImage(name: string, request: $_model.RemoveImageRequest): Promise<$_model.RemoveImageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeImageWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * Removes a specified project or quota from the watchlist of the current caller. It locates the watchlist entry based on the resource type and resource name without deleting the actual resource.
+   * 
+   * @param request - RemoveMyFocusResourceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveMyFocusResourceResponse
+   */
+  async removeMyFocusResourceWithOptions(request: $_model.RemoveMyFocusResourceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveMyFocusResourceResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.resName)) {
+      query["resName"] = request.resName;
+    }
+
+    if (!$dara.isNull(request.resType)) {
+      query["resType"] = request.resType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveMyFocusResource",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/myFocusResource`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveMyFocusResourceResponse>(await this.callApi(params, req, runtime), new $_model.RemoveMyFocusResourceResponse({}));
+  }
+
+  /**
+   * Removes a specified project or quota from the watchlist of the current caller. It locates the watchlist entry based on the resource type and resource name without deleting the actual resource.
+   * 
+   * @param request - RemoveMyFocusResourceRequest
+   * @returns RemoveMyFocusResourceResponse
+   */
+  async removeMyFocusResource(request: $_model.RemoveMyFocusResourceRequest): Promise<$_model.RemoveMyFocusResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeMyFocusResourceWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Removes the network connectivity of the current tenant by name. Before you delete the network connectivity, you can call GetNetworkLink to verify the target network connectivity.
+   * 
+   * @param request - RemoveNetworkLinkRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveNetworkLinkResponse
+   */
+  async removeNetworkLinkWithOptions(networkLinkName: string, request: $_model.RemoveNetworkLinkRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveNetworkLinkResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveNetworkLink",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/networklinks/${$dara.URL.percentEncode(networkLinkName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveNetworkLinkResponse>(await this.callApi(params, req, runtime), new $_model.RemoveNetworkLinkResponse({}));
+  }
+
+  /**
+   * Removes the network connectivity of the current tenant by name. Before you delete the network connectivity, you can call GetNetworkLink to verify the target network connectivity.
+   * 
+   * @param request - RemoveNetworkLinkRequest
+   * @returns RemoveNetworkLinkResponse
+   */
+  async removeNetworkLink(networkLinkName: string, request: $_model.RemoveNetworkLinkRequest): Promise<$_model.RemoveNetworkLinkResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeNetworkLinkWithOptions(networkLinkName, request, headers, runtime);
+  }
+
+  /**
+   * Deletes a specified routing rule based on the sub-quota path and rule name.
+   * 
+   * @param request - RemoveQuotaRoutingRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveQuotaRoutingRuleResponse
+   */
+  async removeQuotaRoutingRuleWithOptions(ruleName: string, request: $_model.RemoveQuotaRoutingRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveQuotaRoutingRuleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pathType)) {
+      query["pathType"] = request.pathType;
+    }
+
+    if (!$dara.isNull(request.quotaPath)) {
+      query["quotaPath"] = request.quotaPath;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveQuotaRoutingRule",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotaRoutingRules/${$dara.URL.percentEncode(ruleName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveQuotaRoutingRuleResponse>(await this.callApi(params, req, runtime), new $_model.RemoveQuotaRoutingRuleResponse({}));
+  }
+
+  /**
+   * Deletes a specified routing rule based on the sub-quota path and rule name.
+   * 
+   * @param request - RemoveQuotaRoutingRuleRequest
+   * @returns RemoveQuotaRoutingRuleResponse
+   */
+  async removeQuotaRoutingRule(ruleName: string, request: $_model.RemoveQuotaRoutingRuleRequest): Promise<$_model.RemoveQuotaRoutingRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime);
+  }
+
+  /**
+   * Removes a specified role from a specified MaxCompute tenant.
+   * 
+   * @param request - RemoveTenantRoleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveTenantRoleResponse
+   */
+  async removeTenantRoleWithOptions(roleName: string, request: $_model.RemoveTenantRoleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveTenantRoleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveTenantRole",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/roles/${$dara.URL.percentEncode(roleName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveTenantRoleResponse>(await this.callApi(params, req, runtime), new $_model.RemoveTenantRoleResponse({}));
+  }
+
+  /**
+   * Removes a specified role from a specified MaxCompute tenant.
+   * 
+   * @param request - RemoveTenantRoleRequest
+   * @returns RemoveTenantRoleResponse
+   */
+  async removeTenantRole(roleName: string, request: $_model.RemoveTenantRoleRequest): Promise<$_model.RemoveTenantRoleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeTenantRoleWithOptions(roleName, request, headers, runtime);
+  }
+
+  /**
+   * Removes users from a specified MaxCompute tenant in batches by account ID.
+   * 
+   * @param request - RemoveTenantUsersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveTenantUsersResponse
+   */
+  async removeTenantUsersWithOptions(request: $_model.RemoveTenantUsersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveTenantUsersResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveTenantUsers",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/users`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveTenantUsersResponse>(await this.callApi(params, req, runtime), new $_model.RemoveTenantUsersResponse({}));
+  }
+
+  /**
+   * Removes users from a specified MaxCompute tenant in batches by account ID.
+   * 
+   * @param request - RemoveTenantUsersRequest
+   * @returns RemoveTenantUsersResponse
+   */
+  async removeTenantUsers(request: $_model.RemoveTenantUsersRequest): Promise<$_model.RemoveTenantUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeTenantUsersWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
    * 
    * @param request - RespondAgentActionRequest
@@ -6073,6 +12522,46 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.retryMmsTaskWithOptions(sourceId, taskId, request, headers, runtime);
+  }
+
+  /**
+   * Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
+   * 
+   * @param request - SetTableStorageTierRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetTableStorageTierResponse
+   */
+  async setTableStorageTierWithOptions(projectName: string, request: $_model.SetTableStorageTierRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SetTableStorageTierResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.toArray(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetTableStorageTier",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/tables/storageTier`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetTableStorageTierResponse>(await this.callApi(params, req, runtime), new $_model.SetTableStorageTierResponse({}));
+  }
+
+  /**
+   * Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
+   * 
+   * @param request - SetTableStorageTierRequest
+   * @returns SetTableStorageTierResponse
+   */
+  async setTableStorageTier(projectName: string, request: $_model.SetTableStorageTierRequest): Promise<$_model.SetTableStorageTierResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.setTableStorageTierWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -6609,6 +13098,108 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+   * 
+   * @param request - SwitchCrossRegionReplicationRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SwitchCrossRegionReplicationResponse
+   */
+  async switchCrossRegionReplicationWithOptions(projectName: string, request: $_model.SwitchCrossRegionReplicationRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SwitchCrossRegionReplicationResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SwitchCrossRegionReplication",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications/${$dara.URL.percentEncode(projectName)}/switch`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SwitchCrossRegionReplicationResponse>(await this.callApi(params, req, runtime), new $_model.SwitchCrossRegionReplicationResponse({}));
+  }
+
+  /**
+   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+   * 
+   * @param request - SwitchCrossRegionReplicationRequest
+   * @returns SwitchCrossRegionReplicationResponse
+   */
+  async switchCrossRegionReplication(projectName: string, request: $_model.SwitchCrossRegionReplicationRequest): Promise<$_model.SwitchCrossRegionReplicationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.switchCrossRegionReplicationWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Attaches tags to multiple MaxCompute resources in a specified region. The request includes the resource type, a list of resource IDs, and tag key-value pairs.
+   * 
+   * @param request - TagResourcesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TagResourcesResponse
+   */
+  async tagResourcesWithOptions(request: $_model.TagResourcesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TagResourcesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceId)) {
+      body["ResourceId"] = request.resourceId;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      body["ResourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.tag)) {
+      body["Tag"] = request.tag;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TagResources",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/tags`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TagResourcesResponse>(await this.callApi(params, req, runtime), new $_model.TagResourcesResponse({}));
+  }
+
+  /**
+   * Attaches tags to multiple MaxCompute resources in a specified region. The request includes the resource type, a list of resource IDs, and tag key-value pairs.
+   * 
+   * @param request - TagResourcesRequest
+   * @returns TagResourcesResponse
+   */
+  async tagResources(request: $_model.TagResourcesRequest): Promise<$_model.TagResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.tagResourcesWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Triggers a scheduled data migration task immediately.
    * 
    * @remarks
@@ -6657,6 +13248,187 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.triggerMmsTimerWithOptions(sourceId, timerId, request, headers, runtime);
+  }
+
+  /**
+   * Removes tags from MaxCompute resources of a specified type in a specified region. You can specify tag keys or request to remove all tags from the resources.
+   * 
+   * @param tmpReq - UntagResourcesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UntagResourcesResponse
+   */
+  async untagResourcesWithOptions(tmpReq: $_model.UntagResourcesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UntagResourcesResponse> {
+    tmpReq.validate();
+    let request = new $_model.UntagResourcesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.resourceId)) {
+      request.resourceIdShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.resourceId, "ResourceId", "simple");
+    }
+
+    if (!$dara.isNull(tmpReq.tagKey)) {
+      request.tagKeyShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.tagKey, "TagKey", "simple");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.all)) {
+      query["All"] = request.all;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceIdShrink)) {
+      query["ResourceId"] = request.resourceIdShrink;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["ResourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.tagKeyShrink)) {
+      query["TagKey"] = request.tagKeyShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UntagResources",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/tags`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UntagResourcesResponse>(await this.callApi(params, req, runtime), new $_model.UntagResourcesResponse({}));
+  }
+
+  /**
+   * Removes tags from MaxCompute resources of a specified type in a specified region. You can specify tag keys or request to remove all tags from the resources.
+   * 
+   * @param request - UntagResourcesRequest
+   * @returns UntagResourcesResponse
+   */
+  async untagResources(request: $_model.UntagResourcesRequest): Promise<$_model.UntagResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.untagResourcesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Configures the automatic materialized view switch for a specified project and updates the storage quota. You can call ListAutoMvProjects to query the configuration results.
+   * 
+   * @param request - UpdateAutoMvProjectRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAutoMvProjectResponse
+   */
+  async updateAutoMvProjectWithOptions(project: string, request: $_model.UpdateAutoMvProjectRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAutoMvProjectResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.enable)) {
+      query["enable"] = request.enable;
+    }
+
+    if (!$dara.isNull(request.storageSize)) {
+      query["storageSize"] = request.storageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAutoMvProject",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v2/projects/${$dara.URL.percentEncode(project)}/autoMv/properties`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAutoMvProjectResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAutoMvProjectResponse({}));
+  }
+
+  /**
+   * Configures the automatic materialized view switch for a specified project and updates the storage quota. You can call ListAutoMvProjects to query the configuration results.
+   * 
+   * @param request - UpdateAutoMvProjectRequest
+   * @returns UpdateAutoMvProjectResponse
+   */
+  async updateAutoMvProject(project: string, request: $_model.UpdateAutoMvProjectRequest): Promise<$_model.UpdateAutoMvProjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAutoMvProjectWithOptions(project, request, headers, runtime);
+  }
+
+  /**
+   * Updates the scheduling configuration of a sub-quota under a pay-as-you-go compute quota, including job priority and the maximum number of compute units (CUs) per job.
+   * 
+   * @param request - UpdateComputePayAsYouGoQuotaRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateComputePayAsYouGoQuotaResponse
+   */
+  async updateComputePayAsYouGoQuotaWithOptions(nickname: string, request: $_model.UpdateComputePayAsYouGoQuotaRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateComputePayAsYouGoQuotaResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.enablePriority)) {
+      body["enablePriority"] = request.enablePriority;
+    }
+
+    if (!$dara.isNull(request.forceReservedMin)) {
+      body["forceReservedMin"] = request.forceReservedMin;
+    }
+
+    if (!$dara.isNull(request.nickname)) {
+      body["nickname"] = request.nickname;
+    }
+
+    if (!$dara.isNull(request.schedulerType)) {
+      body["schedulerType"] = request.schedulerType;
+    }
+
+    if (!$dara.isNull(request.singleJobCULimit)) {
+      body["singleJobCULimit"] = request.singleJobCULimit;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateComputePayAsYouGoQuota",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotas/PayAsYouGo/${$dara.URL.percentEncode(nickname)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateComputePayAsYouGoQuotaResponse>(await this.callApi(params, req, runtime), new $_model.UpdateComputePayAsYouGoQuotaResponse({}));
+  }
+
+  /**
+   * Updates the scheduling configuration of a sub-quota under a pay-as-you-go compute quota, including job priority and the maximum number of compute units (CUs) per job.
+   * 
+   * @param request - UpdateComputePayAsYouGoQuotaRequest
+   * @returns UpdateComputePayAsYouGoQuotaResponse
+   */
+  async updateComputePayAsYouGoQuota(nickname: string, request: $_model.UpdateComputePayAsYouGoQuotaRequest): Promise<$_model.UpdateComputePayAsYouGoQuotaResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateComputePayAsYouGoQuotaWithOptions(nickname, request, headers, runtime);
   }
 
   /**
@@ -6815,6 +13587,67 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateComputeSubQuotaWithOptions(nickname, request, headers, runtime);
+  }
+
+  /**
+   * Stops or restarts a specified Livy server, or marks the server as failed. Call GetLivyServer to query the status after the operation.
+   * 
+   * @remarks
+   * *Before calling this operation, make sure that you fully understand the <props="china">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/billing-1)
+   * <props="intl">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/computing-pricing-pay-as-you-go) for Spark jobs.**
+   * If you set status to Terminated, this operation stops the Livy server. If you call this operation when the Livy server is in the Running state, the state is updated to Terminating and the system attempts to stop the Livy server asynchronously. If the Livy server is in the Failed, Terminating, or Terminated state, the stop request is ignored. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+   * If you set status to Restarting, this operation restarts the Livy server. If you call this operation when the Livy server is in the Failed or Terminated state, the Livy server is restarted. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+   * 
+   * @param request - UpdateLivyServerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateLivyServerResponse
+   */
+  async updateLivyServerWithOptions(livyServerName: string, request: $_model.UpdateLivyServerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateLivyServerResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.errMsg)) {
+      body["errMsg"] = request.errMsg;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      body["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateLivyServer",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/livyserver/${$dara.URL.percentEncode(livyServerName)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateLivyServerResponse>(await this.callApi(params, req, runtime), new $_model.UpdateLivyServerResponse({}));
+  }
+
+  /**
+   * Stops or restarts a specified Livy server, or marks the server as failed. Call GetLivyServer to query the status after the operation.
+   * 
+   * @remarks
+   * *Before calling this operation, make sure that you fully understand the <props="china">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/billing-1)
+   * <props="intl">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/computing-pricing-pay-as-you-go) for Spark jobs.**
+   * If you set status to Terminated, this operation stops the Livy server. If you call this operation when the Livy server is in the Running state, the state is updated to Terminating and the system attempts to stop the Livy server asynchronously. If the Livy server is in the Failed, Terminating, or Terminated state, the stop request is ignored. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+   * If you set status to Restarting, this operation restarts the Livy server. If you call this operation when the Livy server is in the Failed or Terminated state, the Livy server is restarted. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+   * 
+   * @param request - UpdateLivyServerRequest
+   * @returns UpdateLivyServerResponse
+   */
+  async updateLivyServer(livyServerName: string, request: $_model.UpdateLivyServerRequest): Promise<$_model.UpdateLivyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateLivyServerWithOptions(livyServerName, request, headers, runtime);
   }
 
   /**
@@ -7175,6 +14008,46 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the outbound internet addresses configured for a specified MaxCompute project. New entries must comply with the outbound internet access rules of the project.
+   * 
+   * @param request - UpdateOutboundInternetAddressRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateOutboundInternetAddressResponse
+   */
+  async updateOutboundInternetAddressWithOptions(projectName: string, request: $_model.UpdateOutboundInternetAddressRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateOutboundInternetAddressResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateOutboundInternetAddress",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/outboundInternetAddress`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateOutboundInternetAddressResponse>(await this.callApi(params, req, runtime), new $_model.UpdateOutboundInternetAddressResponse({}));
+  }
+
+  /**
+   * Updates the outbound internet addresses configured for a specified MaxCompute project. New entries must comply with the outbound internet access rules of the project.
+   * 
+   * @param request - UpdateOutboundInternetAddressRequest
+   * @returns UpdateOutboundInternetAddressResponse
+   */
+  async updateOutboundInternetAddress(projectName: string, request: $_model.UpdateOutboundInternetAddressRequest): Promise<$_model.UpdateOutboundInternetAddressResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateOutboundInternetAddressWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
    * Updates the objects in a package and projects in which the package can be installed.
    * 
    * @param request - UpdatePackageRequest
@@ -7384,6 +14257,131 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the permission properties of MaxCompute.
+   * 
+   * @param request - UpdateProjectSecurityRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateProjectSecurityResponse
+   */
+  async updateProjectSecurityWithOptions(projectName: string, request: $_model.UpdateProjectSecurityRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateProjectSecurityResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateProjectSecurity",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/security`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateProjectSecurityResponse>(await this.callApi(params, req, runtime), new $_model.UpdateProjectSecurityResponse({}));
+  }
+
+  /**
+   * Updates the permission properties of MaxCompute.
+   * 
+   * @param request - UpdateProjectSecurityRequest
+   * @returns UpdateProjectSecurityResponse
+   */
+  async updateProjectSecurity(projectName: string, request: $_model.UpdateProjectSecurityRequest): Promise<$_model.UpdateProjectSecurityResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateProjectSecurityWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Updates the status of a MaxCompute project.
+   * 
+   * @param request - UpdateProjectStatusRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateProjectStatusResponse
+   */
+  async updateProjectStatusWithOptions(projectName: string, request: $_model.UpdateProjectStatusRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateProjectStatusResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.status)) {
+      body["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateProjectStatus",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/status`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateProjectStatusResponse>(await this.callApi(params, req, runtime), new $_model.UpdateProjectStatusResponse({}));
+  }
+
+  /**
+   * Updates the status of a MaxCompute project.
+   * 
+   * @param request - UpdateProjectStatusRequest
+   * @returns UpdateProjectStatusResponse
+   */
+  async updateProjectStatus(projectName: string, request: $_model.UpdateProjectStatusRequest): Promise<$_model.UpdateProjectStatusResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateProjectStatusWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Updates the trust settings of a project, specifically the list of trusted projects for a specified project.
+   * 
+   * @param request - UpdateProjectTrustedProjectsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateProjectTrustedProjectsResponse
+   */
+  async updateProjectTrustedProjectsWithOptions(projectName: string, request: $_model.UpdateProjectTrustedProjectsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateProjectTrustedProjectsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateProjectTrustedProjects",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/projects/${$dara.URL.percentEncode(projectName)}/trustedProjects`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateProjectTrustedProjectsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateProjectTrustedProjectsResponse({}));
+  }
+
+  /**
+   * Updates the trust settings of a project, specifically the list of trusted projects for a specified project.
+   * 
+   * @param request - UpdateProjectTrustedProjectsRequest
+   * @returns UpdateProjectTrustedProjectsResponse
+   */
+  async updateProjectTrustedProjects(projectName: string, request: $_model.UpdateProjectTrustedProjectsRequest): Promise<$_model.UpdateProjectTrustedProjectsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateProjectTrustedProjectsWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
    * Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
    * 
    * @param request - UpdateQuotaPlanRequest
@@ -7434,6 +14432,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the configuration of a routing rule based on the sub-quota path and the existing rule name. If a different rule name is specified in the request body, the rule is renamed.
+   * 
+   * @param request - UpdateQuotaRoutingRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateQuotaRoutingRuleResponse
+   */
+  async updateQuotaRoutingRuleWithOptions(ruleName: string, request: $_model.UpdateQuotaRoutingRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateQuotaRoutingRuleResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pathType)) {
+      query["pathType"] = request.pathType;
+    }
+
+    if (!$dara.isNull(request.quotaPath)) {
+      query["quotaPath"] = request.quotaPath;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateQuotaRoutingRule",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/quotaRoutingRules/${$dara.URL.percentEncode(ruleName)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateQuotaRoutingRuleResponse>(await this.callApi(params, req, runtime), new $_model.UpdateQuotaRoutingRuleResponse({}));
+  }
+
+  /**
+   * Updates the configuration of a routing rule based on the sub-quota path and the existing rule name. If a different rule name is specified in the request body, the rule is renamed.
+   * 
+   * @param request - UpdateQuotaRoutingRuleRequest
+   * @returns UpdateQuotaRoutingRuleResponse
+   */
+  async updateQuotaRoutingRule(ruleName: string, request: $_model.UpdateQuotaRoutingRuleRequest): Promise<$_model.UpdateQuotaRoutingRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime);
+  }
+
+  /**
    * Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
    * 
    * @param request - UpdateQuotaScheduleRequest
@@ -7481,6 +14529,212 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateQuotaScheduleWithOptions(nickname, request, headers, runtime);
+  }
+
+  /**
+   * Replaces the policy of a specified tenant role. Set the policy to an empty string or the string {} to clear the policy.
+   * 
+   * @param request - UpdateTenantRolePolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTenantRolePolicyResponse
+   */
+  async updateTenantRolePolicyWithOptions(roleName: string, request: $_model.UpdateTenantRolePolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTenantRolePolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTenantRolePolicy",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/roles/${$dara.URL.percentEncode(roleName)}/policy`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTenantRolePolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTenantRolePolicyResponse({}));
+  }
+
+  /**
+   * Replaces the policy of a specified tenant role. Set the policy to an empty string or the string {} to clear the policy.
+   * 
+   * @param request - UpdateTenantRolePolicyRequest
+   * @returns UpdateTenantRolePolicyResponse
+   */
+  async updateTenantRolePolicy(roleName: string, request: $_model.UpdateTenantRolePolicyRequest): Promise<$_model.UpdateTenantRolePolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTenantRolePolicyWithOptions(roleName, request, headers, runtime);
+  }
+
+  /**
+   * Grants or revokes tenant roles for a specified tenant user. You can specify the roles to grant and revoke in a single call.
+   * 
+   * @param request - UpdateTenantRolesToUserRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTenantRolesToUserResponse
+   */
+  async updateTenantRolesToUserWithOptions(request: $_model.UpdateTenantRolesToUserRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTenantRolesToUserResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: request.body,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTenantRolesToUser",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/user/roles`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTenantRolesToUserResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTenantRolesToUserResponse({}));
+  }
+
+  /**
+   * Grants or revokes tenant roles for a specified tenant user. You can specify the roles to grant and revoke in a single call.
+   * 
+   * @param request - UpdateTenantRolesToUserRequest
+   * @returns UpdateTenantRolesToUserResponse
+   */
+  async updateTenantRolesToUser(request: $_model.UpdateTenantRolesToUserRequest): Promise<$_model.UpdateTenantRolesToUserResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTenantRolesToUserWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Enables or disables a setting for a specified tenant and region. You can call GetTenantSetting to query the result.
+   * 
+   * @param request - UpdateTenantSettingRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTenantSettingResponse
+   */
+  async updateTenantSettingWithOptions(key: string, request: $_model.UpdateTenantSettingRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTenantSettingResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.isOpen)) {
+      query["isOpen"] = request.isOpen;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTenantSetting",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/settings/${$dara.URL.percentEncode(key)}`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTenantSettingResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTenantSettingResponse({}));
+  }
+
+  /**
+   * Enables or disables a setting for a specified tenant and region. You can call GetTenantSetting to query the result.
+   * 
+   * @param request - UpdateTenantSettingRequest
+   * @returns UpdateTenantSettingResponse
+   */
+  async updateTenantSetting(key: string, request: $_model.UpdateTenantSettingRequest): Promise<$_model.UpdateTenantSettingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTenantSettingWithOptions(key, request, headers, runtime);
+  }
+
+  /**
+   * Grants or revokes specified tenant roles for a user in the current tenant by account ID. The request parameters list the roles to be granted and revoked separately. If an eligible account has not joined the tenant, the API adds the user first.
+   * 
+   * @param request - UpdateTenantUserRolesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTenantUserRolesResponse
+   */
+  async updateTenantUserRolesWithOptions(request: $_model.UpdateTenantUserRolesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTenantUserRolesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accountId)) {
+      body["accountId"] = request.accountId;
+    }
+
+    if (!$dara.isNull(request.grant)) {
+      body["grant"] = request.grant;
+    }
+
+    if (!$dara.isNull(request.revoke)) {
+      body["revoke"] = request.revoke;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTenantUserRoles",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/tenants/user/roles/new`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTenantUserRolesResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTenantUserRolesResponse({}));
+  }
+
+  /**
+   * Grants or revokes specified tenant roles for a user in the current tenant by account ID. The request parameters list the roles to be granted and revoked separately. If an eligible account has not joined the tenant, the API adds the user first.
+   * 
+   * @param request - UpdateTenantUserRolesRequest
+   * @returns UpdateTenantUserRolesResponse
+   */
+  async updateTenantUserRoles(request: $_model.UpdateTenantUserRolesRequest): Promise<$_model.UpdateTenantUserRolesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTenantUserRolesWithOptions(request, headers, runtime);
   }
 
   /**

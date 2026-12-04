@@ -106,6 +106,14 @@ export class ChatSseRequest extends $dara.Model {
    * openapi
    */
   source?: string;
+  /**
+   * @remarks
+   * The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.
+   * 
+   * @example
+   * {"action":"sample","confirmation":{"id":"550e8400-e29b-41d4-a716-446655440000","planVersion":"<saved plan version>"}}
+   */
+  workflowRequest?: string;
   static names(): { [key: string]: string } {
     return {
       agentType: 'agentType',
@@ -121,6 +129,7 @@ export class ChatSseRequest extends $dara.Model {
       schemaName: 'schemaName',
       semanticPackId: 'semanticPackId',
       source: 'source',
+      workflowRequest: 'workflowRequest',
     };
   }
 
@@ -139,6 +148,7 @@ export class ChatSseRequest extends $dara.Model {
       schemaName: 'string',
       semanticPackId: 'string',
       source: 'string',
+      workflowRequest: 'string',
     };
   }
 

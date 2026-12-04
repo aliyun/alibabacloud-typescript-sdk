@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Model {
   /**
    * @remarks
-   * The compute unit (CU) snapshot proportion of the job.
+   * The CU snapshot ratio of the job.
    * 
    * @example
    * 0.45
@@ -21,7 +21,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * The account that submits the job.
+   * The account that submitted the job.
    * 
    * @example
    * ALIYUN$xxx@test.aliyunid.com
@@ -29,7 +29,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   jobOwner?: string;
   /**
    * @remarks
-   * The memory snapshot proportion of the job.
+   * The memory snapshot ratio of the job.
    * 
    * @example
    * 0.45
@@ -37,7 +37,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   memorySnapshot?: number;
   /**
    * @remarks
-   * The progress of the job.
+   * The job progress.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   progress?: number;
   /**
    * @remarks
-   * The name of the MaxCompute project.
+   * The MaxCompute project name.
    * 
    * @example
    * project_20221021123044_981b
@@ -53,7 +53,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   project?: string;
   /**
    * @remarks
-   * The nickname of the quota that is used by the job.
+   * The quota nickname used by the job.
    * 
    * @example
    * my_quota
@@ -61,7 +61,8 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   quotaNickname?: string;
   /**
    * @remarks
-   * The time when the job starts to run.
+   * The start time of the job.
+   * The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1689746864
@@ -69,7 +70,8 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
   runningAtTime?: number;
   /**
    * @remarks
-   * The time when the job is submitted.
+   * The submission time of the job.
+   * The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1689746864
@@ -115,7 +117,7 @@ export class GetRunningJobsResponseBodyDataRunningJobInfoList extends $dara.Mode
 export class GetRunningJobsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The current page number.
    * 
    * @example
    * 2
@@ -131,7 +133,7 @@ export class GetRunningJobsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of jobs in the running state.
+   * The list of running jobs.
    */
   runningJobInfoList?: GetRunningJobsResponseBodyDataRunningJobInfoList[];
   /**
@@ -180,9 +182,10 @@ export class GetRunningJobsResponseBody extends $dara.Model {
   data?: GetRunningJobsResponseBodyData;
   /**
    * @remarks
-   * - If the value of success was false, an error code was returned.
-   * 
-   * - If the value of success was true, a null value was returned.
+   * The business error code or a null value.
+   * - If success is false, a business error code is returned.
+   *  
+   * - If success is true, a null value is returned.
    * 
    * @example
    * success
@@ -198,7 +201,7 @@ export class GetRunningJobsResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+   * The HTTP status code. If the value is not empty and is not 200, the request failed.
    * 
    * @example
    * 200
@@ -206,7 +209,7 @@ export class GetRunningJobsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0bc3b4ab16684833172127321e2c25

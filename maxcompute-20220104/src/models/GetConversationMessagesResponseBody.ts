@@ -187,6 +187,22 @@ export class GetConversationMessagesResponseBodyDataMessagesCommandSelection ext
   turnId?: string;
   /**
    * @remarks
+   * The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+   * 
+   * @example
+   * {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"],"planVersion":"pv-example"}
+   */
+  workflowDraft?: { [key: string]: any };
+  /**
+   * @remarks
+   * The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+   * 
+   * @example
+   * {"executionId":"run-0123456789abcdef0123456789abcdef","planVersion":"pv-example","action":"sample","status":"started"}
+   */
+  workflowExecution?: { [key: string]: any };
+  /**
+   * @remarks
    * The ID of the Solutions workflow associated with the command.
    * 
    * @example
@@ -201,6 +217,8 @@ export class GetConversationMessagesResponseBodyDataMessagesCommandSelection ext
       skillName: 'skillName',
       status: 'status',
       turnId: 'turnId',
+      workflowDraft: 'workflowDraft',
+      workflowExecution: 'workflowExecution',
       workflowId: 'workflowId',
     };
   }
@@ -213,11 +231,19 @@ export class GetConversationMessagesResponseBodyDataMessagesCommandSelection ext
       skillName: 'string',
       status: 'string',
       turnId: 'string',
+      workflowDraft: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      workflowExecution: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       workflowId: 'string',
     };
   }
 
   validate() {
+    if(this.workflowDraft) {
+      $dara.Model.validateMap(this.workflowDraft);
+    }
+    if(this.workflowExecution) {
+      $dara.Model.validateMap(this.workflowExecution);
+    }
     super.validate();
   }
 
@@ -313,6 +339,22 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
    * 9f8e7d6c5b4a39281706f5e4d3c2b1a0
    */
   turnId?: string;
+  /**
+   * @remarks
+   * The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+   * 
+   * @example
+   * {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"]}
+   */
+  workflowResult?: { [key: string]: any };
+  /**
+   * @remarks
+   * The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+   * 
+   * @example
+   * 1
+   */
+  workflowResultVersion?: number;
   static names(): { [key: string]: string } {
     return {
       answerPresentation: 'answerPresentation',
@@ -326,6 +368,8 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
       status: 'status',
       timeline: 'timeline',
       turnId: 'turnId',
+      workflowResult: 'workflowResult',
+      workflowResultVersion: 'workflowResultVersion',
     };
   }
 
@@ -342,6 +386,8 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
       status: 'string',
       timeline: { 'type': 'array', 'itemType': { 'type': 'map', 'keyType': 'string', 'valueType': 'any' } },
       turnId: 'string',
+      workflowResult: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      workflowResultVersion: 'number',
     };
   }
 
@@ -357,6 +403,9 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
     }
     if(Array.isArray(this.timeline)) {
       $dara.Model.validateArray(this.timeline);
+    }
+    if(this.workflowResult) {
+      $dara.Model.validateMap(this.workflowResult);
     }
     super.validate();
   }

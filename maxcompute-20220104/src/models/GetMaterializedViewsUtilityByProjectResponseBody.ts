@@ -1,0 +1,214 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The date for benefit statistics, in the yyyyMMdd format.
+   * 
+   * @example
+   * 20261120
+   */
+  ds?: string;
+  /**
+   * @remarks
+   * The name of the MaxCompute project.
+   * 
+   * @example
+   * example_project
+   */
+  projectName?: string;
+  /**
+   * @remarks
+   * The saved computing amount. For the unit, see savedCalculationUnit.
+   * 
+   * @example
+   * 5
+   */
+  savedCalculation?: number;
+  /**
+   * @remarks
+   * The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.
+   * 
+   * @example
+   * 1.5
+   */
+  savedCalculationPrice?: number;
+  /**
+   * @remarks
+   * The currency of the saved computing cost. The server returns RMB or DOLLAR.
+   * 
+   * @example
+   * RMB
+   */
+  savedCalculationPriceUnit?: string;
+  /**
+   * @remarks
+   * The unit of the saved computing amount.
+   * 
+   * @example
+   * GB
+   */
+  savedCalculationUnit?: string;
+  /**
+   * @remarks
+   * The saved compute resource usage, in CU hours.
+   * 
+   * @example
+   * 14.5
+   */
+  savedCu?: number;
+  /**
+   * @remarks
+   * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @example
+   * 0
+   */
+  savedPrice?: number;
+  /**
+   * @remarks
+   * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @example
+   * null
+   */
+  savedPriceUnit?: string;
+  /**
+   * @remarks
+   * The saved computing duration of jobs. For the unit, see savedTimeUnit.
+   * 
+   * @example
+   * 80
+   */
+  savedTime?: number;
+  /**
+   * @remarks
+   * The unit of the saved computing duration. Valid values: s (seconds), m (minutes), h (hours), and d (days).
+   * 
+   * @example
+   * m
+   */
+  savedTimeUnit?: string;
+  /**
+   * @remarks
+   * The number of times the materialized view is used by jobs.
+   * 
+   * @example
+   * 36
+   */
+  usageNum?: number;
+  static names(): { [key: string]: string } {
+    return {
+      ds: 'ds',
+      projectName: 'projectName',
+      savedCalculation: 'savedCalculation',
+      savedCalculationPrice: 'savedCalculationPrice',
+      savedCalculationPriceUnit: 'savedCalculationPriceUnit',
+      savedCalculationUnit: 'savedCalculationUnit',
+      savedCu: 'savedCu',
+      savedPrice: 'savedPrice',
+      savedPriceUnit: 'savedPriceUnit',
+      savedTime: 'savedTime',
+      savedTimeUnit: 'savedTimeUnit',
+      usageNum: 'usageNum',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      ds: 'string',
+      projectName: 'string',
+      savedCalculation: 'number',
+      savedCalculationPrice: 'number',
+      savedCalculationPriceUnit: 'string',
+      savedCalculationUnit: 'string',
+      savedCu: 'number',
+      savedPrice: 'number',
+      savedPriceUnit: 'string',
+      savedTime: 'number',
+      savedTimeUnit: 'string',
+      usageNum: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetMaterializedViewsUtilityByProjectResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The summary of actual usage benefits of materialized views.
+   */
+  data?: GetMaterializedViewsUtilityByProjectResponseBodyData;
+  /**
+   * @remarks
+   * The error code returned when the request fails.
+   * 
+   * @example
+   * InvalidArgument
+   */
+  errorCode?: string;
+  /**
+   * @remarks
+   * The error message returned when the request fails.
+   * 
+   * @example
+   * The specified parameter is invalid.
+   */
+  errorMsg?: string;
+  /**
+   * @remarks
+   * The HTTP status code of the request.
+   * 
+   * @example
+   * 200
+   */
+  httpCode?: number;
+  /**
+   * @remarks
+   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * 
+   * @example
+   * 0be3e0aa16667684362147582e038f
+   */
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      data: 'data',
+      errorCode: 'errorCode',
+      errorMsg: 'errorMsg',
+      httpCode: 'httpCode',
+      requestId: 'requestId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      data: GetMaterializedViewsUtilityByProjectResponseBodyData,
+      errorCode: 'string',
+      errorMsg: 'string',
+      httpCode: 'number',
+      requestId: 'string',
+    };
+  }
+
+  validate() {
+    if(this.data && typeof (this.data as any).validate === 'function') {
+      (this.data as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

@@ -5,8 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetProjectResponseBodyDataIpWhiteList extends $dara.Model {
   /**
    * @remarks
-   * The IP address whitelist for the Internet and cloud service interconnection network.
-   * > If you configure only the IP address whitelist for the Internet and cloud service interconnection network, access from the Internet and cloud service interconnection network is restricted by the configuration, and all access from VPCs is prohibited.
+   * The IP address whitelist for the Internet and Alibaba Cloud service interconnection network.
+   * 
+   * > If you configure only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network, access from the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access from VPCs is denied.
    * 
    * @example
    * 10.88.111.3
@@ -15,7 +16,7 @@ export class GetProjectResponseBodyDataIpWhiteList extends $dara.Model {
   /**
    * @remarks
    * The IP address whitelist for VPCs.
-   * > If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and cloud service interconnection network is prohibited.
+   * > If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and Alibaba Cloud service interconnection network is denied.
    * 
    * @example
    * 10.88.111.3
@@ -47,7 +48,7 @@ export class GetProjectResponseBodyDataIpWhiteList extends $dara.Model {
 export class GetProjectResponseBodyDataPropertiesEncryption extends $dara.Model {
   /**
    * @remarks
-   * The data encryption algorithm supported by the key. Valid values: AES256, AESCTR, and RC4.
+   * The data encryption algorithm. Valid algorithms supported by the key include AES256, AESCTR, and RC4.
    * 
    * @example
    * AES256
@@ -55,7 +56,9 @@ export class GetProjectResponseBodyDataPropertiesEncryption extends $dara.Model 
   algorithm?: string;
   /**
    * @remarks
-   * Specifies whether to enable data encryption for the project. For more information about data encryption, see <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)<props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
+   * Specifies whether to enable data encryption for the project. For more information about data encryption, see 
+   * <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
+   * <props="intl">[Storage encryption](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption).
    * 
    * @example
    * true
@@ -63,7 +66,7 @@ export class GetProjectResponseBodyDataPropertiesEncryption extends $dara.Model 
   enable?: boolean;
   /**
    * @remarks
-   * The type of key used for data encryption. Valid values: MaxCompute Default Key and BYOK. The MaxCompute Default Key is a default key created internally by MaxCompute. BYOK stands for Bring Your Own Key.
+   * The type of key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a built-in key created within MaxCompute.
    * 
    * @example
    * dafault
@@ -121,7 +124,8 @@ export class GetProjectResponseBodyDataPropertiesExternalProjectProperties exten
   foreignServerType?: string;
   /**
    * @remarks
-   * Specifies whether the project is a <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)<props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide) external project.
+   * Specifies whether the project is an external project of <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
+   * <props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide).
    * 
    * @example
    * true
@@ -135,6 +139,13 @@ export class GetProjectResponseBodyDataPropertiesExternalProjectProperties exten
    * paimon
    */
   tableFormat?: string;
+  /**
+   * @remarks
+   * The data folder mapped to the external project. The folder format depends on the external server type.
+   * 
+   * @example
+   * oss://example-bucket/iceberg/warehouse/
+   */
   warehouse?: string;
   static names(): { [key: string]: string } {
     return {
@@ -220,7 +231,7 @@ export class GetProjectResponseBodyDataPropertiesStorageTierInfoStorageTierSize 
 export class GetProjectResponseBodyDataPropertiesStorageTierInfo extends $dara.Model {
   /**
    * @remarks
-   * The backup storage size.
+   * The size of backup storage.
    * 
    * @example
    * 86672917
@@ -236,7 +247,8 @@ export class GetProjectResponseBodyDataPropertiesStorageTierInfo extends $dara.M
   projectTotalSize?: number;
   /**
    * @remarks
-   * The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+   * The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+   * <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
    */
   storageTierSize?: GetProjectResponseBodyDataPropertiesStorageTierInfoStorageTierSize;
   static names(): { [key: string]: string } {
@@ -273,7 +285,7 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycle extends $dara.Mo
    * The lifecycle type. Valid values:
    * - **mandatory**: The LIFECYCLE clause is required. You must specify a lifecycle for the table.
    * - **optional**: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.
-   * - **inherit**: If you do not specify a lifecycle when you create a table, the lifecycle of the table is set to the value of odps.table.lifecycle.value.
+   * - **inherit**: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of odps.table.lifecycle.value.
    * 
    * @example
    * optional
@@ -313,10 +325,11 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycle extends $dara.Mo
 export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm extends $dara.Model {
   /**
    * @remarks
-   * The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.
+   * The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+   * 
    * > If the LastAccessTime of the table or partition is empty:
-   * > - For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.
-   * > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
+   * > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
+   * > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
    * 
    * @example
    * 180
@@ -324,7 +337,7 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongt
   daysAfterLastAccessGreaterThan?: number;
   /**
    * @remarks
-   * The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.
+   * The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
    * 
    * @example
    * 180
@@ -332,7 +345,7 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongt
   daysAfterLastModificationGreaterThan?: number;
   /**
    * @remarks
-   * The number of days since the last storage tier conversion.
+   * The number of days since the last storage type conversion.
    * 
    * @example
    * 1
@@ -366,10 +379,11 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongt
 export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency extends $dara.Model {
   /**
    * @remarks
-   * The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.
+   * The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+   * 
    * > If the LastAccessTime of the table or partition is empty:
-   * > - For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.
-   * > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
+   * > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
+   * > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
    * 
    * @example
    * 30
@@ -377,7 +391,7 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFr
   daysAfterLastAccessGreaterThan?: number;
   /**
    * @remarks
-   * The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.
+   * The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
    * 
    * @example
    * 30
@@ -385,7 +399,7 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFr
   daysAfterLastModificationGreaterThan?: number;
   /**
    * @remarks
-   * The number of days since the last storage tier conversion.
+   * The number of days since the last storage type conversion.
    * 
    * @example
    * 1
@@ -419,12 +433,12 @@ export class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFr
 export class GetProjectResponseBodyDataPropertiesTableLifecycleConfig extends $dara.Model {
   /**
    * @remarks
-   * The long-term storage identifier.
+   * The identifier for long-term storage.
    */
   tierToLongterm?: GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm;
   /**
    * @remarks
-   * The low-frequency storage identifier.
+   * The identifier for low-frequency storage.
    */
   tierToLowFrequency?: GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency;
   static names(): { [key: string]: string } {
@@ -475,7 +489,7 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   autoMvQuotaGb?: number;
   /**
    * @remarks
-   * The parent group of the data transfer service resource group bound to the project. You can ignore this field.
+   * The parent resource group of the data transfer service EPS resource attached to the project. You can ignore this parameter.
    * 
    * @example
    * Default_p
@@ -515,7 +529,7 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   enableDr?: boolean;
   /**
    * @remarks
-   * Specifies whether to forcibly enable the external table cache.
+   * Specifies whether to force-enable the cache for external tables.
    * 
    * @example
    * true
@@ -523,7 +537,8 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   enableFdcCacheForce?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage).
+   * Specifies whether to enable <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+   * <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage).
    * 
    * @example
    * true
@@ -531,9 +546,9 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   enableTieredStorage?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable routing for the data transfer EPS resource group. Valid values:
+   * Specifies whether to enable routing for the data transfer EPS resource group.
    * - true: Data transfer tasks submitted by default in this project use the bound data transfer EPS resource group.
-   * - false: Data transfer tasks submitted by default in this project use the shared data transfer EPS resource group.
+   * - false: Data transfer tasks submitted by default in this project use the shared resource group of the data transfer service.
    * 
    * @example
    * true
@@ -551,7 +566,7 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   externalProjectProperties?: GetProjectResponseBodyDataPropertiesExternalProjectProperties;
   /**
    * @remarks
-   * The external table cache quota.
+   * The cache quota for external tables.
    * 
    * @example
    * fdc_quota
@@ -559,7 +574,8 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   fdcQuota?: string;
   /**
    * @remarks
-   * The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version. Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
+   * The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version.
+   * Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
    * 
    * @example
    * 1
@@ -567,7 +583,8 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   retentionDays?: number;
   /**
    * @remarks
-   * The maximum consumption threshold for a single SQL statement. Unit: scanned data volume (GB) × complexity.
+   * The maximum consumption threshold for a single SQL statement.
+   * Unit: Scanned data volume (GB) × Complexity.
    * 
    * @example
    * 1500
@@ -575,7 +592,8 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   sqlMeteringMax?: string;
   /**
    * @remarks
-   * The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)<props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+   * The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+   * <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
    */
   storageTierInfo?: GetProjectResponseBodyDataPropertiesStorageTierInfo;
   /**
@@ -585,12 +603,13 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   tableLifecycle?: GetProjectResponseBodyDataPropertiesTableLifecycle;
   /**
    * @remarks
-   * The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)<props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna) properties. After configuration, the system automatically triggers the conversion of tiered storage types based on these rules.
+   * The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
+   * <props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna). After you configure this parameter, the system automatically converts the tiered storage type based on the rules.
    */
   tableLifecycleConfig?: GetProjectResponseBodyDataPropertiesTableLifecycleConfig;
   /**
    * @remarks
-   * The time zone of the project, which is the odps.sql.timezone property.
+   * The time zone of the project, which is the `odps.sql.timezone` property.
    * 
    * @example
    * Asia/Shanghai
@@ -598,9 +617,12 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   timezone?: string;
   /**
    * @remarks
-   * The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)<props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) resource group bound to the project. Valid values:
-   * - Default (shared data transfer EPS resource group): The project is not allowed to use subscription data transfer EPS resource groups. Regardless of the default data transfer EPS resource group configuration, data transfer tasks submitted by default in this project automatically use the Default resource group.
-   * - Subscription data transfer EPS resource group: The project is allowed to use subscription data transfer EPS resource groups.
+   * The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
+   * <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
+   * 
+   * - Default (shared EPS resource group of the data transfer service): The project is not allowed to use the subscription EPS resource group of the data transfer service. Regardless of the default data transfer service EPS resource group configured, data transfer tasks committed by default in this project automatically use the Default EPS resource group.
+   * 
+   * - Subscription EPS resource group of the data transfer service: The project is allowed to use the subscription EPS resource group of the data transfer service.
    * 
    * @example
    * Default
@@ -608,11 +630,13 @@ export class GetProjectResponseBodyDataProperties extends $dara.Model {
   tunnelQuota?: string;
   /**
    * @remarks
-   * The data type edition. Valid values:
-   * - **1**: MaxCompute V1.0 data type edition.
-   * - **2**: MaxCompute V2.0 data type edition.
-   * - **hive**: Hive-compatible data type edition.
-   * For more information about the differences among the three data type editions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)<props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
+   * The data type version. Valid values:
+   * - **1**: V1.0
+   * - **2**: V2.0
+   * - **hive**: Hive-compatible type
+   * 
+   * For more information about the differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
+   * <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
    * 
    * @example
    * 2.0
@@ -737,7 +761,7 @@ export class GetProjectResponseBodyDataSaleTag extends $dara.Model {
 export class GetProjectResponseBodyDataSecurityPropertiesProjectProtection extends $dara.Model {
   /**
    * @remarks
-   * If project data protection is enabled, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
+   * If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
    * 
    * @example
    * {
@@ -764,7 +788,8 @@ export class GetProjectResponseBodyDataSecurityPropertiesProjectProtection exten
   exceptionPolicy?: string;
   /**
    * @remarks
-   * The enabling status of the <props="china">[project data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)<props="intl">[project data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) mechanism for the project, which prohibits or allows the data stream to flow out of the project. By default, this mechanism is disabled.
+   * Specifies whether to enable the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+   * <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) for the project to prohibit or allow the data stream out of the project. The default enabling status is disabled.
    * 
    * @example
    * true
@@ -796,7 +821,8 @@ export class GetProjectResponseBodyDataSecurityPropertiesProjectProtection exten
 export class GetProjectResponseBodyDataSecurityProperties extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to use the <props="china">[download control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)<props="intl">[download control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+   * Specifies whether to use the <props="china">[Download permission control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
+   * <props="intl">[Download permission control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
    * 
    * @example
    * false
@@ -805,6 +831,7 @@ export class GetProjectResponseBodyDataSecurityProperties extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable IAM permissions. Valid values:
+   * 
    * - true: Enabled.
    * - false: Disabled.
    * 
@@ -814,7 +841,8 @@ export class GetProjectResponseBodyDataSecurityProperties extends $dara.Model {
   enableNamespacePrivilege?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the <props="china">[label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)<props="intl">[label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+   * Specifies whether to use the <props="china">[Label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
+   * <props="intl">[Label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
    * 
    * @example
    * false
@@ -838,12 +866,14 @@ export class GetProjectResponseBodyDataSecurityProperties extends $dara.Model {
   objectCreatorHasGrantPermission?: boolean;
   /**
    * @remarks
-   * The <props="china">[project data protection](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)<props="intl">[project data protection](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
+   * The <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+   * <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
    */
   projectProtection?: GetProjectResponseBodyDataSecurityPropertiesProjectProtection;
   /**
    * @remarks
-   * Specifies whether to use the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)<props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature. By default, this feature is enabled.
+   * Specifies whether to use the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
+   * <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature. By default, this feature is enabled.
    * 
    * @example
    * true
@@ -851,7 +881,8 @@ export class GetProjectResponseBodyDataSecurityProperties extends $dara.Model {
   usingAcl?: boolean;
   /**
    * @remarks
-   * Specifies whether to use the <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)<props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature. By default, this feature is enabled.
+   * Specifies whether to use the <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
+   * <props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature. By default, this feature is enabled.
    * 
    * @example
    * true
@@ -906,7 +937,7 @@ export class GetProjectResponseBodyData extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The total storage capacity. The current storage size of the project. This storage size is consistent with the billing metric, which represents the logical storage size after collection and compression at the project level.
+   * The total storage capacity. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size of the project after data compression.
    * 
    * @example
    * 16489027
@@ -922,7 +953,8 @@ export class GetProjectResponseBodyData extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated by this project consume the default quota resources. For more information about compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)<props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
+   * The default compute quota. This parameter is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume the default quota resources. For more information about compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
+   * <props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
    * 
    * @example
    * os_PayAsYouGoQuota
@@ -994,12 +1026,12 @@ export class GetProjectResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of members in the Super_Administrator role of the project.
+   * The list of members who are assigned the `Super_Administrator` role in the project.
    */
   superAdmins?: string[];
   /**
    * @remarks
-   * Indicates whether schema-based storage is supported. MaxCompute supports schemas, which reside under projects and categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+   * Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
    * <props="intl">[Schema operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
    * 
    * @example
@@ -1009,8 +1041,8 @@ export class GetProjectResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The project type. Valid values:
-   * - **managed**: Internal project.
-   * - **external**: External project.
+   * - **managed**: internal project
+   * - **external**: external project
    * 
    * @example
    * managed
@@ -1107,11 +1139,11 @@ export class GetProjectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * - 1xx: Informational response. The request was received and is being processed.
-   * - 2xx: Success. The request was successfully received, understood, and accepted by the server.
-   * - 3xx: Redirection. The request was redirected, and further action is required to complete it.
-   * - 4xx: Client error. The request contains invalid parameters or bad syntax, or cannot be fulfilled.
-   * - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+   * - 1xx: Informational response - the request was received and is being processed.
+   * - 2xx: Success - the request action was successfully received, understood, and accepted by the server.
+   * - 3xx: Redirection - the request was redirected, and further action is required to complete the request.
+   * - 4xx: Client error - the request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
+   * - 5xx: Server error - the server failed to fulfill the request due to other reasons.
    * 
    * @example
    * 200

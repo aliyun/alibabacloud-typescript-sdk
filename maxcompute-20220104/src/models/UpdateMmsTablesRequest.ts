@@ -43,6 +43,8 @@ export class UpdateMmsTablesRequest extends $dara.Model {
   /**
    * @remarks
    * Deprecated
+   * 
+   * @deprecated
    */
   tables?: number[];
   static names(): { [key: string]: string } {
