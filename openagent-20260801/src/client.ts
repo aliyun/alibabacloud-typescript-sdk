@@ -97,7 +97,7 @@ export default class Client extends OpenApi {
    * Creates a session.
    * 
    * @remarks
-   * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+   * Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
    * 
    * @param request - CreateSessionRequest
    * @param headers - CreateSessionHeaders
@@ -109,10 +109,6 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.title)) {
       body["title"] = request.title;
-    }
-
-    if (!$dara.isNull(request.uiEnabled)) {
-      body["uiEnabled"] = request.uiEnabled;
     }
 
     let realHeaders : {[key: string ]: string} = { };
@@ -146,7 +142,7 @@ export default class Client extends OpenApi {
    * Creates a session.
    * 
    * @remarks
-   * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+   * Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
    * 
    * @param request - CreateSessionRequest
    * @returns CreateSessionResponse
@@ -305,7 +301,7 @@ export default class Client extends OpenApi {
    * Queries a session.
    * 
    * @remarks
-   * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+   * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
    * 
    * @param request - GetSessionRequest
    * @param headers - map
@@ -335,7 +331,7 @@ export default class Client extends OpenApi {
    * Queries a session.
    * 
    * @remarks
-   * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+   * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
    * 
    * @param request - GetSessionRequest
    * @returns GetSessionResponse
@@ -350,7 +346,7 @@ export default class Client extends OpenApi {
    * Lists messages.
    * 
    * @remarks
-   * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+   * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
    * 
    * @param request - ListMessagesRequest
    * @param headers - map
@@ -394,7 +390,7 @@ export default class Client extends OpenApi {
    * Lists messages.
    * 
    * @remarks
-   * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+   * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
    * 
    * @param request - ListMessagesRequest
    * @returns ListMessagesResponse
@@ -406,10 +402,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists sessions.
+   * Lists the sessions.
    * 
    * @remarks
-   * Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+   * Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
    * 
    * @param request - ListSessionsRequest
    * @param headers - map
@@ -446,10 +442,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists sessions.
+   * Lists the sessions.
    * 
    * @remarks
-   * Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+   * Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
    * 
    * @param request - ListSessionsRequest
    * @returns ListSessionsResponse
@@ -464,7 +460,7 @@ export default class Client extends OpenApi {
    * Sends a message.
    * 
    * @remarks
-   * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+   * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
    * 
    * @param request - SendMessageRequest
    * @param headers - SendMessageHeaders
@@ -484,6 +480,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.content)) {
       body["content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      body["modelId"] = request.modelId;
     }
 
     if (!$dara.isNull(request.resume)) {
@@ -543,7 +543,7 @@ export default class Client extends OpenApi {
    * Sends a message.
    * 
    * @remarks
-   * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+   * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
    * 
    * @param request - SendMessageRequest
    * @param headers - SendMessageHeaders
@@ -563,6 +563,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.content)) {
       body["content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.modelId)) {
+      body["modelId"] = request.modelId;
     }
 
     if (!$dara.isNull(request.resume)) {
@@ -608,7 +612,7 @@ export default class Client extends OpenApi {
    * Sends a message.
    * 
    * @remarks
-   * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+   * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
    * 
    * @param request - SendMessageRequest
    * @returns SendMessageResponse
@@ -674,7 +678,7 @@ export default class Client extends OpenApi {
    * Updates a session.
    * 
    * @remarks
-   * Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
    * 
    * @param request - UpdateSessionRequest
    * @param headers - UpdateSessionHeaders
@@ -690,10 +694,6 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.title)) {
       body["title"] = request.title;
-    }
-
-    if (!$dara.isNull(request.uiEnabled)) {
-      body["uiEnabled"] = request.uiEnabled;
     }
 
     let realHeaders : {[key: string ]: string} = { };
@@ -727,7 +727,7 @@ export default class Client extends OpenApi {
    * Updates a session.
    * 
    * @remarks
-   * Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
    * 
    * @param request - UpdateSessionRequest
    * @returns UpdateSessionResponse

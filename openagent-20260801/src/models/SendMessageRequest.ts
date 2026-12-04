@@ -105,7 +105,7 @@ export class SendMessageRequestCommandsPayload extends $dara.Model {
 export class SendMessageRequestCommands extends $dara.Model {
   /**
    * @remarks
-   * The parameter object corresponding to the command type. For a skill command, you must specify the skill to be executed by using `skillId`. The `name` parameter is optional and is used only to save a snapshot of the display name. It is not used for execution or authorization checks. For a compact command, omit this object.
+   * The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.
    */
   payload?: SendMessageRequestCommandsPayload;
   /**
@@ -145,7 +145,7 @@ export class SendMessageRequestCommands extends $dara.Model {
 export class SendMessageRequestResume extends $dara.Model {
   /**
    * @remarks
-   * The ID of the interrupt to be replied to. Obtain this value from `data.outcome.interrupts[].id` in the SSE `RUN_FINISHED` event or `data.outcome.interrupts[].id` in the `GetRun` response.
+   * The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.
    * 
    * @example
    * interrupt_example_001
@@ -153,7 +153,7 @@ export class SendMessageRequestResume extends $dara.Model {
   interruptId?: string;
   /**
    * @remarks
-   * The interrupt processing result. This parameter is required when `status` is set to `resolved` and must conform to the `responseSchema` of the corresponding interrupt. Do not provide this parameter when `status` is set to `cancelled`.
+   * The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.
    * 
    * @example
    * {"region":"cn-hangzhou"}
@@ -161,7 +161,7 @@ export class SendMessageRequestResume extends $dara.Model {
   payload?: any;
   /**
    * @remarks
-   * The reply method for the current interrupt. A value of `resolved` indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and `payload` must be provided. A value of `cancelled` indicates that the interrupt is canceled, and `payload` is not provided.
+   * The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).
    * 
    * @example
    * resolved
@@ -200,7 +200,7 @@ export class SendMessageRequest extends $dara.Model {
   attachments?: SendMessageRequestAttachments[];
   /**
    * @remarks
-   * The MESSAGE commands. A skill command must include `payload.skillId`. A compact command must be sent separately without a body or attachments.
+   * The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.
    */
   commands?: SendMessageRequestCommands[];
   /**
@@ -213,7 +213,18 @@ export class SendMessageRequest extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The list of interrupt replies. This parameter is required when `type` is set to `RESUME`. You must reply to all pending interrupts at once. Each `interruptId` can appear only once.
+   * The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.
+   * 
+   * @example
+   * qwen4-max
+   * 
+   * **if can be null:**
+   * false
+   */
+  modelId?: string;
+  /**
+   * @remarks
+   * The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.
    */
   resume?: SendMessageRequestResume[];
   /**
@@ -226,7 +237,7 @@ export class SendMessageRequest extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The request type. Valid values: `MESSAGE` (sends a message), `RESUME` (resumes a run), and `RECONNECT` (reconnects to a run). Default value: `MESSAGE`.
+   * The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.
    * 
    * @example
    * MESSAGE
@@ -237,6 +248,7 @@ export class SendMessageRequest extends $dara.Model {
       attachments: 'attachments',
       commands: 'commands',
       content: 'content',
+      modelId: 'modelId',
       resume: 'resume',
       runId: 'runId',
       type: 'type',
@@ -248,6 +260,7 @@ export class SendMessageRequest extends $dara.Model {
       attachments: { 'type': 'array', 'itemType': SendMessageRequestAttachments },
       commands: { 'type': 'array', 'itemType': SendMessageRequestCommands },
       content: 'string',
+      modelId: 'string',
       resume: { 'type': 'array', 'itemType': SendMessageRequestResume },
       runId: 'string',
       type: 'string',

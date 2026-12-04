@@ -2,6 +2,135 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListMessagesResponseBodyDataContextUsageVersion extends $dara.Model {
+  /**
+   * @remarks
+   * The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.
+   * 
+   * @example
+   * 3
+   */
+  observation?: number;
+  /**
+   * @remarks
+   * The run version sequence number, which is used to compare the order of capacity snapshots across different runs.
+   * 
+   * @example
+   * 42
+   */
+  run?: number;
+  static names(): { [key: string]: string } {
+    return {
+      observation: 'observation',
+      run: 'run',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      observation: 'number',
+      run: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListMessagesResponseBodyDataContextUsage extends $dara.Model {
+  /**
+   * @remarks
+   * The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.
+   * 
+   * @example
+   * 100000
+   * 
+   * **if can be null:**
+   * true
+   */
+  limit?: number;
+  /**
+   * @remarks
+   * The ID of the run to which the context capacity snapshot belongs.
+   * 
+   * @example
+   * run_example_001
+   */
+  runId?: string;
+  /**
+   * @remarks
+   * The unit. The value is fixed as token.
+   * 
+   * @example
+   * token
+   */
+  unit?: string;
+  /**
+   * @remarks
+   * The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
+   * 
+   * @example
+   * 31000
+   * 
+   * **if can be null:**
+   * true
+   */
+  used?: number;
+  /**
+   * @remarks
+   * The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+   * 
+   * @example
+   * 0.31
+   * 
+   * **if can be null:**
+   * true
+   */
+  usedPercentage?: number;
+  /**
+   * @remarks
+   * The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+   */
+  version?: ListMessagesResponseBodyDataContextUsageVersion;
+  static names(): { [key: string]: string } {
+    return {
+      limit: 'limit',
+      runId: 'runId',
+      unit: 'unit',
+      used: 'used',
+      usedPercentage: 'usedPercentage',
+      version: 'version',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      limit: 'number',
+      runId: 'string',
+      unit: 'string',
+      used: 'number',
+      usedPercentage: 'number',
+      version: ListMessagesResponseBodyDataContextUsageVersion,
+    };
+  }
+
+  validate() {
+    if(this.version && typeof (this.version as any).validate === 'function') {
+      (this.version as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls extends $dara.Model {
   /**
    * @remarks
@@ -13,6 +142,14 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   action?: string;
   /**
    * @remarks
+   * 待审批的命令原文
+   * 
+   * @example
+   * aliyun ecs DescribeInstances
+   */
+  command?: string;
+  /**
+   * @remarks
    * The description of the operation pending approval.
    * 
    * @example
@@ -22,6 +159,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   static names(): { [key: string]: string } {
     return {
       action: 'action',
+      command: 'command',
       description: 'description',
     };
   }
@@ -29,6 +167,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   static types(): { [key: string]: any } {
     return {
       action: 'string',
+      command: 'string',
       description: 'string',
     };
   }
@@ -50,7 +189,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   apiCalls?: ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls[];
   /**
    * @remarks
-   * The ID of the associated approval ticket.
+   * The ID of the associated approval request.
    * 
    * @example
    * approval_example_001
@@ -66,7 +205,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   approvalUrl?: string;
   /**
    * @remarks
-   * Indicates whether the approval can be canceled.
+   * Specifies whether the approval can be canceled.
    * 
    * @example
    * true
@@ -138,7 +277,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   expiresAt?: string;
   /**
    * @remarks
-   * The ID of the interrupt.
+   * The interrupt ID.
    * 
    * @example
    * interrupt_example_001
@@ -149,7 +288,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
    * The interrupt prompt displayed to the user.
    * 
    * @example
-   * Provide the target region
+   * Specify the target region
    */
   message?: string;
   /**
@@ -162,7 +301,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+   * The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
    * 
    * @example
    * input_required
@@ -236,7 +375,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcome extends
   interrupts?: ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts[];
   /**
    * @remarks
-   * The type of the interrupt result. The value is fixed to `interrupt`.
+   * The type of the interrupt result. The value is fixed as `interrupt`.
    * 
    * @example
    * interrupt
@@ -279,7 +418,7 @@ export class ListMessagesResponseBodyDataTimelineMessageResumeInputResume extend
   interruptId?: string;
   /**
    * @remarks
-   * The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.
+   * The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
    * 
    * @example
    * {"region":"cn-hangzhou"}
@@ -434,7 +573,7 @@ export class ListMessagesResponseBodyDataTimelineMessageToolCalls extends $dara.
   function?: ListMessagesResponseBodyDataTimelineMessageToolCallsFunction;
   /**
    * @remarks
-   * The ID of the tool invocation.
+   * The tool invocation ID.
    * 
    * @example
    * tool_call_example_001
@@ -450,7 +589,7 @@ export class ListMessagesResponseBodyDataTimelineMessageToolCalls extends $dara.
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the tool invocation. The value is fixed to `function`.
+   * The type of the tool invocation. The value is fixed as `function`.
    * 
    * @example
    * function
@@ -526,7 +665,7 @@ export class ListMessagesResponseBodyDataTimelineMessage extends $dara.Model {
   error?: string;
   /**
    * @remarks
-   * The ID of the message.
+   * The message ID.
    * 
    * @example
    * message_example_001
@@ -677,6 +816,14 @@ export class ListMessagesResponseBodyDataTimeline extends $dara.Model {
 export class ListMessagesResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+   * 
+   * **if can be null:**
+   * true
+   */
+  contextUsage?: ListMessagesResponseBodyDataContextUsage;
+  /**
+   * @remarks
    * The pagination token for the next page. A value of null indicates that no more data is available.
    * 
    * @example
@@ -706,6 +853,7 @@ export class ListMessagesResponseBodyData extends $dara.Model {
   total?: number;
   static names(): { [key: string]: string } {
     return {
+      contextUsage: 'contextUsage',
       nextToken: 'nextToken',
       sessionId: 'sessionId',
       timeline: 'timeline',
@@ -715,6 +863,7 @@ export class ListMessagesResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      contextUsage: ListMessagesResponseBodyDataContextUsage,
       nextToken: 'string',
       sessionId: 'string',
       timeline: { 'type': 'array', 'itemType': ListMessagesResponseBodyDataTimeline },
@@ -723,6 +872,9 @@ export class ListMessagesResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.contextUsage && typeof (this.contextUsage as any).validate === 'function') {
+      (this.contextUsage as any).validate();
+    }
     if(Array.isArray(this.timeline)) {
       $dara.Model.validateArray(this.timeline);
     }
@@ -742,7 +894,7 @@ export class ListMessagesResponseBody extends $dara.Model {
   data?: ListMessagesResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. You can use the ID to locate and troubleshoot issues.
+   * The request ID, which is used to locate and troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

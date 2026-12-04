@@ -13,7 +13,7 @@ export class ListMessagesRequest extends $dara.Model {
   maxResults?: string;
   /**
    * @remarks
-   * The pagination token. Do not pass this parameter in the first request. For subsequent requests, use the value returned from the previous page.
+   * The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the value returned from the previous page.
    * 
    * @example
    * example-next-token

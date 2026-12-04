@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to pin the session. If this parameter is not specified, the pinned status remains unchanged.
+   * Specifies whether to pin the session. If this field is not specified, the pinned status remains unchanged.
    * 
    * @example
    * true
@@ -13,22 +13,16 @@ export class UpdateSessionRequest extends $dara.Model {
   pinned?: boolean;
   /**
    * @remarks
-   * The updated session title. You can leave this parameter empty if no update is required.
+   * The updated title of the session. If you do not need to update the title, you can leave this field unspecified.
    * 
    * @example
    * Updated inspection session
    */
   title?: string;
-  /**
-   * @remarks
-   * Specifies whether to enable session UI enhancement. This feature is supported only for common sessions.
-   */
-  uiEnabled?: boolean;
   static names(): { [key: string]: string } {
     return {
       pinned: 'pinned',
       title: 'title',
-      uiEnabled: 'uiEnabled',
     };
   }
 
@@ -36,7 +30,6 @@ export class UpdateSessionRequest extends $dara.Model {
     return {
       pinned: 'boolean',
       title: 'string',
-      uiEnabled: 'boolean',
     };
   }
 

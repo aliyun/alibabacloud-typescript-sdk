@@ -21,12 +21,23 @@ export class ListSessionsResponseBodyDataSessions extends $dara.Model {
   lastRunId?: string;
   /**
    * @remarks
-   * The status of the most recent run. Valid values: `PENDING` (pending), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
+   * The status of the most recent run. Valid values: `PENDING` (pending), `RUNNING` (running), `WAITING_USER` (waiting for interruption handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
    * 
    * @example
    * COMPLETED
    */
   lastRunStatus?: string;
+  /**
+   * @remarks
+   * The ID of the model most recently selected for the session. This field is not returned if no model has been selected.
+   * 
+   * @example
+   * qwen4-max
+   * 
+   * **if can be null:**
+   * false
+   */
+  modelId?: string;
   /**
    * @remarks
    * Indicates whether the session is pinned.
@@ -45,7 +56,7 @@ export class ListSessionsResponseBodyDataSessions extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user approval), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+   * The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
    * 
    * @example
    * IDLE
@@ -61,14 +72,6 @@ export class ListSessionsResponseBodyDataSessions extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for regular sessions. If this field is not returned, the feature is considered disabled.
-   * 
-   * @example
-   * true
-   */
-  uiEnabled?: boolean;
-  /**
-   * @remarks
    * The time when the session was last updated, in RFC 3339 format.
    * 
    * @example
@@ -80,11 +83,11 @@ export class ListSessionsResponseBodyDataSessions extends $dara.Model {
       createdAt: 'createdAt',
       lastRunId: 'lastRunId',
       lastRunStatus: 'lastRunStatus',
+      modelId: 'modelId',
       pinned: 'pinned',
       sessionId: 'sessionId',
       status: 'status',
       title: 'title',
-      uiEnabled: 'uiEnabled',
       updatedAt: 'updatedAt',
     };
   }
@@ -94,11 +97,11 @@ export class ListSessionsResponseBodyDataSessions extends $dara.Model {
       createdAt: 'string',
       lastRunId: 'string',
       lastRunStatus: 'string',
+      modelId: 'string',
       pinned: 'boolean',
       sessionId: 'string',
       status: 'string',
       title: 'string',
-      uiEnabled: 'boolean',
       updatedAt: 'string',
     };
   }

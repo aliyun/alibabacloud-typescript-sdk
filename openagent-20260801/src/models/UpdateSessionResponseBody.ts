@@ -37,7 +37,7 @@ export class UpdateSessionResponseBodyData extends $dara.Model {
   pinned?: boolean;
   /**
    * @remarks
-   * The session ID.
+   * The ID of the session.
    * 
    * @example
    * session_example_001
@@ -45,7 +45,7 @@ export class UpdateSessionResponseBodyData extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+   * The status of the session. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
    * 
    * @example
    * IDLE
@@ -53,20 +53,12 @@ export class UpdateSessionResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The session title.
+   * The title of the session.
    * 
    * @example
    * Cloud resource inspection example
    */
   title?: string;
-  /**
-   * @remarks
-   * Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.
-   * 
-   * @example
-   * true
-   */
-  uiEnabled?: boolean;
   /**
    * @remarks
    * The time when the session was last updated. The time is in RFC 3339 format.
@@ -84,7 +76,6 @@ export class UpdateSessionResponseBodyData extends $dara.Model {
       sessionId: 'sessionId',
       status: 'status',
       title: 'title',
-      uiEnabled: 'uiEnabled',
       updatedAt: 'updatedAt',
     };
   }
@@ -98,7 +89,6 @@ export class UpdateSessionResponseBodyData extends $dara.Model {
       sessionId: 'string',
       status: 'string',
       title: 'string',
-      uiEnabled: 'boolean',
       updatedAt: 'string',
     };
   }
@@ -120,7 +110,7 @@ export class UpdateSessionResponseBody extends $dara.Model {
   data?: UpdateSessionResponseBodyData;
   /**
    * @remarks
-   * The request ID, which is used to locate and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate and troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
