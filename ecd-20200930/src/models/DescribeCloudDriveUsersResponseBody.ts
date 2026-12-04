@@ -21,6 +21,14 @@ export class DescribeCloudDriveUsersResponseBodyCloudDriveUsers extends $dara.Mo
   endUserId?: string;
   /**
    * @remarks
+   * The employee ID of the user.
+   * 
+   * @example
+   * 12345
+   */
+  jobNumber?: string;
+  /**
+   * @remarks
    * The status of the user personal drive.
    * 
    * @example
@@ -37,7 +45,7 @@ export class DescribeCloudDriveUsersResponseBodyCloudDriveUsers extends $dara.Mo
   totalSize?: number;
   /**
    * @remarks
-   * The size of the used storage space. Unit: bytes.
+   * The used storage space. Unit: bytes.
    * 
    * @example
    * 10485760
@@ -63,6 +71,7 @@ export class DescribeCloudDriveUsersResponseBodyCloudDriveUsers extends $dara.Mo
     return {
       driveId: 'DriveId',
       endUserId: 'EndUserId',
+      jobNumber: 'JobNumber',
       status: 'Status',
       totalSize: 'TotalSize',
       usedSize: 'UsedSize',
@@ -75,6 +84,7 @@ export class DescribeCloudDriveUsersResponseBodyCloudDriveUsers extends $dara.Mo
     return {
       driveId: 'string',
       endUserId: 'string',
+      jobNumber: 'string',
       status: 'string',
       totalSize: 'number',
       usedSize: 'number',
@@ -100,7 +110,7 @@ export class DescribeCloudDriveUsersResponseBody extends $dara.Model {
   cloudDriveUsers?: DescribeCloudDriveUsersResponseBodyCloudDriveUsers[];
   /**
    * @remarks
-   * The pagination token for the next query. If `NextToken` is empty, no more results are available.
+   * The pagination token for the next query. If NextToken is empty, no more results are available.
    * 
    * @example
    * aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****

@@ -23,7 +23,7 @@ export class DescribeUserProfilePathRulesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The rule type for directory settings.
+   * The rule type for the directory settings.
    * 
    * @example
    * DesktopGroup

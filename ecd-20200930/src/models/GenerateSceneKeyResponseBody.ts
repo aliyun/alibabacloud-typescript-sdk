@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateSceneKeyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
+   * The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
    * 
    * @example
    * gw-agent-cn-hangzhou.wuyinggw.com:18008

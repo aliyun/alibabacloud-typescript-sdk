@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   /**
    * @remarks
-   * The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+   * The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
    * 2020-12-20T14:52:28Z
@@ -21,7 +22,8 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+   * The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
    * 2020-12-20T14:52:28Z
@@ -29,7 +31,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   deletionTime?: string;
   /**
    * @remarks
-   * The snapshot description.
+   * The description of the snapshot.
    * 
    * @example
    * testDescription
@@ -53,7 +55,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   desktopName?: string;
   /**
    * @remarks
-   * The cloud desktop status.
+   * The status of the cloud desktop.
    * 
    * @example
    * Running
@@ -61,18 +63,24 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   desktopStatus?: string;
   /**
    * @remarks
-   * The status of the disk to which the snapshot belongs.
+   * The status of the cloud disk to which the snapshot belongs.
    * 
    * @example
    * Available
    */
   diskStatus?: string;
   /**
+   * @remarks
+   * The environment ID. This parameter is not publicly available.
+   * 
    * @example
    * pmxgcnb
    */
   envId?: string;
   /**
+   * @remarks
+   * The environment type. This parameter is not publicly available.
+   * 
    * @example
    * default
    */
@@ -88,7 +96,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The progress of snapshot creation. Unit: %.
+   * The progress of the snapshot creation. Unit: %.
    * 
    * @example
    * 100%
@@ -104,7 +112,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * The remaining time required to create the snapshot. Unit: seconds.
+   * The remaining time required to complete the snapshot creation. Unit: seconds.
    * 
    * > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
    * 
@@ -138,7 +146,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The snapshot name.
+   * The name of the snapshot.
    * 
    * @example
    * testSnapshotName
@@ -146,7 +154,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotName?: string;
   /**
    * @remarks
-   * The snapshot type.
+   * The creation type of the snapshot.
    * 
    * @example
    * USER
@@ -154,7 +162,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotType?: string;
   /**
    * @remarks
-   * The size of the source disk. Unit: GiB.
+   * The size of the source cloud disk. Unit: GiB.
    * 
    * @example
    * 150
@@ -162,7 +170,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceDiskSize?: string;
   /**
    * @remarks
-   * The source disk type.
+   * The type of the source cloud disk.
    * 
    * @example
    * SYSTEM
@@ -170,7 +178,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceDiskType?: string;
   /**
    * @remarks
-   * The snapshot status.
+   * The status of the snapshot.
    * 
    * @example
    * ACCOMPLISHED
@@ -178,7 +186,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether disk encryption is enabled.
+   * Specifies whether cloud disk encryption is enabled.
    * 
    * @example
    * false
@@ -186,7 +194,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   volumeEncryptionEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
    * 
    * @example
    * 08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****
@@ -264,7 +272,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
 export class DescribeSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token for the next query. An empty NextToken indicates that no more results are available.
+   * The token for the next query. If NextToken is empty, no more results are available.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
@@ -280,7 +288,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of snapshots.
+   * The collection of snapshot information.
    */
   snapshots?: DescribeSnapshotsResponseBodySnapshots[];
   static names(): { [key: string]: string } {

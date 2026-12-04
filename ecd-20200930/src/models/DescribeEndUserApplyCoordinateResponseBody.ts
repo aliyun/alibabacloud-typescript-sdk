@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels extends $dara.Model {
   /**
    * @remarks
-   * The time when the desktop user requested administrator assistance.
+   * The time when the cloud desktop user requested administrator assistance.
    * 
    * @example
    * 1678794261000
@@ -13,7 +13,7 @@ export class DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateMod
   applyCoordinateTime?: number;
   /**
    * @remarks
-   * The ID of the cloud desktop.
+   * The cloud desktop ID.
    * 
    * @example
    * ecd-0q4zkk8c4fn2ivvu9
@@ -63,7 +63,7 @@ export class DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordina
   applyCoordinateTime?: number;
   /**
    * @remarks
-   * The ID of the cloud desktop.
+   * The cloud desktop ID.
    * 
    * @example
    * ecd-4gb23xig4bg5smuyd
@@ -105,7 +105,7 @@ export class DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordina
 export class DescribeEndUserApplyCoordinateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of remote assistance requests from desktop users.
+   * The list of remote assistance requests from cloud desktop users.
    */
   desktopApplyCoordinateModels?: DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels[];
   /**

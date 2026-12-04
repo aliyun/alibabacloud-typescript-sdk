@@ -21,7 +21,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   connectedEndUserCount?: number;
   /**
    * @remarks
-   * The number of cloud computers in the current region.
+   * The number of cloud desktops in the current region.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatist
   networkPackageCount?: number;
   /**
    * @remarks
-   * The number of policies in the current region.
+   * The number of policy groups in the current region.
    * 
    * @example
    * 0

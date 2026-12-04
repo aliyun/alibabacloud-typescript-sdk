@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RebootDesktopsInGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The cloud computer pool ID.
+   * The cloud desktop group ID.
    * 
    * @example
    * dg-2i8qxpv6t1a03****

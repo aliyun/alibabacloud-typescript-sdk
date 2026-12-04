@@ -13,7 +13,7 @@ export class DescribeDesktopStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The desktop status.
+   * The cloud desktop status.
    * 
    * @example
    * Running

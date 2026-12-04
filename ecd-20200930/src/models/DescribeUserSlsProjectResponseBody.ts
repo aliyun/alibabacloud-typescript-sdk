@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserSlsProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of Simple Log Service project names that match the conditions.
+   * The list of Simple Log Service (SLS) project names that match the specified conditions.
    */
   projectName?: string[];
   /**

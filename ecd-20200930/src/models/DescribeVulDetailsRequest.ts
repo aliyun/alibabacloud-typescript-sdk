@@ -24,7 +24,7 @@ export class DescribeVulDetailsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The RPM name. You can call the [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) operation to obtain the value.
+   * The RPM name. You can call [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) to obtain this value.
    * 
    * This parameter is required.
    * 

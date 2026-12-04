@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourceStatisticByRegionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the statistical results include the number of shared desktops.
+   * Specifies whether the statistics include the number of shared desktops.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DescribeResourceStatisticByRegionRequest extends $dara.Model {
   includeGroupDesktops?: boolean;
   /**
    * @remarks
-   * The region ID of the service. Valid values: Shanghai and Singapore.
+   * The region ID of the service. Valid values: China (Shanghai) and Singapore.
    * 
    * @example
    * cn-shanghai
@@ -21,7 +21,7 @@ export class DescribeResourceStatisticByRegionRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The search region ID. This parameter is used to filter desktop information in the specified region.
+   * The search region ID. This parameter is used to filter desktop information for a specific region.
    * 
    * @example
    * cn-shanghai

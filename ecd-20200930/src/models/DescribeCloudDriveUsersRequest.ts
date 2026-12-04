@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudDriveUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the enterprise drive.
+   * The enterprise drive ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeCloudDriveUsersRequest extends $dara.Model {
   cdsId?: string;
   /**
    * @remarks
-   * The ID of the end user. If this parameter is not empty, only the personal drive of the specified user is queried. If this parameter is empty, the personal drives of all users are queried.
+   * The end user ID. If you specify this parameter, only the personal drive of the specified user is queried. If you leave this parameter empty, the personal drives of all users are queried.
    * 
    * @example
    * alice
@@ -34,7 +34,7 @@ export class DescribeCloudDriveUsersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set the value to the `NextToken` value returned in the last call to this operation. You do not need to specify this parameter for the first call.
+   * The pagination token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call.
    * 
    * @example
    * aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****
@@ -42,7 +42,7 @@ export class DescribeCloudDriveUsersRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Wuying Workspace.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
    * 
    * This parameter is required.
    * 

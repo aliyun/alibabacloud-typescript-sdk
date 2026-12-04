@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdatePeripheralDriverSwitchStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The driver ownership type for which to set the peripheral driver enabling status.
+   * The driver ownership type for which to set the peripheral driver switch status.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class UpdatePeripheralDriverSwitchStatusRequest extends $dara.Model {
   driverOwnerType?: string;
   /**
    * @remarks
-   * The enabling status of the peripheral driver. Valid values:
+   * The peripheral driver switch status to set. Valid values:
    * - ENABLED: Enabled.
    * - DISABLED: Disabled.
    * 

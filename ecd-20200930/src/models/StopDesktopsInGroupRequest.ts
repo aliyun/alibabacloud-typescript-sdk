@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StopDesktopsInGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cloud computer pool.
+   * The cloud computer pool ID.
    * 
    * @example
    * dg-2i8qxpv6t1a03****

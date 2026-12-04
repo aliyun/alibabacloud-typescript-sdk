@@ -6,9 +6,9 @@ export class DescribeDesktopIdsByVulNamesRequest extends $dara.Model {
   /**
    * @remarks
    * The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:
-   * - asap: high
-   * - later: medium
-   * - nntf: low
+   * - asap: High.
+   * - later: Medium.
+   * - nntf: Low.
    * 
    * @example
    * asap
@@ -38,8 +38,8 @@ export class DescribeDesktopIdsByVulNamesRequest extends $dara.Model {
    * @remarks
    * The vulnerability type. Valid values:
    * 
-   * - cve: Linux software vulnerability
-   * - sys: Windows system vulnerability
+   * - cve: Linux software vulnerability.
+   * - sys: Windows system vulnerability.
    * 
    * This parameter is required.
    * 
