@@ -8,9 +8,9 @@ export class GetSmsSignRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the signature. The signature must be applied for by using the current account.
+   * The name of the signature. The signature must be a text message signature that has been applied for under the current account.
    * 
-   * - Obtain the name from the response parameters after you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation.
+   * - Obtain it from the response parameters after you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation.
    * - View the signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
    * 
    * This parameter is required.

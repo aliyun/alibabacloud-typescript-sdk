@@ -21,7 +21,7 @@ export class SendRCSResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data. For more information, see the Data response data structure description below.
+   * The returned data. For more information, see the Data response structure description below.
    */
   data?: { [key: string]: any };
   /**
