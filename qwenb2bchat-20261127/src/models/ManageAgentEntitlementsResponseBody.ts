@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
   /**
    * @remarks
-   * The machine-readable error code.
+   * The error code that can be identified by programs.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class ManageAgentEntitlementsResponseBodyError extends $dara.Model {
 export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current entitlement edition. A value of `NONE` indicates that no edition is currently assigned.
+   * The current entitlement edition. A value of `NONE` indicates that there is no current edition.
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class ManageAgentEntitlementsResponseBody extends $dara.Model {
   effective?: boolean;
   /**
    * @remarks
-   * The error details returned upon failure, including the error code, error message, and request correlation ID.
+   * The error details returned when the request fails, including the error code, message, and request correlation ID.
    */
   error?: ManageAgentEntitlementsResponseBodyError;
   /**
