@@ -3010,6 +3010,84 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Moves resources from the current IPAM scope to a destination IPAM scope.
+   * 
+   * @param request - UpdateIpamResourceCidrRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateIpamResourceCidrResponse
+   */
+  async updateIpamResourceCidrWithOptions(request: $_model.UpdateIpamResourceCidrRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateIpamResourceCidrResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.currentIpamScopeId)) {
+      query["CurrentIpamScopeId"] = request.currentIpamScopeId;
+    }
+
+    if (!$dara.isNull(request.destinationIpamScopeId)) {
+      query["DestinationIpamScopeId"] = request.destinationIpamScopeId;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
+    if (!$dara.isNull(request.ownerAccount)) {
+      query["OwnerAccount"] = request.ownerAccount;
+    }
+
+    if (!$dara.isNull(request.ownerId)) {
+      query["OwnerId"] = request.ownerId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resource)) {
+      query["Resource"] = request.resource;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerAccount)) {
+      query["ResourceOwnerAccount"] = request.resourceOwnerAccount;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerId)) {
+      query["ResourceOwnerId"] = request.resourceOwnerId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateIpamResourceCidr",
+      version: "2023-02-28",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateIpamResourceCidrResponse>(await this.callApi(params, req, runtime), new $_model.UpdateIpamResourceCidrResponse({}));
+  }
+
+  /**
+   * Moves resources from the current IPAM scope to a destination IPAM scope.
+   * 
+   * @param request - UpdateIpamResourceCidrRequest
+   * @returns UpdateIpamResourceCidrResponse
+   */
+  async updateIpamResourceCidr(request: $_model.UpdateIpamResourceCidrRequest): Promise<$_model.UpdateIpamResourceCidrResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateIpamResourceCidrWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies a resource discovery instance.
    * 
    * @remarks
