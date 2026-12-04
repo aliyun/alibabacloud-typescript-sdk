@@ -55,7 +55,7 @@ export class CreateScheduledTaskResponseBodyTasksInstanceResults extends $dara.M
 export class CreateScheduledTaskResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
-   * The list of batch delivery results for the scheduled tasks of instances.
+   * The list of batch delivery results for the scheduled task across instances.
    */
   instanceResults?: CreateScheduledTaskResponseBodyTasksInstanceResults[];
   /**
@@ -105,7 +105,7 @@ export class CreateScheduledTaskResponseBodyTasks extends $dara.Model {
 export class CreateScheduledTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the API operation.
+   * The API status code.
    * 
    * @example
    * 200
@@ -113,7 +113,7 @@ export class CreateScheduledTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned by the API operation.
+   * The message returned by the API.
    * 
    * @example
    * Success.

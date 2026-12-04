@@ -39,7 +39,7 @@ export class ModifyScheduledTaskShrinkRequest extends $dara.Model {
   scheduledId?: string;
   /**
    * @remarks
-   * The status toggle. Valid values: ACTIVE and DISABLED.
+   * The status switch. Valid values: ACTIVE, DISABLED.
    * 
    * @example
    * ACTIVE
@@ -68,7 +68,7 @@ export class ModifyScheduledTaskShrinkRequest extends $dara.Model {
    * The user prompt.
    * 
    * @example
-   * Execute daily data synchronization task
+   * Execute the daily data synchronization task
    */
   userPrompt?: string;
   static names(): { [key: string]: string } {

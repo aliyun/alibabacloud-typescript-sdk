@@ -13,7 +13,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts exte
   contentType?: string;
   /**
    * @remarks
-   * The OSS pre-signed download URL.
+   * The presigned OSS download URL.
    * 
    * @example
    * https://bucket.oss-cn-hangzhou.aliyuncs.com/...
@@ -21,7 +21,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts exte
   downloadUrl?: string;
   /**
    * @remarks
-   * The file name.
+   * The name of the file.
    * 
    * @example
    * screenshot.png
@@ -29,7 +29,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts exte
   name?: string;
   /**
    * @remarks
-   * The file size in bytes.
+   * The size of the file in bytes.
    * 
    * @example
    * 1024
@@ -37,7 +37,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts exte
   size?: number;
   /**
    * @remarks
-   * The upload time in ISO 8601 format.
+   * The upload time in ISO-8601 format.
    * 
    * @example
    * 2026-08-05T10:00:00+08:00
@@ -73,6 +73,14 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts exte
 }
 
 export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the agent pinned for the current execution. This value is an empty string for historical records.
+   * 
+   * @example
+   * ag-260612-001
+   */
+  agentId?: string;
   /**
    * @remarks
    * The number of task artifacts.
@@ -152,6 +160,14 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
   scheduledId?: string;
   /**
    * @remarks
+   * The ID of the session. Multiple executions within the same session share the context.
+   * 
+   * @example
+   * ses-260612-001
+   */
+  sessionId?: string;
+  /**
+   * @remarks
    * The start time.
    * 
    * @example
@@ -168,6 +184,14 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
   status?: string;
   /**
    * @remarks
+   * The task digest.
+   * 
+   * @example
+   * Open the album and delete two screenshots
+   */
+  taskDigest?: string;
+  /**
+   * @remarks
    * The ID of the scheduled task execution record.
    * 
    * @example
@@ -176,6 +200,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
   taskId?: string;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       artifactCount: 'ArtifactCount',
       artifacts: 'Artifacts',
       completedAt: 'CompletedAt',
@@ -186,14 +211,17 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
       instanceId: 'InstanceId',
       output: 'Output',
       scheduledId: 'ScheduledId',
+      sessionId: 'SessionId',
       startedAt: 'StartedAt',
       status: 'Status',
+      taskDigest: 'TaskDigest',
       taskId: 'TaskId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       artifactCount: 'number',
       artifacts: { 'type': 'array', 'itemType': DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts },
       completedAt: 'string',
@@ -204,8 +232,10 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
       instanceId: 'string',
       output: 'string',
       scheduledId: 'string',
+      sessionId: 'string',
       startedAt: 'string',
       status: 'string',
+      taskDigest: 'string',
       taskId: 'string',
     };
   }
@@ -225,7 +255,7 @@ export class DescribeScheduledTaskExecutionsResponseBodyExecutions extends $dara
 export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the operation.
+   * The status code of the API operation.
    * 
    * @example
    * 200
@@ -238,7 +268,7 @@ export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   executions?: DescribeScheduledTaskExecutionsResponseBodyExecutions[];
   /**
    * @remarks
-   * The maximum number of results returned in this request.
+   * The maximum number of entries read in the current request.
    * 
    * @example
    * 20
@@ -246,7 +276,7 @@ export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The response message.
+   * The message returned by the API operation.
    * 
    * @example
    * Success.
@@ -254,7 +284,7 @@ export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination token for the next page.
+   * The token for the next page.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU****
@@ -262,7 +292,7 @@ export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9A51B1DF-96FF-3BCC-B08C-783161D3****
@@ -270,7 +300,7 @@ export class DescribeScheduledTaskExecutionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of results returned.
+   * The number of entries returned in the current request.
    * 
    * @example
    * 10

@@ -5,7 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class RunAgentTaskRequestRunConfig extends $dara.Model {
   /**
    * @remarks
-   * The list of skill IDs. A maximum of 10 skills are supported. Only the first skill ID is passed through when the command is delivered. All skill IDs are stored in the task_skill_relation table for reverse lookup.
+   * The custom agent ID. This parameter specifies the agent that executes the current task. If you do not specify this parameter, the agent parsed from the session or task configuration is used.
+   * 
+   * @example
+   * agt-0hbe4n5gm9uc*****
+   */
+  agentId?: string;
+  /**
+   * @remarks
+   * The model code. This parameter specifies the model used for the current task. If you do not specify this parameter, the model bound to the agent is used.
+   * 
+   * @example
+   * qwen3.7-plus
+   */
+  modelId?: string;
+  /**
+   * @remarks
+   * The list of skill IDs. You can specify up to 10 skill IDs. Only the first skill ID is passed through when the command is issued. All skill IDs are stored in the task_skill_relation table for reverse lookup.
    * 
    * @example
    * ["sk-abc","sk-def"]
@@ -13,12 +29,16 @@ export class RunAgentTaskRequestRunConfig extends $dara.Model {
   skills?: string[];
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
+      modelId: 'ModelId',
       skills: 'Skills',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
+      modelId: 'string',
       skills: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -38,7 +58,7 @@ export class RunAgentTaskRequestRunConfig extends $dara.Model {
 export class RunAgentTaskRequestTargets extends $dara.Model {
   /**
    * @remarks
-   * The Mobile node ID, such as acp-xxx.
+   * The mobile node ID, such as acp-xxx.
    * 
    * @example
    * acp-5hh4a31emkt6u****
@@ -78,7 +98,7 @@ export class RunAgentTaskRequestTargets extends $dara.Model {
 export class RunAgentTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID of the Mobile node.
+   * The region ID of the mobile node.
    * 
    * @example
    * cn-shanghai
@@ -86,7 +106,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   bizRegionId?: string;
   /**
    * @remarks
-   * The list of Mobile node IDs. A single request supports up to 100 nodes.
+   * The list of mobile node IDs. A single request supports up to 100 nodes.
    */
   instanceIds?: string[];
   /**
@@ -99,7 +119,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   maxSteps?: number;
   /**
    * @remarks
-   * The runtime configuration that carries the runtime parameters such as skills for the current task.
+   * The runtime configuration that contains the runtime parameters for the current task, such as skills.
    * 
    * @example
    * {"Skills":["sk-abc","sk-def"]}
@@ -107,7 +127,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   runConfig?: RunAgentTaskRequestRunConfig;
   /**
    * @remarks
-   * Specifies whether to write the task artifacts to the user\"s OSS.
+   * Specifies whether to write the task artifacts to your OSS.
    * 
    * @example
    * true
@@ -115,7 +135,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   saveArtifacts?: boolean;
   /**
    * @remarks
-   * The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.
+   * The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
    * 
    * @example
    * sch-260625-pbj2****
@@ -123,12 +143,12 @@ export class RunAgentTaskRequest extends $dara.Model {
   scheduleId?: string;
   /**
    * @remarks
-   * The Targets array. Each element is an object that contains InstanceId and SessionId.
+   * The target array. Each element is an object that contains InstanceId and SessionId.
    */
   targets?: RunAgentTaskRequestTargets[];
   /**
    * @remarks
-   * The task configuration ID used to trigger a task with the specified configuration.
+   * The task configuration ID. This ID is used to trigger a task with the specified configuration.
    * 
    * @example
    * tsk-260625-49be****
@@ -136,7 +156,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   taskConfigId?: string;
   /**
    * @remarks
-   * The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.
+   * The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.
    * 
    * @example
    * 3600
@@ -144,7 +164,7 @@ export class RunAgentTaskRequest extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The user prompt in natural language based on which the agent performs operations.
+   * The user prompt in natural language. The agent performs operations based on this prompt.
    * 
    * @example
    * Download DingTalk from the app store

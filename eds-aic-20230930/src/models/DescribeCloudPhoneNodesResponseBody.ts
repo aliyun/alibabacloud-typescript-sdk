@@ -115,7 +115,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModelNetworkInfos extends $d
 export class DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo extends $dara.Model {
   /**
    * @remarks
-   * The ID of the dedicated internal storage.
+   * The ID of the independent device storage.
    * 
    * @example
    * pd-dhusabisshj****
@@ -123,7 +123,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo extends $
   phoneDataId?: string;
   /**
    * @remarks
-   * The storage capacity of the dedicated internal storage. Unit: GiB.
+   * The storage capacity of the independent device storage. Unit: GiB.
    * 
    * @example
    * 20
@@ -204,9 +204,9 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   /**
    * @remarks
    * The status of the bandwidth plan. Valid values:
-   * - 0: Initialized.
-   * - 1: Normal.
-   * - 2: Deleted.
+   * - 0: initializing
+   * - 1: normal
+   * - 2: deleted
    * 
    * @example
    * 1
@@ -227,7 +227,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   bizTags?: DescribeCloudPhoneNodesResponseBodyNodeModelBizTags[];
   /**
    * @remarks
-   * The order source. A value of CLOUDPHONE indicates an AI cloud phone.
+   * The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.
    * 
    * @example
    * CLOUDPHONE
@@ -328,7 +328,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The ID of the package.
+   * The ID of the plan.
    * 
    * @example
    * cmag-bp19i1yxu60r7twy****
@@ -336,7 +336,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   packageId?: string;
   /**
    * @remarks
-   * The number of instances provisioned under the cloud phone matrix.
+   * The number of instances in the cloud phone matrix.
    * 
    * @example
    * 25
@@ -344,7 +344,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   phoneCount?: number;
   /**
    * @remarks
-   * The dedicated internal storage information.
+   * The independent device storage information.
    */
   phoneDataInfo?: DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo;
   /**
@@ -381,7 +381,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
   serverType?: string;
   /**
    * @remarks
-   * The size of the shared internal storage. Unit: GiB.
+   * The size of the shared device storage. Unit: GiB.
    * 
    * @example
    * 100
@@ -508,7 +508,7 @@ export class DescribeCloudPhoneNodesResponseBodyNodeModel extends $dara.Model {
 export class DescribeCloudPhoneNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries per page for a paged query.
    * 
    * @example
    * 20
@@ -539,7 +539,7 @@ export class DescribeCloudPhoneNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 31

@@ -45,7 +45,7 @@ export class DescribeCloudPhoneNodesRequestTags extends $dara.Model {
 export class DescribeCloudPhoneNodesRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the bandwidth plan.
+   * The bandwidth plan instance ID.
    * 
    * @example
    * cbwp-bp17psa7fhxqmm*****
@@ -61,7 +61,7 @@ export class DescribeCloudPhoneNodesRequest extends $dara.Model {
   bizRegionId?: string;
   /**
    * @remarks
-   * The billing method. Only the subscription billing method is supported.
+   * The billing method. Currently, only subscription is supported.
    * 
    * @example
    * PrePaid
@@ -77,7 +77,7 @@ export class DescribeCloudPhoneNodesRequest extends $dara.Model {
   maxResults?: string;
   /**
    * @remarks
-   * The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.
+   * The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6l5V9uONHqPtDLM2U8s****
@@ -111,7 +111,7 @@ export class DescribeCloudPhoneNodesRequest extends $dara.Model {
   serverType?: string;
   /**
    * @remarks
-   * The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
+   * The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
    * 
    * @example
    * CreationTime
@@ -135,7 +135,7 @@ export class DescribeCloudPhoneNodesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags of the node.
+   * The node tags.
    */
   tags?: DescribeCloudPhoneNodesRequestTags[];
   static names(): { [key: string]: string } {

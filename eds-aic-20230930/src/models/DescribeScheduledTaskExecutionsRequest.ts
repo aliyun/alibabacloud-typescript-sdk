@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeScheduledTaskExecutionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the time range in ISO 8601 format.
+   * The end time of the time range in ISO-8601 format.
    * 
    * @example
    * 2026-06-12T23:59:59
@@ -21,7 +21,7 @@ export class DescribeScheduledTaskExecutionsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of results to return per request. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return per request. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribeScheduledTaskExecutionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Leave this parameter empty for the first request.
+   * The pagination token. Do not specify this parameter for the first request.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU****
@@ -47,7 +47,7 @@ export class DescribeScheduledTaskExecutionsRequest extends $dara.Model {
   scheduledId?: string;
   /**
    * @remarks
-   * The start time of the time range in ISO 8601 format.
+   * The start time of the time range in ISO-8601 format.
    * 
    * @example
    * 2026-06-01T00:00:00

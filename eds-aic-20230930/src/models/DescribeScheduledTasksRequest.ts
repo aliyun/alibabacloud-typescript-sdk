@@ -10,7 +10,7 @@ export class DescribeScheduledTasksRequest extends $dara.Model {
   instanceIds?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of results to return.
    * 
    * @example
    * 20
@@ -18,7 +18,7 @@ export class DescribeScheduledTasksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+   * The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****

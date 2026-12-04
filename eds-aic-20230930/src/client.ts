@@ -3240,7 +3240,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+   * Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
    * 
    * @param request - DescribeCloudPhoneNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3319,7 +3319,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+   * Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
    * 
    * @param request - DescribeCloudPhoneNodesRequest
    * @returns DescribeCloudPhoneNodesResponse
@@ -4440,7 +4440,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution records of an agent scheduled task.
+   * Queries the execution records of scheduled tasks for an agent.
    * 
    * @param request - DescribeScheduledTaskExecutionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4495,7 +4495,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution records of an agent scheduled task.
+   * Queries the execution records of scheduled tasks for an agent.
    * 
    * @param request - DescribeScheduledTaskExecutionsRequest
    * @returns DescribeScheduledTaskExecutionsResponse
@@ -4506,7 +4506,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduled tasks for an agent.
+   * Queries the list of scheduled tasks for an agent.
    * 
    * @param request - DescribeScheduledTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4565,7 +4565,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduled tasks for an agent.
+   * Queries the list of scheduled tasks for an agent.
    * 
    * @param request - DescribeScheduledTasksRequest
    * @returns DescribeScheduledTasksResponse
@@ -6646,7 +6646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a scheduled task for an agent.
+   * Modifies a scheduled task for an agent.
    * 
    * @param tmpReq - ModifyScheduledTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6711,7 +6711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a scheduled task for an agent.
+   * Modifies a scheduled task for an agent.
    * 
    * @param request - ModifyScheduledTaskRequest
    * @returns ModifyScheduledTaskResponse
@@ -7586,7 +7586,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers an agent on a Mobile node to execute an AI automation task.
+   * Triggers an agent on a mobile node to execute AI automation tasks.
    * 
    * @param tmpReq - RunAgentTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7659,7 +7659,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers an agent on a Mobile node to execute an AI automation task.
+   * Triggers an agent on a mobile node to execute AI automation tasks.
    * 
    * @param request - RunAgentTaskRequest
    * @returns RunAgentTaskResponse

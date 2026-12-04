@@ -21,7 +21,7 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * The file name.
+   * The name of the file.
    * 
    * @example
    * screenshot.png
@@ -29,7 +29,7 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The file size in bytes.
+   * The size of the file, in bytes.
    * 
    * @example
    * 1024
@@ -37,7 +37,7 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The upload time in ISO 8601 format.
+   * The time when the artifact was uploaded, in ISO 8601 format.
    * 
    * @example
    * 2026-08-05T10:00:00+08:00
@@ -75,6 +75,14 @@ export class DescribeAgentTaskResponseBodyTasksArtifacts extends $dara.Model {
 export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
+   * The ID of the custom agent bound to the task. An empty string is returned if no binding record exists for existing tasks.
+   * 
+   * @example
+   * agt-0hbe4n5gm9uc*****
+   */
+  agentId?: string;
+  /**
+   * @remarks
    * The number of task artifacts.
    * 
    * @example
@@ -89,10 +97,15 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
    * The current status of the task. Valid values:
+   * 
    * - PENDING: The task is being created.
+   * 
    * - RUNNING: The task is running.
+   * 
    * - COMPLETED: The task is completed.
+   * 
    * - FAILED: The task failed.
+   * 
    * - TIMEOUT: The task execution timed out.
    * 
    * @example
@@ -101,7 +114,13 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   currentStatus?: string;
   /**
    * @remarks
-   * The source of the digest. Valid values: PROMPT_AUTO (automatically generated), RESULT_AUTO (refined from the result), and USER (edited by the user).
+   * The source of the digest. Valid values:
+   * 
+   * - PROMPT_AUTO: Automatically generated.
+   * 
+   * - RESULT_AUTO: Refined from the result.
+   * 
+   * - USER: Edited by the user.
    * 
    * @example
    * PROMPT_AUTO
@@ -120,7 +139,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
    * The reason for the task status.
    * 
    * @example
-   * 任务已完成。
+   * The task is completed
    */
   reason?: string;
   /**
@@ -141,7 +160,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   steps?: string;
   /**
    * @remarks
-   * The task digest text, up to 25 characters in length.
+   * The digest text of the task, with a maximum of 25 characters.
    * 
    * @example
    * Download DingTalk
@@ -149,7 +168,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   taskDigest?: string;
   /**
    * @remarks
-   * The duration of the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
+   * The time consumed by the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
    * 
    * @example
    * 50
@@ -173,7 +192,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   taskResult?: string;
   /**
    * @remarks
-   * The user prompt in natural language that instructs the agent to perform operations.
+   * The user instruction in natural language based on which the agent performs operations.
    * 
    * @example
    * Download DingTalk from the app store
@@ -181,6 +200,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
   userPrompt?: string;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       artifactCount: 'ArtifactCount',
       artifacts: 'Artifacts',
       currentStatus: 'CurrentStatus',
@@ -199,6 +219,7 @@ export class DescribeAgentTaskResponseBodyTasks extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       artifactCount: 'number',
       artifacts: { 'type': 'array', 'itemType': DescribeAgentTaskResponseBodyTasksArtifacts },
       currentStatus: 'string',

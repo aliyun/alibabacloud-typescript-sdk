@@ -55,7 +55,7 @@ export class ModifyScheduledTaskResponseBodyTasksInstanceResults extends $dara.M
 export class ModifyScheduledTaskResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
-   * The list of results for batch delivery of scheduled tasks to instances.
+   * The list of batch delivery results for instance scheduled tasks.
    */
   instanceResults?: ModifyScheduledTaskResponseBodyTasksInstanceResults[];
   /**
@@ -129,7 +129,7 @@ export class ModifyScheduledTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of update results.
+   * The list of modification results.
    */
   tasks?: ModifyScheduledTaskResponseBodyTasks[];
   /**

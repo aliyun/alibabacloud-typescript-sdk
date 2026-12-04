@@ -46,7 +46,7 @@ export class CreateScheduledTaskShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Automatically reply to DingTalk messages
+   * Auto-reply to DingTalk messages
    */
   taskName?: string;
   /**

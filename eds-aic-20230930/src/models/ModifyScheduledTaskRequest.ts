@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyScheduledTaskRequestRunConfig extends $dara.Model {
   /**
    * @remarks
+   * The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.
+   * 
+   * @example
+   * agt-0hbe4n5gm9uc*****
+   */
+  agentId?: string;
+  /**
+   * @remarks
    * The JSON string of extended parameters.
    * 
    * @example
@@ -21,7 +29,7 @@ export class ModifyScheduledTaskRequestRunConfig extends $dara.Model {
   maxSteps?: number;
   /**
    * @remarks
-   * The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.
+   * The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.
    * 
    * @example
    * ["sk-abc"]
@@ -40,6 +48,7 @@ export class ModifyScheduledTaskRequestRunConfig extends $dara.Model {
   timeoutSeconds?: number;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       extraParams: 'ExtraParams',
       maxSteps: 'MaxSteps',
       skills: 'Skills',
@@ -49,6 +58,7 @@ export class ModifyScheduledTaskRequestRunConfig extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       extraParams: 'string',
       maxSteps: 'number',
       skills: { 'type': 'array', 'itemType': 'string' },
@@ -105,7 +115,7 @@ export class ModifyScheduledTaskRequest extends $dara.Model {
   scheduledId?: string;
   /**
    * @remarks
-   * The status toggle. Valid values: ACTIVE and DISABLED.
+   * The status switch. Valid values: ACTIVE, DISABLED.
    * 
    * @example
    * ACTIVE
@@ -134,7 +144,7 @@ export class ModifyScheduledTaskRequest extends $dara.Model {
    * The user prompt.
    * 
    * @example
-   * Execute daily data synchronization task
+   * Execute the daily data synchronization task
    */
   userPrompt?: string;
   static names(): { [key: string]: string } {

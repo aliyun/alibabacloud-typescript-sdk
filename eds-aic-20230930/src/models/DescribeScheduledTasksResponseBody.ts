@@ -68,6 +68,14 @@ export class DescribeScheduledTasksResponseBodyTasksRunConfig extends $dara.Mode
 export class DescribeScheduledTasksResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
+   * The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.
+   * 
+   * @example
+   * agt-custom-001
+   */
+  agentId?: string;
+  /**
+   * @remarks
    * The cron expression.
    * 
    * @example
@@ -92,7 +100,7 @@ export class DescribeScheduledTasksResponseBodyTasks extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The list of bound instance IDs.
+   * The list of associated instance IDs.
    */
   instanceIds?: string[];
   /**
@@ -182,6 +190,7 @@ export class DescribeScheduledTasksResponseBodyTasks extends $dara.Model {
   version?: number;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       cronExpression: 'CronExpression',
       gmtCreate: 'GmtCreate',
       gmtModified: 'GmtModified',
@@ -202,6 +211,7 @@ export class DescribeScheduledTasksResponseBodyTasks extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       cronExpression: 'string',
       gmtCreate: 'string',
       gmtModified: 'string',
@@ -246,7 +256,7 @@ export class DescribeScheduledTasksResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of results to return.
    * 
    * @example
    * 20
@@ -262,7 +272,7 @@ export class DescribeScheduledTasksResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+   * The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****

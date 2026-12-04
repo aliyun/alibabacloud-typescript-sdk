@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateScheduledTaskRequestRunConfig extends $dara.Model {
   /**
    * @remarks
+   * The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.
+   * 
+   * @example
+   * agt-0muk99r30hc7*****
+   */
+  agentId?: string;
+  /**
+   * @remarks
    * The JSON string of extended parameters.
    * 
    * @example
@@ -37,6 +45,7 @@ export class CreateScheduledTaskRequestRunConfig extends $dara.Model {
   timeoutSeconds?: number;
   static names(): { [key: string]: string } {
     return {
+      agentId: 'AgentId',
       extraParams: 'ExtraParams',
       maxSteps: 'MaxSteps',
       skills: 'Skills',
@@ -46,6 +55,7 @@ export class CreateScheduledTaskRequestRunConfig extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agentId: 'string',
       extraParams: 'string',
       maxSteps: 'number',
       skills: { 'type': 'array', 'itemType': 'string' },
@@ -109,7 +119,7 @@ export class CreateScheduledTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Automatically reply to DingTalk messages
+   * Auto-reply to DingTalk messages
    */
   taskName?: string;
   /**
