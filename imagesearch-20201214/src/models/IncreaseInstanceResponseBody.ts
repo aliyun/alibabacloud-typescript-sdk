@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IncreaseInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 500
@@ -16,7 +16,7 @@ export class IncreaseInstanceResponseBodyData extends $dara.Model {
    * The status of the batch task. Valid values:
    * - PROCESSING: The task is being processed.
    * - FAIL: The task failed.
-   * - SUCCESS: The task is complete.
+   * - SUCCESS: The task is completed.
    * 
    * @example
    * PROCESSING
@@ -48,12 +48,12 @@ export class IncreaseInstanceResponseBodyData extends $dara.Model {
 export class IncreaseInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result of the task.
+   * The task execution result.
    */
   data?: IncreaseInstanceResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1
@@ -61,7 +61,7 @@ export class IncreaseInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

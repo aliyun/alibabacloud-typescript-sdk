@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class SearchImageByTextResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The action for the authentication request.
+   * The action of the authentication request.
    * 
    * @example
-   * xxx
+   * imagesearch:SearchImageByText
    */
   authAction?: string;
   /**
@@ -37,17 +37,17 @@ export class SearchImageByTextResponseBodyAccessDeniedDetail extends $dara.Model
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted complete diagnostic message.
+   * The encoded full diagnostic message.
    * 
    * @example
-   * xxxxxx
+   * Message
    */
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * Valid values:
-   * - ImplicitDeny: no policy is matched.
-   * - ExplicitDeny: an explicit Deny policy is matched.
+   * The type of the no-permission error. Valid values:
+   * - ImplicitDeny: No policy is matched.
+   * - ExplicitDeny: A deny policy is explicitly matched.
    * 
    * @example
    * ImplicitDeny
@@ -55,7 +55,7 @@ export class SearchImageByTextResponseBodyAccessDeniedDetail extends $dara.Model
   noPermissionType?: string;
   /**
    * @remarks
-   * The type of the policy that caused the access denial.
+   * The type of the policy that causes the access denial.
    * 
    * @example
    * PauseNotify
@@ -105,7 +105,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
-   * The custom content defined by the user.
+   * The custom content.
    * 
    * @example
    * zidingyi
@@ -113,7 +113,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   customContent?: string;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -121,7 +121,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   intAttr?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -129,7 +129,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   intAttr2?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -137,7 +137,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   intAttr3?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -162,7 +162,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   /**
    * @remarks
    * The image similarity score. Valid values: 0 to 1.
-   * > You must upgrade the SDK to V3.1.1 to use this feature.
+   * > This field is available only after you upgrade the SDK to V3.1.1.
    * 
    * @example
    * 1
@@ -170,34 +170,34 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
-   * xxxx
+   * Sample attribute value
    */
   strAttr?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
-   * xxxx
+   * Sample attribute value
    */
   strAttr2?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
-   * xxxx
+   * Sample attribute value
    */
   strAttr3?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
-   * xxxx
+   * Sample attribute value
    */
   strAttr4?: string;
   static names(): { [key: string]: string } {
@@ -248,7 +248,7 @@ export class SearchImageByTextResponseBodyAuctions extends $dara.Model {
 export class SearchImageByTextResponseBodyHead extends $dara.Model {
   /**
    * @remarks
-   * The number of results returned.
+   * The number of returned results.
    * 
    * @example
    * 10
@@ -257,6 +257,7 @@ export class SearchImageByTextResponseBodyHead extends $dara.Model {
   /**
    * @remarks
    * The number of matched results in the instance.
+   * > - **[Deprecated]** This field is deprecated.
    * 
    * @example
    * 10000
@@ -264,7 +265,7 @@ export class SearchImageByTextResponseBodyHead extends $dara.Model {
   docsReturn?: number;
   /**
    * @remarks
-   * The time consumed by the search, in milliseconds.
+   * The time taken for the search, in milliseconds.
    * 
    * @example
    * 95
@@ -378,9 +379,9 @@ export class SearchImageByTextResponseBody extends $dara.Model {
   auctions?: SearchImageByTextResponseBodyAuctions[];
   /**
    * @remarks
-   * The error code. Valid values:
-   * - 0: successful.
-   * - Non-zero value: failed.
+   * The error code.
+   * - 0: Success.
+   * - Non-zero: Failure.
    * 
    * @example
    * 0
@@ -388,7 +389,7 @@ export class SearchImageByTextResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The overview of the search results.
+   * The summary of the search results.
    */
   head?: SearchImageByTextResponseBodyHead;
   /**
@@ -401,7 +402,7 @@ export class SearchImageByTextResponseBody extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The category information.
+   * All category information.
    */
   picInfo?: SearchImageByTextResponseBodyPicInfo;
   /**
@@ -414,7 +415,7 @@ export class SearchImageByTextResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

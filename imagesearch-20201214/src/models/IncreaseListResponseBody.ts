@@ -82,7 +82,7 @@ export class IncreaseListResponseBodyData extends $dara.Model {
   increments?: IncreaseListResponseBodyDataIncrements;
   /**
    * @remarks
-   * The current page number.
+   * The current page number of the returned results.
    * 
    * @example
    * 1
@@ -90,7 +90,7 @@ export class IncreaseListResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned.
+   * The number of returned entries.
    * 
    * @example
    * 10
@@ -137,12 +137,12 @@ export class IncreaseListResponseBodyData extends $dara.Model {
 export class IncreaseListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The batch task information.
+   * The returned batch task information.
    */
   data?: IncreaseListResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B3137727-7D6E-488C-BA21-0E034C38A879

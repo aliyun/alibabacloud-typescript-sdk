@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteImageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The deleted PicName.
+   * The names of the deleted images.
    * 
    * @example
    * 5555.jpg
@@ -38,9 +38,9 @@ export class DeleteImageResponseBodyData extends $dara.Model {
 export class DeleteImageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. Valid values:
-   * - 0: success.
-   * - Non-zero value: failure.
+   * The error code.
+   * - 0: Success.
+   * - Non-zero: Failure.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class DeleteImageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

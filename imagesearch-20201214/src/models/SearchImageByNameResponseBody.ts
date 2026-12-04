@@ -13,7 +13,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
-   * The custom content defined by the user.
+   * The custom content.
    * 
    * @example
    * zidingyi
@@ -37,7 +37,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   intAttr2?: number;
   /**
    * @remarks
-   * The integer attribute. This field can be used for filtering during queries and is returned in query results.
+   * The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   intAttr3?: number;
   /**
    * @remarks
-   * The integer attribute. This field can be used for filtering during queries and is returned in query results.
+   * The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.
    * 
    * @example
    * 1
@@ -70,7 +70,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   /**
    * @remarks
    * The image similarity score. Valid values: 0 to 1.
-   * > You must upgrade to V3.1.1 or later to use this field.
+   * > To use this parameter, upgrade the instance to V3.1.1 or later.
    * 
    * @example
    * 1
@@ -79,10 +79,10 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   /**
    * @remarks
    * The system scoring information.
-   * > - This field is deprecated. Use Score instead.
-   * - SortExprValues is a semicolon-separated pair. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.
+   * > - **[Deprecated]** Use the Score parameter instead.
+   * - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.
    * - When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
-   * - For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.
+   * - When the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when two images are identical.
    * 
    * @example
    * 5.37633353624177e+24;0
@@ -106,7 +106,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   strAttr2?: string;
   /**
    * @remarks
-   * The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.
+   * The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.
    * 
    * @example
    * test
@@ -114,7 +114,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
   strAttr3?: string;
   /**
    * @remarks
-   * The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.
+   * The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.
    * 
    * @example
    * test
@@ -170,7 +170,7 @@ export class SearchImageByNameResponseBodyAuctions extends $dara.Model {
 export class SearchImageByNameResponseBodyHead extends $dara.Model {
   /**
    * @remarks
-   * The number of results returned.
+   * The number of returned results.
    * 
    * @example
    * 10
@@ -179,6 +179,7 @@ export class SearchImageByNameResponseBodyHead extends $dara.Model {
   /**
    * @remarks
    * The number of matched results in the instance.
+   * > - **[Deprecated]**
    * 
    * @example
    * 10000
@@ -261,7 +262,7 @@ export class SearchImageByNameResponseBodyPicInfoMultiRegion extends $dara.Model
   /**
    * @remarks
    * The subject identification result.
-   * The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+   * The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
    * 
    * @example
    * 280,486,232,351
@@ -291,13 +292,13 @@ export class SearchImageByNameResponseBodyPicInfoMultiRegion extends $dara.Model
 export class SearchImageByNameResponseBodyPicInfo extends $dara.Model {
   /**
    * @remarks
-   * The information about all categories supported by the system.
+   * All category information supported by the system.
    */
   allCategories?: SearchImageByNameResponseBodyPicInfoAllCategories[];
   /**
    * @remarks
    * The category prediction result.
-   * If the user specifies a category in the request, the specified category is used.
+   * If a category is specified in the request, the specified category is used.
    * 
    * @example
    * 20
@@ -305,13 +306,13 @@ export class SearchImageByNameResponseBodyPicInfo extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
-   * The subject identification collection.
+   * The subject identification set.
    */
   multiRegion?: SearchImageByNameResponseBodyPicInfoMultiRegion[];
   /**
    * @remarks
    * The subject identification result.
-   * The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+   * The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
    * 
    * @example
    * 280,486,232,351
@@ -353,14 +354,14 @@ export class SearchImageByNameResponseBodyPicInfo extends $dara.Model {
 export class SearchImageByNameResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The descriptions of all returned products.
+   * The description information of all returned products.
    */
   auctions?: SearchImageByNameResponseBodyAuctions[];
   /**
    * @remarks
    * The error code. Valid values:
-   * - 0: success.
-   * - Non-zero: failure.
+   * - 0: Success.
+   * - Non-zero: Failure.
    * 
    * @example
    * 0
@@ -368,7 +369,7 @@ export class SearchImageByNameResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The overview of the search results.
+   * The summary of the search results.
    */
   head?: SearchImageByNameResponseBodyHead;
   /**
@@ -381,7 +382,7 @@ export class SearchImageByNameResponseBody extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The information such as category prediction and subject identification results.
+   * The information such as the category prediction and subject identification results.
    */
   picInfo?: SearchImageByNameResponseBodyPicInfo;
   /**
@@ -394,7 +395,7 @@ export class SearchImageByNameResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi, * as $OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,19 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "ImageSearch";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'eu-central-1': "imagesearch.eu-central-1.aliyuncs.com",
-      'cn-shenzhen': "imagesearch.cn-shenzhen.aliyuncs.com",
-      'cn-shanghai': "imagesearch.cn-shanghai.aliyuncs.com",
-      'cn-hongkong': "imagesearch.cn-hongkong.aliyuncs.com",
-      'cn-hangzhou': "imagesearch.cn-hangzhou.aliyuncs.com",
-      'cn-beijing': "imagesearch.cn-beijing.aliyuncs.com",
-      'ap-southeast-2': "imagesearch.ap-southeast-2.aliyuncs.com",
-      'ap-southeast-1': "imagesearch.ap-southeast-1.aliyuncs.com",
-      'ap-south-1': "imagesearch.ap-south-1.aliyuncs.com",
-      'ap-northeast-1': "imagesearch.ap-northeast-1.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("imagesearch", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -126,14 +118,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+   * Adds image information to an Image Search instance.
    * 
    * @remarks
-   * ## Description
+   * ## Usage notes
    * This operation adds image information to an Image Search instance.
-   * ## QPS limit
-   * An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-   * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+   * ## QPS limits
+   * For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+   * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
    * 
    * @param request - AddImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -224,14 +216,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+   * Adds image information to an Image Search instance.
    * 
    * @remarks
-   * ## Description
+   * ## Usage notes
    * This operation adds image information to an Image Search instance.
-   * ## QPS limit
-   * An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-   * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+   * ## QPS limits
+   * For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+   * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
    * 
    * @param request - AddImageRequest
    * @returns AddImageResponse
@@ -311,7 +303,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -319,7 +311,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       addImageReq.picContent = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -328,15 +320,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * CheckImageExists
+   * Checks whether an image exists.
    * 
    * @remarks
-   * ## How-To  
-   * This API is used to query image information in an Image Search instance based on an image.
-   * ## QPS Limit  
-   * The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
-   * ### SDK Version Guide  
-   * Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## Usage notes
+   * This operation queries image information in an Image Search instance based on an image.
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
+   * ### SDK version notes
+   * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - CheckImageExistsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -375,15 +367,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * CheckImageExists
+   * Checks whether an image exists.
    * 
    * @remarks
-   * ## How-To  
-   * This API is used to query image information in an Image Search instance based on an image.
-   * ## QPS Limit  
-   * The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
-   * ### SDK Version Guide  
-   * Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## Usage notes
+   * This operation queries image information in an Image Search instance based on an image.
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
+   * ### SDK version notes
+   * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - CheckImageExistsRequest
    * @returns CheckImageExistsResponse
@@ -394,7 +386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Compares two images and returns a similarity score.
+   * Compares the similarity between two images.
    * 
    * @param request - CompareSimilarByImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -433,7 +425,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Compares two images and returns a similarity score.
+   * Compares the similarity between two images.
    * 
    * @param request - CompareSimilarByImageRequest
    * @returns CompareSimilarByImageResponse
@@ -513,7 +505,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -521,7 +513,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       compareSimilarByImageReq.primaryPicContent = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -536,7 +528,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -544,7 +536,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       compareSimilarByImageReq.secondaryPicContent = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -553,14 +545,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+   * Deletes image information from an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to delete image information from an Image Search instance.
-   * >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
-   * ## QPS limit
-   * The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+   * ## Usage notes
+   * This operation deletes image information from an Image Search instance.
+   * >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
+   * ## QPS limits
+   * The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
    * 
    * @param request - DeleteImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -607,14 +599,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+   * Deletes image information from an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to delete image information from an Image Search instance.
-   * >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
-   * ## QPS limit
-   * The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+   * ## Usage notes
+   * This operation deletes image information from an Image Search instance.
+   * >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
+   * ## QPS limits
+   * The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
    * 
    * @param request - DeleteImageRequest
    * @returns DeleteImageResponse
@@ -625,14 +617,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+   * Queries the information about an Image Search instance by name.
    * 
    * @remarks
-   * ## Operation description
-   * This operation queries instance information from an Image Search instance.
-   * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+   * ## Usage notes
+   * This operation queries the information about an Image Search instance.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
    * 
    * @param request - DetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -663,14 +655,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+   * Queries the information about an Image Search instance by name.
    * 
    * @remarks
-   * ## Operation description
-   * This operation queries instance information from an Image Search instance.
-   * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+   * ## Usage notes
+   * This operation queries the information about an Image Search instance.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
    * 
    * @param request - DetailRequest
    * @returns DetailResponse
@@ -681,15 +673,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+   * Creates a metadata export task for an Image Search instance based on the instance name.
    * 
    * @remarks
-   * ## Operation description
+   * ## Usage notes
    * This operation submits a metadata export task to an Image Search instance.
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
-   * > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+   * The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
+   * > You cannot submit a new metadata export task until the previous one is completed.
    * 
    * @param request - DumpMetaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -720,15 +712,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+   * Creates a metadata export task for an Image Search instance based on the instance name.
    * 
    * @remarks
-   * ## Operation description
+   * ## Usage notes
    * This operation submits a metadata export task to an Image Search instance.
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
-   * > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+   * The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
+   * > You cannot submit a new metadata export task until the previous one is completed.
    * 
    * @param request - DumpMetaRequest
    * @returns DumpMetaResponse
@@ -739,14 +731,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+   * Queries the metadata export tasks in an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
+   * ## Usage notes
    * This operation queries metadata export tasks in an Image Search instance.
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * The default concurrency for query operations is 1. A maximum of one request can be processed per second.
    * 
    * @param request - DumpMetaListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -789,14 +781,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+   * Queries the metadata export tasks in an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
+   * ## Usage notes
    * This operation queries metadata export tasks in an Image Search instance.
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * The default concurrency for query operations is 1. A maximum of one request can be processed per second.
    * 
    * @param request - DumpMetaListRequest
    * @returns DumpMetaListResponse
@@ -807,15 +799,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+   * Creates a batch task for an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to submit a batch task to an Image Search instance.
-   * > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
-   * ## QPS limit
+   * ## Usage notes
+   * This operation submits a batch task to an Image Search instance.
+   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
    * Only one batch task can run at a time.
-   * > You cannot submit a new batch task until the previous batch task is complete.
+   * > You cannot submit a new batch task if the previous batch task is not completed.
    * 
    * @param request - IncreaseInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -858,15 +850,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+   * Creates a batch task for an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to submit a batch task to an Image Search instance.
-   * > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
-   * ## QPS limit
+   * ## Usage notes
+   * This operation submits a batch task to an Image Search instance.
+   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
    * Only one batch task can run at a time.
-   * > You cannot submit a new batch task until the previous batch task is complete.
+   * > You cannot submit a new batch task if the previous batch task is not completed.
    * 
    * @param request - IncreaseInstanceRequest
    * @returns IncreaseInstanceResponse
@@ -877,14 +869,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+   * Queries the batch tasks in an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to query batch tasks in an Image Search instance.
-   * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * ## Usage notes
+   * This operation queries batch tasks in an Image Search instance.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
    * 
    * @param request - IncreaseListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -935,14 +927,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+   * Queries the batch tasks in an Image Search instance.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to query batch tasks in an Image Search instance.
-   * > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+   * ## Usage notes
+   * This operation queries batch tasks in an Image Search instance.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
    * 
    * @param request - IncreaseListRequest
    * @returns IncreaseListResponse
@@ -953,7 +945,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+   * This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
    * 
    * @param request - SearchImageByFilterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -996,7 +988,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+   * This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
    * 
    * @param request - SearchImageByFilterRequest
    * @returns SearchImageByFilterResponse
@@ -1007,14 +999,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+   * Queries image information in an Image Search instance by name.
    * 
    * @remarks
-   * ### Operation description
+   * ### Usage notes
    * This operation queries image information in an Image Search instance by name (ProductId and PicName).
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ### QPS limit
-   * The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ### QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
    * 
    * @param request - SearchImageByNameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1079,14 +1071,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+   * Queries image information in an Image Search instance by name.
    * 
    * @remarks
-   * ### Operation description
+   * ### Usage notes
    * This operation queries image information in an Image Search instance by name (ProductId and PicName).
-   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ### QPS limit
-   * The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+   * > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ### QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
    * 
    * @param request - SearchImageByNameRequest
    * @returns SearchImageByNameResponse
@@ -1097,16 +1089,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+   * Queries the information about images in an Image Search instance based on a specified image.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to search for image information in an Image Search instance by image.
-   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
-   * ### SDK version description
-   * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## Usage notes
+   * This operation queries the information about images in an Image Search instance based on a specified image.
+   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
+   * ### SDK version notes
+   * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - SearchImageByPicRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1175,16 +1167,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+   * Queries the information about images in an Image Search instance based on a specified image.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to search for image information in an Image Search instance by image.
-   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
-   * ## QPS limit
-   * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
-   * ### SDK version description
-   * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## Usage notes
+   * This operation queries the information about images in an Image Search instance based on a specified image.
+   * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
+   * ### SDK version notes
+   * The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - SearchImageByPicRequest
    * @returns SearchImageByPicResponse
@@ -1264,7 +1256,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -1272,7 +1264,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       searchImageByPicReq.picContent = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -1281,16 +1273,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+   * Queries the image information in an Image Search instance based on text.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+   * ## Usage notes
+   * This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
    * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
-   * ## QPS limit
-   * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
-   * ### SDK version description
-   * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
+   * ### SDK version notes
+   * If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - SearchImageByTextRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1347,16 +1339,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+   * Queries the image information in an Image Search instance based on text.
    * 
    * @remarks
-   * ## Operation description
-   * This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+   * ## Usage notes
+   * This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
    * > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
-   * ## QPS limit
-   * You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
-   * ### SDK version description
-   * Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+   * ## QPS limits
+   * You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
+   * ### SDK version notes
+   * If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
    * 
    * @param request - SearchImageByTextRequest
    * @returns SearchImageByTextResponse
@@ -1367,19 +1359,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the image information in an Image Search instance.
+   * Modifies the image information in an Image Search instance.
    * 
    * @remarks
    * ## Usage notes
-   * This operation updates the image information in an Image Search instance based on the product ID and image name.
-   * > - The instance must meet the creation date requirements.
+   * This operation modifies image information in an Image Search instance based on the product ID and image name.
+   * > - The instance must meet specific creation time requirements.
    * <props="china">
-   * - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+   * - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
    * <props="intl">
-   * - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
-   * - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
+   * - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+   * The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
    * 
    * @param request - UpdateImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1456,19 +1448,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the image information in an Image Search instance.
+   * Modifies the image information in an Image Search instance.
    * 
    * @remarks
    * ## Usage notes
-   * This operation updates the image information in an Image Search instance based on the product ID and image name.
-   * > - The instance must meet the creation date requirements.
+   * This operation modifies image information in an Image Search instance based on the product ID and image name.
+   * > - The instance must meet specific creation time requirements.
    * <props="china">
-   * - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+   * - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
    * <props="intl">
-   * - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
-   * - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+   * - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
+   * - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
    * ## QPS limit
-   * The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+   * The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
    * 
    * @param request - UpdateImageRequest
    * @returns UpdateImageResponse
@@ -1476,6 +1468,16 @@ export default class Client extends OpenApi {
   async updateImage(request: $_model.UpdateImageRequest): Promise<$_model.UpdateImageResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateImageWithOptions(request, runtime);
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

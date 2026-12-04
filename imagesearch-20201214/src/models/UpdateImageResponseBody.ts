@@ -7,23 +7,35 @@ export class UpdateImageResponseBody extends $dara.Model {
    * @remarks
    * The error code.
    * 
-   * - 0: The request was successful.
-   * - Non-zero: The request failed.
+   * - 0: Success.
+   * - Non-zero: Failure.
+   * 
+   * @example
+   * 0
    */
   code?: number;
   /**
    * @remarks
    * The error message.
+   * 
+   * @example
+   * success
    */
   message?: string;
   /**
    * @remarks
    * The request ID.
+   * 
+   * @example
+   * E0845DE6-52AF-4B50-9F15-51ED4044E6AB
    */
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
+   * 
+   * @example
+   * true
    */
   success?: boolean;
   static names(): { [key: string]: string } {

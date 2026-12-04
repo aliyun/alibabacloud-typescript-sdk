@@ -13,7 +13,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
-   * The user-defined content.
+   * The custom content.
    * 
    * @example
    * zidingyi
@@ -21,7 +21,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   customContent?: string;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -29,7 +29,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   intAttr?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -37,7 +37,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   intAttr2?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   intAttr3?: number;
   /**
    * @remarks
-   * The integer type attribute.
+   * The integer attribute.
    * 
    * @example
    * 2
@@ -69,7 +69,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
    * test
@@ -77,7 +77,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   strAttr?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
    * test
@@ -85,7 +85,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   strAttr2?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
    * test
@@ -93,7 +93,7 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
   strAttr3?: string;
   /**
    * @remarks
-   * The string type attribute.
+   * The string attribute.
    * 
    * @example
    * test
@@ -145,14 +145,14 @@ export class SearchImageByFilterResponseBodyAuctions extends $dara.Model {
 export class SearchImageByFilterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The product description information returned.
+   * The description information of all returned products.
    */
   auctions?: SearchImageByFilterResponseBodyAuctions[];
   /**
    * @remarks
-   * The error code.
-   * - 0: success.
-   * - Non-zero: failure.
+   * The error code. Valid values:
+   * - 0: The request is successful.
+   * - Non-zero: The request fails.
    * 
    * @example
    * 0
@@ -168,7 +168,7 @@ export class SearchImageByFilterResponseBody extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B3137727-7D6E-488C-BA21-0E034C38A879

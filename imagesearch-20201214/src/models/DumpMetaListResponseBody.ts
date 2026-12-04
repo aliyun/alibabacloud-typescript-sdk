@@ -7,8 +7,8 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
    * @remarks
    * The error code. Valid values:
    * 
-   * - 0: Succeeded.
-   * - Non-zero: Failed.
+   * - 0: The task is successful.
+   * - Non-zero: The task failed.
    * 
    * @example
    * 0
@@ -16,7 +16,7 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 500
@@ -24,7 +24,7 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The URL for downloading the result. The URL is valid for two hours.
+   * The download URL of the result. The URL is valid for 2 hours.
    * 
    * @example
    * https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx
@@ -40,7 +40,7 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The task status. Valid values:
+   * The status of the task. Valid values:
    * - PROCESSING: The task is being processed.
    * - FAIL: The task failed.
    * - SUCCESS: The task is completed.
@@ -59,7 +59,7 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
   utcCreate?: string;
   /**
    * @remarks
-   * The time when the task was last updated. Unit: milliseconds.
+   * The time when the task was updated. Unit: milliseconds.
    * 
    * @example
    * 1629095760000
@@ -101,7 +101,7 @@ export class DumpMetaListResponseBodyDataDumpMetaList extends $dara.Model {
 export class DumpMetaListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The collection of metadata export tasks.
+   * The metadata export tasks.
    */
   dumpMetaList?: DumpMetaListResponseBodyDataDumpMetaList[];
   /**
@@ -114,7 +114,7 @@ export class DumpMetaListResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned.
+   * The number of entries returned on each page.
    * 
    * @example
    * 10
@@ -166,7 +166,7 @@ export class DumpMetaListResponseBody extends $dara.Model {
   data?: DumpMetaListResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B3137727-7D6E-488C-BA21-0E034C38A879

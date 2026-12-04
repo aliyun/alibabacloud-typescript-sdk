@@ -16,7 +16,7 @@ export class DumpMetaResponseBodyData extends $dara.Model {
   dumpMetaStatus?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 500
@@ -48,12 +48,12 @@ export class DumpMetaResponseBodyData extends $dara.Model {
 export class DumpMetaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result of the task execution.
+   * The task execution result.
    */
   data?: DumpMetaResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1

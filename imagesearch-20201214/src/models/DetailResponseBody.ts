@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetailResponseBodyInstance extends $dara.Model {
   /**
    * @remarks
-   * The maximum image capacity of the plan. Unit: 10,000.
+   * The capacity of the service plan. Unit: 10,000.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DetailResponseBodyInstance extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The QPS of the plan.
+   * The QPS of the service plan.
    * 
    * @example
    * 1
@@ -39,8 +39,17 @@ export class DetailResponseBodyInstance extends $dara.Model {
    * @remarks
    * The Image Search model.
    * 
-   * <props="intl">Valid values: 0: product image search. 1: generic image search.
-   * <props="china">Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..
+   * <props="intl">Valid values:
+   * - 0: product image search.
+   * - 1: generic image search.
+   * <props="china">Valid values:
+   * - 0: product image search.
+   * - 1: generic image search.
+   * - 2: fabric search.
+   * - 3 and 7: trademark search.
+   * - 4: copyright search.
+   * - 5: furniture search.
+   * - 6: hardware search.
    * 
    * @example
    * 0
@@ -121,7 +130,7 @@ export class DetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

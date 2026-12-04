@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The action for the authentication request.
+   * The action in the authorization request.
    * 
    * @example
    * xxx
@@ -13,7 +13,7 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   authAction?: string;
   /**
    * @remarks
-   * The authentication principal information.
+   * The display name of the principal.
    * 
    * @example
    * 111
@@ -21,7 +21,7 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the authentication principal.
+   * The ID of the Alibaba Cloud account that owns the principal.
    * 
    * @example
    * 222
@@ -29,7 +29,7 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of the authentication principal.
+   * The type of the principal.
    * 
    * @example
    * SubUser
@@ -37,7 +37,7 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encrypted diagnostic message.
+   * The encoded complete diagnostic message.
    * 
    * @example
    * xxxxxx
@@ -45,9 +45,9 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * Valid values:
-   * - ImplicitDeny: no policy is matched.
-   * - ExplicitDeny: an explicit Deny policy is matched.
+   * The type of the no-permission error. Valid values:
+   * - ImplicitDeny: No policy is matched.
+   * - ExplicitDeny: A Deny policy is explicitly matched.
    * 
    * @example
    * ImplicitDeny
@@ -55,7 +55,7 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
   noPermissionType?: string;
   /**
    * @remarks
-   * The type of the policy that caused the access denial.
+   * The type of the policy that causes the access denial.
    * 
    * @example
    * AccountLevelIdentityBasedPolicy
@@ -97,14 +97,14 @@ export class CompareSimilarByImageResponseBodyAccessDeniedDetail extends $dara.M
 export class CompareSimilarByImageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The authentication response details.
+   * The access denied details.
    */
   accessDeniedDetail?: CompareSimilarByImageResponseBodyAccessDeniedDetail;
   /**
    * @remarks
    * The error code. Valid values:
-   * - 0: success.
-   * - Non-zero: failure.
+   * - 0: The request is successful.
+   * - Non-zero: The request fails.
    * 
    * @example
    * 0
@@ -128,7 +128,7 @@ export class CompareSimilarByImageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The image similarity score. Valid values: 0 to 1.
+   * The similarity score of the images. Valid values: 0 to 1.
    * 
    * @example
    * 0.85
