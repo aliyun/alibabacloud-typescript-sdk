@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListCasCertificatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number. Default value: **1**.
+   * The domain name.
+   * 
+   * @example
+   * www.example.com
+   */
+  domainName?: string;
+  /**
+   * @remarks
+   * The page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +21,7 @@ export class ListCasCertificatesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: an integer from 1 to 1000.
+   * The number of entries per page. Valid values: any integer from 1 to 1000.
    * 
    * @example
    * 20
@@ -21,7 +29,7 @@ export class ListCasCertificatesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The keyword used to perform a fuzzy match on certificate names.
+   * The keyword used for a fuzzy match on certificate names.
    * 
    * @example
    * aliyun
@@ -30,6 +38,7 @@ export class ListCasCertificatesRequest extends $dara.Model {
   securityToken?: string;
   static names(): { [key: string]: string } {
     return {
+      domainName: 'DomainName',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
       searchKeyword: 'SearchKeyword',
@@ -39,6 +48,7 @@ export class ListCasCertificatesRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      domainName: 'string',
       pageNumber: 'number',
       pageSize: 'number',
       searchKeyword: 'string',

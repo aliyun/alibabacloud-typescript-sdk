@@ -53,7 +53,7 @@ export class ListCasCertificatesResponseBodyCertificates extends $dara.Model {
   notAfter?: string;
   /**
    * @remarks
-   * The region where the certificate is located. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+   * The region where the certificate resides. Valid values: **cn-hangzhou** and **ap-southeast-1**.
    * 
    * @example
    * ap-southeast-1

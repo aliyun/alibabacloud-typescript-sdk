@@ -15537,7 +15537,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SSL certificates.
+   * Queries the list of certificates in SSL Certificates Service.
    * 
    * @param request - ListCasCertificatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15546,6 +15546,10 @@ export default class Client extends OpenApi {
   async listCasCertificatesWithOptions(request: $_model.ListCasCertificatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListCasCertificatesResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.domainName)) {
+      query["DomainName"] = request.domainName;
+    }
+
     if (!$dara.isNull(request.pageNumber)) {
       query["PageNumber"] = request.pageNumber;
     }
@@ -15580,7 +15584,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SSL certificates.
+   * Queries the list of certificates in SSL Certificates Service.
    * 
    * @param request - ListCasCertificatesRequest
    * @returns ListCasCertificatesResponse
