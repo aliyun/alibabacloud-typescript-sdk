@@ -21,7 +21,7 @@ export class DescribeApisecEventDetailResponseBody extends $dara.Model {
    * The details of the security event, which are converted into a string in JSON format constructed from a series of parameters.
    * 
    * @example
-   * {\\"location\\":[\\"FR\\",\\"CN\\"],\\"location_type\\":\\"country\\"}
+   * {\"location\":[\"FR\",\"CN\"],\"location_type\":\"country\"}
    */
   detailValue?: string;
   /**

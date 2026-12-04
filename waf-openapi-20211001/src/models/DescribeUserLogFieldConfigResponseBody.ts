@@ -47,7 +47,7 @@ export class DescribeUserLogFieldConfigResponseBody extends $dara.Model {
    * > For more information about the parameters, see the **ExtendConfig** parameter description in the [ModifyUserLogFieldConfig](~~ModifyUserLogFieldConfig~~) operation.
    * 
    * @example
-   * {\\"request_header\\":\\"Ali-Cdn-Real-Ip\\"}
+   * {\"request_header\":\"Ali-Cdn-Real-Ip\"}
    */
   extendConfig?: string;
   /**
@@ -65,7 +65,7 @@ export class DescribeUserLogFieldConfigResponseBody extends $dara.Model {
    * > For more information about the parameters, see the **LogDeliveryStrategy** parameter description in the [ModifyUserLogFieldConfig](~~ModifyUserLogFieldConfig~~) operation.
    * 
    * @example
-   * [{\\"logType\\":\\"blockLog\\",\\"rate\\":100},{\\"logType\\":\\"normalRequestLog\\",\\"rate\\":100},{\\"logType\\":\\"checkLog\\",\\"rate\\":100}]
+   * [{\"logType\":\"blockLog\",\"rate\":100},{\"logType\":\"normalRequestLog\",\"rate\":100},{\"logType\":\"checkLog\",\"rate\":100}]
    */
   logDeliveryStrategy?: string;
   /**

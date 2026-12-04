@@ -42,7 +42,7 @@ export class DescribeHybridCloudClusterRulesResponseBodyData extends $dara.Model
    * - **substance**: the value of the rule.
    * 
    * @example
-   * {\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
+   * {\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
    */
   ruleConfig?: string;
   /**

@@ -7,7 +7,7 @@ export class DescribeCommonLogFieldsShrinkRequest extends $dara.Model {
    * @remarks
    * The ID of the WAF instance.
    * 
-   * > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
+   * > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
    * 
    * This parameter is required.
    * 
@@ -17,11 +17,9 @@ export class DescribeCommonLogFieldsShrinkRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether to query for default log fields.
-   * 
-   * - **true**: Queries for default log fields.
-   * 
-   * - **false**: Queries for non-default log fields.
+   * Specifies whether the log field is a default field.
+   * - **true**: The log field is a default field.
+   * - **false**: The log field is not a default field.
    * 
    * @example
    * true
@@ -29,11 +27,10 @@ export class DescribeCommonLogFieldsShrinkRequest extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * Specifies whether to query for required log fields.
+   * Specifies whether the log field is required.
    * 
-   * - **true**: Queries for required log fields.
-   * 
-   * - **false**: Queries for non-required log fields.
+   * - **true**: The log field is required.
+   * - **false**: The log field is not required.
    * 
    * @example
    * false

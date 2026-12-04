@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCloudResourceRequestListenCertificates extends $dara.Model {
   /**
    * @remarks
-   * The certificate type for the HTTPS protocol. Valid values:
+   * The certificate type for HTTPS. Valid values:
    * 
-   * - **default**: default certificate.
+   * - **default**: The default certificate.
    * 
-   * - **extension**: extended certificate.
+   * - **extension**: The extension certificate.
    * 
    * @example
    * default
@@ -54,13 +54,13 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   certificates?: ModifyCloudResourceRequestListenCertificates[];
   /**
    * @remarks
-   * The type of cipher suite to add. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+   * The type of cipher suite to add. This parameter takes effect only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
    * 
-   * - **1**: all cipher suites.
+   * - **1**: All cipher suites.
    * 
-   * - **2**: strong cipher suites. This value can be selected only when **TLSVersion** is set to **tlsv1.2**.
+   * - **2**: Strong cipher suites. You can select this value only when **TLSVersion** is set to **tlsv1.2**.
    * 
-   * - **99**: custom cipher suites. This value can be selected only when TLSVersion is not set to tlsv1.3.
+   * - **99**: Custom cipher suites. You can select this value only when **TLSVersion** is not set to **tlsv1.3**.
    * 
    * @example
    * 1
@@ -73,13 +73,13 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   customCiphers?: string[];
   /**
    * @remarks
-   * Specifies whether TLS 1.3 is supported. Valid values:
+   * Specifies whether to support TLS 1.3. Valid values:
    * 
    * - **true**: TLS 1.3 is supported.
    * 
    * - **false**: TLS 1.3 is not supported.
    * 
-   * > This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol. When TLSVersion is set to tlsv1.3, this value must be true.
+   * > This parameter takes effect only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. If **TLSVersion** is set to **tlsv1.3**, you must set this parameter to **true**.
    * 
    * @example
    * true
@@ -90,11 +90,11 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   enableTLSv3?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable HTTP/2. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+   * Specifies whether to enable HTTP/2. This parameter takes effect only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
    * 
    * - **true**: HTTP/2 is enabled.
    * 
-   * - **false** (default): HTTP/2 is not enabled.
+   * - **false**: HTTP/2 is not enabled. This is the default value.
    * 
    * @example
    * true
@@ -102,7 +102,7 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   http2Enabled?: boolean;
   /**
    * @remarks
-   * The port of the cloud service connected to WAF.
+   * The port of the cloud service that is added to WAF.
    * 
    * @example
    * 80
@@ -132,7 +132,7 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   resourceInstanceId?: string;
   /**
    * @remarks
-   * The cloud service type.
+   * The type of the cloud service.
    * 
    * @example
    * clb7
@@ -142,15 +142,15 @@ export class ModifyCloudResourceRequestListen extends $dara.Model {
   resourceProduct?: string;
   /**
    * @remarks
-   * The TLS version to add. This parameter is used only when **HttpsPorts** is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+   * The TLS version to add. This parameter takes effect only when **HttpsPorts** is not empty, which indicates that the domain name uses HTTPS. Valid values:
    * 
-   * - **tlsv1**: Supports TLS 1.0 and later. Provides the highest compatibility and the lowest security.
+   * - **tlsv1**: Supports TLS 1.0 and later. This value provides the highest compatibility but lower security.
    * 
-   * - **tlsv1.1**: Supports TLS 1.1 and later. Provides good compatibility and good security.
+   * - **tlsv1.1**: Supports TLS 1.1 and later. This value provides good compatibility and security.
    * 
-   * - **tlsv1.2**: Supports TLS 1.2 and later. Provides good compatibility and the highest security.
+   * - **tlsv1.2**: Supports TLS 1.2 and later. This value provides good compatibility and the highest security.
    * 
-   * - **tlsv1.3**: Supports only TLS 1.3. Provides the highest security and the lowest compatibility.
+   * - **tlsv1.3**: Supports only TLS 1.3. This value provides the highest security but lower compatibility.
    * 
    * @example
    * tlsv1.2
@@ -212,7 +212,7 @@ export class ModifyCloudResourceRequestRedirectRequestHeaders extends $dara.Mode
   key?: string;
   /**
    * @remarks
-   * The value set for the custom request header field.
+   * The value of the custom request header field.
    * 
    * @example
    * value1
@@ -244,11 +244,11 @@ export class ModifyCloudResourceRequestRedirectRequestHeaders extends $dara.Mode
 export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable persistent connections. Valid values:
+   * Specifies whether to maintain persistent connections. Valid values:
    * 
-   * - **true** (default): Persistent connections are enabled.
+   * - **true**: Persistent connections are maintained. This is the default value.
    * 
-   * - **false**: Persistent connections are not enabled.
+   * - **false**: Persistent connections are not maintained.
    * 
    * @example
    * true
@@ -256,9 +256,9 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   keepalive?: boolean;
   /**
    * @remarks
-   * The number of requests that can reuse a persistent connection. Valid values: 60 to 1000.
+   * The number of requests that reuse a persistent connection. Valid values: 60 to 1000.
    * 
-   * > After persistent connections are enabled, this parameter specifies how many requests can reuse a persistent connection.
+   * > The number of requests that can reuse a persistent connection after persistent connections are enabled.
    * 
    * @example
    * 1000
@@ -266,9 +266,9 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   keepaliveRequests?: number;
   /**
    * @remarks
-   * The idle timeout period for persistent connections. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.
+   * The timeout period for an idle persistent connection. Valid values: 10 to 3600. Default value: 3600. Unit: seconds.
    * 
-   * > Specifies how long an idle persistent connection can remain open before it is released.
+   * > The idle time after which a reused persistent connection is released.
    * 
    * @example
    * 15
@@ -276,7 +276,7 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   keepaliveTimeout?: number;
   /**
    * @remarks
-   * The maximum request body size. Valid values: 2 to 10. Default value: 2. Unit: GB.
+   * The maximum size of the request body. Valid values: 2 to 10. Default value: 2. Unit: GB.
    * 
    * @example
    * 2
@@ -284,8 +284,7 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   maxBodySize?: number;
   /**
    * @remarks
-   * The read timeout period. Unit: seconds.
-   * Valid values: 1 to 3600.
+   * The read timeout period. Unit: seconds. Valid values: 1 to 3600.
    * 
    * @example
    * 1
@@ -293,13 +292,12 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   readTimeout?: number;
   /**
    * @remarks
-   * The traffic mark fields and values of the domain name, which are used to mark traffic processed by WAF.
+   * The traffic marking field and value for the domain name, which are used to mark traffic processed by WAF.
    */
   requestHeaders?: ModifyCloudResourceRequestRedirectRequestHeaders[];
   /**
    * @remarks
-   * The write timeout period. Unit: seconds.
-   * Valid values: 1 to 3600.
+   * The write timeout period. Unit: seconds. Valid values: 1 to 3600.
    * 
    * @example
    * 1
@@ -307,13 +305,13 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   writeTimeout?: number;
   /**
    * @remarks
-   * The method that WAF uses to obtain the originating IP address of the client. Valid values:
+   * The method that WAF uses to obtain the actual IP address of the client. Valid values:
    * 
-   * - **0**: The client access traffic is not forwarded by any other Layer 7 proxy before reaching WAF.
+   * - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
    * 
-   * - **1**: WAF reads the first value in the X-Forwarded-For (XFF) header as the client IP address.
+   * - **1**: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.
    * 
-   * - **2**: WAF reads the value of a custom header field that you specify as the client IP address.
+   * - **2**: WAF reads the value of a custom header field that you specify in the request as the client IP address.
    * 
    * @example
    * 0
@@ -321,18 +319,18 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
   xffHeaderMode?: number;
   /**
    * @remarks
-   * The list of custom fields used to obtain the client IP address, in the format of **["header1","header2",……]**.
+   * The list of custom header fields used to obtain the client IP address. The value is in the **["header1","header2",...]** format.
    * 
-   * > This parameter is required only when **XffHeaderMode** is set to 2, which indicates that WAF reads the value of a custom header field that you specify as the client IP address.
+   * > This parameter is required only when **XffHeaderMode** is set to **2**, which indicates that WAF reads the value of a custom header field that you specify in the request as the client IP address.
    */
   xffHeaders?: string[];
   /**
    * @remarks
-   * Specifies whether to use X-Forward-For-Proto to pass the protocol used by WAF. Valid values:
+   * Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:
    * 
-   * - **true** (default): The protocol used by WAF is passed.
+   * - **true**: The WAF protocol is passed. This is the default value.
    * 
-   * - **false**: The protocol used by WAF is not passed.
+   * - **false**: The WAF protocol is not passed.
    * 
    * @example
    * true
@@ -386,9 +384,9 @@ export class ModifyCloudResourceRequestRedirect extends $dara.Model {
 export class ModifyCloudResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the connected resource, which is automatically generated by WAF during cloud native mode connection.
+   * The ID of the added resource, which is automatically generated by WAF in cloud native mode.
    * 
-   * > You can call [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) to connect a resource and then view the resource ID in the response.
+   * > You can call the [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) operation to add a resource and view the resource ID in the response.
    * 
    * @example
    * lb-***-80-clb7
@@ -398,7 +396,7 @@ export class ModifyCloudResourceRequest extends $dara.Model {
    * @remarks
    * The ID of the WAF instance.
    * 
-   * > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the current WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
    * 
    * This parameter is required.
    * 
@@ -408,7 +406,7 @@ export class ModifyCloudResourceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The listening configuration.
+   * The listener configuration.
    * 
    * This parameter is required.
    */

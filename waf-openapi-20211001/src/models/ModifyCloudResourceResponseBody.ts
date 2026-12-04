@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCloudResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The connected resource ID.
+   * The ID of the added resource.
    * 
    * @example
    * lb-xxx-80-clb7
@@ -13,7 +13,7 @@ export class ModifyCloudResourceResponseBody extends $dara.Model {
   cloudResource?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D7861F61-5B61-46CE-A47C-***

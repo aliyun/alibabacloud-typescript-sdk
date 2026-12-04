@@ -68,7 +68,7 @@ export class CreateDefenseResourceShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * {\\"domain\\": \\"zhhclb4test096-05111.test.com\\"}
+   * {\"domain\": \"zhhclb4test096-05111.test.com\"}
    */
   detail?: string;
   /**

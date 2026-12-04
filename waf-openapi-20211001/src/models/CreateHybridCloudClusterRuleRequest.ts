@@ -60,8 +60,8 @@ export class CreateHybridCloudClusterRuleRequest extends $dara.Model {
    * - **substance**: the rule value
    * 
    * @example
-   * full volume drainage:{\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
-   * Specified partial drainage：{\\"check_mode\\": \\"part\\", \\"type\\": \\"exact\\", \\"substance\\": \\"12222\\"}
+   * full volume drainage:{\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
+   * Specified partial drainage：{\"check_mode\": \"part\", \"type\": \"exact\", \"substance\": \"12222\"}
    */
   ruleConfig?: string;
   /**

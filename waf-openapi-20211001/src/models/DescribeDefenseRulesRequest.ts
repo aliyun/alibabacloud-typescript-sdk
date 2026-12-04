@@ -52,7 +52,7 @@ export class DescribeDefenseRulesRequest extends $dara.Model {
    * > The query results for protection rules vary based on the query conditions. For more information, see **Query parameter details**.
    * 
    * @example
-   * {\\"name\\":\\"IPblock_20220822_10\\",\\"scene\\":\\"custom_acl\\",\\"templateId\\":5327}
+   * {\"name\":\"IPblock_20220822_10\",\"scene\":\"custom_acl\",\"templateId\":5327}
    */
   query?: string;
   /**

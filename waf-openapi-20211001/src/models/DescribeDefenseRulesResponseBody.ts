@@ -18,7 +18,7 @@ export class DescribeDefenseRulesResponseBodyRules extends $dara.Model {
    * The details of the protection rule. The value is a JSON string. For more information, see the **description of the Rule parameter** in [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html).
    * 
    * @example
-   * {\\"policyId\\":1012,\\"action\\":\\"block\\"}
+   * {\"policyId\":1012,\"action\":\"block\"}
    */
   config?: string;
   /**
@@ -128,7 +128,7 @@ export class DescribeDefenseRulesResponseBodyRules extends $dara.Model {
    * This parameter is deprecated.
    * 
    * @example
-   * {\\"DetectType\\":\\"sqli\\"}
+   * {\"DetectType\":\"sqli\"}
    * 
    * @deprecated
    */

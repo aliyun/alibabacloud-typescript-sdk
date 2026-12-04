@@ -23,7 +23,7 @@ export class ModifyResourceLogFieldConfigRequest extends $dara.Model {
    * > For more information, see the **Log delivery extension configuration** parameter description.
    * 
    * @example
-   * {\\"request_header\\":\\"Ali-Cdn-Real-Ip\\"}
+   * {\"request_header\":\"Ali-Cdn-Real-Ip\"}
    */
   extendConfig?: string;
   /**
@@ -58,7 +58,7 @@ export class ModifyResourceLogFieldConfigRequest extends $dara.Model {
    * > For more information, see the **Log delivery strategy** parameter description.
    * 
    * @example
-   * [{\\"logType\\":\\"blockLog\\",\\"rate\\":100},{\\"logType\\":\\"normalRequestLog\\",\\"rate\\":100},{\\"logType\\":\\"checkLog\\",\\"rate\\":100}]
+   * [{\"logType\":\"blockLog\",\"rate\":100},{\"logType\":\"normalRequestLog\",\"rate\":100},{\"logType\":\"checkLog\",\"rate\":100}]
    */
   logDeliveryStrategy?: string;
   /**

@@ -8,7 +8,7 @@ export class DescribeDefenseRuleResponseBodyRule extends $dara.Model {
    * The details of the protection rule, which is a string converted from a JSON object constructed with a series of parameters. For more information, refer to the **protection rule parameter description** in [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html).
    * 
    * @example
-   * {\\"status\\":1,\\"policyId\\":1012,\\"action\\":\\"block\\"}
+   * {\"status\":1,\"policyId\":1012,\"action\":\"block\"}
    */
   config?: string;
   /**

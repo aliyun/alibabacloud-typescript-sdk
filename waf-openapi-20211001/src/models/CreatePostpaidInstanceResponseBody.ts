@@ -13,7 +13,7 @@ export class CreatePostpaidInstanceResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 73A4E786-8235-50C0-9631-87C8****4A36

@@ -67,7 +67,7 @@ export class ModifyHybridCloudClusterRuleRequest extends $dara.Model {
    * - **substance**: the rule value.
    * 
    * @example
-   * {\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
+   * {\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
    */
   ruleConfig?: string;
   /**

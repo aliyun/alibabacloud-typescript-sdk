@@ -6,9 +6,7 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
   /**
    * @remarks
    * Indicates whether the log field is a default field.
-   * 
    * - **true**: The log field is a default field.
-   * 
    * - **false**: The log field is not a default field.
    * 
    * @example
@@ -17,10 +15,9 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
   isDefault?: boolean;
   /**
    * @remarks
-   * Indicates whether the log field is required.
+   * Specifies whether the log field is required.
    * 
    * - **true**: The log field is required.
-   * 
    * - **false**: The log field is not required.
    * 
    * @example
@@ -29,9 +26,9 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
   isRequired?: boolean;
   /**
    * @remarks
-   * The name of the log field.
+   * The log field.
    * 
-   * > For more information about the log fields, see [**Log field descriptions**](https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR).
+   * > For more information about the meanings of specific log fields, see the **WAF official documentation** ([**Log field descriptions**](https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs)).
    * 
    * @example
    * final_action
@@ -42,15 +39,27 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
    * The status of the log field. Valid values:
    * 
    * - **0**: offline.
-   * 
    * - **1**: online or in use.
-   * 
-   * - **2**: about to be unpublished.
-   * 
-   * - **3**: about to be published.
+   * - **2**: pending offline.
+   * - **3**: pending online.
    * 
    * @example
    * 1
+   */
+  logKeyStatus?: number;
+  /**
+   * @remarks
+   * The status of the log field. Valid values:
+   * 
+   * - **0**: offline.
+   * - **1**: online or in use.
+   * - **2**: pending offline.
+   * - **3**: pending online.
+   * 
+   * @example
+   * false
+   * 
+   * @deprecated
    */
   status?: boolean;
   static names(): { [key: string]: string } {
@@ -58,6 +67,7 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
       isDefault: 'IsDefault',
       isRequired: 'IsRequired',
       logKey: 'LogKey',
+      logKeyStatus: 'LogKeyStatus',
       status: 'Status',
     };
   }
@@ -67,6 +77,7 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
       isDefault: 'boolean',
       isRequired: 'boolean',
       logKey: 'string',
+      logKeyStatus: 'number',
       status: 'boolean',
     };
   }
@@ -83,12 +94,12 @@ export class DescribeCommonLogFieldsResponseBodyLogFieldList extends $dara.Model
 export class DescribeCommonLogFieldsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of log fields returned.
+   * The list of log fields.
    */
   logFieldList?: DescribeCommonLogFieldsResponseBodyLogFieldList[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * AB0775EB-2594-598A-97E1-51B1*******
@@ -96,7 +107,7 @@ export class DescribeCommonLogFieldsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of log fields returned.
+   * The total number of log fields.
    * 
    * @example
    * 6

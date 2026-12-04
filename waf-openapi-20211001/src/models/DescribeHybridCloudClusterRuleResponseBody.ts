@@ -24,7 +24,7 @@ export class DescribeHybridCloudClusterRuleResponseBodyClusterRule extends $dara
    * - **substance**: The rule value.
    * 
    * @example
-   * {\\"check_mode\\":\\"all\\",\\"exclude\\":{\\"exact\\":[],\\"regex\\":[]}}
+   * {\"check_mode\":\"all\",\"exclude\":{\"exact\":[],\"regex\":[]}}
    */
   ruleConfig?: string;
   /**

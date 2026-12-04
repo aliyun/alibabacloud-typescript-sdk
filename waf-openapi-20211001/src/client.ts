@@ -1514,7 +1514,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the POC feature trial.
+   * Enables the trial of the POC feature.
+   * 
+   * @remarks
+   * Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
    * 
    * @param request - CreatePocFunctionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1557,7 +1560,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the POC feature trial.
+   * Enables the trial of the POC feature.
+   * 
+   * @remarks
+   * Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
    * 
    * @param request - CreatePocFunctionRequest
    * @returns CreatePocFunctionResponse
@@ -1568,17 +1574,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+   * Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
    * 
    * @remarks
-   * Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+   * Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
    * 
-   * @param request - CreatePostpaidInstanceRequest
+   * @param tmpReq - CreatePostpaidInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns CreatePostpaidInstanceResponse
    */
-  async createPostpaidInstanceWithOptions(request: $_model.CreatePostpaidInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreatePostpaidInstanceResponse> {
-    request.validate();
+  async createPostpaidInstanceWithOptions(tmpReq: $_model.CreatePostpaidInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreatePostpaidInstanceResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreatePostpaidInstanceShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.saleSpec)) {
+      request.saleSpecShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.saleSpec, "SaleSpec", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
@@ -1586,6 +1598,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.resourceManagerResourceGroupId)) {
       query["ResourceManagerResourceGroupId"] = request.resourceManagerResourceGroupId;
+    }
+
+    if (!$dara.isNull(request.saleSpecShrink)) {
+      query["SaleSpec"] = request.saleSpecShrink;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -1606,10 +1622,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+   * Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
    * 
    * @remarks
-   * Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+   * Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
    * 
    * @param request - CreatePostpaidInstanceRequest
    * @returns CreatePostpaidInstanceResponse
@@ -1864,7 +1880,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+   * Cancels cloud native mode. Only ECS and CLB are supported.
    * 
    * @param request - DeleteCloudResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1919,7 +1935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+   * Cancels cloud native mode. Only ECS and CLB are supported.
    * 
    * @param request - DeleteCloudResourceRequest
    * @returns DeleteCloudResourceResponse
@@ -5956,7 +5972,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+   * Queries all log fields supported by Simple Log Service for WAF.
    * 
    * @param tmpReq - DescribeCommonLogFieldsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6013,7 +6029,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+   * Queries all log fields supported by Simple Log Service for WAF.
    * 
    * @param request - DescribeCommonLogFieldsRequest
    * @returns DescribeCommonLogFieldsResponse
@@ -13970,7 +13986,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the configuration of a cloud service that is connected to WAF.
+   * Modifies the configuration of a cloud service that is added to WAF.
    * 
    * @param tmpReq - ModifyCloudResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14031,7 +14047,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the configuration of a cloud service that is connected to WAF.
+   * Modifies the configuration of a cloud service that is added to WAF.
    * 
    * @param request - ModifyCloudResourceRequest
    * @returns ModifyCloudResourceResponse

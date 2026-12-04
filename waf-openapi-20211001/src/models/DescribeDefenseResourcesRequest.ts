@@ -76,7 +76,7 @@ export class DescribeDefenseResourcesRequest extends $dara.Model {
    * > The returned protected objects vary based on the query conditions. For more information, see **Description of the Query parameter**.
    * 
    * @example
-   * {\\"product\\":\\"waf\\"}
+   * {\"product\":\"waf\"}
    */
   query?: string;
   /**

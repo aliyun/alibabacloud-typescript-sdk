@@ -8,7 +8,7 @@ export class DescribePostpayBillsResponseBodyBillDetail extends $dara.Model {
    * The bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to **Supplementary description of response parameters**.
    * 
    * @example
-   * {\\"aiWhiteListTemplateCount\\":4,\\"apisecResourceCount\\":2,\\"botAppTemplateCount\\":1,\\"botWebTemplateCount\\":4,\\"ccRuleCount\\":1,\\"customAclAdvanceRuleCount\\":4,\\"customResponseRuleCount\\":5,\\"dlpRuleCount\\":1,\\"gslb\\":1,\\"instanceFee\\":1,\\"ipv6\\":1,\\"nonPort\\":1,\\"qps\\":0,\\"regionBlockRuleCount\\":1,\\"threatIntelligenceTemplateCount\\":1,\\"wafBaseTemplateCount\\":4}
+   * {\"aiWhiteListTemplateCount\":4,\"apisecResourceCount\":2,\"botAppTemplateCount\":1,\"botWebTemplateCount\":4,\"ccRuleCount\":1,\"customAclAdvanceRuleCount\":4,\"customResponseRuleCount\":5,\"dlpRuleCount\":1,\"gslb\":1,\"instanceFee\":1,\"ipv6\":1,\"nonPort\":1,\"qps\":0,\"regionBlockRuleCount\":1,\"threatIntelligenceTemplateCount\":1,\"wafBaseTemplateCount\":4}
    */
   chargeData?: string;
   /**
@@ -24,7 +24,7 @@ export class DescribePostpayBillsResponseBodyBillDetail extends $dara.Model {
    * The Credit bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to **Supplementary description of response parameters**.
    * 
    * @example
-   * {\\"apisecTraffic\\":\\"8000\\",\\"apisecResourceCount\\":\\"3\\"}
+   * {\"apisecTraffic\":\"8000\",\"apisecResourceCount\":\"3\"}
    */
   creditChargeData?: string;
   /**

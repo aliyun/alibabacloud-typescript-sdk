@@ -429,7 +429,7 @@ export class DescribeHybridCloudResourceDetailResponseBodyDomainRedirect extends
    * - **rs**: Array type.
    * 
    * @example
-   * [{\\"backupRs\\":[],\\"location\\":\\"v3-test\\",\\"locationId\\":1148,\\"rs\\":[\\"39.98.217.197\\",\\"2.2.2.2\\"]}]
+   * [{\"backupRs\":[],\"location\":\"v3-test\",\"locationId\":1148,\"rs\":[\"39.98.217.197\",\"2.2.2.2\"]}]
    */
   routingRules?: string;
   /**

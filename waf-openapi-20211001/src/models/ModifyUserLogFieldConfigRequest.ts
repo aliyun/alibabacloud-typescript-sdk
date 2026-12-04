@@ -19,7 +19,7 @@ export class ModifyUserLogFieldConfigRequest extends $dara.Model {
    * > For more information, see the **Log delivery extended configuration** parameter description.
    * 
    * @example
-   * {\\"request_header\\":\\"App-Id,channelCode\\"}
+   * {\"request_header\":\"App-Id,channelCode\"}
    */
   extendConfig?: string;
   /**
@@ -54,7 +54,7 @@ export class ModifyUserLogFieldConfigRequest extends $dara.Model {
    * > For more information, see the **Log delivery strategy** parameter description.
    * 
    * @example
-   * [{\\"logType\\":\\"blockLog\\",\\"rate\\":100},{\\"logType\\":\\"normalRequestLog\\",\\"rate\\":100},{\\"logType\\":\\"checkLog\\",\\"rate\\":100}]
+   * [{\"logType\":\"blockLog\",\"rate\":100},{\"logType\":\"normalRequestLog\",\"rate\":100},{\"logType\":\"checkLog\",\"rate\":100}]
    */
   logDeliveryStrategy?: string;
   /**

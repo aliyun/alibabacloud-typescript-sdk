@@ -7,7 +7,7 @@ export class CreatePocFunctionRequest extends $dara.Model {
    * @remarks
    * The ID of the WAF instance.
    * 
-   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
+   * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,9 @@ export class CreatePocFunctionRequest extends $dara.Model {
   /**
    * @remarks
    * The region where the WAF instance resides. Valid values:
+   * 
    * - **cn-hangzhou**: the Chinese mainland
+   * 
    * - **ap-southeast-1**: outside the Chinese mainland
    * 
    * @example
@@ -37,8 +39,8 @@ export class CreatePocFunctionRequest extends $dara.Model {
    * @remarks
    * The type of the POC feature trial. Valid values:
    * - **apisec**: API security
-   * - **botWeb**: bot management for web
-   * - **botApp**: bot management for apps
+   * - **botWeb**: web protection in Bot Management
+   * - **botApp**: app protection in Bot Management
    * - **largeLanguageModel**: AI application protection
    * 
    * This parameter is required.
