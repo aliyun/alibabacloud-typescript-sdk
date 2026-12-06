@@ -1,18 +1,60 @@
 import * as $dara from '@darabonba/typescript';
 export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
+    /**
+     * @remarks
+     * The SHA-256 digest of the build artifact for this build. The value starts with sha256:.
+     *
+     * @example
+     * sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+     */
     artifactDigest?: string;
+    /**
+     * @remarks
+     * The review order number returned after WeChat accepts the review submission for this candidate. This field is returned as a string.
+     *
+     * @example
+     * 123456789
+     */
     auditId?: string;
+    /**
+     * @remarks
+     * The ID of the binding record generated after the server associates the upload ticket with the artifact.
+     *
+     * @example
+     * bind-123e4567-e89b-42d3-a456-426614174000
+     */
     bindingId?: string;
     /**
      * @remarks
-     * Indicates whether quick rollback is supported.
+     * Specifies whether quick rollback is supported.
      *
      * @example
      * true
      */
     canQuickRevert?: string;
+    /**
+     * @remarks
+     * The candidate version ID of the WeChat mini program bound to the publishing order.
+     *
+     * @example
+     * cand-123e4567-e89b-42d3-a456-426614174000
+     */
     candidateId?: string;
+    /**
+     * @remarks
+     * The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is ready and pending user confirmation.
+     *
+     * @example
+     * PENDING_CONFIRMATION
+     */
     candidateStatus?: string;
+    /**
+     * @remarks
+     * The Git commit hash used for this build.
+     *
+     * @example
+     * 0123456789abcdef0123456789abcdef01234567
+     */
     commitHash?: string;
     /**
      * @remarks
@@ -24,7 +66,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     currentStep?: string;
     /**
      * @remarks
-     * The code of the current publish step.
+     * The code of the current publishing step.
      *
      * @example
      * INIT
@@ -48,7 +90,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The publish process.
+     * The publishing process.
      *
      * @example
      * abc
@@ -56,7 +98,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     errorStep?: string;
     /**
      * @remarks
-     * The code of the publish step where the error occurred.
+     * The code of the publishing step where the error occurred.
      *
      * @example
      * BUILDING
@@ -73,7 +115,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
      *
      * - `true`: The call is successful.
      *
-     * - `false`: The call fails.
+     * - `false`: The call failed.
      *
      * @example
      * True
@@ -89,7 +131,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     msg?: string;
     /**
      * @remarks
-     * The sort order. Valid values: ASC and DESC.
+     * The sort order.
      *
      * @example
      * DESC
@@ -97,7 +139,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     orderType?: string;
     /**
      * @remarks
-     * The code of the publish order type.
+     * The code of the publishing order type.
      *
      * @example
      * DEPLOY
@@ -105,22 +147,71 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     orderTypeCode?: string;
     /**
      * @remarks
-     * The completion percentage of the task.
+     * The task completion percentage.
      *
      * @example
      * 20
      */
     percent?: number;
+    /**
+     * @remarks
+     * The AppID of the WeChat mini program bound to this release.
+     *
+     * @example
+     * wx0000000000000000
+     */
     platformAppid?: string;
+    /**
+     * @remarks
+     * The plugin declaration fingerprint of this candidate, used to verify whether the declaration remains consistent upon confirmation.
+     *
+     * @example
+     * sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+     */
     pluginDeclarationHash?: string;
+    /**
+     * @remarks
+     * The plugin declaration detection state of this artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
+     *
+     * @example
+     * NO_PLUGINS_CONFIRMED
+     */
     pluginState?: string;
+    /**
+     * @remarks
+     * The ID of the privacy statement draft associated with the current candidate.
+     *
+     * @example
+     * draft-123e4567-e89b-42d3-a456-426614174000
+     */
     privacyDraftId?: string;
+    /**
+     * @remarks
+     * The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
+     *
+     * @example
+     * sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+     */
     privacyRevision?: string;
+    /**
+     * @remarks
+     * The structured diagnostics of the publishing process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
+     *
+     * @example
+     * {"schema":"wxz.weapp-diagnostic/v1","stage":"WECHAT_UPLOAD","reason":"UPLOAD_UNKNOWN","action":"CHECK_STATUS","title":"Upload result pending verification","summary":"Query the status of the original publishing order first."}
+     */
     publishDiagnostics?: string;
+    /**
+     * @remarks
+     * The publishing purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+     *
+     * @example
+     * PROD
+     */
     publishEnv?: string;
     /**
      * @remarks
-     * The publish number.
+     * The publishing number.
      *
      * @example
      * 123
@@ -128,7 +219,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     publishNumber?: string;
     /**
      * @remarks
-     * The publish order ID.
+     * The publishing order number.
      *
      * @example
      * 123
@@ -136,7 +227,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     publishOrderId?: number;
     /**
      * @remarks
-     * The scheduled publish time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
+     * The scheduled publishing time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
      *
      * Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
      *
@@ -144,6 +235,13 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
      * 123123
      */
     publishTime?: string;
+    /**
+     * @remarks
+     * The readback state of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+     *
+     * @example
+     * READY
+     */
     readbackStatus?: string;
     /**
      * @remarks
@@ -155,7 +253,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     siteId?: string;
     /**
      * @remarks
-     * The list of publish step codes.
+     * The list of publishing step codes.
      */
     stepCodes?: string[];
     /**
@@ -165,17 +263,59 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
     steps?: string[];
     /**
      * @remarks
-     * The publish subchannel.
+     * The publishing subchannel.
      *
      * @example
      * wx0123456789abcdef
      */
     subchannel?: string;
+    /**
+     * @remarks
+     * The processing state of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
+     *
+     * @example
+     * SUBMITTED
+     */
     submitIntentStatus?: string;
+    /**
+     * @remarks
+     * The last update time of the publishing status, in Unix timestamp format and measured in milliseconds.
+     *
+     * @example
+     * 1795363200000
+     */
     updatedAt?: number;
+    /**
+     * @remarks
+     * The ID of the attempt record used to distinguish different upload executions under the same candidate.
+     *
+     * @example
+     * attempt-123e4567-e89b-42d3-a456-426614174000
+     */
     uploadAttemptId?: string;
+    /**
+     * @remarks
+     * The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
+     *
+     * @example
+     * RELEASED
+     */
     uploadLeaseState?: string;
+    /**
+     * @remarks
+     * The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to this candidate.
+     *
+     * @example
+     * 1
+     */
     uploadSequence?: number;
+    /**
+     * @remarks
+     * The processing state of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to this ticket is confirmed as completed.
+     *
+     * @example
+     * UPLOADED
+     */
     uploadTicketState?: string;
     static names(): {
         [key: string]: string;
@@ -191,7 +331,7 @@ export declare class GetAppPublishStatusResponseBodyModule extends $dara.Model {
 export declare class GetAppPublishStatusResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The details of the access denial.
+     * The detailed reasons for access denial.
      *
      * @example
      * {}

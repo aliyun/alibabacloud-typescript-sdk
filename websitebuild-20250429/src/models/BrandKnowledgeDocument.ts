@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BrandKnowledgeDocument extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the content is sufficient to be considered for plan summary candidates.
+   * Specifies whether the content is sufficient to be included as a candidate for plan summaries.
    */
   contentSufficient?: boolean;
   /**
@@ -18,7 +18,7 @@ export class BrandKnowledgeDocument extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The creation time in Unix milliseconds.
+   * The creation time in UNIX milliseconds.
    * 
    * @example
    * 1735660800000
@@ -34,7 +34,7 @@ export class BrandKnowledgeDocument extends $dara.Model {
    * The display title.
    * 
    * @example
-   * Wanxiaozhi product introduction
+   * Wanxiaozhi Product Introduction
    */
   displayTitle?: string;
   /**
@@ -47,12 +47,17 @@ export class BrandKnowledgeDocument extends $dara.Model {
   docCategory?: string;
   /**
    * @remarks
-   * The ID of the brand knowledge document.
+   * The brand knowledge document ID.
    * 
    * @example
    * bkd_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
    */
   documentId?: string;
+  /**
+   * @remarks
+   * Specifies whether the brand material corresponding to the document is enabled for retrieval.
+   */
+  enabled?: boolean;
   /**
    * @remarks
    * The stable error code for main processing failures.
@@ -84,10 +89,26 @@ export class BrandKnowledgeDocument extends $dara.Model {
   keyTopics?: string[];
   /**
    * @remarks
-   * The one-line summary, which is used only to construct search queries and cannot be used as factual evidence.
+   * The ID of the brand knowledge base to which the document belongs.
    * 
    * @example
-   * Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform. It can be used as a reference for content topic selection
+   * bkb_example001
+   */
+  knowledgeBaseId?: string;
+  /**
+   * @remarks
+   * The brand material ID.
+   * 
+   * @example
+   * bkm_example001
+   */
+  materialId?: string;
+  /**
+   * @remarks
+   * The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
+   * 
+   * @example
+   * Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform, which can be used as a reference for content topic selection
    */
   oneLineSummary?: string;
   /**
@@ -95,12 +116,12 @@ export class BrandKnowledgeDocument extends $dara.Model {
    * The original file name.
    * 
    * @example
-   * Wanxiaozhi product introduction.pdf
+   * Wanxiaozhi Product Introduction.pdf
    */
   originalName?: string;
   /**
    * @remarks
-   * The ID of the business workspace. For GEO business workspaces of the brand marketing type, this is the appWorkspaceId.
+   * The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
    * 
    * @example
    * d4e5f60718293a4b5c6d7e8f90a1b2c3
@@ -108,7 +129,7 @@ export class BrandKnowledgeDocument extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
-   * The time when the document is ready for reference, in Unix milliseconds.
+   * The time when the document is ready for citation, in UNIX milliseconds.
    * 
    * @example
    * 1735660900000
@@ -124,7 +145,7 @@ export class BrandKnowledgeDocument extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The message displayed on the status page.
+   * The text displayed on the status page.
    * 
    * @example
    * Parsing completed and available for content plans
@@ -148,7 +169,7 @@ export class BrandKnowledgeDocument extends $dara.Model {
   summaryStatus?: string;
   /**
    * @remarks
-   * The last update time in Unix milliseconds.
+   * The last update time in UNIX milliseconds.
    * 
    * @example
    * 1735660900000
@@ -163,10 +184,13 @@ export class BrandKnowledgeDocument extends $dara.Model {
       displayTitle: 'DisplayTitle',
       docCategory: 'DocCategory',
       documentId: 'DocumentId',
+      enabled: 'Enabled',
       errorCode: 'ErrorCode',
       errorMessage: 'ErrorMessage',
       fileSize: 'FileSize',
       keyTopics: 'KeyTopics',
+      knowledgeBaseId: 'KnowledgeBaseId',
+      materialId: 'MaterialId',
       oneLineSummary: 'OneLineSummary',
       originalName: 'OriginalName',
       projectId: 'ProjectId',
@@ -188,10 +212,13 @@ export class BrandKnowledgeDocument extends $dara.Model {
       displayTitle: 'string',
       docCategory: 'string',
       documentId: 'string',
+      enabled: 'boolean',
       errorCode: 'string',
       errorMessage: 'string',
       fileSize: 'number',
       keyTopics: { 'type': 'array', 'itemType': 'string' },
+      knowledgeBaseId: 'string',
+      materialId: 'string',
       oneLineSummary: 'string',
       originalName: 'string',
       projectId: 'string',

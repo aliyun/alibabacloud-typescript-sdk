@@ -107,7 +107,7 @@ export declare class GetAppSeoTrendsResponseBody extends $dara.Model {
      * The exception message.
      *
      * @example
-     * 系统异常
+     * System exception
      */
     rootErrorMsg?: string;
     /**

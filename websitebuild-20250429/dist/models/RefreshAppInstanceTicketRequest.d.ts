@@ -13,7 +13,7 @@ export declare class RefreshAppInstanceTicketRequest extends $dara.Model {
      * The updated token information.
      *
      * @example
-     * ***
+     * AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS****EyMzQ1Njc4OTo7PD0-P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5f
      */
     token?: string;
     /**

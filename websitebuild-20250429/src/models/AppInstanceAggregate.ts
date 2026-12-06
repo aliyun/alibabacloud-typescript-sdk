@@ -12,7 +12,7 @@ import { TemplateRecord } from "./TemplateRecord";
 export class AppInstanceAggregateConversationInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of user conversation turns. A value of 0 indicates an empty conversation.
+   * 0 indicates that an empty session exists.
    * 
    * @example
    * 1
@@ -58,7 +58,7 @@ export class AppInstanceAggregatePartnerDetailBindData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
    * @example
    * Wed Nov 26 10:15:28 CST 2025
@@ -152,7 +152,7 @@ export class AppInstanceAggregatePartnerDetail extends $dara.Model {
   partnerId?: string;
   /**
    * @remarks
-   * The partner binding status. Valid values: BOUND (bound) and UNBOUND (to be bound).
+   * The partner binding status. Valid values: BOUND (bound) and UNBOUND (pending binding).
    * 
    * @example
    * BOUND
@@ -189,9 +189,9 @@ export class AppInstanceAggregatePartnerDetail extends $dara.Model {
 export class AppInstanceAggregateTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
+   * The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
    * 
    * @example
    * Group
@@ -199,9 +199,9 @@ export class AppInstanceAggregateTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
+   * The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
    * 
    * @example
    * ufo
@@ -272,6 +272,14 @@ export class AppInstanceAggregate extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
+   * The domain name type of the Domain field, returned only in the BRAND_KNOWLEDGE query mode. Valid values: CUSTOM and PLATFORM_PREFIX.
+   * 
+   * @example
+   * CUSTOM
+   */
+  brandKnowledgeDomainType?: string;
+  /**
+   * @remarks
    * The build type.
    * 
    * @example
@@ -280,7 +288,7 @@ export class AppInstanceAggregate extends $dara.Model {
   buildType?: string;
   /**
    * @remarks
-   * The associated conversation information. This field is null if no associated conversation exists.
+   * The associated session information. The value is null if no session is associated.
    */
   conversationInfo?: AppInstanceAggregateConversationInfo;
   /**
@@ -293,7 +301,7 @@ export class AppInstanceAggregate extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * Indicates whether the instance is deleted.
+   * Specifies whether the instance is deleted.
    * 
    * @example
    * 0
@@ -317,7 +325,7 @@ export class AppInstanceAggregate extends $dara.Model {
   designSpecBizId?: string;
   /**
    * @remarks
-   * The ID of the design configuration sheet.
+   * The design specification ID.
    */
   designSpecId?: string;
   /**
@@ -354,7 +362,7 @@ export class AppInstanceAggregate extends $dara.Model {
   gmtDelete?: string;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
    * @example
    * 2025-08-28T02:25:41Z
@@ -362,7 +370,7 @@ export class AppInstanceAggregate extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The publication time.
+   * The publish time.
    * 
    * @example
    * 2025-01-01 00:00:00
@@ -370,7 +378,7 @@ export class AppInstanceAggregate extends $dara.Model {
   gmtPublish?: string;
   /**
    * @remarks
-   * The URL of the application icon.
+   * The application icon.
    * 
    * @example
    * icon/WS20250626112715000001/thumbnail.jpg
@@ -386,12 +394,12 @@ export class AppInstanceAggregate extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The current offline status. A value of true explicitly indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default the unknown status to online.
+   * The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
    */
   offline?: boolean;
   /**
    * @remarks
-   * The details.
+   * The partner details.
    */
   partnerDetail?: AppInstanceAggregatePartnerDetail;
   /**
@@ -467,7 +475,7 @@ export class AppInstanceAggregate extends $dara.Model {
   templateRecord?: TemplateRecord;
   /**
    * @remarks
-   * The URL of the application thumbnail.
+   * The application thumbnail.
    * 
    * @example
    * thumbnails/WS20250626112715000001/thumbnail.jpg
@@ -497,6 +505,7 @@ export class AppInstanceAggregate extends $dara.Model {
       appSubType: 'AppSubType',
       appType: 'AppType',
       bizId: 'BizId',
+      brandKnowledgeDomainType: 'BrandKnowledgeDomainType',
       buildType: 'BuildType',
       conversationInfo: 'ConversationInfo',
       createTime: 'CreateTime',
@@ -538,6 +547,7 @@ export class AppInstanceAggregate extends $dara.Model {
       appSubType: 'string',
       appType: 'string',
       bizId: 'string',
+      brandKnowledgeDomainType: 'string',
       buildType: 'string',
       conversationInfo: AppInstanceAggregateConversationInfo,
       createTime: 'string',

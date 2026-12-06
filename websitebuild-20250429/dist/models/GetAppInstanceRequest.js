@@ -30,11 +30,13 @@ class GetAppInstanceRequest extends $dara.Model {
     static names() {
         return {
             bizId: 'BizId',
+            includeInstanceLoginUrl: 'IncludeInstanceLoginUrl',
         };
     }
     static types() {
         return {
             bizId: 'string',
+            includeInstanceLoginUrl: 'boolean',
         };
     }
     validate() {

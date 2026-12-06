@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AppInstanceProfileIndependentDeployment extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether retries are allowed after the independent server fails to start.
+   * Specifies whether a retry is allowed after the independent server fails to be enabled.
    */
   canRetry?: boolean;
   /**
    * @remarks
-   * The code of the deployment area for the independent server.
+   * The deployment area code of the independent server.
    * 
    * @example
    * HongKong
@@ -18,7 +18,7 @@ export class AppInstanceProfileIndependentDeployment extends $dara.Model {
   deployArea?: string;
   /**
    * @remarks
-   * The DNS record type used when binding a domain name to an independent IP address.
+   * The DNS record type used when binding a domain name to the independent IP address.
    * 
    * @example
    * A
@@ -26,7 +26,7 @@ export class AppInstanceProfileIndependentDeployment extends $dara.Model {
   dnsRecordType?: string;
   /**
    * @remarks
-   * The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).
+   * The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.
    * 
    * @example
    * AVAILABLE
@@ -34,7 +34,7 @@ export class AppInstanceProfileIndependentDeployment extends $dara.Model {
   eligibility?: string;
   /**
    * @remarks
-   * The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).
+   * The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.
    * 
    * @example
    * ACTIVE
@@ -53,7 +53,7 @@ export class AppInstanceProfileIndependentDeployment extends $dara.Model {
    * The unified display specification of the independent server, which does not represent the real-time resource usage of the container.
    * 
    * @example
-   * 2 vCPUs and 2 GB
+   * 2 vCPUs and 2 GB memory
    */
   serverSpec?: string;
   /**
@@ -87,6 +87,66 @@ export class AppInstanceProfileIndependentDeployment extends $dara.Model {
       independentIp: 'string',
       serverSpec: 'string',
       taskId: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class AppInstanceProfileSiteBrand extends $dara.Model {
+  /**
+   * @remarks
+   * The object key of the logo saved for the current site. This field is optional.
+   * 
+   * @example
+   * native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png
+   */
+  logoRef?: string;
+  /**
+   * @remarks
+   * The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.
+   * 
+   * @example
+   * https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&Signature=example-signature
+   */
+  logoUrl?: string;
+  /**
+   * @remarks
+   * The brand name.
+   * 
+   * @example
+   * Sample brand
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The revision number of the brand configuration.
+   * 
+   * @example
+   * 2
+   */
+  revision?: number;
+  static names(): { [key: string]: string } {
+    return {
+      logoRef: 'LogoRef',
+      logoUrl: 'LogoUrl',
+      name: 'Name',
+      revision: 'Revision',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      logoRef: 'string',
+      logoUrl: 'string',
+      name: 'string',
+      revision: 'number',
     };
   }
 
@@ -166,7 +226,7 @@ export class AppInstanceProfile extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The contact information or instructions for customer service.
+   * The customer service contact information or instructions.
    * 
    * @example
    * support@example.com
@@ -174,7 +234,7 @@ export class AppInstanceProfile extends $dara.Model {
   customerService?: string;
   /**
    * @remarks
-   * The code of the application deployment area.
+   * The deployment area code of the application.
    * 
    * @example
    * HongKong
@@ -182,7 +242,7 @@ export class AppInstanceProfile extends $dara.Model {
   deployArea?: string;
   /**
    * @remarks
-   * The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).
+   * The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.
    * 
    * @example
    * 京ICP备12345678号-1
@@ -190,12 +250,12 @@ export class AppInstanceProfile extends $dara.Model {
   icpbaNo?: string;
   /**
    * @remarks
-   * The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.
+   * The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.
    */
   independentDeployment?: AppInstanceProfileIndependentDeployment;
   /**
    * @remarks
-   * The associated Lingxiao instance ID.
+   * The ID of the associated Lingxiao instance.
    * 
    * @example
    * lx-1
@@ -208,7 +268,7 @@ export class AppInstanceProfile extends $dara.Model {
   openChatBi?: boolean;
   /**
    * @remarks
-   * The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.
+   * The order time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-09-17 10:30:00
@@ -224,7 +284,7 @@ export class AppInstanceProfile extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.
+   * The payment time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-09-17 10:35:00
@@ -240,7 +300,23 @@ export class AppInstanceProfile extends $dara.Model {
   previewUrl?: string;
   /**
    * @remarks
-   * The configuration identifier of the SEO site.
+   * The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.
+   * 
+   * @example
+   * YUNQI_NATIVE
+   */
+  productEdition?: string;
+  /**
+   * @remarks
+   * The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.
+   * 
+   * @example
+   * 3
+   */
+  productEditionRevision?: number;
+  /**
+   * @remarks
+   * The SEO site configuration identifier.
    * 
    * @example
    * seo-site-1
@@ -248,12 +324,25 @@ export class AppInstanceProfile extends $dara.Model {
   seoSite?: string;
   /**
    * @remarks
-   * Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.
+   * The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.
    * 
    * @example
    * 1
    */
   shareRenderWatermark?: string;
+  /**
+   * @remarks
+   * The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.
+   * 
+   * @example
+   * https://site.example.com/login
+   */
+  siteAccessUrl?: string;
+  /**
+   * @remarks
+   * The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.
+   */
+  siteBrand?: AppInstanceProfileSiteBrand;
   /**
    * @remarks
    * The site version code.
@@ -264,15 +353,15 @@ export class AppInstanceProfile extends $dara.Model {
   siteVersion?: string;
   /**
    * @remarks
-   * The display name of the site version, which includes the deployment area.
+   * The display name of the site version, including the deployment area.
    * 
    * @example
-   * Ultimate Edition [Hong Kong]
+   * Flagship Edition [Hong Kong]
    */
   siteVersionText?: string;
   /**
    * @remarks
-   * The identifier of the creation or synchronization source.
+   * The creation or synchronization source identifier.
    * 
    * @example
    * MARKET_CLOUD_DREAM
@@ -296,7 +385,7 @@ export class AppInstanceProfile extends $dara.Model {
   templateId?: string;
   /**
    * @remarks
-   * The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).
+   * The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.
    * 
    * @example
    * SUCC
@@ -322,8 +411,12 @@ export class AppInstanceProfile extends $dara.Model {
       orderId: 'OrderId',
       payTime: 'PayTime',
       previewUrl: 'PreviewUrl',
+      productEdition: 'ProductEdition',
+      productEditionRevision: 'ProductEditionRevision',
       seoSite: 'SeoSite',
       shareRenderWatermark: 'ShareRenderWatermark',
+      siteAccessUrl: 'SiteAccessUrl',
+      siteBrand: 'SiteBrand',
       siteVersion: 'SiteVersion',
       siteVersionText: 'SiteVersionText',
       source: 'Source',
@@ -353,8 +446,12 @@ export class AppInstanceProfile extends $dara.Model {
       orderId: 'string',
       payTime: 'string',
       previewUrl: 'string',
+      productEdition: 'string',
+      productEditionRevision: 'number',
       seoSite: 'string',
       shareRenderWatermark: 'string',
+      siteAccessUrl: 'string',
+      siteBrand: AppInstanceProfileSiteBrand,
       siteVersion: 'string',
       siteVersionText: 'string',
       source: 'string',
@@ -367,6 +464,9 @@ export class AppInstanceProfile extends $dara.Model {
   validate() {
     if(this.independentDeployment && typeof (this.independentDeployment as any).validate === 'function') {
       (this.independentDeployment as any).validate();
+    }
+    if(this.siteBrand && typeof (this.siteBrand as any).validate === 'function') {
+      (this.siteBrand as any).validate();
     }
     super.validate();
   }

@@ -15,7 +15,7 @@ export class GetAppPluginConfigRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The gateway plugin ID.
+   * The gateway plug-in ID.
    * 
    * This parameter is required.
    * 

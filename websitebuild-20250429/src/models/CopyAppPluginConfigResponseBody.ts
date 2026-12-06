@@ -77,7 +77,7 @@ export class CopyAppPluginConfigResponseBody extends $dara.Model {
    * The root error message.
    * 
    * @example
-   * 系统异常
+   * System exception
    */
   rootErrorMsg?: string;
   /**

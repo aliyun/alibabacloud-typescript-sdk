@@ -3,10 +3,45 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateMiniAppBindingResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the privacy statement draft associated with the current candidate.
+   * 
+   * @example
+   * draft-123e4567-e89b-42d3-a456-426614174000
+   */
   privacyDraftId?: string;
+  /**
+   * @remarks
+   * The version check value of the current privacy statement, which is used to check whether the corresponding privacy statement has changed upon confirmation.
+   * 
+   * @example
+   * sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   */
   privacyRevision?: string;
+  /**
+   * @remarks
+   * The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+   * 
+   * @example
+   * READY
+   */
   readbackStatus?: string;
+  /**
+   * @remarks
+   * The incrementing revision number of the privacy statement draft.
+   * 
+   * @example
+   * 2
+   */
   revision?: number;
+  /**
+   * @remarks
+   * The processing status of the privacy statement draft. A value of CONFIRMED indicates that the draft is confirmed.
+   * 
+   * @example
+   * CONFIRMED
+   */
   status?: string;
   /**
    * @remarks

@@ -21,7 +21,7 @@ export class RefreshAppInstanceTicketResponseBodyModule extends $dara.Model {
   accessTokenIssuedAt?: string;
   /**
    * @remarks
-   * The value of the access token.
+   * The access token value.
    * 
    * @example
    * 2108341e17661121129745384e79f9
@@ -85,7 +85,7 @@ export class RefreshAppInstanceTicketResponseBodyModule extends $dara.Model {
   refreshTokenIssuedAt?: string;
   /**
    * @remarks
-   * The value of the refresh token.
+   * The refresh token value.
    * 
    * @example
    * 2108341e17661121129745384e79f9
@@ -93,7 +93,7 @@ export class RefreshAppInstanceTicketResponseBodyModule extends $dara.Model {
   refreshTokenValue?: string;
   /**
    * @remarks
-   * The externally unique identifier.
+   * The external unique ID.
    * 
    * @example
    * 357504C7F21FCAE502756332ECE8B533
@@ -145,7 +145,7 @@ export class RefreshAppInstanceTicketResponseBodyModule extends $dara.Model {
 export class RefreshAppInstanceTicketResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The detailed cause of the access denial.
    * 
    * @example
    * {}
@@ -153,7 +153,7 @@ export class RefreshAppInstanceTicketResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Specifies whether retries are allowed.
+   * Indicates whether retries are allowed.
    * 
    * @example
    * False
@@ -177,7 +177,7 @@ export class RefreshAppInstanceTicketResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
+   * The dynamic error message, which is used to replace the `%s` placeholder in the error message of the **ErrMessage** response parameter.
    * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
    * 
    * @example

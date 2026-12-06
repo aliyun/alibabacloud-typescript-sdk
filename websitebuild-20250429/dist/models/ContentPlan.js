@@ -32,6 +32,7 @@ class ContentPlan extends $dara.Model {
             additionalRequirements: 'AdditionalRequirements',
             analysisTaskId: 'AnalysisTaskId',
             configRevision: 'ConfigRevision',
+            deliveryMode: 'DeliveryMode',
             diagnosisCompletedAt: 'DiagnosisCompletedAt',
             diagnosisTaskId: 'DiagnosisTaskId',
             diagnosisType: 'DiagnosisType',
@@ -46,6 +47,7 @@ class ContentPlan extends $dara.Model {
             summary: 'Summary',
             supersededBy: 'SupersededBy',
             timezone: 'Timezone',
+            websiteId: 'WebsiteId',
             weekdays: 'Weekdays',
         };
     }
@@ -54,6 +56,7 @@ class ContentPlan extends $dara.Model {
             additionalRequirements: 'string',
             analysisTaskId: 'string',
             configRevision: 'number',
+            deliveryMode: 'string',
             diagnosisCompletedAt: 'number',
             diagnosisTaskId: 'string',
             diagnosisType: 'string',
@@ -68,6 +71,7 @@ class ContentPlan extends $dara.Model {
             summary: 'string',
             supersededBy: 'string',
             timezone: 'string',
+            websiteId: 'string',
             weekdays: { 'type': 'array', 'itemType': 'number' },
         };
     }

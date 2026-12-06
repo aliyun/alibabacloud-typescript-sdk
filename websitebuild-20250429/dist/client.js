@@ -80,6 +80,65 @@ class Client extends openapi_core_1.default {
         return openapi_core_2.OpenApiUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
     }
     /**
+     * Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+     *
+     * @remarks
+     * Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+     *
+     * @param tmpReq - AddAppLoginMethodRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns AddAppLoginMethodResponse
+     */
+    async addAppLoginMethodWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.AddAppLoginMethodShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.config)) {
+            request.configShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.config, "Config", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.configShrink)) {
+            query["Config"] = request.configShrink;
+        }
+        if (!$dara.isNull(request.type)) {
+            query["Type"] = request.type;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "AddAppLoginMethod",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.AddAppLoginMethodResponse({}));
+    }
+    /**
+     * Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+     *
+     * @remarks
+     * Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+     *
+     * @param request - AddAppLoginMethodRequest
+     * @returns AddAppLoginMethodResponse
+     */
+    async addAppLoginMethod(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.addAppLoginMethodWithOptions(request, runtime);
+    }
+    /**
      * Performs resource allocation of a Supabase instance.
      *
      * @remarks
@@ -659,7 +718,7 @@ class Client extends openapi_core_1.default {
      * Asynchronously initiates a conversation with an AI agent.
      *
      * @remarks
-     * Initiates a Wanxiaozhi 2.0 AI conversation.
+     * The Wanxiaozhi 2.0 AI conversation.
      *
      * @param request - CreateAIStaffChatRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -673,6 +732,9 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.chatId)) {
             body["ChatId"] = request.chatId;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            body["ClientToken"] = request.clientToken;
         }
         if (!$dara.isNull(request.conversationId)) {
             body["ConversationId"] = request.conversationId;
@@ -705,7 +767,7 @@ class Client extends openapi_core_1.default {
      * Asynchronously initiates a conversation with an AI agent.
      *
      * @remarks
-     * Initiates a Wanxiaozhi 2.0 AI conversation.
+     * The Wanxiaozhi 2.0 AI conversation.
      *
      * @param request - CreateAIStaffChatRequest
      * @returns CreateAIStaffChatResponse
@@ -2608,6 +2670,56 @@ class Client extends openapi_core_1.default {
         return await this.getAIStaffPreviewUrlWithOptions(request, runtime);
     }
     /**
+     * Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+     *
+     * @remarks
+     * Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+     * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+     *
+     * @param request - GetAklessTmpIdentityForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAklessTmpIdentityForPartnerResponse
+     */
+    async getAklessTmpIdentityForPartnerWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.appCode)) {
+            query["AppCode"] = request.appCode;
+        }
+        if (!$dara.isNull(request.roleCode)) {
+            query["RoleCode"] = request.roleCode;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAklessTmpIdentityForPartner",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAklessTmpIdentityForPartnerResponse({}));
+    }
+    /**
+     * Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+     *
+     * @remarks
+     * Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+     * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+     *
+     * @param request - GetAklessTmpIdentityForPartnerRequest
+     * @returns GetAklessTmpIdentityForPartnerResponse
+     */
+    async getAklessTmpIdentityForPartner(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.getAklessTmpIdentityForPartnerWithOptions(request, runtime);
+    }
+    /**
      * Retrieves the details of a code workspace.
      *
      * @remarks
@@ -2857,6 +2969,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.bizId)) {
             query["BizId"] = request.bizId;
         }
+        if (!$dara.isNull(request.includeInstanceLoginUrl)) {
+            query["IncludeInstanceLoginUrl"] = request.includeInstanceLoginUrl;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
         });
@@ -2983,7 +3098,7 @@ class Client extends openapi_core_1.default {
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - GetAppInstanceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3015,7 +3130,7 @@ class Client extends openapi_core_1.default {
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - GetAppInstanceForPartnerRequest
      * @returns GetAppInstanceForPartnerResponse
@@ -3115,10 +3230,10 @@ class Client extends openapi_core_1.default {
         return await this.getAppPluginWithOptions(request, runtime);
     }
     /**
-     * Retrieves the plugin configuration information.
+     * Retrieves the plug-in configuration information.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - GetAppPluginConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3150,10 +3265,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppPluginConfigResponse({}));
     }
     /**
-     * Retrieves the plugin configuration information.
+     * Retrieves the plug-in configuration information.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - GetAppPluginConfigRequest
      * @returns GetAppPluginConfigResponse
@@ -3225,10 +3340,10 @@ class Client extends openapi_core_1.default {
         return await this.getAppPluginConfigForAdminWithOptions(request, runtime);
     }
     /**
-     * Queries the publish status.
+     * Queries the publishing status.
      *
      * @remarks
-     * Retrieves the configuration information for the code generation plugin.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppPublishStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3266,10 +3381,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAppPublishStatusResponse({}));
     }
     /**
-     * Queries the publish status.
+     * Queries the publishing status.
      *
      * @remarks
-     * Retrieves the configuration information for the code generation plugin.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppPublishStatusRequest
      * @returns GetAppPublishStatusResponse
@@ -4073,7 +4188,7 @@ class Client extends openapi_core_1.default {
      * Queries the mini programs bound to a site.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param tmpReq - GetMiniAppBindingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4116,7 +4231,7 @@ class Client extends openapi_core_1.default {
      * Queries the mini programs bound to a site.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - GetMiniAppBindingRequest
      * @returns GetMiniAppBindingResponse
@@ -5144,6 +5259,57 @@ class Client extends openapi_core_1.default {
         return await this.listAppInstancesWithOptions(request, runtime);
     }
     /**
+     * Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+     *
+     * @remarks
+     * Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+     *
+     * @param request - ListAppLoginMethodsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAppLoginMethodsResponse
+     */
+    async listAppLoginMethodsWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.maxResults)) {
+            query["MaxResults"] = request.maxResults;
+        }
+        if (!$dara.isNull(request.nextToken)) {
+            query["NextToken"] = request.nextToken;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "ListAppLoginMethods",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListAppLoginMethodsResponse({}));
+    }
+    /**
+     * Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+     *
+     * @remarks
+     * Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+     *
+     * @param request - ListAppLoginMethodsRequest
+     * @returns ListAppLoginMethodsResponse
+     */
+    async listAppLoginMethods(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.listAppLoginMethodsWithOptions(request, runtime);
+    }
+    /**
      * Retrieves the list of code generation plug-in configurations.
      *
      * @remarks
@@ -5351,10 +5517,10 @@ class Client extends openapi_core_1.default {
         return await this.listAppPluginsWithOptions(request, runtime);
     }
     /**
-     * Queries the release history.
+     * Queries the publish history.
      *
      * @remarks
-     * Queries the information about application instances.
+     * Queries the application instance information.
      *
      * @param request - ListAppPublishHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5416,10 +5582,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListAppPublishHistoryResponse({}));
     }
     /**
-     * Queries the release history.
+     * Queries the publish history.
      *
      * @remarks
-     * Queries the information about application instances.
+     * Queries the application instance information.
      *
      * @param request - ListAppPublishHistoryRequest
      * @returns ListAppPublishHistoryResponse
@@ -6801,7 +6967,7 @@ class Client extends openapi_core_1.default {
      * Publishes an application instance.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - PublishAppInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6878,7 +7044,7 @@ class Client extends openapi_core_1.default {
      * Publishes an application instance.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - PublishAppInstanceRequest
      * @returns PublishAppInstanceResponse
@@ -8098,6 +8264,57 @@ class Client extends openapi_core_1.default {
         return await this.refundAppInstanceForPartnerWithOptions(request, runtime);
     }
     /**
+     * Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+     *
+     * @remarks
+     * Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+     *
+     * @param request - RemoveAppLoginMethodRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns RemoveAppLoginMethodResponse
+     */
+    async removeAppLoginMethodWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.loginMethodId)) {
+            query["LoginMethodId"] = request.loginMethodId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "RemoveAppLoginMethod",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.RemoveAppLoginMethodResponse({}));
+    }
+    /**
+     * Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+     *
+     * @remarks
+     * Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+     *
+     * @param request - RemoveAppLoginMethodRequest
+     * @returns RemoveAppLoginMethodResponse
+     */
+    async removeAppLoginMethod(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.removeAppLoginMethodWithOptions(request, runtime);
+    }
+    /**
      * Removes the RBAC role hierarchy.
      *
      * @remarks
@@ -8306,6 +8523,63 @@ class Client extends openapi_core_1.default {
     async reportChannelPublishResult(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.reportChannelPublishResultWithOptions(request, runtime);
+    }
+    /**
+     * Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+     *
+     * @remarks
+     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+     *
+     * @param request - ReportGenerationTargetRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ReportGenerationTargetResponse
+     */
+    async reportGenerationTargetWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.eventId)) {
+            query["EventId"] = request.eventId;
+        }
+        if (!$dara.isNull(request.generationTarget)) {
+            query["GenerationTarget"] = request.generationTarget;
+        }
+        if (!$dara.isNull(request.providerAppId)) {
+            query["ProviderAppId"] = request.providerAppId;
+        }
+        if (!$dara.isNull(request.providerTaskId)) {
+            query["ProviderTaskId"] = request.providerTaskId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "ReportGenerationTarget",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.ReportGenerationTargetResponse({}));
+    }
+    /**
+     * Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+     *
+     * @remarks
+     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+     *
+     * @param request - ReportGenerationTargetRequest
+     * @returns ReportGenerationTargetResponse
+     */
+    async reportGenerationTarget(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.reportGenerationTargetWithOptions(request, runtime);
     }
     /**
      * Retries a publish operation.
@@ -8953,6 +9227,77 @@ class Client extends openapi_core_1.default {
         return await this.setRbacRoleHierarchyWithOptions(request, runtime);
     }
     /**
+     * Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+     *
+     * @remarks
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+     *
+     * @param tmpReq - StartAppInstanceLoginForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns StartAppInstanceLoginForPartnerResponse
+     */
+    async startAppInstanceLoginForPartnerWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.StartAppInstanceLoginForPartnerShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.identifier)) {
+            request.identifierShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.identifier, "Identifier", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.appId)) {
+            query["AppId"] = request.appId;
+        }
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.browserBinding)) {
+            query["BrowserBinding"] = request.browserBinding;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.contractVersion)) {
+            query["ContractVersion"] = request.contractVersion;
+        }
+        if (!$dara.isNull(request.identifierShrink)) {
+            query["Identifier"] = request.identifierShrink;
+        }
+        if (!$dara.isNull(request.loginAttemptId)) {
+            query["LoginAttemptId"] = request.loginAttemptId;
+        }
+        if (!$dara.isNull(request.type)) {
+            query["Type"] = request.type;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "StartAppInstanceLoginForPartner",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.StartAppInstanceLoginForPartnerResponse({}));
+    }
+    /**
+     * Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+     *
+     * @remarks
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+     *
+     * @param request - StartAppInstanceLoginForPartnerRequest
+     * @returns StartAppInstanceLoginForPartnerResponse
+     */
+    async startAppInstanceLoginForPartner(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.startAppInstanceLoginForPartnerWithOptions(request, runtime);
+    }
+    /**
      * Submits an SEO index.
      *
      * @remarks
@@ -9453,7 +9798,7 @@ class Client extends openapi_core_1.default {
      * Changes the specifications of a website builder instance.
      *
      * @remarks
-     * Queries the information of an application instance.
+     * Queries the application instance information.
      *
      * @param tmpReq - UpdateAppInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9528,7 +9873,7 @@ class Client extends openapi_core_1.default {
      * Changes the specifications of a website builder instance.
      *
      * @remarks
-     * Queries the information of an application instance.
+     * Queries the application instance information.
      *
      * @param request - UpdateAppInstanceRequest
      * @returns UpdateAppInstanceResponse
@@ -9778,7 +10123,7 @@ class Client extends openapi_core_1.default {
         return await this.updateAppSupabaseSecretWithOptions(request, runtime);
     }
     /**
-     * Updates the binding information for a mini program.
+     * Updates the binding information of a mini program.
      *
      * @param request - UpdateMiniAppBindingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9816,7 +10161,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateMiniAppBindingResponse({}));
     }
     /**
-     * Updates the binding information for a mini program.
+     * Updates the binding information of a mini program.
      *
      * @param request - UpdateMiniAppBindingRequest
      * @returns UpdateMiniAppBindingResponse
@@ -10160,6 +10505,98 @@ class Client extends openapi_core_1.default {
     async uploadMaterialFileForAdmin(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.uploadMaterialFileForAdminWithOptions(request, runtime);
+    }
+    /**
+     * Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+     *
+     * @remarks
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+     *
+     * @param tmpReq - VerifyAppInstanceLoginForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns VerifyAppInstanceLoginForPartnerResponse
+     */
+    async verifyAppInstanceLoginForPartnerWithOptions(tmpReq, runtime) {
+        tmpReq.validate();
+        let request = new $_model.VerifyAppInstanceLoginForPartnerShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.input)) {
+            request.inputShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.input, "Input", "json");
+        }
+        if (!$dara.isNull(tmpReq.proof)) {
+            request.proofShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.proof, "Proof", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.appId)) {
+            query["AppId"] = request.appId;
+        }
+        if (!$dara.isNull(request.bizId)) {
+            query["BizId"] = request.bizId;
+        }
+        if (!$dara.isNull(request.browserBinding)) {
+            query["BrowserBinding"] = request.browserBinding;
+        }
+        if (!$dara.isNull(request.challengeId)) {
+            query["ChallengeId"] = request.challengeId;
+        }
+        if (!$dara.isNull(request.clientToken)) {
+            query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.contractVersion)) {
+            query["ContractVersion"] = request.contractVersion;
+        }
+        if (!$dara.isNull(request.expectedGeneration)) {
+            query["ExpectedGeneration"] = request.expectedGeneration;
+        }
+        if (!$dara.isNull(request.flowId)) {
+            query["FlowId"] = request.flowId;
+        }
+        if (!$dara.isNull(request.inputShrink)) {
+            query["Input"] = request.inputShrink;
+        }
+        if (!$dara.isNull(request.loginAttemptId)) {
+            query["LoginAttemptId"] = request.loginAttemptId;
+        }
+        if (!$dara.isNull(request.method)) {
+            query["Method"] = request.method;
+        }
+        if (!$dara.isNull(request.proofShrink)) {
+            query["Proof"] = request.proofShrink;
+        }
+        if (!$dara.isNull(request.remember)) {
+            query["Remember"] = request.remember;
+        }
+        if (!$dara.isNull(request.step)) {
+            query["Step"] = request.step;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "VerifyAppInstanceLoginForPartner",
+            version: "2025-04-29",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.VerifyAppInstanceLoginForPartnerResponse({}));
+    }
+    /**
+     * Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+     *
+     * @remarks
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+     *
+     * @param request - VerifyAppInstanceLoginForPartnerRequest
+     * @returns VerifyAppInstanceLoginForPartnerResponse
+     */
+    async verifyAppInstanceLoginForPartner(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.verifyAppInstanceLoginForPartnerWithOptions(request, runtime);
     }
 }
 exports.default = Client;

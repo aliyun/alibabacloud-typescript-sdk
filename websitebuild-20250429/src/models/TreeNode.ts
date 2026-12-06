@@ -10,7 +10,7 @@ export class TreeNode extends $dara.Model {
   children?: TreeNode[];
   /**
    * @remarks
-   * The final step number.
+   * The final step ordinal number.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class TreeNode extends $dara.Model {
   parentNodeId?: string;
   /**
    * @remarks
-   * The step number.
+   * The step ordinal number.
    * 
    * @example
    * 1

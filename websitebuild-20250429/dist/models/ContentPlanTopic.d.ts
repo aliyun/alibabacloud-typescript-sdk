@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ContentPlanTopic extends $dara.Model {
     /**
      * @remarks
-     * The article generation session ID.
+     * The session ID for article generation.
      *
      * @example
      * conv_8a2b3c
@@ -10,7 +10,7 @@ export declare class ContentPlanTopic extends $dara.Model {
     articleConversationId?: string;
     /**
      * @remarks
-     * The generated article ID.
+     * The ID of the generated article.
      *
      * @example
      * art_9f2k3d
@@ -18,7 +18,7 @@ export declare class ContentPlanTopic extends $dara.Model {
     articleId?: string;
     /**
      * @remarks
-     * The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This parameter is empty if the article is not generated.
+     * The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.
      *
      * @example
      * PUBLISHED
@@ -26,7 +26,15 @@ export declare class ContentPlanTopic extends $dara.Model {
     articleStatus?: string;
     /**
      * @remarks
-     * The GEO diagnostic item references.
+     * The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.
+     *
+     * @example
+     * BOTH
+     */
+    deliveryMode?: string;
+    /**
+     * @remarks
+     * The GEO diagnostic references.
      */
     diagnosisReferences?: string[];
     /**
@@ -39,12 +47,25 @@ export declare class ContentPlanTopic extends $dara.Model {
     direction?: string;
     /**
      * @remarks
-     * The reason for the execution failure.
+     * The reason for execution failure.
      *
      * @example
      * Article generation failed. Try again later
      */
     failReason?: string;
+    /**
+     * @remarks
+     * Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.
+     */
+    needsAttention?: boolean;
+    /**
+     * @remarks
+     * The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.
+     *
+     * @example
+     * PLAN
+     */
+    originType?: string;
     /**
      * @remarks
      * The content plan ID.
@@ -55,7 +76,7 @@ export declare class ContentPlanTopic extends $dara.Model {
     planId?: string;
     /**
      * @remarks
-     * The workspace ID. This refers to the GEO workspace for brand marketing, which is the appWorkspaceId.
+     * The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.
      *
      * @example
      * d4e5f60718293a4b5c6d7e8f90a1b2c3
@@ -63,10 +84,10 @@ export declare class ContentPlanTopic extends $dara.Model {
     projectId?: string;
     /**
      * @remarks
-     * The rationale for topic selection.
+     * The topic rationale.
      *
      * @example
-     * Users show high interest in AI website builder capabilities, making it a suitable entry point for brand awareness
+     * Users show high interest in the capabilities of AI website building products, making it a suitable entry point for brand awareness
      */
     rationale?: string;
     /**
@@ -87,9 +108,17 @@ export declare class ContentPlanTopic extends $dara.Model {
      * The reason for skipping.
      *
      * @example
-     * This topic duplicates a published article and has been skipped
+     * This topic is a duplicate of a published article and has been skipped
      */
     skipReason?: string;
+    /**
+     * @remarks
+     * The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.
+     *
+     * @example
+     * PENDING
+     */
+    socialStatus?: string;
     /**
      * @remarks
      * The topic status.
@@ -103,7 +132,7 @@ export declare class ContentPlanTopic extends $dara.Model {
      * The content title.
      *
      * @example
-     * Analysis of the core capabilities of Wanxiaozhi AI website builder
+     * Core capabilities of the Wanxiaozhi AI website builder
      */
     title?: string;
     /**
@@ -116,10 +145,34 @@ export declare class ContentPlanTopic extends $dara.Model {
     topicId?: string;
     /**
      * @remarks
-     * The writing direction, which only describes the structure and perspective.
+     * The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.
      *
      * @example
-     * First summarize the product positioning, then introduce the core capabilities point by point, and finally provide the applicable scenarios
+     * draft_example001
+     */
+    websiteDraftId?: string;
+    /**
+     * @remarks
+     * The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.
+     *
+     * @example
+     * WS20261126000000000001
+     */
+    websiteId?: string;
+    /**
+     * @remarks
+     * The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.
+     *
+     * @example
+     * SUCCESS
+     */
+    websiteStatus?: string;
+    /**
+     * @remarks
+     * The writing direction, which describes only the structure and perspective.
+     *
+     * @example
+     * Start with an overview of the product positioning, introduce the core capabilities in bullet points, and conclude with applicable scenarios
      */
     writingDirection?: string;
     static names(): {

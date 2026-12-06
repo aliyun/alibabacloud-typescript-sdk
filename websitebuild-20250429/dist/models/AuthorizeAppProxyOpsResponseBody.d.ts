@@ -5,7 +5,7 @@ export declare class AuthorizeAppProxyOpsResponseBodyModule extends $dara.Model 
      * Indicates whether the service-linked role is authorized.
      *
      * @example
-     * true
+     * Y
      */
     authorized?: boolean;
     /**
@@ -73,7 +73,7 @@ export declare class AuthorizeAppProxyOpsResponseBody extends $dara.Model {
      * The dynamic error message.
      *
      * @example
-     * 请求参数不合法。
+     * xxx
      */
     dynamicMessage?: string;
     /**
@@ -107,7 +107,7 @@ export declare class AuthorizeAppProxyOpsResponseBody extends $dara.Model {
      * The root error message.
      *
      * @example
-     * 系统异常
+     * System exception
      */
     rootErrorMsg?: string;
     /**

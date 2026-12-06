@@ -104,7 +104,7 @@ export declare class GetAppSupabaseAuthConfigResponseBody extends $dara.Model {
      * The exception message.
      *
      * @example
-     * 系统异常
+     * System exception
      */
     rootErrorMsg?: string;
     /**

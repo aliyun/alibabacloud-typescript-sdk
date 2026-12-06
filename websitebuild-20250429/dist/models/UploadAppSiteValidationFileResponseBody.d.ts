@@ -74,7 +74,7 @@ export declare class UploadAppSiteValidationFileResponseBody extends $dara.Model
      * The exception message.
      *
      * @example
-     * 系统异常
+     * System exception
      */
     rootErrorMsg?: string;
     /**

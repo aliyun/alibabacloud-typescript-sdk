@@ -61,6 +61,7 @@ class CreateAIStaffChatRequest extends $dara.Model {
         return {
             bizId: 'BizId',
             chatId: 'ChatId',
+            clientToken: 'ClientToken',
             conversationId: 'ConversationId',
             messages: 'Messages',
             metaData: 'MetaData',
@@ -70,6 +71,7 @@ class CreateAIStaffChatRequest extends $dara.Model {
         return {
             bizId: 'string',
             chatId: 'string',
+            clientToken: 'string',
             conversationId: 'string',
             messages: { 'type': 'array', 'itemType': CreateAIStaffChatRequestMessages },
             metaData: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },

@@ -37,7 +37,9 @@ export declare class SetAppDomainCertificateRequest extends $dara.Model {
      * The private key.
      *
      * @example
-     * ***
+     * -----BEGIN PRIVATE KEY-----
+     * MIIE...
+     * -----END PRIVATE KEY-----
      */
     privateKey?: string;
     /**

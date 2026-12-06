@@ -65,7 +65,7 @@ export class UpdateAppInstanceResponseBodyModule extends $dara.Model {
 export class UpdateAppInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reasons for access denial.
+   * The detailed reason for access denial.
    * 
    * @example
    * {}
@@ -97,7 +97,7 @@ export class UpdateAppInstanceResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic message. This parameter is currently not in use and can be ignored.
+   * The dynamic message. This parameter is not used. Ignore it.
    * 
    * @example
    * SYSTEM_ERROR

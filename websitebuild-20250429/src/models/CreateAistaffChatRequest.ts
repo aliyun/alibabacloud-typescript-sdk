@@ -21,7 +21,7 @@ export class CreateAIStaffChatRequestMessages extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The business extension metadata in map format. The value must be a JSON string.
+   * The business extension metadata in map format. Must be a JSON string.
    * 
    * @example
    * {}
@@ -94,6 +94,14 @@ export class CreateAIStaffChatRequest extends $dara.Model {
   chatId?: string;
   /**
    * @remarks
+   * The optional business idempotency token. The same token under the same primary account must correspond to the same input.
+   * 
+   * @example
+   * 27d4520e-90ab-49a2-a164-7d48e8a82115
+   */
+  clientToken?: string;
+  /**
+   * @remarks
    * The conversation ID.
    * 
    * @example
@@ -117,6 +125,7 @@ export class CreateAIStaffChatRequest extends $dara.Model {
     return {
       bizId: 'BizId',
       chatId: 'ChatId',
+      clientToken: 'ClientToken',
       conversationId: 'ConversationId',
       messages: 'Messages',
       metaData: 'MetaData',
@@ -127,6 +136,7 @@ export class CreateAIStaffChatRequest extends $dara.Model {
     return {
       bizId: 'string',
       chatId: 'string',
+      clientToken: 'string',
       conversationId: 'string',
       messages: { 'type': 'array', 'itemType': CreateAIStaffChatRequestMessages },
       metaData: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },

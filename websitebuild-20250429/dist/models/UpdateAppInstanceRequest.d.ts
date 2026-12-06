@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateAppInstanceRequestTags extends $dara.Model {
     /**
      * @remarks
-     * The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
+     * The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
      *
      * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
      *
@@ -12,7 +12,7 @@ export declare class UpdateAppInstanceRequestTags extends $dara.Model {
     tagKey?: string;
     /**
      * @remarks
-     * The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
+     * The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
      *
      * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
      *
@@ -50,7 +50,7 @@ export declare class UpdateAppInstanceRequest extends $dara.Model {
     bizId?: string;
     /**
      * @remarks
-     * The client token that is used to ensure the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The client token supports only ASCII characters and can be up to 64 characters in length.
+     * The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
      *
      * @example
      * 123

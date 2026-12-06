@@ -29,7 +29,7 @@ export class ListAppPublishHistoryRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+   * The number of results to return per query. Valid values: 10 to 100. Default value: 20.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class ListAppPublishHistoryRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query. If no next query exists, this parameter is empty.
+   * The token used to start the next query. This parameter is empty if no more results are available.
    * 
    * @example
    * 0l45bkwM022Dt+rOvPi/oQ==
@@ -61,7 +61,7 @@ export class ListAppPublishHistoryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The release environment.
+   * The publish environment.
    * 
    * @example
    * PROD
@@ -77,7 +77,7 @@ export class ListAppPublishHistoryRequest extends $dara.Model {
   sort?: string;
   /**
    * @remarks
-   * The release status.
+   * The publish status.
    * 
    * @example
    * NORMAL
@@ -85,7 +85,7 @@ export class ListAppPublishHistoryRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The release sub-channel.
+   * The publish subchannel.
    * 
    * @example
    * current

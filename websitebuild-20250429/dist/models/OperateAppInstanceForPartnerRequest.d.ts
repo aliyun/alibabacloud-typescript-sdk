@@ -5,7 +5,7 @@ export declare class OperateAppInstanceForPartnerRequest extends $dara.Model {
      * The extended information.
      *
      * @example
-     * {"deliveryNodeName":"Delivery inspection","deliveryNodeStatus":"Finish","deliveryOperatorRole":"Provider"}
+     * {\"deliveryNodeName\":\"Delivery quality inspection\",\"deliveryNodeStatus\":\"Finish\",\"deliveryOperatorRole\":\"Provider\"}
      */
     extend?: string;
     /**

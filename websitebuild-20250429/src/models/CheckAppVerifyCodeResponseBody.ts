@@ -114,7 +114,7 @@ export class CheckAppVerifyCodeResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * 系统异常
+   * System exception
    */
   rootErrorMsg?: string;
   /**

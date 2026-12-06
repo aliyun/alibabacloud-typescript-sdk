@@ -22,7 +22,7 @@ export declare class SetAppDomainCertificateResponseBodyModule extends $dara.Mod
 export declare class SetAppDomainCertificateResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The access denial details.
+     * The details of the access denied error.
      *
      * @example
      * {}
@@ -64,7 +64,7 @@ export declare class SetAppDomainCertificateResponseBody extends $dara.Model {
     dynamicMessage?: string;
     /**
      * @remarks
-     * The error parameters.
+     * The returned error parameters.
      */
     errorArgs?: any[];
     /**
@@ -74,7 +74,7 @@ export declare class SetAppDomainCertificateResponseBody extends $dara.Model {
     module?: SetAppDomainCertificateResponseBodyModule;
     /**
      * @remarks
-     * Id of the request
+     * The unique identifier of the request.
      *
      * @example
      * 6C6B99AC-39EC-5350-874C-204128C905E6

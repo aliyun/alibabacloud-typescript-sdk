@@ -19,9 +19,6 @@ export declare class ListAppAssistantAgentsResponseBodyModuleCredential extends 
     /**
      * @remarks
      * The extension fields.
-     *
-     * @example
-     * {}
      */
     extra?: {
         [key: string]: string;
@@ -57,9 +54,6 @@ export declare class ListAppAssistantAgentsResponseBodyModuleEmbedConfig extends
     /**
      * @remarks
      * The extension fields.
-     *
-     * @example
-     * {}
      */
     extra?: {
         [key: string]: string;
@@ -118,9 +112,6 @@ export declare class ListAppAssistantAgentsResponseBodyModule extends $dara.Mode
     /**
      * @remarks
      * The extra parameters.
-     *
-     * @example
-     * {}
      */
     extraParams?: {
         [key: string]: string;

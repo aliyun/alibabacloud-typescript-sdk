@@ -6,7 +6,7 @@ import { AppOperateAction } from "./AppOperateAction";
 export class AppOperationAddress extends $dara.Model {
   /**
    * @remarks
-   * The action button list.
+   * The list of action buttons.
    */
   actions?: AppOperateAction[];
   /**
@@ -35,7 +35,7 @@ export class AppOperationAddress extends $dara.Model {
   appPublishUrl?: string;
   /**
    * @remarks
-   * The overview page action button list.
+   * The list of action buttons on the overview page.
    */
   dashboardActions?: AppOperateAction[];
   /**

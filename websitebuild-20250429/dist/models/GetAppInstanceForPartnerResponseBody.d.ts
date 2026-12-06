@@ -26,7 +26,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAiStaffList exten
     staffType?: string;
     /**
      * @remarks
-     * The status of the staff.
+     * The staff status.
      *
      * @example
      * 200
@@ -46,7 +46,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAiStaffList exten
 export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec extends $dara.Model {
     /**
      * @remarks
-     * bill
+     * Specifies whether bilingual support is enabled.
      *
      * @example
      * true
@@ -62,7 +62,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     bizId?: string;
     /**
      * @remarks
-     * busincessScope
+     * The business scope of the enterprise to which the website belongs.
      *
      * @example
      * scopre
@@ -70,11 +70,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     businessScope?: string;
     /**
      * @remarks
-     * The specified color. Valid values:
-     * - **black**: Black.
-     * - **white**: White.
-     * - **red**: Red.
-     * - **blue**: Blue.
+     * The specified color. Valid values: - **black**: black - **white**: white - **red**: red - **blue**: blue.
      *
      * @example
      * style
@@ -82,7 +78,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     colorStyle?: string;
     /**
      * @remarks
-     * The company name.
+     * The enterprise name.
      *
      * @example
      * bvt_test
@@ -122,7 +118,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     id?: number;
     /**
      * @remarks
-     * business
+     * The main business corresponding to the website.
      *
      * @example
      * business
@@ -130,7 +126,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     mainBusiness?: string;
     /**
      * @remarks
-     * website
+     * The reference website for the design.
      *
      * @example
      * website
@@ -138,7 +134,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     referenceWebsite?: string;
     /**
      * @remarks
-     * sitegolas
+     * The website building goals.
      *
      * @example
      * goals
@@ -146,7 +142,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteGoals?: string;
     /**
      * @remarks
-     * language
+     * The website language.
      *
      * @example
      * sitelanguage
@@ -154,7 +150,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteLanguage?: string;
     /**
      * @remarks
-     * sitelogo
+     * The website logo.
      *
      * @example
      * logo
@@ -162,7 +158,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteLogo?: string;
     /**
      * @remarks
-     * siteslogan
+     * The website slogan.
      *
      * @example
      * slogan
@@ -170,7 +166,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteSlogan?: string;
     /**
      * @remarks
-     * sitestyle
+     * The website design style.
      *
      * @example
      * style
@@ -178,7 +174,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteStyle?: string;
     /**
      * @remarks
-     * sitetitle
+     * The website title.
      *
      * @example
      * title
@@ -186,7 +182,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteTitle?: string;
     /**
      * @remarks
-     * The application type. Valid values: web (Web and H5), miniapp (mini program), ios (iOS), and android (Android).
+     * The application type. Valid values: **web** (Web and H5), **miniapp** (mini program), **ios** (iOS), and **android** (Android).
      *
      * @example
      * web
@@ -194,7 +190,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec ext
     siteType?: string;
     /**
      * @remarks
-     * userid
+     * The ID of the user to whom the design specification belongs.
      *
      * @example
      * userid
@@ -222,7 +218,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     actionKey?: string;
     /**
      * @remarks
-     * The display text for the action, which is used to show the action name in the interface.
+     * The action display text used to show the action name in the user interface.
      *
      * @example
      * placeHolder
@@ -238,7 +234,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     enable?: boolean;
     /**
      * @remarks
-     * The link URL to which you are redirected when you click the action.
+     * The URL to which the user is redirected when the action is clicked.
      *
      * @example
      * placeHolder
@@ -266,7 +262,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     actionKey?: string;
     /**
      * @remarks
-     * The display text for the action, which is used to show the action name in the interface.
+     * The action display text used to show the action name in the user interface.
      *
      * @example
      * placeHolder
@@ -282,7 +278,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     enable?: boolean;
     /**
      * @remarks
-     * The link URL to which you are redirected when you click the action.
+     * The URL to which the user is redirected when the action is clicked.
      *
      * @example
      * placeHolder
@@ -331,7 +327,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     appPublishUrl?: string;
     /**
      * @remarks
-     * The list of action buttons on the overview page.
+     * The list of action buttons on the dashboard.
      */
     dashboardActions?: GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActions[];
     /**
@@ -344,7 +340,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     designUrl?: string;
     /**
      * @remarks
-     * The logon URL for the application instance.
+     * The application instance logon URL.
      *
      * @example
      * placeHolder
@@ -352,7 +348,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     instanceLoginUrl?: string;
     /**
      * @remarks
-     * The renewal URL.
+     * The renewal purchase URL.
      *
      * @example
      * placeHolder
@@ -368,7 +364,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddre
     serverDeliveryUrl?: string;
     /**
      * @remarks
-     * The upgrade URL.
+     * The upgrade purchase URL.
      *
      * @example
      * placeHolder
@@ -404,7 +400,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListGro
     name?: string;
     /**
      * @remarks
-     * QrCode
+     * The QR code of the delivery service group.
      *
      * @example
      * qrcode
@@ -412,7 +408,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListGro
     qrCode?: string;
     /**
      * @remarks
-     * dingtalk wx...
+     * The delivery service group type, such as DingTalk `dingtalk` or WeChat `wx`.
      *
      * @example
      * hive
@@ -453,15 +449,15 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNod
     finalStepNo?: number;
     /**
      * @remarks
-     * The completion timestamp of the baseline instance. This value is returned when FinishStatus (the completion status of the baseline instance) is FINISH (completed).
+     * The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.
      *
      * @example
-     * 2023-01-13T07:58:12Z
+     * 1767323045000
      */
     finishTime?: number;
     /**
      * @remarks
-     * IsContainerNode
+     * Indicates whether the node is a container node.
      *
      * @example
      * true
@@ -469,7 +465,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNod
     isContainerNode?: boolean;
     /**
      * @remarks
-     * The ID of the OBServer node where the resource node resides.
+     * The ID of the OBServer node where the resource node is located.
      *
      * @example
      * 2927b500-c4e2-4241-bacf-0a2991c4be12
@@ -478,7 +474,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNod
     /**
      * @remarks
      * <props="china">The name of the matrix.
-     * <props="intl">This parameter is not available for public use.
+     * <props="intl">This parameter is not publicly available.
      *
      * @example
      * Single-channel output
@@ -497,7 +493,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNod
     nodeStatus?: string;
     /**
      * @remarks
-     * The role of the operator.
+     * The operator role.
      *
      * @example
      * OperatorRole
@@ -541,7 +537,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     actionKey?: string;
     /**
      * @remarks
-     * The display text for the action, which is used to show the action name in the interface.
+     * The action display text used to show the action name in the user interface.
      *
      * @example
      * ActionText
@@ -557,7 +553,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     enable?: boolean;
     /**
      * @remarks
-     * The link URL to which you are redirected when you click the action.
+     * The URL to which the user is redirected when the action is clicked.
      *
      * @example
      * Href
@@ -585,7 +581,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     actionKey?: string;
     /**
      * @remarks
-     * The display text for the action, which is used to show the action name in the interface.
+     * The action display text used to show the action name in the user interface.
      *
      * @example
      * ActionText
@@ -601,7 +597,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     enable?: boolean;
     /**
      * @remarks
-     * The link URL to which you are redirected when you click the action.
+     * The URL to which the user is redirected when the action is clicked.
      *
      * @example
      * Href
@@ -650,7 +646,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     appPublishUrl?: string;
     /**
      * @remarks
-     * The list of action buttons on the overview page.
+     * The list of action buttons on the dashboard.
      */
     dashboardActions?: GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDashboardActions[];
     /**
@@ -663,7 +659,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     designUrl?: string;
     /**
      * @remarks
-     * The logon URL for the application instance.
+     * The application instance logon URL.
      *
      * @example
      * InstanceLoginUrl
@@ -671,7 +667,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     instanceLoginUrl?: string;
     /**
      * @remarks
-     * The renewal URL.
+     * The renewal purchase URL.
      *
      * @example
      * renewBuyUrl
@@ -687,7 +683,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOpe
     serverDeliveryUrl?: string;
     /**
      * @remarks
-     * The upgrade URL.
+     * The upgrade purchase URL.
      *
      * @example
      * UpgradeBuyUrl
@@ -823,7 +819,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceList ex
     deleted?: number;
     /**
      * @remarks
-     * The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+     * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
      *
      * @example
      * 2025-07-18T02:23:00Z
@@ -831,7 +827,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceList ex
     endTime?: string;
     /**
      * @remarks
-     * esp bizId
+     * The business ID of the associated delivery order.
      *
      * @example
      * EspBizId
@@ -881,7 +877,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceList ex
     nodeList?: GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList[];
     /**
      * @remarks
-     * The unique identifier for an operation.
+     * Uniquely identifies an operation.
      */
     operationAddress?: GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress;
     /**
@@ -959,7 +955,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleAppServiceList ex
 export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData extends $dara.Model {
     /**
      * @remarks
-     * aliyun_pk
+     * The Alibaba Cloud account ID of the bound customer.
      *
      * @example
      * 8642****975310
@@ -967,7 +963,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBind
     aliyunPk?: string;
     /**
      * @remarks
-     * The external business ID.
+     * The external bizId.
      *
      * @example
      * WS20250801153127000002
@@ -991,7 +987,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBind
     gmtModified?: string;
     /**
      * @remarks
-     * The owner of the ICP filing service code.
+     * The user to whom the ICP filing service code belongs.
      *
      * @example
      * grantAliyunPk
@@ -1007,7 +1003,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBind
     mobile?: string;
     /**
      * @remarks
-     * parent_pk
+     * The parent account ID in the binding record.
      *
      * @example
      * 1123213
@@ -1043,12 +1039,12 @@ export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBind
 export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetail extends $dara.Model {
     /**
      * @remarks
-     * data
+     * The binding information between the channel partner and the customer.
      */
     bindData?: GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData;
     /**
      * @remarks
-     * The partner ID. This is an extended parameter.
+     * The partner ID, which is an extended parameter.
      *
      * @example
      * 10001
@@ -1056,7 +1052,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModulePartnerDetail ext
     partnerId?: string;
     /**
      * @remarks
-     * The status. Valid values: unknown, init, testing, and online.
+     * Valid values: unknown, init, testing, and online.
      *
      * @example
      * 200
@@ -1188,7 +1184,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleProfile extends $
     imageList?: string;
     /**
      * @remarks
-     * The linked instance ID.
+     * The Lx instance ID.
      *
      * @example
      * placeHolder
@@ -1196,7 +1192,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleProfile extends $
     lxInstanceId?: string;
     /**
      * @remarks
-     * The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+     * The order placement time in the yyyy-MM-dd HH:mm:ss format.
      *
      * @example
      * 2026-09-17 10:30:00
@@ -1242,6 +1238,22 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleProfile extends $
      * https://preview-lyj.aliyuncs.com/preview/1daacb3ebbb8435d9091fb950c528d0f?subSceneIds=682185
      */
     previewUrl?: string;
+    /**
+     * @remarks
+     * The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.
+     *
+     * @example
+     * YUNQI_NATIVE
+     */
+    productEdition?: string;
+    /**
+     * @remarks
+     * The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.
+     *
+     * @example
+     * 0
+     */
+    productEditionRevision?: number;
     /**
      * @remarks
      * The SEO site information.
@@ -1448,7 +1460,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     imageList?: string;
     /**
      * @remarks
-     * The linked instance ID.
+     * The Lx instance ID.
      *
      * @example
      * placeHolder
@@ -1456,7 +1468,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     lxInstanceId?: string;
     /**
      * @remarks
-     * The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+     * The order placement time in the yyyy-MM-dd HH:mm:ss format.
      *
      * @example
      * 2026-09-17 10:30:00
@@ -1628,7 +1640,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     buildType?: string;
     /**
      * @remarks
-     * Indicates whether the application is deleted.
+     * Indicates whether the instance is deleted.
      *
      * @example
      * 0
@@ -1644,7 +1656,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     description?: string;
     /**
      * @remarks
-     * placeHolder
+     * The business ID of the design specification for the associated instance.
      *
      * @example
      * placeHolder
@@ -1668,7 +1680,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     domain?: string;
     /**
      * @remarks
-     * The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+     * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
      *
      * @example
      * 2025-05-23T15:01:25.891Z
@@ -1684,7 +1696,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     env?: string;
     /**
      * @remarks
-     * The associated delivery order ID.
+     * The ID of the associated delivery order.
      *
      * @example
      * placeHolder
@@ -1769,7 +1781,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     slug?: string;
     /**
      * @remarks
-     * The source. Valid value: MARKET_CLOUD_DREAM.
+     * The source type. Valid value: MARKET_CLOUD_DREAM.
      *
      * @example
      * MARKET_CLOUD_DREAM
@@ -1777,7 +1789,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     sourceType?: string;
     /**
      * @remarks
-     * The start time in ISO 8601 format in the UTC (Z) time zone.
+     * The start time in ISO 8601 format in the UTC time zone (Z).
      *
      * @example
      * 2025-07-22T02:23:00Z
@@ -1793,7 +1805,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceLi
     status?: string;
     /**
      * @remarks
-     * The task status text.
+     * The text of the task status.
      *
      * @example
      * SUCCESS
@@ -1842,7 +1854,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     aiStaffList?: GetAppInstanceForPartnerResponseBodyModuleAiStaffList[];
     /**
      * @remarks
-     * The design order associated with the application.
+     * The design specification associated with the application.
      */
     appDesignSpec?: GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec;
     /**
@@ -1889,7 +1901,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     buildType?: string;
     /**
      * @remarks
-     * Indicates whether the application is deleted.
+     * Indicates whether the instance is deleted.
      *
      * @example
      * 0
@@ -1905,7 +1917,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     description?: string;
     /**
      * @remarks
-     * placeHolder
+     * The design specification business ID of the instance.
      *
      * @example
      * placeHolder
@@ -1929,7 +1941,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     domain?: string;
     /**
      * @remarks
-     * The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+     * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
      *
      * @example
      * 2026-01-05T15:59:00Z
@@ -1945,7 +1957,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     env?: string;
     /**
      * @remarks
-     * The associated delivery order ID.
+     * The ID of the associated delivery order.
      *
      * @example
      * placeHolder
@@ -1988,7 +2000,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
      * The application icon.
      *
      * @example
-     * https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png
+     * https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png
      */
     iconUrl?: string;
     /**
@@ -2040,7 +2052,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     slug?: string;
     /**
      * @remarks
-     * The source. Valid value: MARKET_CLOUD_DREAM.
+     * The source type. Valid value: MARKET_CLOUD_DREAM.
      *
      * @example
      * MARKET_CLOUD_DREAM
@@ -2048,7 +2060,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     sourceType?: string;
     /**
      * @remarks
-     * The start time in ISO 8601 format in the UTC (Z) time zone.
+     * The start time in ISO 8601 format in the UTC time zone (Z).
      *
      * @example
      * 2023-03-24T10:10Z
@@ -2064,7 +2076,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
     status?: string;
     /**
      * @remarks
-     * The task status text.
+     * The text of the task status.
      *
      * @example
      * FILE_DOWNLOAD_FAILED
@@ -2108,7 +2120,7 @@ export declare class GetAppInstanceForPartnerResponseBodyModule extends $dara.Mo
 export declare class GetAppInstanceForPartnerResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The detailed reasons for access denial.
+     * The details of the access denial.
      *
      * @example
      * {}
@@ -2116,7 +2128,7 @@ export declare class GetAppInstanceForPartnerResponseBody extends $dara.Model {
     accessDeniedDetail?: string;
     /**
      * @remarks
-     * Indicates whether retries are allowed.
+     * Specifies whether retries are allowed.
      *
      * @example
      * False
@@ -2140,8 +2152,8 @@ export declare class GetAppInstanceForPartnerResponseBody extends $dara.Model {
     dynamicCode?: string;
     /**
      * @remarks
-     * The dynamic error message used to replace the `%s` placeholder in the error message of the **ErrMessage** response parameter.
-     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+     * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
      *
      * @example
      * https://check-result-file-sh.oss-cn-shanghai.aliyuncs.com/gl3d6l3817id8p1/gl3d6l3817id8p1.diff.zip?Expires=1750392068&OSSAccessKeyId=LTAI5tKUEr****M4ev9SELNb&Signature=Bcj3eohy8nmlS****Gdq7JZoLjM%3D
@@ -2149,7 +2161,7 @@ export declare class GetAppInstanceForPartnerResponseBody extends $dara.Model {
     dynamicMessage?: string;
     /**
      * @remarks
-     * The returned error arguments.
+     * The returned error parameters.
      */
     errorArgs?: any[];
     /**
@@ -2159,7 +2171,7 @@ export declare class GetAppInstanceForPartnerResponseBody extends $dara.Model {
     module?: GetAppInstanceForPartnerResponseBodyModule;
     /**
      * @remarks
-     * Id of the request
+     * The unique identifier of the request.
      *
      * @example
      * 6C6B99AC-39EC-5350-874C-204128C905E6

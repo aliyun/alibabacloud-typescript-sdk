@@ -16,6 +16,13 @@ export declare class GetAppPublishStatusRequest extends $dara.Model {
      * 4998717
      */
     deployOrderId?: number;
+    /**
+     * @remarks
+     * The publishing order ID.
+     *
+     * @example
+     * 10000001
+     */
     publishOrderId?: number;
     /**
      * @remarks

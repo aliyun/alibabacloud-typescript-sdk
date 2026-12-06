@@ -13,7 +13,7 @@ export class GetAppInstanceEntitlementResponseBodyModuleItems extends $dara.Mode
    * Indicates whether this entitlement item is currently available.
    * 
    * @example
-   * true
+   * on
    */
   available?: boolean;
   /**
@@ -106,7 +106,7 @@ export class GetAppInstanceEntitlementResponseBodyModuleItems extends $dara.Mode
    * Indicates whether the instance is running.
    * 
    * @example
-   * true
+   * 0
    */
   running?: boolean;
   /**
@@ -299,7 +299,7 @@ export class GetAppInstanceEntitlementResponseBody extends $dara.Model {
    * The root error message.
    * 
    * @example
-   * 系统异常
+   * System exception
    */
   rootErrorMsg?: string;
   /**

@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAppInstancesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The application type. Valid values:
-   * - PC_WebSite: web application.
-   * - Mini_Program: mini program.
-   * If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+   * The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
    * 
    * @example
    * PC_WebSite
@@ -24,12 +21,12 @@ export class ListAppInstancesShrinkRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The list of business IDs for the application instances.
+   * The list of business IDs for application instances.
    */
   bizIdsShrink?: string;
   /**
    * @remarks
-   * Used only in the CONTENT_CREATION pattern: exact match for the fully attached domain name, mutually exclusive with Query. It does not include the protocol, port, or path.
+   * Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
    * 
    * @example
    * www.example.com
@@ -71,7 +68,7 @@ export class ListAppInstancesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. It is empty when there is no next query.
+   * The token for the next query. This parameter is empty if no next query exists.
    * 
    * @example
    * AAAAARbaCuN6hiD08qrLdwJ9Fh3BFw8paIJ7ylB6A7Qn9JjM
@@ -87,7 +84,7 @@ export class ListAppInstancesShrinkRequest extends $dara.Model {
   orderColumn?: string;
   /**
    * @remarks
-   * The sort order. Valid values: ASC and DESC.
+   * The sort order. Valid values: ASC, DESC.
    * 
    * @example
    * DOWNGRADE
@@ -119,7 +116,7 @@ export class ListAppInstancesShrinkRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregate information such as Profile, services, or AI Staff.
+   * The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
    * 
    * @example
    * CONTENT_CREATION

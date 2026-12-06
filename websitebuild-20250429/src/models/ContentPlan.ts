@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ContentPlan extends $dara.Model {
   /**
    * @remarks
-   * The additional user comments.
+   * The additional requirements provided by the user.
    * 
    * @example
    * Highlight the differentiated capabilities of the product and avoid exaggerated claims
@@ -21,12 +21,20 @@ export class ContentPlan extends $dara.Model {
   analysisTaskId?: string;
   /**
    * @remarks
-   * The current configuration version of the workspace when the analysis is initiated.
+   * The current configuration version of the business workspace when the analysis is initiated.
    * 
    * @example
    * 12
    */
   configRevision?: number;
+  /**
+   * @remarks
+   * The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
+   * 
+   * @example
+   * BOTH
+   */
+  deliveryMode?: string;
   /**
    * @remarks
    * The completion time of the GEO diagnosis, in milliseconds.
@@ -37,7 +45,7 @@ export class ContentPlan extends $dara.Model {
   diagnosisCompletedAt?: number;
   /**
    * @remarks
-   * The ID of the GEO diagnostic node.
+   * The GEO diagnosis node ID.
    * 
    * @example
    * 1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5
@@ -45,7 +53,7 @@ export class ContentPlan extends $dara.Model {
   diagnosisTaskId?: string;
   /**
    * @remarks
-   * The type of the GEO diagnosis.
+   * The GEO diagnosis type.
    * 
    * @example
    * GEO_BRAND
@@ -53,7 +61,7 @@ export class ContentPlan extends $dara.Model {
   diagnosisType?: string;
   /**
    * @remarks
-   * The end date of the plan in the yyyy-MM-dd format.
+   * The end date of the plan in yyyy-MM-dd format.
    * 
    * @example
    * 2026-10-18
@@ -61,7 +69,7 @@ export class ContentPlan extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The ID of the generation task.
+   * The generation task ID.
    * 
    * @example
    * cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e
@@ -69,7 +77,7 @@ export class ContentPlan extends $dara.Model {
   generationTaskId?: string;
   /**
    * @remarks
-   * The ID of the content plan.
+   * The content plan ID.
    * 
    * @example
    * plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
@@ -77,7 +85,7 @@ export class ContentPlan extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.
+   * The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
    * 
    * @example
    * d4e5f60718293a4b5c6d7e8f90a1b2c3
@@ -85,7 +93,7 @@ export class ContentPlan extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
-   * The number of scheduled articles, which equals the number of matched generation days.
+   * The number of scheduled articles, which corresponds to the number of matched generation days.
    * 
    * @example
    * 3
@@ -93,7 +101,7 @@ export class ContentPlan extends $dara.Model {
   publishFrequency?: number;
   /**
    * @remarks
-   * The workspace configuration version used for the diagnostic report, which is strictly read during article generation.
+   * The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
    * 
    * @example
    * 12
@@ -101,7 +109,7 @@ export class ContentPlan extends $dara.Model {
   reportConfigRevision?: number;
   /**
    * @remarks
-   * The start date of the plan in the yyyy-MM-dd format.
+   * The start date of the plan in yyyy-MM-dd format.
    * 
    * @example
    * 2026-10-12
@@ -117,10 +125,10 @@ export class ContentPlan extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The summary of the overall strategy for the plan.
+   * The overall strategy summary of the plan.
    * 
    * @example
-   * This week focuses on two themes: brand awareness and product capabilities, with a total of three articles
+   * This week focuses on two themes: brand awareness and product capabilities, with a total of 3 articles
    */
   summary?: string;
   /**
@@ -141,6 +149,14 @@ export class ContentPlan extends $dara.Model {
   timezone?: string;
   /**
    * @remarks
+   * The ID of the website where the entire plan is published.
+   * 
+   * @example
+   * WS20261126000000000001
+   */
+  websiteId?: string;
+  /**
+   * @remarks
    * The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
    */
   weekdays?: number[];
@@ -149,6 +165,7 @@ export class ContentPlan extends $dara.Model {
       additionalRequirements: 'AdditionalRequirements',
       analysisTaskId: 'AnalysisTaskId',
       configRevision: 'ConfigRevision',
+      deliveryMode: 'DeliveryMode',
       diagnosisCompletedAt: 'DiagnosisCompletedAt',
       diagnosisTaskId: 'DiagnosisTaskId',
       diagnosisType: 'DiagnosisType',
@@ -163,6 +180,7 @@ export class ContentPlan extends $dara.Model {
       summary: 'Summary',
       supersededBy: 'SupersededBy',
       timezone: 'Timezone',
+      websiteId: 'WebsiteId',
       weekdays: 'Weekdays',
     };
   }
@@ -172,6 +190,7 @@ export class ContentPlan extends $dara.Model {
       additionalRequirements: 'string',
       analysisTaskId: 'string',
       configRevision: 'number',
+      deliveryMode: 'string',
       diagnosisCompletedAt: 'number',
       diagnosisTaskId: 'string',
       diagnosisType: 'string',
@@ -186,6 +205,7 @@ export class ContentPlan extends $dara.Model {
       summary: 'string',
       supersededBy: 'string',
       timezone: 'string',
+      websiteId: 'string',
       weekdays: { 'type': 'array', 'itemType': 'number' },
     };
   }

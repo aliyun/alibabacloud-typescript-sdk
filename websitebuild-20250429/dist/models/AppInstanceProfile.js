@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AppInstanceProfile = exports.AppInstanceProfileIndependentDeployment = void 0;
+exports.AppInstanceProfile = exports.AppInstanceProfileSiteBrand = exports.AppInstanceProfileIndependentDeployment = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class AppInstanceProfileIndependentDeployment extends $dara.Model {
@@ -59,6 +59,31 @@ class AppInstanceProfileIndependentDeployment extends $dara.Model {
     }
 }
 exports.AppInstanceProfileIndependentDeployment = AppInstanceProfileIndependentDeployment;
+class AppInstanceProfileSiteBrand extends $dara.Model {
+    static names() {
+        return {
+            logoRef: 'LogoRef',
+            logoUrl: 'LogoUrl',
+            name: 'Name',
+            revision: 'Revision',
+        };
+    }
+    static types() {
+        return {
+            logoRef: 'string',
+            logoUrl: 'string',
+            name: 'string',
+            revision: 'number',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.AppInstanceProfileSiteBrand = AppInstanceProfileSiteBrand;
 class AppInstanceProfile extends $dara.Model {
     static names() {
         return {
@@ -80,8 +105,12 @@ class AppInstanceProfile extends $dara.Model {
             orderId: 'OrderId',
             payTime: 'PayTime',
             previewUrl: 'PreviewUrl',
+            productEdition: 'ProductEdition',
+            productEditionRevision: 'ProductEditionRevision',
             seoSite: 'SeoSite',
             shareRenderWatermark: 'ShareRenderWatermark',
+            siteAccessUrl: 'SiteAccessUrl',
+            siteBrand: 'SiteBrand',
             siteVersion: 'SiteVersion',
             siteVersionText: 'SiteVersionText',
             source: 'Source',
@@ -110,8 +139,12 @@ class AppInstanceProfile extends $dara.Model {
             orderId: 'string',
             payTime: 'string',
             previewUrl: 'string',
+            productEdition: 'string',
+            productEditionRevision: 'number',
             seoSite: 'string',
             shareRenderWatermark: 'string',
+            siteAccessUrl: 'string',
+            siteBrand: AppInstanceProfileSiteBrand,
             siteVersion: 'string',
             siteVersionText: 'string',
             source: 'string',
@@ -123,6 +156,9 @@ class AppInstanceProfile extends $dara.Model {
     validate() {
         if (this.independentDeployment && typeof this.independentDeployment.validate === 'function') {
             this.independentDeployment.validate();
+        }
+        if (this.siteBrand && typeof this.siteBrand.validate === 'function') {
+            this.siteBrand.validate();
         }
         super.validate();
     }

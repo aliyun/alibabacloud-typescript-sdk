@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateAIStaffChatResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The details of the access denial.
+     * The detailed cause of the access denied error.
      *
      * @example
      * {}
@@ -10,7 +10,7 @@ export declare class CreateAIStaffChatResponseBody extends $dara.Model {
     accessDeniedDetail?: string;
     /**
      * @remarks
-     * Indicates whether a retry is allowed.
+     * Indicates whether retries are allowed.
      *
      * @example
      * False
@@ -18,7 +18,7 @@ export declare class CreateAIStaffChatResponseBody extends $dara.Model {
     allowRetry?: boolean;
     /**
      * @remarks
-     * The application name.
+     * The app name.
      *
      * @example
      * spring-cloud-b
