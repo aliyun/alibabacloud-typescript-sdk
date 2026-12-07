@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetLocationInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+   * The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.
    * 
    * @example
    * PARAM_ERROR
@@ -29,7 +29,7 @@ export class SetLocationInfoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to trace the call.
+   * The ID of the request, which is used to trace the call.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -37,7 +37,7 @@ export class SetLocationInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. true indicates success, and false indicates failure.
+   * Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

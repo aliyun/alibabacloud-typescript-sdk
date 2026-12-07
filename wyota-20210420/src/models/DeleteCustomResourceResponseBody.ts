@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCustomResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+   * The status code that indicates the business processing result. You can use this code with the error message for troubleshooting if the call fails.
    * 
    * @example
    * PARAM_ERROR
@@ -21,7 +21,7 @@ export class DeleteCustomResourceResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned when the call fails.
+   * The error message returned if the call fails.
    * 
    * @example
    * parameter error
@@ -37,7 +37,7 @@ export class DeleteCustomResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+   * Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

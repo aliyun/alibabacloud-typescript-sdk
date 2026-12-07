@@ -3,7 +3,21 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UnbindAccountLessLoginUserRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The serial number of the hardware terminal to dissociate.
+   * 
+   * @example
+   * ODN49YQCPQYC****
+   */
   serialNumber?: string;
+  /**
+   * @remarks
+   * The unique identifier of the terminal to dissociate.
+   * 
+   * @example
+   * 04873D3898B51A7DF2455C1E1DC9****
+   */
   uuid?: string;
   static names(): { [key: string]: string } {
     return {

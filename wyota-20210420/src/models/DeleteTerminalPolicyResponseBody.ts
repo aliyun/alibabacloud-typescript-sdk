@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteTerminalPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.
+   * The status code that indicates the processing result. If the call fails, you can use this code and the error message for troubleshooting.
    * 
    * @example
    * PARAM_ERROR
@@ -29,7 +29,7 @@ export class DeleteTerminalPolicyResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to identify the request.
+   * The ID of the request.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

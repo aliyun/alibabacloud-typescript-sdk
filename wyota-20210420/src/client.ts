@@ -147,7 +147,158 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定免账号登录用户
+   * Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+   * 
+   * @param request - AutoUpgradeInOneGroupRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AutoUpgradeInOneGroupResponse
+   */
+  async autoUpgradeInOneGroupWithOptions(request: $_model.AutoUpgradeInOneGroupRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AutoUpgradeInOneGroupResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    if (!$dara.isNull(request.wakeUpByAgw)) {
+      body["WakeUpByAgw"] = request.wakeUpByAgw;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AutoUpgradeInOneGroup",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AutoUpgradeInOneGroupResponse>(await this.callApi(params, req, runtime), new $_model.AutoUpgradeInOneGroupResponse({}));
+  }
+
+  /**
+   * Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+   * 
+   * @param request - AutoUpgradeInOneGroupRequest
+   * @returns AutoUpgradeInOneGroupResponse
+   */
+  async autoUpgradeInOneGroup(request: $_model.AutoUpgradeInOneGroupRequest): Promise<$_model.AutoUpgradeInOneGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.autoUpgradeInOneGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+   * 
+   * @param request - BatchAddRgToSdnRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns BatchAddRgToSdnResponse
+   */
+  async batchAddRgToSdnWithOptions(request: $_model.BatchAddRgToSdnRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchAddRgToSdnResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.officeSiteRegion)) {
+      body["OfficeSiteRegion"] = request.officeSiteRegion;
+    }
+
+    if (!$dara.isNull(request.resourceGroupIdJsonList)) {
+      body["ResourceGroupIdJsonList"] = request.resourceGroupIdJsonList;
+    }
+
+    if (!$dara.isNull(request.resourceGroupNameJsonList)) {
+      body["ResourceGroupNameJsonList"] = request.resourceGroupNameJsonList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "BatchAddRgToSdn",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.BatchAddRgToSdnResponse>(await this.callApi(params, req, runtime), new $_model.BatchAddRgToSdnResponse({}));
+  }
+
+  /**
+   * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+   * 
+   * @param request - BatchAddRgToSdnRequest
+   * @returns BatchAddRgToSdnResponse
+   */
+  async batchAddRgToSdn(request: $_model.BatchAddRgToSdnRequest): Promise<$_model.BatchAddRgToSdnResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.batchAddRgToSdnWithOptions(request, runtime);
+  }
+
+  /**
+   * Unbinds restricted logon devices in batches.
+   * 
+   * @param request - BatchUnbindDevicesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns BatchUnbindDevicesResponse
+   */
+  async batchUnbindDevicesWithOptions(request: $_model.BatchUnbindDevicesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchUnbindDevicesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    let bodyFlat : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.batchUnbindDevicesParams)) {
+      bodyFlat["BatchUnbindDevicesParams"] = request.batchUnbindDevicesParams;
+    }
+
+    body = {
+      ...body,
+      ...OpenApiUtil.query(bodyFlat),
+    };
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "BatchUnbindDevices",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.BatchUnbindDevicesResponse>(await this.callApi(params, req, runtime), new $_model.BatchUnbindDevicesResponse({}));
+  }
+
+  /**
+   * Unbinds restricted logon devices in batches.
+   * 
+   * @param request - BatchUnbindDevicesRequest
+   * @returns BatchUnbindDevicesResponse
+   */
+  async batchUnbindDevices(request: $_model.BatchUnbindDevicesRequest): Promise<$_model.BatchUnbindDevicesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.batchUnbindDevicesWithOptions(request, runtime);
+  }
+
+  /**
+   * Binds a user for passwordless logon.
    * 
    * @param request - BindAccountLessLoginUserRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -186,7 +337,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 绑定免账号登录用户
+   * Binds a user for passwordless logon.
    * 
    * @param request - BindAccountLessLoginUserRequest
    * @returns BindAccountLessLoginUserResponse
@@ -248,6 +399,133 @@ export default class Client extends OpenApi {
   async bindPasswordFreeLoginUser(request: $_model.BindPasswordFreeLoginUserRequest): Promise<$_model.BindPasswordFreeLoginUserResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.bindPasswordFreeLoginUserWithOptions(request, runtime);
+  }
+
+  /**
+   * Checks the binding status of a CNAME domain name.
+   * 
+   * @param request - CheckCustomDomainCnameBindRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckCustomDomainCnameBindResponse
+   */
+  async checkCustomDomainCnameBindWithOptions(request: $_model.CheckCustomDomainCnameBindRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CheckCustomDomainCnameBindResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.customDomain)) {
+      body["CustomDomain"] = request.customDomain;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckCustomDomainCnameBind",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckCustomDomainCnameBindResponse>(await this.callApi(params, req, runtime), new $_model.CheckCustomDomainCnameBindResponse({}));
+  }
+
+  /**
+   * Checks the binding status of a CNAME domain name.
+   * 
+   * @param request - CheckCustomDomainCnameBindRequest
+   * @returns CheckCustomDomainCnameBindResponse
+   */
+  async checkCustomDomainCnameBind(request: $_model.CheckCustomDomainCnameBindRequest): Promise<$_model.CheckCustomDomainCnameBindResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.checkCustomDomainCnameBindWithOptions(request, runtime);
+  }
+
+  /**
+   * Checks the effective scope of SDN for a specified workspace.
+   * 
+   * @param request - CheckSdnInEffectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckSdnInEffectResponse
+   */
+  async checkSdnInEffectWithOptions(request: $_model.CheckSdnInEffectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CheckSdnInEffectResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.officeSiteRegion)) {
+      body["OfficeSiteRegion"] = request.officeSiteRegion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckSdnInEffect",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckSdnInEffectResponse>(await this.callApi(params, req, runtime), new $_model.CheckSdnInEffectResponse({}));
+  }
+
+  /**
+   * Checks the effective scope of SDN for a specified workspace.
+   * 
+   * @param request - CheckSdnInEffectRequest
+   * @returns CheckSdnInEffectResponse
+   */
+  async checkSdnInEffect(request: $_model.CheckSdnInEffectRequest): Promise<$_model.CheckSdnInEffectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.checkSdnInEffectWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the custom domain name enablement status for the current tenant.
+   * 
+   * @param request - CheckTenantCustomDomainRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CheckTenantCustomDomainResponse
+   */
+  async checkTenantCustomDomainWithOptions(request: $_model.CheckTenantCustomDomainRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CheckTenantCustomDomainResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "CheckTenantCustomDomain",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CheckTenantCustomDomainResponse>(await this.callApi(params, req, runtime), new $_model.CheckTenantCustomDomainResponse({}));
+  }
+
+  /**
+   * Queries the custom domain name enablement status for the current tenant.
+   * 
+   * @param request - CheckTenantCustomDomainRequest
+   * @returns CheckTenantCustomDomainResponse
+   */
+  async checkTenantCustomDomain(request: $_model.CheckTenantCustomDomainRequest): Promise<$_model.CheckTenantCustomDomainResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.checkTenantCustomDomainWithOptions(request, runtime);
   }
 
   /**
@@ -430,6 +708,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a user agent server.
+   * 
+   * @param request - DeleteCustomProxyServerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteCustomProxyServerResponse
+   */
+  async deleteCustomProxyServerWithOptions(request: $_model.DeleteCustomProxyServerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteCustomProxyServerResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.officeSiteRegion)) {
+      body["OfficeSiteRegion"] = request.officeSiteRegion;
+    }
+
+    if (!$dara.isNull(request.proxyId)) {
+      body["ProxyId"] = request.proxyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteCustomProxyServer",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteCustomProxyServerResponse>(await this.callApi(params, req, runtime), new $_model.DeleteCustomProxyServerResponse({}));
+  }
+
+  /**
+   * Deletes a user agent server.
+   * 
+   * @param request - DeleteCustomProxyServerRequest
+   * @returns DeleteCustomProxyServerResponse
+   */
+  async deleteCustomProxyServer(request: $_model.DeleteCustomProxyServerRequest): Promise<$_model.DeleteCustomProxyServerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteCustomProxyServerWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a custom resource.
    * 
    * @param request - DeleteCustomResourceRequest
@@ -473,6 +801,94 @@ export default class Client extends OpenApi {
   async deleteCustomResource(request: $_model.DeleteCustomResourceRequest): Promise<$_model.DeleteCustomResourceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteCustomResourceWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a specified environment survey report by report ID.
+   * 
+   * @param request - DeleteEnvTestReportRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteEnvTestReportResponse
+   */
+  async deleteEnvTestReportWithOptions(request: $_model.DeleteEnvTestReportRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteEnvTestReportResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.testId)) {
+      body["TestId"] = request.testId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteEnvTestReport",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteEnvTestReportResponse>(await this.callApi(params, req, runtime), new $_model.DeleteEnvTestReportResponse({}));
+  }
+
+  /**
+   * Deletes a specified environment survey report by report ID.
+   * 
+   * @param request - DeleteEnvTestReportRequest
+   * @returns DeleteEnvTestReportResponse
+   */
+  async deleteEnvTestReport(request: $_model.DeleteEnvTestReportRequest): Promise<$_model.DeleteEnvTestReportResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteEnvTestReportWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a specified desktop client management invitation code.
+   * 
+   * @param request - DeleteInvitationCodeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteInvitationCodeResponse
+   */
+  async deleteInvitationCodeWithOptions(request: $_model.DeleteInvitationCodeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteInvitationCodeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.invitationCode)) {
+      body["InvitationCode"] = request.invitationCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteInvitationCode",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteInvitationCodeResponse>(await this.callApi(params, req, runtime), new $_model.DeleteInvitationCodeResponse({}));
+  }
+
+  /**
+   * Deletes a specified desktop client management invitation code.
+   * 
+   * @param request - DeleteInvitationCodeRequest
+   * @returns DeleteInvitationCodeResponse
+   */
+  async deleteInvitationCode(request: $_model.DeleteInvitationCodeRequest): Promise<$_model.DeleteInvitationCodeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteInvitationCodeWithOptions(request, runtime);
   }
 
   /**
@@ -669,6 +1085,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Downloads the template for batch importing restricted logon devices.
+   * 
+   * @param request - DownloadBindDevicesTemplateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DownloadBindDevicesTemplateResponse
+   */
+  async downloadBindDevicesTemplateWithOptions(request: $_model.DownloadBindDevicesTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DownloadBindDevicesTemplateResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DownloadBindDevicesTemplate",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DownloadBindDevicesTemplateResponse>(await this.callApi(params, req, runtime), new $_model.DownloadBindDevicesTemplateResponse({}));
+  }
+
+  /**
+   * Downloads the template for batch importing restricted logon devices.
+   * 
+   * @param request - DownloadBindDevicesTemplateRequest
+   * @returns DownloadBindDevicesTemplateResponse
+   */
+  async downloadBindDevicesTemplate(request: $_model.DownloadBindDevicesTemplateRequest): Promise<$_model.DownloadBindDevicesTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.downloadBindDevicesTemplateWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves custom resource statistics information.
    * 
    * @param request - GetCustomResourceStatsRequest
@@ -708,6 +1166,98 @@ export default class Client extends OpenApi {
   async getCustomResourceStats(request: $_model.GetCustomResourceStatsRequest): Promise<$_model.GetCustomResourceStatsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getCustomResourceStatsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the administrators associated with a Linggou Exclusive Edition workspace.
+   * 
+   * @param request - GetOfficeSiteBindAdminRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetOfficeSiteBindAdminResponse
+   */
+  async getOfficeSiteBindAdminWithOptions(request: $_model.GetOfficeSiteBindAdminRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOfficeSiteBindAdminResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.officeSiteRegion)) {
+      body["OfficeSiteRegion"] = request.officeSiteRegion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetOfficeSiteBindAdmin",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetOfficeSiteBindAdminResponse>(await this.callApi(params, req, runtime), new $_model.GetOfficeSiteBindAdminResponse({}));
+  }
+
+  /**
+   * Queries the administrators associated with a Linggou Exclusive Edition workspace.
+   * 
+   * @param request - GetOfficeSiteBindAdminRequest
+   * @returns GetOfficeSiteBindAdminResponse
+   */
+  async getOfficeSiteBindAdmin(request: $_model.GetOfficeSiteBindAdminRequest): Promise<$_model.GetOfficeSiteBindAdminResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getOfficeSiteBindAdminWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries or creates a gateway binding token.
+   * 
+   * @param request - GetOrCreateAgwBindTokenRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetOrCreateAgwBindTokenResponse
+   */
+  async getOrCreateAgwBindTokenWithOptions(request: $_model.GetOrCreateAgwBindTokenRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOrCreateAgwBindTokenResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetOrCreateAgwBindToken",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetOrCreateAgwBindTokenResponse>(await this.callApi(params, req, runtime), new $_model.GetOrCreateAgwBindTokenResponse({}));
+  }
+
+  /**
+   * Queries or creates a gateway binding token.
+   * 
+   * @param request - GetOrCreateAgwBindTokenRequest
+   * @returns GetOrCreateAgwBindTokenResponse
+   */
+  async getOrCreateAgwBindToken(request: $_model.GetOrCreateAgwBindTokenRequest): Promise<$_model.GetOrCreateAgwBindTokenResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getOrCreateAgwBindTokenWithOptions(request, runtime);
   }
 
   /**
@@ -765,6 +1315,41 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+   * 
+   * @param request - GetRightsDashboardRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetRightsDashboardResponse
+   */
+  async getRightsDashboardWithOptions(request: $_model.GetRightsDashboardRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetRightsDashboardResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({ });
+    let params = new $OpenApiUtil.Params({
+      action: "GetRightsDashboard",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetRightsDashboardResponse>(await this.callApi(params, req, runtime), new $_model.GetRightsDashboardResponse({}));
+  }
+
+  /**
+   * Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+   * 
+   * @param request - GetRightsDashboardRequest
+   * @returns GetRightsDashboardResponse
+   */
+  async getRightsDashboard(request: $_model.GetRightsDashboardRequest): Promise<$_model.GetRightsDashboardResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getRightsDashboardWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the number of terminals.
    * 
    * @param request - GetTerminalCountRequest
@@ -804,6 +1389,107 @@ export default class Client extends OpenApi {
   async getTerminalCount(request: $_model.GetTerminalCountRequest): Promise<$_model.GetTerminalCountResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getTerminalCountWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the password-free logon information of users.
+   * 
+   * @param request - ListBindAccountLessLoginUserRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListBindAccountLessLoginUserResponse
+   */
+  async listBindAccountLessLoginUserWithOptions(request: $_model.ListBindAccountLessLoginUserRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListBindAccountLessLoginUserResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientType)) {
+      body["ClientType"] = request.clientType;
+    }
+
+    let bodyFlat : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endUserIds)) {
+      bodyFlat["EndUserIds"] = request.endUserIds;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    body = {
+      ...body,
+      ...OpenApiUtil.query(bodyFlat),
+    };
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListBindAccountLessLoginUser",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListBindAccountLessLoginUserResponse>(await this.callApi(params, req, runtime), new $_model.ListBindAccountLessLoginUserResponse({}));
+  }
+
+  /**
+   * Queries the password-free logon information of users.
+   * 
+   * @param request - ListBindAccountLessLoginUserRequest
+   * @returns ListBindAccountLessLoginUserResponse
+   */
+  async listBindAccountLessLoginUser(request: $_model.ListBindAccountLessLoginUserRequest): Promise<$_model.ListBindAccountLessLoginUserResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listBindAccountLessLoginUserWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the location of the public IP address of a terminal based on the terminal type.
+   * 
+   * @param request - ListIpGeolocationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListIpGeolocationResponse
+   */
+  async listIpGeolocationWithOptions(request: $_model.ListIpGeolocationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListIpGeolocationResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientType)) {
+      body["ClientType"] = request.clientType;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListIpGeolocation",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListIpGeolocationResponse>(await this.callApi(params, req, runtime), new $_model.ListIpGeolocationResponse({}));
+  }
+
+  /**
+   * Queries the location of the public IP address of a terminal based on the terminal type.
+   * 
+   * @param request - ListIpGeolocationRequest
+   * @returns ListIpGeolocationResponse
+   */
+  async listIpGeolocation(request: $_model.ListIpGeolocationRequest): Promise<$_model.ListIpGeolocationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listIpGeolocationWithOptions(request, runtime);
   }
 
   /**
@@ -897,6 +1583,73 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the list and count of restricted logon clients for users.
+   * 
+   * @param request - ListUserBindInfosRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUserBindInfosResponse
+   */
+  async listUserBindInfosWithOptions(request: $_model.ListUserBindInfosRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUserBindInfosResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.adDomain)) {
+      body["AdDomain"] = request.adDomain;
+    }
+
+    if (!$dara.isNull(request.clientType)) {
+      body["ClientType"] = request.clientType;
+    }
+
+    if (!$dara.isNull(request.directoryId)) {
+      body["DirectoryId"] = request.directoryId;
+    }
+
+    let bodyFlat : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endUserIds)) {
+      bodyFlat["EndUserIds"] = request.endUserIds;
+    }
+
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.userType)) {
+      body["UserType"] = request.userType;
+    }
+
+    body = {
+      ...body,
+      ...OpenApiUtil.query(bodyFlat),
+    };
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUserBindInfos",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUserBindInfosResponse>(await this.callApi(params, req, runtime), new $_model.ListUserBindInfosResponse({}));
+  }
+
+  /**
+   * Queries the list and count of restricted logon clients for users.
+   * 
+   * @param request - ListUserBindInfosRequest
+   * @returns ListUserBindInfosResponse
+   */
+  async listUserBindInfos(request: $_model.ListUserBindInfosRequest): Promise<$_model.ListUserBindInfosResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listUserBindInfosWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the distribution of endpoint versions.
    * 
    * @param request - ListVersionDistributionRequest
@@ -952,6 +1705,60 @@ export default class Client extends OpenApi {
   async listVersionDistribution(request: $_model.ListVersionDistributionRequest): Promise<$_model.ListVersionDistributionResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listVersionDistributionWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the name of a virtual leased line in a specified workspace.
+   * 
+   * @param request - ModifySdnNameRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifySdnNameResponse
+   */
+  async modifySdnNameWithOptions(request: $_model.ModifySdnNameRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifySdnNameResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.name)) {
+      body["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.officeSiteRegion)) {
+      body["OfficeSiteRegion"] = request.officeSiteRegion;
+    }
+
+    if (!$dara.isNull(request.sdnId)) {
+      body["SdnId"] = request.sdnId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifySdnName",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifySdnNameResponse>(await this.callApi(params, req, runtime), new $_model.ModifySdnNameResponse({}));
+  }
+
+  /**
+   * Modifies the name of a virtual leased line in a specified workspace.
+   * 
+   * @param request - ModifySdnNameRequest
+   * @returns ModifySdnNameResponse
+   */
+  async modifySdnName(request: $_model.ModifySdnNameRequest): Promise<$_model.ModifySdnNameResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifySdnNameWithOptions(request, runtime);
   }
 
   /**
@@ -1070,7 +1877,57 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 解绑免账号登录用户
+   * Sets the office network ID for passwordless logon for a terminal group.
+   * 
+   * @param request - SetLoginConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetLoginConfigResponse
+   */
+  async setLoginConfigWithOptions(request: $_model.SetLoginConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetLoginConfigResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mainBizType)) {
+      body["MainBizType"] = request.mainBizType;
+    }
+
+    if (!$dara.isNull(request.officeSiteId)) {
+      body["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetLoginConfig",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetLoginConfigResponse>(await this.callApi(params, req, runtime), new $_model.SetLoginConfigResponse({}));
+  }
+
+  /**
+   * Sets the office network ID for passwordless logon for a terminal group.
+   * 
+   * @param request - SetLoginConfigRequest
+   * @returns SetLoginConfigResponse
+   */
+  async setLoginConfig(request: $_model.SetLoginConfigRequest): Promise<$_model.SetLoginConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.setLoginConfigWithOptions(request, runtime);
+  }
+
+  /**
+   * Dissociates an account-free logon user.
    * 
    * @param request - UnbindAccountLessLoginUserRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1105,7 +1962,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 解绑免账号登录用户
+   * Dissociates an account-free logon user.
    * 
    * @param request - UnbindAccountLessLoginUserRequest
    * @returns UnbindAccountLessLoginUserResponse
@@ -1209,6 +2066,48 @@ export default class Client extends OpenApi {
   async unbindPasswordFreeLoginUser(request: $_model.UnbindPasswordFreeLoginUserRequest): Promise<$_model.UnbindPasswordFreeLoginUserResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.unbindPasswordFreeLoginUserWithOptions(request, runtime);
+  }
+
+  /**
+   * Disassociates the specified on-premises device.
+   * 
+   * @param request - UnbindSdnDeviceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UnbindSdnDeviceResponse
+   */
+  async unbindSdnDeviceWithOptions(request: $_model.UnbindSdnDeviceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UnbindSdnDeviceResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.uuid)) {
+      body["Uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UnbindSdnDevice",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UnbindSdnDeviceResponse>(await this.callApi(params, req, runtime), new $_model.UnbindSdnDeviceResponse({}));
+  }
+
+  /**
+   * Disassociates the specified on-premises device.
+   * 
+   * @param request - UnbindSdnDeviceRequest
+   * @returns UnbindSdnDeviceResponse
+   */
+  async unbindSdnDevice(request: $_model.UnbindSdnDeviceRequest): Promise<$_model.UnbindSdnDeviceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.unbindSdnDeviceWithOptions(request, runtime);
   }
 
 }

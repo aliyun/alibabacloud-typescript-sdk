@@ -1,0 +1,78 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class UnbindSdnDeviceResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on the error message.
+   * 
+   * @example
+   * PARAM_ERROR
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The processing result of disassociating the device.
+   */
+  data?: boolean;
+  /**
+   * @remarks
+   * The HTTP status code.
+   * 
+   * @example
+   * 400
+   */
+  httpStatusCode?: number;
+  /**
+   * @remarks
+   * The error message returned when the call fails.
+   * 
+   * @example
+   * parameter error
+   */
+  message?: string;
+  /**
+   * @remarks
+   * The request ID, which is used to trace the call.
+   * 
+   * @example
+   * 00000000-0000-4000-8000-000000000001
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+   */
+  success?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      data: 'Data',
+      httpStatusCode: 'HttpStatusCode',
+      message: 'Message',
+      requestId: 'RequestId',
+      success: 'Success',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      data: 'boolean',
+      httpStatusCode: 'number',
+      message: 'string',
+      requestId: 'string',
+      success: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

@@ -8,12 +8,12 @@ export class CloseFeedbackIssueRequest extends $dara.Model {
    * The reason for closing the feedback issue.
    * 
    * @example
-   * The issue has been resolved
+   * Issue resolved
    */
   closeReason?: string;
   /**
    * @remarks
-   * The ID of the feedback issue to be closed.
+   * The ID of the feedback issue to close.
    * 
    * @example
    * 12345
