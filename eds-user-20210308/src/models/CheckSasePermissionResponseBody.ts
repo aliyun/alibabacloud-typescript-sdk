@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckSasePermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether SASE service authorization is obtained.
+   * Indicates whether SASE service authorization has been granted.
    */
   authorize?: boolean;
   /**

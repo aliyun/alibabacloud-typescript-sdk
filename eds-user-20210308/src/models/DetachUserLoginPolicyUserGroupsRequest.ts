@@ -13,7 +13,7 @@ export class DetachUserLoginPolicyUserGroupsRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * The IDs of the user groups to dissociate.
+   * The list of user group IDs to dissociate.
    */
   userGroupIds?: string[];
   static names(): { [key: string]: string } {

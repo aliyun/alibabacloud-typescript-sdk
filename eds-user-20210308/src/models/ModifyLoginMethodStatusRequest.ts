@@ -18,7 +18,7 @@ export class ModifyLoginMethodStatusRequest extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The ID of the identity source associated with the logon method.
+   * The ID of the identity source corresponding to the logon method.
    * 
    * @example
    * idp-hlyexfvwert9m8****

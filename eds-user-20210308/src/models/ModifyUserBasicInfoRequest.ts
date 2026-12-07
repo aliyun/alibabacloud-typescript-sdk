@@ -39,15 +39,15 @@ export class ModifyUserBasicInfoRequest extends $dara.Model {
   phone?: string;
   /**
    * @remarks
-   * The real nickname of the convenience account.
+   * The actual nickname of the convenience account.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   realNickName?: string;
   /**
    * @remarks
-   * The remarks of the convenience account.
+   * The remarks for the convenience account.
    * 
    * @example
    * R&D department account

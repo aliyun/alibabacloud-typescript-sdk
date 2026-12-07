@@ -10,7 +10,7 @@ export class DescribeThirdAppsRequest extends $dara.Model {
   appKeys?: string[];
   /**
    * @remarks
-   * The channel.
+   * The business channel.
    * 
    * @example
    * ENTERPRISE
@@ -34,7 +34,7 @@ export class DescribeThirdAppsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of records to return on each page.
    * 
    * @example
    * 10

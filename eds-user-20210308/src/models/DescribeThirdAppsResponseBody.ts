@@ -19,7 +19,7 @@ export class DescribeThirdAppsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of records that meet the query conditions.
    * 
    * @example
    * 12

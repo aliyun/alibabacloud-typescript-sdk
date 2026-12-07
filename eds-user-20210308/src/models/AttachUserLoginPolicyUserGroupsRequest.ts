@@ -13,7 +13,7 @@ export class AttachUserLoginPolicyUserGroupsRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * The ID of the logon policy to which the user groups are associated.
+   * The ID of the logon policy to which you want to associate the user groups.
    * 
    * @example
    * up-89unlabdl****
@@ -21,7 +21,7 @@ export class AttachUserLoginPolicyUserGroupsRequest extends $dara.Model {
   policyId?: string;
   /**
    * @remarks
-   * The IDs of the user groups to be associated.
+   * The list of user group IDs to associate.
    */
   userGroupIds?: string[];
   static names(): { [key: string]: string } {

@@ -13,7 +13,7 @@ export class ModifyUserLoginPolicyOrderRequest extends $dara.Model {
   businessChannel?: string;
   /**
    * @remarks
-   * The list of logon policy IDs in the desired order.
+   * The list of logon policy IDs arranged in the target order.
    */
   policyIds?: string[];
   static names(): { [key: string]: string } {

@@ -34,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates the specified user groups with the specified logon policy.
+   * Associates specified user groups with a specified logon policy.
    * 
    * @param request - AttachUserLoginPolicyUserGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -73,7 +73,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates the specified user groups with the specified logon policy.
+   * Associates specified user groups with a specified logon policy.
    * 
    * @param request - AttachUserLoginPolicyUserGroupsRequest
    * @returns AttachUserLoginPolicyUserGroupsResponse
@@ -116,6 +116,56 @@ export default class Client extends OpenApi {
   async authorizeSase(request: $_model.AuthorizeSaseRequest): Promise<$_model.AuthorizeSaseResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.authorizeSaseWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes custom user properties in batches.
+   * 
+   * @param request - BatchDeleteUserPropertiesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns BatchDeleteUserPropertiesResponse
+   */
+  async batchDeleteUserPropertiesWithOptions(request: $_model.BatchDeleteUserPropertiesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchDeleteUserPropertiesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.properties)) {
+      query["Properties"] = request.properties;
+    }
+
+    if (!$dara.isNull(request.users)) {
+      query["Users"] = request.users;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "BatchDeleteUserProperties",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.BatchDeleteUserPropertiesResponse>(await this.callApi(params, req, runtime), new $_model.BatchDeleteUserPropertiesResponse({}));
+  }
+
+  /**
+   * Deletes custom user properties in batches.
+   * 
+   * @param request - BatchDeleteUserPropertiesRequest
+   * @returns BatchDeleteUserPropertiesResponse
+   */
+  async batchDeleteUserProperties(request: $_model.BatchDeleteUserPropertiesRequest): Promise<$_model.BatchDeleteUserPropertiesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.batchDeleteUserPropertiesWithOptions(request, runtime);
   }
 
   /**
@@ -172,6 +222,102 @@ export default class Client extends OpenApi {
   async batchSetDesktopManager(request: $_model.BatchSetDesktopManagerRequest): Promise<$_model.BatchSetDesktopManagerResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.batchSetDesktopManagerWithOptions(request, runtime);
+  }
+
+  /**
+   * Sets custom user properties in batches.
+   * 
+   * @param request - BatchSetUserPropertiesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns BatchSetUserPropertiesResponse
+   */
+  async batchSetUserPropertiesWithOptions(request: $_model.BatchSetUserPropertiesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.BatchSetUserPropertiesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.properties)) {
+      query["Properties"] = request.properties;
+    }
+
+    if (!$dara.isNull(request.users)) {
+      query["Users"] = request.users;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "BatchSetUserProperties",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.BatchSetUserPropertiesResponse>(await this.callApi(params, req, runtime), new $_model.BatchSetUserPropertiesResponse({}));
+  }
+
+  /**
+   * Sets custom user properties in batches.
+   * 
+   * @param request - BatchSetUserPropertiesRequest
+   * @returns BatchSetUserPropertiesResponse
+   */
+  async batchSetUserProperties(request: $_model.BatchSetUserPropertiesRequest): Promise<$_model.BatchSetUserPropertiesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.batchSetUserPropertiesWithOptions(request, runtime);
+  }
+
+  /**
+   * Cancels SASE tasks.
+   * 
+   * @param request - CancelSaseTasksRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CancelSaseTasksResponse
+   */
+  async cancelSaseTasksWithOptions(request: $_model.CancelSaseTasksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CancelSaseTasksResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.taskIds)) {
+      query["TaskIds"] = request.taskIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CancelSaseTasks",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CancelSaseTasksResponse>(await this.callApi(params, req, runtime), new $_model.CancelSaseTasksResponse({}));
+  }
+
+  /**
+   * Cancels SASE tasks.
+   * 
+   * @param request - CancelSaseTasksRequest
+   * @returns CancelSaseTasksResponse
+   */
+  async cancelSaseTasks(request: $_model.CancelSaseTasksRequest): Promise<$_model.CancelSaseTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.cancelSaseTasksWithOptions(request, runtime);
   }
 
   /**
@@ -724,7 +870,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 初始化TenantAlias
+   * Deletes the identity provider metadata of a specified SAML identity source.
    * 
    * @param request - DeleteSamlIdpMetadataRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -759,7 +905,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 初始化TenantAlias
+   * Deletes the identity provider metadata of a specified SAML identity source.
    * 
    * @param request - DeleteSamlIdpMetadataRequest
    * @returns DeleteSamlIdpMetadataResponse
@@ -1011,6 +1157,48 @@ export default class Client extends OpenApi {
   async describeGroups(request: $_model.DescribeGroupsRequest): Promise<$_model.DescribeGroupsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeGroupsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the content of an API key.
+   * 
+   * @param request - DescribeKeyContentRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeKeyContentResponse
+   */
+  async describeKeyContentWithOptions(request: $_model.DescribeKeyContentRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeKeyContentResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.keyId)) {
+      query["KeyId"] = request.keyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeKeyContent",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeKeyContentResponse>(await this.callApi(params, req, runtime), new $_model.DescribeKeyContentResponse({}));
+  }
+
+  /**
+   * Queries the content of an API key.
+   * 
+   * @param request - DescribeKeyContentRequest
+   * @returns DescribeKeyContentResponse
+   */
+  async describeKeyContent(request: $_model.DescribeKeyContentRequest): Promise<$_model.DescribeKeyContentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeKeyContentWithOptions(request, runtime);
   }
 
   /**
@@ -1574,6 +1762,98 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the basic information of users.
+   * 
+   * @param request - DescribeUsersBasicInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeUsersBasicInfoResponse
+   */
+  async describeUsersBasicInfoWithOptions(request: $_model.DescribeUsersBasicInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUsersBasicInfoResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.endUserIds)) {
+      query["EndUserIds"] = request.endUserIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeUsersBasicInfo",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeUsersBasicInfoResponse>(await this.callApi(params, req, runtime), new $_model.DescribeUsersBasicInfoResponse({}));
+  }
+
+  /**
+   * Queries the basic information of users.
+   * 
+   * @param request - DescribeUsersBasicInfoRequest
+   * @returns DescribeUsersBasicInfoResponse
+   */
+  async describeUsersBasicInfo(request: $_model.DescribeUsersBasicInfoRequest): Promise<$_model.DescribeUsersBasicInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeUsersBasicInfoWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the basic user information by WyId.
+   * 
+   * @param request - DescribeUsersBasicInfoByWyIdRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeUsersBasicInfoByWyIdResponse
+   */
+  async describeUsersBasicInfoByWyIdWithOptions(request: $_model.DescribeUsersBasicInfoByWyIdRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUsersBasicInfoByWyIdResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.wyIds)) {
+      query["WyIds"] = request.wyIds;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeUsersBasicInfoByWyId",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeUsersBasicInfoByWyIdResponse>(await this.callApi(params, req, runtime), new $_model.DescribeUsersBasicInfoByWyIdResponse({}));
+  }
+
+  /**
+   * Queries the basic user information by WyId.
+   * 
+   * @param request - DescribeUsersBasicInfoByWyIdRequest
+   * @returns DescribeUsersBasicInfoByWyIdResponse
+   */
+  async describeUsersBasicInfoByWyId(request: $_model.DescribeUsersBasicInfoByWyIdRequest): Promise<$_model.DescribeUsersBasicInfoByWyIdResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeUsersBasicInfoByWyIdWithOptions(request, runtime);
+  }
+
+  /**
    * Dissociates the specified user groups from the logon policy.
    * 
    * @param request - DetachUserLoginPolicyUserGroupsRequest
@@ -1617,6 +1897,68 @@ export default class Client extends OpenApi {
   async detachUserLoginPolicyUserGroups(request: $_model.DetachUserLoginPolicyUserGroupsRequest): Promise<$_model.DetachUserLoginPolicyUserGroupsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.detachUserLoginPolicyUserGroupsWithOptions(request, runtime);
+  }
+
+  /**
+   * Imports users from a file.
+   * 
+   * @param request - FileImportUsersRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns FileImportUsersResponse
+   */
+  async fileImportUsersWithOptions(request: $_model.FileImportUsersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.FileImportUsersResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.autoLockTime)) {
+      body["AutoLockTime"] = request.autoLockTime;
+    }
+
+    if (!$dara.isNull(request.businessChannel)) {
+      body["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.filePath)) {
+      body["FilePath"] = request.filePath;
+    }
+
+    if (!$dara.isNull(request.isLocalAdmin)) {
+      body["IsLocalAdmin"] = request.isLocalAdmin;
+    }
+
+    if (!$dara.isNull(request.ownerType)) {
+      body["OwnerType"] = request.ownerType;
+    }
+
+    if (!$dara.isNull(request.passwordExpireDays)) {
+      body["PasswordExpireDays"] = request.passwordExpireDays;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "FileImportUsers",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.FileImportUsersResponse>(await this.callApi(params, req, runtime), new $_model.FileImportUsersResponse({}));
+  }
+
+  /**
+   * Imports users from a file.
+   * 
+   * @param request - FileImportUsersRequest
+   * @returns FileImportUsersResponse
+   */
+  async fileImportUsers(request: $_model.FileImportUsersRequest): Promise<$_model.FileImportUsersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.fileImportUsersWithOptions(request, runtime);
   }
 
   /**
@@ -1990,6 +2332,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all AD workspaces for a tenant.
+   * 
+   * @param request - ListAdOfficeSitesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAdOfficeSitesResponse
+   */
+  async listAdOfficeSitesWithOptions(request: $_model.ListAdOfficeSitesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAdOfficeSitesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAdOfficeSites",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAdOfficeSitesResponse>(await this.callApi(params, req, runtime), new $_model.ListAdOfficeSitesResponse({}));
+  }
+
+  /**
+   * Queries all AD workspaces for a tenant.
+   * 
+   * @param request - ListAdOfficeSitesRequest
+   * @returns ListAdOfficeSitesResponse
+   */
+  async listAdOfficeSites(request: $_model.ListAdOfficeSitesRequest): Promise<$_model.ListAdOfficeSitesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAdOfficeSitesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the list of user properties under the current account.
    * 
    * @param request - ListPropertyRequest
@@ -2298,7 +2682,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the logon method associated with a specified identity source.
+   * Enables or disables the logon method for a specified identity source.
    * 
    * @param request - ModifyLoginMethodStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2337,7 +2721,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables the logon method associated with a specified identity source.
+   * Enables or disables the logon method for a specified identity source.
    * 
    * @param request - ModifyLoginMethodStatusRequest
    * @returns ModifyLoginMethodStatusResponse
@@ -2514,7 +2898,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+   * Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
    * 
    * @param request - ModifyUserLoginPolicyOrderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2549,7 +2933,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+   * Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
    * 
    * @param request - ModifyUserLoginPolicyOrderRequest
    * @returns ModifyUserLoginPolicyOrderResponse
@@ -2557,6 +2941,56 @@ export default class Client extends OpenApi {
   async modifyUserLoginPolicyOrder(request: $_model.ModifyUserLoginPolicyOrderRequest): Promise<$_model.ModifyUserLoginPolicyOrderResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyUserLoginPolicyOrderWithOptions(request, runtime);
+  }
+
+  /**
+   * Sets the password expiration period in days for the specified users in batches.
+   * 
+   * @param request - ModifyUserPasswordExpireDaysRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyUserPasswordExpireDaysResponse
+   */
+  async modifyUserPasswordExpireDaysWithOptions(request: $_model.ModifyUserPasswordExpireDaysRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyUserPasswordExpireDaysResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      body["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.endUserIds)) {
+      body["EndUserIds"] = request.endUserIds;
+    }
+
+    if (!$dara.isNull(request.passwordExpireDays)) {
+      body["PasswordExpireDays"] = request.passwordExpireDays;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyUserPasswordExpireDays",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyUserPasswordExpireDaysResponse>(await this.callApi(params, req, runtime), new $_model.ModifyUserPasswordExpireDaysResponse({}));
+  }
+
+  /**
+   * Sets the password expiration period in days for the specified users in batches.
+   * 
+   * @param request - ModifyUserPasswordExpireDaysRequest
+   * @returns ModifyUserPasswordExpireDaysResponse
+   */
+  async modifyUserPasswordExpireDays(request: $_model.ModifyUserPasswordExpireDaysRequest): Promise<$_model.ModifyUserPasswordExpireDaysResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyUserPasswordExpireDaysWithOptions(request, runtime);
   }
 
   /**
@@ -2707,6 +3141,52 @@ export default class Client extends OpenApi {
   async moveUserOrg(request: $_model.MoveUserOrgRequest): Promise<$_model.MoveUserOrgResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.moveUserOrgWithOptions(request, runtime);
+  }
+
+  /**
+   * Processes a third-party application key.
+   * 
+   * @param request - OperateThirdAppSecretsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OperateThirdAppSecretsResponse
+   */
+  async operateThirdAppSecretsWithOptions(request: $_model.OperateThirdAppSecretsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OperateThirdAppSecretsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.operateType)) {
+      query["OperateType"] = request.operateType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OperateThirdAppSecrets",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OperateThirdAppSecretsResponse>(await this.callApi(params, req, runtime), new $_model.OperateThirdAppSecretsResponse({}));
+  }
+
+  /**
+   * Processes a third-party application key.
+   * 
+   * @param request - OperateThirdAppSecretsRequest
+   * @returns OperateThirdAppSecretsResponse
+   */
+  async operateThirdAppSecrets(request: $_model.OperateThirdAppSecretsRequest): Promise<$_model.OperateThirdAppSecretsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.operateThirdAppSecretsWithOptions(request, runtime);
   }
 
   /**
@@ -3292,6 +3772,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Sets custom user property values.
+   * 
+   * @param request - SetUserPropertiesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetUserPropertiesResponse
+   */
+  async setUserPropertiesWithOptions(request: $_model.SetUserPropertiesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetUserPropertiesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.properties)) {
+      query["Properties"] = request.properties;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.userId)) {
+      body["UserId"] = request.userId;
+    }
+
+    if (!$dara.isNull(request.userName)) {
+      body["UserName"] = request.userName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetUserProperties",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetUserPropertiesResponse>(await this.callApi(params, req, runtime), new $_model.SetUserPropertiesResponse({}));
+  }
+
+  /**
+   * Sets custom user property values.
+   * 
+   * @param request - SetUserPropertiesRequest
+   * @returns SetUserPropertiesResponse
+   */
+  async setUserProperties(request: $_model.SetUserPropertiesRequest): Promise<$_model.SetUserPropertiesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.setUserPropertiesWithOptions(request, runtime);
+  }
+
+  /**
    * Associates a user property with a specified user.
    * 
    * @param request - SetUserPropertyValueRequest
@@ -3347,6 +3883,60 @@ export default class Client extends OpenApi {
   async setUserPropertyValue(request: $_model.SetUserPropertyValueRequest): Promise<$_model.SetUserPropertyValueResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.setUserPropertyValueWithOptions(request, runtime);
+  }
+
+  /**
+   * Stops a user synchronization task.
+   * 
+   * @param request - StopSyncRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StopSyncResponse
+   */
+  async stopSyncWithOptions(request: $_model.StopSyncRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StopSyncResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.adDomain)) {
+      query["AdDomain"] = request.adDomain;
+    }
+
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.idpId)) {
+      query["IdpId"] = request.idpId;
+    }
+
+    if (!$dara.isNull(request.officeSiteId)) {
+      query["OfficeSiteId"] = request.officeSiteId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StopSync",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StopSyncResponse>(await this.callApi(params, req, runtime), new $_model.StopSyncResponse({}));
+  }
+
+  /**
+   * Stops a user synchronization task.
+   * 
+   * @param request - StopSyncRequest
+   * @returns StopSyncResponse
+   */
+  async stopSync(request: $_model.StopSyncRequest): Promise<$_model.StopSyncResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.stopSyncWithOptions(request, runtime);
   }
 
   /**
@@ -3548,6 +4138,56 @@ export default class Client extends OpenApi {
   async transferResourcesOutofGroup(request: $_model.TransferResourcesOutofGroupRequest): Promise<$_model.TransferResourcesOutofGroupResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.transferResourcesOutofGroupWithOptions(request, runtime);
+  }
+
+  /**
+   * Transfers user resources.
+   * 
+   * @param request - TransferUserResourcesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TransferUserResourcesResponse
+   */
+  async transferUserResourcesWithOptions(request: $_model.TransferUserResourcesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TransferUserResourcesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.businessChannel)) {
+      query["BusinessChannel"] = request.businessChannel;
+    }
+
+    if (!$dara.isNull(request.sourceUser)) {
+      query["SourceUser"] = request.sourceUser;
+    }
+
+    if (!$dara.isNull(request.targetUser)) {
+      query["TargetUser"] = request.targetUser;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TransferUserResources",
+      version: "2021-03-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TransferUserResourcesResponse>(await this.callApi(params, req, runtime), new $_model.TransferUserResourcesResponse({}));
+  }
+
+  /**
+   * Transfers user resources.
+   * 
+   * @param request - TransferUserResourcesRequest
+   * @returns TransferUserResourcesResponse
+   */
+  async transferUserResources(request: $_model.TransferUserResourcesRequest): Promise<$_model.TransferUserResourcesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.transferUserResourcesWithOptions(request, runtime);
   }
 
   /**

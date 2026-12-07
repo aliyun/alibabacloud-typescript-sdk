@@ -24,7 +24,7 @@ export class VerifyResourceOwnershipUniqueResponseBodyResources extends $dara.Mo
    * The name of the resource.
    * 
    * @example
-   * R&D Department Office Network
+   * R&D department office network
    */
   resourceName?: string;
   static names(): { [key: string]: string } {
@@ -63,7 +63,7 @@ export class VerifyResourceOwnershipUniqueResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of resources in the resource ownership check results.
+   * The list of resources in the resource ownership check result.
    */
   resources?: VerifyResourceOwnershipUniqueResponseBodyResources[];
   static names(): { [key: string]: string } {
