@@ -103,7 +103,7 @@ export class UpdateServerGroupAttributeRequestHealthCheckConfig extends $dara.Mo
    * @remarks
    * The health check path.
    * 
-   * The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters `-/.%?#&=`, and extension characters `_;~!()*[]@$^:\\",+`. It must start with a forward slash (/).
+   * The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters `-/.%?#&=`, and extension characters `_;~!()*[]@$^:\",+`. It must start with a forward slash (/).
    * > This parameter takes effect only when **HealthCheckType** is set to **HTTP**.
    * 
    * @example

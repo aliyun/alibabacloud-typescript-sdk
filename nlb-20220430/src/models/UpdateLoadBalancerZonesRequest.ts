@@ -89,7 +89,7 @@ export class UpdateLoadBalancerZonesRequest extends $dara.Model {
    * 
    * You can use the client to generate the token. Ensure that the token is unique among different requests. Only ASCII characters are allowed.
    * 
-   * > If you do not set this parameter, the value of **RequestId** is used.\\*\\*\\*\\* The value of **RequestId** is different for each request.
+   * > If you do not set this parameter, the value of **RequestId** is used.\*\*\*\* The value of **RequestId** is different for each request.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
