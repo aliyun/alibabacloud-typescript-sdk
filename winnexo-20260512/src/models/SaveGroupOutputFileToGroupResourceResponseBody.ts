@@ -29,7 +29,7 @@ export class SaveGroupOutputFileToGroupResourceResponseBodyResults extends $dara
   itemId?: string;
   /**
    * @remarks
-   * The source ID of the newly created resource, returned when the operation is successful.
+   * The sourceId of the newly created resource, returned when the operation is successful.
    * 
    * @example
    * exampleSourceId

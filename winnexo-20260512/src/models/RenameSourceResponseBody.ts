@@ -13,7 +13,7 @@ export class RenameSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The last modified time in ISO8601 format.
+   * The last modified time in ISO 8601 format.
    * 
    * @example
    * string_value
@@ -45,7 +45,7 @@ export class RenameSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * exampleSourceId

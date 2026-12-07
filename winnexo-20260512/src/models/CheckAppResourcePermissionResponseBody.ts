@@ -37,7 +37,7 @@ export class CheckAppResourcePermissionResponseBody extends $dara.Model {
   permission?: string;
   /**
    * @remarks
-   * The request tracking ID.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -45,7 +45,7 @@ export class CheckAppResourcePermissionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The dot-separated resource key, where the first segment is the APP application key.
+   * The dot-separated resource key starting with the APP application key.
    * 
    * @example
    * app.demo.resource_1
@@ -53,7 +53,7 @@ export class CheckAppResourcePermissionResponseBody extends $dara.Model {
   resourceKey?: string;
   /**
    * @remarks
-   * The resource type. Set this parameter to APP_RESOURCE.
+   * The resource type. Set the value to APP_RESOURCE.
    * 
    * @example
    * APP_RESOURCE

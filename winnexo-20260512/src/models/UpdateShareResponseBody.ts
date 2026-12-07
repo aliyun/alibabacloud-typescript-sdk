@@ -13,7 +13,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message.
+   * The response message.
    * 
    * @example
    * Invalid request parameters
@@ -45,7 +45,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The current sharing scope. Valid values: PUBLIC and SPECIFIED.
+   * The current sharing scope: PUBLIC or SPECIFIED.
    * 
    * @example
    * SPECIFIED
@@ -53,7 +53,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareAccessType?: string;
   /**
    * @remarks
-   * Specifies whether sharing is enabled.
+   * Specifies whether to enable sharing.
    * 
    * @example
    * true
@@ -69,7 +69,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareEnabledAt?: string;
   /**
    * @remarks
-   * The relative path for in-site sharing. This parameter is empty when sharing is disabled.
+   * The relative path for internal sharing. This parameter is empty when sharing is disabled.
    * 
    * @example
    * /10001/share/output/token
@@ -77,7 +77,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   sharePath?: string;
   /**
    * @remarks
-   * The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
+   * The sharing token. This parameter is returned when sharing is enabled. You can use this token to access the public sharing preview API operation.
    * 
    * @example
    * exampleShareToken
@@ -85,7 +85,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareToken?: string;
   /**
    * @remarks
-   * The current absolute sharing URL. This parameter is empty when sharing is disabled.
+   * The absolute URL of the current share. This parameter is empty when sharing is disabled.
    * 
    * @example
    * https://example.com/10001/share/output/token
@@ -93,7 +93,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareUrl?: string;
   /**
    * @remarks
-   * The current list of specified user group IDs.
+   * The list of currently specified user group IDs.
    * 
    * @example
    * []
@@ -101,7 +101,7 @@ export class UpdateShareResponseBody extends $dara.Model {
   shareUserGroupIds?: string[];
   /**
    * @remarks
-   * The current list of specified user IDs.
+   * The list of currently specified user IDs.
    * 
    * @example
    * [10001]
@@ -110,9 +110,9 @@ export class UpdateShareResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the current permission. Valid values:
-   * - period: period type
-   * - objective: objective type
-   * - kr: key result type
+   * - period: Period type.
+   * - objective: Objective type.
+   * - kr: Key result type.
    * 
    * @example
    * outputItem

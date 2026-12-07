@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
   /**
    * @remarks
-   * The ID of the artifact.
+   * The artifact ID.
    * 
    * @example
    * example
@@ -21,7 +21,7 @@ export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The OpenAPI access URL for the artifact.
+   * The OpenAPI artifact access URL.
    * 
    * @example
    * example
@@ -55,7 +55,7 @@ export class ListWorkItemArtifactsResponseBodyItemsRef extends $dara.Model {
 export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the artifact.
+   * The artifact ID.
    * 
    * @example
    * example
@@ -71,7 +71,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   artifactKey?: string;
   /**
    * @remarks
-   * The attempt sequence number of the node.
+   * The node attempt sequence number.
    * 
    * @example
    * 1
@@ -103,7 +103,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   nodeKey?: string;
   /**
    * @remarks
-   * The ID of the plan.
+   * The plan ID.
    * 
    * @example
    * example
@@ -119,7 +119,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   ref?: ListWorkItemArtifactsResponseBodyItemsRef;
   /**
    * @remarks
-   * The ID of the run.
+   * The run ID.
    * 
    * @example
    * example
@@ -135,7 +135,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   sha256?: string;
   /**
    * @remarks
-   * The size of the artifact in bytes.
+   * The artifact size in bytes.
    * 
    * @example
    * 1
@@ -159,7 +159,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The turn sequence number of the session.
+   * The conversation turn sequence number.
    * 
    * @example
    * 1
@@ -175,7 +175,7 @@ export class ListWorkItemArtifactsResponseBodyItems extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The ID of the work item.
+   * The work item ID.
    * 
    * @example
    * example

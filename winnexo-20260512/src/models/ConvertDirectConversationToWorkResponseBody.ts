@@ -53,7 +53,7 @@ export class ConvertDirectConversationToWorkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether retries are supported.
+   * Specifies whether retries are supported.
    * 
    * @example
    * false
@@ -93,7 +93,7 @@ export class ConvertDirectConversationToWorkResponseBody extends $dara.Model {
   targetSessionId?: string;
   /**
    * @remarks
-   * The message sequence number up to which the conversion is performed.
+   * The sequence number of the last converted message.
    * 
    * @example
    * 2

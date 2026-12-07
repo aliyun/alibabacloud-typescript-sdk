@@ -21,7 +21,7 @@ export class ReplaceObjectBindingsResponseBodyObjectBindings extends $dara.Model
   objectId?: string;
   /**
    * @remarks
-   * The object type to attach, such as customer or project.
+   * The object type of the attached object, such as customer or project.
    * 
    * @example
    * string_value
@@ -84,7 +84,7 @@ export class ReplaceObjectBindingsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+   * The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
    * 
    * @example
    * exampleSourceId

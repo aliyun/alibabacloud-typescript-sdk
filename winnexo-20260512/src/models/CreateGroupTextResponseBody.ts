@@ -45,7 +45,7 @@ export class CreateGroupTextResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The mirror name.
+   * The image name.
    * 
    * @example
    * Project materials

@@ -21,7 +21,7 @@ export class StreamChatMessageResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The Server-Sent Events (SSE) event stream payload. Upon success, the response consists of raw text/event-stream frames and must be consumed frame by frame in a streaming manner.
+   * The Server-Sent Events (SSE) event stream payload. On success, the response is a raw text/event-stream frame, which must be consumed frame by frame in a streaming manner.
    * 
    * @example
    * {}

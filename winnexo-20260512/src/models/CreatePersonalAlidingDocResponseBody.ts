@@ -21,7 +21,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The publicly accessible URL of the AliDing online document.
+   * The publicly accessible URL of the DingTalk online document.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -79,7 +79,7 @@ export class CreatePersonalAlidingDocResponseBody extends $dara.Model {
    * @remarks
    * The call status. Valid values:
    * - **PENDING**: Waiting for receipt.
-   * - **SUCCESS**: Successful.
+   * - **SUCCESS**: Succeeded.
    * - **FAILED**: Failed.
    * - **TIMEOUT**: Timed out.
    * 

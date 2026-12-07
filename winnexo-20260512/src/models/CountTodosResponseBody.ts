@@ -21,7 +21,7 @@ export class CountTodosResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The number of pending items with the PENDING primary status.
+   * The number of pending items with the primary status of PENDING.
    * 
    * @example
    * 3
@@ -37,7 +37,7 @@ export class CountTodosResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of unread items where the readAt field of the handler is empty.
+   * The number of unread items where the readAt field of the assignee is empty.
    * 
    * @example
    * 1

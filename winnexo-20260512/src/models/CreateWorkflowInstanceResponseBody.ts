@@ -13,7 +13,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNode extends $dara.Model {
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital employee.
+   * The identifier of the handler or digital worker.
    * 
    * @example
    * user_10086
@@ -37,7 +37,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNode extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+   * The actual node type, such as AGENT, HUMAN, or CONDITION.
    * 
    * @example
    * AGENT
@@ -93,7 +93,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNodes extends $dara.Model 
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital employee.
+   * The identifier of the handler or digital worker.
    * 
    * @example
    * user_10086
@@ -117,7 +117,7 @@ export class CreateWorkflowInstanceResponseBodyCurrentNodes extends $dara.Model 
   nodeName?: string;
   /**
    * @remarks
-   * The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+   * The actual node type, such as AGENT, HUMAN, or CONDITION.
    * 
    * @example
    * AGENT
@@ -173,7 +173,7 @@ export class CreateWorkflowInstanceResponseBodyProgress extends $dara.Model {
   completedCount?: number;
   /**
    * @remarks
-   * The total number of visible nodes in the current graph. This value is not fixed to six nodes.
+   * The total number of visible nodes in the current graph, which is not fixed to six.
    * 
    * @example
    * 5
@@ -205,7 +205,7 @@ export class CreateWorkflowInstanceResponseBodyProgress extends $dara.Model {
 export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique external requirement ID within the workspace.
+   * The unique external requirement ID in the workspace.
    * 
    * @example
    * REQ-1001
@@ -332,7 +332,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+   * The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
    * 
    * @example
    * RUNNING
@@ -340,7 +340,7 @@ export class CreateWorkflowInstanceResponseBody extends $dara.Model {
   runtimeStatus?: string;
   /**
    * @remarks
-   * The time when the current plan node was first started. This value is null if the node has not been executed.
+   * The time when the current plan node started for the first time. This value is null if the node has not been executed.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00

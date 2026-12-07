@@ -21,7 +21,7 @@ export class CreateCustomOrgResponseBody extends $dara.Model {
   corpId?: string;
   /**
    * @remarks
-   * The name of the organization.
+   * The organization name.
    * 
    * @example
    * string_value

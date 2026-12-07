@@ -29,7 +29,9 @@ export class UpdateWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerAgentName?: string;
   /**
    * @remarks
-   * The owner type. Valid values: MEMBER (human) and AGENT (agent).
+   * The owner type. Valid values:
+   * - MEMBER: Human.
+   * - AGENT: Agent.
    * 
    * @example
    * MEMBER
@@ -45,7 +47,7 @@ export class UpdateWorkflowTemplateResponseBodySteps extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review the deliverables. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
+   * Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. Review tasks are automatically sent to the owner.
    * 
    * @example
    * false
@@ -77,10 +79,10 @@ export class UpdateWorkflowTemplateResponseBodySteps extends $dara.Model {
   specification?: string;
   /**
    * @remarks
-   * The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+   * The ordered array of fragments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
    * 
    * @example
-   * [{"type":"text","content":"Collect Customer Information"}]
+   * [{"type":"text","content":"Collect customer information"}]
    */
   specificationJson?: { [key: string]: any }[];
   /**
@@ -229,7 +231,7 @@ export class UpdateWorkflowTemplateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The schema version of the template. The current value is 2, which is independent of the business version vN.
+   * The template structure version. The current value is 2, which is independent of the business version vN.
    * 
    * @example
    * 2
@@ -240,7 +242,7 @@ export class UpdateWorkflowTemplateResponseBody extends $dara.Model {
    * The ordered steps.
    * 
    * @example
-   * [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
+   * [{"stepId":"collect","sortOrder":1,"name":"收集客户信息"}]
    */
   steps?: UpdateWorkflowTemplateResponseBodySteps[];
   /**
@@ -264,12 +266,14 @@ export class UpdateWorkflowTemplateResponseBody extends $dara.Model {
    * The change description for this version. An empty value indicates that no description is provided.
    * 
    * @example
-   * Added review step
+   * Added a review step
    */
   versionDescription?: string;
   /**
    * @remarks
-   * The version status. Valid values: DRAFT and SUBMITTED.
+   * The version status. Valid values:
+   * - DRAFT: Draft.
+   * - SUBMITTED: Submitted.
    * 
    * @example
    * SUBMITTED

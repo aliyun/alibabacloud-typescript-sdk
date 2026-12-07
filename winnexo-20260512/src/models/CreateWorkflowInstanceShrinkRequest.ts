@@ -15,7 +15,7 @@ export class CreateWorkflowInstanceShrinkRequest extends $dara.Model {
   acceptanceCriteria?: string;
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -23,7 +23,7 @@ export class CreateWorkflowInstanceShrinkRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The unique requirement ID within the workspace. Repeated requests are idempotent.
+   * The unique requirement ID in the workspace. Repeated requests are idempotent.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class CreateWorkflowInstanceShrinkRequest extends $dara.Model {
   initiator?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -59,7 +59,7 @@ export class CreateWorkflowInstanceShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -106,7 +106,7 @@ export class CreateWorkflowInstanceShrinkRequest extends $dara.Model {
    * The business variable object. The tags field can be a list of string tags.
    * 
    * @example
-   * tags=quarterly report
+   * {"tags":["Quarterly report"]}
    */
   variablesShrink?: string;
   static names(): { [key: string]: string } {

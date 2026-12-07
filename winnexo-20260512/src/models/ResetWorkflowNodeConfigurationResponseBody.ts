@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -13,7 +13,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -45,7 +45,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends $
 export class ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -53,7 +53,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -85,7 +85,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends
 export class ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+   * The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
    * 
    * @example
    * agent_1001
@@ -93,7 +93,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends
   id?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+   * The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
    * 
    * @example
    * AGENT
@@ -125,7 +125,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends
 export class ResetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.Model {
   /**
    * @remarks
-   * The overridden executor. A null value indicates that the default value is used.
+   * The overridden executor. A null value indicates that the default is used.
    * 
    * @example
    * {"type":"AGENT","id":"agent_1001"}
@@ -133,7 +133,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.M
   executor?: ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor;
   /**
    * @remarks
-   * The overridden model runtime profile. A null value indicates that the default value is used.
+   * The overridden model runtime profile. A null value indicates that the default is used.
    * 
    * @example
    * qwen-max
@@ -141,7 +141,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.M
   model?: string;
   /**
    * @remarks
-   * The list of overridden responsible user IDs. A null value indicates that the default value is used.
+   * The list of overridden responsible user IDs. A null value indicates that the default is used.
    * 
    * @example
    * [10001]
@@ -181,7 +181,7 @@ export class ResetWorkflowNodeConfigurationResponseBodyOverrides extends $dara.M
 export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the current user can edit this node.
+   * Indicates whether the current user can edit this node.
    * 
    * @example
    * true
@@ -197,7 +197,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The configuration version. This value is used as the expectedVersion parameter when you update or restore the configuration.
+   * The configuration version. This value is used as the expectedVersion when you update or restore the configuration.
    * 
    * @example
    * 3
@@ -253,7 +253,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   effectiveResponsibleUserIds?: string[];
   /**
    * @remarks
-   * The ID of the current physical plan.
+   * The current physical plan ID.
    * 
    * @example
    * inst_2081
@@ -269,7 +269,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The key of the business node.
+   * The business node key.
    * 
    * @example
    * node_7f3a2c
@@ -277,7 +277,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The override values for the instance. If a field is null, the default value from the template is used.
+   * The instance override values. If a field is null, the default value from the template is used.
    * 
    * @example
    * {"model":"qwen-max-plus"}
@@ -301,7 +301,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   stateVersion?: number;
   /**
    * @remarks
-   * The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.
+   * The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.
    * 
    * @example
    * 2026-11-05T08:00:00Z
@@ -309,7 +309,7 @@ export class ResetWorkflowNodeConfigurationResponseBody extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.
+   * The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.
    * 
    * @example
    * 10001

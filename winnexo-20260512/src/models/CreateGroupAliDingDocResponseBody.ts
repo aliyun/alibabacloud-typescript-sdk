@@ -77,7 +77,7 @@ export class CreateGroupAliDingDocResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The running status of the task.
+   * The task execution status.
    * 
    * @example
    * {\"observedGeneration\": 7, \"servicesInstances\": {}, \"observedTime\": \"2025-12-17T11:57:07Z\", \"servicesWithPendingChanges\": [], \"latestEnvironmentDeploymentName\": \"manual-1765972627273-k7GZvr\"}

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResumeWorkItemResponseBodyAttachments extends $dara.Model {
   /**
    * @remarks
-   * The attachment ID.
+   * The ID of the attachment.
    * 
    * @example
    * example
@@ -21,7 +21,7 @@ export class ResumeWorkItemResponseBodyAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access URL of the attachment, which uses an OpenAPI 302 redirect.
+   * The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
    * 
    * @example
    * example
@@ -111,7 +111,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   appliedStatusVersion?: number;
   /**
    * @remarks
-   * The list of attachments.
+   * The list of input attachments.
    * 
    * @example
    * [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
@@ -127,7 +127,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * Specifies whether the caller can delete the work item.
+   * Indicates whether the caller can delete the work item.
    * 
    * @example
    * false
@@ -135,7 +135,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   canDelete?: boolean;
   /**
    * @remarks
-   * Specifies whether the caller can manage the work item.
+   * Indicates whether the caller can manage the work item.
    * 
    * @example
    * false
@@ -143,7 +143,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   canManage?: boolean;
   /**
    * @remarks
-   * Specifies whether the visibility scope can be adjusted independently.
+   * Indicates whether the visibility scope can be adjusted independently.
    * 
    * @example
    * false
@@ -151,7 +151,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   canManageVisibility?: boolean;
   /**
    * @remarks
-   * Specifies whether the caller can rename the work item.
+   * Indicates whether the caller can rename the work item.
    * 
    * @example
    * false
@@ -167,7 +167,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The collaboration workspace ID.
+   * The ID of the collaboration space.
    * 
    * @example
    * example
@@ -183,7 +183,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   collaboratorUserIds?: number[];
   /**
    * @remarks
-   * The associated conversation ID.
+   * The ID of the associated conversation.
    * 
    * @example
    * example
@@ -207,7 +207,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The creation source. Valid values: DEFAULT and TASK.
+   * The creation source. Valid values: DEFAULT, TASK.
    * 
    * @example
    * DEFAULT
@@ -215,7 +215,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   creationType?: string;
   /**
    * @remarks
-   * The current physical plan ID.
+   * The ID of the current physical plan.
    * 
    * @example
    * example
@@ -231,7 +231,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   currentRevision?: number;
   /**
    * @remarks
-   * The current run ID.
+   * The ID of the current run.
    * 
    * @example
    * example
@@ -239,7 +239,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   currentRunId?: string;
   /**
    * @remarks
-   * The current run sequence number.
+   * The sequence number of the current run.
    * 
    * @example
    * 1
@@ -247,7 +247,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   currentRunSeq?: number;
   /**
    * @remarks
-   * The current step name.
+   * The name of the current step.
    * 
    * @example
    * example
@@ -271,7 +271,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   inputVersion?: number;
   /**
    * @remarks
-   * The work item type.
+   * The type of the work item.
    * 
    * @example
    * WORKFLOW
@@ -287,7 +287,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   lastProcessingAt?: string;
   /**
    * @remarks
-   * Specifies whether the topic is a free exploration topic during the compatibility period.
+   * Indicates whether the topic is a free exploration topic during the compatibility period.
    * 
    * @example
    * false
@@ -295,7 +295,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   legacyTopic?: boolean;
   /**
    * @remarks
-   * The list of user IDs of visible members.
+   * The list of user IDs of the visible members.
    * 
    * @example
    * [10001]
@@ -303,7 +303,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   memberUserIds?: number[];
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -447,7 +447,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+   * The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
    * 
    * @example
    * SELF
@@ -455,7 +455,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   visibilitySource?: string;
   /**
    * @remarks
-   * The work item ID.
+   * The ID of the work item.
    * 
    * @example
    * example
@@ -471,7 +471,7 @@ export class ResumeWorkItemResponseBody extends $dara.Model {
   workflowStatus?: string;
   /**
    * @remarks
-   * The list of bound workflow template IDs.
+   * The list of IDs of the bound workflow templates.
    * 
    * @example
    * ["tpl_example"]

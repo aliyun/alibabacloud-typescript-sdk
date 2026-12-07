@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceObjectBindingsRequestObjectBindings extends $dara.Model {
   /**
    * @remarks
-   * The name of the semantic graph to which the bound object belongs. The object_id must be unique within this graph. This parameter is required.
+   * The name of the semantic graph to which the bound object belongs. The object_id is unique within this graph. This parameter is required.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ReplaceObjectBindingsRequestObjectBindings extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The object type to attach, such as customer or project.
+   * The object type of the attached object, such as customer or project.
    * 
    * @example
    * string_value
@@ -63,14 +63,14 @@ export class ReplaceObjectBindingsRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The new list of object bindings for full replacement. Passing an empty list clears all bindings.
+   * The new list of object bindings for full replacement. Pass an empty list to clear all bindings.
    * 
    * This parameter is required.
    */
   objectBindings?: ReplaceObjectBindingsRequestObjectBindings[];
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -78,7 +78,7 @@ export class ReplaceObjectBindingsRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -86,7 +86,7 @@ export class ReplaceObjectBindingsRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+   * The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class ReplaceObjectBindingsRequest extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.
+   * The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
    * 
    * @example
    * 10000

@@ -63,7 +63,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
+   * The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.
    * 
    * @example
    * exampleDirectoryId
@@ -100,7 +100,7 @@ export class RetryDirectoryFailedSourcesResponseBody extends $dara.Model {
   failedSources?: RetryDirectoryFailedSourcesResponseBodyFailedSources[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
