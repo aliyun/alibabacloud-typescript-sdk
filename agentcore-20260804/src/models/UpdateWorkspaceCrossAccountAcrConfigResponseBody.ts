@@ -83,7 +83,7 @@ export class UpdateWorkspaceCrossAccountAcrConfigResponseBody extends $dara.Mode
   code?: string;
   /**
    * @remarks
-   * The saved cross-account ACR configuration of the workspace.
+   * The saved cross-account ACR configuration for the workspace.
    * 
    * This parameter is required.
    */

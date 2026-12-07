@@ -35,7 +35,15 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfigurationVpc exte
 export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
+     * The configuration value of the private ingress switch.
+     *
+     * @example
+     * true
+     */
+    privateIngressEnabled?: boolean;
+    /**
+     * @remarks
+     * Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
      *
      * @example
      * true
@@ -43,7 +51,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress of all agent endpoints in the workspace is closed. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.
+     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
      *
      * @example
      * true
@@ -51,7 +59,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
     publicIngressEnabled?: boolean;
     /**
      * @remarks
-     * The VPC network configuration of the user.
+     * The network configuration of the user VPC.
      */
     vpc?: ListWorkspacesResponseBodyItemsNetworkConfigurationVpc;
     static names(): {
@@ -68,7 +76,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
 export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+     * The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
      *
      * @example
      * 2026-08-06T03:56:56Z
@@ -89,7 +97,7 @@ export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     networkConfiguration?: ListWorkspacesResponseBodyItemsNetworkConfiguration;
     /**
      * @remarks
-     * The ID of the region where the workspace resides.
+     * The ID of the region where the workspace is located.
      *
      * @example
      * cn-hangzhou
@@ -194,7 +202,7 @@ export declare class ListWorkspacesResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of workspaces that meet the query conditions.
+     * The total number of workspaces that match the query conditions.
      *
      * @example
      * 42

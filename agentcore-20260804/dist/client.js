@@ -113,6 +113,71 @@ class Client extends openapi_core_1.default {
         return await this.addMemoriesWithOptions(workspaceId, memoryStoreName, request, headers, runtime);
     }
     /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param tmpReq - BatchDeleteAgentFilesRequest
+     * @param headers - BatchDeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchDeleteAgentFilesResponse
+     */
+    async batchDeleteAgentFilesWithOptions(workspaceId, agentId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.BatchDeleteAgentFilesShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let realHeaders = {};
+        if (!$dara.isNull(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+        if (!$dara.isNull(headers.idempotencyKey)) {
+            realHeaders["Idempotency-Key"] = String(headers.idempotencyKey);
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: realHeaders,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "BatchDeleteAgentFiles",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/actions/batch-delete`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.BatchDeleteAgentFilesResponse({}));
+    }
+    /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param request - BatchDeleteAgentFilesRequest
+     * @returns BatchDeleteAgentFilesResponse
+     */
+    async batchDeleteAgentFiles(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = new $_model.BatchDeleteAgentFilesHeaders({});
+        return await this.batchDeleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+    /**
      * Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.
      *
      * @remarks
@@ -337,6 +402,112 @@ class Client extends openapi_core_1.default {
         return await this.beginAssetUploadWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
     }
     /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CancelAgentFileUploadResponse
+     */
+    async cancelAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CancelAgentFileUpload",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/uploads/${$dara.URL.percentEncode(uploadId)}/cancel`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CancelAgentFileUploadResponse({}));
+    }
+    /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     * @returns CancelAgentFileUploadResponse
+     */
+    async cancelAgentFileUpload(workspaceId, agentId, uploadId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.cancelAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+    }
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param tmpReq - CommitAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CommitAgentFileUploadResponse
+     */
+    async commitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CommitAgentFileUploadShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CommitAgentFileUpload",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/uploads/${$dara.URL.percentEncode(uploadId)}/commit`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CommitAgentFileUploadResponse({}));
+    }
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param request - CommitAgentFileUploadRequest
+     * @returns CommitAgentFileUploadResponse
+     */
+    async commitAgentFileUpload(workspaceId, agentId, uploadId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.commitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+    }
+    /**
      * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @remarks
@@ -436,6 +607,194 @@ class Client extends openapi_core_1.default {
         let runtime = new $dara.RuntimeOptions({});
         let headers = {};
         return await this.convertMcpToFreeEditWithOptions(workspaceId, mcpServerId, request, headers, runtime);
+    }
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param tmpReq - CreateAgentDirectoryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentDirectoryResponse
+     */
+    async createAgentDirectoryWithOptions(workspaceId, agentId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CreateAgentDirectoryShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CreateAgentDirectory",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/directories`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAgentDirectoryResponse({}));
+    }
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param request - CreateAgentDirectoryRequest
+     * @returns CreateAgentDirectoryResponse
+     */
+    async createAgentDirectory(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.createAgentDirectoryWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param tmpReq - CreateAgentFileDownloadRequest
+     * @param headers - CreateAgentFileDownloadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentFileDownloadResponse
+     */
+    async createAgentFileDownloadWithOptions(workspaceId, agentId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CreateAgentFileDownloadShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let realHeaders = {};
+        if (!$dara.isNull(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+        if (!$dara.isNull(headers.idempotencyKey)) {
+            realHeaders["Idempotency-Key"] = String(headers.idempotencyKey);
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: realHeaders,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CreateAgentFileDownload",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/downloads`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAgentFileDownloadResponse({}));
+    }
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param request - CreateAgentFileDownloadRequest
+     * @returns CreateAgentFileDownloadResponse
+     */
+    async createAgentFileDownload(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = new $_model.CreateAgentFileDownloadHeaders({});
+        return await this.createAgentFileDownloadWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param tmpReq - CreateAgentFileUploadRequest
+     * @param headers - CreateAgentFileUploadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentFileUploadResponse
+     */
+    async createAgentFileUploadWithOptions(workspaceId, agentId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.CreateAgentFileUploadShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let realHeaders = {};
+        if (!$dara.isNull(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+        if (!$dara.isNull(headers.idempotencyKey)) {
+            realHeaders["Idempotency-Key"] = String(headers.idempotencyKey);
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: realHeaders,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "CreateAgentFileUpload",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/uploads`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAgentFileUploadResponse({}));
+    }
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param request - CreateAgentFileUploadRequest
+     * @returns CreateAgentFileUploadResponse
+     */
+    async createAgentFileUpload(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = new $_model.CreateAgentFileUploadHeaders({});
+        return await this.createAgentFileUploadWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
      * Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.
@@ -2224,10 +2583,10 @@ class Client extends openapi_core_1.default {
         return await this.createUserWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param tmpReq - CreateWorkspaceRequest
@@ -2269,10 +2628,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateWorkspaceResponse({}));
     }
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param request - CreateWorkspaceRequest
@@ -2431,6 +2790,71 @@ class Client extends openapi_core_1.default {
         let runtime = new $dara.RuntimeOptions({});
         let headers = {};
         return await this.deleteAccessApplicationWithOptions(workspaceId, applicationId, request, headers, runtime);
+    }
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param tmpReq - DeleteAgentFilesRequest
+     * @param headers - DeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DeleteAgentFilesResponse
+     */
+    async deleteAgentFilesWithOptions(workspaceId, agentId, tmpReq, headers, runtime) {
+        tmpReq.validate();
+        let request = new $_model.DeleteAgentFilesShrinkRequest({});
+        openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.body)) {
+            request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let body = {};
+        if (!$dara.isNull(request.bodyShrink)) {
+            body["body"] = request.bodyShrink;
+        }
+        let realHeaders = {};
+        if (!$dara.isNull(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+        if (!$dara.isNull(headers.idempotencyKey)) {
+            realHeaders["Idempotency-Key"] = String(headers.idempotencyKey);
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: realHeaders,
+            query: openapi_core_2.OpenApiUtil.query(query),
+            body: openapi_core_2.OpenApiUtil.parseToMap(body),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "DeleteAgentFiles",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/deletions`,
+            method: "DELETE",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAgentFilesResponse({}));
+    }
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param request - DeleteAgentFilesRequest
+     * @returns DeleteAgentFilesResponse
+     */
+    async deleteAgentFiles(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = new $_model.DeleteAgentFilesHeaders({});
+        return await this.deleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
      * Deletes the IM channel of a specified agent.
@@ -3753,7 +4177,7 @@ class Client extends openapi_core_1.default {
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -3782,7 +4206,7 @@ class Client extends openapi_core_1.default {
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      * @returns DeleteWorkspaceCrossAccountAcrConfigResponse
@@ -4344,6 +4768,153 @@ class Client extends openapi_core_1.default {
         let runtime = new $dara.RuntimeOptions({});
         let headers = {};
         return await this.getAgentCodePackageUploadUrlWithOptions(workspaceId, request, headers, runtime);
+    }
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFilePreviewResponse
+     */
+    async getAgentFilePreviewWithOptions(workspaceId, agentId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.path)) {
+            query["path"] = request.path;
+        }
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAgentFilePreview",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/preview`,
+            method: "GET",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAgentFilePreviewResponse({}));
+    }
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     * @returns GetAgentFilePreviewResponse
+     */
+    async getAgentFilePreview(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.getAgentFilePreviewWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFileTaskResponse
+     */
+    async getAgentFileTaskWithOptions(workspaceId, agentId, taskId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAgentFileTask",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/tasks/${$dara.URL.percentEncode(taskId)}`,
+            method: "GET",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAgentFileTaskResponse({}));
+    }
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     * @returns GetAgentFileTaskResponse
+     */
+    async getAgentFileTask(workspaceId, agentId, taskId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.getAgentFileTaskWithOptions(workspaceId, agentId, taskId, request, headers, runtime);
+    }
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFileUsageResponse
+     */
+    async getAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "GetAgentFileUsage",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/usage`,
+            method: "GET",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetAgentFileUsageResponse({}));
+    }
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     * @returns GetAgentFileUsageResponse
+     */
+    async getAgentFileUsage(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.getAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
      * Queries the details of a specified agent IM channel.
@@ -6806,6 +7377,72 @@ class Client extends openapi_core_1.default {
         let runtime = new $dara.RuntimeOptions({});
         let headers = {};
         return await this.listAgentCodeRuntimesWithOptions(workspaceId, request, headers, runtime);
+    }
+    /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentFileEntriesResponse
+     */
+    async listAgentFileEntriesWithOptions(workspaceId, agentId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.directory)) {
+            query["directory"] = request.directory;
+        }
+        if (!$dara.isNull(request.keyword)) {
+            query["keyword"] = request.keyword;
+        }
+        if (!$dara.isNull(request.kind)) {
+            query["kind"] = request.kind;
+        }
+        if (!$dara.isNull(request.maxResults)) {
+            query["maxResults"] = request.maxResults;
+        }
+        if (!$dara.isNull(request.nextToken)) {
+            query["nextToken"] = request.nextToken;
+        }
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        if (!$dara.isNull(request.skip)) {
+            query["skip"] = request.skip;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "ListAgentFileEntries",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/entries`,
+            method: "GET",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListAgentFileEntriesResponse({}));
+    }
+    /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     * @returns ListAgentFileEntriesResponse
+     */
+    async listAgentFileEntries(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.listAgentFileEntriesWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
      * Queries the IM channels of a specified agent.
@@ -9308,7 +9945,7 @@ class Client extends openapi_core_1.default {
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @param headers - map
@@ -9345,7 +9982,7 @@ class Client extends openapi_core_1.default {
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @returns ListWorkspaceCrossAccountAcrConfigAgentsResponse
@@ -9356,10 +9993,10 @@ class Client extends openapi_core_1.default {
         return await this.listWorkspaceCrossAccountAcrConfigAgentsWithOptions(workspaceId, instanceId, request, headers, runtime);
     }
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      * @param headers - map
@@ -9396,10 +10033,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListWorkspaceCrossAccountAcrConfigsResponse({}));
     }
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      * @returns ListWorkspaceCrossAccountAcrConfigsResponse
@@ -9410,14 +10047,14 @@ class Client extends openapi_core_1.default {
         return await this.listWorkspaceCrossAccountAcrConfigsWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      * @param headers - map
@@ -9454,14 +10091,14 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListWorkspacesResponse({}));
     }
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      * @returns ListWorkspacesResponse
@@ -9909,6 +10546,54 @@ class Client extends openapi_core_1.default {
         let runtime = new $dara.RuntimeOptions({});
         let headers = {};
         return await this.redraftSkillVersionWithOptions(workspaceId, skillName, skillVersion, request, headers, runtime);
+    }
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns RefreshAgentFileUsageResponse
+     */
+    async refreshAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.serviceEndpointId)) {
+            query["serviceEndpointId"] = request.serviceEndpointId;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "RefreshAgentFileUsage",
+            version: "2026-08-04",
+            protocol: "HTTPS",
+            pathname: `/workspaces/${$dara.URL.percentEncode(workspaceId)}/agents/${$dara.URL.percentEncode(agentId)}/file-space/usage/refresh`,
+            method: "POST",
+            authType: "AK",
+            style: "ROA",
+            reqBodyType: "json",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.RefreshAgentFileUsageResponse({}));
+    }
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     * @returns RefreshAgentFileUsageResponse
+     */
+    async refreshAgentFileUsage(workspaceId, agentId, request) {
+        let runtime = new $dara.RuntimeOptions({});
+        let headers = {};
+        return await this.refreshAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
      * Resets the logon password of a specified user. Specify the user by using agentCoreUserId or username. At least one of the two parameters is required. This operation only supports users who use local password authentication in the workspace. If the password parameter is not specified, the server generates a random password and returns it in the response.
@@ -12281,10 +12966,11 @@ class Client extends openapi_core_1.default {
         return await this.updateUserWithOptions(workspaceId, agentCoreUserId, request, headers, runtime);
     }
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param tmpReq - UpdateWorkspaceRequest
      * @param headers - map
@@ -12325,10 +13011,11 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateWorkspaceResponse({}));
     }
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param request - UpdateWorkspaceRequest
      * @returns UpdateWorkspaceResponse
@@ -12339,10 +13026,10 @@ class Client extends openapi_core_1.default {
         return await this.updateWorkspaceWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param tmpReq - UpdateWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -12378,10 +13065,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.UpdateWorkspaceCrossAccountAcrConfigResponse({}));
     }
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param request - UpdateWorkspaceCrossAccountAcrConfigRequest
      * @returns UpdateWorkspaceCrossAccountAcrConfigResponse

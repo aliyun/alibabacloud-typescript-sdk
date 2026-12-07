@@ -55,6 +55,7 @@ exports.CreateWorkspaceResponseBodyDataNetworkConfigurationVpc = CreateWorkspace
 class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     static names() {
         return {
+            privateIngressEnabled: 'privateIngressEnabled',
             publicEgressEnabled: 'publicEgressEnabled',
             publicIngressEnabled: 'publicIngressEnabled',
             vpc: 'vpc',
@@ -62,6 +63,7 @@ class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
     }
     static types() {
         return {
+            privateIngressEnabled: 'boolean',
             publicEgressEnabled: 'boolean',
             publicIngressEnabled: 'boolean',
             vpc: CreateWorkspaceResponseBodyDataNetworkConfigurationVpc,

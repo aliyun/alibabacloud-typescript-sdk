@@ -1,0 +1,204 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class DeleteAgentFilesResponseBodyDataResults extends $dara.Model {
+  /**
+   * @remarks
+   * The business error code when the item fails to be deleted.
+   * 
+   * @example
+   * ACCESS_DENIED
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The list of paths that failed to be deleted during recursive deletion.
+   */
+  failedPaths?: string[];
+  /**
+   * @remarks
+   * The path of the item in the selected file space. A directory path must end with a forward slash (/).
+   * 
+   * @example
+   * /data/notes.txt
+   */
+  path?: string;
+  /**
+   * @remarks
+   * The deletion result status of a single item.
+   * 
+   * @example
+   * DELETED
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'code',
+      failedPaths: 'failedPaths',
+      path: 'path',
+      status: 'status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      failedPaths: { 'type': 'array', 'itemType': 'string' },
+      path: 'string',
+      status: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.failedPaths)) {
+      $dara.Model.validateArray(this.failedPaths);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteAgentFilesResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.
+   * 
+   * @example
+   * DONE
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The list of deletion results returned for the selected items.
+   */
+  results?: DeleteAgentFilesResponseBodyDataResults[];
+  /**
+   * @remarks
+   * The overall state of the deletion.
+   * 
+   * @example
+   * SUCCEEDED
+   */
+  state?: string;
+  /**
+   * @remarks
+   * The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.
+   * 
+   * @example
+   * td1
+   */
+  taskId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'mode',
+      results: 'results',
+      state: 'state',
+      taskId: 'taskId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      results: { 'type': 'array', 'itemType': DeleteAgentFilesResponseBodyDataResults },
+      state: 'string',
+      taskId: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.results)) {
+      $dara.Model.validateArray(this.results);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DeleteAgentFilesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business result code.
+   * 
+   * @example
+   * SUCCESS
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The business result of deleting the agent file or directory.
+   */
+  data?: DeleteAgentFilesResponseBodyData;
+  /**
+   * @remarks
+   * The HTTP status code returned by the operation.
+   * 
+   * @example
+   * 200
+   */
+  httpStatusCode?: number;
+  /**
+   * @remarks
+   * The result description of the call.
+   * 
+   * @example
+   * success
+   */
+  message?: string;
+  /**
+   * @remarks
+   * The unique identifier of the request, which can be used to locate the call record.
+   * 
+   * @example
+   * req-example
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Indicates whether the call was successful.
+   * 
+   * @example
+   * true
+   */
+  success?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'code',
+      data: 'data',
+      httpStatusCode: 'httpStatusCode',
+      message: 'message',
+      requestId: 'requestId',
+      success: 'success',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      data: DeleteAgentFilesResponseBodyData,
+      httpStatusCode: 'number',
+      message: 'string',
+      requestId: 'string',
+      success: 'boolean',
+    };
+  }
+
+  validate() {
+    if(this.data && typeof (this.data as any).validate === 'function') {
+      (this.data as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

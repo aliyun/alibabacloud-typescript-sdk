@@ -15,7 +15,7 @@ export class DeleteWorkspaceCrossAccountAcrConfigResponseBody extends $dara.Mode
   code?: string;
   /**
    * @remarks
-   * Null when the deletion is successful.
+   * The value is null upon successful deletion.
    * 
    * @example
    * null

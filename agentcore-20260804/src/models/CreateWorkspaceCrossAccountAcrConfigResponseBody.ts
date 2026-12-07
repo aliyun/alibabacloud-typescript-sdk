@@ -15,7 +15,7 @@ export class CreateWorkspaceCrossAccountAcrConfigResponseBodyData extends $dara.
   instanceId?: string;
   /**
    * @remarks
-   * The Container Registry instance name.
+   * The ACR instance name.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class CreateWorkspaceCrossAccountAcrConfigResponseBodyData extends $dara.
   pullRoleArn?: string;
   /**
    * @remarks
-   * The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents with caching enabled.
+   * The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents that have caching enabled.
    * 
    * This parameter is required.
    * 
@@ -83,7 +83,7 @@ export class CreateWorkspaceCrossAccountAcrConfigResponseBody extends $dara.Mode
   code?: string;
   /**
    * @remarks
-   * The saved cross-account Container Registry configuration for the workspace.
+   * The saved cross-account ACR configuration for the workspace.
    * 
    * This parameter is required.
    */

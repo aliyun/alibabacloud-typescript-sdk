@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceCrossAccountAcrConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing spaces are trimmed. An empty string queries all records.
+   * Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing whitespaces are removed. An empty string queries all items.
    * 
    * @example
    * acr-pull
@@ -13,7 +13,7 @@ export class ListWorkspaceCrossAccountAcrConfigsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The maximum number of results returned per page. Default value: 20.
+   * The maximum number of records returned per page. Default value: 20.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class ListWorkspaceCrossAccountAcrConfigsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned from the previous page. Omit this parameter for the first page. The same query conditions are used for the next page.
+   * The cursor returned from the previous page. Omit this parameter for the first page. Use the same query conditions for the next page.
    * 
    * @example
    * opaque-cursor

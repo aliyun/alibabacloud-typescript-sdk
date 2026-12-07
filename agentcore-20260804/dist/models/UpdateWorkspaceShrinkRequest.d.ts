@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateWorkspaceShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The request body for updating a workspace.
+     * The update workspace request body.
      */
     bodyShrink?: string;
     /**

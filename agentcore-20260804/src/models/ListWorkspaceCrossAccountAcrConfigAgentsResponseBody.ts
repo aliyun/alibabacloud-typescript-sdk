@@ -79,7 +79,7 @@ export class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends $dara.
   httpStatusCode?: number;
   /**
    * @remarks
-   * The impact confirmation credential issued by the server. The credential is bound to the tenant, workspace, instance, current role revision, and the complete set of associated agent IDs. A credential is also issued for an empty list.
+   * The impact confirmation credential issued by the server. It is bound to the tenant, workspace, instance, current role revision, and the complete set of associated agent IDs. It is also issued for an empty list.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends $dara.
   items?: ListWorkspaceCrossAccountAcrConfigAgentsResponseBodyItems[];
   /**
    * @remarks
-   * If maxResults is omitted or set to 0 in the request, the default page size of 20 is returned.
+   * Returns the default page size of 20 when maxResults is omitted or set to 0 in the request.
    * 
    * This parameter is required.
    * 
@@ -116,7 +116,7 @@ export class ListWorkspaceCrossAccountAcrConfigAgentsResponseBody extends $dara.
   message?: string;
   /**
    * @remarks
-   * The cursor for the next page. This parameter is empty for the last page.
+   * The cursor for the next page. Empty for the last page.
    * 
    * @example
    * opaque-cursor

@@ -37,6 +37,28 @@ export default class Client extends OpenApi {
      */
     addMemories(workspaceId: string, memoryStoreName: string, request: $_model.AddMemoriesRequest): Promise<$_model.AddMemoriesResponse>;
     /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param tmpReq - BatchDeleteAgentFilesRequest
+     * @param headers - BatchDeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns BatchDeleteAgentFilesResponse
+     */
+    batchDeleteAgentFilesWithOptions(workspaceId: string, agentId: string, tmpReq: $_model.BatchDeleteAgentFilesRequest, headers: $_model.BatchDeleteAgentFilesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.BatchDeleteAgentFilesResponse>;
+    /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param request - BatchDeleteAgentFilesRequest
+     * @returns BatchDeleteAgentFilesResponse
+     */
+    batchDeleteAgentFiles(workspaceId: string, agentId: string, request: $_model.BatchDeleteAgentFilesRequest): Promise<$_model.BatchDeleteAgentFilesResponse>;
+    /**
      * Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.
      *
      * @remarks
@@ -135,6 +157,54 @@ export default class Client extends OpenApi {
      */
     beginAssetUpload(workspaceId: string, knowledgeBaseId: string, request: $_model.BeginAssetUploadRequest): Promise<$_model.BeginAssetUploadResponse>;
     /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CancelAgentFileUploadResponse
+     */
+    cancelAgentFileUploadWithOptions(workspaceId: string, agentId: string, uploadId: string, request: $_model.CancelAgentFileUploadRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.CancelAgentFileUploadResponse>;
+    /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     * @returns CancelAgentFileUploadResponse
+     */
+    cancelAgentFileUpload(workspaceId: string, agentId: string, uploadId: string, request: $_model.CancelAgentFileUploadRequest): Promise<$_model.CancelAgentFileUploadResponse>;
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param tmpReq - CommitAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CommitAgentFileUploadResponse
+     */
+    commitAgentFileUploadWithOptions(workspaceId: string, agentId: string, uploadId: string, tmpReq: $_model.CommitAgentFileUploadRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.CommitAgentFileUploadResponse>;
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param request - CommitAgentFileUploadRequest
+     * @returns CommitAgentFileUploadResponse
+     */
+    commitAgentFileUpload(workspaceId: string, agentId: string, uploadId: string, request: $_model.CommitAgentFileUploadRequest): Promise<$_model.CommitAgentFileUploadResponse>;
+    /**
      * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @remarks
@@ -182,6 +252,74 @@ export default class Client extends OpenApi {
      * @returns ConvertMcpToFreeEditResponse
      */
     convertMcpToFreeEdit(workspaceId: string, mcpServerId: string, request: $_model.ConvertMcpToFreeEditRequest): Promise<$_model.ConvertMcpToFreeEditResponse>;
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param tmpReq - CreateAgentDirectoryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentDirectoryResponse
+     */
+    createAgentDirectoryWithOptions(workspaceId: string, agentId: string, tmpReq: $_model.CreateAgentDirectoryRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAgentDirectoryResponse>;
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param request - CreateAgentDirectoryRequest
+     * @returns CreateAgentDirectoryResponse
+     */
+    createAgentDirectory(workspaceId: string, agentId: string, request: $_model.CreateAgentDirectoryRequest): Promise<$_model.CreateAgentDirectoryResponse>;
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param tmpReq - CreateAgentFileDownloadRequest
+     * @param headers - CreateAgentFileDownloadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentFileDownloadResponse
+     */
+    createAgentFileDownloadWithOptions(workspaceId: string, agentId: string, tmpReq: $_model.CreateAgentFileDownloadRequest, headers: $_model.CreateAgentFileDownloadHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAgentFileDownloadResponse>;
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param request - CreateAgentFileDownloadRequest
+     * @returns CreateAgentFileDownloadResponse
+     */
+    createAgentFileDownload(workspaceId: string, agentId: string, request: $_model.CreateAgentFileDownloadRequest): Promise<$_model.CreateAgentFileDownloadResponse>;
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param tmpReq - CreateAgentFileUploadRequest
+     * @param headers - CreateAgentFileUploadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateAgentFileUploadResponse
+     */
+    createAgentFileUploadWithOptions(workspaceId: string, agentId: string, tmpReq: $_model.CreateAgentFileUploadRequest, headers: $_model.CreateAgentFileUploadHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAgentFileUploadResponse>;
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param request - CreateAgentFileUploadRequest
+     * @returns CreateAgentFileUploadResponse
+     */
+    createAgentFileUpload(workspaceId: string, agentId: string, request: $_model.CreateAgentFileUploadRequest): Promise<$_model.CreateAgentFileUploadResponse>;
     /**
      * Creates an instant messaging (IM) channel for a specified agent and binds a publicly accessible ServiceEndpoint.
      *
@@ -1159,10 +1297,10 @@ export default class Client extends OpenApi {
      */
     createUser(workspaceId: string, request: $_model.CreateUserRequest): Promise<$_model.CreateUserResponse>;
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param tmpReq - CreateWorkspaceRequest
@@ -1174,10 +1312,10 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, runtime: $dara.RuntimeOptions): Promise<$_model.CreateWorkspaceResponse>;
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param request - CreateWorkspaceRequest
@@ -1256,6 +1394,28 @@ export default class Client extends OpenApi {
      * @returns DeleteAccessApplicationResponse
      */
     deleteAccessApplication(workspaceId: string, applicationId: string, request: $_model.DeleteAccessApplicationRequest): Promise<$_model.DeleteAccessApplicationResponse>;
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param tmpReq - DeleteAgentFilesRequest
+     * @param headers - DeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DeleteAgentFilesResponse
+     */
+    deleteAgentFilesWithOptions(workspaceId: string, agentId: string, tmpReq: $_model.DeleteAgentFilesRequest, headers: $_model.DeleteAgentFilesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAgentFilesResponse>;
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param request - DeleteAgentFilesRequest
+     * @returns DeleteAgentFilesResponse
+     */
+    deleteAgentFiles(workspaceId: string, agentId: string, request: $_model.DeleteAgentFilesRequest): Promise<$_model.DeleteAgentFilesResponse>;
     /**
      * Deletes the IM channel of a specified agent.
      *
@@ -1990,7 +2150,7 @@ export default class Client extends OpenApi {
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -2004,7 +2164,7 @@ export default class Client extends OpenApi {
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      * @returns DeleteWorkspaceCrossAccountAcrConfigResponse
@@ -2328,6 +2488,78 @@ export default class Client extends OpenApi {
      * @returns GetAgentCodePackageUploadUrlResponse
      */
     getAgentCodePackageUploadUrl(workspaceId: string, request: $_model.GetAgentCodePackageUploadUrlRequest): Promise<$_model.GetAgentCodePackageUploadUrlResponse>;
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFilePreviewResponse
+     */
+    getAgentFilePreviewWithOptions(workspaceId: string, agentId: string, request: $_model.GetAgentFilePreviewRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentFilePreviewResponse>;
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     * @returns GetAgentFilePreviewResponse
+     */
+    getAgentFilePreview(workspaceId: string, agentId: string, request: $_model.GetAgentFilePreviewRequest): Promise<$_model.GetAgentFilePreviewResponse>;
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFileTaskResponse
+     */
+    getAgentFileTaskWithOptions(workspaceId: string, agentId: string, taskId: string, request: $_model.GetAgentFileTaskRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentFileTaskResponse>;
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     * @returns GetAgentFileTaskResponse
+     */
+    getAgentFileTask(workspaceId: string, agentId: string, taskId: string, request: $_model.GetAgentFileTaskRequest): Promise<$_model.GetAgentFileTaskResponse>;
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAgentFileUsageResponse
+     */
+    getAgentFileUsageWithOptions(workspaceId: string, agentId: string, request: $_model.GetAgentFileUsageRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentFileUsageResponse>;
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     * @returns GetAgentFileUsageResponse
+     */
+    getAgentFileUsage(workspaceId: string, agentId: string, request: $_model.GetAgentFileUsageRequest): Promise<$_model.GetAgentFileUsageResponse>;
     /**
      * Queries the details of a specified agent IM channel.
      *
@@ -3797,6 +4029,30 @@ export default class Client extends OpenApi {
      */
     listAgentCodeRuntimes(workspaceId: string, request: $_model.ListAgentCodeRuntimesRequest): Promise<$_model.ListAgentCodeRuntimesResponse>;
     /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns ListAgentFileEntriesResponse
+     */
+    listAgentFileEntriesWithOptions(workspaceId: string, agentId: string, request: $_model.ListAgentFileEntriesRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentFileEntriesResponse>;
+    /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     * @returns ListAgentFileEntriesResponse
+     */
+    listAgentFileEntries(workspaceId: string, agentId: string, request: $_model.ListAgentFileEntriesRequest): Promise<$_model.ListAgentFileEntriesResponse>;
+    /**
      * Queries the IM channels of a specified agent.
      *
      * @remarks
@@ -4936,7 +5192,7 @@ export default class Client extends OpenApi {
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @param headers - map
@@ -4950,17 +5206,17 @@ export default class Client extends OpenApi {
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @returns ListWorkspaceCrossAccountAcrConfigAgentsResponse
      */
     listWorkspaceCrossAccountAcrConfigAgents(workspaceId: string, instanceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigAgentsRequest): Promise<$_model.ListWorkspaceCrossAccountAcrConfigAgentsResponse>;
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      * @param headers - map
@@ -4971,24 +5227,24 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, runtime: $dara.RuntimeOptions): Promise<$_model.ListWorkspaceCrossAccountAcrConfigsResponse>;
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      * @returns ListWorkspaceCrossAccountAcrConfigsResponse
      */
     listWorkspaceCrossAccountAcrConfigs(workspaceId: string, request: $_model.ListWorkspaceCrossAccountAcrConfigsRequest): Promise<$_model.ListWorkspaceCrossAccountAcrConfigsResponse>;
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      * @param headers - map
@@ -4999,14 +5255,14 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, runtime: $dara.RuntimeOptions): Promise<$_model.ListWorkspacesResponse>;
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      * @returns ListWorkspacesResponse
@@ -5234,6 +5490,30 @@ export default class Client extends OpenApi {
      * @returns RedraftSkillVersionResponse
      */
     redraftSkillVersion(workspaceId: string, skillName: string, skillVersion: string, request: $_model.RedraftSkillVersionRequest): Promise<$_model.RedraftSkillVersionResponse>;
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns RefreshAgentFileUsageResponse
+     */
+    refreshAgentFileUsageWithOptions(workspaceId: string, agentId: string, request: $_model.RefreshAgentFileUsageRequest, headers: {
+        [key: string]: string;
+    }, runtime: $dara.RuntimeOptions): Promise<$_model.RefreshAgentFileUsageResponse>;
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     * @returns RefreshAgentFileUsageResponse
+     */
+    refreshAgentFileUsage(workspaceId: string, agentId: string, request: $_model.RefreshAgentFileUsageRequest): Promise<$_model.RefreshAgentFileUsageResponse>;
     /**
      * Resets the logon password of a specified user. Specify the user by using agentCoreUserId or username. At least one of the two parameters is required. This operation only supports users who use local password authentication in the workspace. If the password parameter is not specified, the server generates a random password and returns it in the response.
      *
@@ -6487,10 +6767,11 @@ export default class Client extends OpenApi {
      */
     updateUser(workspaceId: string, agentCoreUserId: string, request: $_model.UpdateUserRequest): Promise<$_model.UpdateUserResponse>;
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param tmpReq - UpdateWorkspaceRequest
      * @param headers - map
@@ -6501,20 +6782,21 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateWorkspaceResponse>;
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param request - UpdateWorkspaceRequest
      * @returns UpdateWorkspaceResponse
      */
     updateWorkspace(workspaceId: string, request: $_model.UpdateWorkspaceRequest): Promise<$_model.UpdateWorkspaceResponse>;
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param tmpReq - UpdateWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -6525,10 +6807,10 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateWorkspaceCrossAccountAcrConfigResponse>;
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param request - UpdateWorkspaceCrossAccountAcrConfigRequest
      * @returns UpdateWorkspaceCrossAccountAcrConfigResponse

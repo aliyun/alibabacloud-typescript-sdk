@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceCrossAccountAcrConfigsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ACR Enterprise Edition instance ID of the account to which the image belongs. The instance is in the same region as the current workspace.
+   * The ACR Enterprise instance ID of the account to which the image belongs. The instance is in the same region as the current workspace.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ListWorkspaceCrossAccountAcrConfigsResponseBodyItems extends $dara.
   pullRoleArn?: string;
   /**
    * @remarks
-   * The number of agents in the current workspace that use this instance in at least one running version. The count is deduplicated by agent ID and includes agents that pull images directly or use the cache.
+   * The number of agents that use this instance in at least one running version within the current workspace. The count is deduplicated by agentId and includes agents with direct pull and cache enabled.
    * 
    * This parameter is required.
    * 
@@ -100,7 +100,7 @@ export class ListWorkspaceCrossAccountAcrConfigsResponseBody extends $dara.Model
   items?: ListWorkspaceCrossAccountAcrConfigsResponseBodyItems[];
   /**
    * @remarks
-   * Returns the default page size of 20 if maxResults is omitted or set to 0 in the request.
+   * The actual number of items per page. If maxResults is omitted or set to 0 in the request, the default page size of 20 is returned.
    * 
    * This parameter is required.
    * 
@@ -120,7 +120,7 @@ export class ListWorkspaceCrossAccountAcrConfigsResponseBody extends $dara.Model
   message?: string;
   /**
    * @remarks
-   * The pagination token for the next page. This parameter is empty for the last page.
+   * The cursor for the next page. Empty for the last page.
    * 
    * @example
    * opaque-cursor
@@ -148,7 +148,7 @@ export class ListWorkspaceCrossAccountAcrConfigsResponseBody extends $dara.Model
   success?: boolean;
   /**
    * @remarks
-   * The total number of configurations that match the current query conditions.
+   * The total number of configurations matched under the current query conditions.
    * 
    * This parameter is required.
    * 

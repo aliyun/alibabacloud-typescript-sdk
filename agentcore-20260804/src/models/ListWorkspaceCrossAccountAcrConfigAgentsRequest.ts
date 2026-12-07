@@ -13,7 +13,7 @@ export class ListWorkspaceCrossAccountAcrConfigAgentsRequest extends $dara.Model
   maxResults?: number;
   /**
    * @remarks
-   * The cursor returned from the previous page. Omit this parameter for the first page and use the same query conditions for subsequent pages.
+   * The cursor returned from the previous page. Omit this parameter for the first page, and use the same query conditions for the next page.
    * 
    * @example
    * opaque-cursor

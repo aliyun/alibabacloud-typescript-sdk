@@ -13,7 +13,7 @@ export class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dar
   enabled?: boolean;
   /**
    * @remarks
-   * The vSwitch IDs.
+   * The list of vSwitch IDs.
    */
   vSwitchIds?: string[];
   /**
@@ -55,7 +55,15 @@ export class CreateWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dar
 export class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+   * The configuration value for the private network ingress switch.
+   * 
+   * @example
+   * true
+   */
+  privateIngressEnabled?: boolean;
+  /**
+   * @remarks
+   * Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
    * 
    * @example
    * true
@@ -63,7 +71,7 @@ export class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.M
   publicEgressEnabled?: boolean;
   /**
    * @remarks
-   * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+   * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
    * 
    * @example
    * true
@@ -71,11 +79,12 @@ export class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.M
   publicIngressEnabled?: boolean;
   /**
    * @remarks
-   * The VPC network configuration of the user.
+   * The user VPC network configuration.
    */
   vpc?: CreateWorkspaceResponseBodyDataNetworkConfigurationVpc;
   static names(): { [key: string]: string } {
     return {
+      privateIngressEnabled: 'privateIngressEnabled',
       publicEgressEnabled: 'publicEgressEnabled',
       publicIngressEnabled: 'publicIngressEnabled',
       vpc: 'vpc',
@@ -84,6 +93,7 @@ export class CreateWorkspaceResponseBodyDataNetworkConfiguration extends $dara.M
 
   static types(): { [key: string]: any } {
     return {
+      privateIngressEnabled: 'boolean',
       publicEgressEnabled: 'boolean',
       publicIngressEnabled: 'boolean',
       vpc: CreateWorkspaceResponseBodyDataNetworkConfigurationVpc,
@@ -149,7 +159,7 @@ export class CreateWorkspaceResponseBodyDataTags extends $dara.Model {
 export class CreateWorkspaceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
+   * The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
    * 
    * @example
    * namespace-0123456789abcdef
@@ -176,7 +186,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
+   * The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
    * 
    * @example
    * cms-ws-0123456789abcdef
@@ -218,7 +228,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.
+   * The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.
    * 
    * @example
    * rg-acfm1234567890
@@ -237,7 +247,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.
+   * The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.
    * 
    * @example
    * Waiting for OSS RAM authorization
@@ -263,7 +273,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
   tags?: CreateWorkspaceResponseBodyDataTags[];
   /**
    * @remarks
-   * The tenant ID.
+   * The ID of the tenant.
    * 
    * @example
    * tenant-123456

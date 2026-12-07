@@ -49,7 +49,7 @@ export class CreateWorkspaceCrossAccountAcrConfigRequestBody extends $dara.Model
 export class CreateWorkspaceCrossAccountAcrConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ACR Enterprise instance ID and RAM pull role ARN of the account that owns the image, which are shared with the current workspace.
+   * Specifies the ACR Enterprise instance ID and RAM pull role ARN of the account that owns the image for shared use in the current workspace.
    * 
    * This parameter is required.
    */
