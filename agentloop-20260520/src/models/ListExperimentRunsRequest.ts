@@ -13,7 +13,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   datasetId?: string;
   /**
    * @remarks
-   * Filters the results by using a fuzzy match on the name in the experiment configuration.
+   * Filters the results by fuzzy match of the name in the experiment configuration.
    * 
    * @example
    * experimentA
@@ -21,7 +21,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   experimentName?: string;
   /**
    * @remarks
-   * Optional. For pagination, use page and pageSize.
+   * Optional. For pagination, use `page` and `pageSize`.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Optional. For pagination, use page and pageSize.
+   * Optional. For pagination, use `page` and `pageSize`.
    * 
    * @example
    * eyJwYWdlIjoxfQ==
@@ -37,7 +37,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number, starting from 0. Default value: 0.
+   * The page number. Pages start from 0. Default value: 0.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters the results by using a fuzzy match on the experiment plan name.
+   * Filters the results by fuzzy match of the experiment plan name.
    * 
    * @example
    * arms_agent_experiment

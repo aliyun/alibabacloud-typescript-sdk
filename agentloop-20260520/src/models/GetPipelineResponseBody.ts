@@ -6,7 +6,7 @@ import { PipelineOssSource } from "./PipelineOssSource";
 export class GetPipelineResponseBodyExecutePolicyContinuous extends $dara.Model {
   /**
    * @remarks
-   * The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute-level intervals. By default, it starts from the current time and processes only incremental data.
+   * The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as the start time in run-once or scheduled modes. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time, aligns with the grid, and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
    * 
    * @example
    * 1735660800
@@ -36,7 +36,7 @@ export class GetPipelineResponseBodyExecutePolicyContinuous extends $dara.Model 
 export class GetPipelineResponseBodyExecutePolicyRunOnce extends $dara.Model {
   /**
    * @remarks
-   * The start time of data processing. The value is a UNIX timestamp in milliseconds.
+   * The start time for data processing. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1735660800000
@@ -44,7 +44,7 @@ export class GetPipelineResponseBodyExecutePolicyRunOnce extends $dara.Model {
   fromTime?: number;
   /**
    * @remarks
-   * The end time of data processing. The value is a UNIX timestamp in milliseconds.
+   * The end time for data processing. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1735747200000
@@ -76,6 +76,14 @@ export class GetPipelineResponseBodyExecutePolicyRunOnce extends $dara.Model {
 export class GetPipelineResponseBodyExecutePolicyScheduled extends $dara.Model {
   /**
    * @remarks
+   * The data timestamp range for each execute. The format is [start,end), which includes the start time but excludes the end time. The calculation is based on the scheduled execute time from left to right. ±integer s/m/h/d indicates an offset, @s/m/h/d indicates rounding down, and 0s indicates the base time. The time is calculated in the UTC+8 time zone. For example, [-1d@d+12h,-1d@d+18h) indicates 12:00 to 18:00 on the previous day. This parameter applies only to epoch nodes that query Logstore data by data timestamp. It cannot be enabled together with border extension, and the end time cannot be later than the execute time.
+   * 
+   * @example
+   * [-1d@d+12h,-1d@d+18h)
+   */
+  dataWindow?: string;
+  /**
+   * @remarks
    * The scheduling start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
@@ -84,7 +92,7 @@ export class GetPipelineResponseBodyExecutePolicyScheduled extends $dara.Model {
   fromTime?: number;
   /**
    * @remarks
-   * The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.
+   * The scheduling interval, such as 1h.
    * 
    * @example
    * 1h
@@ -92,6 +100,7 @@ export class GetPipelineResponseBodyExecutePolicyScheduled extends $dara.Model {
   interval?: string;
   static names(): { [key: string]: string } {
     return {
+      dataWindow: 'dataWindow',
       fromTime: 'fromTime',
       interval: 'interval',
     };
@@ -99,6 +108,7 @@ export class GetPipelineResponseBodyExecutePolicyScheduled extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      dataWindow: 'string',
       fromTime: 'number',
       interval: 'string',
     };
@@ -116,7 +126,7 @@ export class GetPipelineResponseBodyExecutePolicyScheduled extends $dara.Model {
 export class GetPipelineResponseBodyExecutePolicy extends $dara.Model {
   /**
    * @remarks
-   * The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
+   * The configuration for continuous execution. This configuration is used when the type is trace. The processing frequency is a fixed value managed by the server.
    * 
    * @example
    * {"fromTime":1735660800}
@@ -124,7 +134,7 @@ export class GetPipelineResponseBodyExecutePolicy extends $dara.Model {
   continuous?: GetPipelineResponseBodyExecutePolicyContinuous;
   /**
    * @remarks
-   * The scheduling mode. Valid values: RunOnce, Scheduled, and Continuous. Continuous is supported only for trace data sources. The processing frequency is a fixed value managed by the server, and traces are automatically processed at minute-level intervals after completion.
+   * The execution mode, such as Scheduled or RunOnce.
    * 
    * @example
    * Scheduled
@@ -132,7 +142,7 @@ export class GetPipelineResponseBodyExecutePolicy extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The run-once configuration. This parameter is required only when mode is set to RunOnce.
+   * The configuration for running the task only once.
    * 
    * @example
    * {"fromTime":1735660800,"toTime":1735664400}
@@ -193,7 +203,7 @@ export class GetPipelineResponseBodyPipelineNodes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The parameters of the node. The parameters use a key-value structure and vary based on the node type.
+   * The parameters of the node. It uses a key-value structure and varies based on the node type.
    */
   parameters?: { [key: string]: any };
   /**
@@ -388,7 +398,7 @@ export class GetPipelineResponseBodySinkConditionRoutesSinkDataset extends $dara
 export class GetPipelineResponseBodySinkConditionRoutesSink extends $dara.Model {
   /**
    * @remarks
-   * The destination dataset of the route.
+   * The destination dataset for the route.
    */
   dataset?: GetPipelineResponseBodySinkConditionRoutesSinkDataset;
   /**
@@ -444,7 +454,7 @@ export class GetPipelineResponseBodySinkConditionRoutes extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The write destination of the route.
+   * The write destination for the route.
    */
   sink?: GetPipelineResponseBodySinkConditionRoutesSink;
   static names(): { [key: string]: string } {
@@ -478,7 +488,7 @@ export class GetPipelineResponseBodySinkConditionRoutes extends $dara.Model {
 export class GetPipelineResponseBodySinkCondition extends $dara.Model {
   /**
    * @remarks
-   * The default write destination used when no conditional route is matched.
+   * The default write destination used when no condition route is matched.
    */
   defaultSink?: GetPipelineResponseBodySinkConditionDefaultSink;
   /**
@@ -491,7 +501,7 @@ export class GetPipelineResponseBodySinkCondition extends $dara.Model {
   matchMode?: string;
   /**
    * @remarks
-   * The list of conditional routes.
+   * The list of condition routes.
    */
   routes?: GetPipelineResponseBodySinkConditionRoutes[];
   static names(): { [key: string]: string } {
@@ -568,7 +578,7 @@ export class GetPipelineResponseBodySinkDataset extends $dara.Model {
 export class GetPipelineResponseBodySink extends $dara.Model {
   /**
    * @remarks
-   * The conditional routing configuration. This parameter is used only when sink.type is set to condition.
+   * The condition-based routing configuration. It is used only when sink.type is set to condition.
    */
   condition?: GetPipelineResponseBodySinkCondition;
   /**
@@ -668,7 +678,7 @@ export class GetPipelineResponseBodySourceDataset extends $dara.Model {
 export class GetPipelineResponseBodySourceInputFields extends $dara.Model {
   /**
    * @remarks
-   * The name of the field.
+   * The field name.
    * 
    * @example
    * question
@@ -758,7 +768,7 @@ export class GetPipelineResponseBodySourceLogstore extends $dara.Model {
 export class GetPipelineResponseBodySourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
+   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed agent_trajectory column, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -801,7 +811,7 @@ export class GetPipelineResponseBodySourceTrajectoryEnrich extends $dara.Model {
 export class GetPipelineResponseBodySourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning result based on the trace_id. When writing to a dataset, the data is stored in the fixed agent_trajectory column, and the column value is the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -842,7 +852,7 @@ export class GetPipelineResponseBodySource extends $dara.Model {
   dataset?: GetPipelineResponseBodySourceDataset;
   /**
    * @remarks
-   * The input fields and their types. For OSS sources, the fields are inferred based on the file structure.
+   * The input fields and their data types. For OSS sources, the fields are inferred based on the file structure.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -850,7 +860,7 @@ export class GetPipelineResponseBodySource extends $dara.Model {
   inputFields?: GetPipelineResponseBodySourceInputFields[];
   /**
    * @remarks
-   * The SLS Logstore datasource config.
+   * The Simple Log Service (SLS) Logstore datasource config.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -858,7 +868,7 @@ export class GetPipelineResponseBodySource extends $dara.Model {
   logstore?: GetPipelineResponseBodySourceLogstore;
   /**
    * @remarks
-   * The OSS data source configuration. This parameter is returned when source.type is set to oss. The source.oss object echoes format, region, roleArn, and uri. The initial version does not support formatOptions configuration keys, and empty configurations are not included in the response.
+   * When source.type is set to oss, source.oss returns format, region, roleArn, and uri. In the initial version, no formatOptions configuration keys are available, and empty configurations are not included in the response.
    * 
    * @example
    * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
@@ -866,7 +876,7 @@ export class GetPipelineResponseBodySource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+   * The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -874,7 +884,7 @@ export class GetPipelineResponseBodySource extends $dara.Model {
   trajectory?: GetPipelineResponseBodySourceTrajectory;
   /**
    * @remarks
-   * The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the enum values.
+   * The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The validity of the enumerated values is verified by the server.
    * 
    * @example
    * logstore
@@ -955,7 +965,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The scheduling policy.
+   * The execution policy.
    * 
    * @example
    * {"mode":"RunOnce","runOnce":{"fromTime":1735660800,"toTime":1735664400}}
@@ -979,7 +989,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   lastRunStatus?: string;
   /**
    * @remarks
-   * The next scheduling trigger time. The value is a UNIX timestamp in seconds.
+   * The next schedule trigger time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1735661100
@@ -987,7 +997,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   nextTriggerTime?: number;
   /**
    * @remarks
-   * The pipeline configuration, which defines the node orchestration.
+   * The pipeline configuration, including node orchestration.
    * 
    * @example
    * {"nodes":[{"id":"select-fields","type":"project","parameters":{"question":"user_query"}}]}
@@ -1027,7 +1037,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scheduling status. Valid values: None (no scheduling), Active (active), Paused (paused), and Terminated (terminated).
+   * The schedule status. Valid values: None, Active, Paused, and Terminated.
    * 
    * @example
    * Active
@@ -1035,7 +1045,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   scheduleStatus?: string;
   /**
    * @remarks
-   * The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution, driven by trace source signals).
+   * The schedule type. Valid values: RunOnce, Scheduled, and Continuous. Continuous indicates continuous execution driven by trace source signals.
    * 
    * @example
    * RunOnce
@@ -1066,7 +1076,7 @@ export class GetPipelineResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The version number of the pipeline configuration.
+   * The version of the pipeline configuration.
    * 
    * @example
    * 1

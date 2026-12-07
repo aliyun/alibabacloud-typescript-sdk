@@ -6,7 +6,7 @@ import { PipelineOssSource } from "./PipelineOssSource";
 export class ListPipelinesResponseBodyPipelinesExecutePolicyContinuous extends $dara.Model {
   /**
    * @remarks
-   * The start time of the bootstrap history. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+   * The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
    * 
    * @example
    * 1735660800
@@ -76,6 +76,14 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce extends $dar
 export class ListPipelinesResponseBodyPipelinesExecutePolicyScheduled extends $dara.Model {
   /**
    * @remarks
+   * The data timestamp range each time you execute. The format is [start,end), which includes the start time but excludes the end time. The calculation is based on the scheduled time to execute from left to right. ±integer s/m/h/d indicates an offset, @s/m/h/d indicates rounding down, and 0s indicates the base time. The time is calculated in the UTC+8 time zone. For example, [-1d@d+12h,-1d@d+18h) indicates 12:00 to 18:00 on the previous day. This parameter applies only to Logstore time query epoch nodes. It cannot be enabled at the same time as border extension, and the end time cannot be later than the time to execute.
+   * 
+   * @example
+   * [-1d@d+12h,-1d@d+18h)
+   */
+  dataWindow?: string;
+  /**
+   * @remarks
    * The start time of the scheduling. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
@@ -92,6 +100,7 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicyScheduled extends $d
   interval?: string;
   static names(): { [key: string]: string } {
     return {
+      dataWindow: 'dataWindow',
       fromTime: 'fromTime',
       interval: 'interval',
     };
@@ -99,6 +108,7 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicyScheduled extends $d
 
   static types(): { [key: string]: any } {
     return {
+      dataWindow: 'string',
       fromTime: 'number',
       interval: 'string',
     };
@@ -132,7 +142,7 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicy extends $dara.Model
   mode?: string;
   /**
    * @remarks
-   * The parameters for one-time execution. This field has a value only when mode is set to RunOnce.
+   * The parameters for one-time execution. This parameter has a value only when mode is set to RunOnce.
    * 
    * @example
    * {"fromTime":1735660800000,"toTime":1735747200000}
@@ -140,7 +150,7 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicy extends $dara.Model
   runOnce?: ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce;
   /**
    * @remarks
-   * The parameters for periodic scheduling. This field has a value only when mode is set to Scheduled.
+   * The parameters for periodic scheduling. This parameter has a value only when mode is set to Scheduled.
    * 
    * @example
    * {"fromTime":1735660800000,"interval":"1h"}
@@ -185,7 +195,7 @@ export class ListPipelinesResponseBodyPipelinesExecutePolicy extends $dara.Model
 export class ListPipelinesResponseBodyPipelinesPipelineNodes extends $dara.Model {
   /**
    * @remarks
-   * The ID of the node.
+   * The node ID.
    * 
    * @example
    * stage_1
@@ -193,7 +203,7 @@ export class ListPipelinesResponseBodyPipelinesPipelineNodes extends $dara.Model
   id?: string;
   /**
    * @remarks
-   * The parameters of the node. The parameters use a key-value structure and vary based on the node type.
+   * The node parameters. The parameters use a key-value structure and vary based on the node type.
    * 
    * @example
    * {"stageId":"stage_1"}
@@ -201,7 +211,7 @@ export class ListPipelinesResponseBodyPipelinesPipelineNodes extends $dara.Model
   parameters?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the node.
+   * The node type.
    * 
    * @example
    * annotation-stage
@@ -313,7 +323,7 @@ export class ListPipelinesResponseBodyPipelinesSinkConditionDefaultSink extends 
   dataset?: ListPipelinesResponseBodyPipelinesSinkConditionDefaultSinkDataset;
   /**
    * @remarks
-   * The type of the default sink. Currently, only dataset is supported.
+   * The default sink type. Currently, only dataset is supported.
    * 
    * @example
    * dataset
@@ -393,7 +403,7 @@ export class ListPipelinesResponseBodyPipelinesSinkConditionRoutesSink extends $
   dataset?: ListPipelinesResponseBodyPipelinesSinkConditionRoutesSinkDataset;
   /**
    * @remarks
-   * The type of the route sink. Currently, only dataset is supported.
+   * The sink type for the route. Currently, only dataset is supported.
    * 
    * @example
    * dataset
@@ -436,7 +446,7 @@ export class ListPipelinesResponseBodyPipelinesSinkConditionRoutes extends $dara
   expression?: string;
   /**
    * @remarks
-   * The ID of the route.
+   * The route ID.
    * 
    * @example
    * refund
@@ -568,17 +578,17 @@ export class ListPipelinesResponseBodyPipelinesSinkDataset extends $dara.Model {
 export class ListPipelinesResponseBodyPipelinesSink extends $dara.Model {
   /**
    * @remarks
-   * The conditional routing configuration. This parameter is used only when the sink type is set to condition.
+   * The conditional routing configuration. This parameter is used only when the sink type is condition.
    */
   condition?: ListPipelinesResponseBodyPipelinesSinkCondition;
   /**
    * @remarks
-   * The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is set to dataset.
+   * The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is dataset.
    */
   dataset?: ListPipelinesResponseBodyPipelinesSinkDataset;
   /**
    * @remarks
-   * The type of the sink. Valid values: dataset and condition.
+   * The sink type. Valid values: dataset and condition.
    * 
    * @example
    * condition
@@ -626,7 +636,7 @@ export class ListPipelinesResponseBodyPipelinesSourceDataset extends $dara.Model
   dataset?: string;
   /**
    * @remarks
-   * The filter conditions for the dataset data.
+   * The data filtering conditions for the dataset.
    * 
    * @example
    * status = \"pending\"
@@ -676,7 +686,7 @@ export class ListPipelinesResponseBodyPipelinesSourceInputFields extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The data type of the field. Valid values: text, long, double, and json.
+   * The type of the field. Valid values: text, long, double, and json.
    * 
    * @example
    * text
@@ -724,7 +734,7 @@ export class ListPipelinesResponseBodyPipelinesSourceLogstore extends $dara.Mode
   project?: string;
   /**
    * @remarks
-   * The filtered query statement (SLS query/analysis syntax).
+   * The filtered query statement, which uses the SLS query and analysis syntax.
    * 
    * @example
    * * | SELECT *
@@ -801,7 +811,7 @@ export class ListPipelinesResponseBodyPipelinesSourceTrajectoryEnrich extends $d
 export class ListPipelinesResponseBodyPipelinesSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on the trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by trace_id. When writing to the dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -842,7 +852,7 @@ export class ListPipelinesResponseBodyPipelinesSource extends $dara.Model {
   dataset?: ListPipelinesResponseBodyPipelinesSourceDataset;
   /**
    * @remarks
-   * The input fields and their data types. For OSS sources, the fields are derived from the file structure.
+   * The input fields and their types. For OSS sources, the fields are derived from the file structure.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -858,7 +868,7 @@ export class ListPipelinesResponseBodyPipelinesSource extends $dara.Model {
   logstore?: ListPipelinesResponseBodyPipelinesSourceLogstore;
   /**
    * @remarks
-   * When source.type is set to oss, source.oss echoes format, region, roleArn, and uri. The initial version does not have available formatOptions configuration keys, and empty configurations are not included in the response.
+   * When source.type is set to oss, source.oss echoes format, region, roleArn, and uri. The initial version does not have available formatOptions configuration keys, and empty configurations do not appear in the response.
    * 
    * @example
    * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
@@ -866,7 +876,7 @@ export class ListPipelinesResponseBodyPipelinesSource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends the data by feature.
+   * The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends the data by feature.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -874,7 +884,7 @@ export class ListPipelinesResponseBodyPipelinesSource extends $dara.Model {
   trajectory?: ListPipelinesResponseBodyPipelinesSourceTrajectory;
   /**
    * @remarks
-   * The data source type. Valid values: logstore, dataset, trace, and oss. The trace type indicates a trace signal-driven processing mode. The validity of the enumerated values is verified by the server.
+   * The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The validity of the enumerated values is verified by the server.
    * 
    * @example
    * dataset
@@ -979,7 +989,7 @@ export class ListPipelinesResponseBodyPipelines extends $dara.Model {
   lastRunStatus?: string;
   /**
    * @remarks
-   * The timestamp for the next scheduled trigger.
+   * The timestamp of the next scheduled trigger.
    * 
    * @example
    * 1767229200
@@ -987,7 +997,7 @@ export class ListPipelinesResponseBodyPipelines extends $dara.Model {
   nextTriggerTime?: number;
   /**
    * @remarks
-   * The reason for the scheduling pause.
+   * The reason for the schedule pause.
    * 
    * @example
    * manual
@@ -1024,7 +1034,7 @@ export class ListPipelinesResponseBodyPipelines extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The schedule status. Valid values: None, Active, Paused, and Terminated. None indicates no scheduling for RunOnce pipelines.
+   * The schedule status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.
    * 
    * @example
    * None
@@ -1040,7 +1050,7 @@ export class ListPipelinesResponseBodyPipelines extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * The pipeline sink, which specifies the destination where data is written.
+   * The pipeline sink, which is the destination for data writing.
    */
   sink?: ListPipelinesResponseBodyPipelinesSink;
   /**
@@ -1149,7 +1159,7 @@ export class ListPipelinesResponseBodyPipelines extends $dara.Model {
 export class ListPipelinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page specified in the request. This value is echoed in the response.
+   * The maximum number of entries per page passed in the request. This value is echoed back.
    * 
    * @example
    * 20
@@ -1157,7 +1167,7 @@ export class ListPipelinesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page. An empty string indicates that the current page is the last page.
+   * The token for the next page. An empty string indicates that the last page is reached.
    * 
    * @example
    * MTIzNDU2Nzg5MA==

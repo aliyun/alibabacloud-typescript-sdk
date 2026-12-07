@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateExperimentPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The message.
+   * The prompt message.
    * 
    * @example
    * The experiment plan is created

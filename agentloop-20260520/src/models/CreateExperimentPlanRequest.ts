@@ -7,6 +7,14 @@ import { ExperimentConfig } from "./ExperimentConfig";
 export class CreateExperimentPlanRequest extends $dara.Model {
   /**
    * @remarks
+   * The experiment-level general configuration. The evaluation.scoringCount parameter specifies the number of evaluation times for each data entry. Valid values: 1, 3, and 5. Default value: 1. When you update the configuration, omit the config parameter to retain the original value, or pass an empty object to reset to the default settings.
+   * 
+   * @example
+   * {"evaluation":{"scoringCount":3}}
+   */
+  config?: { [key: string]: any };
+  /**
+   * @remarks
    * The ID of the associated dataset. If this parameter is not specified, the execution phase is processed in simple mode.
    * 
    * @example
@@ -23,7 +31,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The list of evaluators. After configuration, evaluation can be automatically triggered when the experiment is completed.
+   * The list of evaluators. After configuration, evaluation is automatically triggered when the experiment is completed.
    * 
    * @example
    * [{"evaluatorRef": "Builtin.agent_correctness", "name": "Builtin.agent_correctness", "type": "AGENT", "resultName": "Builtin.agent_correctness", "resultType": "score", "variableMapping": {"input": "experiment_input", "output": "experiment_output", "expected_output": "dataset.ground_truth_json"}, "filters": {"query": "", "sample": "100"}, "config": {"variables": [], "prompt": ""}}, {"evaluatorRef": "rca-toxicity-safety-accuracy", "name": "rca-toxicity-safety-accuracy", "type": "AGENT", "resultName": "rca-toxicity-safety-accuracy", "resultType": "score", "variableMapping": {"input": "experiment_input", "output": "experiment_output", "question": "dataset.question", "expected_output": "dataset.ground_truth_json", "payload_json": "dataset.payload_json"}, "filters": {"query": "", "sample": "100"}, "config": {"variables": [], "prompt": ""}}]
@@ -31,7 +39,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   evaluators?: Evaluator[];
   /**
    * @remarks
-   * The type of the experiment. Valid values: `OFFLINE` and `ONLINE`.
+   * The type of the experiment. Set the value to `OFFLINE` or `ONLINE`.
    * 
    * This parameter is required.
    * 
@@ -41,12 +49,12 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   experimentType?: string;
   /**
    * @remarks
-   * The list of experiment configurations. A maximum of five configurations can be specified. This parameter is optional or can be an empty array for offline experiments. For online experiments, at least one configuration must be specified.
+   * The list of experiment configurations. You can specify up to 5 configurations. For offline experiments, this parameter is optional or can be an empty array. For online experiments, at least one configuration must be specified.
    * 
    * This parameter is required.
    * 
    * @example
-   * [{"label": "A", "name": "experimentA", "modelName": "qwen3.7-plus", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot."}, {"role": "user", "content": "{{input}}"}]}, {"label": "B", "name": "experimentB", "modelName": "qwen3.7-max", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot."}, {"role": "user", "content": "{{input}}"}]}]
+   * [{"label": "A", "name": "experimentA", "modelName": "qwen3.7-plus", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot"}, {"role": "user", "content": "{{input}}"}]}, {"label": "B", "name": "experimentB", "modelName": "qwen3.7-max", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot"}, {"role": "user", "content": "{{input}}"}]}]
    */
   experiments?: ExperimentConfig[];
   /**
@@ -59,7 +67,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   input?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the associated data processing pipeline. This parameter is optional. After association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
+   * The name of the associated data processing pipeline. This parameter is optional. After the association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
    * 
    * @example
    * my-pipeline
@@ -93,6 +101,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   selectedItemIds?: string[];
   static names(): { [key: string]: string } {
     return {
+      config: 'config',
       datasetId: 'datasetId',
       description: 'description',
       evaluators: 'evaluators',
@@ -108,6 +117,7 @@ export class CreateExperimentPlanRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       datasetId: 'string',
       description: 'string',
       evaluators: { 'type': 'array', 'itemType': Evaluator },
@@ -122,6 +132,9 @@ export class CreateExperimentPlanRequest extends $dara.Model {
   }
 
   validate() {
+    if(this.config) {
+      $dara.Model.validateMap(this.config);
+    }
     if(Array.isArray(this.evaluators)) {
       $dara.Model.validateArray(this.evaluators);
     }

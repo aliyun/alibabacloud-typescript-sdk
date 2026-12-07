@@ -7,6 +7,14 @@ import { ExperimentConfig } from "./ExperimentConfig";
 export class GetExperimentPlanResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+   * 
+   * @example
+   * {"evaluation":{"scoringCount":3}}
+   */
+  config?: { [key: string]: any };
+  /**
+   * @remarks
    * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
@@ -26,7 +34,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
    * The description.
    * 
    * @example
-   * Compare the checkout agent baseline with the optimized version
+   * Compare the checkout Agent baseline with the optimized version
    */
   description?: string;
   /**
@@ -127,6 +135,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
   updatedAt?: number;
   static names(): { [key: string]: string } {
     return {
+      config: 'config',
       createdAt: 'createdAt',
       datasetId: 'datasetId',
       description: 'description',
@@ -147,6 +156,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       createdAt: 'number',
       datasetId: 'string',
       description: 'string',
@@ -166,6 +176,9 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.config) {
+      $dara.Model.validateMap(this.config);
+    }
     if(Array.isArray(this.evaluators)) {
       $dara.Model.validateArray(this.evaluators);
     }

@@ -6,7 +6,7 @@ import { PipelineOssSource } from "./PipelineOssSource";
 export class CreatePipelineRequestExecutePolicyContinuous extends $dara.Model {
   /**
    * @remarks
-   * The bootstrap historical start time in UNIX seconds. The precision is the same as runOnce or scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+   * The bootstrap start time in UNIX seconds. The precision is the same as that of the start time in RunOnce or Scheduled mode. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time, aligns with the grid, and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
    * 
    * @example
    * 1735660800
@@ -36,7 +36,7 @@ export class CreatePipelineRequestExecutePolicyContinuous extends $dara.Model {
 export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
   /**
    * @remarks
-   * The start time of the data processing window in UNIX seconds. This value must be less than toTime.
+   * The start time of the data processing window in UNIX seconds. This value must be earlier than the end time.
    * 
    * @example
    * 1735660800
@@ -44,7 +44,7 @@ export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
   fromTime?: number;
   /**
    * @remarks
-   * The end time of the data processing window in UNIX seconds. This value must be greater than fromTime.
+   * The end time of the data processing window in UNIX seconds. This value must be later than the start time.
    * 
    * @example
    * 1735747200
@@ -76,7 +76,15 @@ export class CreatePipelineRequestExecutePolicyRunOnce extends $dara.Model {
 export class CreatePipelineRequestExecutePolicyScheduled extends $dara.Model {
   /**
    * @remarks
-   * The scheduling start time in UNIX milliseconds.
+   * The data timestamp range for each execute. The format is [start,end), which includes the start time but excludes the end time. The calculation is based on the scheduled execute time from left to right: ±integer s/m/h/d indicates an offset, @s/m/h/d indicates rounding down, and 0s indicates the base time. The time is calculated in the UTC+8 time zone. For example, [-1d@d+12h,-1d@d+18h) indicates 12:00 to 18:00 on the previous day. This parameter applies only to epoch nodes for Logstore time queries and cannot be enabled together with border extension. The end time cannot be later than the execute time. This parameter is required when you create an independent window node. If Settings is not specified, the default epoch data retrieval rule is used.
+   * 
+   * @example
+   * [-1d@d+12h,-1d@d+18h)
+   */
+  dataWindow?: string;
+  /**
+   * @remarks
+   * The start time of the scheduling in UNIX milliseconds.
    * 
    * @example
    * 1735660800000
@@ -92,6 +100,7 @@ export class CreatePipelineRequestExecutePolicyScheduled extends $dara.Model {
   interval?: string;
   static names(): { [key: string]: string } {
     return {
+      dataWindow: 'dataWindow',
       fromTime: 'fromTime',
       interval: 'interval',
     };
@@ -99,6 +108,7 @@ export class CreatePipelineRequestExecutePolicyScheduled extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      dataWindow: 'string',
       fromTime: 'number',
       interval: 'string',
     };
@@ -116,7 +126,7 @@ export class CreatePipelineRequestExecutePolicyScheduled extends $dara.Model {
 export class CreatePipelineRequestExecutePolicy extends $dara.Model {
   /**
    * @remarks
-   * The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
+   * The configuration for continuous execution. This parameter is used when the type is trace. The processing frequency is a fixed value managed by the server.
    * 
    * @example
    * {"fromTime":1735660800}
@@ -124,7 +134,7 @@ export class CreatePipelineRequestExecutePolicy extends $dara.Model {
   continuous?: CreatePipelineRequestExecutePolicyContinuous;
   /**
    * @remarks
-   * The execution mode. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling).
+   * The execution mode. Valid values: RunOnce (single execution) and Scheduled (periodic execution).
    * 
    * @example
    * RunOnce
@@ -132,7 +142,7 @@ export class CreatePipelineRequestExecutePolicy extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The RunOnce configuration. This parameter is required only when mode is set to RunOnce.
+   * The configuration for single execution. This parameter is required only when the execution mode is RunOnce.
    * 
    * @example
    * {"fromTime":1735660800,"toTime":1735664400}
@@ -140,7 +150,7 @@ export class CreatePipelineRequestExecutePolicy extends $dara.Model {
   runOnce?: CreatePipelineRequestExecutePolicyRunOnce;
   /**
    * @remarks
-   * The scheduled execution configuration. This parameter is required only when mode is set to Scheduled.
+   * The configuration for scheduled execution. This parameter is required only when the execution mode is Scheduled.
    * 
    * @example
    * {"interval":"1h","fromTime":1735660800}
@@ -396,7 +406,7 @@ export class CreatePipelineRequestSinkConditionRoutesSink extends $dara.Model {
   dataset?: CreatePipelineRequestSinkConditionRoutesSinkDataset;
   /**
    * @remarks
-   * The route sink type. Currently, only dataset is supported.
+   * The sink type for the route. Currently, only dataset is supported.
    * 
    * @example
    * dataset
@@ -571,7 +581,7 @@ export class CreatePipelineRequestSinkDataset extends $dara.Model {
 export class CreatePipelineRequestSink extends $dara.Model {
   /**
    * @remarks
-   * The conditional routing configuration. This parameter is used only when sink.type is set to condition.
+   * The conditional routing configuration. This parameter is used only when the sink type is condition.
    */
   condition?: CreatePipelineRequestSinkCondition;
   /**
@@ -629,7 +639,7 @@ export class CreatePipelineRequestSourceDataset extends $dara.Model {
   dataset?: string;
   /**
    * @remarks
-   * The data filtering condition for the dataset.
+   * The filter condition for the dataset data.
    * 
    * @example
    * status = \"pending\"
@@ -761,7 +771,7 @@ export class CreatePipelineRequestSourceLogstore extends $dara.Model {
 export class CreatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
   /**
    * @remarks
-   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column `agent_trajectory`, and this parameter no longer affects the output.
+   * The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
    * 
    * @example
    * ["input","output","session_id"]
@@ -804,7 +814,7 @@ export class CreatePipelineRequestSourceTrajectoryEnrich extends $dara.Model {
 export class CreatePipelineRequestSourceTrajectory extends $dara.Model {
   /**
    * @remarks
-   * Trajectory enrichment: mounts trajectory data into the cleansing result based on `trace_id`. When writing to the dataset, the data is stored in the fixed column `agent_trajectory`, where the column value is the JSON content of the trajectory.
+   * The trajectory enrichment configuration. It mounts trajectory data into the cleaning result based on trace_id. When writing to a dataset, it uses the fixed column agent_trajectory to store the trajectory JSON content.
    * 
    * @example
    * {"enabled":true,"columns":["input","output"]}
@@ -837,7 +847,7 @@ export class CreatePipelineRequestSourceTrajectory extends $dara.Model {
 export class CreatePipelineRequestSource extends $dara.Model {
   /**
    * @remarks
-   * The datasource config for the dataset in the current AgentSpace.
+   * The dataset datasource config in the current AgentSpace.
    * 
    * @example
    * {"dataset":"my-dataset","filter":"status = \"pending\""}
@@ -845,7 +855,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   dataset?: CreatePipelineRequestSourceDataset;
   /**
    * @remarks
-   * The input fields and their types. For OSS sources, the server derives the input fields from the metadata. Omit `source.inputFields`.
+   * The input fields and their types. For OSS sources, the server derives the input fields from the metadata. Omit source.inputFields.
    * 
    * @example
    * [{"name":"question","type":"text"}]
@@ -853,7 +863,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   inputFields?: CreatePipelineRequestSourceInputFields[];
   /**
    * @remarks
-   * The datasource config for the SLS Logstore.
+   * The SLS Logstore datasource config.
    * 
    * @example
    * {"project":"my-sls-project","logstore":"agent-logs"}
@@ -861,7 +871,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   logstore?: CreatePipelineRequestSourceLogstore;
   /**
    * @remarks
-   * When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+   * When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
    * 
    * @example
    * {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
@@ -869,7 +879,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   oss?: PipelineOssSource;
   /**
    * @remarks
-   * The trajectory data configuration. This parameter is optional and takes effect only when the type is `trace`. It obtains ATIF standard trajectory data from the trajectory cleansing service and extends it based on features.
+   * The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
    * 
    * @example
    * {"enrich":{"enabled":true,"columns":["input","output"]}}
@@ -877,7 +887,7 @@ export class CreatePipelineRequestSource extends $dara.Model {
   trajectory?: CreatePipelineRequestSourceTrajectory;
   /**
    * @remarks
-   * The type of the data source. Valid values: `logstore`, `dataset`, `trace`, and `oss`. If you select `oss`, configure `source.oss`.
+   * The type of the data source. Valid values: logstore, dataset, trace, and oss. If you select oss, configure source.oss.
    * 
    * @example
    * oss
@@ -972,7 +982,7 @@ export class CreatePipelineRequest extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The pipeline sink.
+   * The pipeline sink, which is the destination for writing data.
    */
   sink?: CreatePipelineRequestSink;
   /**
@@ -985,7 +995,7 @@ export class CreatePipelineRequest extends $dara.Model {
   source?: CreatePipelineRequestSource;
   /**
    * @remarks
-   * The idempotency token. A unique string generated by the client to ensure the idempotence of the creation operation.
+   * The idempotency token. It is a unique string generated by the client to ensure the idempotency of the create operation.
    * 
    * @example
    * a1b2c3d4-1234-5678-90ab-cdef12345678

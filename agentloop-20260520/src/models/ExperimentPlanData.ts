@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ExperimentPlanData extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in milliseconds.
+   * The experiment-level common configuration. The experiment record returns the configuration snapshot captured when the execution was created.
+   * 
+   * @example
+   * {"evaluation":{"scoringCount":3}}
+   */
+  config?: { [key: string]: any };
+  /**
+   * @remarks
+   * The creation time. The value is a millisecond timestamp.
    * 
    * @example
    * 1767225600000
@@ -29,7 +37,7 @@ export class ExperimentPlanData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The number of experiment executions under this plan.
+   * The number of experiment executions under the plan.
    * 
    * @example
    * 3
@@ -37,7 +45,7 @@ export class ExperimentPlanData extends $dara.Model {
   experimentCount?: number;
   /**
    * @remarks
-   * The experiment type: offline (offline experiment) or online (online experiment).
+   * The experiment type. Valid values: offline (offline experiment) and online (online experiment).
    * 
    * @example
    * offline
@@ -45,7 +53,7 @@ export class ExperimentPlanData extends $dara.Model {
   experimentType?: string;
   /**
    * @remarks
-   * The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline.
+   * The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment execution under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the pipeline-processed trace results together.
    * 
    * @example
    * trace-process-pipeline
@@ -53,7 +61,7 @@ export class ExperimentPlanData extends $dara.Model {
   pipelineName?: string;
   /**
    * @remarks
-   * The experiment plan ID.
+   * The ID of the experiment plan.
    * 
    * @example
    * exp-plan-e95bff54685a4ae29ff3a834c1008a71
@@ -61,7 +69,7 @@ export class ExperimentPlanData extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The experiment plan name.
+   * The name of the experiment plan.
    * 
    * @example
    * customer-service-eval
@@ -77,7 +85,7 @@ export class ExperimentPlanData extends $dara.Model {
   querySql?: string;
   /**
    * @remarks
-   * The status: pending, running, or stopped.
+   * The status. Valid values: pending, running, and stopped.
    * 
    * @example
    * pending
@@ -85,7 +93,7 @@ export class ExperimentPlanData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The update time, in milliseconds.
+   * The update time. The value is a millisecond timestamp.
    * 
    * @example
    * 1767229200000
@@ -93,6 +101,7 @@ export class ExperimentPlanData extends $dara.Model {
   updatedAt?: number;
   static names(): { [key: string]: string } {
     return {
+      config: 'config',
       createdAt: 'createdAt',
       datasetId: 'datasetId',
       description: 'description',
@@ -109,6 +118,7 @@ export class ExperimentPlanData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       createdAt: 'number',
       datasetId: 'string',
       description: 'string',
@@ -124,6 +134,9 @@ export class ExperimentPlanData extends $dara.Model {
   }
 
   validate() {
+    if(this.config) {
+      $dara.Model.validateMap(this.config);
+    }
     super.validate();
   }
 

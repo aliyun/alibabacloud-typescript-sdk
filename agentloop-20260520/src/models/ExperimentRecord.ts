@@ -7,7 +7,7 @@ import { ExperimentConfig } from "./ExperimentConfig";
 export class ExperimentRecord extends $dara.Model {
   /**
    * @remarks
-   * The completion timestamp in milliseconds.
+   * The completion time in milliseconds.
    * 
    * @example
    * 1767229200000
@@ -21,6 +21,14 @@ export class ExperimentRecord extends $dara.Model {
    * 5
    */
   completedTasks?: number;
+  /**
+   * @remarks
+   * The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.
+   * 
+   * @example
+   * {"evaluation":{"scoringCount":3}}
+   */
+  config?: { [key: string]: any };
   /**
    * @remarks
    * The data source type. Valid values: simple, dataset-full, and dataset-partial.
@@ -71,7 +79,7 @@ export class ExperimentRecord extends $dara.Model {
   evaluators?: Evaluator[];
   /**
    * @remarks
-   * The execution timestamp in milliseconds.
+   * The execution time in milliseconds.
    * 
    * @example
    * 1767225600000
@@ -185,6 +193,7 @@ export class ExperimentRecord extends $dara.Model {
     return {
       completedAt: 'completedAt',
       completedTasks: 'completedTasks',
+      config: 'config',
       dataSourceType: 'dataSourceType',
       datasetId: 'datasetId',
       datasetProject: 'datasetProject',
@@ -212,6 +221,7 @@ export class ExperimentRecord extends $dara.Model {
     return {
       completedAt: 'number',
       completedTasks: 'number',
+      config: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       dataSourceType: 'string',
       datasetId: 'string',
       datasetProject: 'string',
@@ -236,6 +246,9 @@ export class ExperimentRecord extends $dara.Model {
   }
 
   validate() {
+    if(this.config) {
+      $dara.Model.validateMap(this.config);
+    }
     if(Array.isArray(this.evaluators)) {
       $dara.Model.validateArray(this.evaluators);
     }
